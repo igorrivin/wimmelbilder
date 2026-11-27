@@ -32,3 +32,4 @@ import Wimmelbilder.QuadraticNormCoordinates
 import Wimmelbilder.WeightedSumCertificate
 import Wimmelbilder.WeightedSumSearch
 import Wimmelbilder.GapCost
+import Wimmelbilder.CostTruncation

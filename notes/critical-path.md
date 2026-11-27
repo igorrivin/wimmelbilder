@@ -22,6 +22,19 @@ The word **uniform** has two roles that should not be conflated: the acquisition
 
 ## 2. The established route from acquisition to factoring
 
+The bounded-work interface above does not exclude a variable-cost
+expected-time construction. With mean attempt cost at most $M$ and
+acceptance probability at least $\rho$, a clock at
+$\max(1,\lceil2M/\rho\rceil)$ retains
+acceptance probability at least $\rho/2$, by the
+[cost-truncation argument](expected-weighted-search.md). Output writing,
+verification and state semantics remain charged. Alternatively, a direct
+factor source with fresh trials has restart expectation $\mu_N/s_N$;
+cost and success within a trial may be correlated. These are sufficient
+routes to the same expected-polynomial goal, not a requirement that
+every random run finish quickly.
+
+
 The detailed proof and costs are in [polynomial-reduction.md](polynomial-reduction.md). Its construction is explicit:
 
 \[

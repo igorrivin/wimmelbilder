@@ -45,6 +45,7 @@ MODULES = (
     'WeightedSumCertificate',
     'WeightedSumSearch',
     'GapCost',
+    'CostTruncation',
 )
 
 

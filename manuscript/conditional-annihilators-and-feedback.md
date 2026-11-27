@@ -1321,3 +1321,44 @@ entry costs and unchanged-precision branch budget are larger. The next
 construction must establish an exact recovery identity with the stated
 closure and cost properties. The small initial count alone does not
 establish that identity.
+
+## 24. Variable trial cost and polynomial expected work
+
+The objective permits expensive random executions. Fix a promised
+input $N$. For a fresh trial, let $C\ge0$ be its complete bit cost and
+$A$ its checked-factor event, with $\mu_N=\mathbb E[C]<\infty$ and
+$s_N=\Pr(A)>0$. Independent restarts satisfy
+$$
+ \mathbb E[T_N]=\sum_{i\ge1}\mu_N(1-s_N)^{i-1}
+              =\frac{\mu_N}{s_N}.
+$$
+Only the fresh trial's independence from the past is used. Its cost
+and success event may be correlated. Bounds $\mu_N\le n^a$ and
+$s_N\ge n^{-b}$ therefore give expected work at most $n^{a+b}$.
+More generally, a polynomial ratio suffices. With adaptive trials,
+uniform conditional bounds $\mathbb E[C_i\mid h]\le M$ and
+$\Pr(A_i\mid h)\ge\rho$ at every reached unfinished history give
+expected work at most $M/\rho$ by the same survival sum.
+
+A bounded-trial target retains this flexibility. If $\mu_N\le M$
+and $s_N\ge\rho>0$, choose
+$B=\max(1,\lceil2M/\rho\rceil)$. Then
+$$
+ \Pr(A\ \text{and}\ C\le B)
+ \ge s_N-\Pr(C>B)
+ \ge s_N-\frac{\mu_N}{B}\ge\frac\rho2.
+$$
+The finite weighted cost-loss and half-mass inequalities are
+**Lean-checked** in [CostTruncation](../formalization/Wimmelbilder/CostTruncation.lean).
+The stochastic-process interpretation and charged machine costs are
+ordinary proofs. Adaptive truncation requires a specified state rule
+and conditional guarantees for the resulting histories.
+
+The uniform claim bounds the expectation over random choices for every
+fixed promised $N$. Averages over an input distribution are a different
+scope. Rare events of probability $\epsilon$ and conditional mean cost
+$H$ contribute $\epsilon H$; their presence is compatible with the
+goal when that total contribution is controlled. For a randomized
+weighted-search source, the remaining task is to prove a polynomial
+mean-cost/success ratio or a suitable adaptive progress theorem. No
+such general source is constructed by these inequalities.

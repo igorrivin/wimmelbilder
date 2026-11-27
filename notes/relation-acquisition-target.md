@@ -36,6 +36,15 @@ For a fresh uniform unit `u` and the procedure's internal randomness, it must re
 
 The accepted-batch reduction also permits a history-dependent procedure if the acceptance lower bound holds conditional on every old history. A stateless procedure with independent fresh attempts is sufficient; the stronger adaptive formulation is not a necessary extra burden.
 
+Expected-polynomial attempt cost is also permitted: with known mean
+bound $M$ and acceptance lower bound $\rho$, clocking a fresh attempt at
+$\max(1,\lceil2M/\rho\rceil)$ loses at most half the guaranteed
+acceptance mass. The [checked finite cost-truncation inequality and
+restart analysis](expected-weighted-search.md) justify passing to the
+bounded interface. Rare costly random runs are allowed; all their work
+contributes to the expectation. Adaptive clocking must retain a specified
+state-update rule and the promised conditional laws.
+
 The [explicit reduction](polynomial-reduction.md) proves the expected polynomial bit bound, using [completion](sprint-relations.md) and [accepted batches](sprint-sources.md). It also proves the converse reduction on the promised semiprime search problem, so this acquisition premise is computationally substantial. The positive exponent requirement prevents the vacuous certificate `M = 0`.
 
 This is the current Socratic fork: a new construction must justify **recoverability**, not just certificate existence or verification. Fixed source catalogs, feedback, and algebraic norm certificates are candidate mechanisms; none currently supplies the required general acquisition theorem.

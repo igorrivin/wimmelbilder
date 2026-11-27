@@ -218,3 +218,10 @@ $\widetilde O(N^{1/5})$ fallback. Neither bound is polynomial in
 $\log N$. No distribution of arbitrary primes is assumed to supply
 the close-gap promise. Further progress requires reducing the total
 weight-family/readout cost, or a different arithmetic construction.
+
+Polynomial **expected** work suffices for that improvement. A randomized
+source need not cheaply cover all weights in every run. The precise
+target and treatment of rare expensive runs are in
+[expected weighted search](expected-weighted-search.md): prove a
+polynomial ratio of mean complete trial cost to checked success
+probability, or an adaptive progress bound.

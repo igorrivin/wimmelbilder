@@ -286,6 +286,13 @@ This gives matrix methods a precise target in the discussion. For fixed public p
 
 ## Two further concrete bounds
 
+The probabilistic target is [polynomial expected work](expected-weighted-search.md).
+For a fresh weighted trial with mean bit cost $\mu_N$ and factor
+probability $s_N$, independent restarts cost $\mu_N/s_N$ in expectation,
+even when costly trials are more successful. Rare expensive runs are
+permitted. The guarantee is for each fixed promised input; an average
+over an input distribution would be a separate theorem.
+
 For interpreting the large input sizes, see
 [gap bits and search exponents](gap-bit-complexity.md). A $g$-bit gap
 at a $b$-bit modulus gives the short-window upper bound

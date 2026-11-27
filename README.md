@@ -25,6 +25,7 @@ The current results are **conditional reductions and measured experiments**. The
 - [Quadratic norm-one sources and their exact conditioning laws](notes/torus-local-concentration.md)
 - [Weighted sums, exact base rejection and adaptive close-gap search](notes/weighted-sum-search.md)
 - [Gap bits and the actual search exponent at large input sizes](notes/gap-bit-complexity.md)
+- [Expected weighted-search work, rare costly runs and checked truncation](notes/expected-weighted-search.md)
 - [Precision-preserving counting modulo four: a new contraction target](notes/precision-two-counting-target.md)
 - [Complexity results to discuss with Blake](notes/complexity-for-blake.md)
 - [Selection-safe relation completion](notes/sprint-relations.md) and [accepted-relation batches](notes/sprint-sources.md)

@@ -124,7 +124,16 @@ certificate for a narrow gap, the exact window identity, and the
 integer bound `0 ≤ S-L ≤ D^2/(2*L)` under its stated square and
 positivity hypotheses. Root computation, bit-scale estimates and
 algorithm costs in [the gap note](../notes/gap-bit-complexity.md)
-remain ordinary arguments. The library now has 34 theorem-bearing
+remain ordinary arguments.
+
+[CostTruncation](Wimmelbilder/CostTruncation.lean) proves that a finite
+weighted successful mass loses at most total weighted cost divided by
+a positive cutoff, and the resulting half-mass retention criterion.
+Weights and costs are nonnegative rationals; normalization and
+cost-success independence are not required. The interpretation for
+randomized algorithms, stochastic stopping times and expected restart
+bit costs in [the expected-work note](../notes/expected-weighted-search.md)
+remains an ordinary proof. The library now has 35 theorem-bearing
 modules plus its umbrella.
 
 ## Optional numerical observations
