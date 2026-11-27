@@ -98,6 +98,8 @@
       "input_bits": 2048,
       "actual_gap_bits": 683,
       "actual_sum_offset_bits": 340,
+      "D_over_floor_fourth_root_approx": "2.619939449897E+51",
+      "fermat_candidates_through_true_pair": 858010340140958800864212655096392618284958437745473143087408579537576097398517246490021783691771133069,
       "balanced_baby_size_for_minimal_window": 1309969724948602620081843349292035701058392598145480,
       "balanced_baby_ceil_log2_for_minimal_window": 170,
       "factor_use": "known factors only for diagnostic cost calculation",
@@ -109,6 +111,8 @@
       "input_bits": 4096,
       "actual_gap_bits": 1366,
       "actual_sum_offset_bits": 681,
+      "D_over_floor_fourth_root_approx": "5.685152489728E+102",
+      "fermat_candidates_through_true_pair": 4040119853932003839327787031703707976782156076922407040460180581223218438745898370845180101573474920284921839879013567741473673161241748727178990984577470760591849715690248507840126971479645362122987033620,
       "balanced_baby_size_for_minimal_window": 2842576244863804471784190408145311255652442615182021538954147024086121343984361859895161297961987202522,
       "balanced_baby_ceil_log2_for_minimal_window": 341,
       "factor_use": "known factors only for diagnostic cost calculation",
@@ -120,6 +124,8 @@
       "input_bits": 2048,
       "actual_gap_bits": 518,
       "actual_sum_offset_bits": 11,
+      "D_over_floor_fourth_root_approx": "7.216835433677E+1",
+      "fermat_candidates_through_true_pair": 652,
       "balanced_baby_size_for_minimal_window": 37,
       "balanced_baby_ceil_log2_for_minimal_window": 6,
       "factor_use": "known factors only for diagnostic cost calculation",
@@ -131,11 +137,13 @@
       "input_bits": 4096,
       "actual_gap_bits": 1033,
       "actual_sum_offset_bits": 15,
+      "D_over_floor_fourth_root_approx": "3.000092611720E+2",
+      "fermat_candidates_through_true_pair": 11251,
       "balanced_baby_size_for_minimal_window": 151,
       "balanced_baby_ceil_log2_for_minimal_window": 8,
       "factor_use": "known factors only for diagnostic cost calculation",
       "search_executed": false
     }
   ],
-  "source_sha256": "8fce69bfd0a60e008fac1845bf456d764e6b19d9cf2c46b4c279736490777ce8"
+  "source_sha256": "3c083a8fb013807e9265908a6af7faf61212513da029aebffdbea11fbd84f2e5"
 }

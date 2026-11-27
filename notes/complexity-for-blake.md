@@ -294,6 +294,9 @@ A 500-bit gap at 2048 or 4096 bits forces one sum candidate; a
 500-bit interval of possible sums instead gives a $2^{250}$ table
 scale. The note includes exact integer bounds and actual fixture sizes,
 without treating those bounds as a general lower bound.
+The same note compares the four actual normalized gaps $D/N^{1/4}$
+and explains the reduction to $ap\approx bq$, including why its
+weight-family cost must be retained and its arithmetic stays modulo $N$.
 
 The [prime-sum analysis](weighted-sum-search.md) supplies an exact raw-base
 rejection law and a gap-sensitive expected bound

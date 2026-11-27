@@ -5,6 +5,7 @@ This computes bounds; it never allocates the represented search tables.
 Actual gaps in fixture diagnostics are not inputs to the factor search.
 """
 from hashlib import sha256
+from decimal import Decimal, localcontext
 import argparse
 import json
 from math import isqrt
@@ -67,6 +68,11 @@ def checks():
             L = ceil_sqrt(4*N)
             assert S*S-4*N == D*D
             assert 0 <= S-L and 2*L*(S-L) <= D*D
+            fourth = isqrt(isqrt(N))
+            assert fourth**4 <= N < (fourth+1)**4
+            if p % 2 and q % 2:
+                mean = S//2
+                assert mean >= ceil_sqrt(N) and mean*mean-N == (D//2)**2
             exact = public_gap_window(N, D)
             assert exact['upper'] == S and exact['width'] == S-L+1
             for extra in (0, 1, 5, 31):
@@ -101,10 +107,17 @@ def report():
             plan = public_gap_window(N, D)
             Y = S-plan['lower']
             assert plan['width'] == Y+1
+            fourth = isqrt(isqrt(N))
+            assert fourth**4 <= N < (fourth+1)**4
+            with localcontext() as ctx:
+                ctx.prec = 25
+                ratio = format(Decimal(D)/Decimal(fourth), '.12E')
             diagnostics.append({
                 'fixture': name, 'fixture_sha256': sha256(raw).hexdigest(),
                 'input_bits': N.bit_length(), 'actual_gap_bits': D.bit_length(),
                 'actual_sum_offset_bits': Y.bit_length(),
+                'D_over_floor_fourth_root_approx': ratio,
+                'fermat_candidates_through_true_pair': S//2-ceil_sqrt(N)+1,
                 'balanced_baby_size_for_minimal_window': plan['baby_size'],
                 'balanced_baby_ceil_log2_for_minimal_window': ceil_log2(plan['baby_size']),
                 'factor_use': 'known factors only for diagnostic cost calculation',
