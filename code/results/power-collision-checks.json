@@ -1,0 +1,106 @@
+{
+  "all_passed": true,
+  "chosen_certificates": [
+    {
+      "N": 91,
+      "u": 9,
+      "diagonal": [
+        9,
+        81
+      ],
+      "a": 2,
+      "b": 1,
+      "characteristic_ascending": [
+        1,
+        1,
+        1
+      ],
+      "root_remainder": 0,
+      "characteristics_equal": true,
+      "P": 3,
+      "positive": true,
+      "quadratic_size_bound": true,
+      "u_power_P": 1,
+      "u_power_NP": 1
+    },
+    {
+      "N": 77,
+      "u": 4,
+      "diagonal": [
+        4,
+        16,
+        25,
+        9
+      ],
+      "a": 2,
+      "b": 1,
+      "characteristic_ascending": [
+        1,
+        23,
+        45,
+        23,
+        1
+      ],
+      "root_remainder": 0,
+      "characteristics_equal": true,
+      "P": 315,
+      "positive": true,
+      "quadratic_size_bound": true,
+      "u_power_P": 1,
+      "u_power_NP": 1
+    },
+    {
+      "N": 25,
+      "u": 6,
+      "diagonal": [
+        1,
+        1
+      ],
+      "a": 2,
+      "b": 1,
+      "characteristic_ascending": [
+        1,
+        23,
+        1
+      ],
+      "root_remainder": 0,
+      "characteristics_equal": true,
+      "P": 3,
+      "positive": true,
+      "quadratic_size_bound": true,
+      "u_power_P": 16,
+      "u_power_NP": 1
+    }
+  ],
+  "missing_linkage_control": {
+    "N": 77,
+    "u": 2,
+    "diagonal": [
+      1
+    ],
+    "a": 2,
+    "b": 1,
+    "characteristic_ascending": [
+      76,
+      1
+    ],
+    "root_remainder": 1,
+    "characteristics_equal": true,
+    "P": 1,
+    "positive": true,
+    "quadratic_size_bound": true,
+    "u_power_P": 2,
+    "u_power_NP": 18
+  },
+  "N91_completion": {
+    "F": 384,
+    "readout_base": 2,
+    "squares": [
+      8,
+      64,
+      1
+    ],
+    "factor": 7
+  },
+  "scope": "Exact controls, not acquisition-rate evidence"
+}

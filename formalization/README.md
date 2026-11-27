@@ -66,6 +66,10 @@ See [relation completion](../notes/sprint-relations.md) and [accepted batches](.
 
 The [acquisition target](../notes/relation-acquisition-target.md) identifies the open algorithmic premise. The [explicit expected-bit-cost reduction](../notes/polynomial-reduction.md) combines these with ordinary mathematical arguments. These proofs do not formalize a machine cost model or establish an unconditional factorization algorithm.
 
+## Matrix-collision compiler
+
+[PowerPermutationCertificate](Wimmelbilder/PowerPermutationCertificate.lean) proves the iterated power-label identity, annihilation from a supplied cycle, positivity of the product of differences, coverage of cycles of length at most `r`, and the explicit bound `P <= a^(r*r)`. The spectral argument producing local permutations from characteristic-polynomial equality and the repeated-prime lift are ordinary mathematical proofs in [the acquisition interface](../notes/acquisition-interface.md). The module does not claim to formalize those steps or to find the required collisions efficiently.
+
 ## Optional numerical observations
 
 [observations/LargeStreamChecks.lean](observations/LargeStreamChecks.lean) retains two endpoint fixtures from the R114 2048- and 4096-bit experiments. It checks them by executing `fastResidueStream`. It is a separate executable, is not imported by `Wimmelbilder`, and contains no theorem certifying the literal expected endpoints.

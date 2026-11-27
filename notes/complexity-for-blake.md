@@ -277,3 +277,9 @@ generation cost included:
 
 The current formal identities make these targets precise. They do not
 replace their unresolved arithmetic or probability premises.
+
+## A concrete matrix interface
+
+The [power-spectrum compiler](acquisition-interface.md) converts a verified scalar root and a matrix-power characteristic-polynomial collision into a positive exponent of polynomial bit length. Its finite-cycle algebra and quadratic representation bound are now checked in Lean. The spectral and repeated-prime arguments are ordinary mathematical proofs.
+
+This gives matrix methods a precise target in the discussion. For fixed public powers and a polynomial dimension cap, however, all resulting relations are covered by one public product exponent; the note proves the resulting exact fixed-kernel bound. The richer unresolved target is a public method choosing useful powers from the sampled algebraic data with inverse-polynomial probability. Faster matrix arithmetic can improve the cost of this method, but does not by itself establish its acquisition rate.

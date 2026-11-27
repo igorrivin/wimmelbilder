@@ -17,6 +17,7 @@ python code/order_stream.py smoke
 python code/order_stream.py check-fixtures
 python code/feedback.py smoke
 python code/feedback.py sprint-checks
+python code/power_collision_checks.py
 python code/fixtures/orders-completion-checks.py
 ```
 

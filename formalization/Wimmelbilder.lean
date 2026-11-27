@@ -13,3 +13,4 @@ import Wimmelbilder.CayleyFeedback
 import Wimmelbilder.PrimeDeficiencyProbability
 import Wimmelbilder.RelationExistence
 import Wimmelbilder.AcceptedBatch
+import Wimmelbilder.PowerPermutationCertificate

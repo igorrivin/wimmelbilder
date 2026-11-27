@@ -26,6 +26,7 @@ MODULES = (
     'PrimeDeficiencyProbability',
     'RelationExistence',
     'AcceptedBatch',
+    'PowerPermutationCertificate',
 )
 
 
