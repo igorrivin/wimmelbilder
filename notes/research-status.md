@@ -8,6 +8,15 @@ We are prioritizing a uniform probability-and-bit-cost theorem before practical 
 
 The [critical-path review](critical-path.md) now identifies the exact missing theorem and reviews the available constructions. The [conditional reduction](polynomial-reduction.md) proves expected polynomial bit work from uniformly frequent verified relations. The [matrix](acquisition-interface.md) and [graph](relation-graphs.md) constructions supply positive certificates; the [adaptive trace analysis](adaptive-power-selection.md) bounds one specified selector. The [image pool](image-collision-pool.md) and [shared-anchor forest](image-collision-forest.md) have exact conditional laws, with their image-size premise retained.
 
+The latest conditional algebraic improvement is
+[flat-quotient completion](flat-quotient-completion.md): a sound flat
+quadratic space containing the original equations now suffices without
+prior saturation. Exact defect repair costs $\widetilde O(V^6)$ after
+input-basis acquisition and gives the least stable space. Its bounded
+prototype passes 4,405 exact comparisons; arithmetic worklists do not yet
+use it. Flatness acquisition is unproved, and logarithmic projected rank
+or a polynomial mean-cost/success ratio remains the weaker primary target.
+
 The current arithmetic counting target now requires **parity alone**.
 The two proper ordered-factor solutions have different first-factor bit
 vectors, so scanning unary one-bit pins finds an odd count in at most
@@ -312,15 +321,35 @@ not prove domination of a differently budgeted capped algorithm.
 The next proof question is arithmetic rather than another equivalent
 matrix ordering. The [boundary/flatness note](boundary-moments-and-flatness.md)
 provides a precise dual boundary-extension target and a stronger public
-flatness condition. Under soundness and saturation, flatness gives
-commuting idempotent coordinate operators with cyclic vector $1$, whose
-joint characters are exactly genuine solutions. The proof includes both
-directions and handles the zero quotient. These are ordinary sufficient
-criteria, not a formalized implementation or a theorem that every
-multiplication input attains them. Exact boundary rank one is stronger
-than needed logarithmic rank or a polynomial conditional cost/success
-ratio. A spurious boundary functional diagnoses only the tested space's
-exactness, not a general complexity obstruction.
+flatness condition. The new [flat repair](flat-quotient-completion.md)
+removes the need to acquire saturation first. In a quotient of dimension
+at most $V+1$, it closes affine-alias, idempotence and commutator
+defects under the coordinate operators. Their lifted invariant space is
+exactly the remaining least $L$-saturation. The completed quotient has
+commuting idempotents with cyclic vector $1$, whose joint characters are
+exactly the genuine solutions, including empty solution sets. The
+conservative coefficient-bit cost is $\widetilde O(V^6)$ after input-basis
+acquisition; all source and representation costs remain charged.
+
+The separate algebraic prototype matches an independent repeated-$L$
+calculation and literal solution counts in 4,405 controls. Nonzero repair
+is needed in 4,262; 189 use a section whose representative of the unit is
+not the literal constant. The added system
+$R=\operatorname{span}\{x,y,xy+z,xz,yz\}$ shows why aliases are essential:
+its coordinate operators already commute and are idempotent, but the
+alias $\nu(xy)=\nu(z)$ must still be killed. No arithmetic input or
+flatness probability is inferred from these controls. The prototype
+returns rows and is not integrated into the arithmetic worklists; general
+joint-eigenspace readout remains a theorem-level construction.
+[FlatQuotientDescent](../formalization/Wimmelbilder/FlatQuotientDescent.lean)
+checks abstract operator descent, not the entire implementation or cost.
+Exact boundary rank one and flatness remain stronger than needed
+logarithmic projected rank or a polynomial conditional cost/success ratio.
+A spurious boundary functional diagnoses only the tested space's
+exactness, not a general complexity obstruction. The new
+[AffineRefresh](../formalization/Wimmelbilder/AffineRefresh.lean) theorem
+also checks least-space image and preimage transport under explicit
+filtered-projection hypotheses, rather than only fixed-image stability.
 
 A separate [carry-column compiler](carry-column-system.md) now streams
 an exact quadratic representation with $O(n\log n)$ Boolean variables
@@ -330,8 +359,16 @@ They perform no counting or factor search. Arithmetic constraints use
 $O(\log n)$-bit modulus $M$, even though the desired count precision is
 one bit; reducing those equations modulo two is invalid. The checked
 [carry telescope](../formalization/Wimmelbilder/CarryColumns.lean) supports
-the ordinary count-preservation proof. An additional exact carry-free
-window description leaves just operand bits and joint quadratic-residue
+the ordinary count-preservation proof. A
+[module-saturation alternative](affine-refresh-formalization.md#3-the-compact-carry-equations-need-a-different-coefficient-ring)
+has at most $b\dim F_2$ strict enlargements over $\mathbb Z/2^b$, but
+needs torsion-aware module operations and a different useful-readout
+argument. The already stable flat space $\langle2x\rangle$ over
+$\mathbb Z/4[x]/(x^2-x)$ has only the Boolean solution zero while its
+quotient retains a $\mathbb Z/2$ component. Thus the field flatness
+theorem cannot be transferred merely from the finite chain bound.
+No mixed-coefficient inference algorithm is claimed. An additional exact
+carry-free window description leaves just operand bits and joint quadratic-residue
 interval tests. [CarryWindows](../formalization/Wimmelbilder/CarryWindows.lean)
 checks its finite recurrence and endpoint identities. The new
 [exact window counter](carry-window-counter.md) uses Boolean restriction
@@ -384,7 +421,7 @@ The coefficient-feedback experiment completed sixteen trajectories of three read
 - Alternatively, prove that an inverse-polynomial fraction of initial joint states admit separating control words with inverse-polynomial `B^(-d)`. Together with the checked control theorem, this would give an explicit success bound.
 - For sample-dependent sources and feedback, count the actual joint law. A uniform-source estimate cannot be reused after conditioning on a relation extracted from that same source.
 - Separate space savings from arithmetic savings. Shared tables and streamed exponents help only to the extent that the costs of construction, lookup, readout, and coverage are all bounded.
-- Seek a uniform useful-rank or conditional progress theorem beyond the saved 16-trial family. Boundary extension and flatness supply explicit sufficient proof targets; logarithmic projected rank remains weaker. Keep completed queues, capped partial output, semantic certificates and early readout distinct. The stronger eligible-cubic rule remains an unimplemented alternative.
+- Seek a uniform useful-rank or conditional progress theorem beyond the saved 16-trial family. Sound flatness now suffices through exact quotient repair even before stability, but its acquisition remains unproved; logarithmic projected rank or a polynomial cost/success ratio is weaker. Keep completed queues, capped partial output, semantic certificates and early readout distinct. The stronger eligible-cubic rule remains an unimplemented alternative.
 - Construct a polynomial-size, parity-preserving representation for the required one- and two-pin arithmetic queries, prove a tractable shared-residue elimination law, or prove useful direct projected-factor acquisition. The last alternative needs good rank on an actual publicly sampled length class, not every pin set. Few final solutions alone establish none of these bounds.
 
 No finite collection of failed seeds rules out a probabilistic algorithm.

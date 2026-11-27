@@ -96,6 +96,14 @@ restarting loses previously paid work but not the completed result.
 The original equations, chart map and derivations must remain available
 for verification and reconstruction.
 
+This restart description presumes that all phase input generators have
+entered the retained space. If an affine trigger interrupts initial
+generator loading, the next seed space must also contain every input
+generator not yet inserted. Retain and substitute those generators along
+with all acquired low rows. Discarding them could change the original
+problem; the invariant \(S\subseteq T(R)\) alone does not prove that an
+unfinished input list has already entered \(R\).
+
 This also places raw common quadratic affine-case consequences followed
 by global affine elimination inside the same completed saturation. It
 does not prove equivalence with arbitrary branch-local iterated inference;

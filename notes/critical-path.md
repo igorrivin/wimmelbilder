@@ -12,6 +12,9 @@ flowchart LR
     Q --> S["Least L-stable space: polynomial inference"]
     S --> U["OPEN: useful projected rank with sufficient probability"]
     U --> F["Enumerate projected candidates; verify divisor"]
+    Q --> T["Alternative OPEN target: acquire a sound flat space"]
+    T --> C["Exact quotient repair and solution readout"]
+    C --> F
     N --> A["Alternative: acquire an exact arithmetic DAG"]
     A --> R["Two forward/reverse evaluations and readout"]
     R --> F
@@ -22,8 +25,13 @@ reached on arithmetic inputs, or its useful probability under a public
 presentation law. The active-column representation, monitored readout and
 [affine compression](affine-worklist-compression.md) preserve the stated
 completed-space semantics; they do not supply this law. The
-[boundary-dual and flatness criteria](boundary-moments-and-flatness.md)
-isolate stronger sufficient hypotheses that can now be attacked directly.
+[boundary-dual criterion](boundary-moments-and-flatness.md) isolates a
+stronger sufficient hypothesis. The new
+[flat-quotient completion](flat-quotient-completion.md) removes stability
+from the other sufficient premise: any sound flat space containing the
+original equations can be completed and read out in polynomial work.
+Acquiring flatness remains open and is stronger than the primary target
+of logarithmic projected rank or a polynomial trial cost/success ratio.
 
 For the alternative contraction route, public acquisition with a sufficient
 cost law remains unresolved. Graph indices, intermediate tables and full
@@ -34,7 +42,7 @@ acquiring a useful exact aggregate is still a separate construction.
 | Alternative route | Acquired result | Missing quantitative statement |
 |---|---|---|
 | Arithmetic DAG / semantic aggregation | Exact residue compiler and linear coefficient-cost reverse readout | Polynomial expected total acquisition and evaluation, or a polynomial useful-trial ratio |
-| Projected divisor candidates | Sound affine images, sparse relation catalogs, retained internal equations and exact candidate checks | Useful low projected rank, or uniform completed-update progress at its conditional cost on a factor-containing class |
+| Projected divisor candidates | Sound affine images, retained internal equations, exact candidate checks and completion of a supplied flat space | Useful low projected rank, sufficient flatness acquisition, or uniform completed-update progress at its conditional cost on a factor-containing class |
 | Verified positive relations | Selection-safe completion and independent halving readout | A public relation source with sufficient accepted mass at its actual cost |
 
 For fresh direct-factor trials the common sufficient target is
@@ -979,13 +987,43 @@ the learned quadratic space to the affine factor boundary. Exact recovery
 would say that these restrictions are spanned by genuine evaluation
 functionals. A public spurious boundary candidate can be extended to a
 checkable extra functional when this exactness fails; that failure does
-not exclude rank $O(\log n)$ or polynomial usefulness. A stronger sufficient
-flatness test equates affine and quadratic quotient dimensions. Under
-soundness and $L$-stability, its coordinate multiplication operators are
-commuting idempotents with cyclic vector $1$, and their characters are
-exactly the original solutions. These are ordinary conditional algebraic
-proofs, not a general theorem that multiplication reaches the tests.
-The weaker projected-rank or cost/success target remains primary.
+not exclude rank $O(\log n)$ or polynomial usefulness. The weaker
+projected-rank or cost/success target remains primary.
+
+### Flatness now suffices before stability
+
+The stronger public flatness test equates
+$\dim(F_2/R)$ and $\dim(F_1/(R\cap F_1))$. The new
+[completion theorem and prototype](flat-quotient-completion.md) start from
+any such $R$, without assuming $L$-stability. Choose affine representatives
+of the quotient and form coordinate multiplication operators. Close the
+span of their affine-alias, idempotence and commutator defects under those
+operators. The quotient has dimension at most $V+1$, so this queues at
+most $V+1$ independent vectors. Lifting the resulting space acquires
+exactly the remaining least $L$-saturation.
+
+After input-basis acquisition, the conservative coefficient-bit bound is
+$\widetilde O(V^6)$, compared with the general worklist's
+$\widetilde O(V^9)$. Inputs, normal forms, operators, certificates and
+output remain charged. The final flat stable quotient has commuting
+idempotent operators with cyclic vector $1$; its characters are exactly
+the genuine solutions. This gives polynomial solution readout when $R$
+contains the original equations and is sound on their solutions. The
+current prototype returns the completed row space; general eigenspace
+readout is a proved construction, not an implemented backend.
+
+All 4,405 bounded controls match an independent repeated-$L$ calculation
+and literal solution counts. Of these, 4,262 need nonzero repair and 189
+use a section that does not fix the literal unit. An essential-alias
+example already has commuting idempotent operators, yet still needs the
+alias correction; checking only those operator laws would be unsound.
+[FlatQuotientDescent](../formalization/Wimmelbilder/FlatQuotientDescent.lean)
+checks the supplied operator-descent implications, while the construction,
+leastness and costs are ordinary proofs. The arithmetic worklists do not
+yet call this prototype, and these controls prove no arithmetic flatness
+frequency. The new acquisition target is sound flatness, not sound
+flatness plus prior saturation; logarithmic factor-projection rank remains
+the weaker sufficient target.
 
 ### Smaller exact column descriptions are available
 
@@ -1002,6 +1040,16 @@ Its arithmetic equations use $M=2^{\lceil\log_2\min(\alpha,\beta)\rceil+1}$,
 not modulus two. Count parity is still the target, but reducing these
 arithmetic coefficients modulo two loses the outgoing carries. Moreover,
 small sparse quadratic descriptions do not imply small indicator tensors.
+The [coefficient-ring assessment](affine-refresh-formalization.md#3-the-compact-carry-equations-need-a-different-coefficient-ring)
+gives a sound alternative module step over $\mathbb Z/2^b$: its strict
+low-space chain has length at most $b\dim F_2$. This alone supplies neither
+a torsion-aware implementation nor the field readout theorem. For example,
+$R=\langle2x\rangle$ in $\mathbb Z/4[x]/(x^2-x)$ is stable and flat,
+with only the Boolean solution $x=0$, but its quotient is
+$\mathbb Z/4\oplus\mathbb Z/2$. A nonzero torsion component survives
+where the equation evaluates to two. Thus the smaller carry description
+is a separate representation project, not a direct input to the field
+flat-repair backend.
 An exact ordinary elimination removes all carries using short quadratic
 residue windows and interval tests, leaving just the operand bits.
 The [window counter](carry-window-counter.md) now implements exact Boolean
@@ -1094,8 +1142,11 @@ all of them.
    successes and six caps; no actual family queue exhausted. Keep these
    statuses, semantic certificates and completed-space statements separate.
    The boundary-moment extension and flatness tests isolate concrete
-   sufficient structural premises, but logarithmic projected rank is the
-   weaker needed target. The stronger eligible-cubic rule is still an
+   sufficient structural premises. Flatness no longer needs prior
+   saturation: exact quotient repair is proved and its bounded prototype
+   is checked. The open question is how often public arithmetic inference
+   acquires flatness, or the weaker logarithmic projected rank, at its
+   actual cost. The stronger eligible-cubic rule is still an
    unimplemented alternative, supported only by a generic strict example.
    A polynomial stopping bound for the present algorithm is proved; a
    general useful-rank bound is not. Reseeding the same deterministic

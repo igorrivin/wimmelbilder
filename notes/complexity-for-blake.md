@@ -23,6 +23,7 @@ discussion.
 | A length-$d$ successful control path gives probability at least $B^{-d}$ | Checked conditional finite-control theorem | General short-path reachability or a large good-start set |
 | Fixed large recipes have very small success probability on two inputs | Exact order-size bounds, plus actual runs | A lower bound against other algorithms or sources |
 | Affine-parity local tables admit exact modulo-four contraction | A public Gaussian evaluator, checked expansion and affine-fiber parity | A polynomial-size rewriting of the multiplication-prefix count into this class |
+| A supplied flat quadratic space admits exact completion | A quotient-operator construction with $\widetilde O(V^6)$ coefficient-bit cost after input-basis acquisition | A theorem that public arithmetic inference acquires flatness at sufficient frequency |
 
 The current counting route has sharper intermediate bounds. Parity with
 at most two unary pins suffices for the promised two-solution network.
@@ -99,6 +100,39 @@ This proves quadratic stability without claiming queue exhaustion.
 The missing theorem still concerns useful factor images on arbitrary
 inputs or suitably sampled public presentations. Polynomial termination
 and these finite certificates do not establish that acquisition law.
+
+There is a new conditional improvement to that structural target.
+[Flat-quotient completion](flat-quotient-completion.md) only requires a
+sound quadratic space $R$ containing the original equations with equal
+affine and quadratic quotient dimensions. It need not already be stable.
+On its quotient of dimension at most $V+1$, close the affine-alias,
+idempotence and commutator defects under coordinate multiplication. Lifting
+that space produces exactly the least $L$-saturation. Its conservative
+coefficient-bit cost is $\widetilde O(V^6)$ after input-basis acquisition,
+rather than the general worklist's $\widetilde O(V^9)$ bound. Source
+construction, basis acquisition, certificates and output remain charged.
+
+The final commuting-idempotent representation gives the exact genuine
+solution set in polynomial linear algebra. The bounded prototype returns
+the completed row space and passes 4,405 comparisons with independent
+saturation and literal solution counts; it is not used by the arithmetic
+worklists, and general eigenspace readout is not implemented there.
+Lean checks the abstract operator-descent implications; the full
+construction and complexity theorem are ordinary proofs. In particular,
+alias defects are essential even if the initial operators already commute
+and are idempotent. This removes prior stability from the sufficient
+acquisition premise, but proves no uniform arithmetic flatness law.
+Logarithmic first-factor projection rank, or polynomial expected
+cost divided by checked-factor success, remains a weaker sufficient target.
+
+The smaller carry-column presentation uses coefficients modulo $2^b$ and
+cannot simply enter this field backend. Its possible module closure has
+at most $b\dim F_2$ strict enlargements, but torsion changes the readout:
+$\langle2x\rangle$ over $\mathbb Z/4[x]/(x^2-x)$ is stable and flat,
+has only the Boolean solution zero, and retains a nonzero torsion quotient
+component. The [coefficient-ring assessment](affine-refresh-formalization.md)
+therefore treats that route as a separate construction with additional
+proof obligations, not another already acquired completion algorithm.
 
 ## 1. The source-to-annihilator bridge is conditional but concrete
 

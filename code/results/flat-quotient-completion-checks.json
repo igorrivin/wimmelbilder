@@ -1,0 +1,814 @@
+{
+  "controls": {
+    "alias_necessity_witness": {
+      "added_affines": [
+        8
+      ],
+      "affine_rank": 2,
+      "defect_vectors": 18,
+      "final_quotient_dimension": 1,
+      "final_rank": 6,
+      "flatness_defect": 0,
+      "free_columns": [
+        0,
+        3
+      ],
+      "initial_rank": 5,
+      "invariant_certificates": [
+        {
+          "origin": {
+            "affine_row": 0,
+            "kind": "alias",
+            "variable": 0
+          },
+          "original": 2,
+          "prior_row_mask": 0,
+          "row": 2
+        }
+      ],
+      "invariant_queue_processed": 1,
+      "invariant_rank": 1,
+      "nonzero_defect_vectors": 2,
+      "operators": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "polynomials": [
+        [
+          6
+        ],
+        [
+          5
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "quotient_dimension": 2,
+      "section": [
+        1,
+        8
+      ],
+      "shifted_unit": false,
+      "status": "completed",
+      "variables": 3
+    },
+    "all_passed": true,
+    "cases": 4405,
+    "cases_requiring_repair": 4262,
+    "categories": {
+      "all_v2_affine_spaces_and_quadratic_tables": 256,
+      "all_v3_affine_quadratic_tables": 4096,
+      "fixed_generated_v4_v5_v6": 48,
+      "necessary_alias_defect": 1,
+      "zero_and_one_variable": 4
+    },
+    "comparison_digest": "0e6a22a225f05e650444072533a9255efd1b3ac538f868229c166ec21200b263",
+    "empty_solution_cases": 1549,
+    "examples": [
+      {
+        "actual": {
+          "added_affines": [
+            3,
+            5
+          ],
+          "affine_rank": 0,
+          "defect_vectors": 9,
+          "final_quotient_dimension": 1,
+          "final_rank": 3,
+          "flatness_defect": 0,
+          "free_columns": [
+            0,
+            1,
+            2
+          ],
+          "initial_rank": 1,
+          "invariant_certificates": [
+            {
+              "origin": {
+                "column": 2,
+                "kind": "idempotence",
+                "variable": 0
+              },
+              "original": 3,
+              "prior_row_mask": 0,
+              "row": 3
+            },
+            {
+              "origin": {
+                "column": 1,
+                "kind": "idempotence",
+                "variable": 1
+              },
+              "original": 5,
+              "prior_row_mask": 0,
+              "row": 5
+            }
+          ],
+          "invariant_queue_processed": 2,
+          "invariant_rank": 2,
+          "nonzero_defect_vectors": 4,
+          "operators": [
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              4,
+              1,
+              4
+            ]
+          ],
+          "polynomials": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "quotient_dimension": 3,
+          "section": [
+            1,
+            2,
+            4
+          ],
+          "shifted_unit": false,
+          "status": "completed",
+          "variables": 2
+        },
+        "input": [
+          [
+            0,
+            3
+          ]
+        ],
+        "label": "all_v2_affine_spaces_and_quadratic_tables",
+        "literal_points": [
+          3
+        ],
+        "section_seed": null
+      },
+      {
+        "actual": {
+          "added_affines": [
+            3,
+            5
+          ],
+          "affine_rank": 0,
+          "defect_vectors": 9,
+          "final_quotient_dimension": 1,
+          "final_rank": 3,
+          "flatness_defect": 0,
+          "free_columns": [
+            0,
+            1,
+            2
+          ],
+          "initial_rank": 1,
+          "invariant_certificates": [
+            {
+              "origin": {
+                "column": 2,
+                "kind": "idempotence",
+                "variable": 0
+              },
+              "original": 3,
+              "prior_row_mask": 0,
+              "row": 3
+            },
+            {
+              "origin": {
+                "column": 1,
+                "kind": "idempotence",
+                "variable": 1
+              },
+              "original": 5,
+              "prior_row_mask": 0,
+              "row": 5
+            }
+          ],
+          "invariant_queue_processed": 2,
+          "invariant_rank": 2,
+          "nonzero_defect_vectors": 4,
+          "operators": [
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              4,
+              1,
+              4
+            ]
+          ],
+          "polynomials": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "quotient_dimension": 3,
+          "section": [
+            1,
+            2,
+            4
+          ],
+          "shifted_unit": false,
+          "status": "completed",
+          "variables": 2
+        },
+        "input": [
+          [
+            0,
+            3
+          ]
+        ],
+        "label": "all_v2_affine_spaces_and_quadratic_tables",
+        "literal_points": [
+          3
+        ],
+        "section_seed": 17
+      },
+      {
+        "actual": {
+          "added_affines": [
+            3,
+            4
+          ],
+          "affine_rank": 0,
+          "defect_vectors": 9,
+          "final_quotient_dimension": 1,
+          "final_rank": 3,
+          "flatness_defect": 0,
+          "free_columns": [
+            0,
+            1,
+            2
+          ],
+          "initial_rank": 1,
+          "invariant_certificates": [
+            {
+              "origin": {
+                "column": 2,
+                "kind": "idempotence",
+                "variable": 0
+              },
+              "original": 3,
+              "prior_row_mask": 0,
+              "row": 3
+            },
+            {
+              "origin": {
+                "column": 1,
+                "kind": "idempotence",
+                "variable": 1
+              },
+              "original": 4,
+              "prior_row_mask": 0,
+              "row": 4
+            }
+          ],
+          "invariant_queue_processed": 2,
+          "invariant_rank": 2,
+          "nonzero_defect_vectors": 4,
+          "operators": [
+            [
+              2,
+              2,
+              3
+            ],
+            [
+              4,
+              3,
+              4
+            ]
+          ],
+          "polynomials": [
+            [
+              3
+            ],
+            [
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "quotient_dimension": 3,
+          "section": [
+            1,
+            2,
+            4
+          ],
+          "shifted_unit": false,
+          "status": "completed",
+          "variables": 2
+        },
+        "input": [
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        "label": "all_v2_affine_spaces_and_quadratic_tables",
+        "literal_points": [
+          1
+        ],
+        "section_seed": null
+      },
+      {
+        "actual": {
+          "added_affines": [
+            3,
+            4
+          ],
+          "affine_rank": 0,
+          "defect_vectors": 9,
+          "final_quotient_dimension": 1,
+          "final_rank": 3,
+          "flatness_defect": 0,
+          "free_columns": [
+            0,
+            1,
+            2
+          ],
+          "initial_rank": 1,
+          "invariant_certificates": [
+            {
+              "origin": {
+                "column": 2,
+                "kind": "idempotence",
+                "variable": 0
+              },
+              "original": 3,
+              "prior_row_mask": 0,
+              "row": 3
+            },
+            {
+              "origin": {
+                "column": 1,
+                "kind": "idempotence",
+                "variable": 1
+              },
+              "original": 4,
+              "prior_row_mask": 0,
+              "row": 4
+            }
+          ],
+          "invariant_queue_processed": 2,
+          "invariant_rank": 2,
+          "nonzero_defect_vectors": 4,
+          "operators": [
+            [
+              2,
+              2,
+              3
+            ],
+            [
+              4,
+              3,
+              4
+            ]
+          ],
+          "polynomials": [
+            [
+              3
+            ],
+            [
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "quotient_dimension": 3,
+          "section": [
+            1,
+            2,
+            4
+          ],
+          "shifted_unit": false,
+          "status": "completed",
+          "variables": 2
+        },
+        "input": [
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        "label": "all_v2_affine_spaces_and_quadratic_tables",
+        "literal_points": [
+          1
+        ],
+        "section_seed": 17
+      },
+      {
+        "actual": {
+          "added_affines": [
+            2,
+            5
+          ],
+          "affine_rank": 0,
+          "defect_vectors": 9,
+          "final_quotient_dimension": 1,
+          "final_rank": 3,
+          "flatness_defect": 0,
+          "free_columns": [
+            0,
+            1,
+            2
+          ],
+          "initial_rank": 1,
+          "invariant_certificates": [
+            {
+              "origin": {
+                "column": 2,
+                "kind": "idempotence",
+                "variable": 0
+              },
+              "original": 2,
+              "prior_row_mask": 0,
+              "row": 2
+            },
+            {
+              "origin": {
+                "column": 1,
+                "kind": "idempotence",
+                "variable": 1
+              },
+              "original": 5,
+              "prior_row_mask": 0,
+              "row": 5
+            }
+          ],
+          "invariant_queue_processed": 2,
+          "invariant_rank": 2,
+          "nonzero_defect_vectors": 4,
+          "operators": [
+            [
+              2,
+              2,
+              5
+            ],
+            [
+              4,
+              5,
+              4
+            ]
+          ],
+          "polynomials": [
+            [
+              3
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "quotient_dimension": 3,
+          "section": [
+            1,
+            2,
+            4
+          ],
+          "shifted_unit": false,
+          "status": "completed",
+          "variables": 2
+        },
+        "input": [
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        "label": "all_v2_affine_spaces_and_quadratic_tables",
+        "literal_points": [
+          2
+        ],
+        "section_seed": null
+      },
+      {
+        "actual": {
+          "added_affines": [
+            2,
+            5
+          ],
+          "affine_rank": 0,
+          "defect_vectors": 9,
+          "final_quotient_dimension": 1,
+          "final_rank": 3,
+          "flatness_defect": 0,
+          "free_columns": [
+            0,
+            1,
+            2
+          ],
+          "initial_rank": 1,
+          "invariant_certificates": [
+            {
+              "origin": {
+                "column": 2,
+                "kind": "idempotence",
+                "variable": 0
+              },
+              "original": 2,
+              "prior_row_mask": 0,
+              "row": 2
+            },
+            {
+              "origin": {
+                "column": 1,
+                "kind": "idempotence",
+                "variable": 1
+              },
+              "original": 5,
+              "prior_row_mask": 0,
+              "row": 5
+            }
+          ],
+          "invariant_queue_processed": 2,
+          "invariant_rank": 2,
+          "nonzero_defect_vectors": 4,
+          "operators": [
+            [
+              2,
+              2,
+              5
+            ],
+            [
+              4,
+              5,
+              4
+            ]
+          ],
+          "polynomials": [
+            [
+              3
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "quotient_dimension": 3,
+          "section": [
+            1,
+            2,
+            4
+          ],
+          "shifted_unit": false,
+          "status": "completed",
+          "variables": 2
+        },
+        "input": [
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        "label": "all_v2_affine_spaces_and_quadratic_tables",
+        "literal_points": [
+          2
+        ],
+        "section_seed": 17
+      },
+      {
+        "actual": {
+          "added_affines": [
+            2,
+            4
+          ],
+          "affine_rank": 0,
+          "defect_vectors": 9,
+          "final_quotient_dimension": 1,
+          "final_rank": 3,
+          "flatness_defect": 0,
+          "free_columns": [
+            0,
+            1,
+            2
+          ],
+          "initial_rank": 1,
+          "invariant_certificates": [
+            {
+              "origin": {
+                "column": 2,
+                "kind": "idempotence",
+                "variable": 0
+              },
+              "original": 2,
+              "prior_row_mask": 0,
+              "row": 2
+            },
+            {
+              "origin": {
+                "column": 1,
+                "kind": "idempotence",
+                "variable": 1
+              },
+              "original": 4,
+              "prior_row_mask": 0,
+              "row": 4
+            }
+          ],
+          "invariant_queue_processed": 2,
+          "invariant_rank": 2,
+          "nonzero_defect_vectors": 4,
+          "operators": [
+            [
+              2,
+              2,
+              6
+            ],
+            [
+              4,
+              6,
+              4
+            ]
+          ],
+          "polynomials": [
+            [
+              3
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "quotient_dimension": 3,
+          "section": [
+            1,
+            2,
+            4
+          ],
+          "shifted_unit": false,
+          "status": "completed",
+          "variables": 2
+        },
+        "input": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "label": "all_v2_affine_spaces_and_quadratic_tables",
+        "literal_points": [
+          0
+        ],
+        "section_seed": null
+      },
+      {
+        "actual": {
+          "added_affines": [
+            2,
+            4
+          ],
+          "affine_rank": 0,
+          "defect_vectors": 9,
+          "final_quotient_dimension": 1,
+          "final_rank": 3,
+          "flatness_defect": 0,
+          "free_columns": [
+            0,
+            1,
+            2
+          ],
+          "initial_rank": 1,
+          "invariant_certificates": [
+            {
+              "origin": {
+                "column": 2,
+                "kind": "idempotence",
+                "variable": 0
+              },
+              "original": 2,
+              "prior_row_mask": 0,
+              "row": 2
+            },
+            {
+              "origin": {
+                "column": 1,
+                "kind": "idempotence",
+                "variable": 1
+              },
+              "original": 4,
+              "prior_row_mask": 0,
+              "row": 4
+            }
+          ],
+          "invariant_queue_processed": 2,
+          "invariant_rank": 2,
+          "nonzero_defect_vectors": 4,
+          "operators": [
+            [
+              2,
+              2,
+              6
+            ],
+            [
+              4,
+              6,
+              4
+            ]
+          ],
+          "polynomials": [
+            [
+              3
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "quotient_dimension": 3,
+          "section": [
+            1,
+            2,
+            4
+          ],
+          "shifted_unit": false,
+          "status": "completed",
+          "variables": 2
+        },
+        "input": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "label": "all_v2_affine_spaces_and_quadratic_tables",
+        "literal_points": [
+          0
+        ],
+        "section_seed": 17
+      }
+    ],
+    "independent_library_sha256": "e3f89424d6b6e117504b61d6f821d6af8f174127732687ae035d62f394fde7ed",
+    "nonflat_rejection": {
+      "affine_rank": 0,
+      "flatness_defect": 2,
+      "quadratic_rank": 1,
+      "status": "not_flat",
+      "variables": 3
+    },
+    "scope": "Exact bounded comparisons with repeated L and literal points; no arithmetic flatness acquisition theorem.",
+    "section_unit_not_literal_one": 189
+  },
+  "schema": "flat-quotient-completion-v1",
+  "source_sha256": "fabf3576c8f7b6f19ac3a6e2029bada2cc7e884faf82a057be9adf9a19df6611"
+}

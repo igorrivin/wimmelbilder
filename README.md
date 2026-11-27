@@ -59,6 +59,8 @@ The current results are **conditional reductions, tractable contraction classes 
 - [Independent replay of that family](notes/early-quadratic-family-audit.md)
 - [Affine elimination and geometric refresh costs](notes/affine-worklist-compression.md)
 - [Boundary moments and a sufficient flatness theorem](notes/boundary-moments-and-flatness.md)
+- [Exact completion of a flat space before stability](notes/flat-quotient-completion.md)
+- [Least-space transport and the coefficient-ring distinction](notes/affine-refresh-formalization.md)
 - [Complexity results to discuss with Blake](notes/complexity-for-blake.md)
 - [Selection-safe relation completion](notes/sprint-relations.md) and [accepted-relation batches](notes/sprint-sources.md)
 - [Working manuscript](manuscript/conditional-annihilators-and-feedback.md)

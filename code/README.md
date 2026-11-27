@@ -482,3 +482,23 @@ verification scope. The [early-readout proof](../notes/early-quadratic-readout.m
 compares one continued trajectory and does not claim dominance between
 different capped runs. Geometric affine refreshes and the flatness solver
 in the new mathematical notes are not implemented by this program.
+
+## Flat-quotient completion
+
+[flat_quotient_completion.py](flat_quotient_completion.py) accepts an
+already flat quadratic Boolean space, constructs coordinate operators on
+its affine quotient, and closes their alias, idempotence and commutator
+defects. It returns exactly the least quadratic fixed point, as proved
+in [the completion note](../notes/flat-quotient-completion.md). This
+bounded prototype is separate from the arithmetic worklists; it does not
+acquire flatness or implement the general joint-eigenspace readout.
+
+The [controls](results/flat-quotient-completion-checks.json) contain 4,405
+comparisons with independent repeated saturation and literal Boolean
+solution counts, including noncanonical affine sections, empty systems,
+zero-variable cases and a nonempty example requiring alias defects.
+Nonflat input is explicitly rejected.
+
+```sh
+python3 code/flat_quotient_completion.py --output code/results/flat-quotient-completion-replay.local.json
+```

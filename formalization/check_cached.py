@@ -67,6 +67,8 @@ MODULES = (
     'CubicDegreeDrop',
     'EarlyQuadraticReadout',
     'FilteredProjection',
+    'AffineRefresh',
+    'FlatQuotientDescent',
 )
 
 

@@ -238,7 +238,17 @@ map/intersection equality when the filtered projection kernel is
 available, and the resulting transport of a stable space. The Boolean
 affine-ideal identification, geometric refresh cost, boundary-dual
 extension and flatness theorem in the notes remain ordinary proofs.
-The library now has 56 theorem-bearing modules
+[AffineRefresh](Wimmelbilder/AffineRefresh.lean) checks low-preimage
+stability and recovery, transport of the least stable space, and a finite
+integer geometric-shrink bound. Its filtered-kernel and operator
+compatibility hypotheses remain explicit.
+[FlatQuotientDescent](Wimmelbilder/FlatQuotientDescent.lean) checks that
+an intertwined surjective projection killing the idempotence and
+commutator defects gives the corresponding descended identities. It also
+checks invariance of the projection kernel. The exact Boolean flat-space
+completion algorithm and its complexity are ordinary proofs in
+[the completion note](../notes/flat-quotient-completion.md).
+The library now has 58 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -258,7 +268,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 56 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 58 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

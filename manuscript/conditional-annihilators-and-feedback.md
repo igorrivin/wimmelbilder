@@ -2630,6 +2630,9 @@ quadratic space as $R_0$. Its saturation is unchanged. This retention
 condition permits dropping the old cubic workspace and restarting after
 substitution without changing the completed quadratic result. It does
 not equate global refreshes with arbitrary branch-local iterated rules.
+If a refresh interrupts initial generator loading, every input generator
+not yet inserted must also be retained and substituted. The acquired
+low space alone need not yet contain the entire supplied system.
 
 A refresh schedule can avoid a full restart after each single variable
 elimination. Refresh only when $V_{i+1}\le V_i/2$, handling dimensions
@@ -2716,3 +2719,113 @@ and logarithmic boundary rank are successively weaker sufficient targets.
 Neither a two-solution promise nor circuit acyclicity has been shown to
 force any of them for the multiplication family. A uniform arithmetic
 rank or useful-probability theorem remains the missing step.
+
+## 46. Exact completion of a flat space without prior stability
+
+The stability premise in Section 45 need not be acquired before applying
+flatness. Let $R\subseteq F_2$ satisfy
+$$
+ \dim(F_2/R)=\dim(F_1/(R\cap F_1))=d\le V+1,
+$$
+without assuming $L(R)=R$. Put $A=R\cap F_1$, let
+$\nu:F_2\to U=F_2/R$ be the quotient, and choose an affine linear
+section $s:U\to F_1$ with $\nu s=I$. Define
+$$
+                          T_i u=\nu(x_i s(u)).
+$$
+Let $W_0$ span the alias defects $\nu(x_i a)$ for $a\in A$, the images
+of $T_i^2-T_i$, and the images of $T_iT_j-T_jT_i$. Let $W$ be the least
+subspace containing $W_0$ and invariant under every $T_i$. Bases of $A$
+and $U$ suffice to generate the defects. An invariant-space worklist
+queues at most $d$ independent vectors.
+
+Write $R_\infty$ for the least $L$-stable enlargement of $R$. Every
+initial defect lies in $\nu(L(R))$. For idempotence and commutation,
+take $f=s(u)$, $a_i=s(T_i u)$ and $r_i=x_if-a_i\in R$. The identities
+$$
+ x_i a_i-a_i=r_i-x_i r_i,\qquad
+ x_i a_j-x_j a_i=x_jr_i-x_ir_j
+$$
+have quadratic left sides and right sides in $T(R)$. Their normal forms
+are the required defects. Moreover $\nu(R_\infty)$ is $T_i$-invariant:
+if $r\in R_\infty$, then $s\nu(r)$ differs from $r$ by a member of
+$R$, and is affine. Its variable multiples remain quadratic and belong
+to $R_\infty$. Therefore $W\subseteq\nu(R_\infty)$.
+
+Conversely, quotient by $W$. The descended operators on $Q=U/W$ commute
+and are idempotent. For affine $f$, the difference $s\nu(f)-f\in A$
+is removed by the alias defects, giving
+$$
+ \overline T_i\pi\nu(f)=\pi\nu(x_i f),
+$$
+where $\pi:U\to Q$. For $e=\pi\nu(1)$ this implies
+$$
+                         f(\overline T)e=\pi\nu(f)
+                         \quad(f\in F_2).
+$$
+This holds even if $s\nu(1)\ne1$. Commuting idempotence extends the
+left side to the whole Boolean ring, with a multiplication-invariant
+kernel. Its low kernel $R^*=\nu^{-1}(W)=R+s(W)$ is therefore
+$L$-stable. The two inclusions from leastness and defect containment give
+$$
+                          \boxed{R+s(W)=R_\infty}.
+$$
+
+The alias defects are essential. In three variables,
+$R=\operatorname{span}\{x,y,xy+z,xz,yz\}$ is flat with quotient basis
+$1,z$. Its natural operators already satisfy $T_x=T_y=0$ and
+$T_z(1)=T_z(z)=z$, hence commute and are idempotent. Nevertheless the
+alias defect $\nu(yx)=\nu(z)$ must be removed to recover the sole
+genuine solution. Operator identities alone would retain an extra
+quotient dimension.
+
+After input-basis acquisition, dense quadratic normal forms cost
+$O(C_2^3)=O(V^6)$ coefficient-bit work. Constructing and eliminating all
+commutator images costs $O(V^2d^3)$, and invariant closure costs
+$O(Vd^3)$. The final row basis fits the same $O(V^6)$ bound; explicit
+index handling adds logarithmic factors. Input reading, sections,
+operator construction, certificates and output remain charged. This
+gives a conservative $\widetilde O(V^6)$ completion bound once flatness
+is supplied.
+
+The final space is both flat and stable, so Section 45 identifies its
+quotient dimension with the number of genuine solutions. If the supplied
+$R$ contains the original equations and is sound on their solutions,
+polynomial joint-eigenspace readout and verification recover those
+solutions. Thus acquiring any such flat space is sufficient; prior
+worklist stability is unnecessary. No uniform arithmetic flatness or
+useful-rank theorem follows from this conditional completion.
+
+[FlatQuotientDescent](../formalization/Wimmelbilder/FlatQuotientDescent.lean)
+checks the abstract descent of idempotence and commutation through a
+surjective intertwined projection, and invariance of its kernel. The
+Boolean section construction, exact leastness identity and cost above
+are ordinary proofs. [AffineRefresh](../formalization/Wimmelbilder/AffineRefresh.lean)
+separately strengthens Section 44 by checking least-space transport and
+low-preimage recovery under explicit filtered-kernel hypotheses.
+
+## 47. Why the smaller carry presentation needs torsion-aware inference
+
+The compact carry equations use $O(n\log n)$ Boolean variables, but
+their coefficients lie in $A=\mathbb Z/2^b\mathbb Z$ with
+$b=O(\log n)$. Reducing coefficients modulo two can erase arithmetic
+constraints. Over $A$, the degree-two Boolean piece has cardinality
+$2^{bC_2}$, so a strictly increasing chain of submodules has at most
+$bC_2$ steps. This bounds strict growth; it does not provide the field
+elimination or candidate readout used above. Nonunit pivots and their
+annihilator multiples require exact module operations.
+
+There is also a specific failure of the field flatness interpretation.
+In $A[x]/(x^2-x)$ for $A=\mathbb Z/4\mathbb Z$, let $R=\langle2x\rangle$.
+Here $F_1=F_2$ and $x(2x)=2x$, so the affine-to-quadratic quotient is
+flat and $R$ is stable. The only Boolean solution is $x=0$, whereas
+$$
+                  F_2/R\simeq\mathbb Z/4\times\mathbb Z/2.
+$$
+The second evaluation component survives as torsion, although the
+equation evaluates to two at $x=1$. A nonzero joint component therefore
+need not imply that the original equations have scalar value zero.
+Faithfulness or another suitable readout condition is an additional
+premise. This example concerns this inference rule over this coefficient
+ring; it does not exclude stronger valuation-aware reasoning or other
+arithmetic representations.

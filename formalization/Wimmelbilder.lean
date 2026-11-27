@@ -54,3 +54,5 @@ import Wimmelbilder.SemanticFixedPoint
 import Wimmelbilder.CubicDegreeDrop
 import Wimmelbilder.EarlyQuadraticReadout
 import Wimmelbilder.FilteredProjection
+import Wimmelbilder.AffineRefresh
+import Wimmelbilder.FlatQuotientDescent
