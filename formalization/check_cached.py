@@ -65,6 +65,8 @@ MODULES = (
     'WorklistGenerators',
     'SemanticFixedPoint',
     'CubicDegreeDrop',
+    'EarlyQuadraticReadout',
+    'FilteredProjection',
 )
 
 
@@ -75,6 +77,8 @@ def main():
                         help='existing Lake package directory with compiled dependencies')
     parser.add_argument('--check-observation', action='store_true',
                         help='also elaborate the optional observation executable, without running it')
+    parser.add_argument('--check-quadratic-family-inputs', action='store_true',
+                        help='also kernel-check the optional finite prime and product certificates')
     parser.add_argument('--dependency-overlay', type=Path, action='append', default=[],
                         help='additional compiled dependency root (repeatable; read only)')
     args = parser.parse_args()
@@ -116,6 +120,11 @@ def main():
     if args.check_observation:
         source = ROOT / 'formalization/observations/LargeStreamChecks.lean'
         subprocess.run([args.lean, '-o', str(target / 'LargeStreamChecks.olean'), str(source)],
+                       cwd=ROOT, env=env, check=True)
+    if args.check_quadratic_family_inputs:
+        source = ROOT / 'formalization/observations/QuadraticFamilyInputs.lean'
+        print('Checking observations/QuadraticFamilyInputs.lean', flush=True)
+        subprocess.run([args.lean, '-o', str(target / 'QuadraticFamilyInputs.olean'), str(source)],
                        cwd=ROOT, env=env, check=True)
     print(f'All {len(MODULES)} proof modules and the umbrella module checked.')
     print('No numerical observation was executed; no fresh dependency build was performed.')

@@ -1,0 +1,787 @@
+{
+  "declared_before_inference": true,
+  "primes": {
+    "127": {
+      "last_divisor": 11,
+      "method": "all integer divisors2..floor(sqrt(p))",
+      "p": 127,
+      "remainders": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          6
+        ]
+      ]
+    },
+    "131": {
+      "last_divisor": 11,
+      "method": "all integer divisors2..floor(sqrt(p))",
+      "p": 131,
+      "remainders": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          10
+        ]
+      ]
+    },
+    "137": {
+      "last_divisor": 11,
+      "method": "all integer divisors2..floor(sqrt(p))",
+      "p": 137,
+      "remainders": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          5
+        ]
+      ]
+    },
+    "251": {
+      "last_divisor": 15,
+      "method": "all integer divisors2..floor(sqrt(p))",
+      "p": 251,
+      "remainders": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          11
+        ]
+      ]
+    },
+    "257": {
+      "last_divisor": 16,
+      "method": "all integer divisors2..floor(sqrt(p))",
+      "p": 257,
+      "remainders": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          12,
+          5
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          5
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          16,
+          1
+        ]
+      ]
+    },
+    "263": {
+      "last_divisor": 16,
+      "method": "all integer divisors2..floor(sqrt(p))",
+      "p": 263,
+      "remainders": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          8
+        ],
+        [
+          16,
+          7
+        ]
+      ]
+    },
+    "37": {
+      "last_divisor": 6,
+      "method": "all integer divisors2..floor(sqrt(p))",
+      "p": 37,
+      "remainders": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          1
+        ]
+      ]
+    },
+    "41": {
+      "last_divisor": 6,
+      "method": "all integer divisors2..floor(sqrt(p))",
+      "p": 41,
+      "remainders": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          5
+        ]
+      ]
+    },
+    "509": {
+      "last_divisor": 22,
+      "method": "all integer divisors2..floor(sqrt(p))",
+      "p": 509,
+      "remainders": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          12,
+          5
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          14,
+          5
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          17,
+          16
+        ],
+        [
+          18,
+          5
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          20,
+          9
+        ],
+        [
+          21,
+          5
+        ],
+        [
+          22,
+          3
+        ]
+      ]
+    },
+    "61": {
+      "last_divisor": 7,
+      "method": "all integer divisors2..floor(sqrt(p))",
+      "p": 61,
+      "remainders": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          5
+        ]
+      ]
+    },
+    "67": {
+      "last_divisor": 8,
+      "method": "all integer divisors2..floor(sqrt(p))",
+      "p": 67,
+      "remainders": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          3
+        ]
+      ]
+    },
+    "71": {
+      "last_divisor": 8,
+      "method": "all integer divisors2..floor(sqrt(p))",
+      "p": 71,
+      "remainders": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          7
+        ]
+      ]
+    }
+  },
+  "recipe": "For each factor length6..9: smallest prime p; next prime or largest prime q of that length.",
+  "records": [
+    {
+      "N": 1517,
+      "alpha": 6,
+      "beta": 6,
+      "certification": {
+        "exact_product": 1517,
+        "gap": 4,
+        "gap_bits": 3,
+        "input_bits": 11,
+        "p": 37,
+        "q": 41
+      },
+      "family": "next_prime",
+      "public_trial_fields": [
+        "N",
+        "alpha",
+        "beta",
+        "tree_seed"
+      ],
+      "tree_seeds": [
+        null,
+        0
+      ]
+    },
+    {
+      "N": 2257,
+      "alpha": 6,
+      "beta": 6,
+      "certification": {
+        "exact_product": 2257,
+        "gap": 24,
+        "gap_bits": 5,
+        "input_bits": 12,
+        "p": 37,
+        "q": 61
+      },
+      "family": "largest_same_length_prime",
+      "public_trial_fields": [
+        "N",
+        "alpha",
+        "beta",
+        "tree_seed"
+      ],
+      "tree_seeds": [
+        null,
+        0
+      ]
+    },
+    {
+      "N": 4757,
+      "alpha": 7,
+      "beta": 7,
+      "certification": {
+        "exact_product": 4757,
+        "gap": 4,
+        "gap_bits": 3,
+        "input_bits": 13,
+        "p": 67,
+        "q": 71
+      },
+      "family": "next_prime",
+      "public_trial_fields": [
+        "N",
+        "alpha",
+        "beta",
+        "tree_seed"
+      ],
+      "tree_seeds": [
+        null,
+        0
+      ]
+    },
+    {
+      "N": 8509,
+      "alpha": 7,
+      "beta": 7,
+      "certification": {
+        "exact_product": 8509,
+        "gap": 60,
+        "gap_bits": 6,
+        "input_bits": 14,
+        "p": 67,
+        "q": 127
+      },
+      "family": "largest_same_length_prime",
+      "public_trial_fields": [
+        "N",
+        "alpha",
+        "beta",
+        "tree_seed"
+      ],
+      "tree_seeds": [
+        null,
+        0
+      ]
+    },
+    {
+      "N": 17947,
+      "alpha": 8,
+      "beta": 8,
+      "certification": {
+        "exact_product": 17947,
+        "gap": 6,
+        "gap_bits": 3,
+        "input_bits": 15,
+        "p": 131,
+        "q": 137
+      },
+      "family": "next_prime",
+      "public_trial_fields": [
+        "N",
+        "alpha",
+        "beta",
+        "tree_seed"
+      ],
+      "tree_seeds": [
+        null,
+        0
+      ]
+    },
+    {
+      "N": 32881,
+      "alpha": 8,
+      "beta": 8,
+      "certification": {
+        "exact_product": 32881,
+        "gap": 120,
+        "gap_bits": 7,
+        "input_bits": 16,
+        "p": 131,
+        "q": 251
+      },
+      "family": "largest_same_length_prime",
+      "public_trial_fields": [
+        "N",
+        "alpha",
+        "beta",
+        "tree_seed"
+      ],
+      "tree_seeds": [
+        null,
+        0
+      ]
+    },
+    {
+      "N": 67591,
+      "alpha": 9,
+      "beta": 9,
+      "certification": {
+        "exact_product": 67591,
+        "gap": 6,
+        "gap_bits": 3,
+        "input_bits": 17,
+        "p": 257,
+        "q": 263
+      },
+      "family": "next_prime",
+      "public_trial_fields": [
+        "N",
+        "alpha",
+        "beta",
+        "tree_seed"
+      ],
+      "tree_seeds": [
+        null,
+        0
+      ]
+    },
+    {
+      "N": 130813,
+      "alpha": 9,
+      "beta": 9,
+      "certification": {
+        "exact_product": 130813,
+        "gap": 252,
+        "gap_bits": 8,
+        "input_bits": 17,
+        "p": 257,
+        "q": 509
+      },
+      "family": "largest_same_length_prime",
+      "public_trial_fields": [
+        "N",
+        "alpha",
+        "beta",
+        "tree_seed"
+      ],
+      "tree_seeds": [
+        null,
+        0
+      ]
+    }
+  ],
+  "schema": "quadratic-public-family-inputs-v1",
+  "scope": "Construction/certification only. No factors or gaps are passed to inference or readout.",
+  "source_sha256": "3bf93e245e20dd542f2eab5db70e7e73e118b71188e95d9ea4d1f701b0f79409"
+}

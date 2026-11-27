@@ -227,7 +227,18 @@ semantic certificate remains an ordinary proof.
 and coefficient-kernel calculation of a strict example for a stronger
 Boolean multiplication rule. It does not implement that rule or prove
 arithmetic completeness.
-The library now has 54 theorem-bearing modules
+[EarlyQuadraticReadout](Wimmelbilder/EarlyQuadraticReadout.lean) checks
+the active-coordinate low-intersection identity, equality preservation
+under an injective encoding, and preservation of a terminal useful event
+by monitoring every change of the observed state. The last statement
+compares one continued trajectory; it does not equate capped runs with
+different costs or pivot orders.
+[FilteredProjection](Wimmelbilder/FilteredProjection.lean) checks a
+map/intersection equality when the filtered projection kernel is
+available, and the resulting transport of a stable space. The Boolean
+affine-ideal identification, geometric refresh cost, boundary-dual
+extension and flatness theorem in the notes remain ordinary proofs.
+The library now has 56 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -242,6 +253,16 @@ lake exe largeStreamChecks
 ```
 
 The packaging check elaborated this executable but did not run it or build a native binary. With the cache checker, `--check-observation` likewise only elaborates it; there is no `#eval` in the packaged file. The generic stream identity remains a proof, while endpoint comparisons and timings remain numerical observations.
+
+[observations/QuadraticFamilyInputs.lean](observations/QuadraticFamilyInputs.lean)
+is a different optional artifact: kernel-checked finite primality and
+product identities for the declared quadratic family. It uses `decide`,
+not native evaluation, and is not imported by the main library or counted
+among its 56 modules. Add `--check-quadratic-family-inputs` to the cache
+checker command to verify it. The separate
+[fixture builder](../code/build_quadratic_family_inputs.py) records exact
+trial-divisor certificates and the first/next/largest-prime recipe.
+These finite input certificates do not certify the Python inference runs.
 
 ## Remaining mathematical work
 

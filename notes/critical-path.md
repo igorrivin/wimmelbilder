@@ -8,17 +8,28 @@ This note reviews that implication, the exact contributions of the current algeb
 
 ```mermaid
 flowchart LR
-    N["Public input N"] --> A["Acquire exact arithmetic DAG: cost A"]
-    A --> D["DAG with W gates"]
-    D --> R["Two forward/reverse evaluations: O(W+n) coefficient work"]
-    R --> F["Verify a proper divisor"]
+    N["Public N; sample length class and presentation"] --> Q["Direct quadratic circuit; retain full low space"]
+    Q --> S["Least L-stable space: polynomial inference"]
+    S --> U["OPEN: useful projected rank with sufficient probability"]
+    U --> F["Enumerate projected candidates; verify divisor"]
+    N --> A["Alternative: acquire an exact arithmetic DAG"]
+    A --> R["Two forward/reverse evaluations and readout"]
+    R --> F
 ```
 
-The unresolved arrow is public acquisition with a sufficient cost law.
-Graph indices, intermediate tables and full tapes remain charged.
-The next arithmetic target is an exact aggregate of residual completion
-functions: the full two-solution tensor has rank at most two, whereas
-literal carry-window keys can remain exponentially numerous.
+For the current quadratic route, the missing theorem concerns the rank
+reached on arithmetic inputs, or its useful probability under a public
+presentation law. The active-column representation, monitored readout and
+[affine compression](affine-worklist-compression.md) preserve the stated
+completed-space semantics; they do not supply this law. The
+[boundary-dual and flatness criteria](boundary-moments-and-flatness.md)
+isolate stronger sufficient hypotheses that can now be attacked directly.
+
+For the alternative contraction route, public acquisition with a sufficient
+cost law remains unresolved. Graph indices, intermediate tables and full
+tapes are charged. The full two-solution tensor has rank at most two,
+whereas literal carry-window keys can remain exponentially numerous;
+acquiring a useful exact aggregate is still a separate construction.
 
 | Alternative route | Acquired result | Missing quantitative statement |
 |---|---|---|
@@ -929,6 +940,53 @@ implementation plan. It remains unimplemented and is an alternative if
 needed, not the explanation for the current arithmetic gain. The example
 is not a multiplication-family counterexample or a refutation-rate bound.
 
+### Active columns and early readout broaden the checked family
+
+The [early-readout construction](early-quadratic-readout.md) installs all
+low-degree columns first and appends cubic columns only when they occur.
+Zero extension preserves the full-space row operations. With a completed
+queue it gives the same least $L$-fixed point; it may change costs and
+partial output at a cap. The coefficient bound becomes
+$O((I+VC_2)A_{\max}^2)$ for the actual active width, with support discovery,
+indices and provenance charged separately. Early readout runs at baseline
+and after new affine information. On one fixed continued trajectory it
+finds any factor available from the final affine cover no later; extra
+readout work can change a shared-cap outcome, so no capped-distribution
+domination is inferred. [EarlyQuadraticReadout](../formalization/Wimmelbilder/EarlyQuadraticReadout.lean)
+checks the abstract embedding and monitored-event statements.
+
+The [predeclared family results](../code/results/early-quadratic-family-checks.json)
+now contain all 16 trials: eight public input/length-class controls, each
+with canonical and seed-0 direct presentations. Four factor readouts
+already succeed at baseline ($1517,2257$). Six additional readouts succeed
+after new worklist consequences ($4757,8509,17947$). The other six remain
+inconclusive: $32881$ hits XOR or logical-storage caps; $67591$ hits
+logical-storage or active-column caps; $130813$ hits logical-storage caps
+in both presentations. Every outcome and performed cost remains retained.
+These are small declared controls, not a success-frequency estimate for
+general semiprimes.
+
+None of the twelve actual worklists exhausts its queue: six stop on checked
+factors and six at caps. Their successful readouts do not establish final
+saturation, and their caps do not refute useful complete closure. Four
+tiny controls separately compare completed active and full-universe
+spaces. Both early readout and active columns change acquisition cost;
+neither supplies the missing arithmetic rank law.
+
+The [boundary-moment target](boundary-moments-and-flatness.md) gives a
+sharper structural question. Restrict all linear functionals annihilating
+the learned quadratic space to the affine factor boundary. Exact recovery
+would say that these restrictions are spanned by genuine evaluation
+functionals. A public spurious boundary candidate can be extended to a
+checkable extra functional when this exactness fails; that failure does
+not exclude rank $O(\log n)$ or polynomial usefulness. A stronger sufficient
+flatness test equates affine and quadratic quotient dimensions. Under
+soundness and $L$-stability, its coordinate multiplication operators are
+commuting idempotents with cyclic vector $1$, and their characters are
+exactly the original solutions. These are ordinary conditional algebraic
+proofs, not a general theorem that multiplication reaches the tests.
+The weaker projected-rank or cost/success target remains primary.
+
 ### Smaller exact column descriptions are available
 
 The [column compiler](carry-column-system.md) acquires a parsimonious
@@ -1030,12 +1088,14 @@ all of them.
    above allows internal affine progress before projected rank changes.
    Full retained-quadratic $L$ saturation is now implemented, and its
    two declared continuations give checked factors. The next measurable
-   question is whether a broader predeclared public multiplication family
-   reaches a usable projected rank at a uniform polynomial cost or
-   conditional rate. Keep completed queues, caps, semantic certificates
-   and successful partial-row readouts separate. An early-readout schedule
-   can avoid unnecessary tail work but must charge each projection and
-   candidate check. The stronger eligible-cubic rule is still an
+   question is a uniform useful-rank or conditional progress theorem,
+   beyond the now-retained 16-trial public family. Active columns and early
+   readout are implemented, with four baseline successes, six new early
+   successes and six caps; no actual family queue exhausted. Keep these
+   statuses, semantic certificates and completed-space statements separate.
+   The boundary-moment extension and flatness tests isolate concrete
+   sufficient structural premises, but logarithmic projected rank is the
+   weaker needed target. The stronger eligible-cubic rule is still an
    unimplemented alternative, supported only by a generic strict example.
    A polynomial stopping bound for the present algorithm is proved; a
    general useful-rank bound is not. Reseeding the same deterministic

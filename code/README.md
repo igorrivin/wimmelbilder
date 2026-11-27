@@ -434,3 +434,51 @@ gives a conservative fixed-chart bound of `Õ(V^9)` after initial basis
 acquisition. Arithmetic completeness remains open. The
 [stronger cubic rule](../notes/cubic-degree-drop.md) is a separate proved
 construction target and is not implemented by this worklist.
+
+## Fresh public family with active columns and early readout
+
+[early_quadratic_family.py](early_quadratic_family.py) starts from each
+public integer, factor-length class and tree seed, builds a fresh direct
+multiplier and degree-two prefix, then runs a quadratic worklist with
+append-only cubic columns. Each new nonconstant affine pivot triggers the
+same projected readout with a 16-candidate cap. The
+[declared results](results/early-quadratic-family-checks.json) retain all
+sixteen trials: four baseline factors, six new early factors and six
+inconclusive resource exits. None of these arithmetic worklists exhausts
+its queue. All twelve worklist
+[proof files](results/early-quadratic-family-proofs) are bound by digest
+and size in the result file.
+
+[check_early_quadratic_family.py](check_early_quadratic_family.py) imports
+the earlier independent auditor as a primitive library, with its digest
+bound, and imports no producer. The
+[audit](results/early-quadratic-family-audit.json) independently reconstructs
+the direct circuits and prefixes, replays dynamic columns and acyclic
+row certificates, checks the exact readout schedule and verifies candidate
+division and original equations. Four generic completed controls compare
+the low space with full-universe saturation under two cubic orders.
+The 2048/4096-bit controls remain exact size calculations only.
+
+The [fixture builder](build_quadratic_family_inputs.py) records the fixed
+first/next/largest-prime recipe and exact divisor certificates in
+[the fixture](fixtures/quadratic-family-inputs.json). Its factors are
+input certificates and after-result diagnostics, not public algorithm
+arguments. Optional finite Lean prime/product certificates are described
+in [the formalization instructions](../formalization/README.md).
+
+Reproduce into separate local artifacts:
+
+```sh
+python3 code/build_quadratic_family_inputs.py --output code/fixtures/quadratic-family-inputs-replay.local.json
+python3 code/early_quadratic_family.py --output code/results/early-quadratic-family-replay.local.json --proof-directory code/results/early-quadratic-family-proofs.local
+python3 code/check_early_quadratic_family.py --input code/results/early-quadratic-family-replay.local.json --output code/results/early-quadratic-family-audit.local.json
+```
+
+To audit the committed artifacts without recomputing the producer, omit
+`--input` from the last command. The
+[family note](../notes/early-quadratic-family.md) records every cap and
+outcome; the [audit note](../notes/early-quadratic-family-audit.md) states
+verification scope. The [early-readout proof](../notes/early-quadratic-readout.md)
+compares one continued trajectory and does not claim dominance between
+different capped runs. Geometric affine refreshes and the flatness solver
+in the new mathematical notes are not implemented by this program.

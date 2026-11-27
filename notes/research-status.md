@@ -289,6 +289,39 @@ space, changing only these multipliers or queue seeds supplies no new
 complete inference, although capped work can differ. Arithmetic
 completeness remains unproved.
 
+The [active-column and early-readout stage](early-quadratic-readout.md)
+now has all 16 predeclared trials saved. Four baseline readouts succeed
+($1517,2257$, both presentations), and six additional early readouts
+succeed ($4757,8509,17947$, both presentations). Six trials at
+$32881,67591,130813$ retain XOR, logical-storage or column caps. Every
+performed acquisition and readout remains charged. No actual family
+worklist reaches queue exhaustion; success stops the six useful runs
+early, and resource limits stop the other six. Four tiny comparisons
+separately check completed active versus full-universe spaces. These
+records broaden finite evidence, not a uniform success law.
+
+All low columns are present initially; append-only cubic columns embed
+by zero extension into the full polynomial space. Thus completed algebra
+is unchanged, even though active width and capped trajectories differ.
+The new [Lean module](../formalization/Wimmelbilder/EarlyQuadraticReadout.lean)
+checks the low-intersection embedding identity and the monitored-state
+readout implication. Early readout preserves the final successful event
+on the same continued trajectory, with each invocation charged; it does
+not prove domination of a differently budgeted capped algorithm.
+
+The next proof question is arithmetic rather than another equivalent
+matrix ordering. The [boundary/flatness note](boundary-moments-and-flatness.md)
+provides a precise dual boundary-extension target and a stronger public
+flatness condition. Under soundness and saturation, flatness gives
+commuting idempotent coordinate operators with cyclic vector $1$, whose
+joint characters are exactly genuine solutions. The proof includes both
+directions and handles the zero quotient. These are ordinary sufficient
+criteria, not a formalized implementation or a theorem that every
+multiplication input attains them. Exact boundary rank one is stronger
+than needed logarithmic rank or a polynomial conditional cost/success
+ratio. A spurious boundary functional diagnoses only the tested space's
+exactness, not a general complexity obstruction.
+
 A separate [carry-column compiler](carry-column-system.md) now streams
 an exact quadratic representation with $O(n\log n)$ Boolean variables
 and $O(n^2)$ terms. Actual 2048- and 4096-bit streams contain 1,090,516
@@ -351,7 +384,7 @@ The coefficient-feedback experiment completed sixteen trajectories of three read
 - Alternatively, prove that an inverse-polynomial fraction of initial joint states admit separating control words with inverse-polynomial `B^(-d)`. Together with the checked control theorem, this would give an explicit success bound.
 - For sample-dependent sources and feedback, count the actual joint law. A uniform-source estimate cannot be reused after conditioning on a relation extracted from that same source.
 - Separate space savings from arithmetic savings. Shared tables and streamed exponents help only to the extent that the costs of construction, lookup, readout, and coverage are all bounded.
-- Extend the now-implemented retained-quadratic worklist to a broader predeclared public multiplication family, and seek a uniform useful-rank or conditional progress theorem. Keep paid queue completion, capped partial output, semantic stability certificates and early-readout schedules distinct. The stronger eligible-cubic rule remains an unimplemented alternative.
+- Seek a uniform useful-rank or conditional progress theorem beyond the saved 16-trial family. Boundary extension and flatness supply explicit sufficient proof targets; logarithmic projected rank remains weaker. Keep completed queues, capped partial output, semantic certificates and early readout distinct. The stronger eligible-cubic rule remains an unimplemented alternative.
 - Construct a polynomial-size, parity-preserving representation for the required one- and two-pin arithmetic queries, prove a tractable shared-residue elimination law, or prove useful direct projected-factor acquisition. The last alternative needs good rank on an actual publicly sampled length class, not every pin set. Few final solutions alone establish none of these bounds.
 
 No finite collection of failed seeds rules out a probabilistic algorithm.

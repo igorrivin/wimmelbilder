@@ -2536,3 +2536,183 @@ it gives no method for supplying them beforehand. It can finish the
 proof of an acquired state's meaning without proving that arbitrary
 multiplication inputs reach such a state. In particular it supplies no
 general success probability or factorization complexity bound.
+
+## 43. Active cubic columns and monitored projected readout
+
+The full cubic universe need not be allocated before inference. Install
+all $C_2$ low monomials first and append each cubic support when it first
+occurs in a source product. Never renumber columns. Zero extension embeds
+the active coordinates into $F_3$, and all cubic columns remain above the
+low columns. Every new source must discover its actual supports before
+encoding; omitting an unseen term would change the inference.
+
+If $\iota$ denotes this embedding, the local low space is
+$\iota^{-1}(F_2)$. Consequently
+$$
+ \iota(S\cap F_2^{\mathrm{active}})=\iota(S)\cap F_2.
+$$
+[EarlyQuadraticReadout](../formalization/Wimmelbilder/EarlyQuadraticReadout.lean)
+checks the general linear identity and equality preservation under an
+injective encoding. At queue exhaustion the leastness argument of Section
+41 applies in the full universe. Thus active columns and different orders
+within the cubic block give the same completed quadratic fixed point.
+They may change intermediate spaces, work and outcomes under a cap.
+
+For maximum active width $A\le C_3$, elementary elimination has
+coefficient-bit bound
+$$
+ O((I+VC_2)A^2).
+$$
+Support discovery, finite indexing, proof records and output remain
+charged. Setting $A=C_3$ recovers the conservative worst-case bound;
+there is no general small-active-support premise.
+
+The affine cover changes only upon insertion of a new affine pivot.
+Monitor the baseline cover and every new nonconstant affine pivot; a
+constant-one pivot terminates the inconsistent class. At most $V+1$
+projected readouts are required. Every observed state on the continued
+trajectory equals one at an earlier monitored time. Thus any useful final
+readout depending only on that state was available at a monitored time.
+`early_readout_preserves_terminal_event` checks this abstract temporal
+implication. It compares one continued trajectory, not runs with different
+caps or inference choices. Extra readout work must still be paid.
+
+More generally, if the projected factor image has affine rank $r$, exact
+enumeration costs $2^r$ candidate checks. A bound $r\le c\log_2 n$ is
+already sufficient for polynomial readout. Exact recovery of the two
+genuine points is a stronger requirement. For independent complete trials
+on a fixed input, including public length-class selection, acquisition,
+inference and verification, the expected restart cost remains
+$\mu_N/s_N$. A polynomial inference bound supplies only one part of this
+ratio; it does not establish a useful-rank probability.
+
+## 44. Affine elimination and geometric refreshes
+
+Suppose a consistent affine space of known equations $A\subseteq F_1$
+is contained in the acquired quadratic space $R_0$. Write $R_\infty$
+for its least $L$-stable enlargement. An invertible affine coordinate
+change turns a basis of $A$ into coordinates to be set to zero, giving
+a filtered algebra surjection $\rho:\mathcal B\to\mathcal B'$ with
+a filtered section. In particular $\rho(F_d)=F_d'$. The degree-$d$
+kernel piece is
+$$
+ J_d:=\ker\rho\cap F_d=\operatorname{span}(A F_{d-1}).
+$$
+In eliminated coordinates this follows by factoring one eliminated
+variable from each kernel monomial. Stability therefore gives
+$J_2\subseteq R_\infty$ and $J_3\subseteq T(R_\infty)$.
+
+For a linear map and subspaces $S,H\subseteq D$, the hypothesis
+$\ker\rho\cap D\subseteq S$ implies
+$$
+ \rho(S\cap H)=\rho(S)\cap\rho(H).
+$$
+Indeed, representatives $s\in S,h\in H$ of the same projected vector
+differ by an available kernel vector, so $h\in S$. This lifting step
+and its stable-image consequence are checked in
+[FilteredProjection](../formalization/Wimmelbilder/FilteredProjection.lean).
+The polynomial-kernel identification and application here are ordinary
+proofs.
+
+The projected coordinate multiplication operators, together with the
+identity, span the remaining-coordinate operators and identity. Thus
+$\rho(T(R))=T'(\rho(R))$. Applying the lifting identity with
+$S=T(R_\infty)$, $H=F_2$, $D=F_3$ shows that
+$\rho(R_\infty)$ is $L'$-stable. Conversely, the low preimage of an
+$L'$-stable space is $L$-stable. Leastness in both spaces yields
+$$
+ \rho(R_\infty)=\operatorname{sat}_{L'}(\rho(R_0)),\qquad
+ R_\infty=F_2\cap\rho^{-1}
+       \bigl(\operatorname{sat}_{L'}(\rho(R_0))\bigr).
+$$
+If the affine equations were acquired later, use the entire acquired
+quadratic space as $R_0$. Its saturation is unchanged. This retention
+condition permits dropping the old cubic workspace and restarting after
+substitution without changing the completed quadratic result. It does
+not equate global refreshes with arbitrary branch-local iterated rules.
+
+A refresh schedule can avoid a full restart after each single variable
+elimination. Refresh only when $V_{i+1}\le V_i/2$, handling dimensions
+zero and one directly. Then
+$$
+ \sum_i V_i^9\le\frac{512}{511}V_0^9,
+$$
+so closure phases retain a $\widetilde O(V_0^9)$ bound. All acquired
+quadratic substitutions, original-wire chart compositions, derivations
+and readouts remain additional polynomial work. This is an exact
+compression construction, not a useful-rank theorem.
+
+## 45. Boundary functionals and a sufficient flatness theorem
+
+Let $G\subseteq F_2$ be the original equations, with Boolean solution
+set $Z$. Suppose $R\subseteq F_2$ contains $G$, is sound on every point
+of $Z$, and satisfies $L(R)=R$. Let
+$B=\operatorname{span}\{1,f_1,\ldots,f_\alpha\}$ for the observed
+factor-bit affine forms. Linear extension from a subspace of $F_2/R$
+gives
+$$
+ \{\lambda|_B:\lambda\in R^\perp\}=(R\cap B)^\perp.
+$$
+When $Z$ is nonempty, normalized functionals with $\lambda(1)=1$ give
+the acquired affine factor image, of rank
+$$
+ r=\dim B/(B\cap R)-1.
+$$
+Soundness includes all genuine boundary evaluations. Requiring their
+span to be the entire restricted annihilator is an exact boundary
+completeness statement. With two distinct genuine boundaries this forces
+$r=1$. The weaker logarithmic-rank target from Section 43 suffices for
+polynomial candidate enumeration.
+
+There is a stronger sufficient criterion with a direct algebraic proof:
+$$
+ \dim(F_2/R)=\dim(F_1/(R\cap F_1)).                         \tag{*}
+$$
+Set $U=F_1/(R\cap F_1)$. Its natural injection into $F_2/R$ is then an
+isomorphism; write $\nu:F_2\to U$ for the resulting normal-form map.
+Define $T_i\nu(f)=\nu(x_if)$ for affine $f$. This is well-defined because
+stability places $x_i(R\cap F_1)$ inside $R$.
+
+Choose affine representatives $a_i,a_j$ of $\nu(x_if),\nu(x_jf)$ and
+write $r_i=x_if-a_i\in R$, $r_j=x_jf-a_j\in R$. The identities
+$$
+ x_ia_i-a_i=r_i-x_ir_i,\qquad
+ x_ia_j-x_ja_i=x_jr_i-x_ir_j
+$$
+have quadratic left sides and right sides in $T(R)$. Stability therefore
+proves $T_i^2=T_i$ and $T_iT_j=T_jT_i$. For $e=\nu(1)$, the vectors
+$e,T_1e,\ldots,T_Ve$ span $U$, so $e$ is cyclic. Each original quadratic
+$g$ satisfies $g(T)e=\nu(g)=0$; commutation and cyclicity imply $g(T)=0$
+on all of $U$.
+
+The commuting idempotents split $U$ into joint Boolean eigenspaces.
+For $a\in\mathbb F_2^V$, the corresponding projector is
+$$
+ E_a=\prod_{a_i=1}T_i\prod_{a_i=0}(I-T_i).
+$$
+Cyclicity gives $E_af(T)e=f(a)E_ae$, so each nonzero component has
+dimension one. On that component $g(T)=0$ implies $g(a)=0$ for every
+original equation. Conversely, soundness makes evaluation at each
+$a\in Z$ a nonzero functional on $U$, with
+$\epsilon_a(T_i u)=a_i\epsilon_a(u)$. It gives
+$\epsilon_a(E_ae)=1$, so every genuine solution has a nonzero component.
+Consequently
+$$
+                         \dim U=|Z|.
+$$
+If $U=0$, soundness forces $Z$ empty and the same equality holds.
+
+The projector formula proves the correspondence without requiring
+enumeration of all assignments. Successively splitting by the kernels
+of $T_i$ and $T_i-I$ uses polynomial linear algebra: the dimensions of
+nonzero components sum to $\dim U\le V+1$. Normal-form construction and
+verification must also be charged. For a nonempty parsimonious semiprime
+factor class with at most two solutions, condition (*) therefore forces
+an affine chart of dimension at most one.
+
+This section gives ordinary algebraic proofs, not Lean-certified
+completeness of the Boolean worklist. Flatness, exact boundary recovery
+and logarithmic boundary rank are successively weaker sufficient targets.
+Neither a two-solution promise nor circuit acyclicity has been shown to
+force any of them for the multiplication family. A uniform arithmetic
+rank or useful-probability theorem remains the missing step.
