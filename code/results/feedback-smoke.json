@@ -1,0 +1,474 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "N": 35,
+      "r": 2,
+      "s": 3,
+      "c": 1,
+      "status": "factor",
+      "factor": 7,
+      "coefficient_sha256": "949ab9c1f14f2a9c362384603aa44ce2d83032afd02c8d6805a874a752540f6e"
+    },
+    {
+      "N": 35,
+      "r": 2,
+      "s": 3,
+      "c": 2,
+      "status": "factor",
+      "factor": 7,
+      "coefficient_sha256": "09d55ce4ec6ab0087940788aecd4d878791dea180b22ed4d0c11141f98995e85"
+    },
+    {
+      "N": 91,
+      "r": 2,
+      "s": 3,
+      "c": 2,
+      "status": "factor",
+      "factor": 7,
+      "coefficient_sha256": "962ae9c1d15f846fa1b723da4762fce918b66c9c1c956e60598f006dcadbe8f8"
+    },
+    {
+      "N": 101,
+      "r": 2,
+      "s": 3,
+      "c": 2,
+      "status": "no_factor",
+      "factor": null,
+      "coefficient_sha256": "9577fdf7d1e750a6e3727af5ab9affc8ff926c9d13b711f5c4112eedaacab321"
+    },
+    {
+      "N": 49,
+      "r": 2,
+      "s": 3,
+      "c": 2,
+      "status": "factor",
+      "factor": 7,
+      "coefficient_sha256": "2b9be45270c0c1e761614368ed6c15e2494f886a4f0a9947ae898e28e2b17508"
+    },
+    {
+      "N": 77,
+      "r": 3,
+      "s": 4,
+      "c": 2,
+      "status": "factor",
+      "factor": 11,
+      "coefficient_sha256": "38c3f297a0ae1a908def00a8577a52cdab1e091419231c62dd8acef4c9a302c6"
+    },
+    {
+      "N": 143,
+      "r": 3,
+      "s": 4,
+      "c": 2,
+      "status": "factor",
+      "factor": 13,
+      "coefficient_sha256": "ebc73e26229f0925eff18806bbe19911187b837a37d711d67fdda78672827ce6"
+    },
+    {
+      "N": 221,
+      "r": 3,
+      "s": 8,
+      "c": 2,
+      "status": "factor",
+      "factor": 17,
+      "coefficient_sha256": "ca6a4f8ed087da67a1d55029fbf8c6db687aa846eb8dd6990fbad94ab14f3cc9"
+    },
+    {
+      "N": 91,
+      "r": 3,
+      "s": 3,
+      "c": 2,
+      "status": "no_factor",
+      "factor": null,
+      "coefficient_sha256": "869b90fdb34940a1f95a93755c7b4443dc2fac4167ce672f8c2a9d58431a3c79"
+    },
+    {
+      "N": 91,
+      "r": 2,
+      "s": 4,
+      "c": 2,
+      "status": "no_factor",
+      "factor": null,
+      "coefficient_sha256": "e8f63d78c61c63937b67574b227e825988b780a07701540c48a0c95354c3316a"
+    },
+    {
+      "N": 35,
+      "r": 3,
+      "s": 2,
+      "c": 2,
+      "status": "factor",
+      "factor": 7,
+      "coefficient_sha256": "09d55ce4ec6ab0087940788aecd4d878791dea180b22ed4d0c11141f98995e85"
+    }
+  ],
+  "zero_controls": [
+    {
+      "matrix": [
+        [
+          1,
+          4,
+          11
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "result": {
+        "status": "factor",
+        "factor": 3,
+        "witness": {
+          "kind": "minor",
+          "rows": [
+            0,
+            1
+          ],
+          "columns": [
+            0,
+            1
+          ],
+          "value": 12,
+          "gcd": 3,
+          "factor": 3
+        },
+        "coefficient_gcds": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "coefficient_characters": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "coefficient_nonzero_mask": 63,
+        "coefficient_unit_mask": 63,
+        "character_counts": {
+          "-1": 0,
+          "0": 0,
+          "1": 6
+        },
+        "minors": [
+          {
+            "rows": [
+              0,
+              1
+            ],
+            "columns": [
+              0,
+              1
+            ],
+            "value": 12,
+            "gcd": 3
+          },
+          {
+            "rows": [
+              0,
+              1
+            ],
+            "columns": [
+              0,
+              2
+            ],
+            "value": 5,
+            "gcd": 5
+          },
+          {
+            "rows": [
+              0,
+              1
+            ],
+            "columns": [
+              1,
+              2
+            ],
+            "value": 8,
+            "gcd": 1
+          }
+        ],
+        "minor_nonzero_mask": 7,
+        "minor_unit_mask": 4,
+        "gcd_calls": 9,
+        "jacobi_calls": 6,
+        "minor_products": 6,
+        "all_checks_completed": true
+      }
+    },
+    {
+      "matrix": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "result": {
+        "status": "no_factor",
+        "factor": null,
+        "witness": null,
+        "coefficient_gcds": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "coefficient_characters": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "coefficient_nonzero_mask": 63,
+        "coefficient_unit_mask": 63,
+        "character_counts": {
+          "-1": 0,
+          "0": 0,
+          "1": 6
+        },
+        "minors": [
+          {
+            "rows": [
+              0,
+              1
+            ],
+            "columns": [
+              0,
+              1
+            ],
+            "value": 14,
+            "gcd": 1
+          },
+          {
+            "rows": [
+              0,
+              1
+            ],
+            "columns": [
+              0,
+              2
+            ],
+            "value": 14,
+            "gcd": 1
+          },
+          {
+            "rows": [
+              0,
+              1
+            ],
+            "columns": [
+              1,
+              2
+            ],
+            "value": 1,
+            "gcd": 1
+          }
+        ],
+        "minor_nonzero_mask": 7,
+        "minor_unit_mask": 7,
+        "gcd_calls": 9,
+        "jacobi_calls": 6,
+        "minor_products": 6,
+        "all_checks_completed": true
+      }
+    },
+    {
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "result": {
+        "status": "no_factor",
+        "factor": null,
+        "witness": null,
+        "coefficient_gcds": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "coefficient_characters": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "coefficient_nonzero_mask": 63,
+        "coefficient_unit_mask": 63,
+        "character_counts": {
+          "-1": 0,
+          "0": 0,
+          "1": 6
+        },
+        "minors": [
+          {
+            "rows": [
+              0,
+              1
+            ],
+            "columns": [
+              0,
+              1
+            ],
+            "value": 0,
+            "gcd": 15
+          },
+          {
+            "rows": [
+              0,
+              1
+            ],
+            "columns": [
+              0,
+              2
+            ],
+            "value": 0,
+            "gcd": 15
+          },
+          {
+            "rows": [
+              0,
+              1
+            ],
+            "columns": [
+              1,
+              2
+            ],
+            "value": 0,
+            "gcd": 15
+          }
+        ],
+        "minor_nonzero_mask": 0,
+        "minor_unit_mask": 0,
+        "gcd_calls": 9,
+        "jacobi_calls": 6,
+        "minor_products": 6,
+        "all_checks_completed": true
+      }
+    }
+  ],
+  "cap_controls": [
+    {
+      "inputs": {
+        "max_period": 5
+      },
+      "result": {
+        "N": 91,
+        "r": 2,
+        "s": 3,
+        "c": 2,
+        "factor": null,
+        "quotient_powers": 0,
+        "public_arguments_only": true,
+        "raw_seed_gcd": 1,
+        "plan": {
+          "period": 6,
+          "matrix_cells": 6,
+          "minor_count": 3,
+          "full_readout_gcds": 9,
+          "minor_products": 6
+        },
+        "status": "resource_limit",
+        "resource": "max_period"
+      }
+    },
+    {
+      "inputs": {
+        "max_input_bits": 1
+      },
+      "result": {
+        "N": 91,
+        "r": 2,
+        "s": 3,
+        "c": 2,
+        "factor": null,
+        "quotient_powers": 0,
+        "public_arguments_only": true,
+        "status": "resource_limit",
+        "resource": "max_input_bits"
+      }
+    },
+    {
+      "inputs": {
+        "max_minors": 0
+      },
+      "result": {
+        "N": 91,
+        "r": 2,
+        "s": 3,
+        "c": 2,
+        "factor": null,
+        "quotient_powers": 0,
+        "public_arguments_only": true,
+        "raw_seed_gcd": 1,
+        "plan": {
+          "period": 6,
+          "matrix_cells": 6,
+          "minor_count": 3,
+          "full_readout_gcds": 9,
+          "minor_products": 6
+        },
+        "status": "resource_limit",
+        "resource": "max_minors"
+      }
+    },
+    {
+      "inputs": {
+        "max_native_powers": 0
+      },
+      "result": {
+        "N": 91,
+        "r": 2,
+        "s": 3,
+        "c": 2,
+        "factor": null,
+        "quotient_powers": 0,
+        "public_arguments_only": true,
+        "raw_seed_gcd": 1,
+        "plan": {
+          "period": 6,
+          "matrix_cells": 6,
+          "minor_count": 3,
+          "full_readout_gcds": 9,
+          "minor_products": 6
+        },
+        "status": "resource_limit",
+        "resource": "max_native_powers"
+      }
+    }
+  ],
+  "independent_comparisons": [
+    "native power",
+    "plain-list binary power",
+    "literal binomial sum"
+  ],
+  "raw_factor_and_horizon_and_pool_caps_checked": true,
+  "portable_replay_wall_seconds": 0.005984999937936664
+}

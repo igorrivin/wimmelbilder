@@ -1,0 +1,660 @@
+{
+  "all_passed": true,
+  "metadata": {
+    "timestamp_utc": "2026-11-27T15:57:48.081218+00:00",
+    "python_version": "3.14.6",
+    "python_flint": "0.9.0",
+    "flint_version": "3.6.0",
+    "flint_threads": 1,
+    "timing_scope": "Fresh portable direct-minor replay; not historical timing"
+  },
+  "fixture_checks": [
+    {
+      "bits": 2048,
+      "verified_prime_certificates": 4,
+      "product_checked": true
+    },
+    {
+      "bits": 4096,
+      "verified_prime_certificates": 4,
+      "product_checked": true
+    }
+  ],
+  "smoke": {
+    "all_passed": true,
+    "checks": [
+      {
+        "N": 35,
+        "r": 2,
+        "s": 3,
+        "c": 1,
+        "status": "factor",
+        "factor": 7,
+        "coefficient_sha256": "949ab9c1f14f2a9c362384603aa44ce2d83032afd02c8d6805a874a752540f6e"
+      },
+      {
+        "N": 35,
+        "r": 2,
+        "s": 3,
+        "c": 2,
+        "status": "factor",
+        "factor": 7,
+        "coefficient_sha256": "09d55ce4ec6ab0087940788aecd4d878791dea180b22ed4d0c11141f98995e85"
+      },
+      {
+        "N": 91,
+        "r": 2,
+        "s": 3,
+        "c": 2,
+        "status": "factor",
+        "factor": 7,
+        "coefficient_sha256": "962ae9c1d15f846fa1b723da4762fce918b66c9c1c956e60598f006dcadbe8f8"
+      },
+      {
+        "N": 101,
+        "r": 2,
+        "s": 3,
+        "c": 2,
+        "status": "no_factor",
+        "factor": null,
+        "coefficient_sha256": "9577fdf7d1e750a6e3727af5ab9affc8ff926c9d13b711f5c4112eedaacab321"
+      },
+      {
+        "N": 49,
+        "r": 2,
+        "s": 3,
+        "c": 2,
+        "status": "factor",
+        "factor": 7,
+        "coefficient_sha256": "2b9be45270c0c1e761614368ed6c15e2494f886a4f0a9947ae898e28e2b17508"
+      },
+      {
+        "N": 77,
+        "r": 3,
+        "s": 4,
+        "c": 2,
+        "status": "factor",
+        "factor": 11,
+        "coefficient_sha256": "38c3f297a0ae1a908def00a8577a52cdab1e091419231c62dd8acef4c9a302c6"
+      },
+      {
+        "N": 143,
+        "r": 3,
+        "s": 4,
+        "c": 2,
+        "status": "factor",
+        "factor": 13,
+        "coefficient_sha256": "ebc73e26229f0925eff18806bbe19911187b837a37d711d67fdda78672827ce6"
+      },
+      {
+        "N": 221,
+        "r": 3,
+        "s": 8,
+        "c": 2,
+        "status": "factor",
+        "factor": 17,
+        "coefficient_sha256": "ca6a4f8ed087da67a1d55029fbf8c6db687aa846eb8dd6990fbad94ab14f3cc9"
+      },
+      {
+        "N": 91,
+        "r": 3,
+        "s": 3,
+        "c": 2,
+        "status": "no_factor",
+        "factor": null,
+        "coefficient_sha256": "869b90fdb34940a1f95a93755c7b4443dc2fac4167ce672f8c2a9d58431a3c79"
+      },
+      {
+        "N": 91,
+        "r": 2,
+        "s": 4,
+        "c": 2,
+        "status": "no_factor",
+        "factor": null,
+        "coefficient_sha256": "e8f63d78c61c63937b67574b227e825988b780a07701540c48a0c95354c3316a"
+      },
+      {
+        "N": 35,
+        "r": 3,
+        "s": 2,
+        "c": 2,
+        "status": "factor",
+        "factor": 7,
+        "coefficient_sha256": "09d55ce4ec6ab0087940788aecd4d878791dea180b22ed4d0c11141f98995e85"
+      }
+    ],
+    "zero_controls": [
+      {
+        "matrix": [
+          [
+            1,
+            4,
+            11
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "result": {
+          "status": "factor",
+          "factor": 3,
+          "witness": {
+            "kind": "minor",
+            "rows": [
+              0,
+              1
+            ],
+            "columns": [
+              0,
+              1
+            ],
+            "value": 12,
+            "gcd": 3,
+            "factor": 3
+          },
+          "coefficient_gcds": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "coefficient_characters": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "coefficient_nonzero_mask": 63,
+          "coefficient_unit_mask": 63,
+          "character_counts": {
+            "-1": 0,
+            "0": 0,
+            "1": 6
+          },
+          "minors": [
+            {
+              "rows": [
+                0,
+                1
+              ],
+              "columns": [
+                0,
+                1
+              ],
+              "value": 12,
+              "gcd": 3
+            },
+            {
+              "rows": [
+                0,
+                1
+              ],
+              "columns": [
+                0,
+                2
+              ],
+              "value": 5,
+              "gcd": 5
+            },
+            {
+              "rows": [
+                0,
+                1
+              ],
+              "columns": [
+                1,
+                2
+              ],
+              "value": 8,
+              "gcd": 1
+            }
+          ],
+          "minor_nonzero_mask": 7,
+          "minor_unit_mask": 4,
+          "gcd_calls": 9,
+          "jacobi_calls": 6,
+          "minor_products": 6,
+          "all_checks_completed": true
+        }
+      },
+      {
+        "matrix": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "result": {
+          "status": "no_factor",
+          "factor": null,
+          "witness": null,
+          "coefficient_gcds": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "coefficient_characters": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "coefficient_nonzero_mask": 63,
+          "coefficient_unit_mask": 63,
+          "character_counts": {
+            "-1": 0,
+            "0": 0,
+            "1": 6
+          },
+          "minors": [
+            {
+              "rows": [
+                0,
+                1
+              ],
+              "columns": [
+                0,
+                1
+              ],
+              "value": 14,
+              "gcd": 1
+            },
+            {
+              "rows": [
+                0,
+                1
+              ],
+              "columns": [
+                0,
+                2
+              ],
+              "value": 14,
+              "gcd": 1
+            },
+            {
+              "rows": [
+                0,
+                1
+              ],
+              "columns": [
+                1,
+                2
+              ],
+              "value": 1,
+              "gcd": 1
+            }
+          ],
+          "minor_nonzero_mask": 7,
+          "minor_unit_mask": 7,
+          "gcd_calls": 9,
+          "jacobi_calls": 6,
+          "minor_products": 6,
+          "all_checks_completed": true
+        }
+      },
+      {
+        "matrix": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "result": {
+          "status": "no_factor",
+          "factor": null,
+          "witness": null,
+          "coefficient_gcds": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "coefficient_characters": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "coefficient_nonzero_mask": 63,
+          "coefficient_unit_mask": 63,
+          "character_counts": {
+            "-1": 0,
+            "0": 0,
+            "1": 6
+          },
+          "minors": [
+            {
+              "rows": [
+                0,
+                1
+              ],
+              "columns": [
+                0,
+                1
+              ],
+              "value": 0,
+              "gcd": 15
+            },
+            {
+              "rows": [
+                0,
+                1
+              ],
+              "columns": [
+                0,
+                2
+              ],
+              "value": 0,
+              "gcd": 15
+            },
+            {
+              "rows": [
+                0,
+                1
+              ],
+              "columns": [
+                1,
+                2
+              ],
+              "value": 0,
+              "gcd": 15
+            }
+          ],
+          "minor_nonzero_mask": 0,
+          "minor_unit_mask": 0,
+          "gcd_calls": 9,
+          "jacobi_calls": 6,
+          "minor_products": 6,
+          "all_checks_completed": true
+        }
+      }
+    ],
+    "cap_controls": [
+      {
+        "inputs": {
+          "max_period": 5
+        },
+        "result": {
+          "N": 91,
+          "r": 2,
+          "s": 3,
+          "c": 2,
+          "factor": null,
+          "quotient_powers": 0,
+          "public_arguments_only": true,
+          "raw_seed_gcd": 1,
+          "plan": {
+            "period": 6,
+            "matrix_cells": 6,
+            "minor_count": 3,
+            "full_readout_gcds": 9,
+            "minor_products": 6
+          },
+          "status": "resource_limit",
+          "resource": "max_period"
+        }
+      },
+      {
+        "inputs": {
+          "max_input_bits": 1
+        },
+        "result": {
+          "N": 91,
+          "r": 2,
+          "s": 3,
+          "c": 2,
+          "factor": null,
+          "quotient_powers": 0,
+          "public_arguments_only": true,
+          "status": "resource_limit",
+          "resource": "max_input_bits"
+        }
+      },
+      {
+        "inputs": {
+          "max_minors": 0
+        },
+        "result": {
+          "N": 91,
+          "r": 2,
+          "s": 3,
+          "c": 2,
+          "factor": null,
+          "quotient_powers": 0,
+          "public_arguments_only": true,
+          "raw_seed_gcd": 1,
+          "plan": {
+            "period": 6,
+            "matrix_cells": 6,
+            "minor_count": 3,
+            "full_readout_gcds": 9,
+            "minor_products": 6
+          },
+          "status": "resource_limit",
+          "resource": "max_minors"
+        }
+      },
+      {
+        "inputs": {
+          "max_native_powers": 0
+        },
+        "result": {
+          "N": 91,
+          "r": 2,
+          "s": 3,
+          "c": 2,
+          "factor": null,
+          "quotient_powers": 0,
+          "public_arguments_only": true,
+          "raw_seed_gcd": 1,
+          "plan": {
+            "period": 6,
+            "matrix_cells": 6,
+            "minor_count": 3,
+            "full_readout_gcds": 9,
+            "minor_products": 6
+          },
+          "status": "resource_limit",
+          "resource": "max_native_powers"
+        }
+      }
+    ],
+    "independent_comparisons": [
+      "native power",
+      "plain-list binary power",
+      "literal binomial sum"
+    ],
+    "raw_factor_and_horizon_and_pool_caps_checked": true
+  },
+  "new_native_acquisition_replays": [
+    {
+      "historical_acquisition_index": 0,
+      "bits": 2048,
+      "r": 2,
+      "s": 3,
+      "coefficient_sha256": "d9bab0df45599f6b6c5172d0af6114250c8215e67b98283b1bc3df4bcffbeb7c",
+      "exact_coefficient_matrix_mapping_patterns": true,
+      "status": "no_factor",
+      "timings": {
+        "context_seconds": 0.008153290953487158,
+        "native_power_seconds": 0.0420074169524014,
+        "conversion_seconds": 0.004182834061793983,
+        "transport_seconds": 0.004274750011973083,
+        "direct_readout_seconds": 0.006151166977360845,
+        "total_seconds": 0.06487479200586677
+      }
+    },
+    {
+      "historical_acquisition_index": 5,
+      "bits": 2048,
+      "r": 3,
+      "s": 4,
+      "coefficient_sha256": "ea84adcb539007d441b2f8300563f5ce81d37d2d04d22050dff816ddb6d35928",
+      "exact_coefficient_matrix_mapping_patterns": true,
+      "status": "no_factor",
+      "timings": {
+        "context_seconds": 0.0017854159232228994,
+        "native_power_seconds": 0.2333465419942513,
+        "conversion_seconds": 0.0037712909979745746,
+        "transport_seconds": 0.0043647909769788384,
+        "direct_readout_seconds": 0.012587416102178395,
+        "total_seconds": 0.2559767079073936
+      }
+    },
+    {
+      "historical_acquisition_index": 20,
+      "bits": 2048,
+      "r": 3,
+      "s": 8,
+      "coefficient_sha256": "359613c84d55d3f1742b1c06ddbddd9e5d2b22b728cebe5dc4c19326ad07ba21",
+      "exact_coefficient_matrix_mapping_patterns": true,
+      "status": "no_factor",
+      "timings": {
+        "context_seconds": 0.001787375076673925,
+        "native_power_seconds": 0.5078891250304878,
+        "conversion_seconds": 0.0037485830252990127,
+        "transport_seconds": 0.005385833093896508,
+        "direct_readout_seconds": 0.0266645000083372,
+        "total_seconds": 0.5456491670338437
+      }
+    },
+    {
+      "historical_acquisition_index": 21,
+      "bits": 4096,
+      "r": 2,
+      "s": 3,
+      "coefficient_sha256": "c97a64d81074d04276e664eca0081727e780144a531c6907afc134ebeb1a309b",
+      "exact_coefficient_matrix_mapping_patterns": true,
+      "status": "no_factor",
+      "timings": {
+        "context_seconds": 0.012632750091142952,
+        "native_power_seconds": 0.2841382500482723,
+        "conversion_seconds": 0.026600125012919307,
+        "transport_seconds": 0.03053929202724248,
+        "direct_readout_seconds": 0.0253935829969123,
+        "total_seconds": 0.37950533302500844
+      }
+    },
+    {
+      "historical_acquisition_index": 26,
+      "bits": 4096,
+      "r": 3,
+      "s": 4,
+      "coefficient_sha256": "9529388169a4b236e9455acd1e96eea48053c8e6d7ebfab45699308126c93b1c",
+      "exact_coefficient_matrix_mapping_patterns": true,
+      "status": "no_factor",
+      "timings": {
+        "context_seconds": 0.012475457973778248,
+        "native_power_seconds": 1.0764682081062347,
+        "conversion_seconds": 0.027404666994698346,
+        "transport_seconds": 0.029199208016507328,
+        "direct_readout_seconds": 0.05026925005950034,
+        "total_seconds": 1.1961439580190927
+      }
+    },
+    {
+      "historical_acquisition_index": 41,
+      "bits": 4096,
+      "r": 3,
+      "s": 8,
+      "coefficient_sha256": "df0459ef1eab815846c5941190c5ac9fe7351a7a70c0ae32233856396b61c4cb",
+      "exact_coefficient_matrix_mapping_patterns": true,
+      "status": "no_factor",
+      "timings": {
+        "context_seconds": 0.012456458061933517,
+        "native_power_seconds": 2.1597895830636844,
+        "conversion_seconds": 0.026082916068844497,
+        "transport_seconds": 0.03277174988761544,
+        "direct_readout_seconds": 0.10388333396986127,
+        "total_seconds": 2.33555737498682
+      }
+    }
+  ],
+  "equivalence_replays": [
+    {
+      "reference": {
+        "kind": "R113_small",
+        "model_index": 0,
+        "stage": 0
+      },
+      "exact_values": true,
+      "status": "no_factor"
+    },
+    {
+      "reference": {
+        "kind": "R113_small",
+        "model_index": 0,
+        "stage": 8
+      },
+      "exact_values": true,
+      "status": "factor"
+    },
+    {
+      "reference": {
+        "kind": "R113_small",
+        "model_index": 1,
+        "stage": 0
+      },
+      "exact_values": true,
+      "status": "no_factor"
+    },
+    {
+      "reference": {
+        "kind": "R113_small",
+        "model_index": 1,
+        "stage": 8
+      },
+      "exact_values": true,
+      "status": "factor"
+    },
+    {
+      "reference": {
+        "kind": "R113_small",
+        "model_index": 2,
+        "stage": 0
+      },
+      "exact_values": true,
+      "status": "no_factor"
+    },
+    {
+      "reference": {
+        "kind": "R113_small",
+        "model_index": 2,
+        "stage": 26
+      },
+      "exact_values": true,
+      "status": "factor"
+    }
+  ],
+  "archived_control_paths_checked": 16,
+  "all_records_requested": false,
+  "historical_timing_used_as_new_measurement": false,
+  "portable_replay_wall_seconds": 5.2026247079484165
+}

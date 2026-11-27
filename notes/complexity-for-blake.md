@@ -1,0 +1,278 @@
+# Complexity briefing for Blake
+
+The useful distinction in this work is between **constructing a source
+with enough arithmetic coverage** and **applying a source once it has
+been constructed**. The latter now has small executable examples,
+large numerical runs and several checked algebraic reductions. A
+general inverse-polynomial coverage or controlled-hitting theorem is
+still missing. This briefing makes no claim of novelty and does not
+assume anything about Blake beyond the request for a complexity-focused
+discussion.
+
+## Results worth separating
+
+| Statement | What is established | What it does not provide |
+|---|---|---|
+| Residual source support becomes an annihilator | A checked divisibility/monoid theorem | A cheap source covering unknown residual primes |
+| Accepted random-element relations can be completed | A conditional probability proof, including adversarial selection | A polynomial-cost relation finder with a useful acceptance rate |
+| Geometric table differences share a compiler | $O(m)$ sources and updates, $O(m^2\log b)$ state-bit bound | Polynomial cost in the binary encoding of an exponentially large cutoff |
+| Iterated small powers equal the large filtered power | Checked identity and portable implementation | Fewer exponent bits' worth of modular arithmetic |
+| A length-$d$ successful control path gives probability at least $B^{-d}$ | Checked conditional finite-control theorem | General short-path reachability or a large good-start set |
+| Fixed large recipes have very small success probability on two inputs | Exact order-size bounds, plus actual runs | A lower bound against other algorithms or sources |
+
+## 1. The source-to-annihilator bridge is conditional but concrete
+
+Let $a>0$, $S>0$, $a<2^n$, and let $E\ge0$ be an existing
+exponent. If every prime dividing
+
+$$
+                         a/\gcd(a,E)
+$$
+
+also divides $S$, then
+
+$$
+                              a\mid ES^n.                  \tag{1}
+$$
+
+The reason saturation is cheap to **describe** is that no prime exponent
+in a positive integer below $2^n$ exceeds $n$. The formal statement
+is [residual_support_annihilator](../formalization/Wimmelbilder/ResidualAnnihilator.lean).
+The same file proves that $x^a=1$ in any monoid implies
+$x^{ES^n}=1$ under these hypotheses. Exactness of $a$ as an order
+and commutativity are unnecessary.
+
+For units modulo the prime powers dividing an odd $N$, the relevant
+orders are below $N<2^n$, where $n=\operatorname{bitlength}N$.
+The bridge is therefore directly applicable to an exponent-based
+procedure. It also exposes the unresolved input: **how does a public,
+polynomial-cost source cover enough of the unknown residual support?**
+Formally proving (1) does not prove that support premise.
+
+A useful intermediate target is conditional weighted drift. Let
+$W_t$ be remaining logarithmic order weight, initially at most $n$,
+with either $W_t=0$ or $W_t\ge1$. If an actual public update obeys
+
+$$
+ \mathbb E[W_{t+1}\mid\text{all old history}]
+                    \le(1-\varepsilon)W_t,                 \tag{2}
+$$
+
+then $\Pr(W_t>0)\le n e^{-\varepsilon t}$, and the expected
+absorption time is $O((\log n+1)/\varepsilon)$. This permits many
+failed updates and does not require knowing the successful round in
+advance. It is a sufficient-condition calculation, not a proved drift
+law for the current general inputs. A theorem only averaged over an
+initial seed does not automatically imply (2) after adaptive selection.
+Growing source/state sizes must also be charged; a finite expected
+iteration count alone is not a bound on arbitrary per-iteration work.
+
+### A stronger conditional acquisition target: verified relations
+
+The [source sprint](sprint-sources.md) gives a more flexible target than
+a fixed catalog of polynomial values. Suppose that, conditional on every
+old history, an actual procedure finds a positive verified relation
+$u^M=1$ for a fresh uniform unit with probability at least $\tau$,
+in bounded bit work, with every returned $M$ having at most $L$ bits.
+Acceptance may be biased toward particular orders; no independence
+between acceptance and primary-order fullness is assumed.
+
+Take $B=\lceil2/\tau\rceil$, collect
+$t=\lceil\log_2(4n)\rceil$ accepted relations, and accumulate their
+lcm $R$. At any missing prime $r>B$, primary deficiency of a fresh
+element has probability at most $1/r$, so its probability conditional
+on acceptance is at most $1/(\tau r)\le1/2$. Repeated conditional
+bounds, rather than independence of accepted outputs, show that $R$
+misses some required large primary part with probability at most
+$2n2^{-t}\le1/2$.
+
+Multiply $R$ by the product of all prime powers at primes at most $B$
+that are below $2^n$. This public completion takes at most $n\pi(B)$
+bits and requires no factorization of $N$. The resulting group
+annihilator has probability at least one half; a fresh ordinary halving
+readout consequently finds a checked factor with probability at least
+one quarter on a distinct odd semiprime. Expected relation-acquisition
+attempts are at most $t/\tau$, and exponent bits are at most
+$tL+n\pi(B)+1$.
+
+For constant $\tau$ and $L=O(n)$, the encoded exponent is
+$O(n\log n)$ bits. This is a positive conditional reduction with
+reproducible adverse-selection checks, not an unconditional factoring
+algorithm: finding the verified relations at the stipulated rate and
+cost remains the missing algorithmic premise. A single-shot variant
+uses the explicit subtraction $\Pr(\text{acquired and good})\ge
+\tau-2n/B$; replacing that subtraction by independent probabilities
+would be wrong.
+
+## 2. What geometric sharing actually saves
+
+The differences of the geometric table $1,b,\ldots,b^m$ have prime
+support exactly equal to the support of
+
+$$
+                     b\prod_{k=1}^{m}(b^k-1).               \tag{3}
+$$
+
+This replaces a quadratic list of differences by a linear list of
+explicit values. A power chain uses $m$ multiplications; repeated-gcd
+support removal needs $O(m)$ additional updates without factoring
+those values. This identity is checked in
+[GeometricSupport.lean](../formalization/Wimmelbilder/GeometricSupport.lean).
+
+The values and their accumulator are not unit-cost objects. Their
+respective bit bounds are $O(m\log b)$ and $O(m^2\log b)$.
+Each support update includes a modular power, gcds and a division at
+those sizes. The resulting construction is polynomial in **numerical**
+$m$, $\log b$ and the other input bit bounds. Merely encoding an
+exponential $m$ in binary does not make its table polynomial work.
+
+For a target prime $r\nmid b$, (3) captures $r$ exactly when
+$\operatorname{ord}_r(b)\le m$. Several bases or translated bases
+$b^k-1$ give additional, explicitly testable order promises. There are
+strict small examples of improvement at comparable source-construction
+work, and also complete small residue laws with losses against other
+cutoffs. No general theorem says random public bases have sufficiently
+small orders at the relevant unknown primes.
+
+The portable implementation and honest bit accounting are in
+[order-sources.md](order-sources.md). This is a useful sharing result;
+its benefit is not a proof of the missing source-density premise.
+
+## 3. Streaming reduces represented state, not the exponent work
+
+For $F_j=ES^j$, repeated powers
+
+$$
+                       x_0=u^E,\qquad x_{j+1}=x_j^S
+$$
+
+give $x_j=u^{F_j}$. The identity is checked for general monoids and
+modular arithmetic in
+[StreamPowers.lean](../formalization/Wimmelbilder/StreamPowers.lean).
+With $E=N-1$, $j=n$, and $s=\operatorname{bitlength}S$,
+the final exponent has $O(n(1+s))$ bits. A stream avoids storing it in
+the normal path, while still performing $n$ powers with an $s$-bit
+exponent. Binary powering therefore charges $O(n(1+s))$ modular
+multiplications, with their $n$-bit multiplication/reduction cost.
+
+Ignoring optional transcripts and temporary readout construction, the
+live stream state has $O(n+s)$ bits. A materialized comparison or a
+halving readout may require an $O(ns)$-bit exponent, and is charged
+separately. Early gcds can find a factor before the final step; a first
+whole-modulus halving miss safely stops a divisibility chain. This gives
+a pointwise success-preservation argument, not a new average-coverage
+assumption.
+
+For geometric sources, $s=O(m^2\log b)$. Thus the full stream costs
+polynomial work when $m$ and $\log b$ are polynomially bounded, but
+that says nothing by itself about its probability of finding a factor.
+The measured 4096-bit cutoff-61 stream had 1,158 support bits, a
+4,743,933-bit equivalent exponent, and took about 14 seconds. The final
+single native power was slightly faster; the stream's advantage is
+early readouts and storage, not elimination of arithmetic work.
+
+## 4. Adaptive control: the probability theorem and the missing premise
+
+Suppose each state has at most $B\ge1$ available actions. If some
+successful path of length at most $d$ is available from a state, then
+fresh uniform admissible actions reach success with probability at least
+
+$$
+                                  B^{-d}.                  \tag{4}
+$$
+
+[ControlProbability.lean](../formalization/Wimmelbilder/ControlProbability.lean)
+checks this conditional theorem; reachability is an explicit premise.
+For example $B=60,d=2$ gives $1/3600$. It does not assert that
+arbitrary arithmetic states have such a path. Finite state-space
+certificates can establish the premise for their declared models, but
+their numerical graph size is not thereby polynomial in $\log N$.
+
+It is not necessary that every start be good: if a fraction at least
+$\alpha$ of the initial distribution has such a path, averaging gives
+success at least $\alpha B^{-d}$. This is a joint statement about
+the initial distribution and available paths; independent local
+component choices cannot replace the one public action used at both
+hidden components. Conditional distributions after failed shared-seed
+experiments also require their own analysis.
+The finite initial-distribution corollary is also checked in the same
+Lean file; the positive fraction of reachable starts remains a hypothesis.
+
+An important complexity threshold is
+
+$$
+                d\log B=O(\log n),\qquad
+                \alpha\ge n^{-O(1)}.                       \tag{5}
+$$
+
+Polynomially bounded $B$ and polynomially bounded $d$, by themselves,
+do **not** make $B^{-d}$ inverse-polynomial. Constant depth with
+polynomial branching, or logarithmic depth with constant branching,
+would suffice. A better aggregate hitting argument could improve (4).
+
+If every complete attempt costs at most $C(n)$ bit operations and has
+conditional success at least $\delta$, fresh resets give expected
+work at most $C(n)/\delta$. Resource aborts must be included in that
+success guarantee, not removed by conditioning on completion. Unknown
+useful horizons can be handled by a dyadic restart schedule, conditional
+on a polynomial horizon with inverse-polynomial success; scheduling
+does not create that success probability.
+
+For deterministic feedback, an observed repeated state certifies a
+cycle and can stop the attempt. That stopping rule does not transfer
+automatically to randomized control: revisiting a state can still lead
+to a different next action.
+
+## 5. What the actual large misses establish
+
+The repository retains twelve actual 2048/4096-bit runs, all completed
+misses, with separate historical and newly rerun implementation records.
+More informative than their small sample count is an exact bound for
+the fixed inputs and recipes. For $N=pq$, let
+
+$$
+ H_\ell=(\ell-1)/\gcd(\ell-1,(N-1)S^n),\qquad
+ \eta=H_p^{-1}+H_q^{-1}-(H_pH_q)^{-1}.
+$$
+
+Any stream factor requires a final identity in at least one local
+component; this includes halving after a whole-modulus identity.
+Conditional uniform CRT unit components therefore imply success at
+most $\eta$. Raw draws add their proper-gcd probability
+$\nu=(p+q-2)/(N-1)$, giving at most $\nu+(1-\nu)\eta$.
+The declared source candidates themselves did not factor the inputs.
+
+The exact saved bounds are $2^{-1018}$ for the three 2048-bit
+recipes, and $2^{-2040}$ or $2^{-2034}$ at 4096 bits. They use
+known constructed factors only for diagnostics. They are not estimates
+from the misses, universal failure bounds, or evidence excluding
+different readouts, sources, or favorable families. They identify why
+these particular efficient source applications do not solve acquisition.
+
+## 6. Relation to AKS, and the next useful theorem
+
+AKS gives an unconditional deterministic polynomial-time **primality
+decision** algorithm. Its theorem does not say that a failed polynomial
+congruence exposes a proper factor or that every small quotient preserves
+a selected coefficient's divisibility. Those would require additional
+theorems. [Agrawal, Kayal and Saxena, *PRIMES is in P*](https://cse.iitk.ac.in/users/manindra/algebra/primality_original.pdf).
+
+Accordingly, an AKS-inspired quotient, rank or coefficient readout is an
+algorithmic candidate, not a transferred polynomial-time factorization
+theorem. Nor is a Boolean semiprime recognizer automatically an extractor
+under the interfaces studied here. An explicit reduction and its query
+costs would need to be supplied.
+
+The most useful next result would be one of the following, with actual
+generation cost included:
+
+1. A public source with conditional weighted drift such as (2), or an
+   inverse-polynomial probability of covering enough residual support.
+2. An inverse-polynomial mass of starts satisfying a quantitatively short
+   controlled separation property such as (5).
+3. A polynomial-cost approximate readout whose error guarantee applies
+   to the actual query distribution, including adaptive selection or
+   freshly reset attempts as appropriate.
+
+The current formal identities make these targets precise. They do not
+replace their unresolved arithmetic or probability premises.

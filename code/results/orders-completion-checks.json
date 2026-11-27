@@ -1,0 +1,2699 @@
+{
+  "all_passed": true,
+  "record_type": "finite_diagnostic_relation_completion",
+  "public_relation_finder_implemented": false,
+  "single_models": [
+    {
+      "a": 12,
+      "b": 20,
+      "B": 3,
+      "n": 5,
+      "population": 240,
+      "coordinate_bad": 48,
+      "exact_completion_failures": 48,
+      "coordinate_bad_probability": [
+        1,
+        5
+      ],
+      "refined_bad_probability": [
+        1,
+        5
+      ],
+      "adversarial_prefix_checks": 240,
+      "factorial_completion_bits": 13,
+      "optimized_completion_bits": 9,
+      "optimized_prime_powers": [
+        [
+          2,
+          16
+        ],
+        [
+          3,
+          27
+        ]
+      ]
+    },
+    {
+      "a": 21,
+      "b": 55,
+      "B": 5,
+      "n": 6,
+      "population": 1155,
+      "coordinate_bad": 255,
+      "exact_completion_failures": 255,
+      "coordinate_bad_probability": [
+        17,
+        77
+      ],
+      "refined_bad_probability": [
+        17,
+        77
+      ],
+      "adversarial_prefix_checks": 1155,
+      "factorial_completion_bits": 42,
+      "optimized_completion_bits": 15,
+      "optimized_prime_powers": [
+        [
+          2,
+          32
+        ],
+        [
+          3,
+          27
+        ],
+        [
+          5,
+          25
+        ]
+      ]
+    },
+    {
+      "a": 35,
+      "b": 77,
+      "B": 5,
+      "n": 7,
+      "population": 2695,
+      "coordinate_bad": 895,
+      "exact_completion_failures": 295,
+      "coordinate_bad_probability": [
+        179,
+        539
+      ],
+      "refined_bad_probability": [
+        59,
+        539
+      ],
+      "adversarial_prefix_checks": 2695,
+      "factorial_completion_bits": 49,
+      "optimized_completion_bits": 20,
+      "optimized_prime_powers": [
+        [
+          2,
+          64
+        ],
+        [
+          3,
+          81
+        ],
+        [
+          5,
+          125
+        ]
+      ]
+    },
+    {
+      "a": 49,
+      "b": 25,
+      "B": 5,
+      "n": 6,
+      "population": 1225,
+      "coordinate_bad": 175,
+      "exact_completion_failures": 175,
+      "coordinate_bad_probability": [
+        1,
+        7
+      ],
+      "refined_bad_probability": [
+        1,
+        7
+      ],
+      "adversarial_prefix_checks": 1225,
+      "factorial_completion_bits": 42,
+      "optimized_completion_bits": 15,
+      "optimized_prime_powers": [
+        [
+          2,
+          32
+        ],
+        [
+          3,
+          27
+        ],
+        [
+          5,
+          25
+        ]
+      ]
+    },
+    {
+      "a": 343,
+      "b": 25,
+      "B": 5,
+      "n": 9,
+      "population": 8575,
+      "coordinate_bad": 1225,
+      "exact_completion_failures": 1225,
+      "coordinate_bad_probability": [
+        1,
+        7
+      ],
+      "refined_bad_probability": [
+        1,
+        7
+      ],
+      "adversarial_prefix_checks": 8575,
+      "factorial_completion_bits": 63,
+      "optimized_completion_bits": 23,
+      "optimized_prime_powers": [
+        [
+          2,
+          256
+        ],
+        [
+          3,
+          243
+        ],
+        [
+          5,
+          125
+        ]
+      ]
+    },
+    {
+      "a": 83,
+      "b": 113,
+      "B": 61,
+      "n": 7,
+      "population": 9379,
+      "coordinate_bad": 195,
+      "exact_completion_failures": 195,
+      "coordinate_bad_probability": [
+        195,
+        9379
+      ],
+      "refined_bad_probability": [
+        195,
+        9379
+      ],
+      "adversarial_prefix_checks": 9379,
+      "factorial_completion_bits": 1947,
+      "optimized_completion_bits": 98,
+      "optimized_prime_powers": [
+        [
+          2,
+          64
+        ],
+        [
+          3,
+          81
+        ],
+        [
+          5,
+          125
+        ],
+        [
+          7,
+          49
+        ],
+        [
+          11,
+          121
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          31,
+          31
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          41,
+          41
+        ],
+        [
+          43,
+          43
+        ],
+        [
+          47,
+          47
+        ],
+        [
+          53,
+          53
+        ],
+        [
+          59,
+          59
+        ],
+        [
+          61,
+          61
+        ]
+      ]
+    },
+    {
+      "a": 97,
+      "b": 101,
+      "B": 31,
+      "n": 7,
+      "population": 9797,
+      "coordinate_bad": 197,
+      "exact_completion_failures": 197,
+      "coordinate_bad_probability": [
+        197,
+        9797
+      ],
+      "refined_bad_probability": [
+        197,
+        9797
+      ],
+      "adversarial_prefix_checks": 9797,
+      "factorial_completion_bits": 789,
+      "optimized_completion_bits": 59,
+      "optimized_prime_powers": [
+        [
+          2,
+          64
+        ],
+        [
+          3,
+          81
+        ],
+        [
+          5,
+          125
+        ],
+        [
+          7,
+          49
+        ],
+        [
+          11,
+          121
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "B": 1,
+      "n": 3,
+      "population": 8,
+      "coordinate_bad": 6,
+      "exact_completion_failures": 4,
+      "coordinate_bad_probability": [
+        3,
+        4
+      ],
+      "refined_bad_probability": [
+        1,
+        2
+      ],
+      "adversarial_prefix_checks": 8,
+      "factorial_completion_bits": 1,
+      "optimized_completion_bits": 1,
+      "optimized_prime_powers": []
+    },
+    {
+      "a": 7,
+      "b": 1,
+      "B": 3,
+      "n": 3,
+      "population": 7,
+      "coordinate_bad": 1,
+      "exact_completion_failures": 1,
+      "coordinate_bad_probability": [
+        1,
+        7
+      ],
+      "refined_bad_probability": [
+        1,
+        7
+      ],
+      "adversarial_prefix_checks": 7,
+      "factorial_completion_bits": 8,
+      "optimized_completion_bits": 4,
+      "optimized_prime_powers": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    }
+  ],
+  "batch_models": [
+    {
+      "N": 667,
+      "p": 23,
+      "q": 29,
+      "n": 10,
+      "tau_promised": [
+        1,
+        2
+      ],
+      "tau_actual": [
+        1,
+        2
+      ],
+      "accepted_per_state": 308,
+      "population": 616,
+      "B": 4,
+      "accepted_relation_count": 6,
+      "expected_raw_acquisition_attempts": [
+        12,
+        1
+      ],
+      "exact_final_failure": [
+        17272768,
+        29774625727
+      ],
+      "failure_bound": [
+        5,
+        16
+      ],
+      "primary_completion_bits": 19,
+      "optimized_prime_powers": [
+        [
+          2,
+          512
+        ],
+        [
+          3,
+          729
+        ]
+      ],
+      "hypothetical_relation_bit_bound": 9,
+      "arbitrary_relation_lcm_bit_bound": 54,
+      "adversarial_states_checked": 12,
+      "coordinates_inspected": 7392,
+      "conditional_records": [
+        {
+          "current_lcm": 1,
+          "accepted_points": 308,
+          "missing_prime_bounds": [
+            {
+              "prime": 7,
+              "conditional_deficiency": [
+                2,
+                7
+              ]
+            },
+            {
+              "prime": 11,
+              "conditional_deficiency": [
+                2,
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 2,
+          "accepted_points": 308,
+          "missing_prime_bounds": [
+            {
+              "prime": 7,
+              "conditional_deficiency": [
+                2,
+                7
+              ]
+            },
+            {
+              "prime": 11,
+              "conditional_deficiency": [
+                2,
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 4,
+          "accepted_points": 308,
+          "missing_prime_bounds": [
+            {
+              "prime": 7,
+              "conditional_deficiency": [
+                2,
+                7
+              ]
+            },
+            {
+              "prime": 11,
+              "conditional_deficiency": [
+                2,
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 7,
+          "accepted_points": 308,
+          "missing_prime_bounds": [
+            {
+              "prime": 11,
+              "conditional_deficiency": [
+                2,
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 11,
+          "accepted_points": 308,
+          "missing_prime_bounds": [
+            {
+              "prime": 7,
+              "conditional_deficiency": [
+                2,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 14,
+          "accepted_points": 308,
+          "missing_prime_bounds": [
+            {
+              "prime": 11,
+              "conditional_deficiency": [
+                2,
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 22,
+          "accepted_points": 308,
+          "missing_prime_bounds": [
+            {
+              "prime": 7,
+              "conditional_deficiency": [
+                2,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 28,
+          "accepted_points": 308,
+          "missing_prime_bounds": [
+            {
+              "prime": 11,
+              "conditional_deficiency": [
+                2,
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 44,
+          "accepted_points": 308,
+          "missing_prime_bounds": [
+            {
+              "prime": 7,
+              "conditional_deficiency": [
+                2,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 77,
+          "accepted_points": 308,
+          "missing_prime_bounds": []
+        },
+        {
+          "current_lcm": 154,
+          "accepted_points": 308,
+          "missing_prime_bounds": []
+        },
+        {
+          "current_lcm": 308,
+          "accepted_points": 308,
+          "missing_prime_bounds": []
+        }
+      ],
+      "lcm_distributions": [
+        [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            308
+          ],
+          [
+            2,
+            3,
+            308
+          ],
+          [
+            4,
+            1,
+            77
+          ],
+          [
+            7,
+            3,
+            154
+          ],
+          [
+            11,
+            5,
+            154
+          ],
+          [
+            14,
+            9,
+            154
+          ],
+          [
+            22,
+            15,
+            154
+          ],
+          [
+            28,
+            6,
+            77
+          ],
+          [
+            44,
+            10,
+            77
+          ],
+          [
+            77,
+            15,
+            77
+          ],
+          [
+            154,
+            4,
+            11
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            94864
+          ],
+          [
+            2,
+            15,
+            94864
+          ],
+          [
+            4,
+            3,
+            5929
+          ],
+          [
+            7,
+            3,
+            5929
+          ],
+          [
+            11,
+            15,
+            11858
+          ],
+          [
+            14,
+            45,
+            5929
+          ],
+          [
+            22,
+            225,
+            11858
+          ],
+          [
+            28,
+            144,
+            5929
+          ],
+          [
+            44,
+            360,
+            5929
+          ],
+          [
+            77,
+            360,
+            5929
+          ],
+          [
+            154,
+            3071,
+            5929
+          ],
+          [
+            308,
+            1822,
+            5929
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            29218112
+          ],
+          [
+            2,
+            9,
+            4174016
+          ],
+          [
+            4,
+            1,
+            65219
+          ],
+          [
+            7,
+            171,
+            14609056
+          ],
+          [
+            11,
+            95,
+            2087008
+          ],
+          [
+            14,
+            1539,
+            2087008
+          ],
+          [
+            22,
+            855,
+            298144
+          ],
+          [
+            28,
+            342,
+            65219
+          ],
+          [
+            44,
+            190,
+            9317
+          ],
+          [
+            77,
+            16245,
+            1043504
+          ],
+          [
+            154,
+            3315517,
+            7304528
+          ],
+          [
+            308,
+            20802,
+            41503
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            8999178496
+          ],
+          [
+            2,
+            255,
+            8999178496
+          ],
+          [
+            4,
+            15,
+            35153041
+          ],
+          [
+            7,
+            75,
+            281224328
+          ],
+          [
+            11,
+            915,
+            562448656
+          ],
+          [
+            14,
+            19125,
+            281224328
+          ],
+          [
+            22,
+            233325,
+            562448656
+          ],
+          [
+            28,
+            36000,
+            35153041
+          ],
+          [
+            44,
+            219600,
+            35153041
+          ],
+          [
+            77,
+            137250,
+            35153041
+          ],
+          [
+            154,
+            261341,
+            717409
+          ],
+          [
+            308,
+            3133918,
+            5021863
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            2771746976768
+          ],
+          [
+            2,
+            93,
+            251976997888
+          ],
+          [
+            4,
+            31,
+            2706784157
+          ],
+          [
+            7,
+            8403,
+            1385873488384
+          ],
+          [
+            11,
+            80525,
+            1385873488384
+          ],
+          [
+            14,
+            781479,
+            125988498944
+          ],
+          [
+            22,
+            7488825,
+            125988498944
+          ],
+          [
+            28,
+            520986,
+            2706784157
+          ],
+          [
+            44,
+            4992550,
+            2706784157
+          ],
+          [
+            77,
+            676651575,
+            692936744192
+          ],
+          [
+            154,
+            198343417033,
+            692936744192
+          ],
+          [
+            308,
+            1923670590,
+            2706784157
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            853698068844544
+          ],
+          [
+            2,
+            585,
+            121956866977792
+          ],
+          [
+            4,
+            9,
+            29774625727
+          ],
+          [
+            7,
+            7353,
+            53356129302784
+          ],
+          [
+            11,
+            31635,
+            15244608372224
+          ],
+          [
+            14,
+            4301505,
+            7622304186112
+          ],
+          [
+            22,
+            18506475,
+            2177801196032
+          ],
+          [
+            28,
+            1058832,
+            29774625727
+          ],
+          [
+            44,
+            2277720,
+            4253517961
+          ],
+          [
+            77,
+            232612155,
+            952788023264
+          ],
+          [
+            154,
+            135573023657,
+            606319651168
+          ],
+          [
+            308,
+            161647359922,
+            208422380089
+          ]
+        ]
+      ]
+    },
+    {
+      "N": 667,
+      "p": 23,
+      "q": 29,
+      "n": 10,
+      "tau_promised": [
+        2,
+        3
+      ],
+      "tau_actual": [
+        411,
+        616
+      ],
+      "accepted_per_state": 411,
+      "population": 616,
+      "B": 3,
+      "accepted_relation_count": 6,
+      "expected_raw_acquisition_attempts": [
+        1232,
+        137
+      ],
+      "exact_final_failure": [
+        495244804096,
+        4820043206693961
+      ],
+      "failure_bound": [
+        5,
+        16
+      ],
+      "primary_completion_bits": 19,
+      "optimized_prime_powers": [
+        [
+          2,
+          512
+        ],
+        [
+          3,
+          729
+        ]
+      ],
+      "hypothetical_relation_bit_bound": 9,
+      "arbitrary_relation_lcm_bit_bound": 54,
+      "adversarial_states_checked": 12,
+      "coordinates_inspected": 7392,
+      "conditional_records": [
+        {
+          "current_lcm": 1,
+          "accepted_points": 411,
+          "missing_prime_bounds": [
+            {
+              "prime": 7,
+              "conditional_deficiency": [
+                88,
+                411
+              ]
+            },
+            {
+              "prime": 11,
+              "conditional_deficiency": [
+                56,
+                411
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 2,
+          "accepted_points": 411,
+          "missing_prime_bounds": [
+            {
+              "prime": 7,
+              "conditional_deficiency": [
+                88,
+                411
+              ]
+            },
+            {
+              "prime": 11,
+              "conditional_deficiency": [
+                56,
+                411
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 4,
+          "accepted_points": 411,
+          "missing_prime_bounds": [
+            {
+              "prime": 7,
+              "conditional_deficiency": [
+                88,
+                411
+              ]
+            },
+            {
+              "prime": 11,
+              "conditional_deficiency": [
+                56,
+                411
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 7,
+          "accepted_points": 411,
+          "missing_prime_bounds": [
+            {
+              "prime": 11,
+              "conditional_deficiency": [
+                56,
+                411
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 11,
+          "accepted_points": 411,
+          "missing_prime_bounds": [
+            {
+              "prime": 7,
+              "conditional_deficiency": [
+                88,
+                411
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 14,
+          "accepted_points": 411,
+          "missing_prime_bounds": [
+            {
+              "prime": 11,
+              "conditional_deficiency": [
+                56,
+                411
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 22,
+          "accepted_points": 411,
+          "missing_prime_bounds": [
+            {
+              "prime": 7,
+              "conditional_deficiency": [
+                88,
+                411
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 28,
+          "accepted_points": 411,
+          "missing_prime_bounds": [
+            {
+              "prime": 11,
+              "conditional_deficiency": [
+                56,
+                411
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 44,
+          "accepted_points": 411,
+          "missing_prime_bounds": [
+            {
+              "prime": 7,
+              "conditional_deficiency": [
+                88,
+                411
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 77,
+          "accepted_points": 411,
+          "missing_prime_bounds": []
+        },
+        {
+          "current_lcm": 154,
+          "accepted_points": 411,
+          "missing_prime_bounds": []
+        },
+        {
+          "current_lcm": 308,
+          "accepted_points": 411,
+          "missing_prime_bounds": []
+        }
+      ],
+      "lcm_distributions": [
+        [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            411
+          ],
+          [
+            2,
+            1,
+            137
+          ],
+          [
+            4,
+            4,
+            411
+          ],
+          [
+            7,
+            2,
+            137
+          ],
+          [
+            11,
+            10,
+            411
+          ],
+          [
+            14,
+            6,
+            137
+          ],
+          [
+            22,
+            10,
+            137
+          ],
+          [
+            28,
+            8,
+            137
+          ],
+          [
+            44,
+            40,
+            411
+          ],
+          [
+            77,
+            20,
+            137
+          ],
+          [
+            154,
+            60,
+            137
+          ],
+          [
+            308,
+            35,
+            411
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            168921
+          ],
+          [
+            2,
+            5,
+            56307
+          ],
+          [
+            4,
+            16,
+            56307
+          ],
+          [
+            7,
+            16,
+            56307
+          ],
+          [
+            11,
+            40,
+            56307
+          ],
+          [
+            14,
+            80,
+            18769
+          ],
+          [
+            22,
+            200,
+            18769
+          ],
+          [
+            28,
+            256,
+            18769
+          ],
+          [
+            44,
+            640,
+            18769
+          ],
+          [
+            77,
+            640,
+            18769
+          ],
+          [
+            154,
+            9600,
+            18769
+          ],
+          [
+            308,
+            65945,
+            168921
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            69426531
+          ],
+          [
+            2,
+            7,
+            7714059
+          ],
+          [
+            4,
+            448,
+            69426531
+          ],
+          [
+            7,
+            38,
+            7714059
+          ],
+          [
+            11,
+            1330,
+            69426531
+          ],
+          [
+            14,
+            798,
+            2571353
+          ],
+          [
+            22,
+            9310,
+            7714059
+          ],
+          [
+            28,
+            17024,
+            7714059
+          ],
+          [
+            44,
+            595840,
+            69426531
+          ],
+          [
+            77,
+            50540,
+            7714059
+          ],
+          [
+            154,
+            1061340,
+            2571353
+          ],
+          [
+            308,
+            39458915,
+            69426531
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            28534304241
+          ],
+          [
+            2,
+            85,
+            9511434747
+          ],
+          [
+            4,
+            1280,
+            9511434747
+          ],
+          [
+            7,
+            800,
+            9511434747
+          ],
+          [
+            11,
+            4880,
+            9511434747
+          ],
+          [
+            14,
+            68000,
+            3170478249
+          ],
+          [
+            22,
+            414800,
+            3170478249
+          ],
+          [
+            28,
+            1024000,
+            3170478249
+          ],
+          [
+            44,
+            6246400,
+            3170478249
+          ],
+          [
+            77,
+            3904000,
+            3170478249
+          ],
+          [
+            154,
+            331840000,
+            1056826083
+          ],
+          [
+            308,
+            19469688305,
+            28534304241
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            11727599043051
+          ],
+          [
+            2,
+            341,
+            3909199681017
+          ],
+          [
+            4,
+            31744,
+            11727599043051
+          ],
+          [
+            7,
+            5602,
+            3909199681017
+          ],
+          [
+            11,
+            161050,
+            11727599043051
+          ],
+          [
+            14,
+            1910282,
+            1303066560339
+          ],
+          [
+            22,
+            54918050,
+            3909199681017
+          ],
+          [
+            28,
+            177829888,
+            3909199681017
+          ],
+          [
+            44,
+            5112371200,
+            11727599043051
+          ],
+          [
+            77,
+            902202100,
+            3909199681017
+          ],
+          [
+            154,
+            307650916100,
+            1303066560339
+          ],
+          [
+            308,
+            8950206173675,
+            11727599043051
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            4820043206693961
+          ],
+          [
+            2,
+            455,
+            535560356299329
+          ],
+          [
+            4,
+            28672,
+            535560356299329
+          ],
+          [
+            7,
+            13072,
+            535560356299329
+          ],
+          [
+            11,
+            196840,
+            535560356299329
+          ],
+          [
+            14,
+            5947760,
+            59506706255481
+          ],
+          [
+            22,
+            89562200,
+            59506706255481
+          ],
+          [
+            28,
+            374800384,
+            59506706255481
+          ],
+          [
+            44,
+            5643796480,
+            59506706255481
+          ],
+          [
+            77,
+            2573092480,
+            59506706255481
+          ],
+          [
+            154,
+            1170757078400,
+            6611856250609
+          ],
+          [
+            308,
+            3965857631245385,
+            4820043206693961
+          ]
+        ]
+      ]
+    },
+    {
+      "N": 253,
+      "p": 11,
+      "q": 23,
+      "n": 8,
+      "tau_promised": [
+        1,
+        2
+      ],
+      "tau_actual": [
+        1,
+        2
+      ],
+      "accepted_per_state": 110,
+      "population": 220,
+      "B": 4,
+      "accepted_relation_count": 5,
+      "expected_raw_acquisition_attempts": [
+        10,
+        1
+      ],
+      "exact_final_failure": [
+        19104,
+        1830125
+      ],
+      "failure_bound": [
+        1,
+        2
+      ],
+      "primary_completion_bits": 15,
+      "optimized_prime_powers": [
+        [
+          2,
+          128
+        ],
+        [
+          3,
+          243
+        ]
+      ],
+      "hypothetical_relation_bit_bound": 7,
+      "arbitrary_relation_lcm_bit_bound": 35,
+      "adversarial_states_checked": 8,
+      "coordinates_inspected": 1760,
+      "conditional_records": [
+        {
+          "current_lcm": 1,
+          "accepted_points": 110,
+          "missing_prime_bounds": [
+            {
+              "prime": 5,
+              "conditional_deficiency": [
+                2,
+                5
+              ]
+            },
+            {
+              "prime": 11,
+              "conditional_deficiency": [
+                2,
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 2,
+          "accepted_points": 110,
+          "missing_prime_bounds": [
+            {
+              "prime": 5,
+              "conditional_deficiency": [
+                2,
+                5
+              ]
+            },
+            {
+              "prime": 11,
+              "conditional_deficiency": [
+                2,
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 5,
+          "accepted_points": 110,
+          "missing_prime_bounds": [
+            {
+              "prime": 11,
+              "conditional_deficiency": [
+                2,
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 10,
+          "accepted_points": 110,
+          "missing_prime_bounds": [
+            {
+              "prime": 11,
+              "conditional_deficiency": [
+                2,
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 11,
+          "accepted_points": 110,
+          "missing_prime_bounds": [
+            {
+              "prime": 5,
+              "conditional_deficiency": [
+                2,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 22,
+          "accepted_points": 110,
+          "missing_prime_bounds": [
+            {
+              "prime": 5,
+              "conditional_deficiency": [
+                2,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 55,
+          "accepted_points": 110,
+          "missing_prime_bounds": []
+        },
+        {
+          "current_lcm": 110,
+          "accepted_points": 110,
+          "missing_prime_bounds": []
+        }
+      ],
+      "lcm_distributions": [
+        [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            110
+          ],
+          [
+            2,
+            3,
+            110
+          ],
+          [
+            5,
+            2,
+            55
+          ],
+          [
+            10,
+            6,
+            55
+          ],
+          [
+            11,
+            1,
+            11
+          ],
+          [
+            22,
+            3,
+            11
+          ],
+          [
+            55,
+            4,
+            11
+          ],
+          [
+            110,
+            1,
+            11
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            12100
+          ],
+          [
+            2,
+            3,
+            2420
+          ],
+          [
+            5,
+            6,
+            3025
+          ],
+          [
+            10,
+            18,
+            605
+          ],
+          [
+            11,
+            6,
+            605
+          ],
+          [
+            22,
+            18,
+            121
+          ],
+          [
+            55,
+            144,
+            605
+          ],
+          [
+            110,
+            69,
+            121
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1331000
+          ],
+          [
+            2,
+            63,
+            1331000
+          ],
+          [
+            5,
+            31,
+            332750
+          ],
+          [
+            10,
+            1953,
+            332750
+          ],
+          [
+            11,
+            133,
+            133100
+          ],
+          [
+            22,
+            8379,
+            133100
+          ],
+          [
+            55,
+            4123,
+            33275
+          ],
+          [
+            110,
+            26824,
+            33275
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            146410000
+          ],
+          [
+            2,
+            51,
+            29282000
+          ],
+          [
+            5,
+            39,
+            9150625
+          ],
+          [
+            10,
+            1989,
+            1830125
+          ],
+          [
+            11,
+            183,
+            1830125
+          ],
+          [
+            22,
+            9333,
+            366025
+          ],
+          [
+            55,
+            114192,
+            1830125
+          ],
+          [
+            110,
+            333417,
+            366025
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            16105100000
+          ],
+          [
+            2,
+            93,
+            1464100000
+          ],
+          [
+            5,
+            71,
+            366025000
+          ],
+          [
+            10,
+            6603,
+            33275000
+          ],
+          [
+            11,
+            3221,
+            322102000
+          ],
+          [
+            22,
+            299553,
+            29282000
+          ],
+          [
+            55,
+            228691,
+            7320500
+          ],
+          [
+            110,
+            637763,
+            665500
+          ]
+        ]
+      ]
+    },
+    {
+      "N": 2773,
+      "p": 47,
+      "q": 59,
+      "n": 12,
+      "tau_promised": [
+        1,
+        2
+      ],
+      "tau_actual": [
+        1,
+        2
+      ],
+      "accepted_per_state": 1334,
+      "population": 2668,
+      "B": 4,
+      "accepted_relation_count": 6,
+      "expected_raw_acquisition_attempts": [
+        12,
+        1
+      ],
+      "exact_final_failure": [
+        47542989376,
+        88055199122167369
+      ],
+      "failure_bound": [
+        3,
+        8
+      ],
+      "primary_completion_bits": 23,
+      "optimized_prime_powers": [
+        [
+          2,
+          2048
+        ],
+        [
+          3,
+          2187
+        ]
+      ],
+      "hypothetical_relation_bit_bound": 11,
+      "arbitrary_relation_lcm_bit_bound": 66,
+      "adversarial_states_checked": 8,
+      "coordinates_inspected": 21344,
+      "conditional_records": [
+        {
+          "current_lcm": 1,
+          "accepted_points": 1334,
+          "missing_prime_bounds": [
+            {
+              "prime": 23,
+              "conditional_deficiency": [
+                2,
+                23
+              ]
+            },
+            {
+              "prime": 29,
+              "conditional_deficiency": [
+                2,
+                29
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 2,
+          "accepted_points": 1334,
+          "missing_prime_bounds": [
+            {
+              "prime": 23,
+              "conditional_deficiency": [
+                2,
+                23
+              ]
+            },
+            {
+              "prime": 29,
+              "conditional_deficiency": [
+                2,
+                29
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 23,
+          "accepted_points": 1334,
+          "missing_prime_bounds": [
+            {
+              "prime": 29,
+              "conditional_deficiency": [
+                2,
+                29
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 29,
+          "accepted_points": 1334,
+          "missing_prime_bounds": [
+            {
+              "prime": 23,
+              "conditional_deficiency": [
+                2,
+                23
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 46,
+          "accepted_points": 1334,
+          "missing_prime_bounds": [
+            {
+              "prime": 29,
+              "conditional_deficiency": [
+                2,
+                29
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 58,
+          "accepted_points": 1334,
+          "missing_prime_bounds": [
+            {
+              "prime": 23,
+              "conditional_deficiency": [
+                2,
+                23
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 667,
+          "accepted_points": 1334,
+          "missing_prime_bounds": []
+        },
+        {
+          "current_lcm": 1334,
+          "accepted_points": 1334,
+          "missing_prime_bounds": []
+        }
+      ],
+      "lcm_distributions": [
+        [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1334
+          ],
+          [
+            2,
+            3,
+            1334
+          ],
+          [
+            23,
+            11,
+            667
+          ],
+          [
+            29,
+            14,
+            667
+          ],
+          [
+            46,
+            33,
+            667
+          ],
+          [
+            58,
+            42,
+            667
+          ],
+          [
+            667,
+            308,
+            667
+          ],
+          [
+            1334,
+            257,
+            667
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1779556
+          ],
+          [
+            2,
+            15,
+            1779556
+          ],
+          [
+            23,
+            132,
+            444889
+          ],
+          [
+            29,
+            210,
+            444889
+          ],
+          [
+            46,
+            1980,
+            444889
+          ],
+          [
+            58,
+            3150,
+            444889
+          ],
+          [
+            667,
+            110880,
+            444889
+          ],
+          [
+            1334,
+            328533,
+            444889
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            2373927704
+          ],
+          [
+            2,
+            63,
+            2373927704
+          ],
+          [
+            23,
+            6083,
+            1186963852
+          ],
+          [
+            29,
+            6097,
+            593481926
+          ],
+          [
+            46,
+            383229,
+            1186963852
+          ],
+          [
+            58,
+            384111,
+            593481926
+          ],
+          [
+            667,
+            37088051,
+            296740963
+          ],
+          [
+            1334,
+            259360472,
+            296740963
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            3166819557136
+          ],
+          [
+            2,
+            255,
+            3166819557136
+          ],
+          [
+            23,
+            17490,
+            197926222321
+          ],
+          [
+            29,
+            44205,
+            197926222321
+          ],
+          [
+            46,
+            4459950,
+            197926222321
+          ],
+          [
+            58,
+            11272275,
+            197926222321
+          ],
+          [
+            667,
+            12370327200,
+            197926222321
+          ],
+          [
+            1334,
+            185540101185,
+            197926222321
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            4224537289219424
+          ],
+          [
+            2,
+            1023,
+            4224537289219424
+          ],
+          [
+            23,
+            3218171,
+            2112268644609712
+          ],
+          [
+            29,
+            5127787,
+            1056134322304856
+          ],
+          [
+            46,
+            3292188933,
+            2112268644609712
+          ],
+          [
+            58,
+            5245726101,
+            1056134322304856
+          ],
+          [
+            667,
+            16502095417577,
+            528067161152428
+          ],
+          [
+            1334,
+            511561616456003,
+            528067161152428
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            5635532743818711616
+          ],
+          [
+            2,
+            4095,
+            5635532743818711616
+          ],
+          [
+            23,
+            9252243,
+            352220796488669476
+          ],
+          [
+            29,
+            74352915,
+            704441592977338952
+          ],
+          [
+            46,
+            37887935085,
+            352220796488669476
+          ],
+          [
+            58,
+            304475186925,
+            704441592977338952
+          ],
+          [
+            667,
+            1375862474676690,
+            88055199122167369
+          ],
+          [
+            1334,
+            86679289104501303,
+            88055199122167369
+          ]
+        ]
+      ]
+    },
+    {
+      "N": 77,
+      "p": 7,
+      "q": 11,
+      "n": 7,
+      "tau_promised": [
+        1,
+        1
+      ],
+      "tau_actual": [
+        1,
+        1
+      ],
+      "accepted_per_state": 60,
+      "population": 60,
+      "B": 2,
+      "accepted_relation_count": 5,
+      "expected_raw_acquisition_attempts": [
+        5,
+        1
+      ],
+      "exact_final_failure": [
+        3367,
+        759375
+      ],
+      "failure_bound": [
+        7,
+        16
+      ],
+      "primary_completion_bits": 7,
+      "optimized_prime_powers": [
+        [
+          2,
+          64
+        ]
+      ],
+      "hypothetical_relation_bit_bound": 5,
+      "arbitrary_relation_lcm_bit_bound": 25,
+      "adversarial_states_checked": 8,
+      "coordinates_inspected": 480,
+      "conditional_records": [
+        {
+          "current_lcm": 1,
+          "accepted_points": 60,
+          "missing_prime_bounds": [
+            {
+              "prime": 3,
+              "conditional_deficiency": [
+                1,
+                3
+              ]
+            },
+            {
+              "prime": 5,
+              "conditional_deficiency": [
+                1,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 2,
+          "accepted_points": 60,
+          "missing_prime_bounds": [
+            {
+              "prime": 3,
+              "conditional_deficiency": [
+                1,
+                3
+              ]
+            },
+            {
+              "prime": 5,
+              "conditional_deficiency": [
+                1,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 3,
+          "accepted_points": 60,
+          "missing_prime_bounds": [
+            {
+              "prime": 5,
+              "conditional_deficiency": [
+                1,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 5,
+          "accepted_points": 60,
+          "missing_prime_bounds": [
+            {
+              "prime": 3,
+              "conditional_deficiency": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 6,
+          "accepted_points": 60,
+          "missing_prime_bounds": [
+            {
+              "prime": 5,
+              "conditional_deficiency": [
+                1,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 10,
+          "accepted_points": 60,
+          "missing_prime_bounds": [
+            {
+              "prime": 3,
+              "conditional_deficiency": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "current_lcm": 15,
+          "accepted_points": 60,
+          "missing_prime_bounds": []
+        },
+        {
+          "current_lcm": 30,
+          "accepted_points": 60,
+          "missing_prime_bounds": []
+        }
+      ],
+      "lcm_distributions": [
+        [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            60
+          ],
+          [
+            2,
+            1,
+            20
+          ],
+          [
+            3,
+            1,
+            30
+          ],
+          [
+            5,
+            1,
+            15
+          ],
+          [
+            6,
+            1,
+            10
+          ],
+          [
+            10,
+            1,
+            5
+          ],
+          [
+            15,
+            2,
+            15
+          ],
+          [
+            30,
+            2,
+            5
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            3600
+          ],
+          [
+            2,
+            1,
+            240
+          ],
+          [
+            3,
+            1,
+            450
+          ],
+          [
+            5,
+            1,
+            150
+          ],
+          [
+            6,
+            1,
+            30
+          ],
+          [
+            10,
+            1,
+            10
+          ],
+          [
+            15,
+            4,
+            75
+          ],
+          [
+            30,
+            4,
+            5
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            216000
+          ],
+          [
+            2,
+            7,
+            24000
+          ],
+          [
+            3,
+            13,
+            108000
+          ],
+          [
+            5,
+            31,
+            54000
+          ],
+          [
+            6,
+            91,
+            12000
+          ],
+          [
+            10,
+            217,
+            6000
+          ],
+          [
+            15,
+            403,
+            27000
+          ],
+          [
+            30,
+            2821,
+            3000
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            12960000
+          ],
+          [
+            2,
+            17,
+            864000
+          ],
+          [
+            3,
+            1,
+            162000
+          ],
+          [
+            5,
+            13,
+            270000
+          ],
+          [
+            6,
+            17,
+            10800
+          ],
+          [
+            10,
+            221,
+            18000
+          ],
+          [
+            15,
+            13,
+            3375
+          ],
+          [
+            30,
+            221,
+            225
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            777600000
+          ],
+          [
+            2,
+            341,
+            259200000
+          ],
+          [
+            3,
+            121,
+            388800000
+          ],
+          [
+            5,
+            781,
+            194400000
+          ],
+          [
+            6,
+            41261,
+            129600000
+          ],
+          [
+            10,
+            266321,
+            64800000
+          ],
+          [
+            15,
+            94501,
+            97200000
+          ],
+          [
+            30,
+            32224841,
+            32400000
+          ]
+        ]
+      ]
+    }
+  ],
+  "adverse_selection": {
+    "N": 145,
+    "relation": 4,
+    "condition": "u^4=1 modN",
+    "accepted": 16,
+    "unit_population": 112,
+    "probability": [
+      1,
+      7
+    ],
+    "B": 3,
+    "full_annihilator": false
+  },
+  "scope": "Groups and factors supplied only for complete finite diagnostic checks; relation acquisition remains a premise."
+}

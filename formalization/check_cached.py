@@ -1,0 +1,78 @@
+"""Recheck the proof library using existing Lean/mathlib build artifacts.
+
+No dependencies are fetched or modified. Paths supplied on the command line
+are local configuration, not part of the repository's dependency pins.
+"""
+from pathlib import Path
+import argparse
+import json
+import os
+import subprocess
+
+ROOT = Path(__file__).resolve().parent.parent
+MODULES = (
+    'StreamPowers',
+    'GeometricSupport',
+    'SupportSaturation',
+    'ResidualAnnihilator',
+    'ControlProbability',
+    'TransportRecurrence',
+    'Discussion',
+    'InitialDistribution',
+    'RestartBound',
+    'CollisionCertificate',
+    'SmallPrimeCompletion',
+    'CayleyFeedback',
+    'PrimeDeficiencyProbability',
+)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--lean', default='lean', help='Lean 4.35.0 executable')
+    parser.add_argument('--packages', type=Path, default=ROOT / '.lake/packages',
+                        help='existing Lake package directory with compiled dependencies')
+    parser.add_argument('--check-observation', action='store_true',
+                        help='also elaborate the optional observation executable, without running it')
+    args = parser.parse_args()
+    packages = args.packages.resolve()
+    version = subprocess.check_output([args.lean, '--version'], text=True)
+    if 'version 4.35.0,' not in version:
+        raise SystemExit('Expected Lean 4.35.0; found ' + version.strip())
+    manifest = json.loads((ROOT / 'lake-manifest.json').read_text())
+    mathlib_entry = next(p for p in manifest['packages'] if p['name'] == 'mathlib')
+    actual = subprocess.check_output(
+        ['git', '-C', str(packages / 'mathlib'), 'rev-parse', 'HEAD'], text=True).strip()
+    if actual != mathlib_entry['rev']:
+        raise SystemExit('The supplied mathlib checkout does not match the pinned revision')
+    dependencies = []
+    for package in manifest['packages']:
+        location = packages / package['name']
+        commit = subprocess.check_output(
+            ['git', '-C', str(location), 'rev-parse', 'HEAD'], text=True).strip()
+        if commit != package['rev']:
+            raise SystemExit('Dependency revision mismatch: ' + package['name'])
+        library = location / '.lake/build/lib/lean'
+        if library.is_dir():
+            dependencies.append(library)
+    target = ROOT / '.lake/build/lib/lean'
+    (target / 'Wimmelbilder').mkdir(parents=True, exist_ok=True)
+    env = os.environ.copy()
+    env['LEAN_PATH'] = os.pathsep.join(map(str, [target, ROOT / 'formalization', *dependencies]))
+    sources = [Path('Wimmelbilder') / (name + '.lean') for name in MODULES]
+    sources.append(Path('Wimmelbilder.lean'))
+    for source in sources:
+        print('Checking ' + str(source), flush=True)
+        subprocess.run([args.lean, '-o', str(target / source.with_suffix('.olean')),
+                        str(ROOT / 'formalization' / source)],
+                       cwd=ROOT, env=env, check=True)
+    if args.check_observation:
+        source = ROOT / 'formalization/observations/LargeStreamChecks.lean'
+        subprocess.run([args.lean, '-o', str(target / 'LargeStreamChecks.olean'), str(source)],
+                       cwd=ROOT, env=env, check=True)
+    print(f'All {len(MODULES)} proof modules and the umbrella module checked.')
+    print('No numerical observation was executed; no fresh dependency build was performed.')
+
+
+if __name__ == '__main__':
+    main()

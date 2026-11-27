@@ -1,0 +1,36 @@
+# Research status
+
+The research question is whether structured sources or coefficient-dependent dynamics can lead to a probabilistic algorithm whose expected bit complexity is polynomial in the bit length of a semiprime. A successful conditional reduction is progress toward this question; it is not a proof that the condition can be obtained efficiently.
+
+## Checked chain of implications
+
+Write `n` for an input bit bound. Let `a > 0` be an annihilating order bound for an element `x`, let `E` be an existing exponent, and let `S > 0` be a compiled source.
+
+1. The prime divisors appearing in differences of `1,b,...,b^m`, for `m >= 2`, are exactly those appearing in `b` and `b^k-1` for `1 <= k <= m`.
+2. If `a < 2^n` and every prime dividing `a` divides `S`, then `a` divides `S^n`.
+3. It suffices to cover the primes of `a/gcd(a,E)` to obtain `a | E*S^n`.
+4. In any monoid, `x^a = 1` then implies that the stream starting at `x^E` and repeatedly raising to `S`, for `n` steps, ends at one.
+5. In a finite process with at most `B` available controls per state, a successful control word of length at most `d` gives success probability at least `B^(-d)` under fresh uniform choices from the available controls.
+
+These statements are proved in [Lean](../formalization/README.md). The fifth statement explicitly assumes reachability. It applies to a joint state with one shared control; it does not require independent local components.
+
+## What the large measurements establish
+
+The order-source experiment ran twelve full streams at actual 2048- and 4096-bit input sizes, using three fixed recipes and two paired raw draws per size. All missed. Six separately computed final powers agreed with the streamed endpoints. Two further native Lean evaluations reproduced full-stream endpoints at these sizes.
+
+For these fixed sources, residual image orders give exact upper bounds on raw success probability, ranging from `2^(-1018)` to `2^(-2040)`. These bounds include initial nonunit draws and the halving branch. They use the certified factors diagnostically and are not estimates from twelve misses. They do not apply without further argument when the source itself depends on the sampled element.
+
+The coefficient-feedback experiment completed sixteen trajectories of three readouts and two additional degree-24 acquisitions. All missed. There were 42 distinct experimental quotient powers after exact-query reuse. The observations establish feasibility at small quotient degrees, not a general reachability estimate.
+
+## Next mathematical targets
+
+- Prove that a publicly generated source covers enough residual order support with inverse-polynomial probability, while charging its construction and representation costs.
+- Alternatively, prove that an inverse-polynomial fraction of initial joint states admit separating control words with inverse-polynomial `B^(-d)`. Together with the checked control theorem, this would give an explicit success bound.
+- For sample-dependent sources and feedback, count the actual joint law. A uniform-source estimate cannot be reused after conditioning on a relation extracted from that same source.
+- Separate space savings from arithmetic savings. Shared tables and streamed exponents help only to the extent that the costs of construction, lookup, readout, and coverage are all bounded.
+
+No finite collection of failed seeds rules out a probabilistic algorithm. Conversely, restarting only yields polynomial expected time after an adequate per-attempt success probability and per-attempt cost have been established.
+
+## Scope of this initial repository
+
+This is a curated starting point from a longer mathematical discussion. It includes the currently checked Lean development and portable versions of the latest experiments. It does not claim to archive or formalize every earlier round. Complexity assessments and the manuscript distinguish checked theorems, ordinary mathematical proofs, observations, and open premises.

@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local mathematical build and experiment outputs
+.lake/
+.build/
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.trace
+.venv/
+.DS_Store
+*.aux
+*.log
+*.out
+*.toc
+.env
+.env.*
+
+*.local.json

@@ -1,0 +1,47 @@
+# Numerical experiments
+
+These are self-contained extractions of the mathematical experiments. They import no files from the original working archive. Use Python 3.10 or newer; native runs require the version of `python-flint` pinned in `requirements.txt`.
+
+From the repository root:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r code/requirements.txt
+```
+
+## Small checks and input certificates
+
+```sh
+python code/order_stream.py smoke
+python code/order_stream.py check-fixtures
+python code/feedback.py smoke
+python code/feedback.py sprint-checks
+python code/fixtures/orders-completion-checks.py
+```
+
+The order smoke checks and prime-certificate checker use only Python's standard library. Feedback computation uses FLINT. The completion checks enumerate finite cyclic models, including adversarial sample selection and history-dependent accepted-relation batches. Finite checks support diagnosis; the notes state the general proofs separately.
+
+## Actual 2048- and 4096-bit runs
+
+```sh
+python code/order_stream.py large --bits 4096 --recipe geometric61 --draws 1 --output code/results/orders-replay.local.json
+python code/feedback.py verify-archive --all --output code/results/feedback-check.local.json
+python code/feedback.py large --bits all --output code/results/feedback-replay.local.json
+```
+
+Use `--help` on each command for the available parameters. Order-stream runs default to all saturation steps; `--steps` explicitly requests an incomplete prefix. `--compare-final` additionally materializes and charges the final exponent. Feedback `large` replays the declared trajectories and size sweep. Generated `*.local.json` files are ignored by Git so these examples do not overwrite the historical records.
+
+The constructed semiprimes and their primality certificates are in `fixtures/`. Their factors are available for certification and explicitly named diagnostics. Public source compilation, modular streaming, and coefficient-feedback routines receive only the modulus and public parameters.
+
+## Saved results and scope
+
+- `orders-historical.json` and `feedback-historical.json` retain historical measurements and all relevant outcomes.
+- `orders-extraction-check.json`, `feedback-extraction-checks.json`, and `feedback-portable-rerun.json` record checks of the portable extraction separately from the earlier timings.
+- `orders-completion-checks.json` and `feedback-sprint-checks.json` record bounded mechanism checks from the mathematical sprint.
+
+The order extraction reproduced three selected large traces exactly. The feedback extraction reproduced all 42 archived large acquisitions, including coefficients, transport, character patterns, and tested minor values. The portable feedback reader directly enumerates the complete coefficient and within-block two-by-two-minor family; historical timings of the older optimized reader are not attributed to this implementation.
+
+No large trajectory in these saved experiments found a factor. This does not establish a general impossibility. Exact probability bounds for the fixed order-source recipes, and the different scope of dependent feedback, are explained in [the notes](../notes/research-status.md).
+
+Numerical arithmetic, prime-certificate checks, and wall-clock measurements are distinct from the kernel-checked algebra in [formalization](../formalization/README.md).

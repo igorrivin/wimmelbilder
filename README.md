@@ -1,1 +1,52 @@
 # wimmelbilder
+
+Mathematical experiments and Lean proofs about semiprime factorization, structured order sources, and coefficient feedback in polynomial quotients.
+
+The current results are **conditional reductions and measured experiments**. They do not prove a probabilistic polynomial-time factorization algorithm, nor a lower bound against all such algorithms. The open step is a quantitative source-coverage or controlled-reachability theorem.
+
+## Start here
+
+- [Research status and next proof targets](notes/research-status.md)
+- [Complexity results to discuss with Blake](notes/complexity-for-blake.md)
+- [Selection-safe relation completion](notes/sprint-relations.md) and [accepted-relation batches](notes/sprint-sources.md)
+- [Working manuscript](manuscript/conditional-annihilators-and-feedback.md)
+- [Lean statements and build instructions](formalization/README.md)
+- [Python experiments and reproduction](code/README.md)
+
+## Layout
+
+| Directory | Contents |
+|---|---|
+| `notes/` | Derivations, complexity assessments, experiment interpretation, and open questions |
+| `manuscript/` | Developing mathematical exposition with explicit proof status |
+| `formalization/` | Lean source, with hypotheses retained in theorem statements |
+| `code/` | Portable Python experiments, constructed input fixtures, and saved numerical results |
+
+## What is checked
+
+The Lean development covers geometric-table prime support, saturation of that support into divisibility, removal of an existing exponent's contribution via a gcd, streamed powering, a coefficient-transport recurrence, and a finite controlled-process probability bound. It uses Lean's standard foundations and mathlib, with no `sorry` or additional axioms in the proofs.
+
+Native numerical evaluations are recorded separately from kernel-checked proofs. The 2048- and 4096-bit measurements use two constructed, certified semiprimes. Their factors appear only in input certification and explicitly labeled diagnostic calculations; the public routines receive the modulus and public parameters.
+
+The historical large runs found no factors. For the fixed order-source recipes, exact residual-order calculations provide much stronger information than the small sample of misses. For coefficient feedback, the saved misses supply no general success-probability conclusion.
+
+## Build and reproduce
+
+With the pinned Lean toolchain installed:
+
+```sh
+lake exe cache get
+lake build
+```
+
+The exact mathlib revision is pinned in `lakefile.toml`. See [formalization](formalization/README.md) for verification scope and optional numerical checks.
+
+For Python:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r code/requirements.txt
+```
+
+Then follow the self-contained commands in [code/README.md](code/README.md). Large runs report actual wall time; historical times are retained as historical measurements, not promised performance.

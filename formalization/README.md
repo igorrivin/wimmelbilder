@@ -1,0 +1,79 @@
+# Checked mathematical statements
+
+`Wimmelbilder` is a Lean library for exact algebraic and conditional probability statements used in this project. Import it with:
+
+```lean
+import Wimmelbilder
+```
+
+The existing declaration namespace is `SemiprimeDiscussion`. The library contains thirteen theorem-bearing modules, including `Discussion`; the umbrella module imports them all. It does **not** assert a general polynomial-time factoring algorithm.
+
+## Reproduce the checks
+
+The repository pins Lean **4.35.0** in `lean-toolchain` and mathlib commit **`56a005855ea17e0b0958f73ec801ae140b0a1679`** in both `lakefile.toml` and `lake-manifest.json`. The manifest also pins mathlib's transitive dependencies.
+
+With Lean managed by elan, run these commands from the repository root:
+
+```sh
+lake exe cache get
+lake build Wimmelbilder
+```
+
+The first command obtains mathlib's build cache and requires network access on a fresh checkout. Building mathlib from source is also possible. The default `lake build` target is only the proof library.
+
+The packaged sources were checked individually with Lean 4.35.0 against already compiled dependencies at the pinned commits, then the umbrella module was checked. Lake parsed the package configuration successfully. **A fresh network-dependent Lake build was not performed during packaging.** The completed check therefore establishes elaboration of the packaged proof sources with the pinned local dependencies, rather than success of a new dependency download or native executable build.
+
+For an existing dependency cache, the following portable checker verifies each dependency's Git revision and recompiles the library without downloading or modifying dependencies:
+
+```sh
+python3 formalization/check_cached.py --lean lean --packages .lake/packages
+```
+
+An external cache can be supplied with `--packages`; an explicit Lean executable can be supplied with `--lean`. No machine-specific paths are stored in this repository. Build outputs go under `.lake/build/lib/lean`.
+
+The proof sources use no `sorry`, custom axiom declarations, `unsafe`, or `native_decide`. The included `#print axioms` commands report only subsets of Lean's standard `propext`, `Classical.choice`, and `Quot.sound`. This statement concerns the library's theorem proofs; it does not turn numerical experiments into kernel-checked propositions.
+
+## Exact proved scopes
+
+| Module | Main checked statement | Important hypotheses and limits |
+|---|---|---|
+| [StreamPowers](Wimmelbilder/StreamPowers.lean) | Repeated powering satisfies `streamPower (u ^ E) S k = u ^ (E * S ^ k)`. The corresponding `ZMod`, canonical-residue, and executable `Nat.powMod` identities are also proved. | The monoid identity needs no primality or unit assumption. It does not prove the correctness or running time of an external native arithmetic library. |
+| [GeometricSupport](Wimmelbilder/GeometricSupport.lean) | A prime divides some `b^j - b^i`, with `i < j ≤ m`, exactly when it divides `b` or some `b^k - 1`, with `1 ≤ k ≤ m`. | The public statement assumes prime `r`, `b ≥ 2`, and `m ≥ 2`. A helper proves the same divisibility equivalence for every natural base. Subtraction is natural truncated subtraction. |
+| [SupportSaturation](Wimmelbilder/SupportSaturation.lean) | If every prime divisor of `a` divides `S`, then `a ∣ S^n`. | Requires `a > 0`, `S > 0`, and `a < 2^n`. It assumes support coverage rather than constructing it. |
+| [ResidualAnnihilator](Wimmelbilder/ResidualAnnihilator.lean) | Coverage of the prime divisors of `a / gcd(a,E)` implies `a ∣ E*S^n`. Thus `x^a = 1` implies `x^(E*S^n) = 1`. | Requires the same positivity and size bound. `E` may be zero. The element theorem works in any monoid and does not require `a` to be the exact order. |
+| [TransportRecurrence](Wimmelbilder/TransportRecurrence.lean) | For `scale(k)=u^(k/r)*v^((N-k)/s)`, increasing `k` multiplies by `u` exactly when `r ∣ k+1`, and by `v⁻¹` exactly when `s ∣ N-k`. Also `scale(0)=v^(N/s)`. | Requires a commutative group, positive `r,s`, and `k < N`. These assumptions justify the inverse and natural-quotient boundary rules. |
+| [ControlProbability](Wimmelbilder/ControlProbability.lean) | The explicitly defined rational uniform-control probability lies in `[0,1]`. Reachability within `d` steps with at most `B` available actions implies probability at least `B^(-d)`. At most 60 controls and a path of length at most two give `1/3600`. | Requires `B ≥ 1` and an explicit reachability premise. The theorem does not prove that arbitrary arithmetic states have such a path. Probability is defined by a finite recursion, with fresh uniform choices at each state and success absorbing. |
+| [Discussion](Wimmelbilder/Discussion.lean) | `filtered_stream_annihilates` composes residual-support saturation with the powering-stream identity. | It retains the residual-support premise. It does not assert a source-acquisition theorem or a factoring-success probability. |
+
+## Proofs added during the focused sprint
+
+| Module | Checked result | Remaining scope |
+|---|---|---|
+| [InitialDistribution](Wimmelbilder/InitialDistribution.lean) | A fraction `alpha` of initial states with short successful paths yields success at least `alpha * B^(-d)`. | The good initial set and its reachability are premises. |
+| [RestartBound](Wimmelbilder/RestartBound.lean) | `(1-p)^k <= 1/(1+k*p)`; `k*p >= 1` gives failure at most one half. | Interpreting the left side as a failure probability requires independent attempts. |
+| [CollisionCertificate](Wimmelbilder/CollisionCertificate.lean) | A collision of filtered powers yields a positive scalar annihilator; finite weighted-catalog inequalities control fresh-sample transfer. | Acquisition rates are not supplied. |
+| [SmallPrimeCompletion](Wimmelbilder/SmallPrimeCompletion.lean) | Large-prime coverage and a certified cyclic-coordinate relation imply `a` divides `M*(B!)^n`. | The group-to-coordinate interpretation and halving success law are not formalized here. |
+| [CayleyFeedback](Wimmelbilder/CayleyFeedback.lean) | Exact field identities conjugate a particular quadratic feedback map to powering, including the iterate formula. | The separate basin counts and arithmetic acquisition estimates are ordinary mathematical proofs. |
+| [PrimeDeficiencyProbability](Wimmelbilder/PrimeDeficiencyProbability.lean) | Exact cyclic-coordinate deficiency probability `1/r`, finite union and cutoff bounds, and subtraction under arbitrary selection. | The full semiprime reduction and expected bit complexity still combine these with ordinary mathematical arguments. |
+
+See [relation completion](../notes/sprint-relations.md) and [accepted batches](../notes/sprint-sources.md) for the conditional reduction and its explicit acquisition premise.
+
+## Optional numerical observations
+
+[observations/LargeStreamChecks.lean](observations/LargeStreamChecks.lean) retains two endpoint fixtures from the R114 2048- and 4096-bit experiments. It checks them by executing `fastResidueStream`. It is a separate executable, is not imported by `Wimmelbilder`, and contains no theorem certifying the literal expected endpoints.
+
+To build and run it explicitly:
+
+```sh
+lake exe largeStreamChecks
+```
+
+The packaging check elaborated this executable but did not run it or build a native binary. With the cache checker, `--check-observation` likewise only elaborates it; there is no `#eval` in the packaged file. The generic stream identity remains a proof, while endpoint comparisons and timings remain numerical observations.
+
+## Remaining mathematical work
+
+The principal open construction is a public, polynomial-cost source that obtains enough residual prime support with a proved inverse-polynomial probability or suitable weighted drift on general semiprimes. The saturation and annihilator theorems make the consequence of such coverage exact; they do not supply the missing source.
+
+For controlled feedback, a general short-reachability theorem remains unproved. The formal probability bound applies once reachability has been established, and finite model observations do not establish that premise for arbitrary inputs.
+
+Early halving exits, their factoring-success laws, adaptive stopping-time bounds, and total bit-complexity bounds discussed in the notes have not been formalized in this library. Nor does the library prove general AKS-to-factorization implications, general semiprime recognition, or a polynomial-cost coefficient/sign-mask evaluator. These are separate proof obligations, not hidden assumptions discharged by the current modules.
