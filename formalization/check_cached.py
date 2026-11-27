@@ -32,6 +32,9 @@ MODULES = (
     'TracePowerSelector',
     'CollisionFiber',
     'CollisionStar',
+    'GraphCovers',
+    'MonomialCertificate',
+    'CompactSubgroups',
 )
 
 

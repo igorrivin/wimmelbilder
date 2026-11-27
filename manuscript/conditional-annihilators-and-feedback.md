@@ -6,7 +6,7 @@
 
 Let `N = pq`, where `p` and `q` are distinct odd primes, and let `n = bitlength(N)`. We consider public computations using `N` and auxiliary parameters, without being given either factor.
 
-The central route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Each construction retains its quantitative acquisition premise.
+The central route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
 An algorithm with expected time polynomial in `n` would require both a polynomial cost for an attempt and an inverse-polynomial success probability, or a suitable progress theorem. Efficient arithmetic by itself supplies only the first part.
 
@@ -422,3 +422,80 @@ $$
 $$
 
 Thus the forest improves single-selected-collision success by at most a factor of two, and constant success still requires $m=\Omega(\sqrt K)$ for this full-image collision channel. This bound does not cover partial local collisions detected by gcds of unequal images, other readouts, or other source distributions. The [forest proof](../notes/image-collision-forest.md) specifies the full algorithm and its costs. Shared anchors remove a correlation obstacle; a general polynomial-cost acquisition theorem remains open.
+
+## 14. Succinct covers and integer relation witnesses
+
+A graph cover can change the root relations. A single loop $x^2=x$ forces a unit $x=1$, whereas its $k$-cycle cover with $x_i^2=x_{i+1}$ closes exactly when $u^{2^k-1}=1$. For $1\le k\le R$, all these relations divide the containing exponent $\prod_{j=1}^R(2^j-1)$, with $O(R^2)$ bits. The bound uses the number of lifted vertices, not the size of the base graph.
+
+More generally, with a fixed public alphabet of $s$ positive scalar edge labels and at most $V$ explicit vertices, the rooted joins use products of at most $2V-1$ labels. There are at most $\binom{2V-1+s}{s}$ distinct such monomials. For constant $s$, the product of these monomials and their nonzero pairwise differences has polynomial bit length and contains every identity-anchor or inconsistent-edge root certificate. This containment does not bound direct factor exits or succinct covers of unbounded numerical degree; the [full argument](../notes/critical-path.md) states its hypotheses and costs.
+
+Large degree alone does not force large readout cost. For positive $k$, a cycle with multiplication transport $x_i=u^i z$ closes exactly when $u^k=1$. A binary $k$ has only $O(\log(k+1))$ bits, and this closure can be verified by ordinary modular powering in polynomial work in $n$ and that bit length. In contrast, the particular written certificate $2^k-1$ has $k$ bits. `GraphCovers` checks these two closure identities and the bounded-product implication.
+
+### Proposition 12: a selected-source integer witness — Lean-checked
+
+Let $g_1,\ldots,g_d$ lie in a commutative group. Let $B$ be a rectangular integer matrix with verified column relations
+
+$$
+\prod_{i=1}^d g_i^{B_{i\ell}}=1\qquad\text{for every column }\ell.
+$$
+
+If an integer vector $z$ and nonzero integer $M$ satisfy $Bz=M e_j$, then
+
+$$
+g_j^{|M|}=1,\qquad |M|>0.
+$$
+
+**Proof.** Raise column $\ell$ to exponent $z_\ell$ and multiply all resulting identities. Commutation gives exponent $\sum_\ell B_{i\ell}z_\ell$ on generator $g_i$, leaving $g_j^M=1$. Inverting when necessary gives the positive absolute-value relation. `MonomialCertificate` checks this proof for finite row and column types, including singular and rectangular arrays.
+
+For a square $B$ with nonzero determinant, the adjugate supplies such a witness with $M=\det B$. If $H=\max(1,\max_{i\ell}|B_{i\ell}|)$, then $|\det B|\le d!H^d$, so its bit length is $O(d\log(d+1)+d\log(H+1))$. Determinant computation and column verification have polynomial bit cost in their explicit input sizes. This adjugate specialization and cost analysis are ordinary proofs; no permutation expansion of the determinant is required.
+
+Singular matrices can retain the selected-source witness. For example, multiplication transport on $(x,u)$ has column exponent matrix
+
+$$
+A=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad
+A^k-I=\begin{pmatrix}0&0\\k&0\end{pmatrix}.
+$$
+
+The first column of the closure matrix is $k e_2$, giving $u^k=1$ whenever the transport closes. Its entries have $O(\log(k+1))$ bits. General matrix powers need not have this size bound; construction, verification, witness length, and source linkage must each be justified. The [cover note](../notes/graph-covers.md) gives the explicit interface.
+
+## 15. Subgroup presentations and compact sampling
+
+Reidemeister–Schreier provides a subgroup construction. Given a finite presentation $\Gamma=\langle a_1,\ldots,a_r\mid R\rangle$, an index-$D$ subgroup, a verified right-coset action, and a Schreier transversal, its generators have the form
+
+$$
+s_{t,a}=ta\,\overline{ta}^{-1}.
+$$
+
+Rewriting conjugated relators produces a subgroup presentation. For explicit coset tables and a tree transversal, the rewriting uses $O(Dr+D\sum_{r_0\in R}|r_0|)$ table steps, after acquiring the coset data. Shared transversal images similarly evaluate Schreier generators using $O(Dr)$ group operations. Compressed actions can have different costs; this explicit-index bound is not a lower bound for every representation.
+
+To use Proposition 12, the arithmetic generator images and relations must be verified. An abstract return to the base coset only asserts subgroup membership. Already $\Gamma=\langle a\rangle\cong\mathbb Z$ and its subgroup $\langle a^k\rangle$ have a computable $k$-cycle action and a one-generator subgroup presentation, but an arbitrary arithmetic image $a\mapsto u$ need not satisfy $u^k=1$.
+
+For relators inherited from an already verified homomorphism into commuting units, abelianization makes the relation explicit. Let $B_0$ contain the base-relator exponent sums, $S$ the base-word exponent sums of the Schreier generators, and $B_H$ the rewritten-relator exponent sums. Then
+
+$$
+S B_H=B_0 C.
+$$
+
+Here $C$ records the conjugated base relators; conjugation vanishes under exponent summation. Thus $B_Hz=Mw$ implies $B_0(Cz)=M(Sw)$. If the source is already linked to that base word, this scalar consequence is inherited from the base relation lattice. This implication does not cover separately acquired arithmetic relations, subgroup representations that do not extend to the base group, noncommutative readouts, or direct factors. These are ordinary presentation arguments, not Lean claims.
+
+### Proposition 13: exponentially many compactly sampled subgroups
+
+For each binary $k\times k$ matrix $A$, define
+
+$$
+H_A=\{(x,Ax):x\in\mathbb F_2^k\}\le\mathbb F_2^{2k}.
+$$
+
+There are exactly $2^{k^2}$ distinct such subgroups. Each has index $2^k$, can be sampled uniformly with $k^2$ independent fair bits, and admits the compact coset map
+
+$$
+s_A(x,y)=y-Ax.
+$$
+
+**Proof.** Projection onto the first coordinate identifies $H_A$ with $\mathbb F_2^k$. Distinct matrices have distinct graphs. The syndrome map is surjective, with kernel $H_A$, and its translations describe the coset action. Matrix-vector multiplication and syndrome comparison take $O(k^2)$ bit work. No list of the $2^k$ cosets is needed.
+
+`CompactSubgroups` checks the graph/kernel identity, syndrome surjectivity, injectivity of the graph family, triangular coordinates, and explicit graph/fiber equivalences for general linear maps. The numerical binary cardinalities, exact sampling law, and bit costs above are ordinary finite-dimensional arguments.
+
+Pulling these subgroups back under the free group on $2k$ generators preserves the compact action and index, although the full free rank is $1+2^k(2k-1)$. Thus an exponentially large subgroup family and exponential cover degree are both compatible with a polynomial-size sampling description. This is a concrete candidate family in the finite-quotient approach to subgroup growth; it does not rely on an asymptotic counting estimate.
+
+The remaining arithmetic assertion is a success bound for a specified construction using these samples. A representation of the finite elementary-abelian group itself has only elements of order dividing two in its image. A free-group representation can contain an arbitrary source, but a zero syndrome then asserts membership rather than arithmetic annihilation. A valid construction must bridge that distinction by producing verified linked relations, a suitable representation, or a direct factor with inverse-polynomial probability. The [critical-path review](../notes/critical-path.md) keeps this quantitative target separate from the established sampling and certificate theorems.

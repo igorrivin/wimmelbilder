@@ -86,6 +86,14 @@ The [graph extractor](../notes/relation-graphs.md) uses a spanning tree and an e
 
 [CollisionStar](Wimmelbilder/CollisionStar.lean) extends this to an arbitrary family sharing one anchor. The complete vector of kernel ratios and the anchor determine all the lifts bijectively, and every fixed ratio vector has the same fiber cardinality. The joint iid interpretation across image classes, occupancy recurrence, and expected stopping cost are ordinary proofs in [the forest note](../notes/image-collision-forest.md).
 
+## Covers and integer relation witnesses
+
+[GraphCovers](Wimmelbilder/GraphCovers.lean) checks constant-label cycle closure, containment in the product for bounded lifted lengths, and the distinct squaring and multiplication-transport closure laws. These are group identities with supplied closure hypotheses, not a formalization of combinatorial covers or a construction of the closure.
+
+[MonomialCertificate](Wimmelbilder/MonomialCertificate.lean) checks integer combinations of verified multiplicative relations and the selected-coordinate witness `B*z = M*e_j`. A nonzero signed `M` gives the positive relation with exponent `M.natAbs`. Singular and rectangular relation arrays are allowed; commutation is explicit. The determinant/adjugate specialization, Reidemeister–Schreier arguments, subgroup-family counts, and bit costs are ordinary proofs in [the cover note](../notes/graph-covers.md).
+
+[CompactSubgroups](Wimmelbilder/CompactSubgroups.lean) proves that the graph of a linear map is the kernel of the syndrome `(x,y) ↦ y-Ax`, that the syndrome is surjective, and that distinct maps have distinct graphs. It also checks triangular coordinates and explicit graph/fiber equivalences. These support the ordinary finite binary counts and compact sampler in the cover note; no arithmetic acquisition probability is asserted.
+
 ## Optional numerical observations
 
 [observations/LargeStreamChecks.lean](observations/LargeStreamChecks.lean) retains two endpoint fixtures from the R114 2048- and 4096-bit experiments. It checks them by executing `fastResidueStream`. It is a separate executable, is not imported by `Wimmelbilder`, and contains no theorem certifying the literal expected endpoints.

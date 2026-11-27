@@ -63,6 +63,8 @@ This implication is substantial, but its premise is not known. Conversely, a Las
 | Selection-safe probability | [PrimeDeficiencyProbability](../formalization/Wimmelbilder/PrimeDeficiencyProbability.lean) and [AcceptedBatch](../formalization/Wimmelbilder/AcceptedBatch.lean) prove finite counts, conditional inequalities, survival and union-bound algebra. | Their connection to the full random-waiting protocol, the halving law and the bit-cost theorem (2), presently proved in prose. |
 | Graph and spectral compilation | [PowerPermutationCertificate](../formalization/Wimmelbilder/PowerPermutationCertificate.lean), [VariablePowerCycle](../formalization/Wimmelbilder/VariablePowerCycle.lean), and [RootedRelationGraph](../formalization/Wimmelbilder/RootedRelationGraph.lean) prove supplied-edge/cycle certificates, including unreduced root-path joins and commutative defects. | Finding useful edges, the spectral matching/lifting argument, and the graph implementation's cost. |
 | Collision distributions | [CollisionFiber](../formalization/Wimmelbilder/CollisionFiber.lean) and [CollisionStar](../formalization/Wimmelbilder/CollisionStar.lean) give exact fiber and shared-anchor product equivalences. | The probabilistic interpretation, occupancy laws and halving distribution. |
+| Succinct cover certificates | [GraphCovers](../formalization/Wimmelbilder/GraphCovers.lean) checks closure identities; [MonomialCertificate](../formalization/Wimmelbilder/MonomialCertificate.lean) checks rectangular integer relation witnesses. | Acquiring closure or useful arithmetic column relations, determinant computation, and all cost/probability claims. |
+| Compact subgroup family | [CompactSubgroups](../formalization/Wimmelbilder/CompactSubgroups.lean) checks the graph/kernel identity, syndrome surjectivity, injectivity of the graph family, and explicit coordinate/fiber equivalences. | Numerical binary family counts, sampling bit cost, and the arithmetic acquisition bridge. |
 | Controlled feedback | [ControlProbability](../formalization/Wimmelbilder/ControlProbability.lean) and [InitialDistribution](../formalization/Wimmelbilder/InitialDistribution.lean) turn a supplied short-path premise and good-start mass into a probability bound. | Proving that arithmetic starting states have enough such paths. |
 
 The field identities in [CayleyFeedback](../formalization/Wimmelbilder/CayleyFeedback.lean) and [TracePowerSelector](../formalization/Wimmelbilder/TracePowerSelector.lean) are also checked. Their separate basin and density arguments remain ordinary proofs. None of these modules is a complete formal verification of a randomized factoring machine or its running time.
@@ -188,11 +190,52 @@ Including halving on a whole-modulus collision gives
 
 Indeed the unrestricted ratio $xy^{-1}$ is uniform in the whole unit group, so this pair procedure has the same law as the existing fixed-$E$ local-identity/halving readout. One polynomial local image size can suffice even when $K$ is huge. Computing partial-collision gcds is an additional operation absent from the equality-only forest. The small-$K$ necessity in (9) therefore applies neither to all fixed-$E$ pool methods nor to arbitrary correlated sources or general factoring algorithms.
 
-## 6. Ranked next proof targets
+## 6. A concrete compressed-subgroup branch
+
+The [graph-cover note](graph-covers.md) supplies a positive alternative to expanded scalar-edge graphs. Multiplication transport $x_i=u^i z$ closes at step $k$ exactly when $u^k=1$; the exponent has only $\operatorname{bitlength}k$ bits, even if the virtual cycle is exponentially long. Squaring transport instead gives the particular exponent $2^k-1$, whose binary expansion has $k$ bits. Compact index navigation and compact arithmetic transport are different properties, and either must be proved for the representation actually used.
+
+A useful arithmetic interface is an explicit list of commuting units $g_1,\ldots,g_d$ and an integer $d\times e$ matrix $B$ of verified column relations
+\[
+                         \prod_i g_i^{B_{i\nu}}=1.
+\]
+If the original source is $u=g_j$, an integer witness
+\[
+                         Bz=M e_j,\qquad M>0                 \tag{12}
+\]
+gives $u^M=1$. This is not cancellation of group powers. When $B$ is square with nonzero determinant, a signed adjugate column supplies $M=|\det B|$. Singular matrices can also satisfy (12); the unipotent transport $(x,u)\mapsto(xu,u)$ gives a column $k e_2$ and the relation $u^k=1$.
+
+The [checked monomial witness](../formalization/Wimmelbilder/MonomialCertificate.lean) verifies the column-combination implication. For explicit polynomial-size integer data, integer linear algebra also constructs a witness whenever $e_j$ lies in the rational column span. Choose independent columns and an invertible rank-sized row minor, solve by Cramer's rule, and clear its determinant. Entries bounded by $H$ give determinant at most $r!H^r$, so both the witness and exponent have polynomial bit length. Fraction-free elimination computes them without factoring $N$. Acquisition and verification of the column relations are additional work; a compact expression for a huge matrix does not by itself give these explicit bounds.
+
+Reidemeister–Schreier makes subgroup data computable. From a verified degree-$D$ coset action of a group on $m$ generators, it produces at most $Dm$ Schreier candidates and rewrites the supplied relators with cost depending on $D$ and their represented lengths. Shared transversal evaluation avoids repeatedly expanding every word. A free base group has free subgroup rank $1+D(m-1)$, so these abstract covers alone create no torsion relators. For inherited relators and an arithmetic representation restricted from the base group, abelianization gives $S B_H=B_0 C$; a subgroup witness consequently maps to a witness in the base relation lattice. Independently verified subgroup representations or additional modular closure relations are outside that restriction. Neither statement precludes a useful succinct implementation.
+
+There is an explicit compact family to which an arithmetic bridge could be attached. For $k\ge1$ and a binary matrix $A\in\operatorname{Mat}_k(\mathbb F_2)$,
+\[
+H_A=\{(x,Ax):x\in\mathbb F_2^k\}\le\mathbb F_2^{2k}.
+\]
+These are exactly $2^{k^2}$ distinct subgroups in this family, each of index $2^k$. Sampling uses $k^2$ fair bits, and the syndrome $y-Ax$ computes membership and coset actions in $O(k^2)$ bit work. Pullbacks to the free group on $2k$ generators retain this compact action despite their exponential free rank. Thus exponentially many choices and exponential degree can both be compact. A finite elementary-two-group arithmetic representation has only two-torsion images; a free-group representation can include an arbitrary source, but syndrome return then establishes subgroup membership rather than modular identity. The missing bridge is a polynomial-cost construction of verified arithmetic relations with sufficiently high success probability over $(u,A)$, not a claim inferred from the number of subgroups.
+
+There is also a precise noncommutative counting target. Let
+\[
+G_N=SL_2(\mathbb Z/N\mathbb Z),\qquad
+B_N=\{\text{upper-triangular matrices in }G_N\}.
+\]
+For a prime $\ell$, a nonzero first column has $\ell$ determinant-one completions, so $|SL_2(\mathbb F_\ell)|=\ell(\ell^2-1)$. Also $|B_\ell|=\ell(\ell-1)$. CRT therefore gives
+\[
+I_N=[G_N:B_N]=(p+1)(q+1)=N+p+q+1.               \tag{13}
+\]
+An exact value of $I_N$ yields $S=p+q=I_N-N-1$ and then $p,q$ from the integer square root of $S^2-4N$, with polynomial bit work. Conversely the factors compute $I_N$. Equivalently $I_N=2N+2-\varphi(N)$ on this promise.
+
+The groups, subgroup membership and projective matrix action have compact public arithmetic descriptions. Exact coset counting is a separate operation: full listing has numerical size about $N$. A proved polynomial-cost way of obtaining (13) from the compact representation would solve the promised problem. This is an explicit missing count theorem, not an existing consequence of computability, Reidemeister–Schreier, or subgroup-growth estimates. It is distinct from merely abelianizing inherited scalar relators, but its equivalence to factoring must remain visible.
+
+## 7. Ranked next proof targets
 
 The first two targets concern the missing arithmetic, rather than another certificate compiler. Neither is established, and a reformulation of the acquisition premise is not evidence that it will hold.
 
-**1. A quantitative separation theorem for an explicit enlarged control family.** There is already a polynomial-work quotient backend and a checked finite-control implication. A concrete candidate worth a sharply bounded analysis is the following family, which is different from the archived ratio-only rules. Set $R=\max(6,n)$, use states $(r,c)$, $2\le r\le R$, $c\in(\mathbb Z/N\mathbb Z)^\times$, and acquire
+**1. Build the arithmetic bridge for a specified compact subgroup or transport family.** Two concrete sufficient targets are now available: exact polynomial-cost computation of the index in (13), or a public algorithm taking a fresh uniform unit and a uniformly sampled compact $H_A$ that produces verified data (12), or a checked factor, at inverse-polynomial probability. The latter must keep $k$, matrix dimensions, all entry/witness bit lengths and total work polynomial in $n$. A subgroup sampler by itself supplies none of those arithmetic relations. Specifying this input distribution and certificate format is a testable research direction, not progress obtained simply by renaming the acquisition task.
+
+For graph-based realizations, the decisive event is still a checked factor, a connected identity anchor, or unequal rooted cross-products. Fixed $a,b$, constant public label alphabets and the present trace selector have the precise containments above. A new construction must escape their hypotheses or prove that the resulting public filter is already useful. If it relies on normalization-defect factors, it must analyze the derived units' actual law. No general arithmetic bridge or exact compressed-index algorithm is supplied here.
+
+**2. A quantitative separation theorem for an explicit enlarged control family.** There is already a polynomial-work quotient backend and a checked finite-control implication. A concrete candidate worth a sharply bounded analysis is the following family, which is different from the archived ratio-only rules. Set $R=\max(6,n)$, use states $(r,c)$, $2\le r\le R$, $c\in(\mathbb Z/N\mathbb Z)^\times$, and acquire
 
 \[
 D_{r,c}(X)=(1+X)^N-1-X^N\pmod{X^r-c}.
@@ -204,13 +247,9 @@ Here is a falsifiable sufficient target: there exist fixed $C,d$ such that, for 
 
 Translations and conductor changes remove the *assumption* that one stays in a fixed multiplicative-coset invariant of a ratio-only rule. They do not prove a large separating basin or a short path. Translation alone can require a numerical number of steps, and leaving a coset is not a factor. This candidate has not been given a general density theorem or a new experimental success claim. The next mathematical task is to prove or refute its stated short-path bound, not assume mixing. A refutation would concern this family and these quantitative bounds, not randomized factoring generally.
 
-**2. A non-tautological rooted-edge generator with a proved distribution.** A proposed graph builder must specify how it constructs nodes and sample-dependent labels, and prove a lower bound on the event “checked factor, connected identity anchor, or unequal rooted cross-products.” Merely verifying edges cheaply, increasing their number, or finding a polynomial-dimensional representation is insufficient. Fixed $a,b$, constant public label alphabets and the present trace selector have the precise containments above. A viable new proposal must either escape these hypotheses or prove that their resulting public scalar filter is already sufficiently good. If it relies on defect factors, their actual derived-source law must be analyzed; the defect is not automatically uniform in a kernel.
-
-An especially useful intermediate result would be a theorem for a fully specified arithmetic generator that correlates its labels with the original unit's order while its useful event remains inverse-polynomial **after** all gcd, unit and resource guards. Such a theorem would be a new acquisition result. No such general generator is supplied in this note. This target is intentionally not declared solved by the graph compiler or by the existence of short relations.
-
 **3. Close the formal probability composition while arithmetic work continues.** Formalize the random-waiting transfer to the next accepted relation, the fresh CRT halving law, and their composition with the already checked completion and batch lemmas. A subsequent machine-cost development could certify (2). This would strengthen assurance of the reduction and prevent conditioning mistakes, but would not supply the acquisition premise. It is worthwhile in parallel, not a replacement for targets 1 or 2.
 
-## 7. Present conclusion
+## 8. Present conclusion
 
 There is a rigorous conditional route to expected polynomial bit work, and several exact ways to compile or exploit acquired structure. No reviewed source yet proves the uniform inverse-polynomial acquisition or separation premise. The forest and graph improvements identify useful algebraic sharing, but their exact laws also locate the remaining requirements.
 

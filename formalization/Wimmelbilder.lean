@@ -19,3 +19,6 @@ import Wimmelbilder.RootedRelationGraph
 import Wimmelbilder.TracePowerSelector
 import Wimmelbilder.CollisionFiber
 import Wimmelbilder.CollisionStar
+import Wimmelbilder.GraphCovers
+import Wimmelbilder.MonomialCertificate
+import Wimmelbilder.CompactSubgroups
