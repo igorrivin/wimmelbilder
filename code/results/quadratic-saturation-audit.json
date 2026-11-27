@@ -1,0 +1,432 @@
+{
+  "actual_controls": [
+    {
+      "public_acquisition": {
+        "branch_spaces": 90,
+        "case_rounds": 3,
+        "certified_affine_rows": 99,
+        "common_spaces": 45,
+        "refresh_affine_rows": 13,
+        "refresh_rounds": 7,
+        "rounds": 8
+      },
+      "public_parameters": {
+        "N": 10403,
+        "alpha": 7,
+        "batch_size": 8,
+        "beta": 7,
+        "degree": 2,
+        "max_rounds": 3,
+        "presentation": "direct",
+        "tree_seed": null
+      },
+      "readout": {
+        "candidate_divisions": 2,
+        "checked_factor_pairs": [
+          [
+            101,
+            103
+          ],
+          [
+            103,
+            101
+          ]
+        ],
+        "diagnostic_quadratic_evaluations": 1258,
+        "final_chart_dimension": 1,
+        "final_projection_rank": 1,
+        "initial_projection_rank": 5,
+        "original_equation_checks": 302,
+        "saturation_status_preserved": "complete",
+        "two_point_semantic_fixed_point": {
+          "certified": true,
+          "certified_independent_row_rank": 629,
+          "conclusion": "R equals the quadratic evaluation kernel of the two points; therefore L(R)=R.",
+          "differing_coordinate": 0,
+          "does_not_assert_queue_exhaustion": true,
+          "evaluation_rank": 2,
+          "evaluation_rank_witness": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "producer_queue_status_unchanged": "complete",
+          "quadratic_ambient_dimension": 631,
+          "reconstructed_points": [
+            {
+              "final_chart_parameter": 0,
+              "original_assignment": 127054900218530002306543966374755519566574565,
+              "source_chart_parameter": 2324695058
+            },
+            {
+              "final_chart_parameter": 1,
+              "original_assignment": 127054900225668618205404211575367928271958759,
+              "source_chart_parameter": 2291140915
+            }
+          ],
+          "source": "public affine projection/divisor readout and original-equation recheck"
+        }
+      },
+      "trace": {
+        "affine_rows": 34,
+        "attempted_rows": 22061,
+        "certified_elimination_edges": 8652294,
+        "certified_rows": 7174,
+        "fixed_point_checked": true,
+        "quadratic_rows": 629,
+        "source_term_visits": 899155,
+        "status": "complete",
+        "terminal_variable_products": 22015
+      }
+    },
+    {
+      "public_acquisition": {
+        "branch_spaces": 60,
+        "case_rounds": 2,
+        "certified_affine_rows": 99,
+        "common_spaces": 30,
+        "refresh_affine_rows": 5,
+        "refresh_rounds": 4,
+        "rounds": 8
+      },
+      "public_parameters": {
+        "N": 10403,
+        "alpha": 7,
+        "batch_size": 8,
+        "beta": 7,
+        "degree": 2,
+        "max_rounds": 3,
+        "presentation": "direct",
+        "tree_seed": 0
+      },
+      "readout": {
+        "candidate_divisions": 2,
+        "checked_factor_pairs": [
+          [
+            101,
+            103
+          ],
+          [
+            103,
+            101
+          ]
+        ],
+        "diagnostic_quadratic_evaluations": 1890,
+        "final_chart_dimension": 1,
+        "final_projection_rank": 1,
+        "initial_projection_rank": 5,
+        "original_equation_checks": 302,
+        "saturation_status_preserved": "resource_limit",
+        "two_point_semantic_fixed_point": {
+          "certified": true,
+          "certified_independent_row_rank": 945,
+          "conclusion": "R equals the quadratic evaluation kernel of the two points; therefore L(R)=R.",
+          "differing_coordinate": 0,
+          "does_not_assert_queue_exhaustion": true,
+          "evaluation_rank": 2,
+          "evaluation_rank_witness": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "producer_queue_status_unchanged": "resource_limit",
+          "quadratic_ambient_dimension": 947,
+          "reconstructed_points": [
+            {
+              "final_chart_parameter": 0,
+              "original_assignment": 106345145241465744477320590827889808060838885,
+              "source_chart_parameter": 4471229976626
+            },
+            {
+              "final_chart_parameter": 1,
+              "original_assignment": 106326862520463350681144561042797146182087399,
+              "source_chart_parameter": 5813816136307
+            }
+          ],
+          "source": "public affine projection/divisor readout and original-equation recheck"
+        }
+      },
+      "trace": {
+        "affine_rows": 42,
+        "attempted_rows": 33752,
+        "certified_elimination_edges": 9641223,
+        "certified_rows": 13207,
+        "fixed_point_checked": false,
+        "quadratic_rows": 945,
+        "source_term_visits": 717493,
+        "status": "resource_limit",
+        "terminal_variable_products": 0
+      }
+    }
+  ],
+  "all_passed": true,
+  "auditor_sha256": "e3f89424d6b6e117504b61d6f821d6af8f174127732687ae035d62f394fde7ed",
+  "large_descriptors": [
+    {
+      "allocated_polynomial_columns": 0,
+      "attempted_saturation": false,
+      "conservative_index_multiplier": 63,
+      "cubic_columns": 5188146770733432833,
+      "dense_basis_bit_bound": 26916866914671747267619722540522405889,
+      "elementary_coefficient_bit_bound": 418946101664141780829474569726837403036695440114254348292,
+      "input_bits": 2048,
+      "insertion_bound": 15564445260001050628,
+      "length_class": [
+        1024,
+        1024
+      ],
+      "original_equation_bound_no_extra_pins": 3145732,
+      "producer_cubic_column_cap": 13288,
+      "producer_preflight_failure": "variables",
+      "producer_variable_cap": 43,
+      "quadratic_columns": 4947803897857,
+      "retained_quadratic_bit_bound": 24480763411648922489192449,
+      "scope": "Count-only actual F2 direct-circuit descriptor; no residue-window substitution or closure claim.",
+      "shape": {
+        "alpha": 1024,
+        "beta": 1024,
+        "direct_variables": 3145728,
+        "expanded_variables": 6285312,
+        "full_adders": 1046528,
+        "half_adders": 1024,
+        "output_pins": 2048,
+        "partials": 1048576
+      }
+    },
+    {
+      "allocated_polynomial_columns": 0,
+      "attempted_saturation": false,
+      "conservative_index_multiplier": 69,
+      "cubic_columns": 332041393326782414849,
+      "dense_basis_bit_bound": 110251486882391025575518435968543935692801,
+      "elementary_coefficient_bit_bound": 109824180690376087726783554359068226881578358747823042891612164,
+      "input_bits": 4096,
+      "insertion_bound": 996124259145178152964,
+      "length_class": [
+        2048,
+        2048
+      ],
+      "original_equation_bound_no_extra_pins": 12582916,
+      "producer_cubic_column_cap": 13288,
+      "producer_preflight_failure": "variables",
+      "producer_variable_cap": 43,
+      "quadratic_columns": 79164843491329,
+      "retained_quadratic_bit_bound": 6267072445006615534098186241,
+      "scope": "Count-only actual F2 direct-circuit descriptor; no residue-window substitution or closure claim.",
+      "shape": {
+        "alpha": 2048,
+        "beta": 2048,
+        "direct_variables": 12582912,
+        "expanded_variables": 25153536,
+        "full_adders": 4190208,
+        "half_adders": 2048,
+        "output_pins": 4096,
+        "partials": 4194304
+      }
+    }
+  ],
+  "no_producer_imports": true,
+  "prior_artifact_sha256": "3efb3bc5f0abd10b2d7dd140f630867bf1c4c6bf55799ef991dafffda76cfe99",
+  "producer_result_sha256": "d5220f01463e7fa4a22aa1fe6ec4881c60c988a7fe2c7f3b8325741740fb0e5f",
+  "producer_source_sha256": "4dc2ee7ae763683cf050ea69d9b644aeac5e2a71d5e0ccf6ebb4605c9846a3a8",
+  "proof_artifact_sha256": "86a6f059a8afb58c2a9e840eb53b1475c85283afb69a3134df8818a5dab93fb5",
+  "proof_uncompressed_bytes": 31305320,
+  "resource_controls": [
+    {
+      "audit": {
+        "certified_rows": 0,
+        "fixed_point_checked": false,
+        "status": "resource_limit"
+      },
+      "overrides": {
+        "max_variables": 0
+      },
+      "reason": "variables"
+    },
+    {
+      "audit": {
+        "certified_rows": 0,
+        "fixed_point_checked": false,
+        "status": "resource_limit"
+      },
+      "overrides": {
+        "max_columns": 0
+      },
+      "reason": "columns"
+    },
+    {
+      "audit": {
+        "certified_rows": 0,
+        "fixed_point_checked": false,
+        "status": "resource_limit"
+      },
+      "overrides": {
+        "max_generated_rows": 0
+      },
+      "reason": "source_size"
+    },
+    {
+      "audit": {
+        "certified_rows": 0,
+        "fixed_point_checked": false,
+        "status": "resource_limit"
+      },
+      "overrides": {
+        "max_term_visits": 0
+      },
+      "reason": "source_size"
+    },
+    {
+      "audit": {
+        "certified_rows": 0,
+        "fixed_point_checked": false,
+        "status": "resource_limit"
+      },
+      "overrides": {
+        "max_xors": 0
+      },
+      "reason": "xors"
+    },
+    {
+      "audit": {
+        "certified_rows": 0,
+        "fixed_point_checked": false,
+        "status": "resource_limit"
+      },
+      "overrides": {
+        "max_bit_work": 0
+      },
+      "reason": "bit_work"
+    },
+    {
+      "audit": {
+        "certified_rows": 0,
+        "fixed_point_checked": false,
+        "status": "resource_limit"
+      },
+      "overrides": {
+        "max_logical_bits": 0
+      },
+      "reason": "logical_preflight"
+    }
+  ],
+  "schema": "quadratic-saturation-audit-v1",
+  "scope": "Independent certificates and bounded fixed-point tests; no completeness, asymptotic useful-rank or large execution claim.",
+  "summary": {
+    "actual_capped_partial_spaces": 1,
+    "actual_certified_rows": 20381,
+    "actual_elimination_edges": 18293517,
+    "actual_fixed_points": 1,
+    "actual_semantic_fixed_points": 2,
+    "actual_terminal_product_checks": 22015,
+    "actual_traces": 2,
+    "descriptor_only_large_inputs": 2,
+    "initial_prefix_rounds": 16,
+    "naive_saturation_comparisons": 4,
+    "prior_case_branch_spaces": 150,
+    "prior_case_common_spaces": 75,
+    "prior_refresh_rounds": 11,
+    "resource_controls": 7
+  },
+  "tiny_controls": [
+    {
+      "exact_same_span": true,
+      "independent_generated_rows": 16,
+      "independent_ranks": [
+        1,
+        3,
+        3
+      ],
+      "label": "AND",
+      "literal_solutions": 4,
+      "trace": {
+        "affine_rows": 0,
+        "attempted_rows": 10,
+        "certified_elimination_edges": 12,
+        "certified_rows": 4,
+        "fixed_point_checked": true,
+        "quadratic_rows": 3,
+        "source_term_visits": 20,
+        "status": "complete",
+        "terminal_variable_products": 9
+      }
+    },
+    {
+      "exact_same_span": true,
+      "independent_generated_rows": 32,
+      "independent_ranks": [
+        3,
+        5,
+        5
+      ],
+      "label": "three_products",
+      "literal_solutions": 2,
+      "trace": {
+        "affine_rows": 2,
+        "attempted_rows": 18,
+        "certified_elimination_edges": 38,
+        "certified_rows": 6,
+        "fixed_point_checked": true,
+        "quadratic_rows": 5,
+        "source_term_visits": 36,
+        "status": "complete",
+        "terminal_variable_products": 15
+      }
+    },
+    {
+      "exact_same_span": true,
+      "independent_generated_rows": 45,
+      "independent_ranks": [
+        2,
+        7,
+        7
+      ],
+      "label": "correlations_1",
+      "literal_solutions": 4,
+      "trace": {
+        "affine_rows": 1,
+        "attempted_rows": 30,
+        "certified_elimination_edges": 55,
+        "certified_rows": 11,
+        "fixed_point_checked": true,
+        "quadratic_rows": 7,
+        "source_term_visits": 73,
+        "status": "complete",
+        "terminal_variable_products": 28
+      }
+    },
+    {
+      "exact_same_span": true,
+      "independent_generated_rows": 344,
+      "independent_ranks": [
+        4,
+        18,
+        21,
+        21
+      ],
+      "label": "correlations_2",
+      "literal_solutions": 8,
+      "trace": {
+        "affine_rows": 2,
+        "attempted_rows": 151,
+        "certified_elimination_edges": 426,
+        "certified_rows": 56,
+        "fixed_point_checked": true,
+        "quadratic_rows": 21,
+        "source_term_visits": 388,
+        "status": "complete",
+        "terminal_variable_products": 147
+      }
+    }
+  ]
+}

@@ -210,7 +210,24 @@ consequences despite no nonzero affine consequence, exact quadratic
 truth-table completion for AND, and an abstract strict-rank pass bound.
 The polynomial-ring degree filtration, saturation operator and matrix
 complexity bounds remain ordinary proofs; arithmetic completeness is open.
-The library now has 50 theorem-bearing modules
+[QuadraticWorklist](Wimmelbilder/QuadraticWorklist.lean) checks abstract
+linear worklist reachability, the stable-envelope invariant, terminal
+leastness, and a queue cardinal bound under injective pivot labels.
+It assumes the low subspace and multiplication operators; Boolean degree
+identification, echelon implementation and bit costs remain ordinary proofs.
+[WorklistGenerators](Wimmelbilder/WorklistGenerators.lean) checks that
+mutually spanning affine operator families, including the identity, give
+the same exact prolongation and low-space step. It makes no assertion
+about costs or partial outputs under resource caps.
+[SemanticFixedPoint](Wimmelbilder/SemanticFixedPoint.lean) checks the
+stability of a low evaluation kernel and an explicit two-point
+surjectivity witness. The rank-nullity identification used by the
+semantic certificate remains an ordinary proof.
+[CubicDegreeDrop](Wimmelbilder/CubicDegreeDrop.lean) checks the identities
+and coefficient-kernel calculation of a strict example for a stronger
+Boolean multiplication rule. It does not implement that rule or prove
+arithmetic completeness.
+The library now has 54 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

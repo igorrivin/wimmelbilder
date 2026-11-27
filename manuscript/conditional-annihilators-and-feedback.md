@@ -37,6 +37,10 @@ retains internal relations while updating the affine chart.
 Sections 39–40 give exact normal-form sharing and a polynomial saturation
 procedure whose cubic matrices contain all raw quadratic case consequences.
 The arithmetic completeness of that stronger procedure remains open.
+Section 41 computes its least fixed point with one persistent cubic
+matrix and improves the elementary fixed-chart cost bound.
+Section 42 gives a separate semantic certificate for the quadratic fixed
+point, using acquired solutions and an exact rank calculation.
 
 ## 2. Geometric differences and support saturation
 
@@ -2411,3 +2415,124 @@ expected time. Neither conclusion follows merely from finite-dimensional
 saturation. The degree-three bound describes each current matrix;
 successive learned quadratics need not have degree-three certificates in
 the original generators.
+
+## 41. One persistent cubic matrix for the least quadratic fixed point
+
+Repeated construction of the matrices in Section 40 is unnecessary.
+Order the $C_3$ Boolean monomial columns by degree, with cubic columns
+above quadratic columns. Start with the supplied quadratic rows and keep
+one echelon table spanning $S\subseteq F_3$. Old pivot rows are never
+changed. Each newly inserted row of degree at most two is placed on a
+queue. Process every such row $r$ once, inserting all products $x_ir$ into
+the same table. Any new low-degree pivot produced by elimination joins
+the queue.
+
+At every stage, the low-pivot rows form a basis of
+$$
+ R=S\cap F_2.
+$$
+Indeed, the greatest leading pivot in a nonzero combination of distinct
+echelon rows cannot cancel. Thus every new low dimension appears as an
+explicit new low pivot. There are at most $C_2$ queue entries altogether.
+Once the queue is exhausted, $x_iR\subseteq S$ for every variable, so
+$$
+ L(R)=\left(R+\sum_i x_iR\right)\cap F_2
+       \subseteq S\cap F_2=R.
+$$
+Inflationarity gives equality. A resource exit before exhaustion supplies
+sound partial consequences, with no fixed-point conclusion from this
+queue-stopping test alone.
+
+The output is the least $L$-stable space containing the initial relation
+space $R_0$. To prove this, let $U$ be any such stable space and define
+$T(U)=U+\sum_i x_iU$. The invariant $S\subseteq T(U)$ holds initially.
+Every newly acquired low row belongs to
+$$
+ S\cap F_2\subseteq T(U)\cap F_2=L(U)=U,
+$$
+so its variable multiples also belong to $T(U)$. At termination,
+$R\subseteq U$. Since $R$ itself is stable and contains $R_0$, leastness
+follows. [QuadraticWorklist](../formalization/Wimmelbilder/QuadraticWorklist.lean)
+checks these abstract linear invariants, terminal leastness and the
+finite queue-cardinality implication under explicit injective pivot
+labels. The identification with Boolean degrees and the echelon
+implementation are ordinary arguments.
+
+For $I$ supplied input rows, at most $I+VC_2$ source rows are inserted.
+Clearing at most $C_3$ pivots at $O(C_3)$ bit cost each gives
+$$
+ O\!\left((I+VC_2)C_3^2\right)
+$$
+coefficient-bit work. Product construction visits at most $VC_2^2$
+low-degree monomials. With explicit indices and bounded-width bitsets,
+the resulting fixed-chart bound is $\widetilde O(V^9)$ after acquiring
+an input basis of at most $C_2$ rows. The persistent coefficient table
+uses $O(C_3^2)$ bits. A finite derivation certificate can record each
+successful insertion by its input/product source and a bitset of earlier
+pivot rows added during reduction. There are at most $C_3$ successful
+insertions, so these certificates use another $O(C_3^2)$ bits, plus
+indices and source descriptions. Full traces and serialization remain
+additional charged output.
+
+This procedure implements the following exact rules: take linear
+combinations in $F_3$, and multiply a consequence in $F_2$ by a variable.
+It does not silently add a rule permitting multiplication of arbitrary
+cubic rows whose degree might fall after Boolean reduction. Current
+matrix degree and expanded original-generator certificate degree remain
+distinct.
+
+There is also an invariance relevant to randomized proposals. If two
+families of multiplication operators are mutually affine linear
+combinations of one another and the identity, they give the same
+prolongation $T(R)$ on every $R$, hence the same $L$ and least fixed point.
+[WorklistGenerators](../formalization/Wimmelbilder/WorklistGenerators.lean)
+checks this operator statement. Multiplication by an invertible affine
+coordinate family satisfies its hypotheses. Queue and pivot choices
+also leave the completed least fixed point unchanged. They can affect
+cost and partial results under caps. A useful completed-rank distribution
+therefore requires changes beyond these exact-space invariances, such as
+a genuinely different arithmetic presentation; its probability law
+remains to be proved.
+
+## 42. A two-point semantic certificate for the quadratic fixed point
+
+Queue exhaustion is sufficient but not necessary for certifying the
+retained quadratic space. Suppose a sound acquired subspace
+$R\subseteq F_2$ has dimension $C_2-2$, and a public readout has found
+two distinct parameter assignments $a,b$ satisfying the original system.
+Verify that every retained basis row vanishes at both points. Consider
+$$
+ E:F_2\longrightarrow\mathbb F_2^2,
+ \qquad E(f)=(f(a),f(b)).
+$$
+Choose a coordinate $j$ with $a_j\ne b_j$. The constant polynomial $1$
+and $h=x_j+a_j$ have evaluation vectors $(1,1)$ and $(0,1)$.
+Thus $E$ is onto, and rank-nullity gives
+$$
+ \dim\ker E=C_2-2.
+$$
+The verified inclusion $R\subseteq\ker E$ and equal dimensions imply
+$R=\ker E$, where the kernel here is taken inside $F_2$.
+
+Multiplication by any variable preserves vanishing at the two points.
+Every quadratic row in $R+\sum_i x_iR$ therefore belongs to this kernel,
+so $L(R)\subseteq R$. Inflationarity proves $L(R)=R$. For a space
+reached by the worklist, the stable-envelope invariant from Section 41
+then proves that this is already the least quadratic fixed point, even
+if the persistent cubic space or its product queue remains incomplete.
+The operational resource status and the semantic certificate are
+different statements and should both be retained.
+
+[SemanticFixedPoint](../formalization/Wimmelbilder/SemanticFixedPoint.lean)
+checks that a low subspace intersected with a multiplication-invariant
+evaluation kernel is fixed, and checks the explicit two-point
+surjectivity witness. The rank-nullity identification and the
+polynomial-coordinate interpretation above are ordinary linear-algebra
+arguments. Numerical row independence, point evaluations and original
+equation checks require their own exact verification.
+
+This certificate uses solutions already acquired by the public readout;
+it gives no method for supplying them beforehand. It can finish the
+proof of an acquired state's meaning without proving that arbitrary
+multiplication inputs reach such a state. In particular it supplies no
+general success probability or factorization complexity bound.

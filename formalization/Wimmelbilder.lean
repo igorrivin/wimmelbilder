@@ -48,3 +48,7 @@ import Wimmelbilder.AffineCaseSplit
 import Wimmelbilder.SparseAffineSplit
 import Wimmelbilder.PinTemplate
 import Wimmelbilder.QuadraticCaseSplit
+import Wimmelbilder.QuadraticWorklist
+import Wimmelbilder.WorklistGenerators
+import Wimmelbilder.SemanticFixedPoint
+import Wimmelbilder.CubicDegreeDrop

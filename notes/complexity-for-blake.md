@@ -81,10 +81,24 @@ mathematics.
 The [implemented cubic pass](cubic-affine-quotient.md) already acquires
 new affine equations beyond the specified stalled sparse pools. Its
 [affine-only continuation](cubic-affine-refresh.md) makes internal
-progress but leaves projected rank unchanged. Full quadratic saturation
-is the next implementation target. The missing theorem concerns its
-useful factor image on arbitrary inputs or a suitably sampled public
-presentation; finite-dimensional termination alone is not completeness.
+progress but leaves projected rank unchanged. The stronger
+[persistent worklist](incremental-quadratic-saturation.md) now implements
+full quadratic retention, processing each independent low pivot once.
+It reduces the fixed-chart upper bound to $\widetilde O(V^9)$, with
+at most $I+V\dim F_2$ source insertions and a polynomial-size acyclic
+certificate. Lean checks abstract reachability and terminal leastness,
+as well as invariance under mutually spanning affine operator families.
+
+Both declared arithmetic continuations now acquire rank-one factor
+images and checked factors. One queue completes; the other retains its
+resource exit. The [independent audit](quadratic-saturation-audit.md)
+certifies both retained quadratic spaces by a separate rank-and-evaluation
+criterion: two recovered points give a surjective evaluation to
+$\mathbb F_2^2$, and retained rank $\dim F_2-2$ fills its kernel.
+This proves quadratic stability without claiming queue exhaustion.
+The missing theorem still concerns useful factor images on arbitrary
+inputs or suitably sampled public presentations. Polynomial termination
+and these finite certificates do not establish that acquisition law.
 
 ## 1. The source-to-annihilator bridge is conditional but concrete
 

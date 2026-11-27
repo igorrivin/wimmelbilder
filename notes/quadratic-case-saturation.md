@@ -202,11 +202,12 @@ here says that a distinct-semiprime multiplication system reaches the
 one-dimensional true hull, or even a first-factor projection of logarithmic
 rank.
 
-The meaningful next test is to preserve the quadratic output on the already
-declared stalled arithmetic charts and compare exact row-space growth,
-new affine rows, projected rank and all matrix costs. That tests a genuinely
-stronger inference space. A bounded stall or success will still concern
-only that declared system and budget. A sufficient general theorem would
+The [persistent worklist](incremental-quadratic-saturation.md) now preserves
+the quadratic output and executes this stronger inference on the declared
+stalled arithmetic charts. Its [audited runs](quadratic-saturation-audit.md)
+acquire rank-one factor images and exact certificates, while retaining
+every resource status and paid operation. These outcomes concern those
+declared systems and budgets. A sufficient general theorem would
 instead supply useful low projected rank, or completed rank-progress at a
 conditional polynomial cost/rate, on a factor-containing public length
 class for every promised input. Such a theorem remains open.

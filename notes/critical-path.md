@@ -872,9 +872,62 @@ and 46; its affine parts contain two and one new rows. A
 only those three affine rows, reducing full dimensions $35\to33$ and
 $43\to37$. Both first-factor ranks remain five and both 16-candidate
 readouts remain capped. This is actual new internal information, not a
-factor count or a useful projected-rank result. The entire new quadratic
-spaces are saved, but their retention and repeated saturation have not
-been implemented in this stage.
+factor count or a useful projected-rank result. Those affine-only
+continuations are distinct from the subsequent full worklist.
+
+### The full quadratic worklist now yields checked factor candidates
+
+The [incremental worklist](incremental-quadratic-saturation.md) retains one
+cubic echelon table and processes each newly inserted quadratic pivot once.
+Its fixed-chart cost is $\widetilde O(V^9)$ after initial basis acquisition,
+rather than rebuilding the full matrix at every low-rank gain.
+[QuadraticWorklist](../formalization/Wimmelbilder/QuadraticWorklist.lean)
+checks the abstract reachability invariant, terminal leastness and queue
+cardinal bound. [WorklistGenerators](../formalization/Wimmelbilder/WorklistGenerators.lean)
+checks that mutually spanning affine operator families give the same
+complete step. These theorems establish an inference mechanism and its
+invariances, not its arithmetic completeness.
+
+The [actual bounded continuation](quadratic-saturation-experiment.md) on
+both previously stalled $N=10403$ presentations now acquires affine
+rank 34 of 35 and 42 of 43, respectively. Both first-factor images have
+rank one. The unchanged 16-candidate readout checks the two assignments
+$(101,103)$ and $(103,101)$ against the original circuit. All original
+public acquisition, residual rebuilding, matrix work and readout costs
+remain charged. This is progress on two presentations of one declared
+input, not a distribution over general semiprimes.
+
+The canonical queue processes all 629 low rows. The seed-0 queue reaches
+its unchanged 20-million-XOR cap after processing 783 of 945 low rows;
+its sound retained affine rows nevertheless suffice for the checked
+readout. The ledger records 22,061 and 33,753 source insertions and about
+$9.27\cdot10^{10}$ and $1.84\cdot10^{11}$ selected operand-bit operations.
+No work is retrospectively removed because a factor could have been
+read earlier. The auditor reconstructs 20,381 acyclic row certificates;
+its 2048-/4096-bit controls are only circuit-size descriptors, with no
+large matrix allocation or new large factor run.
+
+A separate semantic certificate settles the low space in both cases.
+The independent rows have ranks $C_2-2$, and all vanish at the two
+reconstructed genuine parameter points. Evaluation at those points has
+rank two, witnessed by $1$ and a differing coordinate. Rank-nullity
+therefore identifies the complete quadratic evaluation kernel, which is
+$L$-stable. The ordinary argument is in the
+[incremental note](incremental-quadratic-saturation.md#5-what-this-does-and-does-not-acquire).
+This proves semantic stability even for the capped record; it does not
+assert that the producer finished the remaining queue or stored every
+terminal cubic product. The points came from the public readout, not a
+factor oracle supplied to inference.
+
+The primary next target is useful projected rank on a broader public
+multiplication family, or a fixed-input presentation/progress law at its
+actual cost. Periodic low-rank readout may save remaining queue work;
+its invocation schedule and candidate checks must be charged. A
+[stronger eligible-cubic rule](cubic-degree-drop.md) has a checked
+four-variable strictness example and a polynomial no-degree-four-column
+implementation plan. It remains unimplemented and is an alternative if
+needed, not the explanation for the current arithmetic gain. The example
+is not a multiplication-family counterexample or a refutation-rate bound.
 
 ### Smaller exact column descriptions are available
 
@@ -975,13 +1028,17 @@ all of them.
    probability alone is insufficient. Sparse sampling and repeated full
    internal retention are now implemented. The weaker useful-member target
    above allows internal affine progress before projected rank changes.
-   The fixed-base pin-template cache is now implemented and preserves the
-   old spaces exactly. The next stronger experiment retains the entire
-   quadratic output of $L(R)$, repeats prolongation/intersection, and keeps
-   every learned quadratic through affine refresh. Record exact space
-   growth, stopping status, projected rank and all matrix work. A
-   polynomial stopping bound for this algorithm is proved; a useful-rank
-   bound on multiplication systems is not. Reseeding the same deterministic
+   Full retained-quadratic $L$ saturation is now implemented, and its
+   two declared continuations give checked factors. The next measurable
+   question is whether a broader predeclared public multiplication family
+   reaches a usable projected rank at a uniform polynomial cost or
+   conditional rate. Keep completed queues, caps, semantic certificates
+   and successful partial-row readouts separate. An early-readout schedule
+   can avoid unnecessary tail work but must charge each projection and
+   candidate check. The stronger eligible-cubic rule is still an
+   unimplemented alternative, supported only by a generic strict example.
+   A polynomial stopping bound for the present algorithm is proved; a
+   general useful-rank bound is not. Reseeding the same deterministic
    saturated space cannot add information. Genuine presentation changes,
    stronger inference, or a theorem for the attained space are required.
    If only signed projected equations are retained, parity union-find can

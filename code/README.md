@@ -397,3 +397,40 @@ The [cubic-space proof](../notes/cubic-affine-quotient.md),
 distinguish this implemented one-pass calculation from repeated retention
 of every new quadratic. A polynomial number of strict row-space increases
 is proved for the latter operator; its arithmetic completeness remains open.
+
+## Persistent quadratic saturation and independent certificates
+
+[quadratic_saturation.py](quadratic_saturation.py) retains one cubic
+echelon table, queues every new quadratic pivot once, and inserts all its
+variable multiples. Each successful insertion has an acyclic derivation
+from earlier rows. The [results](results/quadratic-saturation-checks.json)
+bind a compressed [proof trace](results/quadratic-saturation-proofs.json.gz).
+Both declared arithmetic continuations produce rank-one factor images
+and checked factor pairs. The canonical queue completes; seed zero
+retains its unchanged XOR-cap exit.
+
+[check_quadratic_saturation.py](check_quadratic_saturation.py) uses
+independent polynomial and Gaussian code. Its
+[audit](results/quadratic-saturation-audit.json) reconstructs the entire
+public chart acquisition, replays every retained-row certificate and
+checks completed queue products. It also verifies a separate two-point
+evaluation-kernel certificate of quadratic stability for both outputs,
+including the capped producer. The distinction is explained in the
+[experiment](../notes/quadratic-saturation-experiment.md) and
+[audit](../notes/quadratic-saturation-audit.md) notes.
+
+The 2048/4096-bit controls in this audit compute exact circuit-size and
+dense-matrix bounds only. They allocate no large matrices and perform no
+large factorization or saturation attempt. These representation-dependent
+bounds remain separate from the small completed arithmetic runs.
+
+```sh
+python3 code/quadratic_saturation.py --output code/results/quadratic-saturation-replay.local.json --proof-output code/results/quadratic-saturation-proofs.local.json.gz
+python3 code/check_quadratic_saturation.py --input code/results/quadratic-saturation-replay.local.json --output code/results/quadratic-saturation-audit.local.json
+```
+
+The [incremental proof](../notes/incremental-quadratic-saturation.md)
+gives a conservative fixed-chart bound of `Õ(V^9)` after initial basis
+acquisition. Arithmetic completeness remains open. The
+[stronger cubic rule](../notes/cubic-degree-drop.md) is a separate proved
+construction target and is not implemented by this worklist.

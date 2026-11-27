@@ -244,13 +244,50 @@ stalled $N=10403$ charts acquires low-degree ranks 196 and 222 from old
 ranks 41 and 46, including two and one new affine rows. Installing those
 affine rows in a [separate degree-two refresh](cubic-affine-refresh.md)
 reduces internal dimensions $35\to33$ and $43\to37$, but both first-factor
-ranks remain five and both 16-candidate readouts stay capped. Full
-quadratic retention and repeated saturation are the next implementation
-target, not a completed result. A fixed point is not a supplied
-completeness certificate. For a deterministic saturated space, changing
-only sampling seeds supplies no new inference; an acquisition theorem
-must concern the space itself, a genuinely different presentation, or a
-stronger rule with its complete cost charged.
+ranks remain five and both 16-candidate readouts stay capped. These
+records precede the subsequent full retained-quadratic worklist.
+
+That [worklist](quadratic-saturation-experiment.md) is now implemented.
+Its [incremental proof](incremental-quadratic-saturation.md) gives a
+$\widetilde O(V^9)$ fixed-chart bit bound after initial basis acquisition;
+[QuadraticWorklist](../formalization/Wimmelbilder/QuadraticWorklist.lean)
+checks the abstract least-fixed-point invariants and queue bound.
+On the same two $N=10403$ presentations, affine ranks reach 34 of 35
+and 42 of 43, both first-factor images have rank one, and the unchanged
+16-candidate readout verifies $(101,103)$ and $(103,101)$ against the
+original circuit. This is two public continuations of one declared input,
+not a general family result.
+
+The canonical queue exhausts at 629 processed low rows. Seed 0 reaches
+the unchanged 20-million-XOR cap after 783 of 945 low rows, while its
+sound partial output already permits the checked readout. The recorded
+source-insertion counts are 22,061 and 33,753; all costs before readout
+remain paid. The independent auditor replays 20,381 row certificates and also
+reconstructs prior public acquisition. Its large 2048-/4096-bit controls
+calculate actual circuit dimensions only; they perform no large closure
+or factor run.
+
+A separate audited certificate proves low-space stability for both
+records: $C_2-2$ independent rows vanish at two genuine reconstructed
+parameter points, and $1$ plus a differing coordinate make the evaluation
+map onto $\mathbb F_2^2$. Rank-nullity identifies the quadratic evaluation
+kernel, hence an $L$-fixed point. This semantic conclusion preserves the
+seed-0 producer's resource status and does not claim queue exhaustion.
+The points are acquired through public projected readout and original
+rechecking, rather than supplied to inference.
+
+The next primary question is useful rank on a broader declared public
+multiplication family, or an actual fixed-input presentation/progress law
+with all costs charged. Early projected readout could avoid unnecessary
+queue tails, but was not used to discount the present runs. A separate
+[eligible-cubic rule](cubic-degree-drop.md) has a checked generic
+four-variable strictness certificate; its stronger algorithm is not
+implemented or tested on multiplication here.
+[WorklistGenerators](../formalization/Wimmelbilder/WorklistGenerators.lean)
+checks exact operator-basis invariance. For a deterministic saturated
+space, changing only these multipliers or queue seeds supplies no new
+complete inference, although capped work can differ. Arithmetic
+completeness remains unproved.
 
 A separate [carry-column compiler](carry-column-system.md) now streams
 an exact quadratic representation with $O(n\log n)$ Boolean variables
@@ -314,7 +351,7 @@ The coefficient-feedback experiment completed sixteen trajectories of three read
 - Alternatively, prove that an inverse-polynomial fraction of initial joint states admit separating control words with inverse-polynomial `B^(-d)`. Together with the checked control theorem, this would give an explicit success bound.
 - For sample-dependent sources and feedback, count the actual joint law. A uniform-source estimate cannot be reused after conditioning on a relation extracted from that same source.
 - Separate space savings from arithmetic savings. Shared tables and streamed exponents help only to the extent that the costs of construction, lookup, readout, and coverage are all bounded.
-- Test full retained-quadratic saturation on the already declared stalled charts. Its finite polynomial stopping bound is known; useful first-factor projection rank remains the missing theorem. Keep the one-pass gain and affine-only refresh distinct from that unimplemented iteration.
+- Extend the now-implemented retained-quadratic worklist to a broader predeclared public multiplication family, and seek a uniform useful-rank or conditional progress theorem. Keep paid queue completion, capped partial output, semantic stability certificates and early-readout schedules distinct. The stronger eligible-cubic rule remains an unimplemented alternative.
 - Construct a polynomial-size, parity-preserving representation for the required one- and two-pin arithmetic queries, prove a tractable shared-residue elimination law, or prove useful direct projected-factor acquisition. The last alternative needs good rank on an actual publicly sampled length class, not every pin set. Few final solutions alone establish none of these bounds.
 
 No finite collection of failed seeds rules out a probabilistic algorithm.

@@ -61,6 +61,10 @@ MODULES = (
     'SparseAffineSplit',
     'PinTemplate',
     'QuadraticCaseSplit',
+    'QuadraticWorklist',
+    'WorklistGenerators',
+    'SemanticFixedPoint',
+    'CubicDegreeDrop',
 )
 
 

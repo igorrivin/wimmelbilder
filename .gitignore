@@ -240,3 +240,4 @@ __pycache__/
 .env.*
 
 *.local.json
+*.local.json.gz
