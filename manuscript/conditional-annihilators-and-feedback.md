@@ -23,6 +23,8 @@ Section 27 distinguishes shared modular constraints from reductions of
 the coefficient ring.
 Section 28 sharpens the required precision to parity, using only one-
 and two-bit pins on the first factor.
+Sections 29–31 analyze algebraic consequences, projection to candidate
+divisors, and an exact quadratic description with bounded column carries.
 
 ## 2. Geometric differences and support saturation
 
@@ -1659,3 +1661,113 @@ presentation. They can change running time and capped behavior. Sampling
 a different gate presentation or auxiliary-variable construction is a
 different operation whose acquisition costs and dimension law must be
 analyzed. No lower bound against those alternatives follows here.
+
+## 30. Projecting the candidate space to the first factor
+
+For multiplication, the full affine candidate dimension in Section 29 is
+more than must be enumerated. Let $A$ be an acquired affine space covering
+all genuine circuit assignments and let $\pi$ retain just the first-factor
+bits. Its image $\pi(A)$ is affine; write its dimension as $r$. A basis
+for the image is obtained by Gaussian elimination on the projected
+coordinate vectors, so its distinct elements can be enumerated in
+$\operatorname{poly}(n)2^r$ bit work for a polynomial-size presentation.
+
+For each candidate integer $d$, test divisibility and the public factor
+bounds. If $d\mid N$, its partner is forced to be $N/d$. Check the
+partner bounds and pins, and the original deterministic circuit extension
+when needed. Every genuine factor remains in the projection, and each
+accepted $d$ corresponds to exactly one original satisfying assignment.
+Thus the exact count is recovered without enumerating auxiliary affine
+freedom. Coverage and count preservation under an injective projection
+of the genuine finite solution set are **Lean-checked** in
+[ProjectionReadout](../formalization/Wimmelbilder/ProjectionReadout.lean).
+The affine-image algorithm and functional multiplication interpretation
+are ordinary proofs. This argument does not apply to arbitrary systems
+with multiple genuine extensions of one observed candidate.
+
+Consequently polynomial $\mathbb E[2^r]$, together with polynomial
+expected preparation work and uniformly polynomial checking cost per
+candidate, suffices for polynomial expected evaluation. A reduction in
+internal dimension that leaves this image unchanged need not reduce the
+number of candidate divisors.
+
+There is an even weaker sufficient interface for direct factor search.
+A trial samples a public factor-length class and a presentation, computes
+sound consequences, and enumerates the projected candidates only when
+their number fits a polynomial budget. A trial succeeds if it obtains a
+checked proper divisor. It need not evaluate every unary-pinned count or
+complete classes containing no factor. For $n\ge4$, the ordered length
+classes $\alpha,\beta\ge2$ with $\alpha+\beta\in\{n,n+1\}$ number
+$2n-5$. If at least one factor-containing class has a useful presentation
+with probability $\rho$, uniform class selection loses at most this
+linear factor. Polynomial mean trial work and inverse-polynomial total
+success probability then suffice by the restart law of Section 24.
+Equivalently, a polynomial mean-work/success ratio suffices directly.
+No uniform useful-presentation probability is established here.
+
+## 31. Direct adders and bounded column equations
+
+A full adder on Boolean inputs can be presented by just the two equations
+$$
+ s+a+b+c=0,\qquad t+ab+ac+bc=0\quad\text{over }\mathbb F_2.
+$$
+They are equivalent to the ordinary integer identity
+$a+b+c=s+2t$ and have a unique Boolean output pair. The half-adder equations
+$s+a+b=0$, $t+ab=0$ similarly encode $a+b=s+2t$. These equivalences and
+unique extensions are **Lean-checked** in
+[DirectAdder](../formalization/Wimmelbilder/DirectAdder.lean).
+They permit smaller multiplication presentations without changing counts.
+
+This does not automatically give stronger bounded-degree information.
+For the expanded full-adder generators
+$$
+ f_h=h+a+b,\quad f_s=s+h+c,\quad f_u=u+ab,\quad
+ f_v=v+hc,\quad f_t=t+u+v,
+$$
+the direct sum equation is $f_h+f_s$ and the direct carry equation is
+$f_t+f_u+f_v+cf_h$. These identities are also **Lean-checked**.
+For a common compression tree the direct quadratic equations therefore
+already have degree-two derivations from the expanded ones. Smaller
+matrices can improve bounded computations without proving a stronger
+uncapped consequence theorem. Changing the compression tree is a different
+presentation operation requiring its own analysis.
+
+A further exact representation uses one binary carry per multiplication
+column. For a factor-length class put
+$$
+ L=\alpha+\beta,\quad m=\min(\alpha,\beta),\quad
+ b=\lceil\log_2 m\rceil,\quad C=2^b-1,\quad M=2^{b+1}.
+$$
+Use Boolean operand bits and $b$ bits for each internal carry $c_k$;
+set $c_0=c_L=0$. With $S_k=\sum_{i+j=k}x_i y_j$, impose
+$$
+ S_k+c_k\equiv N_k+2c_{k+1}\pmod M.
+$$
+Both sides lie in $[0,2C+1]$, since $S_k\le m\le C+1$.
+They therefore agree as integers. Weighted summation cancels internal
+carries and gives $xy=N$. Conversely ordinary multiplication has unique
+carries $c_k<m$, so every genuine pair has exactly one encoded extension.
+The generic weighted carry telescope and the elementary carry bound are
+**Lean-checked** in [CarryColumns](../formalization/Wimmelbilder/CarryColumns.lean);
+the complete compiler and binary product specialization are ordinary proofs.
+
+This description has $L+(L-1)b=O(n\log n)$ Boolean variables and
+$\alpha\beta+2(L-1)b+\operatorname{popcount}(N)$ nonzero quadratic terms.
+It is acquired publicly by streaming one column at a time. Each coefficient
+and variable index has $O(\log n)$ bits. The arithmetic modulus preserves
+integer column constraints; reducing those constraints modulo two does
+not preserve their solution set. Likewise, a compact polynomial expression
+does not make the column's explicit truth table small.
+
+One can eliminate the carries in the coefficient ring itself. With zero
+padding beyond column $L-1$, define
+$$
+ R_k=\left[\sum_{j=0}^{b}2^j(N_{k+j}-S_{k+j})\right]_M.
+$$
+Because $2^{b+1}=0$ in the ring, these residues satisfy the backward
+column recurrence. The original relation is equivalently
+$R_0=0$ and $R_k\le C$ for $1\le k<L$, together with the input pins.
+This ordinary identity removes carry variables at the price of joint
+interval tests on quadratic residues using at most $b+1$ consecutive
+columns. Efficient parity evaluation of those interval tests remains an
+open construction.

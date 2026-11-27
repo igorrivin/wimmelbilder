@@ -421,3 +421,27 @@ Merely randomizing pivot order or applying invertible affine coordinates
 cannot change the full fixed-degree closure space; a proposed sampler
 must vary something that can change its mathematical outcome, and its
 acquisition and evaluation costs remain charged.
+
+The next refinement projects the affine candidate space onto first-factor
+bits before enumeration. If that image has dimension $r$, only $2^r$
+distinct divisors are tested: the partner and every internal gate value
+are uniquely determined when a divisor is valid. Internal dimension can
+decrease without changing $r$. The new direct-adder/tree controls record
+both quantities; their bounded projected completions do not establish a
+uniform small-rank probability.
+
+This also permits direct factor acquisition. A public trial can sample a
+length class and a presentation, then enumerate only sufficiently small
+projected images. Its useful event is a factor-containing class with a
+small candidate image. It need not solve every pinned count or every
+empty class. The expected-cost condition is again the complete trial's
+$\mu_N/s_N$, or a suitable expected projected-size bound.
+
+There is now an actual packed implementation of the two moment passes,
+with coefficient costs charged, and a separate public compiler for
+quadratic multiplication columns with $O(n\log n)$ Boolean variables
+and $O(n^2)$ nonzero terms. The latter has been streamed at the actual
+large input sizes. Its arithmetic modulus has $O(\log n)$ bits and
+cannot simply be replaced by count parity. These constructions acquire
+representations and readouts; the polynomial expected evaluation or
+useful-presentation law is still missing.

@@ -212,5 +212,7 @@ weights is insufficient: the scalar identity \(z^2=z\) fails for a
 nonzero square-zero element. Ordinary tensor contraction by distributivity
 does lift. These ordinary identities share arithmetic and
 avoid \(n^2\) separate pair queries; they do not make a large \(W\) or
-\(H\) polynomial. The current integer-modulus backend has not yet been
-extended to these coefficient algebras.
+\(H\) polynomial. A separate
+[packed-coefficient backend](residue-moment-contraction.md) now implements
+both passes on the acquired shared-residue networks, with full-coefficient
+zero tests and charged coefficient storage and arithmetic.

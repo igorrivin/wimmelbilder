@@ -1,6 +1,6 @@
 # What remains to prove polynomial expected work
 
-For the relation-based route, the decisive unresolved statement is an acquisition theorem, not a certificate-size or verification theorem. The repository now proves how sufficiently frequent positive relations for fresh uniform units would yield expected-polynomial factoring. It does not yet construct a source with that frequency on every promised semiprime. The current counting target is weaker than full counting modulo four: deterministic bit isolation reduces factoring to at most $2n-1$ parity queries, each with at most two unary pins on the original proper-factor network. An exact polynomial evaluator is available for supplied affine-parity networks, but constructing a suitable arithmetic representation remains open.
+For the relation-based route, the decisive unresolved statement is an acquisition theorem, not a certificate-size or verification theorem. The repository now proves how sufficiently frequent positive relations for fresh uniform units would yield expected-polynomial factoring. It does not yet construct a source with that frequency on every promised semiprime. The current counting target is weaker than full counting modulo four: deterministic bit isolation reduces factoring to at most $2n-1$ parity queries, each with at most two unary pins on the original proper-factor network. An exact polynomial evaluator is available for supplied affine-parity networks, but constructing a suitable arithmetic representation remains open. A separate direct-search route now enumerates only the affine projection onto the first factor; it need not solve every pinned counting instance.
 
 This note reviews that implication, the exact contributions of the current algebraic constructions, and the next arithmetic statements worth trying to prove. It concerns distinct odd semiprimes $N=pq$, with $n=\operatorname{bitlength}N$. Even and square semiprimes admit separate elementary preludes. No claim about arbitrary-composite recognition follows merely from this promised search problem.
 
@@ -433,6 +433,26 @@ No general multiplication representation in that class is known. The
 previous modulo-four evaluator remains useful and correct, but precision
 two is no longer a necessary target for this factoring reduction.
 
+### The shared moment passes are now implemented
+
+The [packed residue backend](residue-moment-contraction.md) evaluates all
+first moments in one contraction and one selected mixed-moment row in a
+second. It uses the actual shared-digit network, with each original bit
+weighted once. The first coefficient algebra has dimension $n+1$; after
+choosing an isolating bit, the second has dimension $2n$. Their packed
+products take $O(n)$ bit work. The supplied-vector row identity is checked
+in [MomentReadout](../formalization/Wimmelbilder/MomentReadout.lean).
+
+For a fixed arithmetic contraction schedule valid over these rings,
+$W$ coefficient operations and $H$ live entries lift to $O(nW)$ bit work
+and $O(nH)$ coefficient bits. Every zero test must inspect the full
+coefficient. A scalar trace that discarded a zero scalar part can omit
+nonzero nilpotent terms, so its measured pruned work is not automatically
+the lifted work. The implementation retains these terms, disconnected
+scalar components and unused variables, and charges both actual passes.
+Its complete $N=15$ example recovers $3$; this is a bounded implementation
+check, not a contraction-width theorem or a large factoring experiment.
+
 ### The stronger modulo-four route remains sufficient
 
 The [architect's precision-two analysis](precision-two-counting-target.md)
@@ -541,26 +561,90 @@ an unsuccessful one explicitly inconclusive. Fresh restarts then give
 expected total query work $O(n^{C+1})$. Averaging over pin sets or over
 an input distribution does not establish that conditional guarantee.
 
-There is also a direct expected-work criterion without restarting or a
-uniform small-dimension bound. Suppose a genuinely sampled presentation
-and sound closure leave an affine candidate space of random dimension
-$R_{N,z}$. If preparation and each reconstruction/recheck cost polynomial
-work, a variant that checks all $2^{R_{N,z}}$ candidates has polynomial
-expected work whenever $\mathbb E[2^{R_{N,z}}]$ is polynomial, uniformly
-for the required pin sets. Rare large dimensions are allowed. The exact
-tail identity is
+### Actual presentation changes and the smaller projection target
 
+The [adder-presentation compiler](adder-presentations.md) now changes
+both the auxiliary-variable encoding and the within-column compression
+tree. Direct full adders use two outputs instead of five; their Boolean
+integer semantics and unique outputs are checked in
+[DirectAdder](../formalization/Wimmelbilder/DirectAdder.lean).
+Their two equations already have degree-two derivations from the expanded
+adder equations, also checked there. Smaller matrices can cost less,
+but these identities do not show stronger one-step algebraic information
+or dominance after every later substitution. Random compression trees
+are genuine presentation changes; merely changing Gaussian pivot order
+or applying an invertible affine reparameterization is not a source of
+new full fixed-degree closure information.
+
+For multiplication, even a sound incomplete closure has a useful readout.
+Project its covering affine candidate space onto the first-factor bits,
+compute an independent image basis, and let its rank be $r$. Enumerate
+its $2^r$ distinct first factors $d$. Each divisor of $N$ has a unique
+possible partner $N/d$; check its length and pins, simulate the unique
+internal gate assignment, and recheck the original equations. Every
+original solution is retained and counted once. The generic finite
+coverage and injective-projection count identity is checked in
+[ProjectionReadout](../formalization/Wimmelbilder/ProjectionReadout.lean);
+Gaussian acquisition, division and the multiplier's unique-extension
+argument are separate ordinary proofs. Arbitrary nonlinear systems with
+multiple original solutions above one projection do not inherit this
+readout.
+
+The work is polynomial preparation plus $2^r$ times polynomial checking,
+even when the full internal residual dimension $R$ is much larger. Thus
+$\mathbb E[2^r]\le n^{O(1)}$, with polynomial expected preparation and a
+uniform polynomial per-candidate bound, suffices for exact expected-time
+readout. The finite tail identity is
 \[
-\mathbb E[2^{R_{N,z}}]
- =1+\sum_{k\ge1}2^{k-1}\Pr(R_{N,z}\ge k).
+ \mathbb E[2^r]=1+\sum_{k\ge1}2^{k-1}\Pr(r\ge k).
 \]
+Rare large ranks are allowed. The analogous bound with $R$ remains a
+sufficient generic candidate-checking condition, but is unnecessarily
+strong for this functional multiplication family.
 
-Alternatively, polynomial-cost capped trials with
-$\Pr(R_{N,z}\le c\log_2 n)\ge n^{-b}$ give a sufficient restart bound
-for fixed $b,c$. Neither law is established for the current arithmetic
-family. Invertible affine reparameterizations alone do not change the
-full fixed-degree closure dimension; a useful distribution theorem needs
-genuinely different presentations or another explicitly analyzed operation.
+More weakly, **direct factor acquisition need not answer every pinned
+query**. Sample a public operand-length class from the $O(n)$ classes
+with $\alpha+\beta\in\{n,n+1\}$ and a genuine presentation. Run a
+polynomial-cost capped closure; enumerate only if $r\le c\log_2 n$.
+It suffices to prove
+\[
+ \Pr(\text{the sampled class contains a factor and }r\le c\log_2 n)
+       \ge n^{-b}
+\]
+for fixed $b,c$, with all trial costs charged. If one actual length class
+has good-presentation probability $\rho$, uniform class sampling loses
+only an $O(n)$ factor. Empty classes with small rank establish no useful
+factor event. Fresh restart work is the actual trial ratio $\mu_N/s_N$;
+no independence between trial cost and success is required. This is an
+alternative to the parity/moment route, not an extra requirement on it.
+
+The current grid does not prove this probability bound. All 96 capped
+projected readouts finish on its small controls, but every unpinned
+degree-two first-factor projection still has rank $\alpha-2$, the full
+odd fixed-length candidate range. Much of the observed completion is
+therefore bounded trial enumeration, despite changes in internal ranks.
+No polynomial expected-size or useful-seed theorem is established.
+
+### Smaller exact column descriptions are available
+
+The [column compiler](carry-column-system.md) acquires a parsimonious
+quadratic system with $O(n\log n)$ Boolean variables and $O(n^2)$ terms,
+using one bounded binary carry per column. The weighted cancellation
+and elementary carry bound are checked in
+[CarryColumns](../formalization/Wimmelbilder/CarryColumns.lean).
+Actual 2048- and 4096-bit coefficient streams have been acquired and
+checked against diagnostic assignments; no solution search or parity
+contraction is performed by those streams.
+
+Its arithmetic equations use $M=2^{\lceil\log_2\min(\alpha,\beta)\rceil+1}$,
+not modulus two. Count parity is still the target, but reducing these
+arithmetic coefficients modulo two loses the outgoing carries. Moreover,
+small sparse quadratic descriptions do not imply small indicator tensors.
+An exact ordinary elimination removes all carries using short quadratic
+residue windows and interval tests, leaving just the operand bits.
+This is not yet a window evaluator: the missing operation is efficient
+joint parity of these structured interval predicates, with all shared
+bits retained. The window expansion is not claimed as implemented.
 
 The [adaptive prime-sum search](weighted-sum-search.md) meanwhile supplies
 a fully constructive gap-dependent branch. With a known fifth-root
@@ -583,8 +667,10 @@ all of them.
    the at-most-two unary pins used above. Prove both exact joint parity and a polynomial
    expected construction/evaluation cost. The next concrete question is
    which intermediate symbolic state or elimination invariant can be
-   bounded without expanding the full residue-product domain. A product
-   of separately computed counts does not answer it.
+   bounded without expanding the full residue-product domain. The exact
+   two-pass moment implementation shares this readout but leaves that
+   width bound open. A product of separately computed counts does not
+   answer it.
 
 2. **Fixed-degree Boolean consequence closure.** For a fixed public degree
    $D$, preserve the original quadratic gates and explicit affine
@@ -598,14 +684,16 @@ all of them.
    covering candidate set, are checked in
    [BooleanConsequences](../formalization/Wimmelbilder/BooleanConsequences.lean),
    not the affine-substitution compiler, rank algorithm or completeness.
-   A next theorem to prove or refute is a uniform residual-dimension bound
-   of $O(\log n)$ for this procedure, or one of the expected-size or
-   capped-trial distribution bounds above for genuine random presentations.
-   These are sufficient alternatives, not a requirement that every
-   sampled presentation have small dimension. Rank stalls
-   and resource caps are inconclusive. Small checks should retain stalls
-   and track residual dimensions, row/term growth and reconstruction
-   correctness; successful examples alone do not establish the theorem.
+   The sharper multiplication-specific question is whether genuine public
+   presentation sampling yields a useful first-factor projection-rank law.
+   Prove the expected-size criterion or the actual-class low-rank event
+   above, charging public class selection and rechecking. Internal rank
+   changes alone are insufficient. The direct projected route can return
+   checked factors without supplying every pinned parity answer. For a
+   parity backend, the completion guarantee must instead cover its actual
+   required pin sets. Keep these alternative targets distinct. Rank stalls
+   and closure caps remain inconclusive even if a separately charged
+   projected readout later succeeds.
 
 3. **A different parity-preserving representation.** Acquire an explicit
    polynomial-size rewriting into the affine class, or another proved
@@ -620,6 +708,8 @@ The relation, source and control targets in Sections 1–7 remain independent
 alternatives with their own quantitative premises. Improvements to a
 particular representation or sampler should be committed as checked
 partial results while the missing arithmetic premise stays explicit.
+The carry-window predicates provide another explicit input family for
+these questions; their sparse description alone supplies no evaluator.
 
 ## 10. Present conclusion
 
@@ -637,6 +727,6 @@ so ordinary low-rank compression across the complete factor cut cannot
 be presumed. This does not exclude a symbolic or differently ordered
 representation.
 
-There is a rigorous conditional route to expected polynomial bit work, and several exact ways to compile or exploit acquired structure. No reviewed source yet proves the uniform inverse-polynomial acquisition or separation premise. The forest and graph improvements identify useful algebraic sharing. Exact character-kernel construction now has a linear compiler, and projective actions admit an exact public uniform sampler. An exact norm-one sampler and fixed-filter character law now separate publicly available asymmetry from actual local concentration. The counting route now also has a deterministic parity-only reduction, an exact polynomial evaluator for the supplied affine-parity class, and a public subexponential reciprocal-coefficient construction. It still lacks a polynomial acquisition or elimination theorem for the required unary-pinned multiplication networks.
+There is a rigorous conditional route to expected polynomial bit work, and several exact ways to compile or exploit acquired structure. No reviewed source yet proves the uniform inverse-polynomial acquisition or separation premise. The forest and graph improvements identify useful algebraic sharing. Exact character-kernel construction now has a linear compiler, and projective actions admit an exact public uniform sampler. An exact norm-one sampler and fixed-filter character law now separate publicly available asymmetry from actual local concentration. The counting route now also has a deterministic parity-only reduction, an exact polynomial evaluator for the supplied affine-parity class, and a public subexponential reciprocal-coefficient construction. It still lacks a polynomial acquisition or elimination theorem for the required unary-pinned multiplication networks, or a useful projected-factor rank law for the direct-search alternative.
 
-The next successful theoretical step must provide a quantitative arithmetic source theorem or an evaluable, parity-preserving representation of the required one- and two-pin arithmetic family. Compact representation, reliable verification, a richer implicit catalog, removal of one invariant, or a finite favorable model cannot substitute for that statement.
+A sufficient next theoretical step is a quantitative arithmetic source theorem, an evaluable parity-preserving representation of the required one- and two-pin arithmetic family, or the direct projected-factor acquisition law above. Compact representation, reliable verification, a richer implicit catalog, removal of one invariant, or a finite favorable model cannot substitute for that statement.

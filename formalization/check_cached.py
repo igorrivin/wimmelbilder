@@ -51,6 +51,10 @@ MODULES = (
     'ModularConjunction',
     'BooleanConsequences',
     'TwoPointIsolation',
+    'DirectAdder',
+    'MomentReadout',
+    'CarryColumns',
+    'ProjectionReadout',
 )
 
 

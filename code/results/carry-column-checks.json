@@ -1,0 +1,266 @@
+{
+  "all_passed": true,
+  "cap_records": [
+    {
+      "reason": "input_bits",
+      "status": "resource_limit"
+    },
+    {
+      "N": 77,
+      "alpha": 3,
+      "beta": 4,
+      "carry_bits": 2,
+      "carry_max": 3,
+      "coefficient_modulus": 8,
+      "columns": 7,
+      "input_bits": 7,
+      "max_input_bits": 8192,
+      "max_terms": 1,
+      "maximum_column_terms": 8,
+      "pins": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          6,
+          1
+        ]
+      ],
+      "product_terms": 12,
+      "reason": "terms",
+      "status": "resource_limit",
+      "term_count": 40,
+      "variable_domain": "Boolean; not all residues of the coefficient ring",
+      "variables": 19
+    }
+  ],
+  "small_records": [
+    {
+      "exact_pairs": [
+        [
+          3,
+          5
+        ]
+      ],
+      "plan": {
+        "N": 15,
+        "alpha": 2,
+        "beta": 3,
+        "carry_bits": 1,
+        "carry_max": 1,
+        "coefficient_modulus": 4,
+        "columns": 5,
+        "input_bits": 4,
+        "max_input_bits": 8192,
+        "max_terms": 64000000,
+        "maximum_column_terms": 5,
+        "pins": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "product_terms": 6,
+        "status": "ready",
+        "term_count": 18,
+        "variable_domain": "Boolean; not all residues of the coefficient ring",
+        "variables": 9
+      },
+      "stream": {
+        "acquired_terms": 18,
+        "diagnostic_violated_columns": [],
+        "equation_sha256": "e1ce62b490159768768c305ca403d764c6127b20bc279eff34c2bb51ef140eb8",
+        "maximum_live_column_terms": 5,
+        "scope": "Complete streamed coefficient acquisition; no solution search.",
+        "seconds": 4.295795224606991e-05
+      }
+    },
+    {
+      "exact_pairs": [
+        [
+          3,
+          7
+        ]
+      ],
+      "plan": {
+        "N": 21,
+        "alpha": 2,
+        "beta": 3,
+        "carry_bits": 1,
+        "carry_max": 1,
+        "coefficient_modulus": 4,
+        "columns": 5,
+        "input_bits": 5,
+        "max_input_bits": 8192,
+        "max_terms": 64000000,
+        "maximum_column_terms": 5,
+        "pins": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "product_terms": 6,
+        "status": "ready",
+        "term_count": 17,
+        "variable_domain": "Boolean; not all residues of the coefficient ring",
+        "variables": 9
+      },
+      "stream": {
+        "acquired_terms": 17,
+        "diagnostic_violated_columns": [],
+        "equation_sha256": "f149f631ac338ff04a1bd8f6c4931a6ceeed149963a326562cdf3897694a384a",
+        "maximum_live_column_terms": 5,
+        "scope": "Complete streamed coefficient acquisition; no solution search.",
+        "seconds": 2.162496093660593e-05
+      }
+    },
+    {
+      "exact_pairs": [
+        [
+          5,
+          7
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "plan": {
+        "N": 35,
+        "alpha": 3,
+        "beta": 3,
+        "carry_bits": 2,
+        "carry_max": 3,
+        "coefficient_modulus": 8,
+        "columns": 6,
+        "input_bits": 6,
+        "max_input_bits": 8192,
+        "max_terms": 64000000,
+        "maximum_column_terms": 8,
+        "pins": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "product_terms": 9,
+        "status": "ready",
+        "term_count": 32,
+        "variable_domain": "Boolean; not all residues of the coefficient ring",
+        "variables": 16
+      },
+      "stream": {
+        "acquired_terms": 32,
+        "diagnostic_violated_columns": [],
+        "equation_sha256": "71bd061a0748df1900192ef2d9873f72ca8ad4971218f1359c0e89932a972dbd",
+        "maximum_live_column_terms": 7,
+        "scope": "Complete streamed coefficient acquisition; no solution search.",
+        "seconds": 3.445905167609453e-05
+      }
+    },
+    {
+      "exact_pairs": [
+        [
+          7,
+          11
+        ]
+      ],
+      "plan": {
+        "N": 77,
+        "alpha": 3,
+        "beta": 4,
+        "carry_bits": 2,
+        "carry_max": 3,
+        "coefficient_modulus": 8,
+        "columns": 7,
+        "input_bits": 7,
+        "max_input_bits": 8192,
+        "max_terms": 64000000,
+        "maximum_column_terms": 8,
+        "pins": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "product_terms": 12,
+        "status": "ready",
+        "term_count": 40,
+        "variable_domain": "Boolean; not all residues of the coefficient ring",
+        "variables": 19
+      },
+      "stream": {
+        "acquired_terms": 40,
+        "diagnostic_violated_columns": [],
+        "equation_sha256": "9d3467f2a700ca37b0084a75235e1c7af013bcbcd767040037d6579b6533de7c",
+        "maximum_live_column_terms": 8,
+        "scope": "Complete streamed coefficient acquisition; no solution search.",
+        "seconds": 3.904092591255903e-05
+      }
+    }
+  ],
+  "source_sha256": "9968c4e6bdf35723422aa611b28ca6fc5d7eb38f0ba8331b649aac5d3d369a7b",
+  "summary": {
+    "caps": 2,
+    "exhaustive_carry_assignments": 36928,
+    "models": 4
+  }
+}

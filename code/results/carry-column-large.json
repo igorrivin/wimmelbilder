@@ -1,0 +1,122 @@
+{
+  "all_passed": true,
+  "fixture_sha256": "8272fd5ec84c4cfc96b850a6b55d43dad72ee83e095aa6c2ed571fc9abf52af2",
+  "records": [
+    {
+      "diagnostics": "Existing certified factors verify the acquired equations only; the second assignment flips bit one of the first factor.",
+      "plan": {
+        "N": 19641572457949707961259416691569045003053018905409893944982032627031991934206278830467881556778532303197669485021582593419726196028566281708137858795029032882952773251071914031944172201877960163608384654037349397360393572756991934322260169188883693693201973050784541227077526933110439085671367359729249293427897563913758832915389677285453379337459539136185625723315491577836004240779431083603157200592185561756031509763164080589811651074092806653233809884972826372977758068565816458081841971821660089050415190125009034505261607228602524388549833299560423867053012483904279769168219425688011016391545921468943159344303,
+        "alpha": 1024,
+        "beta": 1024,
+        "carry_bits": 10,
+        "carry_max": 1023,
+        "coefficient_modulus": 2048,
+        "columns": 2048,
+        "input_bits": 2048,
+        "max_input_bits": 8192,
+        "max_terms": 64000000,
+        "maximum_column_terms": 1045,
+        "pins": [
+          [
+            0,
+            1
+          ],
+          [
+            1023,
+            1
+          ],
+          [
+            1024,
+            1
+          ],
+          [
+            2047,
+            1
+          ]
+        ],
+        "product_terms": 1048576,
+        "status": "ready",
+        "term_count": 1090516,
+        "variable_domain": "Boolean; not all residues of the coefficient ring",
+        "variables": 22518
+      },
+      "stream": {
+        "acquired_terms": 1090516,
+        "diagnostic_violated_columns": [
+          0,
+          512
+        ],
+        "equation_sha256": "5eae7dc31dfd4ed8cba132a6849aac705127cc1264e8cbac3df59936bf2754aa",
+        "maximum_live_column_terms": 1044,
+        "scope": "Complete streamed coefficient acquisition; no solution search.",
+        "seconds": 0.43907570792362094
+      }
+    },
+    {
+      "diagnostics": "Existing certified factors verify the acquired equations only; the second assignment flips bit one of the first factor.",
+      "plan": {
+        "N": 644188327078394118515306193698313220579869751275405531261392580586871743023537512601899959035714821855470296100027691572818453359456487975443922219067321984948678039263076558973363175140325709150362217666999335278560732137849052001103959150388594680526359782845104020576228033044419467935888191653961873399352770244280522701795356674973087441125077353241035889395994736261205183839193227075499345882571807749802377100185550559675990438584497834784314231706051339529168867027900962477507014421562530619085236553844144304859747713036322781792230286222120085921952609835064864402444720595632399544794078470537311086190068427122250254848372382772361859962358661089925262440338603462156423045277240274666438944239311158053716479381633041644334810394370771860751799832389932185015731395062033182068951213757050847699389394546009148928180071344309884055949049622655982720424081949763322491130442936235849725950007198454790481109377572100517233253365379866469976978478175497936093979001812560163917849425421446755515474205889944665926694859497470523996914630272396881307465273357963093298117401141346909144179226562397832638752032385540060730129307803971966432682507398637741399075309089827277512635073217364401551326819056759746302987670373,
+        "alpha": 2048,
+        "beta": 2048,
+        "carry_bits": 11,
+        "carry_max": 2047,
+        "coefficient_modulus": 4096,
+        "columns": 4096,
+        "input_bits": 4096,
+        "max_input_bits": 8192,
+        "max_terms": 64000000,
+        "maximum_column_terms": 2071,
+        "pins": [
+          [
+            0,
+            1
+          ],
+          [
+            2047,
+            1
+          ],
+          [
+            2048,
+            1
+          ],
+          [
+            4095,
+            1
+          ]
+        ],
+        "product_terms": 4194304,
+        "status": "ready",
+        "term_count": 4286450,
+        "variable_domain": "Boolean; not all residues of the coefficient ring",
+        "variables": 49141
+      },
+      "stream": {
+        "acquired_terms": 4286450,
+        "diagnostic_violated_columns": [
+          0,
+          1044
+        ],
+        "equation_sha256": "667187bf14a577a9f4bb52408117a4c7f3733d1a62ea58e120465fac61bc7733",
+        "maximum_live_column_terms": 2070,
+        "scope": "Complete streamed coefficient acquisition; no solution search.",
+        "seconds": 1.8412609579972923
+      }
+    }
+  ],
+  "scope": "Actual large-input coefficient streams with diagnostic assignment checks, not factorization runs or counting experiments.",
+  "source_sha256": "9968c4e6bdf35723422aa611b28ca6fc5d7eb38f0ba8331b649aac5d3d369a7b",
+  "summary": {
+    "acquired_terms": [
+      1090516,
+      4286450
+    ],
+    "actual_input_bits": [
+      2048,
+      4096
+    ],
+    "variables": [
+      22518,
+      49141
+    ]
+  }
+}

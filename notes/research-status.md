@@ -20,6 +20,17 @@ for at most $2n-1$ networks with at most two unary pins each, with no
 accumulating prefix or new comparator tensors.
 See [parity isolation](parity-isolation.md).
 
+The [packed moment backend](residue-moment-contraction.md) now implements
+that readout in two shared-residue contractions: all first moments, then
+one selected second-moment row. Its coefficient algebras have dimensions
+$n+1$ and $2n$. For a fixed schedule whose identities remain valid over
+these algebras, the lift costs $O(n)$ bit work per scalar operation.
+The code tests full packed coefficients, retaining nilpotent terms that
+scalar-zero pruning would discard. Its complete $N=15$ control recovers
+$3$ in two actual passes; no polynomial contraction-width or large-input
+factor claim follows. [MomentReadout](../formalization/Wimmelbilder/MomentReadout.lean)
+checks the supplied-vector row identity, not the Python contraction cost.
+
 The current source target is more quantitative. [Local collision mass](local-collision-mass.md) has the checked identity $s=A+B-2Q$ and sufficient lower bound $s\ge|A-B|$ for two independent draws from an arbitrary joint local law. Uniform-marginal coupling and polynomial-cost rejection have explicit limits for this fixed pair event. [Norm-one torus sources](torus-local-concentration.md) supply an exact public sampler, complete fixed-power conditioning laws, and exact coefficient/readout probabilities. At $E=N+1$, the negative-character filter is erased from the powered-output distribution; raw gcd exits have a separate exact full-attempt formula. A public source with the needed inverse-polynomial local concentration remains unconstructed.
 
 The [manuscript](../manuscript/conditional-annihilators-and-feedback.md) is theoretical. Numerical runs and their outcomes are retained in working notes and saved data, outside that manuscript. The critical-path review distinguishes explicit polynomial-size graph covers from succinct covers and does not impose an explicit-expansion bound on the latter.
@@ -81,19 +92,63 @@ Shared evaluation and exact candidate rechecking are now
 [Lean-checked](../formalization/Wimmelbilder/BooleanConsequences.lean);
 bounded-degree completeness remains open.
 
-The two live constructive probes are shared-residue elimination, with the
-same factor bits retained across every modulus, and fixed-degree Boolean
-consequence closure with explicit affine substitutions. The roadmap in
+The live probes now include actual presentation changes in
+[adder-presentations](adder-presentations.md): two-output direct adders
+and sampled within-column compression trees, using the same capped
+Boolean closure. [DirectAdder](../formalization/Wimmelbilder/DirectAdder.lean)
+checks exact Boolean semantics and unique outputs. It also checks that
+the direct equations are already degree-two consequences of the expanded
+ones. Lower matrix size and different internal ranks therefore do not
+by themselves establish more factor information or an iterated closure
+advantage. Invertible affine coordinate changes and mere pivot seeds do
+not randomize the full fixed-degree closure dimension.
+
+For multiplication, the better readout projects a sound affine candidate
+space onto first-factor bits. If its rank is $r$, enumerate just $2^r$
+distinct first factors, compute a possible partner by division, and
+simulate/recheck the uniquely determined original wires and pins.
+[ProjectionReadout](../formalization/Wimmelbilder/ProjectionReadout.lean)
+checks exact finite counting under explicit coverage and injectivity;
+linear-image construction and multiplication semantics are ordinary proofs.
+No such injectivity is assumed for arbitrary nonlinear systems.
+
+A polynomial bound on $\mathbb E[2^r]$ suffices with polynomial expected
+preparation and uniformly polynomial per-candidate checks, allowing rare
+large ranks. A weaker direct-search target samples a public length class
+and presentation and proves inverse-polynomial probability that the class
+actually contains a factor and $r\le c\log n$, with polynomial capped
+trial cost. Uniformly choosing among $O(n)$ classes incurs only that
+factor in the probability. This route returns checked factors directly;
+it need not solve every pinned parity query. Empty small-rank classes
+are not successes. The generic expected-work target remains $\mu_N/s_N$
+for the entire trial, with conditional-history bounds if state persists.
+
+The 96 bounded projected controls complete, including 77 incomplete
+closures, under a 64-candidate cap. However, all unpinned degree-two
+first-factor ranks remain $\alpha-2$, the full odd fixed-length range.
+These are useful soundness and cost controls, largely bounded trial
+enumeration, not evidence of a useful asymptotic rank law. That law is
+unproved.
+
+A separate [carry-column compiler](carry-column-system.md) now streams
+an exact quadratic representation with $O(n\log n)$ Boolean variables
+and $O(n^2)$ terms. Actual 2048- and 4096-bit streams contain 1,090,516
+and 4,286,450 terms; their known factors only verify diagnostic assignments.
+They perform no counting or factor search. Arithmetic constraints use
+$O(\log n)$-bit modulus $M$, even though the desired count precision is
+one bit; reducing those equations modulo two is invalid. The checked
+[carry telescope](../formalization/Wimmelbilder/CarryColumns.lean) supports
+the ordinary count-preservation proof. An additional exact carry-free
+window description leaves just operand bits and joint quadratic-residue
+interval tests. No window evaluator is implemented or proved tractable.
+
+The roadmap in
 [critical-path.md](critical-path.md#9-next-measurable-proof-questions)
-states their separate representation, cost and completeness requirements.
-They are alternative sufficient paths, not tasks that must all succeed.
-A random sound presentation need not always leave a small affine space:
-with polynomial preparation and per-candidate work, a polynomial bound on
-$\mathbb E[2^R]$ for its residual dimension $R$ suffices for exhaustive
-candidate checking in expected polynomial work. A useful low-dimension
-event with a proved cost-to-probability bound also suffices by restarting.
-Neither distributional claim is established, and mere invertible affine
-coordinate changes do not randomize full fixed-degree closure dimension.
+separates three sufficient alternatives: a useful direct projected-factor
+rank law, tractable shared-residue/moment elimination, or another acquired
+parity-preserving arithmetic representation. None requires all the others
+to work. The representation, complete trial cost and useful probability
+must be proved together; the current data do not establish them.
 
 ## Checked chain of implications
 
@@ -121,7 +176,7 @@ The coefficient-feedback experiment completed sixteen trajectories of three read
 - Alternatively, prove that an inverse-polynomial fraction of initial joint states admit separating control words with inverse-polynomial `B^(-d)`. Together with the checked control theorem, this would give an explicit success bound.
 - For sample-dependent sources and feedback, count the actual joint law. A uniform-source estimate cannot be reused after conditioning on a relation extracted from that same source.
 - Separate space savings from arithmetic savings. Shared tables and streamed exponents help only to the extent that the costs of construction, lookup, readout, and coverage are all bounded.
-- Construct a polynomial-size, parity-preserving representation for the required one- and two-pin arithmetic queries, or prove the explicit shared-residue or fixed-degree completeness target above. The small number of final solutions does not supply that representation.
+- Construct a polynomial-size, parity-preserving representation for the required one- and two-pin arithmetic queries, prove a tractable shared-residue elimination law, or prove useful direct projected-factor acquisition. The last alternative needs good rank on an actual publicly sampled length class, not every pin set. Few final solutions alone establish none of these bounds.
 
 No finite collection of failed seeds rules out a probabilistic algorithm.
 For fresh independent trials on each fixed input, the relevant expected

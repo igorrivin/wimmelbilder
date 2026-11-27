@@ -190,3 +190,43 @@ declared outcomes. The [parity reduction](../notes/parity-isolation.md),
 [closure derivation](../notes/boolean-linear-closure.md) state the respective
 proofs and remaining complexity premises. Numerical observations remain
 outside the theoretical manuscript.
+
+## Shared moments, alternative adders and streamed column equations
+
+[residue_moment_contraction.py](residue_moment_contraction.py) executes two
+packed-coefficient contractions on the shared-residue network: first all
+bit moments, then one selected mixed-moment row. It checks full algebra
+elements for zero and charges coefficient bit work and storage. The saved
+[moment checks](results/residue-moment-checks.json) include an actual
+two-pass small-factor readout and scalar-query comparisons on the same
+network order. The larger coefficients and unchanged width remain charged.
+
+[adder_presentations.py](adder_presentations.py) compares expanded and
+direct quadratic adders on declared compression trees, including four
+fixed sampling seeds. It imports the existing closure producer unchanged.
+A separate readout projects the acquired affine space onto first-factor
+bits and checks distinct candidate divisors and their unique circuit
+extensions. The [saved grid](results/adder-presentation-checks.json)
+retains closure stalls/caps separately from completed projected counts.
+Bounded enumeration success is not a general rank-distribution theorem.
+
+[carry_column_system.py](carry_column_system.py) streams a sparse quadratic
+column system with binary carry variables. The coefficient modulus is
+large enough to enforce exact bounded integer columns; it is distinct
+from the target count modulus. [Small checks](results/carry-column-checks.json)
+verify unique carry extensions. The [large records](results/carry-column-large.json)
+actually acquire all coefficients on the existing 2048/4096-bit inputs,
+one column at a time. Existing factors are used only to check the equations.
+These runs do not search for factors or evaluate counts.
+
+```sh
+python3 code/residue_moment_contraction.py checks --output code/results/residue-moment-replay.local.json
+python3 code/adder_presentations.py --output code/results/adder-presentation-replay.local.json
+python3 code/carry_column_system.py checks --output code/results/carry-column-replay.local.json
+python3 code/carry_column_system.py large --output code/results/carry-column-large-replay.local.json
+```
+
+See the [moment](../notes/residue-moment-contraction.md),
+[presentation](../notes/adder-presentations.md), and
+[column-system](../notes/carry-column-system.md) notes for proof scopes,
+costs and remaining construction targets.

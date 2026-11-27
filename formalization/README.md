@@ -162,7 +162,20 @@ checks parity partitions, isolation of two distinguishable solutions by
 one coordinate pin, and singleton bit readout by a second pin. The
 semiprime interpretation, query count and expected-work amplification in
 [the parity note](../notes/parity-isolation.md) remain ordinary proofs.
-The library now has 40 theorem-bearing modules plus its umbrella.
+[DirectAdder](Wimmelbilder/DirectAdder.lean) checks direct full/half-adder
+equations, their integer interpretation, unique outputs and the direct
+equations' derivations from expanded full-adder equations.
+[MomentReadout](Wimmelbilder/MomentReadout.lean) checks the selected
+mixed-moment row readout over the actual field `ZMod 2`.
+[CarryColumns](Wimmelbilder/CarryColumns.lean) checks weighted carry
+telescoping over a commutative ring and the natural-number carry bound.
+[ProjectionReadout](Wimmelbilder/ProjectionReadout.lean) checks exact
+finite count preservation when the observed projection is injective on
+genuine solutions and an acquired candidate pool covers its image.
+The corresponding compilers, packed coefficient costs, affine-image
+algorithm and completeness premises remain ordinary proofs or open
+construction targets. The library now has 44 theorem-bearing modules
+plus its umbrella.
 
 ## Optional numerical observations
 
