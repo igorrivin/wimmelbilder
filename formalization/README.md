@@ -174,7 +174,16 @@ finite count preservation when the observed projection is injective on
 genuine solutions and an acquired candidate pool covers its image.
 The corresponding compilers, packed coefficient costs, affine-image
 algorithm and completeness premises remain ordinary proofs or open
-construction targets. The library now has 44 theorem-bearing modules
+construction targets.
+[CarryWindows](Wimmelbilder/CarryWindows.lean) checks finite binary-window
+unrolling, its endpoint correction, the recurrence when `2^h = 0`, and
+uniqueness from a terminal carry. It does not count the resulting interval
+predicates. [ReverseDifferentiation](Wimmelbilder/ReverseDifferentiation.lean)
+checks exact square-zero perturbations and the forward/reverse derivative
+pairing for fixed addition/product expressions over a commutative ring.
+The shared-DAG implementation, tape costs, and the residual-prefix state
+bound in the manuscript remain ordinary proofs or numerical checks.
+The library now has 46 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

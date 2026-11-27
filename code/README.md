@@ -230,3 +230,36 @@ See the [moment](../notes/residue-moment-contraction.md),
 [presentation](../notes/adder-presentations.md), and
 [column-system](../notes/carry-column-system.md) notes for proof scopes,
 costs and remaining construction targets.
+
+## Carry-window states and reverse differentiation
+
+[carry_window_counter.py](carry_window_counter.py) eliminates the carry
+variables algebraically, then counts Boolean assignments by restricting
+the resulting quadratic residue predicates. Exact binary-trie keys
+preserve suffix counts and branch multiplicities. State, transition,
+term, storage and depth caps return inconclusive. The
+[saved controls](results/carry-window-checks.json) distinguish early
+rejection from nonterminal sharing; they establish no sharing gain on
+the declared models. The [window note](../notes/carry-window-counter.md)
+gives the exact counter and its cost in terms of visited states.
+
+[reverse_moment_contraction.py](reverse_moment_contraction.py) acquires a
+formal arithmetic DAG for the shared-residue network with one polynomial
+weight per observed bit. A forward/reverse evaluation over the field gives
+all first moments; a second over two-bit dual coefficients gives the
+selected mixed row. Acquisition work, wire tables, graph indices and
+forward/reverse tapes are charged separately. The
+[saved checks](results/reverse-moment-checks.json) compare full formal
+polynomials, packed moments and literal counts, including a small checked
+factor readout. The [reverse note](../notes/reverse-moment-contraction.md)
+states the improvement in readout cost and the unresolved acquisition cost.
+
+```sh
+python3 code/carry_window_counter.py --output code/results/carry-window-replay.local.json
+python3 code/reverse_moment_contraction.py checks --output code/results/reverse-moment-replay.local.json
+```
+
+Both suites are bounded small controls. They introduce no new large-input
+factoring results. The theoretical low-interleaved residual-state bound
+appears in Section 33 of the
+[manuscript](../manuscript/conditional-annihilators-and-feedback.md).

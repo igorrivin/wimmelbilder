@@ -31,6 +31,17 @@ $3$ in two actual passes; no polynomial contraction-width or large-input
 factor claim follows. [MomentReadout](../formalization/Wimmelbilder/MomentReadout.lean)
 checks the supplied-vector row identity, not the Python contraction cost.
 
+A newer [reverse differentiation backend](reverse-moment-contraction.md)
+reduces the readout after one formal DAG acquisition to $O(W+n)$ field or
+two-bit-dual operations for $W$ gates. It tapes values and reverse adjoints
+and separately charges graph indices, intermediate tables and acquisition.
+In its bounded $N=15$ control, a seven-gate final DAG required 44,086 joined
+assignments and 91,844 symbolic requests to acquire. Thus the improvement
+is in extraction after acquisition, not a theorem that the arithmetic
+circuit is cheaply found. [ReverseDifferentiation](../formalization/Wimmelbilder/ReverseDifferentiation.lean)
+checks fixed-expression square-zero expansion and reverse/forward pairing;
+shared-DAG implementation and machine costs remain ordinary arguments.
+
 The current source target is more quantitative. [Local collision mass](local-collision-mass.md) has the checked identity $s=A+B-2Q$ and sufficient lower bound $s\ge|A-B|$ for two independent draws from an arbitrary joint local law. Uniform-marginal coupling and polynomial-cost rejection have explicit limits for this fixed pair event. [Norm-one torus sources](torus-local-concentration.md) supply an exact public sampler, complete fixed-power conditioning laws, and exact coefficient/readout probabilities. At $E=N+1$, the negative-character filter is erased from the powered-output distribution; raw gcd exits have a separate exact full-attempt formula. A public source with the needed inverse-polynomial local concentration remains unconstructed.
 
 The [manuscript](../manuscript/conditional-annihilators-and-feedback.md) is theoretical. Numerical runs and their outcomes are retained in working notes and saved data, outside that manuscript. The critical-path review distinguishes explicit polynomial-size graph covers from succinct covers and does not impose an explicit-expansion bound on the latter.
@@ -140,7 +151,23 @@ one bit; reducing those equations modulo two is invalid. The checked
 [carry telescope](../formalization/Wimmelbilder/CarryColumns.lean) supports
 the ordinary count-preservation proof. An additional exact carry-free
 window description leaves just operand bits and joint quadratic-residue
-interval tests. No window evaluator is implemented or proved tractable.
+interval tests. [CarryWindows](../formalization/Wimmelbilder/CarryWindows.lean)
+checks its finite recurrence and endpoint identities. The new
+[exact window counter](carry-window-counter.md) uses Boolean restriction
+and a deterministic trie of complete canonical residual states; its cost
+is polynomial per distinct state. All declared bounded counts agree with
+literal products, but no nonterminal cache reuse occurs.
+
+For completed low-interleaved counting with this exact normalization,
+a surviving-prefix argument now proves at least $2^{t-1}$ distinct states
+when $b+1\le t$ and $2t+2\le\min(\alpha,\beta)$, exponential in the balanced
+regime. This concerns that order and constant-pruning/key rule, not other
+orders or semantic aggregation. Indeed the full parsimonious two-solution
+tensor has rank at most two across every variable cut. Its compact semantic
+decomposition exists, but no public polynomial-cost acquisition from the
+local arithmetic description is supplied. Stronger exact aggregation or
+another explicitly analyzed representation remains a constructive target;
+a small final support alone does not give it.
 
 The roadmap in
 [critical-path.md](critical-path.md#9-next-measurable-proof-questions)

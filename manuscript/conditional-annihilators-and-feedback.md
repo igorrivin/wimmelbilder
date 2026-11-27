@@ -25,6 +25,9 @@ Section 28 sharpens the required precision to parity, using only one-
 and two-bit pins on the first factor.
 Sections 29–31 analyze algebraic consequences, projection to candidate
 divisors, and an exact quadratic description with bounded column carries.
+Section 32 obtains the required moments by reverse differentiation of an
+acquired arithmetic circuit. Section 33 analyzes exact carry-window
+restriction, including a bound specific to literal residual keys.
 
 ## 2. Geometric differences and support saturation
 
@@ -1767,7 +1770,161 @@ $$
 Because $2^{b+1}=0$ in the ring, these residues satisfy the backward
 column recurrence. The original relation is equivalently
 $R_0=0$ and $R_k\le C$ for $1\le k<L$, together with the input pins.
-This ordinary identity removes carry variables at the price of joint
+The finite window recurrence, its endpoint correction before truncation,
+and recurrence unrolling are **Lean-checked** in
+[CarryWindows](../formalization/Wimmelbilder/CarryWindows.lean). The complete
+equivalence with the bounded integer column system is an ordinary proof:
+set $c_k=R_k$, use the recurrence modulo $M$, and apply the same strict
+range bound as above. Conversely unrolling an actual carry sequence over
+$b+1$ columns gives $c_k=R_k$ modulo $M$, hence equality of their canonical
+representatives. This removes carry variables at the price of joint
 interval tests on quadratic residues using at most $b+1$ consecutive
-columns. Efficient parity evaluation of those interval tests remains an
-open construction.
+columns. Efficient general parity evaluation remains open.
+
+## 32. Reverse differentiation of an acquired contraction circuit
+
+Let $S$ be the finite solution set of the proper-factor network, with
+observed first-factor bits $x_0(s),\ldots,x_{n-1}(s)$. Over $\mathbb F_2$
+form the multilinear polynomial
+$$
+ P(t)=\sum_{s\in S}\prod_{j=0}^{n-1}(1+x_j(s)t_j).
+$$
+Each observed bit is weighted exactly once. Then
+$$
+ a_j=\partial_jP(0),\qquad
+ b_{ij}=\partial_i\partial_jP(0)\quad(i\ne j),\qquad b_{ii}=a_i.
+$$
+These are the moments used in Section 28. The diagonal convention matters:
+the ordinary same-variable second derivative is zero.
+
+Suppose a public computation acquires a fixed addition/multiplication DAG
+for $P$ with $W$ nodes, using $A$ bit work. Its identities must hold as
+formal polynomials, not just on scalar Boolean substitutions. Evaluate
+its forward values $v_g$ at zero; set the output adjoint to one and all
+other adjoints to zero. In reverse topological order use
+$$
+\begin{array}{c|cc}
+g & \text{contribution to }\bar v_h & \text{contribution to }\bar v_k\\
+\hline
+h+k & \bar v_g & \bar v_g\\
+hk & \bar v_gv_k & \bar v_gv_h
+\end{array}
+$$
+and add contributions from every parent, including repeated child edges.
+The input adjoints give all $a_j$ in $O(W+n)$ field operations.
+
+Choose $a_i=1$. Evaluate and reverse the same DAG over
+$\mathbb F_2[u]/(u^2)$, now setting $t_i=u$ and $t_j=0$ for $j\ne i$.
+The input adjoint for $j$ is
+$$
+ \partial_jP(u e_i)=a_j+u\,\partial_i\partial_jP(0).
+$$
+Thus this second forward/reverse evaluation gives the entire selected
+mixed row; replace its diagonal by $a_i$. Each dual coefficient has two
+bits, so both evaluations together use $O(W+n)$ coefficient bit operations.
+Section 28 then yields a checked factor on the promised two-solution
+network. No growing list of unary pins or $n$-dimensional coefficient
+algebra is required for this readout.
+
+The exact square-zero expansion and forward/reverse derivative pairing
+for fixed arithmetic expressions are **Lean-checked** in
+[ReverseDifferentiation](../formalization/Wimmelbilder/ReverseDifferentiation.lean).
+The extension to a shared DAG follows by accumulating local chain-rule
+contributions along its edges; its implementation and complexity accounting
+are ordinary arguments. The formal module does not verify a machine tape.
+
+The improvement concerns the extraction cost after acquisition. The full
+cost is $A+O(W+n)$ coefficient work plus graph-index access; a sequential
+bit-machine implementation incurs the corresponding polynomial overhead
+for encoded indices. Graph metadata takes
+$O((W+n)\log(W+n))$ bits, and forward values and reverse adjoints require
+$O(W+n)$ coefficient bits. This storage can exceed the largest live tensor
+in an untaped contraction. A small final DAG alone does not bound $A$.
+Constant folding and formal cancellation are valid; dropping a wire merely
+because its value at zero is zero, or imposing $t_j^2=t_j$, can destroy
+the required derivatives. A polynomial expected bound on the total acquired
+representation and readout, or a suitable mean-work/success ratio for
+capped trials, remains the missing construction theorem.
+
+## 33. Literal carry-window restriction and a prefix-state bound
+
+The windows of Section 31 give an exact finite counter by Boolean
+restriction. A state is a conjunction of pairs $(U,f)$ representing
+$[f]_M\le U$, with $U=0$ for the initial window and $U=C$ otherwise.
+Normalize each multilinear quadratic polynomial by collecting coefficients
+modulo $M$, remove satisfied constant predicates, reject false constants,
+and remove duplicate predicates. Keep the next variable position in the
+state key. Branch on that variable and add both child counts. If it is
+absent, multiply the child count by two; an empty conjunction contributes
+$2^r$ for the $r$ remaining variables. Exact keys permit sharing only
+identical normalized residual descriptions.
+
+Restriction induction proves correctness. An exact deterministic key
+dictionary can charge the full encoded key length rather than assume
+constant-time hashing. Every key has polynomial length in $n$: restriction
+does not increase degree or introduce more than $O(n^2)$ distinct monomials
+per window, and there are $O(n)$ windows with $O(\log n)$-bit coefficients.
+If $S_N$ is the number of distinct visited states, this evaluator has
+$\operatorname{poly}(n)(1+S_N)$ bit work. Consequently a public randomized
+order or presentation with polynomial $\mathbb E[S_N]$ would suffice for
+polynomial expected counting, provided acquisition has polynomial expected
+cost. This is a target, not a bound established for arbitrary orders.
+
+The literal representation has a precise limitation for one order.
+Assume odd $N$, $L=\alpha+\beta\in\{n,n+1\}$, the ordinary odd/leading
+operand pins, no additional pins, and an integer $t$ such that
+$$
+ b+1\le t,\qquad 2t+2\le\min(\alpha,\beta).
+$$
+Consider the cut after the low $t$ bits of both operands have been fixed,
+under low-to-high interleaved restriction. The completed uncapped counter
+with only the normalization above visits at least $2^{t-1}$ distinct
+nonterminal states at this cut. This is an ordinary proof about this
+specified counter, not a lower bound for factoring or for other
+normalizations, orders, or early-exit searches.
+
+First, the key retains both assigned prefixes. Write
+$A=\alpha-2$, $B=\beta-2$, so the remaining free indices are
+$t,\ldots,A$ and $t,\ldots,B$. Modulo two, the quadratic support of $R_k$
+is exactly
+$$
+ Q_k=\{x_u y_v:t\le u\le A,\ t\le v\le B,\ u+v=k\}.
+$$
+Nonempty $Q_k$ identify $k$ uniquely: different diagonals have disjoint
+monomial supports. For every $0\le i<t$, $Q_{B+i}$ contains
+$x_t y_{B+i-t}$, while the linear coefficient of $y_B$ in $R_{B+i}$,
+reduced modulo two, is exactly the assigned bit $x_i$. Higher terms of
+the window have even weights. The symmetric predicates $R_{A+i}$ recover
+$y_i$. These predicates cannot disappear as constants or become equal to
+a different column's predicate. Thus distinct surviving prefix pairs give
+distinct exact conjunction keys, even when the predicates are unlabelled
+and sorted.
+
+Second, at least $2^{t-1}$ prefix pairs survive. For each odd residue
+$a\bmod2^t$, take the unique odd residue $d$ with $ad\equiv N\pmod{2^t}$.
+Fix these two low prefixes. The windows fall into the following exhaustive
+classes:
+
+- If $k+b<t$, the window is constant and equals the ordinary low-product
+  carry $c_k<t\le C$; for $k=0$ it is zero. This follows by unrolling the
+  low-product carry recurrence modulo $M$.
+- If $k<t\le k+b$, the coefficient of the free variable $x_t$ is
+  $-2^{t-k}$ times an odd number, hence is nonzero modulo $M$.
+- If $t\le k<2t$, the free variable $x_k$ has odd linear coefficient,
+  supplied by the pinned bit $y_0=1$.
+- If $2t\le k\le L-4$, the free quadratic support $Q_k$ is nonempty.
+  For $k=L-3$, the free variables $x_A,y_B$ have odd linear coefficients
+  from the leading pins.
+- The last two windows are constants
+  $N_{L-2}-1+2N_{L-1}\in\{0,1,2\}$ and $N_{L-1}\in\{0,1\}$.
+  They satisfy the interval bounds since $C\ge3$.
+
+No false constant occurs. Nor could one have occurred earlier: further
+restriction cannot change a constant. Each chosen prefix pair therefore
+reaches the cut and contributes a distinct nonterminal state. For balanced
+operand lengths, choosing $t=\lfloor(\min(\alpha,\beta)-2)/2\rfloor$
+when it meets the displayed conditions gives an exponential state bound
+for this completed counter. Randomizing branch visitation alone does not
+alter that conclusion. A polynomial expected method along this route must
+use additional structure beyond this particular ordering and exact-key
+sharing rule; the short window length by itself supplies no such bound.

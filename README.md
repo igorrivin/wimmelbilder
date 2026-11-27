@@ -38,6 +38,8 @@ The current results are **conditional reductions, tractable contraction classes 
 - [Direct adders, sampled compression trees and projected divisor checking](notes/adder-presentations.md)
 - [Two shared passes for first and selected mixed moments](notes/residue-moment-contraction.md)
 - [Streamed quadratic column equations at small arithmetic precision](notes/carry-column-system.md)
+- [Exact carry-window restriction and its residual-state cost](notes/carry-window-counter.md)
+- [Reverse differentiation for shared parity moments](notes/reverse-moment-contraction.md)
 - [Complexity results to discuss with Blake](notes/complexity-for-blake.md)
 - [Selection-safe relation completion](notes/sprint-relations.md) and [accepted-relation batches](notes/sprint-sources.md)
 - [Working manuscript](manuscript/conditional-annihilators-and-feedback.md)

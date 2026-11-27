@@ -4,6 +4,32 @@ For the relation-based route, the decisive unresolved statement is an acquisitio
 
 This note reviews that implication, the exact contributions of the current algebraic constructions, and the next arithmetic statements worth trying to prove. It concerns distinct odd semiprimes $N=pq$, with $n=\operatorname{bitlength}N$. Even and square semiprimes admit separate elementary preludes. No claim about arbitrary-composite recognition follows merely from this promised search problem.
 
+## Current construction roadmap
+
+```mermaid
+flowchart LR
+    N["Public input N"] --> A["Acquire exact arithmetic DAG: cost A"]
+    A --> D["DAG with W gates"]
+    D --> R["Two forward/reverse evaluations: O(W+n) coefficient work"]
+    R --> F["Verify a proper divisor"]
+```
+
+The unresolved arrow is public acquisition with a sufficient cost law.
+Graph indices, intermediate tables and full tapes remain charged.
+The next arithmetic target is an exact aggregate of residual completion
+functions: the full two-solution tensor has rank at most two, whereas
+literal carry-window keys can remain exponentially numerous.
+
+| Alternative route | Acquired result | Missing quantitative statement |
+|---|---|---|
+| Arithmetic DAG / semantic aggregation | Exact residue compiler and linear coefficient-cost reverse readout | Polynomial expected total acquisition and evaluation, or a polynomial useful-trial ratio |
+| Projected divisor candidates | Sound affine image, exact checking of its $2^r$ candidates | Useful low $r$ on a sampled factor-containing class, with its probability and preparation cost |
+| Verified positive relations | Selection-safe completion and independent halving readout | A public relation source with sufficient accepted mass at its actual cost |
+
+For fresh direct-factor trials the common sufficient target is
+$\mu_N/s_N\le n^C$ on every promised fixed input. These routes are
+alternatives; a theorem for one need not solve the others.
+
 ## 1. The sufficient algorithmic statement
 
 There must be **one public, uniform algorithm**, with no factor-dependent advice, and fixed polynomial bounds. Given $N$, a fresh uniform unit $u\bmod N$, and its own bounded state, it must do polynomial bit work and return one of:
@@ -453,6 +479,33 @@ scalar components and unused variables, and charges both actual passes.
 Its complete $N=15$ example recovers $3$; this is a bounded implementation
 check, not a contraction-width theorem or a large factoring experiment.
 
+### Reverse differentiation improves readout after acquisition
+
+The [reverse backend](reverse-moment-contraction.md) now acquires one
+fixed arithmetic DAG for the formal moment polynomial, then evaluates
+and reverses it first over $\mathbb F_2$ and then over the two-bit dual
+ring with only the selected anchor perturbed. The two gradients give all
+first moments and the selected mixed row; its diagonal uses the first
+moment rather than the zero ordinary second derivative. Repeated child
+edges contribute twice. Only formal zero/one identities and identical-wire
+XOR cancellation are used; neither values at zero nor Boolean idempotence
+may prune the polynomial.
+
+After acquisition, $W$ arithmetic gates give $O(W+n)$ coefficient
+operations for both readouts, improving the packed $O(nW)$ coefficient
+cost. The forward values and adjoints are taped: their coefficient
+payload is $O(W+n)$ bits and explicit graph metadata needs
+$O((W+n)\log(W+n))$ bits. Acquisition, intermediate tables and index
+arithmetic are additional costs. In the bounded $N=15$ example, acquiring
+seven arithmetic gates still traverses 44,086 joined assignments and
+91,844 symbolic requests. A small final DAG is not a bound on the work
+needed to discover it. The expression-level square-zero expansion and
+reverse/forward pairing are checked in
+[ReverseDifferentiation](../formalization/Wimmelbilder/ReverseDifferentiation.lean);
+shared-DAG implementation and cost are separately reviewed ordinary arguments.
+The missing theorem is a useful bound on the entire acquisition and readout,
+or their actual mean-work/success ratio, not another moment extraction rule.
+
 ### The stronger modulo-four route remains sufficient
 
 The [architect's precision-two analysis](precision-two-counting-target.md)
@@ -642,9 +695,37 @@ arithmetic coefficients modulo two loses the outgoing carries. Moreover,
 small sparse quadratic descriptions do not imply small indicator tensors.
 An exact ordinary elimination removes all carries using short quadratic
 residue windows and interval tests, leaving just the operand bits.
-This is not yet a window evaluator: the missing operation is efficient
-joint parity of these structured interval predicates, with all shared
-bits retained. The window expansion is not claimed as implemented.
+The [window counter](carry-window-counter.md) now implements exact Boolean
+restriction, constant-predicate pruning and memoized counts of complete
+canonical residual conjunctions. A deterministic binary trie charges exact
+key storage and lookup. With $U$ distinct visited states, its cost is
+$\operatorname{poly}(n)(1+U)$, including index costs; a suitable expected
+state bound for a public presentation/order would therefore suffice.
+The bounded grid has zero nonterminal cache hits. It demonstrates pruning,
+not shared evaluation of nonconstant suffixes, and remains separate from
+the cheaper first-factor trial-division baseline in these controls.
+
+There is now a proved limit on this particular scheme. For low-interleaved
+restriction with only the stated normalization, if
+$b+1\le t$ and $2t+2\le\min(\alpha,\beta)$, the completed uncapped counter
+visits at least $2^{t-1}$ distinct nonterminal states. Odd prefix pairs
+satisfying the product congruence modulo $2^t$ survive constant pruning,
+and odd linear/quadratic window coefficients recover both prefixes from
+the canonical key. The full argument is in
+[the manuscript, Section 33](../manuscript/conditional-annihilators-and-feedback.md#33-literal-carry-window-restriction-and-a-prefix-state-bound).
+This is exponential for balanced lengths once the displayed conditions
+hold. It is not a lower bound for other orders, stronger algebraic
+simplifications, capped direct-factor attempts or factoring in general.
+
+In particular, it is **not a semantic rank obstruction**. A parsimonious
+full proper-factor tensor for a distinct semiprime has exactly two
+supported assignments. Across every variable cut it is the sum of two
+singleton outer products, so its matrix rank is at most two over any
+field. This uses the full constraint tensor and unique internal
+extensions; intermediate tensors containing only some constraints need
+not have that rank. Publicly acquiring a compact exact aggregate from
+the local arithmetic description remains unproved. Its existence, using
+the unknown solutions in the decomposition, supplies no algorithm.
 
 The [adaptive prime-sum search](weighted-sum-search.md) meanwhile supplies
 a fully constructive gap-dependent branch. With a known fifth-root
@@ -668,9 +749,13 @@ all of them.
    expected construction/evaluation cost. The next concrete question is
    which intermediate symbolic state or elimination invariant can be
    bounded without expanding the full residue-product domain. The exact
-   two-pass moment implementation shares this readout but leaves that
-   width bound open. A product of separately computed counts does not
-   answer it.
+   reverse-differentiation implementation improves extraction after one
+   arithmetic DAG is acquired, but leaves its acquisition cost open. Seek
+   a public exact aggregate of semantic continuation information, rather
+   than assume literal key equality captures all available sharing. The
+   full support-two tensor has low rank, yet acquiring its decomposition
+   is unresolved. A product of separately computed counts does not
+   answer the shared-assignment question.
 
 2. **Fixed-degree Boolean consequence closure.** For a fixed public degree
    $D$, preserve the original quadratic gates and explicit affine
@@ -709,7 +794,10 @@ alternatives with their own quantitative premises. Improvements to a
 particular representation or sampler should be committed as checked
 partial results while the missing arithmetic premise stays explicit.
 The carry-window predicates provide another explicit input family for
-these questions; their sparse description alone supplies no evaluator.
+these questions. Their exact counter is implemented, but polynomiality of
+its completed low-interleaved literal-key version is excluded by the scoped
+prefix-state bound. A different order or richer aggregate needs its own
+quantitative theorem.
 
 ## 10. Present conclusion
 

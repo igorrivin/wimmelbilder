@@ -55,6 +55,8 @@ MODULES = (
     'MomentReadout',
     'CarryColumns',
     'ProjectionReadout',
+    'CarryWindows',
+    'ReverseDifferentiation',
 )
 
 
