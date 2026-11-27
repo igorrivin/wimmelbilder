@@ -17,6 +17,8 @@ The current results are **conditional reductions and measured experiments**. The
 - [Shared anchors, independent ratios, and the forest success law](notes/image-collision-forest.md)
 - [Graph covers, Reidemeister–Schreier, and compact subgroup families](notes/graph-covers.md)
 - [Exact distributions of their arithmetic subgroup images](notes/subgroup-image-distribution.md)
+- [Exact character kernels and adaptive subgroup sampling](notes/jacobi-subgroup-filter.md)
+- [Shared monomial compilation: constructive and restricted lower bounds](notes/monomial-compilation-complexity.md)
 - [Complexity results to discuss with Blake](notes/complexity-for-blake.md)
 - [Selection-safe relation completion](notes/sprint-relations.md) and [accepted-relation batches](notes/sprint-sources.md)
 - [Working manuscript](manuscript/conditional-annihilators-and-feedback.md)

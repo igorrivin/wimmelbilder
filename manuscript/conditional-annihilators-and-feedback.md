@@ -564,3 +564,107 @@ plane has mass $1-3\cdot2^{-k}+2\cdot4^{-k}$. These are probabilities of
 subgroup images, not probabilities of uniformly sampled elements inside
 them. The theorem does not constrain parameter choices depending on an
 arithmetic character; that conditional law must be computed separately.
+
+## 17. Character kernels and the complexity of their construction
+
+For the additive Jacobi character $\chi:K\to\mathbb F_2$, let
+$\alpha_i=\chi(a_i)$ and $\beta_j=\chi(b_j)$. If $\beta\ne0$, a pivot
+in that row permits exact uniform sampling of the $2^{k(k-1)}$ matrices
+satisfying $\beta A=\alpha$. Every compiled generator
+$c_i=a_i\prod_jb_j^{A_{ji}}$ and every $b_j^2$ then lies in the character
+kernel. Consequently
+
+$$
+K^2\subseteq S_A\subseteq K\cap\ker\chi<K.
+$$
+
+`CharacterFilteredImage` checks the character-kernel and strict-containment
+implications. They do not assume that the resulting subgroup is uniformly
+sampled element by element. If $K/K^2$ has dimension two and the $b_j$
+span it, the conditional image equals $K^2$ with probability $2^{-k}$ and
+$K\cap\ker\chi$ otherwise. This follows because each constrained output
+column is independently uniform in the one-dimensional character kernel.
+
+### Proposition 15: exact kernel generation — Lean-checked
+
+Let $g_1,\ldots,g_m$ generate a commutative group $K$, and let
+$\varepsilon_i=\chi(g_i)\in\{0,1\}$. Choose a listed pivot $t=g_s$ with
+$\varepsilon_s=1$. Define
+
+$$
+h_i=g_i t^{\varepsilon_i},\qquad h_s=t^2.
+$$
+
+Then $\langle h_i\rangle=K\cap\ker\chi$. Every corrected generator lies
+in the kernel. Conversely, if $g=\prod_i g_i^{n_i}$ belongs to the kernel,
+then $\sum_i n_i\varepsilon_i=2r$ for some integer $r$, and
+
+$$
+g=\prod_i h_i^{n_i}(t^2)^{-r}.
+$$
+
+`CharacterKernel` proves the corresponding exact subgroup equality by
+closure induction, including the positive-correction version. It explicitly
+assumes the character equations, a nonidentity involution as pivot image,
+and pivot membership. With a listed negative pivot, its square is already
+one corrected output. If no generator has negative character, the kernel
+is the original generated group.
+
+If $r_-$ inputs have negative character, this compiler requires exactly
+$r_-$ group multiplications and no inversions: $r_--1$ nonpivot corrections
+and one reused square. For $m=2k$ and $n$-bit modular units, input gcd and
+Jacobi evaluation give the bit-work upper bound
+
+$$
+O\!\left(k(g(n)+j(n))+r_-\mu(n)+kn\right),
+$$
+
+where $g,j,\mu$ bound gcd, Jacobi, and modular multiplication costs. A
+conservative elementary specialization is $O(kn^3)$, with $O(kn)$ bits
+of integer payload. This constructs an exact subgroup, not a factor or
+an annihilator of its odd-order part.
+
+There is a restricted exact optimality statement. In a free abelian group
+on $m$ independent input generators, this nontrivial character kernel has
+rational rank $m$. Only $m-r_-$ initial generator wires are themselves in
+the kernel. A multiplication/inversion program with $T$ gates supplies at
+most $T$ further kernel wires, so an explicit generating-list output has
+rank at most $m-r_-+T$. Therefore $T\ge r_-$, attained by the construction.
+The identity is the only additional initial group constant in this model.
+This rank proof and its operation model are ordinary mathematics; they do
+not assert a lower bound for finite-modulus arithmetic or factoring.
+
+### Prescribed monomial transforms are a different output
+
+If the entire ordered transform $c_i=a_i\prod_jb_j^{A_{ji}}$ is required,
+block tables give the bound
+
+$$
+T(k,h)\le\sum_{\text{blocks }B}(2^{|B|}-|B|-1)
+             +k\lceil k/h\rceil+k.
+$$
+
+Each table reuses the identity and singleton inputs. The last $k$ products
+are the optional $b_j^2$. Taking $h=\lfloor\log_2 k\rfloor$ for $k\ge2$ gives
+$O(k^2/\log k)$ multiplications, while streaming one table at a time uses
+$O(k)$ group registers. Packed matrix access adds $O(k^2)$ bit work.
+
+For completeness, in the formal multiplication/inversion model on the
+$2k$ independent generators, $T$ gates and $k$ ordered outputs have at most
+$(2W^2)^T W^k$ descriptions, $W=2k+T+1$. Distinct matrices give distinct
+formal output tuples. For $k\ge64$, at most a fraction $2^{-k^2/2}$ of
+the affine family $\beta A=\alpha$ can therefore be computed with at most
+$\lfloor k^2/(32\lceil\log_2k\rceil)\rfloor$ gates. The
+[full counting proof](../notes/monomial-compilation-complexity.md) supplies
+the constants and permits a different optimal program for every matrix.
+This gives matching typical $\Theta(k^2/\log k)$ generic gate complexity
+for the prescribed transform. It is not an optimality claim for producing
+some proper subgroup: Proposition 15 has the cheaper output contract.
+
+Finally, properness must be separated from the factor readout. If
+$p\equiv q\equiv3\pmod4$, every Jacobi-positive unit has equal intrinsic
+two-depths at the two primes. Halving-only with a supplied global
+annihilator then misses on every element of this character kernel. This
+pointwise fact does not restrict other gcds, sources, or representations;
+it identifies why the kernel construction alone is not a general
+factorization algorithm.

@@ -36,6 +36,8 @@ MODULES = (
     'MonomialCertificate',
     'CompactSubgroups',
     'SubgroupPowerImage',
+    'CharacterFilteredImage',
+    'CharacterKernel',
 )
 
 

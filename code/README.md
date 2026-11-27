@@ -23,6 +23,7 @@ python code/trace_power_selector.py check
 python code/image_collision_pool.py check
 python code/image_collision_forest.py check
 python code/subgroup_image_distribution.py check
+python code/jacobi_subgroup_sampler.py check
 python code/fixtures/orders-completion-checks.py
 ```
 
@@ -36,17 +37,22 @@ The separate [image collision forest](image_collision_forest.py) fixes every sha
 
 The standard-library [subgroup image checks](subgroup_image_distribution.py) enumerate bounded finite linear spaces and literal modular subgroups. Their [saved results](results/subgroup-image-distribution-checks.json) verify the full subspace law, character-conditioned laws, relative power classes and guards. No factorization probability is inferred from those diagnostic enumerations.
 
+[jacobi_subgroup_sampler.py](jacobi_subgroup_sampler.py) provides two different outputs: a uniformly sampled constrained matrix image, using shared block product tables, and an exact character kernel, using positive pivot corrections. Its [checks](results/jacobi-subgroup-checks.json) compare both with literal group generation and retain product counts, missing pivots, raw factors and caps. Neither subgroup output is advertised as a factor or an annihilator.
+
 ## Actual 2048- and 4096-bit runs
 
 ```sh
 python code/order_stream.py large --bits 4096 --recipe geometric61 --draws 1 --output code/results/orders-replay.local.json
 python code/feedback.py verify-archive --all --output code/results/feedback-check.local.json
 python code/feedback.py large --bits all --output code/results/feedback-replay.local.json
+python code/jacobi_subgroup_sampler.py large --output code/results/jacobi-subgroup-replay.local.json
 ```
 
 Use `--help` on each command for the available parameters. Order-stream runs default to all saturation steps; `--steps` explicitly requests an incomplete prefix. `--compare-final` additionally materializes and charges the final exponent. Feedback `large` replays the declared trajectories and size sweep. Generated `*.local.json` files are ignored by Git so these examples do not overwrite the historical records.
 
 The constructed semiprimes and their primality certificates are in `fixtures/`. Their factors are available for certification and explicitly named diagnostics. Public source compilation, modular streaming, and coefficient-feedback routines receive only the modulus and public parameters.
+
+The [saved character-subgroup size checks](results/jacobi-subgroup-large.json) use the same public moduli and one predeclared raw generator list per size. They measure subgroup construction only. The exact-kernel routine uses no inversions and exactly one multiplication per Jacobi-negative input generator; its output is different from the sampled matrix image. These observations stay outside the theoretical manuscript.
 
 ## Saved results and scope
 

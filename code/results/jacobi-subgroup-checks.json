@@ -1,0 +1,2746 @@
+{
+  "all_passed": true,
+  "affine_checks": [
+    {
+      "k": 1,
+      "affine_fibers": 2,
+      "each_cardinality": 1
+    },
+    {
+      "k": 2,
+      "affine_fibers": 6,
+      "each_cardinality": 2
+    },
+    {
+      "k": 3,
+      "affine_fibers": 14,
+      "each_cardinality": 4
+    }
+  ],
+  "jacobi_checks": 213,
+  "arithmetic_records": [
+    {
+      "result": {
+        "N": 15,
+        "k": 2,
+        "seed": null,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 8,
+          "random_bits": 0,
+          "supplied_free_bits": 2,
+          "modular_multiplications": 2,
+          "table_multiplications": 0,
+          "output_multiplications": 0,
+          "table_entries_constructed": 4,
+          "block_lookups": 4,
+          "encoded_matrix_bytes": 2
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 240,
+          "block_width": 1,
+          "blocks": 2,
+          "table_multiplication_bound": 0,
+          "output_multiplication_bound": 4,
+          "multiplication_bound": 6
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "a": [
+          2,
+          4
+        ],
+        "b": [
+          7,
+          11
+        ],
+        "alpha": [
+          0,
+          0
+        ],
+        "beta": 3,
+        "beta_bits": [
+          1,
+          1
+        ],
+        "status": "proper_subgroup",
+        "columns": [
+          0,
+          0
+        ],
+        "free_columns": [
+          0,
+          0
+        ],
+        "c": [
+          2,
+          4
+        ],
+        "b_squares": [
+          4,
+          1
+        ],
+        "properness_witness": {
+          "index": 0,
+          "unit": 7,
+          "jacobi": -1
+        },
+        "matrix_family_log2": 2
+      },
+      "K": [
+        1,
+        2,
+        4,
+        7,
+        8,
+        11,
+        13,
+        14
+      ],
+      "S": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "square_subgroup": [
+        1,
+        4
+      ]
+    },
+    {
+      "result": {
+        "N": 15,
+        "k": 2,
+        "seed": null,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 8,
+          "random_bits": 0,
+          "supplied_free_bits": 2,
+          "modular_multiplications": 4,
+          "table_multiplications": 0,
+          "output_multiplications": 2,
+          "table_entries_constructed": 4,
+          "block_lookups": 4,
+          "encoded_matrix_bytes": 2
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 240,
+          "block_width": 1,
+          "blocks": 2,
+          "table_multiplication_bound": 0,
+          "output_multiplication_bound": 4,
+          "multiplication_bound": 6
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "a": [
+          2,
+          4
+        ],
+        "b": [
+          7,
+          11
+        ],
+        "alpha": [
+          0,
+          0
+        ],
+        "beta": 3,
+        "beta_bits": [
+          1,
+          1
+        ],
+        "status": "proper_subgroup",
+        "columns": [
+          0,
+          3
+        ],
+        "free_columns": [
+          0,
+          1
+        ],
+        "c": [
+          2,
+          8
+        ],
+        "b_squares": [
+          4,
+          1
+        ],
+        "properness_witness": {
+          "index": 0,
+          "unit": 7,
+          "jacobi": -1
+        },
+        "matrix_family_log2": 2
+      },
+      "K": [
+        1,
+        2,
+        4,
+        7,
+        8,
+        11,
+        13,
+        14
+      ],
+      "S": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "square_subgroup": [
+        1,
+        4
+      ]
+    },
+    {
+      "result": {
+        "N": 15,
+        "k": 2,
+        "seed": null,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 8,
+          "random_bits": 0,
+          "supplied_free_bits": 2,
+          "modular_multiplications": 4,
+          "table_multiplications": 0,
+          "output_multiplications": 2,
+          "table_entries_constructed": 4,
+          "block_lookups": 4,
+          "encoded_matrix_bytes": 2
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 240,
+          "block_width": 1,
+          "blocks": 2,
+          "table_multiplication_bound": 0,
+          "output_multiplication_bound": 4,
+          "multiplication_bound": 6
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "a": [
+          2,
+          4
+        ],
+        "b": [
+          7,
+          11
+        ],
+        "alpha": [
+          0,
+          0
+        ],
+        "beta": 3,
+        "beta_bits": [
+          1,
+          1
+        ],
+        "status": "proper_subgroup",
+        "columns": [
+          3,
+          0
+        ],
+        "free_columns": [
+          1,
+          0
+        ],
+        "c": [
+          4,
+          4
+        ],
+        "b_squares": [
+          4,
+          1
+        ],
+        "properness_witness": {
+          "index": 0,
+          "unit": 7,
+          "jacobi": -1
+        },
+        "matrix_family_log2": 2
+      },
+      "K": [
+        1,
+        2,
+        4,
+        7,
+        8,
+        11,
+        13,
+        14
+      ],
+      "S": [
+        1,
+        4
+      ],
+      "square_subgroup": [
+        1,
+        4
+      ]
+    },
+    {
+      "result": {
+        "N": 15,
+        "k": 2,
+        "seed": null,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 8,
+          "random_bits": 0,
+          "supplied_free_bits": 2,
+          "modular_multiplications": 6,
+          "table_multiplications": 0,
+          "output_multiplications": 4,
+          "table_entries_constructed": 4,
+          "block_lookups": 4,
+          "encoded_matrix_bytes": 2
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 240,
+          "block_width": 1,
+          "blocks": 2,
+          "table_multiplication_bound": 0,
+          "output_multiplication_bound": 4,
+          "multiplication_bound": 6
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "a": [
+          2,
+          4
+        ],
+        "b": [
+          7,
+          11
+        ],
+        "alpha": [
+          0,
+          0
+        ],
+        "beta": 3,
+        "beta_bits": [
+          1,
+          1
+        ],
+        "status": "proper_subgroup",
+        "columns": [
+          3,
+          3
+        ],
+        "free_columns": [
+          1,
+          1
+        ],
+        "c": [
+          4,
+          8
+        ],
+        "b_squares": [
+          4,
+          1
+        ],
+        "properness_witness": {
+          "index": 0,
+          "unit": 7,
+          "jacobi": -1
+        },
+        "matrix_family_log2": 2
+      },
+      "K": [
+        1,
+        2,
+        4,
+        7,
+        8,
+        11,
+        13,
+        14
+      ],
+      "S": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "square_subgroup": [
+        1,
+        4
+      ]
+    },
+    {
+      "result": {
+        "N": 21,
+        "k": 2,
+        "seed": null,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 8,
+          "random_bits": 0,
+          "supplied_free_bits": 2,
+          "modular_multiplications": 3,
+          "table_multiplications": 0,
+          "output_multiplications": 1,
+          "table_entries_constructed": 4,
+          "block_lookups": 4,
+          "encoded_matrix_bytes": 2
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 296,
+          "block_width": 1,
+          "blocks": 2,
+          "table_multiplication_bound": 0,
+          "output_multiplication_bound": 4,
+          "multiplication_bound": 6
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "a": [
+          2,
+          5
+        ],
+        "b": [
+          10,
+          13
+        ],
+        "alpha": [
+          1,
+          0
+        ],
+        "beta": 3,
+        "beta_bits": [
+          1,
+          1
+        ],
+        "status": "proper_subgroup",
+        "columns": [
+          1,
+          0
+        ],
+        "free_columns": [
+          0,
+          0
+        ],
+        "c": [
+          20,
+          5
+        ],
+        "b_squares": [
+          16,
+          1
+        ],
+        "properness_witness": {
+          "index": 0,
+          "unit": 10,
+          "jacobi": -1
+        },
+        "matrix_family_log2": 2
+      },
+      "K": [
+        1,
+        2,
+        4,
+        5,
+        8,
+        10,
+        11,
+        13,
+        16,
+        17,
+        19,
+        20
+      ],
+      "S": [
+        1,
+        4,
+        5,
+        16,
+        17,
+        20
+      ],
+      "square_subgroup": [
+        1,
+        4,
+        16
+      ]
+    },
+    {
+      "result": {
+        "N": 21,
+        "k": 2,
+        "seed": null,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 8,
+          "random_bits": 0,
+          "supplied_free_bits": 2,
+          "modular_multiplications": 5,
+          "table_multiplications": 0,
+          "output_multiplications": 3,
+          "table_entries_constructed": 4,
+          "block_lookups": 4,
+          "encoded_matrix_bytes": 2
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 296,
+          "block_width": 1,
+          "blocks": 2,
+          "table_multiplication_bound": 0,
+          "output_multiplication_bound": 4,
+          "multiplication_bound": 6
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "a": [
+          2,
+          5
+        ],
+        "b": [
+          10,
+          13
+        ],
+        "alpha": [
+          1,
+          0
+        ],
+        "beta": 3,
+        "beta_bits": [
+          1,
+          1
+        ],
+        "status": "proper_subgroup",
+        "columns": [
+          1,
+          3
+        ],
+        "free_columns": [
+          0,
+          1
+        ],
+        "c": [
+          20,
+          20
+        ],
+        "b_squares": [
+          16,
+          1
+        ],
+        "properness_witness": {
+          "index": 0,
+          "unit": 10,
+          "jacobi": -1
+        },
+        "matrix_family_log2": 2
+      },
+      "K": [
+        1,
+        2,
+        4,
+        5,
+        8,
+        10,
+        11,
+        13,
+        16,
+        17,
+        19,
+        20
+      ],
+      "S": [
+        1,
+        4,
+        5,
+        16,
+        17,
+        20
+      ],
+      "square_subgroup": [
+        1,
+        4,
+        16
+      ]
+    },
+    {
+      "result": {
+        "N": 21,
+        "k": 2,
+        "seed": null,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 8,
+          "random_bits": 0,
+          "supplied_free_bits": 2,
+          "modular_multiplications": 3,
+          "table_multiplications": 0,
+          "output_multiplications": 1,
+          "table_entries_constructed": 4,
+          "block_lookups": 4,
+          "encoded_matrix_bytes": 2
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 296,
+          "block_width": 1,
+          "blocks": 2,
+          "table_multiplication_bound": 0,
+          "output_multiplication_bound": 4,
+          "multiplication_bound": 6
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "a": [
+          2,
+          5
+        ],
+        "b": [
+          10,
+          13
+        ],
+        "alpha": [
+          1,
+          0
+        ],
+        "beta": 3,
+        "beta_bits": [
+          1,
+          1
+        ],
+        "status": "proper_subgroup",
+        "columns": [
+          2,
+          0
+        ],
+        "free_columns": [
+          1,
+          0
+        ],
+        "c": [
+          5,
+          5
+        ],
+        "b_squares": [
+          16,
+          1
+        ],
+        "properness_witness": {
+          "index": 0,
+          "unit": 10,
+          "jacobi": -1
+        },
+        "matrix_family_log2": 2
+      },
+      "K": [
+        1,
+        2,
+        4,
+        5,
+        8,
+        10,
+        11,
+        13,
+        16,
+        17,
+        19,
+        20
+      ],
+      "S": [
+        1,
+        4,
+        5,
+        16,
+        17,
+        20
+      ],
+      "square_subgroup": [
+        1,
+        4,
+        16
+      ]
+    },
+    {
+      "result": {
+        "N": 21,
+        "k": 2,
+        "seed": null,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 8,
+          "random_bits": 0,
+          "supplied_free_bits": 2,
+          "modular_multiplications": 5,
+          "table_multiplications": 0,
+          "output_multiplications": 3,
+          "table_entries_constructed": 4,
+          "block_lookups": 4,
+          "encoded_matrix_bytes": 2
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 296,
+          "block_width": 1,
+          "blocks": 2,
+          "table_multiplication_bound": 0,
+          "output_multiplication_bound": 4,
+          "multiplication_bound": 6
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "a": [
+          2,
+          5
+        ],
+        "b": [
+          10,
+          13
+        ],
+        "alpha": [
+          1,
+          0
+        ],
+        "beta": 3,
+        "beta_bits": [
+          1,
+          1
+        ],
+        "status": "proper_subgroup",
+        "columns": [
+          2,
+          3
+        ],
+        "free_columns": [
+          1,
+          1
+        ],
+        "c": [
+          5,
+          20
+        ],
+        "b_squares": [
+          16,
+          1
+        ],
+        "properness_witness": {
+          "index": 0,
+          "unit": 10,
+          "jacobi": -1
+        },
+        "matrix_family_log2": 2
+      },
+      "K": [
+        1,
+        2,
+        4,
+        5,
+        8,
+        10,
+        11,
+        13,
+        16,
+        17,
+        19,
+        20
+      ],
+      "S": [
+        1,
+        4,
+        5,
+        16,
+        17,
+        20
+      ],
+      "square_subgroup": [
+        1,
+        4,
+        16
+      ]
+    },
+    {
+      "result": {
+        "N": 35,
+        "k": 2,
+        "seed": null,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 4,
+          "random_bits": 0,
+          "supplied_free_bits": 0,
+          "modular_multiplications": 0,
+          "table_multiplications": 0,
+          "output_multiplications": 0,
+          "table_entries_constructed": 0,
+          "block_lookups": 0,
+          "encoded_matrix_bytes": 0
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 352,
+          "block_width": 1,
+          "blocks": 2,
+          "table_multiplication_bound": 0,
+          "output_multiplication_bound": 4,
+          "multiplication_bound": 6
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "a": [
+          2,
+          3
+        ],
+        "b": [
+          11,
+          17
+        ],
+        "alpha": [
+          1,
+          0
+        ],
+        "beta": 0,
+        "beta_bits": [
+          0,
+          0
+        ],
+        "status": "no_character_pivot"
+      }
+    },
+    {
+      "result": {
+        "N": 35,
+        "k": 2,
+        "seed": null,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 4,
+          "random_bits": 0,
+          "supplied_free_bits": 0,
+          "modular_multiplications": 0,
+          "table_multiplications": 0,
+          "output_multiplications": 0,
+          "table_entries_constructed": 0,
+          "block_lookups": 0,
+          "encoded_matrix_bytes": 0
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 352,
+          "block_width": 1,
+          "blocks": 2,
+          "table_multiplication_bound": 0,
+          "output_multiplication_bound": 4,
+          "multiplication_bound": 6
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "a": [
+          2,
+          3
+        ],
+        "b": [
+          11,
+          17
+        ],
+        "alpha": [
+          1,
+          0
+        ],
+        "beta": 0,
+        "beta_bits": [
+          0,
+          0
+        ],
+        "status": "no_character_pivot"
+      }
+    },
+    {
+      "result": {
+        "N": 35,
+        "k": 2,
+        "seed": null,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 4,
+          "random_bits": 0,
+          "supplied_free_bits": 0,
+          "modular_multiplications": 0,
+          "table_multiplications": 0,
+          "output_multiplications": 0,
+          "table_entries_constructed": 0,
+          "block_lookups": 0,
+          "encoded_matrix_bytes": 0
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 352,
+          "block_width": 1,
+          "blocks": 2,
+          "table_multiplication_bound": 0,
+          "output_multiplication_bound": 4,
+          "multiplication_bound": 6
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "a": [
+          2,
+          3
+        ],
+        "b": [
+          11,
+          17
+        ],
+        "alpha": [
+          1,
+          0
+        ],
+        "beta": 0,
+        "beta_bits": [
+          0,
+          0
+        ],
+        "status": "no_character_pivot"
+      }
+    },
+    {
+      "result": {
+        "N": 35,
+        "k": 2,
+        "seed": null,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 4,
+          "random_bits": 0,
+          "supplied_free_bits": 0,
+          "modular_multiplications": 0,
+          "table_multiplications": 0,
+          "output_multiplications": 0,
+          "table_entries_constructed": 0,
+          "block_lookups": 0,
+          "encoded_matrix_bytes": 0
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 352,
+          "block_width": 1,
+          "blocks": 2,
+          "table_multiplication_bound": 0,
+          "output_multiplication_bound": 4,
+          "multiplication_bound": 6
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "a": [
+          2,
+          3
+        ],
+        "b": [
+          11,
+          17
+        ],
+        "alpha": [
+          1,
+          0
+        ],
+        "beta": 0,
+        "beta_bits": [
+          0,
+          0
+        ],
+        "status": "no_character_pivot"
+      }
+    },
+    {
+      "result": {
+        "N": 77,
+        "k": 2,
+        "seed": null,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 8,
+          "random_bits": 0,
+          "supplied_free_bits": 2,
+          "modular_multiplications": 4,
+          "table_multiplications": 0,
+          "output_multiplications": 2,
+          "table_entries_constructed": 4,
+          "block_lookups": 4,
+          "encoded_matrix_bytes": 2
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 408,
+          "block_width": 1,
+          "blocks": 2,
+          "table_multiplication_bound": 0,
+          "output_multiplication_bound": 4,
+          "multiplication_bound": 6
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "a": [
+          2,
+          3
+        ],
+        "b": [
+          5,
+          6
+        ],
+        "alpha": [
+          1,
+          1
+        ],
+        "beta": 1,
+        "beta_bits": [
+          1,
+          0
+        ],
+        "status": "proper_subgroup",
+        "columns": [
+          1,
+          1
+        ],
+        "free_columns": [
+          0,
+          0
+        ],
+        "c": [
+          10,
+          15
+        ],
+        "b_squares": [
+          25,
+          36
+        ],
+        "properness_witness": {
+          "index": 0,
+          "unit": 5,
+          "jacobi": -1
+        },
+        "matrix_family_log2": 2
+      },
+      "K": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29,
+        30,
+        31,
+        32,
+        34,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        43,
+        45,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        53,
+        54,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        64,
+        65,
+        67,
+        68,
+        69,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "S": [
+        1,
+        4,
+        6,
+        9,
+        10,
+        13,
+        15,
+        16,
+        17,
+        19,
+        23,
+        24,
+        25,
+        36,
+        37,
+        40,
+        41,
+        52,
+        53,
+        54,
+        58,
+        60,
+        61,
+        62,
+        64,
+        67,
+        68,
+        71,
+        73,
+        76
+      ],
+      "square_subgroup": [
+        1,
+        4,
+        9,
+        15,
+        16,
+        23,
+        25,
+        36,
+        37,
+        53,
+        58,
+        60,
+        64,
+        67,
+        71
+      ]
+    },
+    {
+      "result": {
+        "N": 77,
+        "k": 2,
+        "seed": null,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 8,
+          "random_bits": 0,
+          "supplied_free_bits": 2,
+          "modular_multiplications": 5,
+          "table_multiplications": 0,
+          "output_multiplications": 3,
+          "table_entries_constructed": 4,
+          "block_lookups": 4,
+          "encoded_matrix_bytes": 2
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 408,
+          "block_width": 1,
+          "blocks": 2,
+          "table_multiplication_bound": 0,
+          "output_multiplication_bound": 4,
+          "multiplication_bound": 6
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "a": [
+          2,
+          3
+        ],
+        "b": [
+          5,
+          6
+        ],
+        "alpha": [
+          1,
+          1
+        ],
+        "beta": 1,
+        "beta_bits": [
+          1,
+          0
+        ],
+        "status": "proper_subgroup",
+        "columns": [
+          1,
+          3
+        ],
+        "free_columns": [
+          0,
+          1
+        ],
+        "c": [
+          10,
+          13
+        ],
+        "b_squares": [
+          25,
+          36
+        ],
+        "properness_witness": {
+          "index": 0,
+          "unit": 5,
+          "jacobi": -1
+        },
+        "matrix_family_log2": 2
+      },
+      "K": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29,
+        30,
+        31,
+        32,
+        34,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        43,
+        45,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        53,
+        54,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        64,
+        65,
+        67,
+        68,
+        69,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "S": [
+        1,
+        4,
+        6,
+        9,
+        10,
+        13,
+        15,
+        16,
+        17,
+        19,
+        23,
+        24,
+        25,
+        36,
+        37,
+        40,
+        41,
+        52,
+        53,
+        54,
+        58,
+        60,
+        61,
+        62,
+        64,
+        67,
+        68,
+        71,
+        73,
+        76
+      ],
+      "square_subgroup": [
+        1,
+        4,
+        9,
+        15,
+        16,
+        23,
+        25,
+        36,
+        37,
+        53,
+        58,
+        60,
+        64,
+        67,
+        71
+      ]
+    },
+    {
+      "result": {
+        "N": 77,
+        "k": 2,
+        "seed": null,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 8,
+          "random_bits": 0,
+          "supplied_free_bits": 2,
+          "modular_multiplications": 5,
+          "table_multiplications": 0,
+          "output_multiplications": 3,
+          "table_entries_constructed": 4,
+          "block_lookups": 4,
+          "encoded_matrix_bytes": 2
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 408,
+          "block_width": 1,
+          "blocks": 2,
+          "table_multiplication_bound": 0,
+          "output_multiplication_bound": 4,
+          "multiplication_bound": 6
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "a": [
+          2,
+          3
+        ],
+        "b": [
+          5,
+          6
+        ],
+        "alpha": [
+          1,
+          1
+        ],
+        "beta": 1,
+        "beta_bits": [
+          1,
+          0
+        ],
+        "status": "proper_subgroup",
+        "columns": [
+          3,
+          1
+        ],
+        "free_columns": [
+          1,
+          0
+        ],
+        "c": [
+          60,
+          15
+        ],
+        "b_squares": [
+          25,
+          36
+        ],
+        "properness_witness": {
+          "index": 0,
+          "unit": 5,
+          "jacobi": -1
+        },
+        "matrix_family_log2": 2
+      },
+      "K": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29,
+        30,
+        31,
+        32,
+        34,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        43,
+        45,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        53,
+        54,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        64,
+        65,
+        67,
+        68,
+        69,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "S": [
+        1,
+        4,
+        9,
+        15,
+        16,
+        23,
+        25,
+        36,
+        37,
+        53,
+        58,
+        60,
+        64,
+        67,
+        71
+      ],
+      "square_subgroup": [
+        1,
+        4,
+        9,
+        15,
+        16,
+        23,
+        25,
+        36,
+        37,
+        53,
+        58,
+        60,
+        64,
+        67,
+        71
+      ]
+    },
+    {
+      "result": {
+        "N": 77,
+        "k": 2,
+        "seed": null,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 8,
+          "random_bits": 0,
+          "supplied_free_bits": 2,
+          "modular_multiplications": 6,
+          "table_multiplications": 0,
+          "output_multiplications": 4,
+          "table_entries_constructed": 4,
+          "block_lookups": 4,
+          "encoded_matrix_bytes": 2
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 408,
+          "block_width": 1,
+          "blocks": 2,
+          "table_multiplication_bound": 0,
+          "output_multiplication_bound": 4,
+          "multiplication_bound": 6
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "a": [
+          2,
+          3
+        ],
+        "b": [
+          5,
+          6
+        ],
+        "alpha": [
+          1,
+          1
+        ],
+        "beta": 1,
+        "beta_bits": [
+          1,
+          0
+        ],
+        "status": "proper_subgroup",
+        "columns": [
+          3,
+          3
+        ],
+        "free_columns": [
+          1,
+          1
+        ],
+        "c": [
+          60,
+          13
+        ],
+        "b_squares": [
+          25,
+          36
+        ],
+        "properness_witness": {
+          "index": 0,
+          "unit": 5,
+          "jacobi": -1
+        },
+        "matrix_family_log2": 2
+      },
+      "K": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29,
+        30,
+        31,
+        32,
+        34,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        43,
+        45,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        53,
+        54,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        64,
+        65,
+        67,
+        68,
+        69,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "S": [
+        1,
+        4,
+        6,
+        9,
+        10,
+        13,
+        15,
+        16,
+        17,
+        19,
+        23,
+        24,
+        25,
+        36,
+        37,
+        40,
+        41,
+        52,
+        53,
+        54,
+        58,
+        60,
+        61,
+        62,
+        64,
+        67,
+        68,
+        71,
+        73,
+        76
+      ],
+      "square_subgroup": [
+        1,
+        4,
+        9,
+        15,
+        16,
+        23,
+        25,
+        36,
+        37,
+        53,
+        58,
+        60,
+        64,
+        67,
+        71
+      ]
+    }
+  ],
+  "raw_factor": {
+    "N": 77,
+    "k": 2,
+    "seed": 0,
+    "work": {
+      "gcd_calls": 2,
+      "jacobi_calls": 0,
+      "random_bits": 0,
+      "supplied_free_bits": 0,
+      "modular_multiplications": 0,
+      "table_multiplications": 0,
+      "output_multiplications": 0,
+      "table_entries_constructed": 0,
+      "block_lookups": 0,
+      "encoded_matrix_bytes": 0
+    },
+    "plan": {
+      "matrix_bits": 4,
+      "free_bits": 2,
+      "storage_bits": 408,
+      "block_width": 1,
+      "blocks": 2,
+      "table_multiplication_bound": 0,
+      "output_multiplication_bound": 4,
+      "multiplication_bound": 6
+    },
+    "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+    "a": [
+      2,
+      7
+    ],
+    "b": [
+      5,
+      6
+    ],
+    "status": "factor",
+    "factor": 7,
+    "reason": "raw_nonunit"
+  },
+  "absent_pivot": {
+    "N": 15,
+    "k": 1,
+    "seed": 0,
+    "work": {
+      "gcd_calls": 2,
+      "jacobi_calls": 2,
+      "random_bits": 0,
+      "supplied_free_bits": 0,
+      "modular_multiplications": 0,
+      "table_multiplications": 0,
+      "output_multiplications": 0,
+      "table_entries_constructed": 0,
+      "block_lookups": 0,
+      "encoded_matrix_bytes": 0
+    },
+    "plan": {
+      "matrix_bits": 1,
+      "free_bits": 0,
+      "storage_bits": 180,
+      "block_width": 1,
+      "blocks": 1,
+      "table_multiplication_bound": 0,
+      "output_multiplication_bound": 1,
+      "multiplication_bound": 2
+    },
+    "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+    "a": [
+      2
+    ],
+    "b": [
+      1
+    ],
+    "alpha": [
+      0
+    ],
+    "beta": 0,
+    "beta_bits": [
+      0
+    ],
+    "status": "no_character_pivot"
+  },
+  "resource_records": [
+    {
+      "cap": {
+        "max_k": 1
+      },
+      "result": {
+        "N": 77,
+        "k": 2,
+        "seed": 0,
+        "work": {
+          "gcd_calls": 0,
+          "jacobi_calls": 0,
+          "random_bits": 0,
+          "supplied_free_bits": 0,
+          "modular_multiplications": 0,
+          "table_multiplications": 0,
+          "output_multiplications": 0,
+          "table_entries_constructed": 0,
+          "block_lookups": 0,
+          "encoded_matrix_bytes": 0
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 408
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "status": "resource_limit",
+        "reason": "k"
+      }
+    },
+    {
+      "cap": {
+        "max_modulus_bits": 3
+      },
+      "result": {
+        "N": 77,
+        "k": 2,
+        "seed": 0,
+        "work": {
+          "gcd_calls": 0,
+          "jacobi_calls": 0,
+          "random_bits": 0,
+          "supplied_free_bits": 0,
+          "modular_multiplications": 0,
+          "table_multiplications": 0,
+          "output_multiplications": 0,
+          "table_entries_constructed": 0,
+          "block_lookups": 0,
+          "encoded_matrix_bytes": 0
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 408
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "status": "resource_limit",
+        "reason": "modulus_bits"
+      }
+    },
+    {
+      "cap": {
+        "max_matrix_bits": 3
+      },
+      "result": {
+        "N": 77,
+        "k": 2,
+        "seed": 0,
+        "work": {
+          "gcd_calls": 0,
+          "jacobi_calls": 0,
+          "random_bits": 0,
+          "supplied_free_bits": 0,
+          "modular_multiplications": 0,
+          "table_multiplications": 0,
+          "output_multiplications": 0,
+          "table_entries_constructed": 0,
+          "block_lookups": 0,
+          "encoded_matrix_bytes": 0
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 408
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "status": "resource_limit",
+        "reason": "matrix_bits"
+      }
+    },
+    {
+      "cap": {
+        "max_storage_bits": 1
+      },
+      "result": {
+        "N": 77,
+        "k": 2,
+        "seed": 0,
+        "work": {
+          "gcd_calls": 0,
+          "jacobi_calls": 0,
+          "random_bits": 0,
+          "supplied_free_bits": 0,
+          "modular_multiplications": 0,
+          "table_multiplications": 0,
+          "output_multiplications": 0,
+          "table_entries_constructed": 0,
+          "block_lookups": 0,
+          "encoded_matrix_bytes": 0
+        },
+        "plan": {
+          "matrix_bits": 4,
+          "free_bits": 2,
+          "storage_bits": 408
+        },
+        "output_scope": "proper subgroup of <a,b>; no annihilator claimed",
+        "status": "resource_limit",
+        "reason": "storage_bits"
+      }
+    }
+  ],
+  "blum_readout_controls": [
+    {
+      "N": 21,
+      "diagnostic_annihilator": 12,
+      "jacobi_positive_sources": [
+        1,
+        4,
+        5,
+        16,
+        17,
+        20
+      ],
+      "halving_factors": 0
+    },
+    {
+      "N": 77,
+      "diagnostic_annihilator": 60,
+      "jacobi_positive_sources": [
+        1,
+        4,
+        6,
+        9,
+        10,
+        13,
+        15,
+        16,
+        17,
+        19,
+        23,
+        24,
+        25,
+        36,
+        37,
+        40,
+        41,
+        52,
+        53,
+        54,
+        58,
+        60,
+        61,
+        62,
+        64,
+        67,
+        68,
+        71,
+        73,
+        76
+      ],
+      "halving_factors": 0
+    }
+  ],
+  "block_controls": [
+    {
+      "k": 1,
+      "plan": {
+        "matrix_bits": 1,
+        "free_bits": 0,
+        "storage_bits": 356,
+        "block_width": 1,
+        "blocks": 1,
+        "table_multiplication_bound": 0,
+        "output_multiplication_bound": 1,
+        "multiplication_bound": 2
+      },
+      "work": {
+        "gcd_calls": 2,
+        "jacobi_calls": 4,
+        "random_bits": 0,
+        "supplied_free_bits": 0,
+        "modular_multiplications": 1,
+        "table_multiplications": 0,
+        "output_multiplications": 0,
+        "table_entries_constructed": 2,
+        "block_lookups": 1,
+        "encoded_matrix_bytes": 1
+      },
+      "naive_multiplications": 1,
+      "outputs_sha256": "06d033ece6645de592db973644cf7357255f24536ff7b03c3b2ace10736f7636"
+    },
+    {
+      "k": 2,
+      "plan": {
+        "matrix_bits": 4,
+        "free_bits": 2,
+        "storage_bits": 464,
+        "block_width": 1,
+        "blocks": 2,
+        "table_multiplication_bound": 0,
+        "output_multiplication_bound": 4,
+        "multiplication_bound": 6
+      },
+      "work": {
+        "gcd_calls": 4,
+        "jacobi_calls": 8,
+        "random_bits": 2,
+        "supplied_free_bits": 0,
+        "modular_multiplications": 6,
+        "table_multiplications": 0,
+        "output_multiplications": 4,
+        "table_entries_constructed": 4,
+        "block_lookups": 4,
+        "encoded_matrix_bytes": 2
+      },
+      "naive_multiplications": 6,
+      "outputs_sha256": "2477ae2dbdc64ee05380ec10828664cfad4ea59d93173e61225f0d9366b299ef"
+    },
+    {
+      "k": 3,
+      "plan": {
+        "matrix_bits": 9,
+        "free_bits": 6,
+        "storage_bits": 580,
+        "block_width": 1,
+        "blocks": 3,
+        "table_multiplication_bound": 0,
+        "output_multiplication_bound": 9,
+        "multiplication_bound": 12
+      },
+      "work": {
+        "gcd_calls": 6,
+        "jacobi_calls": 12,
+        "random_bits": 6,
+        "supplied_free_bits": 0,
+        "modular_multiplications": 9,
+        "table_multiplications": 0,
+        "output_multiplications": 6,
+        "table_entries_constructed": 6,
+        "block_lookups": 9,
+        "encoded_matrix_bytes": 3
+      },
+      "naive_multiplications": 9,
+      "outputs_sha256": "4b96e59d01b7a30c2d29cb9c56454246e0ee92a54efd98d97e5fa2a6d68e11e5"
+    },
+    {
+      "k": 7,
+      "plan": {
+        "matrix_bits": 49,
+        "free_bits": 42,
+        "storage_bits": 1124,
+        "block_width": 2,
+        "blocks": 4,
+        "table_multiplication_bound": 3,
+        "output_multiplication_bound": 28,
+        "multiplication_bound": 38
+      },
+      "work": {
+        "gcd_calls": 14,
+        "jacobi_calls": 28,
+        "random_bits": 42,
+        "supplied_free_bits": 0,
+        "modular_multiplications": 31,
+        "table_multiplications": 3,
+        "output_multiplications": 21,
+        "table_entries_constructed": 14,
+        "block_lookups": 28,
+        "encoded_matrix_bytes": 7
+      },
+      "naive_multiplications": 34,
+      "outputs_sha256": "57625703b29b87144dd61baa85b55558aa9ebb527f2e69a3d71cdb3e0b49942a"
+    },
+    {
+      "k": 8,
+      "plan": {
+        "matrix_bits": 64,
+        "free_bits": 56,
+        "storage_bits": 1280,
+        "block_width": 3,
+        "blocks": 3,
+        "table_multiplication_bound": 9,
+        "output_multiplication_bound": 24,
+        "multiplication_bound": 41
+      },
+      "work": {
+        "gcd_calls": 16,
+        "jacobi_calls": 32,
+        "random_bits": 56,
+        "supplied_free_bits": 0,
+        "modular_multiplications": 38,
+        "table_multiplications": 9,
+        "output_multiplications": 21,
+        "table_entries_constructed": 20,
+        "block_lookups": 24,
+        "encoded_matrix_bytes": 8
+      },
+      "naive_multiplications": 42,
+      "outputs_sha256": "07c675cb5b5267af16765e0370178e7991f4c0023e158adb7dc02cb257a22e6f"
+    },
+    {
+      "k": 9,
+      "plan": {
+        "matrix_bits": 81,
+        "free_bits": 72,
+        "storage_bits": 1444,
+        "block_width": 3,
+        "blocks": 3,
+        "table_multiplication_bound": 12,
+        "output_multiplication_bound": 27,
+        "multiplication_bound": 48
+      },
+      "work": {
+        "gcd_calls": 18,
+        "jacobi_calls": 36,
+        "random_bits": 72,
+        "supplied_free_bits": 0,
+        "modular_multiplications": 44,
+        "table_multiplications": 12,
+        "output_multiplications": 23,
+        "table_entries_constructed": 24,
+        "block_lookups": 27,
+        "encoded_matrix_bytes": 18
+      },
+      "naive_multiplications": 53,
+      "outputs_sha256": "b8ed0a3849490628b338b681d105e8808806bf7b014608defde19c40c18f9714"
+    },
+    {
+      "k": 11,
+      "plan": {
+        "matrix_bits": 121,
+        "free_bits": 110,
+        "storage_bits": 1796,
+        "block_width": 3,
+        "blocks": 4,
+        "table_multiplication_bound": 13,
+        "output_multiplication_bound": 44,
+        "multiplication_bound": 68
+      },
+      "work": {
+        "gcd_calls": 22,
+        "jacobi_calls": 44,
+        "random_bits": 110,
+        "supplied_free_bits": 0,
+        "modular_multiplications": 60,
+        "table_multiplications": 13,
+        "output_multiplications": 36,
+        "table_entries_constructed": 28,
+        "block_lookups": 44,
+        "encoded_matrix_bytes": 22
+      },
+      "naive_multiplications": 68,
+      "outputs_sha256": "a2c8e35b0722c73b777ebf0a8b38bcc4679900c3a7e9655feb0e8c9efcba633e"
+    },
+    {
+      "k": 12,
+      "plan": {
+        "matrix_bits": 144,
+        "free_bits": 132,
+        "storage_bits": 1984,
+        "block_width": 3,
+        "blocks": 4,
+        "table_multiplication_bound": 16,
+        "output_multiplication_bound": 48,
+        "multiplication_bound": 76
+      },
+      "work": {
+        "gcd_calls": 24,
+        "jacobi_calls": 48,
+        "random_bits": 132,
+        "supplied_free_bits": 0,
+        "modular_multiplications": 71,
+        "table_multiplications": 16,
+        "output_multiplications": 43,
+        "table_entries_constructed": 32,
+        "block_lookups": 48,
+        "encoded_matrix_bytes": 24
+      },
+      "naive_multiplications": 77,
+      "outputs_sha256": "d4309a4ba36e38c857781550345cf70605c741613a756d332fc16db4d4d81315"
+    },
+    {
+      "k": 17,
+      "plan": {
+        "matrix_bits": 289,
+        "free_bits": 272,
+        "storage_bits": 3044,
+        "block_width": 3,
+        "blocks": 6,
+        "table_multiplication_bound": 21,
+        "output_multiplication_bound": 102,
+        "multiplication_bound": 140
+      },
+      "work": {
+        "gcd_calls": 34,
+        "jacobi_calls": 68,
+        "random_bits": 272,
+        "supplied_free_bits": 0,
+        "modular_multiplications": 121,
+        "table_multiplications": 21,
+        "output_multiplications": 83,
+        "table_entries_constructed": 44,
+        "block_lookups": 102,
+        "encoded_matrix_bytes": 51
+      },
+      "naive_multiplications": 154,
+      "outputs_sha256": "45247200859e3b8e02d214cecb67fa14ae2fc07cfa58da2e749e9ac1848519c1"
+    },
+    {
+      "k": 32,
+      "plan": {
+        "matrix_bits": 1024,
+        "free_bits": 992,
+        "storage_bits": 7424,
+        "block_width": 4,
+        "blocks": 8,
+        "table_multiplication_bound": 88,
+        "output_multiplication_bound": 256,
+        "multiplication_bound": 376
+      },
+      "work": {
+        "gcd_calls": 64,
+        "jacobi_calls": 128,
+        "random_bits": 992,
+        "supplied_free_bits": 0,
+        "modular_multiplications": 357,
+        "table_multiplications": 88,
+        "output_multiplications": 237,
+        "table_entries_constructed": 128,
+        "block_lookups": 256,
+        "encoded_matrix_bytes": 128
+      },
+      "naive_multiplications": 544,
+      "outputs_sha256": "514af9e26528d56c1138f04c66017e403c246fe549fa8bb7d2569d05a88fd2c8"
+    },
+    {
+      "k": 65,
+      "plan": {
+        "matrix_bits": 4225,
+        "free_bits": 4160,
+        "storage_bits": 23396,
+        "block_width": 5,
+        "blocks": 13,
+        "table_multiplication_bound": 338,
+        "output_multiplication_bound": 845,
+        "multiplication_bound": 1248
+      },
+      "work": {
+        "gcd_calls": 130,
+        "jacobi_calls": 260,
+        "random_bits": 4160,
+        "supplied_free_bits": 0,
+        "modular_multiplications": 1224,
+        "table_multiplications": 338,
+        "output_multiplications": 821,
+        "table_entries_constructed": 416,
+        "block_lookups": 845,
+        "encoded_matrix_bytes": 585
+      },
+      "naive_multiplications": 2184,
+      "outputs_sha256": "5c94df92e02ffa41907529473c5cbb4571403c2e948bcdd74e6281e9c4b6e006"
+    },
+    {
+      "k": 256,
+      "plan": {
+        "matrix_bits": 65536,
+        "free_bits": 65280,
+        "storage_bits": 286976,
+        "block_width": 6,
+        "blocks": 43,
+        "table_multiplication_bound": 2405,
+        "output_multiplication_bound": 11008,
+        "multiplication_bound": 13669
+      },
+      "work": {
+        "gcd_calls": 512,
+        "jacobi_calls": 1024,
+        "random_bits": 65280,
+        "supplied_free_bits": 0,
+        "modular_multiplications": 13490,
+        "table_multiplications": 2405,
+        "output_multiplications": 10829,
+        "table_entries_constructed": 2704,
+        "block_lookups": 11008,
+        "encoded_matrix_bytes": 8192
+      },
+      "naive_multiplications": 33119,
+      "outputs_sha256": "c829b946dae8aa1817da40455c8bf9acc541f8c3fcf30b0a4cf376a8958245a3"
+    }
+  ],
+  "kernel_records": [
+    {
+      "result": {
+        "N": 15,
+        "generator_count": 4,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 8,
+          "modular_inversions": 0,
+          "corrective_multiplications": 1,
+          "modular_multiplications": 2
+        },
+        "plan": {
+          "storage_bits": 160,
+          "multiplication_bound": 4,
+          "jacobi_bound": 8
+        },
+        "output_scope": "exact K intersect ker(Jacobi); no annihilator claimed",
+        "generators": [
+          2,
+          4,
+          7,
+          11
+        ],
+        "jacobi_signs": [
+          1,
+          1,
+          -1,
+          -1
+        ],
+        "status": "proper_kernel",
+        "pivot": 2,
+        "pivot_unit": 7,
+        "corrected": [
+          2,
+          4,
+          4,
+          2
+        ],
+        "pivot_square": 4,
+        "correction_sign": 1,
+        "kernel_generators": [
+          2,
+          4,
+          4,
+          2
+        ]
+      },
+      "K": [
+        1,
+        2,
+        4,
+        7,
+        8,
+        11,
+        13,
+        14
+      ],
+      "kernel": [
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "result": {
+        "N": 21,
+        "generator_count": 4,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 8,
+          "modular_inversions": 0,
+          "corrective_multiplications": 2,
+          "modular_multiplications": 3
+        },
+        "plan": {
+          "storage_bits": 200,
+          "multiplication_bound": 4,
+          "jacobi_bound": 8
+        },
+        "output_scope": "exact K intersect ker(Jacobi); no annihilator claimed",
+        "generators": [
+          2,
+          5,
+          10,
+          13
+        ],
+        "jacobi_signs": [
+          -1,
+          1,
+          -1,
+          -1
+        ],
+        "status": "proper_kernel",
+        "pivot": 0,
+        "pivot_unit": 2,
+        "corrected": [
+          4,
+          5,
+          20,
+          5
+        ],
+        "pivot_square": 4,
+        "correction_sign": 1,
+        "kernel_generators": [
+          4,
+          5,
+          20,
+          5
+        ]
+      },
+      "K": [
+        1,
+        2,
+        4,
+        5,
+        8,
+        10,
+        11,
+        13,
+        16,
+        17,
+        19,
+        20
+      ],
+      "kernel": [
+        1,
+        4,
+        5,
+        16,
+        17,
+        20
+      ]
+    },
+    {
+      "result": {
+        "N": 35,
+        "generator_count": 4,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 8,
+          "modular_inversions": 0,
+          "corrective_multiplications": 0,
+          "modular_multiplications": 1
+        },
+        "plan": {
+          "storage_bits": 240,
+          "multiplication_bound": 4,
+          "jacobi_bound": 8
+        },
+        "output_scope": "exact K intersect ker(Jacobi); no annihilator claimed",
+        "generators": [
+          2,
+          3,
+          11,
+          17
+        ],
+        "jacobi_signs": [
+          -1,
+          1,
+          1,
+          1
+        ],
+        "status": "proper_kernel",
+        "pivot": 0,
+        "pivot_unit": 2,
+        "corrected": [
+          4,
+          3,
+          11,
+          17
+        ],
+        "pivot_square": 4,
+        "correction_sign": 1,
+        "kernel_generators": [
+          4,
+          3,
+          11,
+          17
+        ]
+      },
+      "K": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        9,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        19,
+        22,
+        23,
+        24,
+        26,
+        27,
+        29,
+        31,
+        32,
+        33,
+        34
+      ],
+      "kernel": [
+        1,
+        3,
+        4,
+        9,
+        11,
+        12,
+        13,
+        16,
+        17,
+        27,
+        29,
+        33
+      ]
+    },
+    {
+      "result": {
+        "N": 77,
+        "generator_count": 4,
+        "work": {
+          "gcd_calls": 4,
+          "jacobi_calls": 8,
+          "modular_inversions": 0,
+          "corrective_multiplications": 2,
+          "modular_multiplications": 3
+        },
+        "plan": {
+          "storage_bits": 280,
+          "multiplication_bound": 4,
+          "jacobi_bound": 8
+        },
+        "output_scope": "exact K intersect ker(Jacobi); no annihilator claimed",
+        "generators": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "jacobi_signs": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "status": "proper_kernel",
+        "pivot": 0,
+        "pivot_unit": 2,
+        "corrected": [
+          4,
+          6,
+          10,
+          6
+        ],
+        "pivot_square": 4,
+        "correction_sign": 1,
+        "kernel_generators": [
+          4,
+          6,
+          10,
+          6
+        ]
+      },
+      "K": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29,
+        30,
+        31,
+        32,
+        34,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        43,
+        45,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        53,
+        54,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        64,
+        65,
+        67,
+        68,
+        69,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "kernel": [
+        1,
+        4,
+        6,
+        9,
+        10,
+        13,
+        15,
+        16,
+        17,
+        19,
+        23,
+        24,
+        25,
+        36,
+        37,
+        40,
+        41,
+        52,
+        53,
+        54,
+        58,
+        60,
+        61,
+        62,
+        64,
+        67,
+        68,
+        71,
+        73,
+        76
+      ]
+    }
+  ],
+  "kernel_whole_control": {
+    "N": 15,
+    "generator_count": 2,
+    "work": {
+      "gcd_calls": 2,
+      "jacobi_calls": 2,
+      "modular_inversions": 0,
+      "corrective_multiplications": 0,
+      "modular_multiplications": 0
+    },
+    "plan": {
+      "storage_bits": 112,
+      "multiplication_bound": 2,
+      "jacobi_bound": 4
+    },
+    "output_scope": "exact K intersect ker(Jacobi); no annihilator claimed",
+    "generators": [
+      1,
+      2
+    ],
+    "jacobi_signs": [
+      1,
+      1
+    ],
+    "status": "kernel_is_whole_group",
+    "kernel_generators": [
+      1,
+      2
+    ]
+  },
+  "kernel_raw_control": {
+    "N": 77,
+    "generator_count": 2,
+    "work": {
+      "gcd_calls": 2,
+      "jacobi_calls": 1,
+      "modular_inversions": 0,
+      "corrective_multiplications": 0,
+      "modular_multiplications": 0
+    },
+    "plan": {
+      "storage_bits": 196,
+      "multiplication_bound": 2,
+      "jacobi_bound": 4
+    },
+    "output_scope": "exact K intersect ker(Jacobi); no annihilator claimed",
+    "generators": [
+      2,
+      7
+    ],
+    "status": "factor",
+    "factor": 7,
+    "reason": "raw_nonunit"
+  },
+  "kernel_caps": [
+    {
+      "cap": {
+        "max_generators": 1
+      },
+      "result": {
+        "N": 77,
+        "generator_count": 2,
+        "work": {
+          "gcd_calls": 0,
+          "jacobi_calls": 0,
+          "modular_inversions": 0,
+          "corrective_multiplications": 0,
+          "modular_multiplications": 0
+        },
+        "plan": {
+          "storage_bits": 196,
+          "multiplication_bound": 2,
+          "jacobi_bound": 4
+        },
+        "output_scope": "exact K intersect ker(Jacobi); no annihilator claimed",
+        "status": "resource_limit",
+        "reason": "generators"
+      }
+    },
+    {
+      "cap": {
+        "max_modulus_bits": 3
+      },
+      "result": {
+        "N": 77,
+        "generator_count": 2,
+        "work": {
+          "gcd_calls": 0,
+          "jacobi_calls": 0,
+          "modular_inversions": 0,
+          "corrective_multiplications": 0,
+          "modular_multiplications": 0
+        },
+        "plan": {
+          "storage_bits": 196,
+          "multiplication_bound": 2,
+          "jacobi_bound": 4
+        },
+        "output_scope": "exact K intersect ker(Jacobi); no annihilator claimed",
+        "status": "resource_limit",
+        "reason": "modulus_bits"
+      }
+    },
+    {
+      "cap": {
+        "max_storage_bits": 1
+      },
+      "result": {
+        "N": 77,
+        "generator_count": 2,
+        "work": {
+          "gcd_calls": 0,
+          "jacobi_calls": 0,
+          "modular_inversions": 0,
+          "corrective_multiplications": 0,
+          "modular_multiplications": 0
+        },
+        "plan": {
+          "storage_bits": 196,
+          "multiplication_bound": 2,
+          "jacobi_bound": 4
+        },
+        "output_scope": "exact K intersect ker(Jacobi); no annihilator claimed",
+        "status": "resource_limit",
+        "reason": "storage_bits"
+      }
+    }
+  ],
+  "scope": "Subgroup-filter guarantees; not a semiprime factoring success law."
+}

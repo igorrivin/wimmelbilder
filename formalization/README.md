@@ -98,6 +98,8 @@ The [graph extractor](../notes/relation-graphs.md) uses a spanning tree and an e
 
 [SubgroupPowerImage](Wimmelbilder/SubgroupPowerImage.lean) proves that power containment passes through a surjective group homomorphism, and relates it to the exponent of an actual normal quotient. In a commutative group it checks the compiled-monomial containment `K^ell ≤ S ≤ K` through explicit generator membership. The semiprime quotient dimension, number of possible subgroup images, and exact uniform/conditioned matrix laws in [the distribution note](../notes/subgroup-image-distribution.md) are ordinary mathematical proofs.
 
+[CharacterFilteredImage](Wimmelbilder/CharacterFilteredImage.lean) checks the character-kernel upper bound and strictness from a witnessed nontrivial character value. [CharacterKernel](Wimmelbilder/CharacterKernel.lean) proves exact generation of the restricted two-valued character kernel, including positive pivot corrections that require no inversions. The character bits, nontrivial involution, and pivot membership are explicit hypotheses. Jacobi evaluation, the Python implementations, gate-count optimality, and the bit costs in [the kernel note](../notes/jacobi-subgroup-filter.md) remain separate ordinary arguments and checks.
+
 ## Optional numerical observations
 
 [observations/LargeStreamChecks.lean](observations/LargeStreamChecks.lean) retains two endpoint fixtures from the R114 2048- and 4096-bit experiments. It checks them by executing `fastResidueStream`. It is a separate executable, is not imported by `Wimmelbilder`, and contains no theorem certifying the literal expected endpoints.
