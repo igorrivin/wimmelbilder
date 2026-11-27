@@ -40,6 +40,8 @@ MODULES = (
     'CharacterKernel',
     'EqualityPartition',
     'CollisionDerivative',
+    'LocalCollisionMass',
+    'QuadraticNormCoordinates',
 )
 
 

@@ -64,6 +64,8 @@ This implication is substantial, but its premise is not known. Conversely, a Las
 | Graph and spectral compilation | [PowerPermutationCertificate](../formalization/Wimmelbilder/PowerPermutationCertificate.lean), [VariablePowerCycle](../formalization/Wimmelbilder/VariablePowerCycle.lean), and [RootedRelationGraph](../formalization/Wimmelbilder/RootedRelationGraph.lean) prove supplied-edge/cycle certificates, including unreduced root-path joins and commutative defects. | Finding useful edges, the spectral matching/lifting argument, and the graph implementation's cost. |
 | Collision distributions | [CollisionFiber](../formalization/Wimmelbilder/CollisionFiber.lean) and [CollisionStar](../formalization/Wimmelbilder/CollisionStar.lean) give exact fiber and shared-anchor product equivalences. | The probabilistic interpretation, occupancy laws and halving distribution. |
 | Local equality partitions | [EqualityPartition](../formalization/Wimmelbilder/EqualityPartition.lean) identifies no one-coordinate collision with matching equality relations and a compatible occupied-image bijection. | Projective determinant equivalence, exact partition counts, probability bounds, and polynomial readout costs. |
+| Local collision mass | [LocalCollisionMass](../formalization/Wimmelbilder/LocalCollisionMass.lean) checks the finite weighted identity $s+2Q=A+B$, nonnegative rational bounds $Q\le A,B$, and $|A-B|\le s$. | Normalized source interpretation, independence of fresh draws, uniform-marginal Cauchy bound, rejection and torus distribution laws. |
+| Quadratic coordinates | [QuadraticNormCoordinates](../formalization/Wimmelbilder/QuadraticNormCoordinates.lean) checks norm multiplicativity and scaled norm-one coordinates over a commutative ring with a supplied scalar norm inverse, the field rational version, and local coordinate-collision implications. | Acquiring/checking the scalar inverse by a gcd algorithm, finite-field torus orders, exact public sampling, character-conditioning laws, cyclic pattern counts, and bit costs. |
 | Succinct cover certificates | [GraphCovers](../formalization/Wimmelbilder/GraphCovers.lean) checks closure identities; [MonomialCertificate](../formalization/Wimmelbilder/MonomialCertificate.lean) checks rectangular integer relation witnesses. | Acquiring closure or useful arithmetic column relations, determinant computation, and all cost/probability claims. |
 | Compact subgroup family | [CompactSubgroups](../formalization/Wimmelbilder/CompactSubgroups.lean) checks the graph/kernel identity, syndrome surjectivity, injectivity of the graph family, and explicit coordinate/fiber equivalences. | Numerical binary family counts, sampling bit cost, and the arithmetic acquisition bridge. |
 | Inherited images and exact character kernels | [SubgroupPowerImage](../formalization/Wimmelbilder/SubgroupPowerImage.lean) checks power containment under a surjective representation; [CharacterFilteredImage](../formalization/Wimmelbilder/CharacterFilteredImage.lean) checks character containment; [CharacterKernel](../formalization/Wimmelbilder/CharacterKernel.lean) checks exact positive-correction kernel generation. | Jacobi computation, finite compiler costs and lower bounds, subgroup-image distributions, and the SL₂ generation/projective sampling arguments. |
@@ -262,11 +264,97 @@ Constant success needs and is achieved by $\Theta(\sqrt p)$ points for $p<q$; ad
 
 The chart-plus-pair refinement has exact failure $F_{m+1}$: chart gcds are comparisons with a fixed point at infinity, which gives one distinguished block in the common equality partition. The derivative-product identity and the equivalence between a nonunit derivative value and a nonunit difference are checked in [CollisionDerivative](../formalization/Wimmelbilder/CollisionDerivative.lean). The gcd refinement and implementation costs remain ordinary proofs.
 
+### Exact local concentration and the norm-one test case
+
+For two independent draws from a fixed normalized joint local law $\pi_{xy}$, define
+\[
+ A=\sum_x\alpha_x^2,\qquad B=\sum_y\beta_y^2,\qquad
+ Q=\sum_{x,y}\pi_{xy}^2,\qquad s=A+B-2Q,
+\]
+where $\alpha,\beta$ are its marginals. The exact weighted identities give
+\[
+                          |A-B|\le s\le A+B.               \tag{15}
+\]
+Thus a proved inverse-polynomial gap between local marginal collision masses is a sufficient acquisition target. Coordinate independence within a source sample is not assumed; independence between the two fresh draws is needed for this probability interpretation.
+
+Coupling two unchanged uniform marginals cannot improve the pair rate. If they are uniform on sets of sizes $a,b$, then $Q\ge1/(ab)$, so
+\[
+                     s\le 1/a+1/b-2/(ab),                 \tag{16}
+\]
+with equality precisely for the independent uniform joint law. More generally, conditioning each draw on a fixed event of probability $\eta>0$, while keeping the same output map and pair readout, gives $s_{\rm accepted}\le s/\eta^2$. Inverse-polynomial rejection acceptance cannot by itself turn an exponentially small base pair rate into an inverse-polynomial one. Neither statement covers a changed output map, jointly selected pool, or a new adaptively correlated source. Retained raw factor exits are separate.
+
+The [quadratic-torus analysis](torus-local-concentration.md) gives an exact public test of these distinctions. Fix a unit discriminant $D$ of Jacobi symbol $-1$, and put
+\[
+ {\cal A}_D=(\mathbb Z/N\mathbb Z)[T]/(T^2-D),\qquad
+ z=w/\overline w=w^2/\nu(w).
+\]
+Sampling two uniform coefficients of $w$, checking the scalar norm $\nu(w)$, and using one scalar inverse gives an exactly uniform norm-one element when the norm is a unit. Expected raw proposals are bounded by a constant. Proper norm gcds are retained; a whole-modulus norm zero has a further coefficient-gcd refinement. A negative-Jacobi $D$ can itself be sampled by random raw rejection with constant expected proposals. No deterministic short search for the least such $D$ is assumed.
+
+Writing $\varepsilon=\chi_p(D)$, the local tori are cyclic with orders
+\[
+ H_p=p-\varepsilon,\qquad H_q=q+\varepsilon.
+\]
+Their local quadratic characters satisfy
+\[
+ \kappa_\ell(w/\overline w)=\left(\frac{\nu(w)}{\ell}\right).
+\]
+Thus negative norm-Jacobi selection samples an exact opposite-character coset while preserving uniform local marginals.
+
+For a public exponent $E$ fixed before the fresh draws, put
+$h_\ell=H_\ell/\gcd(E,H_\ell)$. The complete powered-image law is known:
+if either $h_\ell$ is odd, negative-character selection gives independent uniform images, exactly as without selection; if both are even, it gives the opposite-character coset of the image groups. The tuple-equality mismatch rate is respectively
+\[
+ \frac1{h_p}+\frac1{h_q}-\frac2{h_ph_q},
+ \qquad
+ \frac1{h_p}+\frac1{h_q}-\frac4{h_ph_q}.                    \tag{17}
+\]
+This selection either leaves the rate unchanged or reduces it.
+
+For the classical $E=N+1$ filter,
+\[
+ \gcd(E,H_p)=\gcd(E,H_q)=g=\gcd(H_p,H_q).
+\]
+The residual orders $h_p,h_q$ are coprime, so at least one is odd.
+Negative-character selection therefore leaves the **entire powered-image distribution unchanged**, not merely its equality-collision rate. This applies to readouts using those fresh powered outputs. It does not assert equality for readouts also using original preimages, intermediate powers, or an exponent selected from the same source.
+
+The implemented coefficient readout has a stronger exact event than tuple equality. For a uniform pair in a local cyclic image of order $h$, let $I$ mean both quadratic coordinates agree, $R$ only the first agrees, $S$ only the second agrees, and $O$ neither agrees. Then
+\[
+ \begin{split}
+ P_h(I)&=1/h,\\
+ P_h(R)&=(h-\gcd(2,h))/h^2,\\
+ P_h(S)&=0\quad(h\text{ odd}),\\
+ P_h(S)&=(h-2{\bf1}_{4\mid h})/h^2\quad(h\text{ even}),\\
+ P_h(O)&=1-P_h(I)-P_h(R)-P_h(S).
+ \end{split}
+\]
+For independent local images, as at $E=N+1$, testing each coefficient gcd has exact success
+\[
+ 1-\sum_{t\in\{I,R,S,O\}}P_{h_p}(t)P_{h_q}(t)
+       \le\min(1,3/h_p+3/h_q).                            \tag{18}
+\]
+This includes the additional coordinate-factor exits and does not replace them by the weaker tuple event (17). Earlier raw discriminant/norm exits are not included in either formula. A union bound over an iid pool's pairs is valid without declaring the pair events independent.
+
+There is also a complete raw-protocol formula. With unit-proposal probability $U$, the norm-zero refinement makes raw factor mass $f=1-U-N^{-2}$. Write $u=U$ without character rejection and $u=U/2$ with it. Draw until factor or one source acceptance, repeat for a second source if necessary, and then use a conditional pair readout of success $c$. This stated restart protocol has
+\[
+ \Pr(\text{factor})=1-\left(\frac{u}{f+u}\right)^2(1-c),
+ \qquad
+ \mathbb E[\text{raw proposals}]=\frac{f+2u}{(f+u)^2}.
+\]
+At $E=N+1$, an output-only readout has the same $c$ in both cases, but the character filter can increase the full raw factor probability by exposing more rejected draws; it also increases proposal work. The image-erasure theorem is not an equality of these complete raw protocols. These identities analyze the specified mathematical restart procedure and do not assert that an unbounded wrapper has been implemented.
+
+With $e=\operatorname{bitlength}E$, the source, power and pair readout take expected $O(e n^2+n^3)$ bit work under elementary arithmetic. Classical $p\pm1$ group structure and the existing [Cayley-feedback analysis](sprint-feedback.md) explain these filters; the new exact sampler/conditioning law is not a new general density theorem. Unknown residual-image sizes remain an arithmetic acquisition question. The source law can be used conditional on old history after fixing $D,E$ and taking fresh prescribed draws; conditioning on a subsequent successful readout requires a new argument.
+
 ## 7. Ranked next proof targets
 
 The first two targets concern the missing arithmetic, rather than another certificate compiler. Neither is established, and a reformulation of the acquisition premise is not evidence that it will hold.
 
-**1. Prove a useful readout or source law beyond the inherited-image statement.** The exact Jacobi-kernel output is already solved by the linear compiler. Replacing it by a quadratic-size random matrix is not the next acquisition target. The square subgroup $K^2$, a different derived-unit distribution, or an independent arithmetic representation may carry additional information, but each needs its own public construction and quantitative law. Equal subgroup images do not force equal word-sampler distributions; conversely, proper image alone proves no factor progress.
+**1. Acquire useful local concentration or prove a genuinely different readout law.** A concrete sufficient target is one public polynomial-cost source, with CRT-readable coordinates, for which $|A-B|\ge n^{-C}$ for every promised input and a fixed $C$. Two fresh draws from its prescribed law then yield a checked factor with inverse-polynomial probability, provided local equality disagreement has the stated public gcd readout. If parameters or state are retained, the bound must hold conditional on each permitted old history before those draws. This is a sufficient criterion, not a claim that all useful sources must have unequal marginal concentrations.
+
+Another concrete route is a public exponent-source construction that frequently acquires appropriately small residual images, together with a verified extraction law. For the torus filter, a small unequal residual pair can give concentration; a full annihilator instead calls for a fresh halving readout, rather than expecting two identical singleton images to collide usefully. The work and acquisition probability must be proved, not inferred from cheap exponentiation.
+
+Further character conditioning of the same uniform fixed-filter source is not the priority: (16)--(17) give its exact limitation, and the $N+1$ case erases the conditioning entirely on the powered outputs. This does not restrict preimage-based readouts, a sample-selected exponent, or an adaptively changed source; those remain candidates with distinct proof obligations.
+
+The exact Jacobi-kernel output is already solved by the linear compiler. Replacing it by a quadratic-size random matrix is not the next acquisition target. The square subgroup $K^2$, a different derived-unit distribution, or an independent arithmetic representation may carry additional information, but each needs its own public construction and quantitative law. Equal subgroup images do not force equal word-sampler distributions; conversely, proper image alone proves no factor progress.
 
 The nonnormal Borel action is a concrete opening. Its compact operations and exact uniform sampler are known. Exact polynomial-cost computation of (13), or another specified readout from that action with an inverse-polynomial checked-factor probability, would suffice. The chart test in (14) does not establish that rate on balanced inputs. A proposal based on richer invariants or several sampled points must analyze their joint law and charge all acquisition; it cannot substitute exact uniform sampling for exact counting. The index target is equivalent to factoring here, so naming it is not itself progress toward its computation.
 
@@ -292,6 +380,6 @@ Translations and conductor changes remove the *assumption* that one stays in a f
 
 ## 8. Present conclusion
 
-There is a rigorous conditional route to expected polynomial bit work, and several exact ways to compile or exploit acquired structure. No reviewed source yet proves the uniform inverse-polynomial acquisition or separation premise. The forest and graph improvements identify useful algebraic sharing. Exact character-kernel construction now has a linear compiler, and projective actions admit an exact public uniform sampler. Their exact laws also show why these supplied outputs do not establish the required acquisition rate.
+There is a rigorous conditional route to expected polynomial bit work, and several exact ways to compile or exploit acquired structure. No reviewed source yet proves the uniform inverse-polynomial acquisition or separation premise. The forest and graph improvements identify useful algebraic sharing. Exact character-kernel construction now has a linear compiler, and projective actions admit an exact public uniform sampler. An exact norm-one sampler and fixed-filter character law now separate publicly available asymmetry from actual local concentration. These supplied constructions do not yet establish the required acquisition rate.
 
 The next successful theoretical step must provide a new quantitative arithmetic statement for an explicit public construction. Compact representation, reliable verification, a richer implicit catalog, removal of one invariant, or a finite favorable model cannot substitute for that statement.

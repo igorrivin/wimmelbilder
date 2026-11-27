@@ -25,6 +25,8 @@ python code/image_collision_forest.py check
 python code/subgroup_image_distribution.py check
 python code/jacobi_subgroup_sampler.py check
 python code/projective_collision_pool.py check
+python code/local_collision_mass.py
+python code/torus_source.py check
 python code/fixtures/orders-completion-checks.py
 ```
 
@@ -50,6 +52,7 @@ python code/feedback.py verify-archive --all --output code/results/feedback-chec
 python code/feedback.py large --bits all --output code/results/feedback-replay.local.json
 python code/jacobi_subgroup_sampler.py large --output code/results/jacobi-subgroup-replay.local.json
 python code/projective_collision_pool.py large --output code/results/projective-collision-replay.local.json
+python code/torus_source.py large --output code/results/torus-source-replay.local.json
 ```
 
 Use `--help` on each command for the available parameters. Order-stream runs default to all saturation steps; `--steps` explicitly requests an incomplete prefix. `--compare-final` additionally materializes and charges the final exponent. Feedback `large` replays the declared trajectories and size sweep. Generated `*.local.json` files are ignored by Git so these examples do not overwrite the historical records.
@@ -59,6 +62,10 @@ The constructed semiprimes and their primality certificates are in `fixtures/`. 
 The [saved character-subgroup size checks](results/jacobi-subgroup-large.json) use the same public moduli and one predeclared raw generator list per size. They measure subgroup construction only. The exact-kernel routine uses no inversions and exactly one multiplication per Jacobi-negative input generator; its output is different from the sampled matrix image. These observations stay outside the theoretical manuscript.
 
 ## Saved results and scope
+
+[local_collision_mass.py](local_collision_mass.py) enumerates finite weighted joint tables, rejection masks and sample pools to check the exact marginal-square identities and second moments. [torus_source.py](torus_source.py) implements public quadratic norm-one draws, fixed binary powers and coefficient gcd readouts. Its local-field enumerations are diagnostics and are not inputs to the public routines. Their probability interpretations are specified in the working notes.
+
+The [torus size controls](results/torus-source-large.json) retain two fixed raw source draws at each input size, under both unfiltered and negative-character variants. They charge all eight executed powers, including repeated arithmetic on the same inputs. The deterministic discriminant scan is capped at 256 candidates and is a fixture choice; the theoretical polynomial-cost acquisition uses random rejection. Every recorded pair readout missed. These records remain outside the manuscript.
 
 The [projective-pool size controls](results/projective-collision-large.json) contain 32 predeclared affine residues per large modulus. Both completed without a factor; every outcome is retained. They measure small explicit pool readouts and do not establish a factorization rate or a fast asymptotic bound. They remain outside the manuscript.
 

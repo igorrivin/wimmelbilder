@@ -21,6 +21,8 @@ The current results are **conditional reductions and measured experiments**. The
 - [Shared monomial compilation: constructive and restricted lower bounds](notes/monomial-compilation-complexity.md)
 - [Inherited subgroup images and exact projective sampling](notes/subgroup-image-critical-path.md)
 - [Projective collision pools: exact probability and shared polynomial readout](notes/projective-collision-pool.md)
+- [Local collision mass, concentration, and rejection cost](notes/local-collision-mass.md)
+- [Quadratic norm-one sources and their exact conditioning laws](notes/torus-local-concentration.md)
 - [Complexity results to discuss with Blake](notes/complexity-for-blake.md)
 - [Selection-safe relation completion](notes/sprint-relations.md) and [accepted-relation batches](notes/sprint-sources.md)
 - [Working manuscript](manuscript/conditional-annihilators-and-feedback.md)

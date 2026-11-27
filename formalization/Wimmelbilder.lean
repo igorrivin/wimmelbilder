@@ -27,3 +27,5 @@ import Wimmelbilder.CharacterFilteredImage
 import Wimmelbilder.CharacterKernel
 import Wimmelbilder.EqualityPartition
 import Wimmelbilder.CollisionDerivative
+import Wimmelbilder.LocalCollisionMass
+import Wimmelbilder.QuadraticNormCoordinates

@@ -955,3 +955,204 @@ polynomial expected sampling cost, suffices by disjoint pair attempts.
 Conversely the union bound makes inverse-polynomial $s$ necessary for
 inverse-polynomial success from polynomial-size pools. Constructing a
 public source with such a proved usable bound remains unresolved.
+
+## 20. Local concentration and the cost of conditioning
+
+Let $\pi_{xy}$ be a nonnegative joint law with marginals $\alpha,\beta$.
+For two independent draws, define
+$$
+A=\sum_x\alpha_x^2,\qquad B=\sum_y\beta_y^2,
+\qquad Q=\sum_{x,y}\pi_{xy}^2.
+$$
+The pair-mismatch identity in Section 19 now has a checked weighted form.
+[LocalCollisionMass](../formalization/Wimmelbilder/LocalCollisionMass.lean)
+proves $S+2Q=A+B$ for arbitrary finite commutative-semiring weight tables,
+with $S$ defined by the exact one-coordinate mismatch indicator. For
+nonnegative rational weights it proves $Q\le A,B$ and
+$$
+|A-B|\le S\le A+B.
+$$
+For normalized weights $S=s$; for integer counts of total mass $T>0$,
+divide the squared quantities by $T^2$. These interpretations concern
+independent draws from the specified joint law, without assuming that
+the two coordinates within a draw are independent.
+
+Thus a public polynomial-cost source with
+$|A-B|\ge n^{-C}$, for a fixed $C$, would suffice for inverse-polynomial
+pair success. This is a sufficient condition, not a necessary one.
+Obtaining such a difference requires an actual arithmetic construction.
+
+Two ordinary bounds clarify the role of conditioning. If the local
+marginals remain uniform on sets of sizes $a,b>0$, then
+$$
+Q\ge\frac1{ab},\qquad
+s\le\frac1a+\frac1b-\frac2{ab},
+$$
+with equality precisely for the independent uniform joint law. Expand
+$\sum_{x,y}(\pi_{xy}-1/(ab))^2\ge0$ to prove the first assertion and
+its equality case. Coupling these fixed uniform marginals cannot improve
+this iid pair rate.
+
+More generally, let a fixed source pass a rejection predicate with
+probability $\eta>0$. With the output map and pair event fixed, two
+independently accepted draws have success $s_C$ satisfying
+$$
+\eta^2s_C=\Pr(\text{base pair succeeds and both draws pass})\le s.
+$$
+The expected proposals per accepted draw are $1/\eta$. Consequently
+inverse-polynomial acceptance alone cannot turn a superpolynomially small
+base pair rate into an inverse-polynomial one. Rejected-draw factor exits
+and changed output maps are separate events.
+
+The overlapping-pair moment $r$ from Section 19 further gives a sufficient
+pool size $O(\max(s^{-1/2},r/s^2))$ for constant success. Dividing the
+second moment by its squared mean bounds the three terms by
+$4/(m^2s)$, $4r/(ms^2)$ and $1$. This dependence on $r$ is an upper
+bound, not an optimal sample bound for every joint law. The
+[concentration note](../notes/local-collision-mass.md) gives the complete
+finite-weight and conditioning arguments.
+
+## 21. Opposite quadratic types and exact norm-one source laws
+
+Fix a public unit $D$ with Jacobi symbol $-1$ modulo $N=pq$. Write
+$\varepsilon=(D/p)$, so $(D/q)=-\varepsilon$, and put
+$$
+H_p=p-\varepsilon,\qquad H_q=q+\varepsilon.
+$$
+The local quadratic algebras have opposite types: one is a product of
+two fields and the other is a quadratic field. Their norm-one groups
+are cyclic of these respective orders.
+
+### Proposition 20: the public norm-one source
+
+In $R[T]/(T^2-D)$, $R=\mathbb Z/N\mathbb Z$, let
+$w=a+bT$, $\overline w=a-bT$, and $\nu(w)=a^2-Db^2$.
+Draw $a,b$ independently uniformly modulo $N$. On unit norm, compute
+$$
+z=w/\overline w=w^2/\nu(w)
+ =\frac{a^2+Db^2}{a^2-Db^2}
+  +\frac{2ab}{a^2-Db^2}T.
+$$
+This is exactly uniform on $T_p\times T_q$. Locally, the map is
+$(u,v)\mapsto(u/v,v/u)$ in the split algebra and
+$w\mapsto w^{1-\ell}$ in the quadratic field. Both maps are onto the
+norm-one group with kernel the scalar group of order $\ell-1$.
+Equal fibers and CRT prove the claimed uniformity.
+
+The raw unit-acceptance probability is
+$$
+U=\frac{(p-1)H_p}{p^2}\frac{(q-1)H_q}{q^2}\ge\frac{32}{81}.
+$$
+Proper norm gcds yield factors. When the norm gcd is $N$, the nonsplit
+component of $w$ is zero. A nonzero norm-zero split component has both
+coefficients nonzero, so $\gcd(a,N)$ yields a proper factor unless
+$w=0$ globally. This refinement retains every nonunit proposal except
+the global zero. These raw exits are separate from the conditional
+uniform source law.
+
+[QuadraticNormCoordinates](../formalization/Wimmelbilder/QuadraticNormCoordinates.lean)
+checks norm multiplicativity and the displayed norm-one identity over
+commutative rings with a supplied scalar inverse of the input norm.
+It also proves the field version with a nonzero-norm hypothesis. The
+finite-field groups, acquisition of the scalar inverse, fiber counts and
+sampling law are ordinary proofs.
+
+### Proposition 21: character conditioning after a fixed power
+
+The local quadratic character of the returned torus element satisfies
+$$
+z^{H_\ell/2}=\left(\frac{\nu(w)}\ell\right).
+$$
+In the split case, the characters of $u/v$ and $uv$ agree. In the
+nonsplit case the identity follows from
+$w^{-(\ell^2-1)/2}=\nu(w)^{(\ell-1)/2}$, since both are signs.
+Thus conditioning on the public predicate $(\nu(w)/N)=-1$ selects
+exactly the opposite-character coset, with probability $1/2$, and
+preserves both uniform local marginals.
+
+Fix $E\ge1$ before drawing $w$, and let
+$g_\ell=\gcd(E,H_\ell)$, $h_\ell=H_\ell/g_\ell$. Unconditioned
+powered outputs are independent uniform elements of the two images
+of sizes $h_p,h_q$. Under negative norm-character conditioning they are:
+
+- independent uniform on these same images if either $h_\ell$ is odd;
+- uniform on their opposite intrinsic-character coset if both are even.
+
+Indeed, in a cyclic group $\langle\zeta\rangle$ of order $H$, the
+power kernel is generated by $\zeta^h$. For odd $h$, the original
+character is balanced on every fiber. For even $h$, it descends to the
+image and equals its intrinsic quadratic character, because $E/g$ is
+odd. If either fiber is balanced, conditioning has probability $1/2$
+at every powered output, proving the full distribution statement.
+
+The conditioned tuple-mismatch probability is therefore
+$$
+s_-=
+\begin{cases}
+1/h_p+1/h_q-2/(h_ph_q),&\text{some }h_\ell\text{ is odd},\\
+1/h_p+1/h_q-4/(h_ph_q),&\text{both }h_\ell\text{ are even}.
+\end{cases}
+$$
+This conditioning never improves the fixed-power iid tuple rate.
+
+For the public exponent $E=N+1$, the identity
+$$
+N+1=H_pH_q+\varepsilon(H_q-H_p)
+$$
+gives $g_p=g_q=\gcd(H_p,H_q)$. The residual image orders are coprime,
+so at least one is odd. Negative norm-character conditioning then leaves
+the entire powered-output law unchanged. This assertion concerns
+readouts of those outputs; original preimages, intermediate powers and
+sample-dependent exponents have different laws.
+
+### The individual coordinate gcds
+
+For two uniform elements of a cyclic local torus image of order $h$,
+write $I,R,S,O$ for equality of both coordinates, only the first, only
+the second, or neither. Their probabilities are
+$$
+P_h(I)=1/h,\quad P_h(R)=\frac{h-\gcd(2,h)}{h^2},\quad
+P_h(S)=\begin{cases}0,&h\text{ odd},\\
+(h-2\mathbf1_{4\mid h})/h^2,&h\text{ even},\end{cases}
+$$
+and $P_h(O)$ is the remaining mass. First-coordinate equality identifies
+$z$ and $z^{-1}$; second-coordinate equality identifies $z$ and
+$-z^{-1}$. The fixed points have orders dividing two and solving
+$z^2=-1$, respectively. The coordinate implications are Lean-checked;
+these cyclic counts are ordinary proofs.
+
+For independent local powered outputs, the success probability of testing
+both coordinate differences is exactly
+$$
+1-\sum_{t\in\{I,R,S,O\}}P_{h_p}(t)P_{h_q}(t)
+\le\min(1,3/h_p+3/h_q).
+$$
+This stronger readout is included for $E=N+1$, before or after negative
+character conditioning. It still requires an appropriately small local
+image, or a changed source law, for a general inverse-polynomial bound.
+
+With $e=\operatorname{bitlength}E$, one fresh powered sample has expected
+cost $O(e\mu(n)+g(n)+j(n)+i(n)+n)$, including scalar multiplication,
+gcd, Jacobi and inversion. A conservative specialization is
+$O(en^2+n^3)$. Randomized acquisition of a unit $D$ of Jacobi symbol
+$-1$ also takes expected constant proposals; no deterministic bound for
+the least such $D$ is assumed. The
+[complete torus analysis](../notes/torus-local-concentration.md) specifies
+the conditioning and raw-exit scopes. These exact constructions and
+laws do not yet supply the local concentration required by Section 20.
+
+The raw exits can also be combined exactly with the pair readout. At
+fixed $D,E$, let $f=1-U-N^{-2}$ be the raw factor probability after the
+norm-zero refinement, and let $u=U$ or $U/2$ be the torus acceptance
+probability, according to whether the character condition is imposed.
+Repeat independent proposals until a factor or an accepted sample,
+obtain two such samples unless a factor has already appeared, then apply
+a pair readout of conditional success $c$. The complete factor
+probability and expected number of raw proposals are respectively
+$$
+1-\left(\frac{u}{f+u}\right)^2(1-c),\qquad
+\frac{f+2u}{(f+u)^2}\le\frac2{f+u}.
+$$
+Thus unchanged powered-output laws do not imply unchanged raw-exit
+probabilities: rejecting more unit proposals exposes more raw gcds.
+The formula charges those proposals and keeps their contribution explicit.

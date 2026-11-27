@@ -104,6 +104,8 @@ The [graph extractor](../notes/relation-graphs.md) uses a spanning tree and an e
 
 `CollisionDerivative` imports `Mathlib.Algebra.Polynomial.Derivative`. A complete pinned Mathlib build supplies it normally. The local partial cache lacked that module and ten dependencies; these were compiled into an ignored `.lake/derivative-overlay` without modifying the pinned sources or existing cache. To reuse such an existing overlay, append `--dependency-overlay .lake/derivative-overlay` to the cached-check command. The checker itself only reads dependencies and still checks all source revision pins.
 
+[LocalCollisionMass](Wimmelbilder/LocalCollisionMass.lean) checks the exact weighted one-coordinate mismatch count, its squared-marginal identity, and the lower bound by the absolute difference of marginal squared masses. It requires no independence between coordinates; normalization and independent sampling remain separate assumptions. [QuadraticNormCoordinates](Wimmelbilder/QuadraticNormCoordinates.lean) checks quadratic norm multiplicativity, the norm-one coordinates over any commutative ring with a supplied scalar inverse, the field division version, and the two field coordinate-collision implications. Finite-field torus orders, uniformity, character conditioning and costs are ordinary proofs in [the torus note](../notes/torus-local-concentration.md).
+
 ## Optional numerical observations
 
 [observations/LargeStreamChecks.lean](observations/LargeStreamChecks.lean) retains two endpoint fixtures from the R114 2048- and 4096-bit experiments. It checks them by executing `fastResidueStream`. It is a separate executable, is not imported by `Wimmelbilder`, and contains no theorem certifying the literal expected endpoints.

@@ -1,0 +1,567 @@
+{
+  "all_passed": true,
+  "source_sha256": "17a7869ac3e7c2cc31cb8aa0fe02c77654df5765326c3df943d39ff41076f916",
+  "grids": [
+    {
+      "a": 2,
+      "b": 2,
+      "maximum_cell_count": 3,
+      "tables": 256,
+      "nonempty_tables": 255,
+      "uniform_marginal_tables": 15,
+      "nonempty_conditioning_cases": 3471
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "maximum_cell_count": 2,
+      "tables": 729,
+      "nonempty_tables": 728,
+      "uniform_marginal_tables": 8,
+      "nonempty_conditioning_cases": 42560
+    }
+  ],
+  "pool_laws": [
+    {
+      "a": 2,
+      "b": 2,
+      "weights": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "m": 0,
+      "s": [
+        1,
+        2
+      ],
+      "r": [
+        1,
+        4
+      ],
+      "exact_success": [
+        0,
+        1
+      ],
+      "second_moment_lower": [
+        0,
+        1
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "weights": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "m": 1,
+      "s": [
+        1,
+        2
+      ],
+      "r": [
+        1,
+        4
+      ],
+      "exact_success": [
+        0,
+        1
+      ],
+      "second_moment_lower": [
+        0,
+        1
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "weights": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "m": 2,
+      "s": [
+        1,
+        2
+      ],
+      "r": [
+        1,
+        4
+      ],
+      "exact_success": [
+        1,
+        2
+      ],
+      "second_moment_lower": [
+        1,
+        2
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "weights": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "m": 3,
+      "s": [
+        1,
+        2
+      ],
+      "r": [
+        1,
+        4
+      ],
+      "exact_success": [
+        3,
+        4
+      ],
+      "second_moment_lower": [
+        3,
+        4
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "weights": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "m": 4,
+      "s": [
+        1,
+        2
+      ],
+      "r": [
+        1,
+        4
+      ],
+      "exact_success": [
+        7,
+        8
+      ],
+      "second_moment_lower": [
+        6,
+        7
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "weights": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "m": 0,
+      "s": [
+        0,
+        1
+      ],
+      "r": [
+        0,
+        1
+      ],
+      "exact_success": [
+        0,
+        1
+      ],
+      "second_moment_lower": [
+        0,
+        1
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "weights": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "m": 1,
+      "s": [
+        0,
+        1
+      ],
+      "r": [
+        0,
+        1
+      ],
+      "exact_success": [
+        0,
+        1
+      ],
+      "second_moment_lower": [
+        0,
+        1
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "weights": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "m": 2,
+      "s": [
+        0,
+        1
+      ],
+      "r": [
+        0,
+        1
+      ],
+      "exact_success": [
+        0,
+        1
+      ],
+      "second_moment_lower": [
+        0,
+        1
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "weights": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "m": 3,
+      "s": [
+        0,
+        1
+      ],
+      "r": [
+        0,
+        1
+      ],
+      "exact_success": [
+        0,
+        1
+      ],
+      "second_moment_lower": [
+        0,
+        1
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "weights": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "m": 4,
+      "s": [
+        0,
+        1
+      ],
+      "r": [
+        0,
+        1
+      ],
+      "exact_success": [
+        0,
+        1
+      ],
+      "second_moment_lower": [
+        0,
+        1
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "weights": [
+        3,
+        0,
+        1,
+        0,
+        2,
+        1
+      ],
+      "m": 0,
+      "s": [
+        12,
+        49
+      ],
+      "r": [
+        30,
+        343
+      ],
+      "exact_success": [
+        0,
+        1
+      ],
+      "second_moment_lower": [
+        0,
+        1
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "weights": [
+        3,
+        0,
+        1,
+        0,
+        2,
+        1
+      ],
+      "m": 1,
+      "s": [
+        12,
+        49
+      ],
+      "r": [
+        30,
+        343
+      ],
+      "exact_success": [
+        0,
+        1
+      ],
+      "second_moment_lower": [
+        0,
+        1
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "weights": [
+        3,
+        0,
+        1,
+        0,
+        2,
+        1
+      ],
+      "m": 2,
+      "s": [
+        12,
+        49
+      ],
+      "r": [
+        30,
+        343
+      ],
+      "exact_success": [
+        12,
+        49
+      ],
+      "second_moment_lower": [
+        12,
+        49
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "weights": [
+        3,
+        0,
+        1,
+        0,
+        2,
+        1
+      ],
+      "m": 3,
+      "s": [
+        12,
+        49
+      ],
+      "r": [
+        30,
+        343
+      ],
+      "exact_success": [
+        162,
+        343
+      ],
+      "second_moment_lower": [
+        3,
+        7
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "weights": [
+        3,
+        0,
+        1,
+        0,
+        2,
+        1
+      ],
+      "m": 4,
+      "s": [
+        12,
+        49
+      ],
+      "r": [
+        30,
+        343
+      ],
+      "exact_success": [
+        1536,
+        2401
+      ],
+      "second_moment_lower": [
+        72,
+        131
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "weights": [
+        9,
+        1
+      ],
+      "m": 0,
+      "s": [
+        9,
+        50
+      ],
+      "r": [
+        9,
+        100
+      ],
+      "exact_success": [
+        0,
+        1
+      ],
+      "second_moment_lower": [
+        0,
+        1
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "weights": [
+        9,
+        1
+      ],
+      "m": 1,
+      "s": [
+        9,
+        50
+      ],
+      "r": [
+        9,
+        100
+      ],
+      "exact_success": [
+        0,
+        1
+      ],
+      "second_moment_lower": [
+        0,
+        1
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "weights": [
+        9,
+        1
+      ],
+      "m": 2,
+      "s": [
+        9,
+        50
+      ],
+      "r": [
+        9,
+        100
+      ],
+      "exact_success": [
+        9,
+        50
+      ],
+      "second_moment_lower": [
+        9,
+        50
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "weights": [
+        9,
+        1
+      ],
+      "m": 3,
+      "s": [
+        9,
+        50
+      ],
+      "r": [
+        9,
+        100
+      ],
+      "exact_success": [
+        27,
+        100
+      ],
+      "second_moment_lower": [
+        27,
+        100
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "weights": [
+        9,
+        1
+      ],
+      "m": 4,
+      "s": [
+        9,
+        50
+      ],
+      "r": [
+        9,
+        100
+      ],
+      "exact_success": [
+        1719,
+        5000
+      ],
+      "second_moment_lower": [
+        18,
+        53
+      ]
+    }
+  ],
+  "scope": "Finite identities and readout probability; no efficient arithmetic source asserted."
+}
