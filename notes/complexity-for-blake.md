@@ -125,14 +125,26 @@ acquisition premise, but proves no uniform arithmetic flatness law.
 Logarithmic first-factor projection rank, or polynomial expected
 cost divided by checked-factor success, remains a weaker sufficient target.
 
-The smaller carry-column presentation uses coefficients modulo $2^b$ and
-cannot simply enter this field backend. Its possible module closure has
-at most $b\dim F_2$ strict enlargements, but torsion changes the readout:
+The smaller carry-column presentation uses coefficients modulo $2^b$.
+Its possible module closure has at most $b\dim F_2$ strict enlargements,
+but torsion changes direct counting:
 $\langle2x\rangle$ over $\mathbb Z/4[x]/(x^2-x)$ is stable and flat,
 has only the Boolean solution zero, and retains a nonzero torsion quotient
-component. The [coefficient-ring assessment](affine-refresh-formalization.md)
-therefore treats that route as a separate construction with additional
-proof obligations, not another already acquired completion algorithm.
+component. Nevertheless module flatness is equivalent to field flatness
+after reduction modulo two. Field repair therefore gives a polynomial
+candidate list, and original checks reject the spurious points.
+
+The [precise limitation](precision-reduction-and-candidates.md) concerns
+the actual carry equations and the **plain module rule**. Their reduced
+solution set projects onto every odd, leading-pinned operand pair; pure
+module $L$ cannot add reduced constraints outside the field closure.
+Its completed boundary flatness defect is $\binom{\alpha-2}{2}$, and
+its reduced first-factor affine rank remains $\alpha-2$. Thus this
+particular route does not acquire the desired field readout on balanced
+classes. Valuation-aware content division at reduced precision is a
+sound additional operation outside that containment. Its construction
+and useful arithmetic rate remain open; this is no general obstruction
+to higher-precision inference or factoring.
 
 ## 1. The source-to-annihilator bridge is conditional but concrete
 

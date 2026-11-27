@@ -121,7 +121,7 @@ one-queue-entry-per-low-row bound cannot be reused without this work.
 Coefficient arithmetic and these additional reductions must be charged
 in \(b\), not treated as free ring operations.
 
-## 4. Flatness over the ring is not the field readout theorem
+## 4. Torsion changes exact counting, but flatness still gives candidates
 
 A one-variable example isolates an additional obstacle. In
 \(\mathcal B_{\mathbb Z/4}=\mathbb Z/4[x]/(x^2-x)\), take
@@ -139,34 +139,53 @@ is \(\{0\}\times\{0,2\}\); the second component of (6) survives
 although the equation has value two at \(x=1\).
 
 Thus the field proof step “a nonzero joint eigenspace forces every
-original equation to evaluate to zero” fails in the presence of
-torsion. The scalar two annihilates a nonzero component. A free-module
-or suitable faithfulness hypothesis would address this particular step,
-but is a new condition, not a consequence of flatness or the chain bound.
-Likewise, the quotient map need not have the linear section used in a
-field normal-form construction. Affine congruences over \(A\), restricted
-to Boolean variables, are not automatically an affine space over
-\(\mathbb F_2\) with the existing projection-rank readout.
+original equation to evaluate to zero” cannot be applied directly to
+this torsion module. The scalar two annihilates a nonzero component.
+This invalidates the unfiltered quotient-count interpretation, but does
+not obstruct polynomial candidate acquisition under module flatness.
 
-This example concerns this exact inference rule. It is not a lower bound
-for stronger valuation-aware reasoning, other presentations, or factoring.
-Even dividing a congruence by two changes its precision; an inference
-that restores the original precision needs an additional range or
-Boolean-value argument.
+In fact, module flatness \(F_2^A=R+F_1^A\) is equivalent to field
+flatness after coefficient reduction modulo two. For the converse, the
+reduced equality says that \(M=F_2^A/(R+F_1^A)\) satisfies \(M=2M\);
+iteration gives \(M=2^bM=0\). Field repair therefore acquires at most
+\(V+1\) Boolean candidates containing all original solutions. Rechecking
+the original higher-precision equations removes spurious points and can
+recover the exact solution count. In (6), this means candidates \(0,1\),
+with the original equation rejecting one. No freeness of the module
+quotient or section over \(A\) is required for this method.
+
+The [precision-reduction proof](precision-reduction-and-candidates.md)
+gives the full statement and the more specific obstruction for the
+compact carry compiler: every odd, leading-pinned operand pair extends
+to a solution modulo two. Direct reduction of plain module \(L\)
+is contained in field \(L\) of the reduced input. Its completed boundary
+flatness defect is therefore \(\binom{\alpha-2}{2}\), and its reduced
+affine rank is \(\alpha-2\). This excludes these two modulo-two readouts
+for long classes under that particular rule, not other higher-precision
+reasoning.
+
+Valuation-aware extraction remains a concrete additional operation.
+Dividing a row with coefficient content \(2^a\) yields a valid equation
+at the reduced modulus \(2^{b-a}\); its primitive modulo-two part may
+contain information erased by direct reduction. For example,
+\(2x=0\pmod4\) gives \(x=0\pmod2\). Restoring the divided equation
+to the original precision requires separate justification. No algorithm
+or useful-rate theorem for this extension is claimed here.
 
 ## 5. The next proof priorities
 
-The module route is a defensible alternative representation project:
-first acquire exact torsion-aware module closure and a sound, useful
-Boolean readout; then establish that the actual arithmetic family often
-meets that readout condition. Smaller variable count alone does not
-establish either step.
+The module route is a defensible alternative representation project, but
+the compact carry system needs an operation beyond plain module closure
+followed by direct modulo-two flatness or rank readout. The task is to
+construct and analyze such a precision-aware inference/readout procedure,
+then establish useful progress on the actual arithmetic family. Smaller
+variable count and the finite chain bound alone do not establish this.
 
-The field route currently has fewer unresolved layers. Its affine
+The field route already has the relevant conditional tools. Its affine
 refresh preserves the completed inference space exactly, and flatness
-can be tested by public linear algebra. The proposed defect-repair
-construction in a flat field quotient is therefore a more immediate
-conditional structural improvement. Neither flatness, small projected
+can be tested by public linear algebra. The defect-repair construction
+in a flat field quotient is now proved and implemented as a bounded
+prototype. Neither flatness, small projected
 rank, nor a favorable presentation probability has been proved uniformly
 for multiplication. The required expected-cost/success statement remains
 on each fixed input, including source construction and every failed trial.

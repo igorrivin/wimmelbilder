@@ -2823,9 +2823,102 @@ $$
                   F_2/R\simeq\mathbb Z/4\times\mathbb Z/2.
 $$
 The second evaluation component survives as torsion, although the
-equation evaluates to two at $x=1$. A nonzero joint component therefore
-need not imply that the original equations have scalar value zero.
-Faithfulness or another suitable readout condition is an additional
-premise. This example concerns this inference rule over this coefficient
-ring; it does not exclude stronger valuation-aware reasoning or other
-arithmetic representations.
+equation evaluates to two at $x=1$. This invalidates exact solution
+counting from the number of nonzero components alone. It does not prevent a polynomial
+candidate superset followed by full-precision verification.
+
+In fact, module flatness $F_2^A=R+F_1^A$ implies field flatness of the
+reduced space $\overline R$ modulo two. The converse also holds: for
+$M=F_2^A/(R+F_1^A)$, field flatness says $M=2M$, hence
+$M=2^bM=0$. Section 46 applied to $\overline R$ consequently acquires
+at most $V+1$ Boolean candidates containing every genuine original
+solution. Torsion candidates may then be rejected by the original
+equations or public divisor checks; no freeness hypothesis is needed
+for this candidate statement.
+[NilpotentFlatness](../formalization/Wimmelbilder/NilpotentFlatness.lean)
+checks the nilpotent-surjective scalar-action implication; its quotient
+application and the coefficient-reduction arguments here are ordinary
+proofs.
+
+There is a different, precise limitation for the plain module inference
+rule. Coefficient reduction satisfies
+$$
+ \overline{L_A(R)}\subseteq L_{\mathbb F_2}(\overline R),
+$$
+because reduction of a low row in $R+\sum_i x_iR$ remains a low row
+in the reduced prolongation. Iteration places every reduced module
+consequence inside the completed field closure of the reduced input.
+
+For the compact binary carry equations, that reduced input allows every
+odd operand pair with the declared leading bits. At column zero,
+$S_0=N_0=1$. At every column $1\le k<L$, choose the lowest incoming
+carry bit as $z_{k,0}=N_k+S_k$ in $\mathbb F_2$; the outgoing carry
+term vanishes modulo two, and all higher carry bits are free. This
+includes the last column, where $S_{L-1}=0$. The observed first-factor
+boundary is therefore the full pinned cube of affine rank $\alpha-2$.
+Every reduced module consequence still vanishes on this cube.
+
+When $\alpha-2\ge2$, a product of two free boundary coordinates cannot
+equal an affine function on the entire cube. Thus plain module closure
+cannot acquire boundary flatness detected by this reduction, and its
+mod-two affine readout retains rank $\alpha-2$. Reduction need not
+commute with boundary preimages; the containment above is sufficient.
+This is a limitation of this representation and inference/readout
+combination, not of factoring generally. Additional valuation, division
+or range reasoning is outside the stated rule.
+
+## 48. Quadratic projection onto the observed factor bits
+
+Let $R\subseteq F_2(x_1,\ldots,x_V)$ be an acquired sound space, and
+let $f_1,\ldots,f_\alpha$ be the observed factor-bit affine forms. Boolean
+substitution defines a filtered homomorphism $\phi$ by $y_i\mapsto f_i$.
+Acquire the exact boundary relation space
+$$
+ R_B=\{g\in F_2(y_1,\ldots,y_\alpha):\phi(g)\in R\}.
+$$
+This is a preimage, not a coordinatewise truncation of the old rows.
+Compute the images of the $C_2(\alpha)$ boundary monomials, reduce them
+modulo $R$, and take the kernel of that column map. Linear dependencies
+give all of $R_B$, including those caused by noninjectivity of $\phi$.
+The source basis, substitutions, reductions and kernel calculation all
+have polynomial cost and must be charged.
+
+Every genuine factor boundary vanishes on $R_B$. One may now saturate
+these relations using only the boundary variables. This does not change
+the completed global inference rule: every acquired low boundary row
+lifts into the global least quadratic fixed point $R_\infty$. Indeed,
+if $\phi(q)\in R_\infty$, then
+$$
+ \phi(y_iq)=f_i\phi(q)\in R_\infty+\sum_jx_jR_\infty.
+$$
+A low boundary combination remains low after affine substitution, so
+global stability puts its image back in $R_\infty$. The invariant applies
+to intermediate as well as completed boundary calculations.
+[BoundaryProjection](../formalization/Wimmelbilder/BoundaryProjection.lean)
+checks abstract prolongation containment, stable preimages, lifting of
+reached low rows, and transfer of vanishing, with operator compatibility
+and degree preservation supplied explicitly. The matrix construction
+above is an ordinary argument.
+
+A useful candidate criterion is boundary flatness:
+$$
+ \dim\frac{\phi(F_2(y))+R}{R}
+       =\dim\frac{\phi(F_1(y))+R}{R}.                      \tag{*}
+$$
+The quotient isomorphism for a linear map identifies (*) with flatness
+of $R_B$. Section 46 then completes $R_B$ and acquires its Boolean zero
+set by joint eigenspace splitting. That set contains every genuine
+factor boundary and has at most $\alpha+1$ points. Extra points need
+not extend to all internal wires: public division and the original
+length conditions reject them. Thus this supplies polynomial candidate
+readout without a full-wire extension theorem or global flatness.
+
+Boundary flatness is an alternative to small affine projection rank,
+not an equivalent condition. For the relations $y_iy_j=0$ for all
+$i<j$, the quotient is already flat and has the $\alpha+1$ Boolean
+points $0,e_1,\ldots,e_\alpha$, whose affine hull has rank $\alpha$.
+Conversely, a small affine cube can be cheaply enumerated while retaining
+independent quadratic monomials and failing (*). Either useful condition,
+acquired with a sufficient fixed-input probability at polynomial total
+cost, would support the expected-time reduction. No uniform acquisition
+bound for either condition is established here.

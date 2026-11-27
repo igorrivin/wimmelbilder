@@ -1,0 +1,24 @@
+{
+  "all_passed": true,
+  "counts": {
+    "boundary_assignments": 3584,
+    "division_candidates": 84,
+    "flat_readout_controls": 60,
+    "kernel_relations": 216,
+    "residual_assignments": 640,
+    "shifted_units": 13,
+    "trials": 12
+  },
+  "dependencies": {
+    "check_early_quadratic_family.py": "34957b210200458aaa5decc46940e3adc69583521141ee2add10e16dbceab503",
+    "check_quadratic_saturation.py": "e3f89424d6b6e117504b61d6f821d6af8f174127732687ae035d62f394fde7ed",
+    "flat_quotient_completion.py": "fabf3576c8f7b6f19ac3a6e2029bada2cc7e884faf82a057be9adf9a19df6611"
+  },
+  "inherited_audit_sha256": "147edf2036e2f7f0a69dc7e7ff431797f17728316cdaed2ae418ac8d57f3a374",
+  "inherited_result_sha256": "72a3d5d33a380dd831a9debe7a0af06463f44578587a4e6608c7da917e38dc05",
+  "producer_result_sha256": "bb85c82140e29cd64fbf5dc0804cd89301a3f75ff6492d55ebc165941b03d014",
+  "producer_source_sha256": "590cd455ca2cdd0bccd67aab48ef0cab088c8794ea87198d2463b0174134a887",
+  "schema": "boundary-quadratic-probe-audit-v1",
+  "scope": "Twelve saved arithmetic traces reconstructed without calling producer APIs. Sixty separate tiny flat-readout calls checked against independent literal zero sets; thirteen use shifted unit sections. No new arithmetic factoring run or complete bit-work measurement.",
+  "source_sha256": "51e3a37984f4cbc23bc3a775c9925a99debf77f33955b27c30e9e8dcfc930308"
+}

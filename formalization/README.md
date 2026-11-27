@@ -248,7 +248,19 @@ commutator defects gives the corresponding descended identities. It also
 checks invariance of the projection kernel. The exact Boolean flat-space
 completion algorithm and its complexity are ordinary proofs in
 [the completion note](../notes/flat-quotient-completion.md).
-The library now has 58 theorem-bearing modules
+[BoundaryProjection](Wimmelbilder/BoundaryProjection.lean) checks
+prolongation containment through a supplied affine substitution, stable
+preimages, lifting of every reached low boundary row, and transfer of
+vanishing. It permits a noninjective substitution. The acquired kernel,
+boundary-flatness candidate theorem and spectral readout are separate
+ordinary arguments and bounded implementations.
+[NilpotentFlatness](Wimmelbilder/NilpotentFlatness.lean) checks that
+powers of a surjective scalar action remain surjective, and that a
+surjective nilpotent scalar action forces the module to be zero. This
+is the lifting step in the module-flatness/reduced-field-flatness
+equivalence. The quotient interpretation and carry-system obstruction
+remain ordinary proofs.
+The library now has 60 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -268,7 +280,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 58 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 60 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

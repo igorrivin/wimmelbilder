@@ -12,7 +12,7 @@ flowchart LR
     Q --> S["Least L-stable space: polynomial inference"]
     S --> U["OPEN: useful projected rank with sufficient probability"]
     U --> F["Enumerate projected candidates; verify divisor"]
-    Q --> T["Alternative OPEN target: acquire a sound flat space"]
+    Q --> T["Alternative OPEN target: full or boundary flatness"]
     T --> C["Exact quotient repair and solution readout"]
     C --> F
     N --> A["Alternative: acquire an exact arithmetic DAG"]
@@ -32,6 +32,10 @@ from the other sufficient premise: any sound flat space containing the
 original equations can be completed and read out in polynomial work.
 Acquiring flatness remains open and is stronger than the primary target
 of logarithmic projected rank or a polynomial trial cost/success ratio.
+The [boundary-only version](boundary-quadratic-projection.md) is another
+sufficient condition: it can have large affine rank but only polynomially
+many quadratic candidates. It is incomparable with small initial affine
+rank, and does not require candidates to extend to internal wires.
 
 For the alternative contraction route, public acquisition with a sufficient
 cost law remains unresolved. Graph indices, intermediate tables and full
@@ -981,6 +985,37 @@ tiny controls separately compare completed active and full-universe
 spaces. Both early readout and active columns change acquisition cost;
 neither supplies the missing arithmetic rank law.
 
+### Geometric affine refresh retains all remaining equations
+
+The [geometric-refresh implementation](geometric-quadratic-family.md)
+now restarts the cubic workspace after an affine reduction satisfying
+$8V_{\rm new}\le7V_{\rm old}$. It substitutes every retained quadratic
+and every initial generator not yet processed, and composes the original-
+wire chart. Omitting pending inputs would lose constraints when a refresh
+occurs during initial loading. Aggregate budgets remain spent across
+phases. [AffineRefresh](../formalization/Wimmelbilder/AffineRefresh.lean)
+checks least-space transport under explicit hypotheses; the ordinary
+Boolean kernel argument explains why retaining the full low space
+preserves completed inference. It does not promise the same partial output
+or cheaper work under every cap.
+
+On the same sixteen declared cases, the new algorithm has four baseline
+factors, eight later verified factors and four caps, compared with the
+earlier four, six and six. The additional successes are canonical
+$32881$ and $67591$. There are 54 phases and 42 installed refreshes; no
+actual arithmetic queue reaches a completed fixed point. The
+[independent audit](geometric-quadratic-family-audit.md) reconstructs the
+full quadratic and pending-input transitions, not only survival of known
+assignments. All work before every refresh remains charged.
+
+Two accounting qualifications remain explicit. The saved source allocates
+bounded temporary lists just before their first storage guard; all actual
+guards pass, but a universal before-allocation guarantee is not claimed.
+A driver tuple/list comparison required repeating one baseline call, so
+there are seventeen actual public calls for sixteen outcomes, with that
+extra call charged separately. These are finite improvements under the
+declared common caps, not a general factoring rate or fixed-point theorem.
+
 The [boundary-moment target](boundary-moments-and-flatness.md) gives a
 sharper structural question. Restrict all linear functionals annihilating
 the learned quadratic space to the affine factor boundary. Exact recovery
@@ -1009,8 +1044,9 @@ output remain charged. The final flat stable quotient has commuting
 idempotent operators with cyclic vector $1$; its characters are exactly
 the genuine solutions. This gives polynomial solution readout when $R$
 contains the original equations and is sound on their solutions. The
-current prototype returns the completed row space; general eigenspace
-readout is a proved construction, not an implemented backend.
+completion prototype returns the completed row space; the separate
+[boundary probe](boundary-quadratic-probe.md) now implements the joint
+eigenspace readout on its flat controls.
 
 All 4,405 bounded controls match an independent repeated-$L$ calculation
 and literal solution counts. Of these, 4,262 need nonzero repair and 189
@@ -1024,6 +1060,40 @@ yet call this prototype, and these controls prove no arithmetic flatness
 frequency. The new acquisition target is sound flatness, not sound
 flatness plus prior saturation; logarithmic factor-projection rank remains
 the weaker sufficient target.
+
+### Boundary quadratic relations give a separate candidate route
+
+For observed affine factor bits $f_i(x)$, substitute $y_i\mapsto f_i(x)$
+and acquire $R_B=F_2^y\cap\phi^{-1}(R)$ by linear dependencies among
+the reduced images of all boundary monomials of degree at most two.
+This is an exact polynomial kernel calculation, including dependent or
+constant observed bits. Every genuine factor vector is a zero of $R_B$;
+other zeros need not extend to the internal wires. If this boundary space
+is flat, quotient repair and eigenspace splitting acquire at most
+$\alpha+1$ candidates, each checked by proper divisibility and the public
+class constraints. The full ambient space need not be flat. Pair-product
+relations $y_i y_j=0$ illustrate the distinction: the initial affine rank
+is $\alpha$, but the exact zero set is only $0,e_1,\ldots,e_\alpha$.
+
+Boundary-only $L$ closure can also be run before flatness. Every reached
+low row lifts into the completed ambient $L$ space because multiplication
+by an observed bit is an affine combination of ambient multipliers.
+[BoundaryProjection](../formalization/Wimmelbilder/BoundaryProjection.lean)
+checks this lift under explicit compatibility hypotheses. This gives a
+different schedule on fewer variables, with kernel acquisition charged;
+it does not create stronger completed ambient inference or guarantee
+better capped costs.
+
+The [bounded probe and audit](boundary-quadratic-probe.md) continue all
+twelve original early-readout partial spaces, not the refreshed states.
+Six earlier factor readouts succeed again;
+all six earlier caps remain inconclusive. Canonical $8509$ improves its
+affine dimension from four to two, but no final arithmetic boundary space
+is flat. Literal residual enumeration is a diagnostic after readout and
+never supplies candidates. Generic flat controls exercise the implemented
+operator splitting without enumeration. Exact ranks, generated rows and
+inherited ledgers are saved; no complete new bit-work or physical-memory
+measurement is claimed. The useful boundary-acquisition law remains open.
 
 ### Smaller exact column descriptions are available
 
@@ -1042,14 +1112,29 @@ arithmetic coefficients modulo two loses the outgoing carries. Moreover,
 small sparse quadratic descriptions do not imply small indicator tensors.
 The [coefficient-ring assessment](affine-refresh-formalization.md#3-the-compact-carry-equations-need-a-different-coefficient-ring)
 gives a sound alternative module step over $\mathbb Z/2^b$: its strict
-low-space chain has length at most $b\dim F_2$. This alone supplies neither
-a torsion-aware implementation nor the field readout theorem. For example,
+low-space chain has length at most $b\dim F_2$. Torsion prevents a direct
+quotient-dimension count: for example,
 $R=\langle2x\rangle$ in $\mathbb Z/4[x]/(x^2-x)$ is stable and flat,
 with only the Boolean solution $x=0$, but its quotient is
-$\mathbb Z/4\oplus\mathbb Z/2$. A nonzero torsion component survives
-where the equation evaluates to two. Thus the smaller carry description
-is a separate representation project, not a direct input to the field
-flat-repair backend.
+$\mathbb Z/4\oplus\mathbb Z/2$. This does not block candidate readout.
+Module flatness is equivalent to field flatness after reduction modulo
+two, so field repair gives at most $V+1$ candidates; original checks remove
+the torsion-induced false candidates. The
+[precision-reduction proof](precision-reduction-and-candidates.md) explains
+why this requires no torsion-free quotient.
+
+The actual compact carry system has a sharper limitation. Every odd,
+leading-pinned operand pair extends to its reduced equations, including
+the last column. Direct reduction of plain module $L$ stays inside field
+$L$ of that input, so its first-factor affine rank stays $r=\alpha-2$.
+Its completed boundary flatness defect is $\binom r2$, positive for
+$r\ge2$; on balanced classes the affine rank is $\Theta(n)$.
+This excludes plain module closure followed by these direct modulo-two
+readouts. It does not exclude valuation-aware extraction: dividing a row
+with coefficient content $2^a$ gives a valid congruence at the reduced
+precision, whose primitive modulo-two part may add information. Acquiring
+and using that information at a useful cost remains an open construction,
+not a generic obstruction to higher-precision reasoning or factoring.
 An exact ordinary elimination removes all carries using short quadratic
 residue windows and interval tests, leaving just the operand bits.
 The [window counter](carry-window-counter.md) now implements exact Boolean
@@ -1138,15 +1223,18 @@ all of them.
    two declared continuations give checked factors. The next measurable
    question is a uniform useful-rank or conditional progress theorem,
    beyond the now-retained 16-trial public family. Active columns and early
-   readout are implemented, with four baseline successes, six new early
-   successes and six caps; no actual family queue exhausted. Keep these
+   readout are implemented. The later geometric-refresh comparison has
+   four baseline successes, eight later successes and four caps, versus
+   the earlier four, six and six; no actual family queue exhausted. Keep these
    statuses, semantic certificates and completed-space statements separate.
    The boundary-moment extension and flatness tests isolate concrete
    sufficient structural premises. Flatness no longer needs prior
    saturation: exact quotient repair is proved and its bounded prototype
    is checked. The open question is how often public arithmetic inference
-   acquires flatness, or the weaker logarithmic projected rank, at its
-   actual cost. The stronger eligible-cubic rule is still an
+   acquires full flatness, boundary flatness, or logarithmic projected
+   rank at its actual cost. Boundary flatness and small initial affine
+   rank are incomparable sufficient conditions; their public kernel and
+   readout costs must both be charged. The stronger eligible-cubic rule is still an
    unimplemented alternative, supported only by a generic strict example.
    A polynomial stopping bound for the present algorithm is proved; a
    general useful-rank bound is not. Reseeding the same deterministic

@@ -502,3 +502,77 @@ Nonflat input is explicitly rejected.
 ```sh
 python3 code/flat_quotient_completion.py --output code/results/flat-quotient-completion-replay.local.json
 ```
+
+## Quadratic projection onto factor bits
+
+[boundary_quadratic_probe.py](boundary_quadratic_probe.py) acquires the
+exact kernel of the factor-bit quadratic substitution modulo a certified
+partial source space. It retains all those boundary relations, eliminates
+their affine equations, and completes quadratic saturation in at most
+seven residual variables in this declared probe. A readout uses either
+the existing sixteen-candidate affine cover or implemented joint-eigenspace
+splitting of a flat quotient. Literal enumeration afterward is diagnostic
+and does not supply readout candidates.
+
+The [records](results/boundary-quadratic-probe-checks.json) retain six
+previous successes and six inconclusive continuations. One successful
+source has its affine projection reduced from rank four to two. None of
+the arithmetic boundary spaces becomes flat. Generic full-affine-rank
+models separately check that the operator readout produces only the
+`V+1` zero/unit points, plus empty and alias-defect controls.
+
+This is a separate continuation of paid source computations, including
+their old capped work. Dimensions and generated-row counts are recorded;
+complete new bit-operation or physical-memory measurements are not
+claimed. The [probe note](../notes/boundary-quadratic-probe.md) and
+[projection theorem](../notes/boundary-quadratic-projection.md) distinguish
+the finite results from the unresolved acquisition probability.
+
+```sh
+python3 code/boundary_quadratic_probe.py --output code/results/boundary-quadratic-probe-replay.local.json
+```
+
+The separate [boundary auditor](check_boundary_quadratic_probe.py)
+reconstructs the twelve committed traces without calling the producer.
+Its [results](results/boundary-quadratic-probe-audit.json) also include
+sixty small operator-readout checks against literal solution sets. Audit
+the committed records with:
+
+```sh
+python3 code/check_boundary_quadratic_probe.py --output code/results/boundary-quadratic-probe-audit-replay.local.json
+```
+
+## Geometric refreshes with cumulative budgets
+
+[geometric_quadratic_family.py](geometric_quadratic_family.py) runs the
+same sixteen public inputs with a new fixed refresh rule. After a missed
+readout, it eliminates all known affine equations when the remaining
+dimension is at most seven eighths of the current one. Every low quadratic
+and any not-yet-inserted initial generator is substituted into the next
+phase. Phase work, transition work and retained history consume aggregate
+budgets rather than receiving fresh allowances at each restart.
+
+The [compressed results](results/geometric-quadratic-family-checks.json.gz) and bound
+phase proof files are checked by
+[check_geometric_quadratic_family.py](check_geometric_quadratic_family.py).
+Its [audit](results/geometric-quadratic-family-audit.json) reconstructs
+the source acquisition, each phase's row certificates, exact refresh
+triggers, inherited quadratic space, chart composition and cumulative
+ledger. The [family](../notes/geometric-quadratic-family.md) and
+[audit](../notes/geometric-quadratic-family-audit.md) notes preserve all
+old/new statuses, the separately charged repeated baseline driver call,
+and the bounded temporary-allocation ordering limitation of the executed
+source. Those details are part of this recorded implementation.
+
+The [packaging manifest](results/geometric-quadratic-family-manifest.json)
+binds both the unchanged JSON payload and its lossless gzip encoding.
+[package_geometric_result.py](package_geometric_result.py) performs only
+this packaging, with no numerical run. The auditor accepts raw JSON or
+gzip and defaults to the committed compressed artifact. It verifies the
+manifest for that default artifact; local fresh replays bind their own
+payloads independently.
+
+```sh
+python3 code/geometric_quadratic_family.py --output code/results/geometric-quadratic-family-replay.local.json --proof-directory code/results/geometric-quadratic-family-proofs.local
+python3 code/check_geometric_quadratic_family.py --input code/results/geometric-quadratic-family-replay.local.json --output code/results/geometric-quadratic-family-audit.local.json
+```

@@ -1,0 +1,12 @@
+{
+  "artifact": "geometric-quadratic-family-checks.json.gz",
+  "compressed_bytes": 7016000,
+  "compressed_sha256": "b507eb608cde775b37f06089aaf925f328cb434e9c8447274ddab63c6bf6b0f4",
+  "encoding": "gzip of unchanged UTF-8 JSON",
+  "numerical_run": false,
+  "packaging_source_sha256": "d513c9b942617f82c4b85cb5a71bfa277006c5623ddfd95554782b75f1407874",
+  "producer_source_sha256": "5ddd1829ec7fafbed3788f8ba388602b0352de76974fdcbb0cc914461ff5185f",
+  "schema": "geometric-result-packaging-v1",
+  "uncompressed_bytes": 68532782,
+  "uncompressed_sha256": "2498daefd8bb9cb35b7f62b2324c84c65658c5064c7418b9140547292aa42356"
+}

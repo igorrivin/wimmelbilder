@@ -69,6 +69,8 @@ MODULES = (
     'FilteredProjection',
     'AffineRefresh',
     'FlatQuotientDescent',
+    'BoundaryProjection',
+    'NilpotentFlatness',
 )
 
 
