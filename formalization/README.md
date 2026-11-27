@@ -100,6 +100,10 @@ The [graph extractor](../notes/relation-graphs.md) uses a spanning tree and an e
 
 [CharacterFilteredImage](Wimmelbilder/CharacterFilteredImage.lean) checks the character-kernel upper bound and strictness from a witnessed nontrivial character value. [CharacterKernel](Wimmelbilder/CharacterKernel.lean) proves exact generation of the restricted two-valued character kernel, including positive pivot corrections that require no inversions. The character bits, nontrivial involution, and pivot membership are explicit hypotheses. Jacobi evaluation, the Python implementations, gate-count optimality, and the bit costs in [the kernel note](../notes/jacobi-subgroup-filter.md) remain separate ordinary arguments and checks.
 
+[EqualityPartition](Wimmelbilder/EqualityPartition.lean) identifies absence of a collision in exactly one coordinate with matching equality relations, injective support projections, and a compatible bijection between occupied images. [CollisionDerivative](Wimmelbilder/CollisionDerivative.lean) proves the derivative-product readout identity and its nonunit-difference equivalence over every commutative ring. The exact projective counts, sampling laws, gcd refinement and bit costs in [the pool note](../notes/projective-collision-pool.md) remain ordinary proofs.
+
+`CollisionDerivative` imports `Mathlib.Algebra.Polynomial.Derivative`. A complete pinned Mathlib build supplies it normally. The local partial cache lacked that module and ten dependencies; these were compiled into an ignored `.lake/derivative-overlay` without modifying the pinned sources or existing cache. To reuse such an existing overlay, append `--dependency-overlay .lake/derivative-overlay` to the cached-check command. The checker itself only reads dependencies and still checks all source revision pins.
+
 ## Optional numerical observations
 
 [observations/LargeStreamChecks.lean](observations/LargeStreamChecks.lean) retains two endpoint fixtures from the R114 2048- and 4096-bit experiments. It checks them by executing `fastResidueStream`. It is a separate executable, is not imported by `Wimmelbilder`, and contains no theorem certifying the literal expected endpoints.

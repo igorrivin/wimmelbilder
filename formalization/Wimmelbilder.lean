@@ -25,3 +25,5 @@ import Wimmelbilder.CompactSubgroups
 import Wimmelbilder.SubgroupPowerImage
 import Wimmelbilder.CharacterFilteredImage
 import Wimmelbilder.CharacterKernel
+import Wimmelbilder.EqualityPartition
+import Wimmelbilder.CollisionDerivative

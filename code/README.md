@@ -24,6 +24,7 @@ python code/image_collision_pool.py check
 python code/image_collision_forest.py check
 python code/subgroup_image_distribution.py check
 python code/jacobi_subgroup_sampler.py check
+python code/projective_collision_pool.py check
 python code/fixtures/orders-completion-checks.py
 ```
 
@@ -41,11 +42,14 @@ The standard-library [subgroup image checks](subgroup_image_distribution.py) enu
 
 ## Actual 2048- and 4096-bit runs
 
+[projective_collision_pool.py](projective_collision_pool.py) checks exact local equality-partition laws, including a fixed chart anchor, and provides an affine derivative/product-tree readout with whole-modulus refinement. The [saved finite checks](results/projective-collision-checks.json) compare it with direct pair gcds. This reference uses sequential deduplication and schoolbook polynomial arithmetic; it does not implement the fast polynomial backend used in the theoretical bound.
+
 ```sh
 python code/order_stream.py large --bits 4096 --recipe geometric61 --draws 1 --output code/results/orders-replay.local.json
 python code/feedback.py verify-archive --all --output code/results/feedback-check.local.json
 python code/feedback.py large --bits all --output code/results/feedback-replay.local.json
 python code/jacobi_subgroup_sampler.py large --output code/results/jacobi-subgroup-replay.local.json
+python code/projective_collision_pool.py large --output code/results/projective-collision-replay.local.json
 ```
 
 Use `--help` on each command for the available parameters. Order-stream runs default to all saturation steps; `--steps` explicitly requests an incomplete prefix. `--compare-final` additionally materializes and charges the final exponent. Feedback `large` replays the declared trajectories and size sweep. Generated `*.local.json` files are ignored by Git so these examples do not overwrite the historical records.
@@ -55,6 +59,8 @@ The constructed semiprimes and their primality certificates are in `fixtures/`. 
 The [saved character-subgroup size checks](results/jacobi-subgroup-large.json) use the same public moduli and one predeclared raw generator list per size. They measure subgroup construction only. The exact-kernel routine uses no inversions and exactly one multiplication per Jacobi-negative input generator; its output is different from the sampled matrix image. These observations stay outside the theoretical manuscript.
 
 ## Saved results and scope
+
+The [projective-pool size controls](results/projective-collision-large.json) contain 32 predeclared affine residues per large modulus. Both completed without a factor; every outcome is retained. They measure small explicit pool readouts and do not establish a factorization rate or a fast asymptotic bound. They remain outside the manuscript.
 
 - `orders-historical.json` and `feedback-historical.json` retain historical measurements and all relevant outcomes.
 - `orders-extraction-check.json`, `feedback-extraction-checks.json`, and `feedback-portable-rerun.json` record checks of the portable extraction separately from the earlier timings.

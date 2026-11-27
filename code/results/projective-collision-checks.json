@@ -1,0 +1,3537 @@
+{
+  "all_passed": true,
+  "source_sha256": "e15521db837d0b861aee0a634597d82141135cc665ca59dfb72fc24c87862f3e",
+  "equality_partition_laws": [
+    {
+      "a": 1,
+      "b": 1,
+      "m": 0,
+      "layers": [
+        [
+          1
+        ]
+      ],
+      "total": 1,
+      "no_factor_count": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "success": [
+        0,
+        1
+      ],
+      "pair_hit": [
+        0,
+        1
+      ],
+      "first_collision_lower": [
+        0,
+        1
+      ],
+      "pair_union_upper": [
+        0,
+        1
+      ],
+      "both_distinct": [
+        1,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        0,
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor_with_global_duplicates": 0
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "m": 1,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "total": 1,
+      "no_factor_count": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "success": [
+        0,
+        1
+      ],
+      "pair_hit": [
+        0,
+        1
+      ],
+      "first_collision_lower": [
+        0,
+        1
+      ],
+      "pair_union_upper": [
+        0,
+        1
+      ],
+      "both_distinct": [
+        1,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        0,
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor_with_global_duplicates": 0
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "m": 2,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "total": 1,
+      "no_factor_count": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "success": [
+        0,
+        1
+      ],
+      "pair_hit": [
+        0,
+        1
+      ],
+      "first_collision_lower": [
+        0,
+        1
+      ],
+      "pair_union_upper": [
+        0,
+        1
+      ],
+      "both_distinct": [
+        0,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        1,
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor_with_global_duplicates": 1
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "m": 3,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "total": 1,
+      "no_factor_count": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "success": [
+        0,
+        1
+      ],
+      "pair_hit": [
+        0,
+        1
+      ],
+      "first_collision_lower": [
+        0,
+        1
+      ],
+      "pair_union_upper": [
+        0,
+        1
+      ],
+      "both_distinct": [
+        0,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        3,
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor_with_global_duplicates": 1
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "m": 4,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "total": 1,
+      "no_factor_count": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "success": [
+        0,
+        1
+      ],
+      "pair_hit": [
+        0,
+        1
+      ],
+      "first_collision_lower": [
+        0,
+        1
+      ],
+      "pair_union_upper": [
+        0,
+        1
+      ],
+      "both_distinct": [
+        0,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        6,
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor_with_global_duplicates": 1
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "m": 0,
+      "layers": [
+        [
+          1
+        ]
+      ],
+      "total": 1,
+      "no_factor_count": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "success": [
+        0,
+        1
+      ],
+      "pair_hit": [
+        2,
+        3
+      ],
+      "first_collision_lower": [
+        0,
+        1
+      ],
+      "pair_union_upper": [
+        0,
+        1
+      ],
+      "both_distinct": [
+        1,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        0,
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor_with_global_duplicates": 0
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "m": 1,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "total": 3,
+      "no_factor_count": 3,
+      "no_factor": [
+        1,
+        1
+      ],
+      "success": [
+        0,
+        1
+      ],
+      "pair_hit": [
+        2,
+        3
+      ],
+      "first_collision_lower": [
+        0,
+        1
+      ],
+      "pair_union_upper": [
+        0,
+        1
+      ],
+      "both_distinct": [
+        1,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        0,
+        1
+      ],
+      "exhaustive_no_factor": 3,
+      "no_factor_with_global_duplicates": 0
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "m": 2,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "total": 9,
+      "no_factor_count": 3,
+      "no_factor": [
+        1,
+        3
+      ],
+      "success": [
+        2,
+        3
+      ],
+      "pair_hit": [
+        2,
+        3
+      ],
+      "first_collision_lower": [
+        2,
+        3
+      ],
+      "pair_union_upper": [
+        2,
+        3
+      ],
+      "both_distinct": [
+        0,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        1,
+        3
+      ],
+      "exhaustive_no_factor": 3,
+      "no_factor_with_global_duplicates": 3
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "m": 3,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "total": 27,
+      "no_factor_count": 3,
+      "no_factor": [
+        1,
+        9
+      ],
+      "success": [
+        8,
+        9
+      ],
+      "pair_hit": [
+        2,
+        3
+      ],
+      "first_collision_lower": [
+        2,
+        3
+      ],
+      "pair_union_upper": [
+        1,
+        1
+      ],
+      "both_distinct": [
+        0,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        1,
+        1
+      ],
+      "exhaustive_no_factor": 3,
+      "no_factor_with_global_duplicates": 3
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "m": 4,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "total": 81,
+      "no_factor_count": 3,
+      "no_factor": [
+        1,
+        27
+      ],
+      "success": [
+        26,
+        27
+      ],
+      "pair_hit": [
+        2,
+        3
+      ],
+      "first_collision_lower": [
+        2,
+        3
+      ],
+      "pair_union_upper": [
+        1,
+        1
+      ],
+      "both_distinct": [
+        0,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        2,
+        1
+      ],
+      "exhaustive_no_factor": 3,
+      "no_factor_with_global_duplicates": 3
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "m": 0,
+      "layers": [
+        [
+          1
+        ]
+      ],
+      "total": 1,
+      "no_factor_count": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "success": [
+        0,
+        1
+      ],
+      "pair_hit": [
+        1,
+        2
+      ],
+      "first_collision_lower": [
+        0,
+        1
+      ],
+      "pair_union_upper": [
+        0,
+        1
+      ],
+      "both_distinct": [
+        1,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        0,
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor_with_global_duplicates": 0
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "m": 1,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "total": 4,
+      "no_factor_count": 4,
+      "no_factor": [
+        1,
+        1
+      ],
+      "success": [
+        0,
+        1
+      ],
+      "pair_hit": [
+        1,
+        2
+      ],
+      "first_collision_lower": [
+        0,
+        1
+      ],
+      "pair_union_upper": [
+        0,
+        1
+      ],
+      "both_distinct": [
+        1,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        0,
+        1
+      ],
+      "exhaustive_no_factor": 4,
+      "no_factor_with_global_duplicates": 0
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "m": 2,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          4,
+          4
+        ]
+      ],
+      "total": 16,
+      "no_factor_count": 8,
+      "no_factor": [
+        1,
+        2
+      ],
+      "success": [
+        1,
+        2
+      ],
+      "pair_hit": [
+        1,
+        2
+      ],
+      "first_collision_lower": [
+        1,
+        4
+      ],
+      "pair_union_upper": [
+        1,
+        2
+      ],
+      "both_distinct": [
+        1,
+        4
+      ],
+      "global_coincidence_error_bound": [
+        1,
+        4
+      ],
+      "exhaustive_no_factor": 8,
+      "no_factor_with_global_duplicates": 4
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "m": 3,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          4,
+          4
+        ],
+        [
+          0,
+          4,
+          12
+        ]
+      ],
+      "total": 64,
+      "no_factor_count": 16,
+      "no_factor": [
+        1,
+        4
+      ],
+      "success": [
+        3,
+        4
+      ],
+      "pair_hit": [
+        1,
+        2
+      ],
+      "first_collision_lower": [
+        1,
+        2
+      ],
+      "pair_union_upper": [
+        1,
+        1
+      ],
+      "both_distinct": [
+        0,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        3,
+        4
+      ],
+      "exhaustive_no_factor": 16,
+      "no_factor_with_global_duplicates": 16
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "m": 4,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          4,
+          4
+        ],
+        [
+          0,
+          4,
+          12
+        ],
+        [
+          0,
+          4,
+          28
+        ]
+      ],
+      "total": 256,
+      "no_factor_count": 32,
+      "no_factor": [
+        1,
+        8
+      ],
+      "success": [
+        7,
+        8
+      ],
+      "pair_hit": [
+        1,
+        2
+      ],
+      "first_collision_lower": [
+        1,
+        2
+      ],
+      "pair_union_upper": [
+        1,
+        1
+      ],
+      "both_distinct": [
+        0,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        3,
+        2
+      ],
+      "exhaustive_no_factor": 32,
+      "no_factor_with_global_duplicates": 32
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "m": 0,
+      "layers": [
+        [
+          1
+        ]
+      ],
+      "total": 1,
+      "no_factor_count": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "success": [
+        0,
+        1
+      ],
+      "pair_hit": [
+        1,
+        2
+      ],
+      "first_collision_lower": [
+        0,
+        1
+      ],
+      "pair_union_upper": [
+        0,
+        1
+      ],
+      "both_distinct": [
+        1,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        0,
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor_with_global_duplicates": 0
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "m": 1,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "total": 6,
+      "no_factor_count": 6,
+      "no_factor": [
+        1,
+        1
+      ],
+      "success": [
+        0,
+        1
+      ],
+      "pair_hit": [
+        1,
+        2
+      ],
+      "first_collision_lower": [
+        0,
+        1
+      ],
+      "pair_union_upper": [
+        0,
+        1
+      ],
+      "both_distinct": [
+        1,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        0,
+        1
+      ],
+      "exhaustive_no_factor": 6,
+      "no_factor_with_global_duplicates": 0
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "m": 2,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          6,
+          12
+        ]
+      ],
+      "total": 36,
+      "no_factor_count": 18,
+      "no_factor": [
+        1,
+        2
+      ],
+      "success": [
+        1,
+        2
+      ],
+      "pair_hit": [
+        1,
+        2
+      ],
+      "first_collision_lower": [
+        1,
+        3
+      ],
+      "pair_union_upper": [
+        1,
+        2
+      ],
+      "both_distinct": [
+        1,
+        3
+      ],
+      "global_coincidence_error_bound": [
+        1,
+        6
+      ],
+      "exhaustive_no_factor": 18,
+      "no_factor_with_global_duplicates": 6
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "m": 3,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          6,
+          12
+        ],
+        [
+          0,
+          6,
+          36
+        ]
+      ],
+      "total": 216,
+      "no_factor_count": 42,
+      "no_factor": [
+        7,
+        36
+      ],
+      "success": [
+        29,
+        36
+      ],
+      "pair_hit": [
+        1,
+        2
+      ],
+      "first_collision_lower": [
+        2,
+        3
+      ],
+      "pair_union_upper": [
+        1,
+        1
+      ],
+      "both_distinct": [
+        0,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        1,
+        2
+      ],
+      "exhaustive_no_factor": 42,
+      "no_factor_with_global_duplicates": 42
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "m": 4,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          6,
+          12
+        ],
+        [
+          0,
+          6,
+          36
+        ],
+        [
+          0,
+          6,
+          84
+        ]
+      ],
+      "total": 1296,
+      "no_factor_count": 90,
+      "no_factor": [
+        5,
+        72
+      ],
+      "success": [
+        67,
+        72
+      ],
+      "pair_hit": [
+        1,
+        2
+      ],
+      "first_collision_lower": [
+        2,
+        3
+      ],
+      "pair_union_upper": [
+        1,
+        1
+      ],
+      "both_distinct": [
+        0,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        1,
+        1
+      ],
+      "exhaustive_no_factor": 90,
+      "no_factor_with_global_duplicates": 90
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "m": 0,
+      "layers": [
+        [
+          1
+        ]
+      ],
+      "total": 1,
+      "no_factor_count": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "success": [
+        0,
+        1
+      ],
+      "pair_hit": [
+        5,
+        12
+      ],
+      "first_collision_lower": [
+        0,
+        1
+      ],
+      "pair_union_upper": [
+        0,
+        1
+      ],
+      "both_distinct": [
+        1,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        0,
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor_with_global_duplicates": 0
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "m": 1,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "total": 12,
+      "no_factor_count": 12,
+      "no_factor": [
+        1,
+        1
+      ],
+      "success": [
+        0,
+        1
+      ],
+      "pair_hit": [
+        5,
+        12
+      ],
+      "first_collision_lower": [
+        0,
+        1
+      ],
+      "pair_union_upper": [
+        0,
+        1
+      ],
+      "both_distinct": [
+        1,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        0,
+        1
+      ],
+      "exhaustive_no_factor": 12,
+      "no_factor_with_global_duplicates": 0
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "m": 2,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          12,
+          72
+        ]
+      ],
+      "total": 144,
+      "no_factor_count": 84,
+      "no_factor": [
+        7,
+        12
+      ],
+      "success": [
+        5,
+        12
+      ],
+      "pair_hit": [
+        5,
+        12
+      ],
+      "first_collision_lower": [
+        1,
+        4
+      ],
+      "pair_union_upper": [
+        5,
+        12
+      ],
+      "both_distinct": [
+        1,
+        2
+      ],
+      "global_coincidence_error_bound": [
+        1,
+        12
+      ],
+      "exhaustive_no_factor": 84,
+      "no_factor_with_global_duplicates": 12
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "m": 3,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          12,
+          72
+        ],
+        [
+          0,
+          12,
+          216,
+          144
+        ]
+      ],
+      "total": 1728,
+      "no_factor_count": 372,
+      "no_factor": [
+        31,
+        144
+      ],
+      "success": [
+        113,
+        144
+      ],
+      "pair_hit": [
+        5,
+        12
+      ],
+      "first_collision_lower": [
+        7,
+        12
+      ],
+      "pair_union_upper": [
+        1,
+        1
+      ],
+      "both_distinct": [
+        1,
+        12
+      ],
+      "global_coincidence_error_bound": [
+        1,
+        4
+      ],
+      "exhaustive_no_factor": 372,
+      "no_factor_with_global_duplicates": 228
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "m": 4,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          12,
+          72
+        ],
+        [
+          0,
+          12,
+          216,
+          144
+        ],
+        [
+          0,
+          12,
+          504,
+          864
+        ]
+      ],
+      "total": 20736,
+      "no_factor_count": 1380,
+      "no_factor": [
+        115,
+        1728
+      ],
+      "success": [
+        1613,
+        1728
+      ],
+      "pair_hit": [
+        5,
+        12
+      ],
+      "first_collision_lower": [
+        3,
+        4
+      ],
+      "pair_union_upper": [
+        1,
+        1
+      ],
+      "both_distinct": [
+        0,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        1,
+        2
+      ],
+      "exhaustive_no_factor": 1380,
+      "no_factor_with_global_duplicates": 1380
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "m": 0,
+      "layers": [
+        [
+          1
+        ]
+      ],
+      "total": 1,
+      "no_factor_count": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "success": [
+        0,
+        1
+      ],
+      "pair_hit": [
+        1,
+        3
+      ],
+      "first_collision_lower": [
+        0,
+        1
+      ],
+      "pair_union_upper": [
+        0,
+        1
+      ],
+      "both_distinct": [
+        1,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        0,
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor_with_global_duplicates": 0
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "m": 1,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "total": 24,
+      "no_factor_count": 24,
+      "no_factor": [
+        1,
+        1
+      ],
+      "success": [
+        0,
+        1
+      ],
+      "pair_hit": [
+        1,
+        3
+      ],
+      "first_collision_lower": [
+        0,
+        1
+      ],
+      "pair_union_upper": [
+        0,
+        1
+      ],
+      "both_distinct": [
+        1,
+        1
+      ],
+      "global_coincidence_error_bound": [
+        0,
+        1
+      ],
+      "exhaustive_no_factor": 24,
+      "no_factor_with_global_duplicates": 0
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "m": 2,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          0,
+          24,
+          360
+        ]
+      ],
+      "total": 576,
+      "no_factor_count": 384,
+      "no_factor": [
+        2,
+        3
+      ],
+      "success": [
+        1,
+        3
+      ],
+      "pair_hit": [
+        1,
+        3
+      ],
+      "first_collision_lower": [
+        5,
+        24
+      ],
+      "pair_union_upper": [
+        1,
+        3
+      ],
+      "both_distinct": [
+        5,
+        8
+      ],
+      "global_coincidence_error_bound": [
+        1,
+        24
+      ],
+      "exhaustive_no_factor": 384,
+      "no_factor_with_global_duplicates": 24
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "m": 3,
+      "layers": [
+        [
+          1
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          0,
+          24,
+          360
+        ],
+        [
+          0,
+          24,
+          1080,
+          2880
+        ]
+      ],
+      "total": 13824,
+      "no_factor_count": 3984,
+      "no_factor": [
+        83,
+        288
+      ],
+      "success": [
+        205,
+        288
+      ],
+      "pair_hit": [
+        1,
+        3
+      ],
+      "first_collision_lower": [
+        25,
+        48
+      ],
+      "pair_union_upper": [
+        1,
+        1
+      ],
+      "both_distinct": [
+        5,
+        24
+      ],
+      "global_coincidence_error_bound": [
+        1,
+        8
+      ],
+      "exhaustive_no_factor": 3984,
+      "no_factor_with_global_duplicates": 1104
+    }
+  ],
+  "anchored_partition_laws": [
+    {
+      "a": 1,
+      "b": 1,
+      "m": 0,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 1,
+      "no_factor_by_other_blocks": [
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        1
+      ]
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "m": 1,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 1,
+      "no_factor_by_other_blocks": [
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        1
+      ]
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "m": 2,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 1,
+      "no_factor_by_other_blocks": [
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        1
+      ]
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "m": 3,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 1,
+      "no_factor_by_other_blocks": [
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        1
+      ]
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "m": 4,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 1,
+      "no_factor_by_other_blocks": [
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        1
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "m": 0,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 1,
+      "no_factor_by_other_blocks": [
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        1
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "m": 1,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 3,
+      "no_factor_by_other_blocks": [
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor": [
+        1,
+        3
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        3
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "m": 2,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 9,
+      "no_factor_by_other_blocks": [
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor": [
+        1,
+        9
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        9
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "m": 3,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 27,
+      "no_factor_by_other_blocks": [
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor": [
+        1,
+        27
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        27
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "m": 4,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 81,
+      "no_factor_by_other_blocks": [
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor": [
+        1,
+        81
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        81
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "m": 0,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 1,
+      "no_factor_by_other_blocks": [
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        1
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "m": 1,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 4,
+      "no_factor_by_other_blocks": [
+        1,
+        1
+      ],
+      "exhaustive_no_factor": 2,
+      "no_factor": [
+        1,
+        2
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        2
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "m": 2,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 16,
+      "no_factor_by_other_blocks": [
+        1,
+        3
+      ],
+      "exhaustive_no_factor": 4,
+      "no_factor": [
+        1,
+        4
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        4
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "m": 3,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 64,
+      "no_factor_by_other_blocks": [
+        1,
+        7
+      ],
+      "exhaustive_no_factor": 8,
+      "no_factor": [
+        1,
+        8
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        8
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "m": 4,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 256,
+      "no_factor_by_other_blocks": [
+        1,
+        15
+      ],
+      "exhaustive_no_factor": 16,
+      "no_factor": [
+        1,
+        16
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        16
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "m": 0,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 1,
+      "no_factor_by_other_blocks": [
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        1
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "m": 1,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 6,
+      "no_factor_by_other_blocks": [
+        1,
+        2
+      ],
+      "exhaustive_no_factor": 3,
+      "no_factor": [
+        1,
+        2
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        2
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "m": 2,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 36,
+      "no_factor_by_other_blocks": [
+        1,
+        6
+      ],
+      "exhaustive_no_factor": 7,
+      "no_factor": [
+        7,
+        36
+      ],
+      "unanchored_m_plus_one": [
+        7,
+        36
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "m": 3,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 216,
+      "no_factor_by_other_blocks": [
+        1,
+        14
+      ],
+      "exhaustive_no_factor": 15,
+      "no_factor": [
+        5,
+        72
+      ],
+      "unanchored_m_plus_one": [
+        5,
+        72
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "m": 4,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 1296,
+      "no_factor_by_other_blocks": [
+        1,
+        30
+      ],
+      "exhaustive_no_factor": 31,
+      "no_factor": [
+        31,
+        1296
+      ],
+      "unanchored_m_plus_one": [
+        31,
+        1296
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "m": 0,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 1,
+      "no_factor_by_other_blocks": [
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        1
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "m": 1,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 12,
+      "no_factor_by_other_blocks": [
+        1,
+        6
+      ],
+      "exhaustive_no_factor": 7,
+      "no_factor": [
+        7,
+        12
+      ],
+      "unanchored_m_plus_one": [
+        7,
+        12
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "m": 2,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 144,
+      "no_factor_by_other_blocks": [
+        1,
+        18,
+        12
+      ],
+      "exhaustive_no_factor": 31,
+      "no_factor": [
+        31,
+        144
+      ],
+      "unanchored_m_plus_one": [
+        31,
+        144
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "m": 3,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 1728,
+      "no_factor_by_other_blocks": [
+        1,
+        42,
+        72
+      ],
+      "exhaustive_no_factor": 115,
+      "no_factor": [
+        115,
+        1728
+      ],
+      "unanchored_m_plus_one": [
+        115,
+        1728
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "m": 4,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 20736,
+      "no_factor_by_other_blocks": [
+        1,
+        90,
+        300
+      ],
+      "exhaustive_no_factor": 391,
+      "no_factor": [
+        391,
+        20736
+      ],
+      "unanchored_m_plus_one": [
+        391,
+        20736
+      ]
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "m": 0,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 1,
+      "no_factor_by_other_blocks": [
+        1
+      ],
+      "exhaustive_no_factor": 1,
+      "no_factor": [
+        1,
+        1
+      ],
+      "unanchored_m_plus_one": [
+        1,
+        1
+      ]
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "m": 1,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 24,
+      "no_factor_by_other_blocks": [
+        1,
+        15
+      ],
+      "exhaustive_no_factor": 16,
+      "no_factor": [
+        2,
+        3
+      ],
+      "unanchored_m_plus_one": [
+        2,
+        3
+      ]
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "m": 2,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 576,
+      "no_factor_by_other_blocks": [
+        1,
+        45,
+        120
+      ],
+      "exhaustive_no_factor": 166,
+      "no_factor": [
+        83,
+        288
+      ],
+      "unanchored_m_plus_one": [
+        83,
+        288
+      ]
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "m": 3,
+      "fixed_anchor": [
+        0,
+        0
+      ],
+      "total": 13824,
+      "no_factor_by_other_blocks": [
+        1,
+        105,
+        720,
+        360
+      ],
+      "exhaustive_no_factor": 1186,
+      "no_factor": [
+        593,
+        6912
+      ],
+      "unanchored_m_plus_one": [
+        593,
+        6912
+      ]
+    }
+  ],
+  "public_controls": [
+    {
+      "name": "empty",
+      "result": {
+        "N": 15,
+        "plan": {
+          "input_points": 0,
+          "modulus_bits": 4,
+          "max_degree": 0,
+          "coefficient_multiplication_bound": 0,
+          "coefficient_addition_bound": 0,
+          "scalar_tree_multiplication_bound": 0,
+          "dedup_comparison_bound": 0,
+          "gcd_bound": 2,
+          "storage_bit_bound": 216
+        },
+        "work": {
+          "input_values_read": 0,
+          "dedup_comparisons": 0,
+          "coefficient_multiplications": 0,
+          "coefficient_additions": 0,
+          "polynomial_products": 0,
+          "monic_divisions": 0,
+          "scalar_multiplications": 0,
+          "scalar_subtractions": 0,
+          "gcd_calls": 0,
+          "factor_division_checks": 0
+        },
+        "backend": "schoolbook monic product/remainder tree reference",
+        "input_values": [],
+        "unique_values": [],
+        "first_indices": [],
+        "input_classes": [],
+        "polynomial": [
+          1
+        ],
+        "derivative": [],
+        "derivative_values": [],
+        "derivative_gcds": [],
+        "status": "miss",
+        "reason": "empty_input"
+      },
+      "naive_factors": []
+    },
+    {
+      "name": "singleton",
+      "result": {
+        "N": 15,
+        "plan": {
+          "input_points": 1,
+          "modulus_bits": 4,
+          "max_degree": 1,
+          "coefficient_multiplication_bound": 1,
+          "coefficient_addition_bound": 0,
+          "scalar_tree_multiplication_bound": 0,
+          "dedup_comparison_bound": 0,
+          "gcd_bound": 3,
+          "storage_bit_bound": 576
+        },
+        "work": {
+          "input_values_read": 1,
+          "dedup_comparisons": 0,
+          "coefficient_multiplications": 1,
+          "coefficient_additions": 0,
+          "polynomial_products": 0,
+          "monic_divisions": 0,
+          "scalar_multiplications": 0,
+          "scalar_subtractions": 0,
+          "gcd_calls": 1,
+          "factor_division_checks": 0
+        },
+        "backend": "schoolbook monic product/remainder tree reference",
+        "input_values": [
+          7
+        ],
+        "unique_values": [
+          7
+        ],
+        "first_indices": [
+          0
+        ],
+        "input_classes": [
+          0
+        ],
+        "polynomial": [
+          8,
+          1
+        ],
+        "derivative": [
+          1
+        ],
+        "derivative_values": [
+          1
+        ],
+        "derivative_gcds": [
+          1
+        ],
+        "status": "miss",
+        "reason": "all_pair_differences_are_units"
+      },
+      "naive_factors": []
+    },
+    {
+      "name": "global_duplicates_only",
+      "result": {
+        "N": 15,
+        "plan": {
+          "input_points": 3,
+          "modulus_bits": 4,
+          "max_degree": 3,
+          "coefficient_multiplication_bound": 19,
+          "coefficient_addition_bound": 16,
+          "scalar_tree_multiplication_bound": 1,
+          "dedup_comparison_bound": 3,
+          "gcd_bound": 7,
+          "storage_bit_bound": 1680
+        },
+        "work": {
+          "input_values_read": 3,
+          "dedup_comparisons": 2,
+          "coefficient_multiplications": 1,
+          "coefficient_additions": 0,
+          "polynomial_products": 0,
+          "monic_divisions": 0,
+          "scalar_multiplications": 0,
+          "scalar_subtractions": 0,
+          "gcd_calls": 1,
+          "factor_division_checks": 0
+        },
+        "backend": "schoolbook monic product/remainder tree reference",
+        "input_values": [
+          2,
+          2,
+          2
+        ],
+        "unique_values": [
+          2
+        ],
+        "first_indices": [
+          0
+        ],
+        "input_classes": [
+          0,
+          0,
+          0
+        ],
+        "polynomial": [
+          13,
+          1
+        ],
+        "derivative": [
+          1
+        ],
+        "derivative_values": [
+          1
+        ],
+        "derivative_gcds": [
+          1
+        ],
+        "status": "miss",
+        "reason": "all_pair_differences_are_units"
+      },
+      "naive_factors": []
+    },
+    {
+      "name": "ordinary_factor",
+      "result": {
+        "N": 15,
+        "plan": {
+          "input_points": 2,
+          "modulus_bits": 4,
+          "max_degree": 2,
+          "coefficient_multiplication_bound": 8,
+          "coefficient_addition_bound": 6,
+          "scalar_tree_multiplication_bound": 0,
+          "dedup_comparison_bound": 1,
+          "gcd_bound": 5,
+          "storage_bit_bound": 1008
+        },
+        "work": {
+          "input_values_read": 2,
+          "dedup_comparisons": 1,
+          "coefficient_multiplications": 8,
+          "coefficient_additions": 6,
+          "polynomial_products": 1,
+          "monic_divisions": 2,
+          "scalar_multiplications": 0,
+          "scalar_subtractions": 0,
+          "gcd_calls": 1,
+          "factor_division_checks": 1
+        },
+        "backend": "schoolbook monic product/remainder tree reference",
+        "input_values": [
+          0,
+          3
+        ],
+        "unique_values": [
+          0,
+          3
+        ],
+        "first_indices": [
+          0,
+          1
+        ],
+        "input_classes": [
+          0,
+          1
+        ],
+        "polynomial": [
+          0,
+          12,
+          1
+        ],
+        "derivative": [
+          12,
+          2
+        ],
+        "derivative_values": [
+          12,
+          3
+        ],
+        "derivative_gcds": [
+          3
+        ],
+        "status": "factor",
+        "factor": 3,
+        "reason": "derivative_gcd",
+        "row": 0
+      },
+      "naive_factors": [
+        {
+          "pair": [
+            1,
+            0
+          ],
+          "gcd": 3
+        }
+      ]
+    },
+    {
+      "name": "whole_N_mask",
+      "result": {
+        "N": 15,
+        "plan": {
+          "input_points": 3,
+          "modulus_bits": 4,
+          "max_degree": 3,
+          "coefficient_multiplication_bound": 19,
+          "coefficient_addition_bound": 16,
+          "scalar_tree_multiplication_bound": 1,
+          "dedup_comparison_bound": 3,
+          "gcd_bound": 7,
+          "storage_bit_bound": 1680
+        },
+        "work": {
+          "input_values_read": 3,
+          "dedup_comparisons": 3,
+          "coefficient_multiplications": 19,
+          "coefficient_additions": 16,
+          "polynomial_products": 2,
+          "monic_divisions": 4,
+          "scalar_multiplications": 1,
+          "scalar_subtractions": 2,
+          "gcd_calls": 3,
+          "factor_division_checks": 1
+        },
+        "backend": "schoolbook monic product/remainder tree reference",
+        "input_values": [
+          0,
+          3,
+          5
+        ],
+        "unique_values": [
+          0,
+          3,
+          5
+        ],
+        "first_indices": [
+          0,
+          1,
+          2
+        ],
+        "input_classes": [
+          0,
+          1,
+          2
+        ],
+        "polynomial": [
+          0,
+          0,
+          7,
+          1
+        ],
+        "derivative": [
+          0,
+          14,
+          3
+        ],
+        "derivative_values": [
+          0,
+          9,
+          10
+        ],
+        "derivative_gcds": [
+          15
+        ],
+        "refinement": {
+          "row": 0,
+          "differences": [
+            12,
+            10
+          ],
+          "peers": [
+            1,
+            2
+          ],
+          "nodes": [
+            {
+              "lo": 0,
+              "hi": 1,
+              "value": 12
+            },
+            {
+              "lo": 1,
+              "hi": 2,
+              "value": 10
+            },
+            {
+              "lo": 0,
+              "hi": 2,
+              "value": 0
+            }
+          ],
+          "trace": [
+            {
+              "lo": 0,
+              "hi": 2,
+              "left_gcd": 3
+            }
+          ],
+          "leaf_pair": [
+            0,
+            1
+          ],
+          "leaf_difference": 12,
+          "leaf_gcd": 3
+        },
+        "status": "factor",
+        "factor": 3,
+        "reason": "whole_modulus_refined",
+        "row": 0
+      },
+      "naive_factors": [
+        {
+          "pair": [
+            1,
+            0
+          ],
+          "gcd": 3
+        },
+        {
+          "pair": [
+            2,
+            0
+          ],
+          "gcd": 5
+        }
+      ]
+    },
+    {
+      "name": "duplicate_mask",
+      "result": {
+        "N": 35,
+        "plan": {
+          "input_points": 5,
+          "modulus_bits": 6,
+          "max_degree": 5,
+          "coefficient_multiplication_bound": 51,
+          "coefficient_addition_bound": 46,
+          "scalar_tree_multiplication_bound": 3,
+          "dedup_comparison_bound": 10,
+          "gcd_bound": 10,
+          "storage_bit_bound": 3240
+        },
+        "work": {
+          "input_values_read": 5,
+          "dedup_comparisons": 6,
+          "coefficient_multiplications": 19,
+          "coefficient_additions": 16,
+          "polynomial_products": 2,
+          "monic_divisions": 4,
+          "scalar_multiplications": 1,
+          "scalar_subtractions": 2,
+          "gcd_calls": 3,
+          "factor_division_checks": 1
+        },
+        "backend": "schoolbook monic product/remainder tree reference",
+        "input_values": [
+          0,
+          5,
+          7,
+          0,
+          5
+        ],
+        "unique_values": [
+          0,
+          5,
+          7
+        ],
+        "first_indices": [
+          0,
+          1,
+          2
+        ],
+        "input_classes": [
+          0,
+          1,
+          2,
+          0,
+          1
+        ],
+        "polynomial": [
+          0,
+          0,
+          23,
+          1
+        ],
+        "derivative": [
+          0,
+          11,
+          3
+        ],
+        "derivative_values": [
+          0,
+          25,
+          14
+        ],
+        "derivative_gcds": [
+          35
+        ],
+        "refinement": {
+          "row": 0,
+          "differences": [
+            30,
+            28
+          ],
+          "peers": [
+            1,
+            2
+          ],
+          "nodes": [
+            {
+              "lo": 0,
+              "hi": 1,
+              "value": 30
+            },
+            {
+              "lo": 1,
+              "hi": 2,
+              "value": 28
+            },
+            {
+              "lo": 0,
+              "hi": 2,
+              "value": 0
+            }
+          ],
+          "trace": [
+            {
+              "lo": 0,
+              "hi": 2,
+              "left_gcd": 5
+            }
+          ],
+          "leaf_pair": [
+            0,
+            1
+          ],
+          "leaf_difference": 30,
+          "leaf_gcd": 5
+        },
+        "status": "factor",
+        "factor": 5,
+        "reason": "whole_modulus_refined",
+        "row": 0
+      },
+      "naive_factors": [
+        {
+          "pair": [
+            1,
+            0
+          ],
+          "gcd": 5
+        },
+        {
+          "pair": [
+            2,
+            0
+          ],
+          "gcd": 7
+        },
+        {
+          "pair": [
+            3,
+            1
+          ],
+          "gcd": 5
+        },
+        {
+          "pair": [
+            3,
+            2
+          ],
+          "gcd": 7
+        },
+        {
+          "pair": [
+            4,
+            0
+          ],
+          "gcd": 5
+        },
+        {
+          "pair": [
+            4,
+            3
+          ],
+          "gcd": 5
+        }
+      ]
+    },
+    {
+      "name": "shifted_whole_N_mask",
+      "result": {
+        "N": 77,
+        "plan": {
+          "input_points": 3,
+          "modulus_bits": 7,
+          "max_degree": 3,
+          "coefficient_multiplication_bound": 19,
+          "coefficient_addition_bound": 16,
+          "scalar_tree_multiplication_bound": 1,
+          "dedup_comparison_bound": 3,
+          "gcd_bound": 7,
+          "storage_bit_bound": 2400
+        },
+        "work": {
+          "input_values_read": 3,
+          "dedup_comparisons": 3,
+          "coefficient_multiplications": 19,
+          "coefficient_additions": 16,
+          "polynomial_products": 2,
+          "monic_divisions": 4,
+          "scalar_multiplications": 1,
+          "scalar_subtractions": 2,
+          "gcd_calls": 3,
+          "factor_division_checks": 1
+        },
+        "backend": "schoolbook monic product/remainder tree reference",
+        "input_values": [
+          3,
+          10,
+          14
+        ],
+        "unique_values": [
+          3,
+          10,
+          14
+        ],
+        "first_indices": [
+          0,
+          1,
+          2
+        ],
+        "input_classes": [
+          0,
+          1,
+          2
+        ],
+        "polynomial": [
+          42,
+          58,
+          50,
+          1
+        ],
+        "derivative": [
+          58,
+          23,
+          3
+        ],
+        "derivative_values": [
+          0,
+          49,
+          44
+        ],
+        "derivative_gcds": [
+          77
+        ],
+        "refinement": {
+          "row": 0,
+          "differences": [
+            70,
+            66
+          ],
+          "peers": [
+            1,
+            2
+          ],
+          "nodes": [
+            {
+              "lo": 0,
+              "hi": 1,
+              "value": 70
+            },
+            {
+              "lo": 1,
+              "hi": 2,
+              "value": 66
+            },
+            {
+              "lo": 0,
+              "hi": 2,
+              "value": 0
+            }
+          ],
+          "trace": [
+            {
+              "lo": 0,
+              "hi": 2,
+              "left_gcd": 7
+            }
+          ],
+          "leaf_pair": [
+            0,
+            1
+          ],
+          "leaf_difference": 70,
+          "leaf_gcd": 7
+        },
+        "status": "factor",
+        "factor": 7,
+        "reason": "whole_modulus_refined",
+        "row": 0
+      },
+      "naive_factors": [
+        {
+          "pair": [
+            1,
+            0
+          ],
+          "gcd": 7
+        },
+        {
+          "pair": [
+            2,
+            0
+          ],
+          "gcd": 11
+        }
+      ]
+    },
+    {
+      "name": "all_miss",
+      "result": {
+        "N": 91,
+        "plan": {
+          "input_points": 4,
+          "modulus_bits": 7,
+          "max_degree": 4,
+          "coefficient_multiplication_bound": 33,
+          "coefficient_addition_bound": 29,
+          "scalar_tree_multiplication_bound": 2,
+          "dedup_comparison_bound": 6,
+          "gcd_bound": 8,
+          "storage_bit_bound": 3000
+        },
+        "work": {
+          "input_values_read": 4,
+          "dedup_comparisons": 6,
+          "coefficient_multiplications": 33,
+          "coefficient_additions": 29,
+          "polynomial_products": 3,
+          "monic_divisions": 6,
+          "scalar_multiplications": 0,
+          "scalar_subtractions": 0,
+          "gcd_calls": 4,
+          "factor_division_checks": 0
+        },
+        "backend": "schoolbook monic product/remainder tree reference",
+        "input_values": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "unique_values": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "first_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "input_classes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "polynomial": [
+          24,
+          41,
+          35,
+          81,
+          1
+        ],
+        "derivative": [
+          41,
+          70,
+          61,
+          4
+        ],
+        "derivative_values": [
+          85,
+          2,
+          89,
+          6
+        ],
+        "derivative_gcds": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "miss",
+        "reason": "all_pair_differences_are_units"
+      },
+      "naive_factors": []
+    },
+    {
+      "name": "prime_control",
+      "result": {
+        "N": 13,
+        "plan": {
+          "input_points": 11,
+          "modulus_bits": 4,
+          "max_degree": 11,
+          "coefficient_multiplication_bound": 225,
+          "coefficient_addition_bound": 214,
+          "scalar_tree_multiplication_bound": 9,
+          "dedup_comparison_bound": 55,
+          "gcd_bound": 17,
+          "storage_bit_bound": 6912
+        },
+        "work": {
+          "input_values_read": 11,
+          "dedup_comparisons": 55,
+          "coefficient_multiplications": 220,
+          "coefficient_additions": 209,
+          "polynomial_products": 10,
+          "monic_divisions": 20,
+          "scalar_multiplications": 0,
+          "scalar_subtractions": 0,
+          "gcd_calls": 11,
+          "factor_division_checks": 0
+        },
+        "backend": "schoolbook monic product/remainder tree reference",
+        "input_values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "unique_values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "first_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "input_classes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "polynomial": [
+          0,
+          6,
+          4,
+          4,
+          5,
+          10,
+          2,
+          5,
+          11,
+          7,
+          10,
+          1
+        ],
+        "derivative": [
+          6,
+          8,
+          12,
+          7,
+          11,
+          12,
+          9,
+          10,
+          11,
+          9,
+          11
+        ],
+        "derivative_values": [
+          6,
+          2,
+          1,
+          11,
+          3,
+          4,
+          3,
+          11,
+          1,
+          2,
+          6
+        ],
+        "derivative_gcds": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "miss",
+        "reason": "all_pair_differences_are_units"
+      },
+      "naive_factors": []
+    },
+    {
+      "name": "prime_power_mask",
+      "result": {
+        "N": 25,
+        "plan": {
+          "input_points": 3,
+          "modulus_bits": 5,
+          "max_degree": 3,
+          "coefficient_multiplication_bound": 19,
+          "coefficient_addition_bound": 16,
+          "scalar_tree_multiplication_bound": 1,
+          "dedup_comparison_bound": 3,
+          "gcd_bound": 7,
+          "storage_bit_bound": 1920
+        },
+        "work": {
+          "input_values_read": 3,
+          "dedup_comparisons": 3,
+          "coefficient_multiplications": 19,
+          "coefficient_additions": 16,
+          "polynomial_products": 2,
+          "monic_divisions": 4,
+          "scalar_multiplications": 1,
+          "scalar_subtractions": 2,
+          "gcd_calls": 3,
+          "factor_division_checks": 1
+        },
+        "backend": "schoolbook monic product/remainder tree reference",
+        "input_values": [
+          0,
+          5,
+          10
+        ],
+        "unique_values": [
+          0,
+          5,
+          10
+        ],
+        "first_indices": [
+          0,
+          1,
+          2
+        ],
+        "input_classes": [
+          0,
+          1,
+          2
+        ],
+        "polynomial": [
+          0,
+          0,
+          10,
+          1
+        ],
+        "derivative": [
+          0,
+          20,
+          3
+        ],
+        "derivative_values": [
+          0,
+          0,
+          0
+        ],
+        "derivative_gcds": [
+          25
+        ],
+        "refinement": {
+          "row": 0,
+          "differences": [
+            20,
+            15
+          ],
+          "peers": [
+            1,
+            2
+          ],
+          "nodes": [
+            {
+              "lo": 0,
+              "hi": 1,
+              "value": 20
+            },
+            {
+              "lo": 1,
+              "hi": 2,
+              "value": 15
+            },
+            {
+              "lo": 0,
+              "hi": 2,
+              "value": 0
+            }
+          ],
+          "trace": [
+            {
+              "lo": 0,
+              "hi": 2,
+              "left_gcd": 5
+            }
+          ],
+          "leaf_pair": [
+            0,
+            1
+          ],
+          "leaf_difference": 20,
+          "leaf_gcd": 5
+        },
+        "status": "factor",
+        "factor": 5,
+        "reason": "whole_modulus_refined",
+        "row": 0
+      },
+      "naive_factors": [
+        {
+          "pair": [
+            1,
+            0
+          ],
+          "gcd": 5
+        },
+        {
+          "pair": [
+            2,
+            0
+          ],
+          "gcd": 5
+        },
+        {
+          "pair": [
+            2,
+            1
+          ],
+          "gcd": 5
+        }
+      ]
+    },
+    {
+      "name": "three_prime_mask",
+      "result": {
+        "N": 105,
+        "plan": {
+          "input_points": 4,
+          "modulus_bits": 7,
+          "max_degree": 4,
+          "coefficient_multiplication_bound": 33,
+          "coefficient_addition_bound": 29,
+          "scalar_tree_multiplication_bound": 2,
+          "dedup_comparison_bound": 6,
+          "gcd_bound": 8,
+          "storage_bit_bound": 3000
+        },
+        "work": {
+          "input_values_read": 4,
+          "dedup_comparisons": 6,
+          "coefficient_multiplications": 33,
+          "coefficient_additions": 29,
+          "polynomial_products": 3,
+          "monic_divisions": 6,
+          "scalar_multiplications": 2,
+          "scalar_subtractions": 3,
+          "gcd_calls": 3,
+          "factor_division_checks": 1
+        },
+        "backend": "schoolbook monic product/remainder tree reference",
+        "input_values": [
+          0,
+          3,
+          5,
+          7
+        ],
+        "unique_values": [
+          0,
+          3,
+          5,
+          7
+        ],
+        "first_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "input_classes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "polynomial": [
+          0,
+          0,
+          71,
+          90,
+          1
+        ],
+        "derivative": [
+          0,
+          37,
+          60,
+          4
+        ],
+        "derivative_values": [
+          0,
+          24,
+          85,
+          56
+        ],
+        "derivative_gcds": [
+          105
+        ],
+        "refinement": {
+          "row": 0,
+          "differences": [
+            102,
+            100,
+            98
+          ],
+          "peers": [
+            1,
+            2,
+            3
+          ],
+          "nodes": [
+            {
+              "lo": 0,
+              "hi": 1,
+              "value": 102
+            },
+            {
+              "lo": 1,
+              "hi": 2,
+              "value": 100
+            },
+            {
+              "lo": 2,
+              "hi": 3,
+              "value": 98
+            },
+            {
+              "lo": 1,
+              "hi": 3,
+              "value": 35
+            },
+            {
+              "lo": 0,
+              "hi": 3,
+              "value": 0
+            }
+          ],
+          "trace": [
+            {
+              "lo": 0,
+              "hi": 3,
+              "left_gcd": 3
+            }
+          ],
+          "leaf_pair": [
+            0,
+            1
+          ],
+          "leaf_difference": 102,
+          "leaf_gcd": 3
+        },
+        "status": "factor",
+        "factor": 3,
+        "reason": "whole_modulus_refined",
+        "row": 0
+      },
+      "naive_factors": [
+        {
+          "pair": [
+            1,
+            0
+          ],
+          "gcd": 3
+        },
+        {
+          "pair": [
+            2,
+            0
+          ],
+          "gcd": 5
+        },
+        {
+          "pair": [
+            3,
+            0
+          ],
+          "gcd": 7
+        }
+      ]
+    },
+    {
+      "name": "small_ring",
+      "result": {
+        "N": 2,
+        "plan": {
+          "input_points": 3,
+          "modulus_bits": 2,
+          "max_degree": 3,
+          "coefficient_multiplication_bound": 19,
+          "coefficient_addition_bound": 16,
+          "scalar_tree_multiplication_bound": 1,
+          "dedup_comparison_bound": 3,
+          "gcd_bound": 7,
+          "storage_bit_bound": 1200
+        },
+        "work": {
+          "input_values_read": 3,
+          "dedup_comparisons": 2,
+          "coefficient_multiplications": 6,
+          "coefficient_additions": 4,
+          "polynomial_products": 1,
+          "monic_divisions": 2,
+          "scalar_multiplications": 0,
+          "scalar_subtractions": 0,
+          "gcd_calls": 2,
+          "factor_division_checks": 0
+        },
+        "backend": "schoolbook monic product/remainder tree reference",
+        "input_values": [
+          0,
+          1,
+          0
+        ],
+        "unique_values": [
+          0,
+          1
+        ],
+        "first_indices": [
+          0,
+          1
+        ],
+        "input_classes": [
+          0,
+          1,
+          0
+        ],
+        "polynomial": [
+          0,
+          1,
+          1
+        ],
+        "derivative": [
+          1
+        ],
+        "derivative_values": [
+          1,
+          1
+        ],
+        "derivative_gcds": [
+          1,
+          1
+        ],
+        "status": "miss",
+        "reason": "all_pair_differences_are_units"
+      },
+      "naive_factors": []
+    }
+  ],
+  "exhaustive_affine_controls": [
+    {
+      "N": 4,
+      "lists": 64,
+      "factors": 36,
+      "misses": 28
+    },
+    {
+      "N": 6,
+      "lists": 216,
+      "factors": 174,
+      "misses": 42
+    },
+    {
+      "N": 9,
+      "lists": 729,
+      "factors": 396,
+      "misses": 333
+    },
+    {
+      "N": 15,
+      "lists": 3375,
+      "factors": 2640,
+      "misses": 735
+    }
+  ],
+  "resource_records": [
+    {
+      "cap": "max_points",
+      "result": {
+        "N": 77,
+        "status": "resource_limit",
+        "reason": "points",
+        "work": {
+          "input_values_read": 0,
+          "dedup_comparisons": 0,
+          "coefficient_multiplications": 0,
+          "coefficient_additions": 0,
+          "polynomial_products": 0,
+          "monic_divisions": 0,
+          "scalar_multiplications": 0,
+          "scalar_subtractions": 0,
+          "gcd_calls": 0,
+          "factor_division_checks": 0
+        }
+      }
+    },
+    {
+      "cap": "max_modulus_bits",
+      "result": {
+        "N": 77,
+        "status": "resource_limit",
+        "reason": "modulus_bits",
+        "work": {
+          "input_values_read": 0,
+          "dedup_comparisons": 0,
+          "coefficient_multiplications": 0,
+          "coefficient_additions": 0,
+          "polynomial_products": 0,
+          "monic_divisions": 0,
+          "scalar_multiplications": 0,
+          "scalar_subtractions": 0,
+          "gcd_calls": 0,
+          "factor_division_checks": 0
+        }
+      }
+    },
+    {
+      "cap": "max_coefficient_products",
+      "result": {
+        "N": 77,
+        "plan": {
+          "input_points": 3,
+          "modulus_bits": 7,
+          "max_degree": 3,
+          "coefficient_multiplication_bound": 19,
+          "coefficient_addition_bound": 16,
+          "scalar_tree_multiplication_bound": 1,
+          "dedup_comparison_bound": 3,
+          "gcd_bound": 7,
+          "storage_bit_bound": 2400
+        },
+        "work": {
+          "input_values_read": 0,
+          "dedup_comparisons": 0,
+          "coefficient_multiplications": 0,
+          "coefficient_additions": 0,
+          "polynomial_products": 0,
+          "monic_divisions": 0,
+          "scalar_multiplications": 0,
+          "scalar_subtractions": 0,
+          "gcd_calls": 0,
+          "factor_division_checks": 0
+        },
+        "backend": "schoolbook monic product/remainder tree reference",
+        "status": "resource_limit",
+        "reason": "coefficient_products"
+      }
+    },
+    {
+      "cap": "max_storage_bits",
+      "result": {
+        "N": 77,
+        "plan": {
+          "input_points": 3,
+          "modulus_bits": 7,
+          "max_degree": 3,
+          "coefficient_multiplication_bound": 19,
+          "coefficient_addition_bound": 16,
+          "scalar_tree_multiplication_bound": 1,
+          "dedup_comparison_bound": 3,
+          "gcd_bound": 7,
+          "storage_bit_bound": 2400
+        },
+        "work": {
+          "input_values_read": 0,
+          "dedup_comparisons": 0,
+          "coefficient_multiplications": 0,
+          "coefficient_additions": 0,
+          "polynomial_products": 0,
+          "monic_divisions": 0,
+          "scalar_multiplications": 0,
+          "scalar_subtractions": 0,
+          "gcd_calls": 0,
+          "factor_division_checks": 0
+        },
+        "backend": "schoolbook monic product/remainder tree reference",
+        "status": "resource_limit",
+        "reason": "storage_bits"
+      }
+    }
+  ],
+  "malformed_controls": [
+    {
+      "name": "noncanonical",
+      "reason": "canonical residues in 0..N-1 required"
+    },
+    {
+      "name": "negative",
+      "reason": "canonical residues in 0..N-1 required"
+    },
+    {
+      "name": "boolean",
+      "reason": "canonical residues in 0..N-1 required"
+    },
+    {
+      "name": "not_a_list",
+      "reason": "an explicit residue list is required"
+    }
+  ],
+  "summary": {
+    "partition_models": 29,
+    "paired_label_sequences": 39068,
+    "anchored_models": 29,
+    "anchored_label_sequences": 39068,
+    "public_controls": 12,
+    "exhaustive_lists": 4384,
+    "caps": 4,
+    "malformed": 4
+  },
+  "scope": "Exact finite laws and schoolbook reference readout; no asymptotic benchmark claim."
+}

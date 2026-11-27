@@ -38,6 +38,8 @@ MODULES = (
     'SubgroupPowerImage',
     'CharacterFilteredImage',
     'CharacterKernel',
+    'EqualityPartition',
+    'CollisionDerivative',
 )
 
 
@@ -48,6 +50,8 @@ def main():
                         help='existing Lake package directory with compiled dependencies')
     parser.add_argument('--check-observation', action='store_true',
                         help='also elaborate the optional observation executable, without running it')
+    parser.add_argument('--dependency-overlay', type=Path, action='append', default=[],
+                        help='additional compiled dependency root (repeatable; read only)')
     args = parser.parse_args()
     packages = args.packages.resolve()
     version = subprocess.check_output([args.lean, '--version'], text=True)
@@ -72,7 +76,11 @@ def main():
     target = ROOT / '.lake/build/lib/lean'
     (target / 'Wimmelbilder').mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
-    env['LEAN_PATH'] = os.pathsep.join(map(str, [target, ROOT / 'formalization', *dependencies]))
+    overlays = [path.resolve() for path in args.dependency_overlay]
+    if any(not path.is_dir() for path in overlays):
+        raise SystemExit('Each dependency overlay must be an existing directory')
+    env['LEAN_PATH'] = os.pathsep.join(map(str, [target, ROOT / 'formalization',
+                                               *overlays, *dependencies]))
     sources = [Path('Wimmelbilder') / (name + '.lean') for name in MODULES]
     sources.append(Path('Wimmelbilder.lean'))
     for source in sources:

@@ -832,3 +832,126 @@ and chart laws specify these distinctions without excluding such
 constructions. The [detailed critical-path note](../notes/subgroup-image-critical-path.md)
 contains the complete ordinary proofs and their scope; the sampler and
 chart laws are not asserted to be Lean-formalized.
+
+## 19. Projective collision pools and shared polynomial readout
+
+For independent uniform projective points modulo $N=pq$, put $a=p+1$,
+$b=q+1$, $I=ab$. A proper gcd of two representatives' determinant occurs
+exactly when their local projective coordinates agree at one prime and
+disagree at the other. Equality at both primes gives gcd $N$.
+
+### Proposition 18: equality partitions and the exact pool law
+
+The module
+[EqualityPartition](../formalization/Wimmelbilder/EqualityPartition.lean)
+checks, for arbitrary coordinate maps $x,y$, that absence of a pair
+agreeing in exactly one coordinate is equivalent to
+$$
+\forall i,j,\qquad x_i=x_j\ \Longleftrightarrow\ y_i=y_j.
+$$
+It also constructs the compatible bijection between occupied coordinate
+images. The finite counting argument that follows is an ordinary proof.
+
+A failing list of $m$ points therefore has one common equality partition.
+For a partition into $d$ nonempty blocks, assigning distinct labels to its
+blocks gives $(a)_d(b)_d$ lists. Hence its exact failure probability is
+$$
+F_m=I^{-m}\sum_{d=0}^m {m\brace d}(a)_d(b)_d.
+$$
+The conventions ${0\brace0}=1$ and $(a)_d=0$ for $d>a$ include empty
+pools and whole-modulus repetitions. This proof does not assume that
+different pair tests are independent.
+
+For $p<q$, the dependence-safe bounds are
+$$
+\left(1-\frac1b\right)\left(1-\frac{(a)_m}{a^m}\right)
+\le1-F_m\le
+\min\left(1,\binom m2\left(\frac1a+\frac1b-\frac2{ab}\right)\right).
+$$
+The upper bound sums single-pair probabilities. For the lower bound,
+condition on the entire first-coordinate list and, if it has a collision,
+select its first pair using only that list. Its two second coordinates
+still disagree with probability $1-1/b$. This selection is used only in
+the proof; the public determinant readout does not require local labels.
+
+Since $(a)_m/a^m\le\exp(-m(m-1)/(2a))$ for $m\le a$ and is zero
+otherwise, $m=\lceil\sqrt{2a}\rceil+1$ gives success greater than $1/2$.
+Conversely the upper bound is at most $m(m-1)/a$. Constant success thus
+requires and is attained by $\Theta(\sqrt p)$ samples in this model,
+or $\Theta(N^{1/4})$ on balanced inputs. Independent blocks amplify the
+success; the claim is specific to the stated source and determinant event.
+
+### Proposition 19: a shared readout preserves every affine pair event
+
+For an affine list modulo $N$, remove exact whole-modulus duplicates and
+write the remaining residues as $z_1,\ldots,z_r$. Put
+$$
+P(X)=\prod_j(X-z_j),\qquad P'(z_i)=\prod_{j\ne i}(z_i-z_j).
+$$
+The derivative identity and its nonunit-product equivalence are checked
+over arbitrary commutative rings in
+[CollisionDerivative](../formalization/Wimmelbilder/CollisionDerivative.lean).
+The factor refinement and complexity proof below are ordinary arguments.
+
+All pair differences are units if and only if every derivative value is
+a unit. A proper $\gcd(P'(z_i),N)$ returns a factor. If this gcd is $N$,
+build the scalar product tree of the differences from this one $z_i$ and
+descend through a nonunit child. A leaf cannot have gcd $N$, because exact
+duplicates were removed. The descent therefore finds a proper factor.
+It requires only one scalar tree, $O(r)$ additional multiplications and
+$O(\log(r+1))$ descent gcds. Thus simultaneous collisions at both primes
+are retained, including those that mask each other in a product.
+
+Product and monic remainder trees compute all $P'(z_i)$ together. Monic
+division works over the composite ring; no inverse of a point difference
+is used. If $\mathcal M_N(r)$ is a regular bit-cost bound for polynomial
+multiplication of length $O(r)$ modulo $N$, this gives
+$$
+O\!\left(\mathcal M_N(r)\log(r+1)+r g(n)+r\mu(n)
+                         +mn\log(m+1)\right)
+$$
+bit work, including deduplication, where $g,\mu$ bound scalar gcd and
+modular multiplication. The polynomial method and the full descent proof
+are detailed in the [pool note](../notes/projective-collision-pool.md).
+The algorithmic cost is an ordinary proof and depends on the polynomial
+backend used; schoolbook implementations do not inherit a faster bound.
+
+A public projective readout first tests the second coordinate's gcd.
+A mixed chart immediately gives a factor; the common point at infinity
+has no useful pair determinant with the remaining affine chart and can
+be discarded. Normalize all other points and apply the affine readout.
+This extension can also succeed from the chart test alone, so its complete
+success event is larger than the pair event counted by $1-F_m$.
+In fact the chart-plus-pair success is exactly $1-F_{m+1}$: the chart
+gcds are determinant comparisons with the fixed point at infinity. The
+common partition's anchor block has fixed labels, giving failure
+$I^{-m}\sum_d {m+1\brace d+1}(a-1)_d(b-1)_d=F_{m+1}$.
+Alternatively, uniform affine residues have the same partition law with
+$a=p$, $b=q$, and the same $\Theta(\sqrt p)$ sample order.
+
+### A quantitative target for a different source
+
+For independent draws from any joint local law $\pi_{xy}$, write
+$\alpha_x=\sum_y\pi_{xy}$, $\beta_y=\sum_x\pi_{xy}$ and
+$h(x,y)=\alpha_x+\beta_y-2\pi_{xy}$. Then single-pair and overlapping-pair
+success have exact probabilities
+$$
+s=\sum_x\alpha_x^2+\sum_y\beta_y^2-2\sum_{x,y}\pi_{xy}^2,
+\qquad r=\sum_{x,y}\pi_{xy}h(x,y)^2.
+$$
+If $Z$ counts successful pairs among $m$ draws,
+$$
+\mathbb EZ=\binom m2s,\qquad
+\mathbb EZ^2=\binom m2s+6\binom m3r+6\binom m4s^2.
+$$
+For positive expectation, Cauchy--Schwarz gives
+$\Pr(Z>0)\ge(\mathbb EZ)^2/\mathbb EZ^2$. These ordinary identities
+allow dependence between a point's two coordinates while retaining
+independence between draws. They identify a concrete target for a new
+source: prove bounds for its actual $s,r$ and its construction cost.
+The quadratic number of comparisons alone does not determine their gain.
+In this iid pair model, an inverse-polynomial lower bound on $s$, with
+polynomial expected sampling cost, suffices by disjoint pair attempts.
+Conversely the union bound makes inverse-polynomial $s$ necessary for
+inverse-polynomial success from polynomial-size pools. Constructing a
+public source with such a proved usable bound remains unresolved.
