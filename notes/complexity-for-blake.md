@@ -195,8 +195,9 @@ the initial distribution and available paths; independent local
 component choices cannot replace the one public action used at both
 hidden components. Conditional distributions after failed shared-seed
 experiments also require their own analysis.
-The finite initial-distribution corollary is also checked in the same
-Lean file; the positive fraction of reachable starts remains a hypothesis.
+The finite initial-distribution corollary is checked in
+[InitialDistribution.lean](../formalization/Wimmelbilder/InitialDistribution.lean);
+the inverse-polynomial fraction of reachable starts remains a hypothesis.
 
 An important complexity threshold is
 

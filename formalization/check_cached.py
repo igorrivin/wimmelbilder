@@ -24,6 +24,8 @@ MODULES = (
     'SmallPrimeCompletion',
     'CayleyFeedback',
     'PrimeDeficiencyProbability',
+    'RelationExistence',
+    'AcceptedBatch',
 )
 
 

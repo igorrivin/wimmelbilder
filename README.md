@@ -7,6 +7,7 @@ The current results are **conditional reductions and measured experiments**. The
 ## Start here
 
 - [Research status and next proof targets](notes/research-status.md)
+- [Polynomiality first: the exact acquisition target](notes/relation-acquisition-target.md)
 - [Complexity results to discuss with Blake](notes/complexity-for-blake.md)
 - [Selection-safe relation completion](notes/sprint-relations.md) and [accepted-relation batches](notes/sprint-sources.md)
 - [Working manuscript](manuscript/conditional-annihilators-and-feedback.md)

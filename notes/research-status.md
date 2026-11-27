@@ -2,6 +2,10 @@
 
 The research question is whether structured sources or coefficient-dependent dynamics can lead to a probabilistic algorithm whose expected bit complexity is polynomial in the bit length of a semiprime. A successful conditional reduction is progress toward this question; it is not a proof that the condition can be obtained efficiently.
 
+## Current priority: prove polynomial expected work
+
+We are prioritizing a uniform probability-and-bit-cost theorem before practical tuning. The large timings measure individual attempts, not expected time to find a factor. Every unit has a positive relation of at most the input bit length; the new [checked existence theorem](../formalization/Wimmelbilder/RelationExistence.lean) makes clear that efficient acquisition is the unresolved step. See [the acquisition target](relation-acquisition-target.md) for the precise quantifiers.
+
 ## Checked chain of implications
 
 Write `n` for an input bit bound. Let `a > 0` be an annihilating order bound for an element `x`, let `E` be an existing exponent, and let `S > 0` be a compiled source.

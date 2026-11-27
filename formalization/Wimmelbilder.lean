@@ -11,3 +11,5 @@ import Wimmelbilder.CollisionCertificate
 import Wimmelbilder.SmallPrimeCompletion
 import Wimmelbilder.CayleyFeedback
 import Wimmelbilder.PrimeDeficiencyProbability
+import Wimmelbilder.RelationExistence
+import Wimmelbilder.AcceptedBatch

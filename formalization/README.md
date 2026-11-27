@@ -6,7 +6,7 @@
 import Wimmelbilder
 ```
 
-The existing declaration namespace is `SemiprimeDiscussion`. The library contains thirteen theorem-bearing modules, including `Discussion`; the umbrella module imports them all. It does **not** assert a general polynomial-time factoring algorithm.
+The existing declaration namespace is `SemiprimeDiscussion`. The umbrella module imports all theorem-bearing modules, including `Discussion`. It does **not** assert a general polynomial-time factoring algorithm.
 
 ## Reproduce the checks
 
@@ -57,6 +57,14 @@ The proof sources use no `sorry`, custom axiom declarations, `unsafe`, or `nativ
 | [PrimeDeficiencyProbability](Wimmelbilder/PrimeDeficiencyProbability.lean) | Exact cyclic-coordinate deficiency probability `1/r`, finite union and cutoff bounds, and subtraction under arbitrary selection. | The full semiprime reduction and expected bit complexity still combine these with ordinary mathematical arguments. |
 
 See [relation completion](../notes/sprint-relations.md) and [accepted batches](../notes/sprint-sources.md) for the conditional reduction and its explicit acquisition premise.
+
+## Polynomiality-first stage
+
+[RelationExistence](Wimmelbilder/RelationExistence.lean) proves that every element of a finite cancellative monoid has a positive relation bounded by the monoid cardinality. In a group of size less than `2^n`, an `n`-bit relation therefore exists for every sample. This is an existence statement, not a polynomial-time algorithm for computing the order.
+
+[AcceptedBatch](Wimmelbilder/AcceptedBatch.lean) checks the conditional deficiency bound `1/(r*tau)`, including finite accepted subsets of cyclic coordinates; finite history-weighted survival; the tail `2^(-t)`; and the union bound becoming at most one half. Its acceptance lower bound, per-history fresh-coordinate law, and correspondence to the actual acquisition algorithm remain explicit assumptions. No independence of accepted outputs is required by these inequalities.
+
+The [acquisition target](../notes/relation-acquisition-target.md) identifies the open algorithmic premise. These proofs do not formalize a machine cost model or establish an unconditional factorization algorithm.
 
 ## Optional numerical observations
 
