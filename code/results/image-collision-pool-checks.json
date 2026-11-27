@@ -1,0 +1,2055 @@
+{
+  "all_passed": true,
+  "exact_unit_laws": [
+    {
+      "p": 3,
+      "q": 5,
+      "N": 15,
+      "E": 2,
+      "m": 3,
+      "group_size": 8,
+      "image_size": 2,
+      "kernel_size": 4,
+      "local_kernel_sizes": [
+        2,
+        2
+      ],
+      "local_kernel_two_depths": [
+        1,
+        1
+      ],
+      "kernel": [
+        1,
+        4,
+        11,
+        14
+      ],
+      "kernel_halving_successes": 2,
+      "gamma": [
+        1,
+        2
+      ],
+      "collision_probability": [
+        1,
+        1
+      ],
+      "factor_probability": [
+        1,
+        2
+      ],
+      "raw_factor_probability": [
+        311,
+        343
+      ],
+      "enumerated_tuples": 512,
+      "collision_tuples": 512,
+      "factor_tuples": 256,
+      "conditioned_image_tuples": 8,
+      "equal_count_per_ratio_per_image_tuple": 16
+    },
+    {
+      "p": 3,
+      "q": 5,
+      "N": 15,
+      "E": 8,
+      "m": 3,
+      "group_size": 8,
+      "image_size": 1,
+      "kernel_size": 8,
+      "local_kernel_sizes": [
+        2,
+        4
+      ],
+      "local_kernel_two_depths": [
+        1,
+        2
+      ],
+      "kernel": [
+        1,
+        2,
+        4,
+        7,
+        8,
+        11,
+        13,
+        14
+      ],
+      "kernel_halving_successes": 6,
+      "gamma": [
+        1,
+        4
+      ],
+      "collision_probability": [
+        1,
+        1
+      ],
+      "factor_probability": [
+        3,
+        4
+      ],
+      "raw_factor_probability": [
+        327,
+        343
+      ],
+      "enumerated_tuples": 512,
+      "collision_tuples": 512,
+      "factor_tuples": 384,
+      "conditioned_image_tuples": 1,
+      "equal_count_per_ratio_per_image_tuple": 64
+    },
+    {
+      "p": 3,
+      "q": 7,
+      "N": 21,
+      "E": 2,
+      "m": 3,
+      "group_size": 12,
+      "image_size": 3,
+      "kernel_size": 4,
+      "local_kernel_sizes": [
+        2,
+        2
+      ],
+      "local_kernel_two_depths": [
+        1,
+        1
+      ],
+      "kernel": [
+        1,
+        8,
+        13,
+        20
+      ],
+      "kernel_halving_successes": 2,
+      "gamma": [
+        1,
+        2
+      ],
+      "collision_probability": [
+        7,
+        9
+      ],
+      "factor_probability": [
+        7,
+        18
+      ],
+      "raw_factor_probability": [
+        217,
+        250
+      ],
+      "enumerated_tuples": 1728,
+      "collision_tuples": 1344,
+      "factor_tuples": 672,
+      "conditioned_image_tuples": 21,
+      "equal_count_per_ratio_per_image_tuple": 16
+    },
+    {
+      "p": 5,
+      "q": 7,
+      "N": 35,
+      "E": 2,
+      "m": 3,
+      "group_size": 24,
+      "image_size": 6,
+      "kernel_size": 4,
+      "local_kernel_sizes": [
+        2,
+        2
+      ],
+      "local_kernel_two_depths": [
+        1,
+        1
+      ],
+      "kernel": [
+        1,
+        6,
+        29,
+        34
+      ],
+      "kernel_halving_successes": 2,
+      "gamma": [
+        1,
+        2
+      ],
+      "collision_probability": [
+        4,
+        9
+      ],
+      "factor_probability": [
+        2,
+        9
+      ],
+      "raw_factor_probability": [
+        3569,
+        4913
+      ],
+      "enumerated_tuples": 13824,
+      "collision_tuples": 6144,
+      "factor_tuples": 3072,
+      "conditioned_image_tuples": 96,
+      "equal_count_per_ratio_per_image_tuple": 16
+    },
+    {
+      "p": 5,
+      "q": 11,
+      "N": 55,
+      "E": 6,
+      "m": 2,
+      "group_size": 40,
+      "image_size": 10,
+      "kernel_size": 4,
+      "local_kernel_sizes": [
+        2,
+        2
+      ],
+      "local_kernel_two_depths": [
+        1,
+        1
+      ],
+      "kernel": [
+        1,
+        21,
+        34,
+        54
+      ],
+      "kernel_halving_successes": 2,
+      "gamma": [
+        1,
+        2
+      ],
+      "collision_probability": [
+        1,
+        10
+      ],
+      "factor_probability": [
+        1,
+        20
+      ],
+      "raw_factor_probability": [
+        349,
+        729
+      ],
+      "enumerated_tuples": 1600,
+      "collision_tuples": 160,
+      "factor_tuples": 80,
+      "conditioned_image_tuples": 10,
+      "equal_count_per_ratio_per_image_tuple": 4
+    },
+    {
+      "p": 7,
+      "q": 11,
+      "N": 77,
+      "E": 10,
+      "m": 2,
+      "group_size": 60,
+      "image_size": 3,
+      "kernel_size": 20,
+      "local_kernel_sizes": [
+        2,
+        10
+      ],
+      "local_kernel_two_depths": [
+        1,
+        1
+      ],
+      "kernel": [
+        1,
+        6,
+        8,
+        13,
+        15,
+        20,
+        27,
+        29,
+        34,
+        36,
+        41,
+        43,
+        48,
+        50,
+        57,
+        62,
+        64,
+        69,
+        71,
+        76
+      ],
+      "kernel_halving_successes": 10,
+      "gamma": [
+        1,
+        2
+      ],
+      "collision_probability": [
+        1,
+        3
+      ],
+      "factor_probability": [
+        1,
+        6
+      ],
+      "raw_factor_probability": [
+        347,
+        722
+      ],
+      "enumerated_tuples": 3600,
+      "collision_tuples": 1200,
+      "factor_tuples": 600,
+      "conditioned_image_tuples": 3,
+      "equal_count_per_ratio_per_image_tuple": 20
+    },
+    {
+      "p": 5,
+      "q": 13,
+      "N": 65,
+      "E": 12,
+      "m": 2,
+      "group_size": 48,
+      "image_size": 1,
+      "kernel_size": 48,
+      "local_kernel_sizes": [
+        4,
+        12
+      ],
+      "local_kernel_two_depths": [
+        2,
+        2
+      ],
+      "kernel": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        14,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        41,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        49,
+        51,
+        53,
+        54,
+        56,
+        57,
+        58,
+        59,
+        61,
+        62,
+        63,
+        64
+      ],
+      "kernel_halving_successes": 30,
+      "gamma": [
+        3,
+        8
+      ],
+      "collision_probability": [
+        1,
+        1
+      ],
+      "factor_probability": [
+        5,
+        8
+      ],
+      "raw_factor_probability": [
+        101,
+        128
+      ],
+      "enumerated_tuples": 2304,
+      "collision_tuples": 2304,
+      "factor_tuples": 1440,
+      "conditioned_image_tuples": 1,
+      "equal_count_per_ratio_per_image_tuple": 48
+    },
+    {
+      "p": 7,
+      "q": 13,
+      "N": 91,
+      "E": 6,
+      "m": 2,
+      "group_size": 72,
+      "image_size": 2,
+      "kernel_size": 36,
+      "local_kernel_sizes": [
+        6,
+        6
+      ],
+      "local_kernel_two_depths": [
+        1,
+        1
+      ],
+      "kernel": [
+        1,
+        3,
+        4,
+        9,
+        10,
+        12,
+        16,
+        17,
+        22,
+        23,
+        25,
+        27,
+        29,
+        30,
+        36,
+        38,
+        40,
+        43,
+        48,
+        51,
+        53,
+        55,
+        61,
+        62,
+        64,
+        66,
+        68,
+        69,
+        74,
+        75,
+        79,
+        81,
+        82,
+        87,
+        88,
+        90
+      ],
+      "kernel_halving_successes": 18,
+      "gamma": [
+        1,
+        2
+      ],
+      "collision_probability": [
+        1,
+        2
+      ],
+      "factor_probability": [
+        1,
+        4
+      ],
+      "raw_factor_probability": [
+        13,
+        25
+      ],
+      "enumerated_tuples": 5184,
+      "collision_tuples": 2592,
+      "factor_tuples": 1296,
+      "conditioned_image_tuples": 2,
+      "equal_count_per_ratio_per_image_tuple": 36
+    }
+  ],
+  "seeded_runs": [
+    {
+      "seed": 0,
+      "result": {
+        "N": 15,
+        "E": 2,
+        "m": 3,
+        "seed": 0,
+        "sampling": "seeded_control",
+        "plan": {
+          "modulus_bits": 4,
+          "exponent_bits": 2,
+          "samples": 3,
+          "power_exponent_bit_bound": 10,
+          "halving_squaring_bound": 2,
+          "sort_comparison_bound": 6,
+          "sort_move_bound": 6,
+          "storage_bit_bound": 448
+        },
+        "work": {
+          "uniform_range_draws": 3,
+          "supplied_draws_read": 0,
+          "gcd_calls": 4,
+          "modular_power_calls": 5,
+          "modular_power_exponent_bits": 9,
+          "modular_inversions": 1,
+          "ratio_multiplications": 1,
+          "sort_comparisons": 3,
+          "sort_moves": 6,
+          "image_scan_comparisons": 2,
+          "halving_squarings": 1,
+          "factor_division_checks": 1
+        },
+        "samples": [
+          {
+            "index": 0,
+            "value": 14,
+            "gcd": 1,
+            "image": 1
+          },
+          {
+            "index": 1,
+            "value": 7,
+            "gcd": 1,
+            "image": 4
+          },
+          {
+            "index": 2,
+            "value": 13,
+            "gcd": 1,
+            "image": 4
+          }
+        ],
+        "sorted_indices": [
+          0,
+          1,
+          2
+        ],
+        "collision": {
+          "indices": [
+            1,
+            2
+          ],
+          "image": 4,
+          "numerator": 7,
+          "denominator": 13,
+          "denominator_inverse": 7,
+          "ratio": 4
+        },
+        "readout": {
+          "mode": "halving_only",
+          "odd_part": 1,
+          "twos": 1,
+          "initial": 4,
+          "squarings": 1,
+          "previous": 4,
+          "terminal": 1,
+          "gcd": 3
+        },
+        "status": "factor",
+        "factor": 3,
+        "reason": "kernel_halving"
+      }
+    },
+    {
+      "seed": 1,
+      "result": {
+        "N": 15,
+        "E": 2,
+        "m": 3,
+        "seed": 1,
+        "sampling": "seeded_control",
+        "plan": {
+          "modulus_bits": 4,
+          "exponent_bits": 2,
+          "samples": 3,
+          "power_exponent_bit_bound": 10,
+          "halving_squaring_bound": 2,
+          "sort_comparison_bound": 6,
+          "sort_move_bound": 6,
+          "storage_bit_bound": 448
+        },
+        "work": {
+          "uniform_range_draws": 1,
+          "supplied_draws_read": 0,
+          "gcd_calls": 1,
+          "modular_power_calls": 0,
+          "modular_power_exponent_bits": 0,
+          "modular_inversions": 0,
+          "ratio_multiplications": 0,
+          "sort_comparisons": 0,
+          "sort_moves": 0,
+          "image_scan_comparisons": 0,
+          "halving_squarings": 0,
+          "factor_division_checks": 1
+        },
+        "samples": [
+          {
+            "index": 0,
+            "value": 3,
+            "gcd": 3
+          }
+        ],
+        "status": "factor",
+        "factor": 3,
+        "reason": "raw_nonunit",
+        "sample": 0
+      }
+    },
+    {
+      "seed": 2,
+      "result": {
+        "N": 15,
+        "E": 2,
+        "m": 3,
+        "seed": 2,
+        "sampling": "seeded_control",
+        "plan": {
+          "modulus_bits": 4,
+          "exponent_bits": 2,
+          "samples": 3,
+          "power_exponent_bit_bound": 10,
+          "halving_squaring_bound": 2,
+          "sort_comparison_bound": 6,
+          "sort_move_bound": 6,
+          "storage_bit_bound": 448
+        },
+        "work": {
+          "uniform_range_draws": 3,
+          "supplied_draws_read": 0,
+          "gcd_calls": 3,
+          "modular_power_calls": 5,
+          "modular_power_exponent_bits": 9,
+          "modular_inversions": 1,
+          "ratio_multiplications": 1,
+          "sort_comparisons": 3,
+          "sort_moves": 6,
+          "image_scan_comparisons": 2,
+          "halving_squarings": 0,
+          "factor_division_checks": 0
+        },
+        "samples": [
+          {
+            "index": 0,
+            "value": 14,
+            "gcd": 1,
+            "image": 1
+          },
+          {
+            "index": 1,
+            "value": 14,
+            "gcd": 1,
+            "image": 1
+          },
+          {
+            "index": 2,
+            "value": 1,
+            "gcd": 1,
+            "image": 1
+          }
+        ],
+        "sorted_indices": [
+          0,
+          1,
+          2
+        ],
+        "collision": {
+          "indices": [
+            0,
+            1
+          ],
+          "image": 1,
+          "numerator": 14,
+          "denominator": 14,
+          "denominator_inverse": 14,
+          "ratio": 1
+        },
+        "readout": {
+          "mode": "halving_only",
+          "odd_part": 1,
+          "twos": 1,
+          "initial": 1,
+          "squarings": 0
+        },
+        "status": "miss",
+        "reason": "odd_part_identity"
+      }
+    },
+    {
+      "seed": 0,
+      "result": {
+        "N": 35,
+        "E": 2,
+        "m": 4,
+        "seed": 0,
+        "sampling": "seeded_control",
+        "plan": {
+          "modulus_bits": 6,
+          "exponent_bits": 2,
+          "samples": 4,
+          "power_exponent_bit_bound": 12,
+          "halving_squaring_bound": 2,
+          "sort_comparison_bound": 8,
+          "sort_move_bound": 8,
+          "storage_bit_bound": 704
+        },
+        "work": {
+          "uniform_range_draws": 1,
+          "supplied_draws_read": 0,
+          "gcd_calls": 1,
+          "modular_power_calls": 0,
+          "modular_power_exponent_bits": 0,
+          "modular_inversions": 0,
+          "ratio_multiplications": 0,
+          "sort_comparisons": 0,
+          "sort_moves": 0,
+          "image_scan_comparisons": 0,
+          "halving_squarings": 0,
+          "factor_division_checks": 1
+        },
+        "samples": [
+          {
+            "index": 0,
+            "value": 25,
+            "gcd": 5
+          }
+        ],
+        "status": "factor",
+        "factor": 5,
+        "reason": "raw_nonunit",
+        "sample": 0
+      }
+    },
+    {
+      "seed": 1,
+      "result": {
+        "N": 35,
+        "E": 2,
+        "m": 4,
+        "seed": 1,
+        "sampling": "seeded_control",
+        "plan": {
+          "modulus_bits": 6,
+          "exponent_bits": 2,
+          "samples": 4,
+          "power_exponent_bit_bound": 12,
+          "halving_squaring_bound": 2,
+          "sort_comparison_bound": 8,
+          "sort_move_bound": 8,
+          "storage_bit_bound": 704
+        },
+        "work": {
+          "uniform_range_draws": 2,
+          "supplied_draws_read": 0,
+          "gcd_calls": 2,
+          "modular_power_calls": 1,
+          "modular_power_exponent_bits": 2,
+          "modular_inversions": 0,
+          "ratio_multiplications": 0,
+          "sort_comparisons": 0,
+          "sort_moves": 0,
+          "image_scan_comparisons": 0,
+          "halving_squarings": 0,
+          "factor_division_checks": 1
+        },
+        "samples": [
+          {
+            "index": 0,
+            "value": 9,
+            "gcd": 1,
+            "image": 11
+          },
+          {
+            "index": 1,
+            "value": 5,
+            "gcd": 5
+          }
+        ],
+        "status": "factor",
+        "factor": 5,
+        "reason": "raw_nonunit",
+        "sample": 1
+      }
+    },
+    {
+      "seed": 2,
+      "result": {
+        "N": 35,
+        "E": 2,
+        "m": 4,
+        "seed": 2,
+        "sampling": "seeded_control",
+        "plan": {
+          "modulus_bits": 6,
+          "exponent_bits": 2,
+          "samples": 4,
+          "power_exponent_bit_bound": 12,
+          "halving_squaring_bound": 2,
+          "sort_comparison_bound": 8,
+          "sort_move_bound": 8,
+          "storage_bit_bound": 704
+        },
+        "work": {
+          "uniform_range_draws": 4,
+          "supplied_draws_read": 0,
+          "gcd_calls": 4,
+          "modular_power_calls": 6,
+          "modular_power_exponent_bits": 11,
+          "modular_inversions": 1,
+          "ratio_multiplications": 1,
+          "sort_comparisons": 5,
+          "sort_moves": 8,
+          "image_scan_comparisons": 3,
+          "halving_squarings": 0,
+          "factor_division_checks": 0
+        },
+        "samples": [
+          {
+            "index": 0,
+            "value": 4,
+            "gcd": 1,
+            "image": 16
+          },
+          {
+            "index": 1,
+            "value": 6,
+            "gcd": 1,
+            "image": 1
+          },
+          {
+            "index": 2,
+            "value": 6,
+            "gcd": 1,
+            "image": 1
+          },
+          {
+            "index": 3,
+            "value": 24,
+            "gcd": 1,
+            "image": 16
+          }
+        ],
+        "sorted_indices": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "collision": {
+          "indices": [
+            1,
+            2
+          ],
+          "image": 1,
+          "numerator": 6,
+          "denominator": 6,
+          "denominator_inverse": 6,
+          "ratio": 1
+        },
+        "readout": {
+          "mode": "halving_only",
+          "odd_part": 1,
+          "twos": 1,
+          "initial": 1,
+          "squarings": 0
+        },
+        "status": "miss",
+        "reason": "odd_part_identity"
+      }
+    },
+    {
+      "seed": 0,
+      "result": {
+        "N": 77,
+        "E": 10,
+        "m": 4,
+        "seed": 0,
+        "sampling": "seeded_control",
+        "plan": {
+          "modulus_bits": 7,
+          "exponent_bits": 4,
+          "samples": 4,
+          "power_exponent_bit_bound": 24,
+          "halving_squaring_bound": 4,
+          "sort_comparison_bound": 8,
+          "sort_move_bound": 8,
+          "storage_bit_bound": 896
+        },
+        "work": {
+          "uniform_range_draws": 4,
+          "supplied_draws_read": 0,
+          "gcd_calls": 5,
+          "modular_power_calls": 6,
+          "modular_power_exponent_bits": 23,
+          "modular_inversions": 1,
+          "ratio_multiplications": 1,
+          "sort_comparisons": 5,
+          "sort_moves": 8,
+          "image_scan_comparisons": 3,
+          "halving_squarings": 1,
+          "factor_division_checks": 1
+        },
+        "samples": [
+          {
+            "index": 0,
+            "value": 50,
+            "gcd": 1,
+            "image": 1
+          },
+          {
+            "index": 1,
+            "value": 54,
+            "gcd": 1,
+            "image": 23
+          },
+          {
+            "index": 2,
+            "value": 6,
+            "gcd": 1,
+            "image": 1
+          },
+          {
+            "index": 3,
+            "value": 34,
+            "gcd": 1,
+            "image": 1
+          }
+        ],
+        "sorted_indices": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "collision": {
+          "indices": [
+            0,
+            2
+          ],
+          "image": 1,
+          "numerator": 50,
+          "denominator": 6,
+          "denominator_inverse": 13,
+          "ratio": 34
+        },
+        "readout": {
+          "mode": "halving_only",
+          "odd_part": 5,
+          "twos": 1,
+          "initial": 34,
+          "squarings": 1,
+          "previous": 34,
+          "terminal": 1,
+          "gcd": 11
+        },
+        "status": "factor",
+        "factor": 11,
+        "reason": "kernel_halving"
+      }
+    },
+    {
+      "seed": 1,
+      "result": {
+        "N": 77,
+        "E": 10,
+        "m": 4,
+        "seed": 1,
+        "sampling": "seeded_control",
+        "plan": {
+          "modulus_bits": 7,
+          "exponent_bits": 4,
+          "samples": 4,
+          "power_exponent_bit_bound": 24,
+          "halving_squaring_bound": 4,
+          "sort_comparison_bound": 8,
+          "sort_move_bound": 8,
+          "storage_bit_bound": 896
+        },
+        "work": {
+          "uniform_range_draws": 4,
+          "supplied_draws_read": 0,
+          "gcd_calls": 4,
+          "modular_power_calls": 3,
+          "modular_power_exponent_bits": 12,
+          "modular_inversions": 0,
+          "ratio_multiplications": 0,
+          "sort_comparisons": 0,
+          "sort_moves": 0,
+          "image_scan_comparisons": 0,
+          "halving_squarings": 0,
+          "factor_division_checks": 1
+        },
+        "samples": [
+          {
+            "index": 0,
+            "value": 18,
+            "gcd": 1,
+            "image": 67
+          },
+          {
+            "index": 1,
+            "value": 73,
+            "gcd": 1,
+            "image": 67
+          },
+          {
+            "index": 2,
+            "value": 9,
+            "gcd": 1,
+            "image": 23
+          },
+          {
+            "index": 3,
+            "value": 33,
+            "gcd": 11
+          }
+        ],
+        "status": "factor",
+        "factor": 11,
+        "reason": "raw_nonunit",
+        "sample": 3
+      }
+    },
+    {
+      "seed": 2,
+      "result": {
+        "N": 77,
+        "E": 10,
+        "m": 4,
+        "seed": 2,
+        "sampling": "seeded_control",
+        "plan": {
+          "modulus_bits": 7,
+          "exponent_bits": 4,
+          "samples": 4,
+          "power_exponent_bit_bound": 24,
+          "halving_squaring_bound": 4,
+          "sort_comparison_bound": 8,
+          "sort_move_bound": 8,
+          "storage_bit_bound": 896
+        },
+        "work": {
+          "uniform_range_draws": 3,
+          "supplied_draws_read": 0,
+          "gcd_calls": 3,
+          "modular_power_calls": 2,
+          "modular_power_exponent_bits": 8,
+          "modular_inversions": 0,
+          "ratio_multiplications": 0,
+          "sort_comparisons": 0,
+          "sort_moves": 0,
+          "image_scan_comparisons": 0,
+          "halving_squarings": 0,
+          "factor_division_checks": 1
+        },
+        "samples": [
+          {
+            "index": 0,
+            "value": 8,
+            "gcd": 1,
+            "image": 1
+          },
+          {
+            "index": 1,
+            "value": 12,
+            "gcd": 1,
+            "image": 23
+          },
+          {
+            "index": 2,
+            "value": 11,
+            "gcd": 11
+          }
+        ],
+        "status": "factor",
+        "factor": 11,
+        "reason": "raw_nonunit",
+        "sample": 2
+      }
+    },
+    {
+      "seed": 0,
+      "result": {
+        "N": 65,
+        "E": 12,
+        "m": 3,
+        "seed": 0,
+        "sampling": "seeded_control",
+        "plan": {
+          "modulus_bits": 7,
+          "exponent_bits": 4,
+          "samples": 3,
+          "power_exponent_bit_bound": 20,
+          "halving_squaring_bound": 4,
+          "sort_comparison_bound": 6,
+          "sort_move_bound": 6,
+          "storage_bit_bound": 728
+        },
+        "work": {
+          "uniform_range_draws": 1,
+          "supplied_draws_read": 0,
+          "gcd_calls": 1,
+          "modular_power_calls": 0,
+          "modular_power_exponent_bits": 0,
+          "modular_inversions": 0,
+          "ratio_multiplications": 0,
+          "sort_comparisons": 0,
+          "sort_moves": 0,
+          "image_scan_comparisons": 0,
+          "halving_squarings": 0,
+          "factor_division_checks": 1
+        },
+        "samples": [
+          {
+            "index": 0,
+            "value": 50,
+            "gcd": 5
+          }
+        ],
+        "status": "factor",
+        "factor": 5,
+        "reason": "raw_nonunit",
+        "sample": 0
+      }
+    },
+    {
+      "seed": 1,
+      "result": {
+        "N": 65,
+        "E": 12,
+        "m": 3,
+        "seed": 1,
+        "sampling": "seeded_control",
+        "plan": {
+          "modulus_bits": 7,
+          "exponent_bits": 4,
+          "samples": 3,
+          "power_exponent_bit_bound": 20,
+          "halving_squaring_bound": 4,
+          "sort_comparison_bound": 6,
+          "sort_move_bound": 6,
+          "storage_bit_bound": 728
+        },
+        "work": {
+          "uniform_range_draws": 3,
+          "supplied_draws_read": 0,
+          "gcd_calls": 4,
+          "modular_power_calls": 5,
+          "modular_power_exponent_bits": 18,
+          "modular_inversions": 1,
+          "ratio_multiplications": 1,
+          "sort_comparisons": 3,
+          "sort_moves": 6,
+          "image_scan_comparisons": 2,
+          "halving_squarings": 2,
+          "factor_division_checks": 0
+        },
+        "samples": [
+          {
+            "index": 0,
+            "value": 18,
+            "gcd": 1,
+            "image": 1
+          },
+          {
+            "index": 1,
+            "value": 9,
+            "gcd": 1,
+            "image": 1
+          },
+          {
+            "index": 2,
+            "value": 33,
+            "gcd": 1,
+            "image": 1
+          }
+        ],
+        "sorted_indices": [
+          0,
+          1,
+          2
+        ],
+        "collision": {
+          "indices": [
+            0,
+            1
+          ],
+          "image": 1,
+          "numerator": 18,
+          "denominator": 9,
+          "denominator_inverse": 29,
+          "ratio": 2
+        },
+        "readout": {
+          "mode": "halving_only",
+          "odd_part": 3,
+          "twos": 2,
+          "initial": 8,
+          "squarings": 2,
+          "previous": 64,
+          "terminal": 1,
+          "gcd": 1
+        },
+        "status": "miss",
+        "reason": "halving_miss"
+      }
+    },
+    {
+      "seed": 2,
+      "result": {
+        "N": 65,
+        "E": 12,
+        "m": 3,
+        "seed": 2,
+        "sampling": "seeded_control",
+        "plan": {
+          "modulus_bits": 7,
+          "exponent_bits": 4,
+          "samples": 3,
+          "power_exponent_bit_bound": 20,
+          "halving_squaring_bound": 4,
+          "sort_comparison_bound": 6,
+          "sort_move_bound": 6,
+          "storage_bit_bound": 728
+        },
+        "work": {
+          "uniform_range_draws": 3,
+          "supplied_draws_read": 0,
+          "gcd_calls": 4,
+          "modular_power_calls": 5,
+          "modular_power_exponent_bits": 18,
+          "modular_inversions": 1,
+          "ratio_multiplications": 1,
+          "sort_comparisons": 3,
+          "sort_moves": 6,
+          "image_scan_comparisons": 2,
+          "halving_squarings": 2,
+          "factor_division_checks": 1
+        },
+        "samples": [
+          {
+            "index": 0,
+            "value": 8,
+            "gcd": 1,
+            "image": 1
+          },
+          {
+            "index": 1,
+            "value": 12,
+            "gcd": 1,
+            "image": 1
+          },
+          {
+            "index": 2,
+            "value": 11,
+            "gcd": 1,
+            "image": 1
+          }
+        ],
+        "sorted_indices": [
+          0,
+          1,
+          2
+        ],
+        "collision": {
+          "indices": [
+            0,
+            1
+          ],
+          "image": 1,
+          "numerator": 8,
+          "denominator": 12,
+          "denominator_inverse": 38,
+          "ratio": 44
+        },
+        "readout": {
+          "mode": "halving_only",
+          "odd_part": 3,
+          "twos": 2,
+          "initial": 34,
+          "squarings": 2,
+          "previous": 51,
+          "terminal": 1,
+          "gcd": 5
+        },
+        "status": "factor",
+        "factor": 5,
+        "reason": "kernel_halving"
+      }
+    }
+  ],
+  "scripted_controls": [
+    {
+      "name": "same_unit_retained",
+      "draws": [
+        2,
+        2
+      ],
+      "result": {
+        "N": 15,
+        "E": 2,
+        "m": 2,
+        "seed": null,
+        "sampling": "scripted",
+        "plan": {
+          "modulus_bits": 4,
+          "exponent_bits": 2,
+          "samples": 2,
+          "power_exponent_bit_bound": 8,
+          "halving_squaring_bound": 2,
+          "sort_comparison_bound": 2,
+          "sort_move_bound": 2,
+          "storage_bit_bound": 384
+        },
+        "work": {
+          "uniform_range_draws": 0,
+          "supplied_draws_read": 2,
+          "gcd_calls": 2,
+          "modular_power_calls": 4,
+          "modular_power_exponent_bits": 7,
+          "modular_inversions": 1,
+          "ratio_multiplications": 1,
+          "sort_comparisons": 1,
+          "sort_moves": 2,
+          "image_scan_comparisons": 1,
+          "halving_squarings": 0,
+          "factor_division_checks": 0
+        },
+        "samples": [
+          {
+            "index": 0,
+            "value": 2,
+            "gcd": 1,
+            "image": 4
+          },
+          {
+            "index": 1,
+            "value": 2,
+            "gcd": 1,
+            "image": 4
+          }
+        ],
+        "sorted_indices": [
+          0,
+          1
+        ],
+        "collision": {
+          "indices": [
+            0,
+            1
+          ],
+          "image": 4,
+          "numerator": 2,
+          "denominator": 2,
+          "denominator_inverse": 8,
+          "ratio": 1
+        },
+        "readout": {
+          "mode": "halving_only",
+          "odd_part": 1,
+          "twos": 1,
+          "initial": 1,
+          "squarings": 0
+        },
+        "status": "miss",
+        "reason": "odd_part_identity"
+      }
+    },
+    {
+      "name": "kernel_factor",
+      "draws": [
+        2,
+        7
+      ],
+      "result": {
+        "N": 15,
+        "E": 2,
+        "m": 2,
+        "seed": null,
+        "sampling": "scripted",
+        "plan": {
+          "modulus_bits": 4,
+          "exponent_bits": 2,
+          "samples": 2,
+          "power_exponent_bit_bound": 8,
+          "halving_squaring_bound": 2,
+          "sort_comparison_bound": 2,
+          "sort_move_bound": 2,
+          "storage_bit_bound": 384
+        },
+        "work": {
+          "uniform_range_draws": 0,
+          "supplied_draws_read": 2,
+          "gcd_calls": 3,
+          "modular_power_calls": 4,
+          "modular_power_exponent_bits": 7,
+          "modular_inversions": 1,
+          "ratio_multiplications": 1,
+          "sort_comparisons": 1,
+          "sort_moves": 2,
+          "image_scan_comparisons": 1,
+          "halving_squarings": 1,
+          "factor_division_checks": 1
+        },
+        "samples": [
+          {
+            "index": 0,
+            "value": 2,
+            "gcd": 1,
+            "image": 4
+          },
+          {
+            "index": 1,
+            "value": 7,
+            "gcd": 1,
+            "image": 4
+          }
+        ],
+        "sorted_indices": [
+          0,
+          1
+        ],
+        "collision": {
+          "indices": [
+            0,
+            1
+          ],
+          "image": 4,
+          "numerator": 2,
+          "denominator": 7,
+          "denominator_inverse": 13,
+          "ratio": 11
+        },
+        "readout": {
+          "mode": "halving_only",
+          "odd_part": 1,
+          "twos": 1,
+          "initial": 11,
+          "squarings": 1,
+          "previous": 11,
+          "terminal": 1,
+          "gcd": 5
+        },
+        "status": "factor",
+        "factor": 5,
+        "reason": "kernel_halving"
+      }
+    },
+    {
+      "name": "kernel_halving_miss",
+      "draws": [
+        2,
+        13
+      ],
+      "result": {
+        "N": 15,
+        "E": 2,
+        "m": 2,
+        "seed": null,
+        "sampling": "scripted",
+        "plan": {
+          "modulus_bits": 4,
+          "exponent_bits": 2,
+          "samples": 2,
+          "power_exponent_bit_bound": 8,
+          "halving_squaring_bound": 2,
+          "sort_comparison_bound": 2,
+          "sort_move_bound": 2,
+          "storage_bit_bound": 384
+        },
+        "work": {
+          "uniform_range_draws": 0,
+          "supplied_draws_read": 2,
+          "gcd_calls": 3,
+          "modular_power_calls": 4,
+          "modular_power_exponent_bits": 7,
+          "modular_inversions": 1,
+          "ratio_multiplications": 1,
+          "sort_comparisons": 1,
+          "sort_moves": 2,
+          "image_scan_comparisons": 1,
+          "halving_squarings": 1,
+          "factor_division_checks": 0
+        },
+        "samples": [
+          {
+            "index": 0,
+            "value": 2,
+            "gcd": 1,
+            "image": 4
+          },
+          {
+            "index": 1,
+            "value": 13,
+            "gcd": 1,
+            "image": 4
+          }
+        ],
+        "sorted_indices": [
+          0,
+          1
+        ],
+        "collision": {
+          "indices": [
+            0,
+            1
+          ],
+          "image": 4,
+          "numerator": 2,
+          "denominator": 13,
+          "denominator_inverse": 7,
+          "ratio": 14
+        },
+        "readout": {
+          "mode": "halving_only",
+          "odd_part": 1,
+          "twos": 1,
+          "initial": 14,
+          "squarings": 1,
+          "previous": 14,
+          "terminal": 1,
+          "gcd": 1
+        },
+        "status": "miss",
+        "reason": "halving_miss"
+      }
+    },
+    {
+      "name": "no_collision",
+      "draws": [
+        1,
+        2,
+        3
+      ],
+      "result": {
+        "N": 35,
+        "E": 2,
+        "m": 3,
+        "seed": null,
+        "sampling": "scripted",
+        "plan": {
+          "modulus_bits": 6,
+          "exponent_bits": 2,
+          "samples": 3,
+          "power_exponent_bit_bound": 10,
+          "halving_squaring_bound": 2,
+          "sort_comparison_bound": 6,
+          "sort_move_bound": 6,
+          "storage_bit_bound": 560
+        },
+        "work": {
+          "uniform_range_draws": 0,
+          "supplied_draws_read": 3,
+          "gcd_calls": 3,
+          "modular_power_calls": 3,
+          "modular_power_exponent_bits": 6,
+          "modular_inversions": 0,
+          "ratio_multiplications": 0,
+          "sort_comparisons": 3,
+          "sort_moves": 6,
+          "image_scan_comparisons": 2,
+          "halving_squarings": 0,
+          "factor_division_checks": 0
+        },
+        "samples": [
+          {
+            "index": 0,
+            "value": 1,
+            "gcd": 1,
+            "image": 1
+          },
+          {
+            "index": 1,
+            "value": 2,
+            "gcd": 1,
+            "image": 4
+          },
+          {
+            "index": 2,
+            "value": 3,
+            "gcd": 1,
+            "image": 9
+          }
+        ],
+        "sorted_indices": [
+          0,
+          1,
+          2
+        ],
+        "status": "miss",
+        "reason": "no_image_collision"
+      }
+    },
+    {
+      "name": "raw_factor",
+      "draws": [
+        2,
+        5,
+        3
+      ],
+      "result": {
+        "N": 35,
+        "E": 2,
+        "m": 3,
+        "seed": null,
+        "sampling": "scripted",
+        "plan": {
+          "modulus_bits": 6,
+          "exponent_bits": 2,
+          "samples": 3,
+          "power_exponent_bit_bound": 10,
+          "halving_squaring_bound": 2,
+          "sort_comparison_bound": 6,
+          "sort_move_bound": 6,
+          "storage_bit_bound": 560
+        },
+        "work": {
+          "uniform_range_draws": 0,
+          "supplied_draws_read": 2,
+          "gcd_calls": 2,
+          "modular_power_calls": 1,
+          "modular_power_exponent_bits": 2,
+          "modular_inversions": 0,
+          "ratio_multiplications": 0,
+          "sort_comparisons": 0,
+          "sort_moves": 0,
+          "image_scan_comparisons": 0,
+          "halving_squarings": 0,
+          "factor_division_checks": 1
+        },
+        "samples": [
+          {
+            "index": 0,
+            "value": 2,
+            "gcd": 1,
+            "image": 4
+          },
+          {
+            "index": 1,
+            "value": 5,
+            "gcd": 5
+          }
+        ],
+        "status": "factor",
+        "factor": 5,
+        "reason": "raw_nonunit",
+        "sample": 1
+      }
+    },
+    {
+      "name": "odd_kernel_gain_deliberately_not_used",
+      "draws": [
+        1,
+        36
+      ],
+      "result": {
+        "N": 77,
+        "E": 10,
+        "m": 2,
+        "seed": null,
+        "sampling": "scripted",
+        "plan": {
+          "modulus_bits": 7,
+          "exponent_bits": 4,
+          "samples": 2,
+          "power_exponent_bit_bound": 16,
+          "halving_squaring_bound": 4,
+          "sort_comparison_bound": 2,
+          "sort_move_bound": 2,
+          "storage_bit_bound": 624
+        },
+        "work": {
+          "uniform_range_draws": 0,
+          "supplied_draws_read": 2,
+          "gcd_calls": 2,
+          "modular_power_calls": 4,
+          "modular_power_exponent_bits": 15,
+          "modular_inversions": 1,
+          "ratio_multiplications": 1,
+          "sort_comparisons": 1,
+          "sort_moves": 2,
+          "image_scan_comparisons": 1,
+          "halving_squarings": 0,
+          "factor_division_checks": 0
+        },
+        "samples": [
+          {
+            "index": 0,
+            "value": 1,
+            "gcd": 1,
+            "image": 1
+          },
+          {
+            "index": 1,
+            "value": 36,
+            "gcd": 1,
+            "image": 1
+          }
+        ],
+        "sorted_indices": [
+          0,
+          1
+        ],
+        "collision": {
+          "indices": [
+            0,
+            1
+          ],
+          "image": 1,
+          "numerator": 1,
+          "denominator": 36,
+          "denominator_inverse": 15,
+          "ratio": 15
+        },
+        "readout": {
+          "mode": "halving_only",
+          "odd_part": 5,
+          "twos": 1,
+          "initial": 1,
+          "squarings": 0
+        },
+        "status": "miss",
+        "reason": "odd_part_identity"
+      }
+    }
+  ],
+  "exact_raw_laws": [
+    {
+      "law": {
+        "p": 3,
+        "q": 5,
+        "N": 15,
+        "E": 2,
+        "m": 2,
+        "group_size": 8,
+        "image_size": 2,
+        "kernel_size": 4,
+        "local_kernel_sizes": [
+          2,
+          2
+        ],
+        "local_kernel_two_depths": [
+          1,
+          1
+        ],
+        "kernel": [
+          1,
+          4,
+          11,
+          14
+        ],
+        "kernel_halving_successes": 2,
+        "gamma": [
+          1,
+          2
+        ],
+        "collision_probability": [
+          1,
+          2
+        ],
+        "factor_probability": [
+          1,
+          4
+        ],
+        "raw_factor_probability": [
+          37,
+          49
+        ],
+        "enumerated_tuples": 64,
+        "collision_tuples": 32,
+        "factor_tuples": 16,
+        "conditioned_image_tuples": 2,
+        "equal_count_per_ratio_per_image_tuple": 4
+      },
+      "raw_tuples": 196,
+      "factors": 148
+    },
+    {
+      "law": {
+        "p": 3,
+        "q": 7,
+        "N": 21,
+        "E": 2,
+        "m": 2,
+        "group_size": 12,
+        "image_size": 3,
+        "kernel_size": 4,
+        "local_kernel_sizes": [
+          2,
+          2
+        ],
+        "local_kernel_two_depths": [
+          1,
+          1
+        ],
+        "kernel": [
+          1,
+          8,
+          13,
+          20
+        ],
+        "kernel_halving_successes": 2,
+        "gamma": [
+          1,
+          2
+        ],
+        "collision_probability": [
+          1,
+          3
+        ],
+        "factor_probability": [
+          1,
+          6
+        ],
+        "raw_factor_probability": [
+          7,
+          10
+        ],
+        "enumerated_tuples": 144,
+        "collision_tuples": 48,
+        "factor_tuples": 24,
+        "conditioned_image_tuples": 3,
+        "equal_count_per_ratio_per_image_tuple": 4
+      },
+      "raw_tuples": 400,
+      "factors": 280
+    }
+  ],
+  "forbidden_selector_control": {
+    "group": "C2",
+    "samples": 3,
+    "selector": "first equal original values",
+    "ratio_counts": {
+      "0": 8
+    }
+  },
+  "resource_records": [
+    {
+      "cap": {
+        "max_samples": 1
+      },
+      "result": {
+        "N": 77,
+        "E": 10,
+        "m": 4,
+        "seed": 0,
+        "sampling": "seeded_control",
+        "plan": {
+          "modulus_bits": 7,
+          "exponent_bits": 4,
+          "samples": 4,
+          "power_exponent_bit_bound": 24,
+          "halving_squaring_bound": 4,
+          "sort_comparison_bound": 8,
+          "sort_move_bound": 8,
+          "storage_bit_bound": 896
+        },
+        "work": {
+          "uniform_range_draws": 0,
+          "supplied_draws_read": 0,
+          "gcd_calls": 0,
+          "modular_power_calls": 0,
+          "modular_power_exponent_bits": 0,
+          "modular_inversions": 0,
+          "ratio_multiplications": 0,
+          "sort_comparisons": 0,
+          "sort_moves": 0,
+          "image_scan_comparisons": 0,
+          "halving_squarings": 0,
+          "factor_division_checks": 0
+        },
+        "samples": [],
+        "status": "resource_limit",
+        "reason": "samples"
+      }
+    },
+    {
+      "cap": {
+        "max_modulus_bits": 3
+      },
+      "result": {
+        "N": 77,
+        "E": 10,
+        "m": 4,
+        "seed": 0,
+        "sampling": "seeded_control",
+        "plan": {
+          "modulus_bits": 7,
+          "exponent_bits": 4,
+          "samples": 4,
+          "power_exponent_bit_bound": 24,
+          "halving_squaring_bound": 4,
+          "sort_comparison_bound": 8,
+          "sort_move_bound": 8,
+          "storage_bit_bound": 896
+        },
+        "work": {
+          "uniform_range_draws": 0,
+          "supplied_draws_read": 0,
+          "gcd_calls": 0,
+          "modular_power_calls": 0,
+          "modular_power_exponent_bits": 0,
+          "modular_inversions": 0,
+          "ratio_multiplications": 0,
+          "sort_comparisons": 0,
+          "sort_moves": 0,
+          "image_scan_comparisons": 0,
+          "halving_squarings": 0,
+          "factor_division_checks": 0
+        },
+        "samples": [],
+        "status": "resource_limit",
+        "reason": "modulus_bits"
+      }
+    },
+    {
+      "cap": {
+        "max_exponent_bits": 1
+      },
+      "result": {
+        "N": 77,
+        "E": 10,
+        "m": 4,
+        "seed": 0,
+        "sampling": "seeded_control",
+        "plan": {
+          "modulus_bits": 7,
+          "exponent_bits": 4,
+          "samples": 4,
+          "power_exponent_bit_bound": 24,
+          "halving_squaring_bound": 4,
+          "sort_comparison_bound": 8,
+          "sort_move_bound": 8,
+          "storage_bit_bound": 896
+        },
+        "work": {
+          "uniform_range_draws": 0,
+          "supplied_draws_read": 0,
+          "gcd_calls": 0,
+          "modular_power_calls": 0,
+          "modular_power_exponent_bits": 0,
+          "modular_inversions": 0,
+          "ratio_multiplications": 0,
+          "sort_comparisons": 0,
+          "sort_moves": 0,
+          "image_scan_comparisons": 0,
+          "halving_squarings": 0,
+          "factor_division_checks": 0
+        },
+        "samples": [],
+        "status": "resource_limit",
+        "reason": "exponent_bits"
+      }
+    },
+    {
+      "cap": {
+        "max_power_bit_work": 1
+      },
+      "result": {
+        "N": 77,
+        "E": 10,
+        "m": 4,
+        "seed": 0,
+        "sampling": "seeded_control",
+        "plan": {
+          "modulus_bits": 7,
+          "exponent_bits": 4,
+          "samples": 4,
+          "power_exponent_bit_bound": 24,
+          "halving_squaring_bound": 4,
+          "sort_comparison_bound": 8,
+          "sort_move_bound": 8,
+          "storage_bit_bound": 896
+        },
+        "work": {
+          "uniform_range_draws": 0,
+          "supplied_draws_read": 0,
+          "gcd_calls": 0,
+          "modular_power_calls": 0,
+          "modular_power_exponent_bits": 0,
+          "modular_inversions": 0,
+          "ratio_multiplications": 0,
+          "sort_comparisons": 0,
+          "sort_moves": 0,
+          "image_scan_comparisons": 0,
+          "halving_squarings": 0,
+          "factor_division_checks": 0
+        },
+        "samples": [],
+        "status": "resource_limit",
+        "reason": "power_bit_work"
+      }
+    },
+    {
+      "cap": {
+        "max_storage_bits": 1
+      },
+      "result": {
+        "N": 77,
+        "E": 10,
+        "m": 4,
+        "seed": 0,
+        "sampling": "seeded_control",
+        "plan": {
+          "modulus_bits": 7,
+          "exponent_bits": 4,
+          "samples": 4,
+          "power_exponent_bit_bound": 24,
+          "halving_squaring_bound": 4,
+          "sort_comparison_bound": 8,
+          "sort_move_bound": 8,
+          "storage_bit_bound": 896
+        },
+        "work": {
+          "uniform_range_draws": 0,
+          "supplied_draws_read": 0,
+          "gcd_calls": 0,
+          "modular_power_calls": 0,
+          "modular_power_exponent_bits": 0,
+          "modular_inversions": 0,
+          "ratio_multiplications": 0,
+          "sort_comparisons": 0,
+          "sort_moves": 0,
+          "image_scan_comparisons": 0,
+          "halving_squarings": 0,
+          "factor_division_checks": 0
+        },
+        "samples": [],
+        "status": "resource_limit",
+        "reason": "storage_bits"
+      }
+    }
+  ],
+  "sample_size_controls": [
+    {
+      "image_upper_bound": 1,
+      "samples": 3,
+      "collision_numerator": 6
+    },
+    {
+      "image_upper_bound": 2,
+      "samples": 3,
+      "collision_numerator": 6
+    },
+    {
+      "image_upper_bound": 3,
+      "samples": 4,
+      "collision_numerator": 12
+    },
+    {
+      "image_upper_bound": 10,
+      "samples": 6,
+      "collision_numerator": 30
+    },
+    {
+      "image_upper_bound": 100,
+      "samples": 16,
+      "collision_numerator": 240
+    },
+    {
+      "image_upper_bound": 1000000,
+      "samples": 1416,
+      "collision_numerator": 2003640
+    }
+  ],
+  "scope": "Exact bounded laws and retained seeds; no general small-image promise proved."
+}

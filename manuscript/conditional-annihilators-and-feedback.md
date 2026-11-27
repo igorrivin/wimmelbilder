@@ -332,3 +332,46 @@ $$
 Adding the analogous $q$-hit bound gives at most $22/\sqrt{p-1}+8/(p-1)$. The raw nonunit mass is at most $2/(p-1)$, giving the displayed bound. Finally $N<2p^2$ and $p-1\ge p/2$ give its expression in $n$.
 
 The [full counting argument](../notes/adaptive-power-selection.md) retains the source-dependent CRT carry and both scalar probes. No independence between $u$ and $A$ is assumed. The result concerns this specified rule: polynomial work per attempt and an exponentially large implicit parameter catalog do not, by themselves, imply inverse-polynomial acquisition. The counting proof is ordinary mathematics; its trace identities are Lean-checked.
+
+## 12. Image-only selection preserves a precise kernel law
+
+### Proposition 10: conditional uniformity after collision selection
+
+Let $\phi:G\to H$ be a homomorphism of finite groups with kernel $J$ and image size $K$. Draw $X_1,\ldots,X_m$ independently and uniformly in $G$. A selector depending only on the image tuple $Y=(\phi(X_1),\ldots,\phi(X_m))$ chooses distinct indices $i,j$ with $Y_i=Y_j$, whenever a collision exists. Then $X_iX_j^{-1}$ is uniform in $J$, conditional on every such image tuple. Independent selector coins may also be used.
+
+**Proof.** Conditional on $Y$, the lifts remain independent and uniform in their specified fibers. For each fixed $h\in J$, the pairs with ratio $h$ are exactly $(hz,z)$ as $z$ ranges through the common fiber. There are $|J|$ such pairs out of $|J|^2$. Other coordinates cancel from this ratio of counts, and independent selector coins can first be conditioned on and then averaged out.
+
+`CollisionFiber` checks the underlying equivalence and the exact ratio-fiber cardinality. The iid conditional interpretation is an ordinary finite counting proof. Original samples that happen to be equal must be retained: their ratio is the identity, one of the kernel elements. Selection based on the original lifts, a homomorphism chosen from those same lifts, or a table of correlated powers requires a separate argument.
+
+Apply this proposition to $G=(\mathbb Z/N\mathbb Z)^\times$ and $\phi(x)=x^E$, with a positive even public exponent $E$ fixed before the fresh samples. Write
+
+$$
+g_p=\gcd(E,p-1)=2^\alpha o_p,\qquad
+g_q=\gcd(E,q-1)=2^\beta o_q,
+$$
+
+where $o_p,o_q$ are odd and $\alpha,\beta\ge1$. Then
+
+$$
+|J|=g_pg_q,\qquad K=\frac{(p-1)(q-1)}{g_pg_q},\qquad
+\gamma_E=\frac{4^{\min(\alpha,\beta)}+2}{3\,2^{\alpha+\beta}}\le\tfrac12.
+$$
+
+A selected ratio satisfies $h^E=1$. The halving-only readout fails precisely when its local two-depths agree, so its conditional failure probability is $\gamma_E$. There is no additional preliminary gcd of $h-1$ in this stated protocol.
+
+The images are iid uniform among $K$ possibilities. With $(K)_m$ the falling factorial, interpreted as zero for $m>K$, the exact unit-pool success probability is therefore
+
+$$
+\boxed{\displaystyle
+s_m=(1-\gamma_E)\left(1-\frac{(K)_m}{K^m}\right).}
+$$
+
+If $m(m-1)\ge2K$, then $s_m\ge(1-\gamma_E)(1-e^{-1})>1/4$. A proved public bound $K\le U$ permits $m=\lceil\sqrt{2U}\rceil+1$. For raw uniform draws from $1,\ldots,N-1$, retaining their initial gcds changes the exact law to $1-w^m+w^m s_m$, where $w=(p-1)(q-1)/(N-1)$. This follows by conditioning a virtual complete raw list on all entries being units, even if execution stops early on a factor.
+
+The full-pool algorithm uses $m$ powers and gcds, an image-only merge sort with $O(m\log m)$ comparisons, one inverse, and one verified halving readout. With $\ell=\operatorname{bitlength}E$, a safe expected bit cost is
+
+$$
+O\!\left(m\ell n^2+mn^3+m\log(m)(n+\log m)+\ell n^2+n^3\right).
+$$
+
+Thus polynomial construction of a polynomial-bit $E$ and a proved polynomial bound on $K$ suffices for expected-polynomial work. The [pool derivation](../notes/image-collision-pool.md) specifies the protocol and its costs. The image bound remains an assumption. It is already sufficient for the earlier fixed-exponent local-identity readout: for $H_pH_q=K$, its identity-union mass satisfies $H_p^{-1}+H_q^{-1}-K^{-1}\ge2/\sqrt K-1/K$. The new content is the exact selection and pooling law, not a stronger unconditional factorization conclusion.

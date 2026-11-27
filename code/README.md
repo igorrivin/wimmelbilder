@@ -20,12 +20,15 @@ python code/feedback.py sprint-checks
 python code/power_collision_checks.py
 python code/relation_graph.py check
 python code/trace_power_selector.py check
+python code/image_collision_pool.py check
 python code/fixtures/orders-completion-checks.py
 ```
 
 The order smoke checks and prime-certificate checker use only Python's standard library. Feedback computation uses FLINT. The completion checks enumerate finite cyclic models, including adversarial sample selection and history-dependent accepted-relation batches. Finite checks support diagnosis; the notes state the general proofs separately.
 
 The standard-library [trace selector](trace_power_selector.py) implements a sample-dependent exponent and both scalar gcd exits. Its [saved exact checks](results/trace-selector-checks.json) retain all 51,720 unit sources from two declared models, including every miss, and verify the conditional-fiber counts against direct modular arithmetic. The [probability proof](../notes/adaptive-power-selection.md) is analytical; these small enumerations are not an estimate of its asymptotic success rate.
+
+The standard-library [image collision pool](image_collision_pool.py) chooses one pair using only a complete table of power images. Its [saved checks](results/image-collision-pool-checks.json) verify exact unit and raw-sampling laws, all conditional kernel fibers in the declared small models, fixed seeds, and resource exits. A polynomial image-size bound remains a premise of the [expected-time conclusion](../notes/image-collision-pool.md).
 
 ## Actual 2048- and 4096-bit runs
 

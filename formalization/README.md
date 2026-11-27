@@ -80,6 +80,10 @@ The [graph extractor](../notes/relation-graphs.md) uses a spanning tree and an e
 
 [TracePowerSelector](Wimmelbilder/TracePowerSelector.lean) checks the reciprocal-trace difference factorization and, over a field, the equivalence between trace equality and two scalar power conditions. Nonzero bases and natural-exponent subtraction hypotheses are explicit. The [selector note](../notes/adaptive-power-selection.md) supplies the separate conditional-fiber counting proof, including the exponentially small upper bound for this particular adaptive rule on balanced inputs. The probability bound is not formalized by these algebraic lemmas.
 
+## Collision fibers
+
+[CollisionFiber](Wimmelbilder/CollisionFiber.lean) proves that ordered pairs in a homomorphism fiber are equivalent to one fiber element and one kernel element. For every specified kernel ratio it checks an exact fiber-cardinality equality. The group need not be commutative. The finite iid interpretation, image-only selection theorem, birthday law, and halving probability are ordinary proofs in [the collision-pool note](../notes/image-collision-pool.md).
+
 ## Optional numerical observations
 
 [observations/LargeStreamChecks.lean](observations/LargeStreamChecks.lean) retains two endpoint fixtures from the R114 2048- and 4096-bit experiments. It checks them by executing `fastResidueStream`. It is a separate executable, is not imported by `Wimmelbilder`, and contains no theorem certifying the literal expected endpoints.

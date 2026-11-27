@@ -30,6 +30,7 @@ MODULES = (
     'VariablePowerCycle',
     'RootedRelationGraph',
     'TracePowerSelector',
+    'CollisionFiber',
 )
 
 
