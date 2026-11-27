@@ -16,3 +16,4 @@ import Wimmelbilder.AcceptedBatch
 import Wimmelbilder.PowerPermutationCertificate
 import Wimmelbilder.VariablePowerCycle
 import Wimmelbilder.RootedRelationGraph
+import Wimmelbilder.TracePowerSelector

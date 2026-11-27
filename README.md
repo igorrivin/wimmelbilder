@@ -11,6 +11,7 @@ The current results are **conditional reductions and measured experiments**. The
 - [Explicit conditional polynomial reduction](notes/polynomial-reduction.md)
 - [Matrix power collisions as relation certificates](notes/acquisition-interface.md)
 - [Variable-power graphs and torsion readouts](notes/relation-graphs.md)
+- [A sample-dependent trace selector and its probability bound](notes/adaptive-power-selection.md)
 - [Complexity results to discuss with Blake](notes/complexity-for-blake.md)
 - [Selection-safe relation completion](notes/sprint-relations.md) and [accepted-relation batches](notes/sprint-sources.md)
 - [Working manuscript](manuscript/conditional-annihilators-and-feedback.md)

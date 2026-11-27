@@ -76,6 +76,10 @@ The [acquisition target](../notes/relation-acquisition-target.md) identifies the
 
 The [graph extractor](../notes/relation-graphs.md) uses a spanning tree and an edge scan. Its Python search, bit-cost analysis, and the unresolved probability of acquiring useful edges are not formalized by these algebraic lemmas.
 
+## Adaptive trace selector
+
+[TracePowerSelector](Wimmelbilder/TracePowerSelector.lean) checks the reciprocal-trace difference factorization and, over a field, the equivalence between trace equality and two scalar power conditions. Nonzero bases and natural-exponent subtraction hypotheses are explicit. The [selector note](../notes/adaptive-power-selection.md) supplies the separate conditional-fiber counting proof, including the exponentially small upper bound for this particular adaptive rule on balanced inputs. The probability bound is not formalized by these algebraic lemmas.
+
 ## Optional numerical observations
 
 [observations/LargeStreamChecks.lean](observations/LargeStreamChecks.lean) retains two endpoint fixtures from the R114 2048- and 4096-bit experiments. It checks them by executing `fastResidueStream`. It is a separate executable, is not imported by `Wimmelbilder`, and contains no theorem certifying the literal expected endpoints.

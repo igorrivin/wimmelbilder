@@ -1,12 +1,12 @@
-# Conditional annihilators and controlled coefficient feedback
+# Conditional relation acquisition and probabilistic semiprime factorization
 
-**Working mathematical manuscript.** This draft develops reductions and experiments toward probabilistic semiprime factorization. It does not establish a polynomial-time algorithm. Statements marked **Lean-checked** have corresponding proofs in the repository; other proofs below are ordinary mathematical arguments.
+**Working theoretical manuscript.** This draft proves a conditional expected-polynomial reduction from verified positive relations, together with algebraic certificate constructions and probability bounds for specified acquisition rules. It does not establish an unconditional polynomial-time algorithm. Statements marked **Lean-checked** have corresponding proofs in the repository; other proofs below are ordinary mathematical arguments. Numerical experiments and their outcomes are maintained separately in the working notes and data, outside this manuscript.
 
 ## 1. Parameters and the missing theorem
 
-Let `N = pq`, where `p` and `q` are distinct odd primes, and let `n = bitlength(N)`. We consider public computations using `N` and auxiliary parameters. Known factors of constructed experimental inputs are used only to certify inputs or diagnose outcomes.
+Let `N = pq`, where `p` and `q` are distinct odd primes, and let `n = bitlength(N)`. We consider public computations using `N` and auxiliary parameters, without being given either factor.
 
-Two routes are studied. The first constructs integers whose prime support covers a residual multiplicative order. The second lets coefficients of a polynomial quotient determine the next quotient to acquire. Each route reduces the main question to an explicit quantitative premise: sufficient support coverage, or sufficiently short paths to a separating state.
+The central route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Each construction retains its quantitative acquisition premise.
 
 An algorithm with expected time polynomial in `n` would require both a polynomial cost for an attempt and an inverse-polynomial success probability, or a suitable progress theorem. Efficient arithmetic by itself supplies only the first part.
 
@@ -103,8 +103,6 @@ $$
 
 Hence raw success is at most `nu+(1-nu)eta`. This is an upper bound, since a global identity need not yield a factor. The argument is an ordinary proof here. It does not apply unchanged to `S=S(u)` selected from the same sample.
 
-On the two constructed large inputs, the three measured recipes leave this bound between `2^(-1018)` and `2^(-2040)`. This is a limitation of those input/recipe combinations, not of all structured sources or all probabilistic methods.
-
 ## 5. Coefficient-dependent control
 
 For a unit `c` and a small numerical degree `L`, acquire
@@ -145,23 +143,192 @@ The state can contain both local components and the action can be shared. Thus t
 
 The missing arithmetic theorem is reachability with suitable quantitative bounds. If `B` is polynomial in `n` and `d` is bounded, or if `B` is constant and `d=O(log n)`, then the displayed conditional probability is inverse polynomial. Neither parameter regime is established for arbitrary semiprimes here. A theorem covering only an inverse-polynomial fraction of initial states would also suffice when combined with that fraction and the control bound.
 
-## 6. Experiments and next proof obligations
+## 6. Quantitative proof obligations
 
-The historical full-size order experiment ran twelve complete streams, with six separately represented final-exponent checks. The largest exponent had 4,743,933 bits. Stream times ranged from approximately 0.11 to 14.57 seconds. All twelve streams missed.
-
-The coefficient experiment acquired 42 distinct new quotients at numerical degrees 6, 12, and 24, after sharing identical queries. Sixteen trajectories of three readouts and both additional degree-24 acquisitions missed. At 4096 bits, native quotient-power observations were approximately 0.231 seconds at degree 6, 0.918 seconds at degree 12, and 1.854 seconds for the single degree-24 observation. These are measured costs on one system, not asymptotic evidence for a success rate.
-
-The portable code retains constructed fixtures and historical results, and distinguishes its own replay checks from those historical measurements. In particular, its explicit minor enumeration has the same tested mathematical family but does not inherit historical timings of a different readout implementation.
-
-The two concrete next proof obligations are:
+The preceding constructions leave two quantitative proof obligations:
 
 1. a source-generation theorem giving sufficient residual-support coverage at acceptable probability and bit cost;
 2. a coefficient-control theorem providing short separating paths for enough initial states.
 
-The existing Lean results state exactly how either premise would be used. They leave those premises visible.
+The existing Lean results state how either premise would be used. The relation-acquisition formulation below also permits other constructions: it does not require geometric support or coefficient feedback.
 
-## 7. Focused-sprint extension: sample-selected relations
+## 7. Sample-selected relations
 
 The newer [relation-completion note](../notes/sprint-relations.md) proves a conditional reduction that does not assume a uniform distribution after selecting a relation. If a procedure returns a verified positive relation `u^M=1` on a fraction `tau` of uniform unit samples, multiplying `M` by `(B!)^n` produces a full-group annihilator on probability at least `tau-2n/B`. A fresh readout then supplies the stated factorization probability. The exponent and its construction are fully charged.
 
 An [accepted-relation batch](../notes/sprint-sources.md) reduces the necessary small-prime cutoff at the cost of collecting logarithmically many accepted relations. The scalar relations must still be acquired efficiently with a proved inverse-polynomial probability; the reduction does not construct that acquisition procedure. The deterministic completion and finite-coordinate probability lemmas are now included in Lean. The full reduction, sampling implementation, and total expected bit complexity are not yet a single formalized theorem.
+
+## 8. A conditional expected-polynomial theorem
+
+### Theorem 6: verified relation acquisition suffices
+
+Suppose one uniform public procedure, with polynomial initialization and retained state, receives a fresh uniform unit $u$ modulo $N$ on each attempt. It takes at most $P(n)$ bit operations and returns failure or an integer $M$. Accept only outputs satisfying
+
+$$
+M>0,\qquad \operatorname{bitlength}M\le L,\qquad u^M=1\pmod N.
+$$
+
+Assume that, conditional on every preceding history, verified acceptance has probability at least a supplied rational $\rho>0$. If, for fixed constants $c,k,d$,
+
+$$
+L\le n^c,\qquad P(n)=O(n^k),\qquad \rho\ge n^{-d},
+$$
+
+and the supplied bound has polynomial encoding length, then there is an expected-polynomial-time algorithm returning a checked proper factor of $N$. Neither independence of accepted outputs nor uniformity after acceptance is assumed.
+
+**Proof.** Set
+
+$$
+B=\left\lceil\frac2\rho\right\rceil,\qquad
+t=\lceil\log_2(4n)\rceil,\qquad
+C=(B!)^n.
+$$
+
+Acquire $t$ verified relations and let $R$ be their least common multiple. Write a uniform local unit at $p$ as $g^z$, where $g$ is a generator and $z$ is uniform modulo $p-1$. For a prime $r\mid p-1$, the element's order lacks the full $r$-primary part with probability exactly $1/r$. If it does not lack that part, every accepted annihilator contains it. Consequently
+
+$$
+\Pr\!\left(r^{v_r(p-1)}\nmid M\mid\text{acceptance, old history}\right)
+\le\frac1{\rho r}.
+$$
+
+This inequality also holds for the next accepted output after a random number of failures: weight it by the probability of reaching each possible attempt and sum. Waiting terminates almost surely since the conditional acceptance probability is always at least $\rho$.
+
+For $r>B$ the deficiency bound is at most $1/2$. Repeated conditional bounds give absence from $R$ with probability at most $2^{-t}$. There are fewer than $2n$ prime occurrences across $p-1$ and $q-1$, so a union bound gives
+
+$$
+\Pr\bigl((p-1)\mid RC\ \text{and}\ (q-1)\mid RC\bigr)
+\ge1-2n\,2^{-t}\ge\tfrac12.
+$$
+
+Here $C$ supplies every required prime power whose prime is at most $B$; its exponent $n$ suffices because both local group sizes are less than $2^n$.
+
+On this event $RC$ annihilates the entire unit group. Apply the known-annihilator halving procedure to a **fresh** uniform unit. If $\alpha=v_2(p-1)$ and $\beta=v_2(q-1)$, its two intrinsic depths agree with probability
+
+$$
+\gamma=\frac{4^{\min(\alpha,\beta)}+2}{3\,2^{\alpha+\beta}}\le\tfrac12.
+$$
+
+Different depths yield a proper factor. Thus each block succeeds with conditional probability at least $1/4$, and the expected number of blocks is at most four. Raw nonunit gcds and nonglobal endpoint identities can only add successful exits.
+
+For completeness, let $w$ be the bit length of the supplied rational bound, $b=\lceil\log_2(B+1)\rceil$, and
+
+$$
+H=tL+nBb+2.
+$$
+
+The exponent $RC$ has at most $H$ bits. With schoolbook arithmetic and a conservative cubic bound for Euclid, a uniformly valid expected block cost is
+
+$$
+O\!\left(w^2+\frac t\rho(P(n)+Ln^2+n^3)
++t^4L^3+(nBb)^2+H^2+Hn^2+n^3\right).
+$$
+
+This includes exact uniform sampling, verification of every proposed relation, lcm accumulation, explicit factorial construction, and fresh halving. Summing conditional block costs over the probabilities of reaching each block multiplies the bound by at most four; independence of cost and success is unnecessary. For the supplied choice $\rho=n^{-d}$, a safe explicit polynomial bound is $O(n^\kappa)$, where
+
+$$
+\kappa=\max\{d+k+1,d+c+3,d+4,3c+4,2d+4\}.
+$$
+
+This proves the claim. The [full cost derivation](../notes/polynomial-reduction.md) retains the sharper logarithmic factors.
+
+**Formal scope.** `SmallPrimeCompletion`, `PrimeDeficiencyProbability`, and `AcceptedBatch` check the deterministic completion, cyclic deficiency counts, and finite conditional-survival inequalities. The random-waiting argument, local halving law, and complete expected bit-cost theorem above are ordinary proofs, not a formalized machine analysis.
+
+**Strength of the premise.** Every unit already has a positive relation with at most $n$ bits; `RelationExistence` formalizes the relevant finite-group existence statement. Efficient acquisition is a separate problem. Conversely, a factor algorithm with expected polynomial cost can be truncated at twice a known expectation bound; with probability at least one half it obtains $p,q$ and supplies $(p-1)(q-1)$. Thus the acquisition premise and expected-polynomial factorization are equivalent under the stated randomized reductions on promised semiprimes. The reduction identifies a sufficient constructive target; it does not make that target inexpensive by assumption.
+
+## 9. Matrix power collisions compile to short relations
+
+### Proposition 7: spectral-cycle certificate
+
+Let $T$ be an explicitly represented $r\times r$ matrix over $\mathbb Z/N\mathbb Z$, and let $u$ be a unit. Suppose $a>b\ge1$ and
+
+$$
+\chi_T(u)=0,\qquad \chi_{T^a}(Y)=\chi_{T^b}(Y).
+$$
+
+For squarefree $N$, put
+
+$$
+P=\prod_{j=1}^r(a^j-b^j).
+$$
+
+Then $P>0$, $u^P=1$, and $P\le a^{r^2}$.
+
+**Proof.** At each residue prime, work in an algebraic closure and list the eigenvalues with multiplicity. The equality of characteristic polynomials matches their $a$th and $b$th powers by a permutation. Follow the cycle containing the nonzero eigenvalue $u$. If its length is $j\le r$, successive powering gives $u^{a^j}=u^{b^j}$, so $u^{a^j-b^j}=1$. The corresponding factor divides $P$. Applying this argument at every residue prime proves the relation modulo squarefree $N$. Finally
+
+$$
+0<P\le a^{1+2+\cdots+r}\le a^{r^2}.
+$$
+
+The integer certificate therefore has $O(r^2\log a)$ bits and can be constructed with polynomial work in the explicit dimension and exponent bit lengths. For general $N$, the same argument first gives the relation modulo $\operatorname{rad}(N)$; the elementary prime-power lift gives $u^{NP}=1\pmod N$.
+
+`PowerPermutationCertificate` checks the cycle identities, positive product, divisibility, and size bound. The spectral matching and prime-power lift are ordinary proofs. The [matrix note](../notes/acquisition-interface.md) supplies division-safe characteristic-polynomial computation and the remaining costs.
+
+For fixed $a,b$ and dimension cap $r\le R$, every accepted unit is already in the kernel of $x\mapsto x^{P_{R,a,b}}$. Hence
+
+$$
+\Pr(\text{acceptance}\mid u\text{ uniform unit})
+\le\prod_{\ell\in\{p,q\}}\frac{\gcd(P_{R,a,b},\ell-1)}{\ell-1}.
+$$
+
+Choosing the matrix from the sample does not change this containment. A broader construction must acquire suitable sample-dependent parameters or another kind of certificate. Cayley–Hamilton alone gives a polynomial relation, not a positive power annihilator.
+
+## 10. Relation graphs without cycle enumeration
+
+### Proposition 8: rooted joining and normalization defects — algebra Lean-checked
+
+Let graph vertices $x_i$ be units, with root $x_0=u$. A verified oriented edge $(i,j,a,b)$ asserts $x_i^a=x_j^b$, where $a,b>0$. A spanning tree supplies positive, **unreduced** integers $A_i,B_i$ with $u^{A_i}=x_i^{B_i}$. Every verified edge in the rooted component then gives
+
+$$
+u^{A_i a B_j}=u^{A_j b B_i}.
+$$
+
+If the two exponents differ, their absolute difference is a positive annihilator of $u$. A tree and one edge scan suffice: if every edge satisfies $A_i a B_j=A_j b B_i$, the rational potentials $A_i/B_i$ multiply consistently around every closed walk, so no closed walk has unequal exponent products. An identity vertex also gives $u^{A_i}=1$ directly.
+
+If each label has at most $L$ bits and the graph has $v$ vertices, the extracted relation has at most $(2v-1)L+1$ bits. The `VariablePowerCycle` and `RootedRelationGraph` modules check the propagation, joining, and bit-bound algebra; the spanning-tree completeness and algorithmic costs are ordinary arguments in the [graph note](../notes/relation-graphs.md).
+
+Cancelling a common exponent is invalid in a finite group. Its defect can instead be retained. In the commutative unit group, let $g_i=\gcd(A_i,B_i)$ and
+
+$$
+h_i=u^{A_i/g_i}x_i^{-B_i/g_i}.
+$$
+
+Then $h_i^{g_i}=1$. Direct gcd and halving readouts on $h_i$ are sound, though their distribution requires separate analysis. The integer $g_i$ annihilates this derived element, not necessarily the original source $u$.
+
+If every node is merely $x_i=u^{e_i}$ for known positive integers $e_i$, with $e_0=1$, and every edge follows from the integer identity $e_i a=e_j b$, then all weights are consistent and every normalization defect is one. Useful graph acquisition must therefore supply additional modular information, a genuine identity, or a useful direct factor exit. The number of possible graph cycles alone supplies no probability guarantee.
+
+## 11. An adaptive trace rule with a complete probability bound
+
+### Proposition 9: a bounded-fiber selector remains sparse
+
+Suppose $p<q<2p$ are distinct odd primes. For a fresh uniform unit $u$ modulo $N=pq$, set
+
+$$
+z=u^N,\qquad w=\operatorname{rep}_N(z+z^{-1}),\qquad A=w+2.
+$$
+
+Probe $\gcd(u^{A-1}-1,N)$ and $\gcd(u^{A+1}-1,N)$. A proper gcd gives a factor; gcd $N$ gives a positive relation for the original $u$. Including the initial gcd from a uniform raw sample in $1,\ldots,N-1$, the probability of any useful exit is at most
+
+$$
+\min\left(1,\frac{32}{\sqrt{p-1}}\right)<2^{6-n/4}.
+$$
+
+**Proof.** The identity
+
+$$
+(u^a+u^{-a})-(u^b+u^{-b})
+=u^{-a}(u^{a-b}-1)(u^{a+b}-1)
+$$
+
+links the two scalar probes to the trace of $\operatorname{diag}(u,u^{-1})$. `TracePowerSelector` proves the identity and its field-level zero criterion.
+
+Fix the $p$-component $x$ of order $d\mid p-1$. The corresponding trace is fixed, while the opposite trace is $y^p+y^{-p}$. Since $p\nmid q-1$, powering by $p$ permutes $\mathbb F_q^\times$, and the reciprocal trace has fibers of size at most two. The canonical global trace values have the form $w_p+pj$, $0\le j<q$. Each of the congruences $d\mid w+1$ and $d\mid w+3$ selects at most $\lceil q/d\rceil$ such indices. Hence the conditional $p$-hit probability is at most $4\lceil q/d\rceil/(q-1)$.
+
+Averaging over orders in the cyclic local group uses
+
+$$
+S(h)=\sum_{d\mid h}\frac{\varphi(d)}d\le\tau(h)\le2\sqrt h.
+$$
+
+Adding the analogous $q$-hit bound gives at most $22/\sqrt{p-1}+8/(p-1)$. The raw nonunit mass is at most $2/(p-1)$, giving the displayed bound. Finally $N<2p^2$ and $p-1\ge p/2$ give its expression in $n$.
+
+The [full counting argument](../notes/adaptive-power-selection.md) retains the source-dependent CRT carry and both scalar probes. No independence between $u$ and $A$ is assumed. The result concerns this specified rule: polynomial work per attempt and an exponentially large implicit parameter catalog do not, by themselves, imply inverse-polynomial acquisition. The counting proof is ordinary mathematics; its trace identities are Lean-checked.
