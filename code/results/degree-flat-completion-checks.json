@@ -1,0 +1,132 @@
+{
+  "checks": {
+    "all_passed": true,
+    "caps": [
+      {
+        "cap": "max_variables",
+        "function": "saturated_space",
+        "reason": "dimensions"
+      },
+      {
+        "cap": "max_variables",
+        "function": "complete",
+        "reason": "dimensions"
+      },
+      {
+        "cap": "max_degree",
+        "function": "saturated_space",
+        "reason": "dimensions"
+      },
+      {
+        "cap": "max_degree",
+        "function": "complete",
+        "reason": "dimensions"
+      },
+      {
+        "cap": "max_columns",
+        "function": "saturated_space",
+        "reason": "columns"
+      },
+      {
+        "cap": "max_columns",
+        "function": "complete",
+        "reason": "columns"
+      },
+      {
+        "cap": "max_generated_rows",
+        "function": "saturated_space",
+        "reason": "input_rows"
+      },
+      {
+        "cap": "max_generated_rows",
+        "function": "complete",
+        "reason": "input_rows"
+      },
+      {
+        "cap": "max_term_visits",
+        "function": "saturated_space",
+        "reason": "input_terms"
+      },
+      {
+        "cap": "max_term_visits",
+        "function": "complete",
+        "reason": "input_terms"
+      },
+      {
+        "cap": "max_xors",
+        "function": "saturated_space",
+        "reason": "xors"
+      },
+      {
+        "cap": "max_xors",
+        "function": "complete",
+        "reason": "xors"
+      },
+      {
+        "cap": "max_bit_work",
+        "function": "saturated_space",
+        "reason": "bit_work"
+      },
+      {
+        "cap": "max_bit_work",
+        "function": "complete",
+        "reason": "bit_work"
+      },
+      {
+        "cap": "max_logical_bits",
+        "function": "saturated_space",
+        "reason": "logical_bits"
+      },
+      {
+        "cap": "max_logical_bits",
+        "function": "complete",
+        "reason": "logical_bits"
+      }
+    ],
+    "categories": {
+      "all_v3_cubic_normal_forms": 128,
+      "empty_nonflat_alias": 4,
+      "fixed_higher_degree_sections": 96,
+      "zero_high_monomials": 8
+    },
+    "comparison_digest": "eb9afc361d9ea64885013630d0393b6cbd08e335f0bc4a4de695852ba95177e2",
+    "counts": {
+      "cases": 236,
+      "certified_worklist_rows": 4117,
+      "flat": 234,
+      "nonflat": 2,
+      "nonliteral_units": 73,
+      "nontrivial_repairs": 217
+    },
+    "degree3_full_affine_rank_example": {
+      "old_cap16_rejects": true,
+      "points": 46,
+      "variables": 9
+    },
+    "large_dimension_controls": [
+      {
+        "flat_degree3_candidate_bound": 524801,
+        "high_degree4_columns": 45723987201,
+        "input_bits": 2048,
+        "low_degree3_columns": 178957825,
+        "observed_bits": 1024,
+        "scope": "Exact dimensions only; no matrix allocation or factoring run."
+      },
+      {
+        "flat_degree3_candidate_bound": 2098177,
+        "high_degree4_columns": 732293847553,
+        "input_bits": 4096,
+        "low_degree3_columns": 1431657473,
+        "observed_bits": 2048,
+        "scope": "Exact dimensions only; no matrix allocation or factoring run."
+      }
+    ],
+    "scope": "Bounded algebraic comparisons and local row certificates; not arithmetic completeness."
+  },
+  "dependencies": {
+    "check_quadratic_saturation.py": "e3f89424d6b6e117504b61d6f821d6af8f174127732687ae035d62f394fde7ed",
+    "degree_flat_completion.py": "9dce4b6bfbbca787bc6e224d537aaf8ab5c5cc0e15205f1deea347dc5eb5bb5a"
+  },
+  "schema": "degree-flat-completion-checks-v1",
+  "source_sha256": "d5cc03ec33365604d8294865af17f363b79fac2cfffa3873119b511c7b2b6c84"
+}

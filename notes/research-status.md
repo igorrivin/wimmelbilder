@@ -9,18 +9,26 @@ We are prioritizing a uniform probability-and-bit-cost theorem before practical 
 The [critical-path review](critical-path.md) now identifies the exact missing theorem and reviews the available constructions. The [conditional reduction](polynomial-reduction.md) proves expected polynomial bit work from uniformly frequent verified relations. The [matrix](acquisition-interface.md) and [graph](relation-graphs.md) constructions supply positive certificates; the [adaptive trace analysis](adaptive-power-selection.md) bounds one specified selector. The [image pool](image-collision-pool.md) and [shared-anchor forest](image-collision-forest.md) have exact conditional laws, with their image-size premise retained.
 
 The latest conditional algebraic improvement is
-[flat-quotient completion](flat-quotient-completion.md): a sound flat
-quadratic space containing the original equations now suffices without
-prior saturation. Exact defect repair costs $\widetilde O(V^6)$ after
-input-basis acquisition and gives the least stable space. Its bounded
-prototype passes 4,405 exact comparisons; arithmetic worklists do not yet
-use it. Flatness acquisition is unproved, and logarithmic projected rank
-or a polynomial mean-cost/success ratio remains the weaker primary target.
+[fixed-degree flat completion](degree-flat-completion.md): a sound
+space $R\subseteq F_D$ with $F_D=R+F_{D-1}$ suffices without prior
+saturation. Exact defect repair costs $\widetilde O(V^{3D})$ after
+input-basis acquisition and gives the least stable space, with at most
+$C_{D-1}(V)$ Boolean candidates. The higher-degree helper passes 236 exact
+comparisons, in addition to the earlier quadratic prototype's 4,405.
+Flatness acquisition is unproved; logarithmic projected rank or a
+polynomial mean-cost/success ratio remains the weaker primary target.
 An additional boundary-only alternative is now proved and probed: acquire
 the quadratic preimage on observed factor bits, then use either a small
 affine cover or a flat quotient to obtain checked divisor candidates.
 Boundary flatness can hold at large affine rank; it is incomparable with
 the small-affine-rank condition, not a claim of uniform arithmetic progress.
+
+[Divided Frobenius](valuation-frobenius.md) provides another exact
+inference route: $2^{k+1}\mid q$ iff $2\mid q$ and
+$2^k\mid(q^2-q)/2$. Its pointwise certificates are Lean-checked and
+recover the direct quadratic full-adder constraints. Degree and support
+growth must still be charged; cheap evaluation alone does not establish
+cheap consequence closure or the missing arithmetic acquisition rate.
 
 The current arithmetic counting target now requires **parity alone**.
 The two proper ordered-factor solutions have different first-factor bit

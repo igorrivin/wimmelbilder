@@ -1,0 +1,479 @@
+{
+  "all_passed": true,
+  "declaration_sha256": "8b6791402d028602f00b3438090b33ec9134876036bb3e1bed6960835c1292e4",
+  "diagnostic_preparation": [
+    {
+      "assignment_byte_payload": 45036,
+      "input_bits": 2048,
+      "partial_product_visits": 2097152,
+      "scope": "Two outer diagnostics: certified pair and first factor with bit one flipped; actual carry construction, never compiler input.",
+      "seconds": 0.14048908289987594
+    },
+    {
+      "assignment_byte_payload": 98282,
+      "input_bits": 4096,
+      "partial_product_visits": 8388608,
+      "scope": "Two outer diagnostics: certified pair and first factor with bit one flipped; actual carry construction, never compiler input.",
+      "seconds": 0.5820587089983746
+    }
+  ],
+  "fixture_sha256": "8272fd5ec84c4cfc96b850a6b55d43dad72ee83e095aa6c2ed571fc9abf52af2",
+  "inherited_compiler_sha256": "9968c4e6bdf35723422aa611b28ca6fc5d7eb38f0ba8331b649aac5d3d369a7b",
+  "inherited_result_sha256": "1f60a673b29bd277d751cbc5388c733bd9f829a0d5f257783456cccc0b4a9044",
+  "records": [
+    {
+      "cost_scope": "Actual elapsed times include hash/evaluation work as labeled; logical payload excludes Python allocator overhead and is not measured resident memory.",
+      "diagnostics": [
+        {
+          "expected_divided_parity": 0,
+          "integer_source_value": 2048,
+          "source_residue": 0,
+          "stream_parity": 0
+        },
+        {
+          "expected_divided_parity": 0,
+          "integer_source_value": 2048,
+          "source_residue": 0,
+          "stream_parity": 0
+        }
+      ],
+      "emitted_degree_counts": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 0,
+        "4": 0
+      },
+      "emitted_terms": 3,
+      "maximum_live_emitted_term_variables": 2,
+      "plan": {
+        "N": 19641572457949707961259416691569045003053018905409893944982032627031991934206278830467881556778532303197669485021582593419726196028566281708137858795029032882952773251071914031944172201877960163608384654037349397360393572756991934322260169188883693693201973050784541227077526933110439085671367359729249293427897563913758832915389677285453379337459539136185625723315491577836004240779431083603157200592185561756031509763164080589811651074092806653233809884972826372977758068565816458081841971821660089050415190125009034505261607228602524388549833299560423867053012483904279769168219425688011016391545921468943159344303,
+        "alpha": 1024,
+        "beta": 1024,
+        "caps": {
+          "max_emitted_terms": 3000000,
+          "max_input_bits": 8192,
+          "max_logical_live_bits": 2000000,
+          "max_source_terms": 5000,
+          "max_variables": 131072
+        },
+        "carry_bits": 10,
+        "certified_unique_anf_terms": 3,
+        "coefficient_modulus": 2048,
+        "column": 0,
+        "columns": 2048,
+        "diagonal_terms": 2,
+        "expected_degree_counts": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4": 0
+        },
+        "expected_emitted_terms": 3,
+        "first_partial_index": 0,
+        "input_bits": 2048,
+        "label_bytes": 2,
+        "last_partial_index": 0,
+        "logical_live_bound_bits": 11664,
+        "odd_source_terms": 2,
+        "partial_products": 1,
+        "source_terms": 12,
+        "status": "ready",
+        "uniqueness": "Disjoint column products; degree and variable classes distinguish every diagonal and pair support, before operand pins.",
+        "variables": 22518
+      },
+      "source_acquisition_seconds": 1.9333092495799065e-05,
+      "source_serialized_bytes": 164,
+      "source_sha256": "2d7529ae3cbfafd430e69315b32ffee21d08bd5c91af0190cd860bd58463ac7f",
+      "source_terms_acquired": 12,
+      "status": "completed",
+      "stream_encoding": "For each coefficient-one term: one degree byte, then sorted fixed-width little-endian variable indices. No large term table.",
+      "stream_hash_and_diagnostics_seconds": 2.616702113300562e-05,
+      "stream_hash_bytes": 9,
+      "stream_sha256": "b1bd0a5f3aaf7161b9f76ba986863934216b8b12e45e784e275e31c4baa81462",
+      "total_measurement_seconds": 0.00010225002188235521,
+      "unique_anf_terms": 3,
+      "uniqueness_certified_not_large_deduplicated": true
+    },
+    {
+      "cost_scope": "Actual elapsed times include hash/evaluation work as labeled; logical payload excludes Python allocator overhead and is not measured resident memory.",
+      "diagnostics": [
+        {
+          "expected_divided_parity": 0,
+          "integer_source_value": 2048,
+          "source_residue": 0,
+          "stream_parity": 0
+        },
+        {
+          "expected_divided_parity": 0,
+          "integer_source_value": 2049,
+          "source_residue": 1,
+          "stream_parity": 0
+        }
+      ],
+      "emitted_degree_counts": {
+        "0": 0,
+        "1": 2,
+        "2": 0,
+        "3": 1024,
+        "4": 523776
+      },
+      "emitted_terms": 524802,
+      "maximum_live_emitted_term_variables": 4,
+      "plan": {
+        "N": 19641572457949707961259416691569045003053018905409893944982032627031991934206278830467881556778532303197669485021582593419726196028566281708137858795029032882952773251071914031944172201877960163608384654037349397360393572756991934322260169188883693693201973050784541227077526933110439085671367359729249293427897563913758832915389677285453379337459539136185625723315491577836004240779431083603157200592185561756031509763164080589811651074092806653233809884972826372977758068565816458081841971821660089050415190125009034505261607228602524388549833299560423867053012483904279769168219425688011016391545921468943159344303,
+        "alpha": 1024,
+        "beta": 1024,
+        "caps": {
+          "max_emitted_terms": 3000000,
+          "max_input_bits": 8192,
+          "max_logical_live_bits": 2000000,
+          "max_source_terms": 5000,
+          "max_variables": 131072
+        },
+        "carry_bits": 10,
+        "certified_unique_anf_terms": 524802,
+        "coefficient_modulus": 2048,
+        "column": 1023,
+        "columns": 2048,
+        "diagonal_terms": 2,
+        "expected_degree_counts": {
+          "0": 0,
+          "1": 2,
+          "2": 0,
+          "3": 1024,
+          "4": 523776
+        },
+        "expected_emitted_terms": 524802,
+        "first_partial_index": 0,
+        "input_bits": 2048,
+        "label_bytes": 2,
+        "last_partial_index": 1023,
+        "logical_live_bound_bits": 490848,
+        "odd_source_terms": 1025,
+        "partial_products": 1024,
+        "source_terms": 1044,
+        "status": "ready",
+        "uniqueness": "Disjoint column products; degree and variable classes distinguish every diagonal and pair support, before operand pins.",
+        "variables": 22518
+      },
+      "source_acquisition_seconds": 0.00036816694773733616,
+      "source_serialized_bytes": 15554,
+      "source_sha256": "87a5aeddd7c87e6a5c7fb389be0efba4195b099baf2e616c3ab86bd0edcb79ac",
+      "source_terms_acquired": 1044,
+      "status": "completed",
+      "stream_encoding": "For each coefficient-one term: one degree byte, then sorted fixed-width little-endian variable indices. No large term table.",
+      "stream_hash_and_diagnostics_seconds": 1.2015669170068577,
+      "stream_hash_bytes": 4721158,
+      "stream_sha256": "b81af1e9efcb51c847c379e38b64a045aa5cb47a637aed806a8a751f08a2e425",
+      "total_measurement_seconds": 1.202876333030872,
+      "unique_anf_terms": 524802,
+      "uniqueness_certified_not_large_deduplicated": true
+    },
+    {
+      "cost_scope": "Actual elapsed times include hash/evaluation work as labeled; logical payload excludes Python allocator overhead and is not measured resident memory.",
+      "diagnostics": [
+        {
+          "expected_divided_parity": 0,
+          "integer_source_value": 2048,
+          "source_residue": 0,
+          "stream_parity": 0
+        },
+        {
+          "expected_divided_parity": 0,
+          "integer_source_value": 2048,
+          "source_residue": 0,
+          "stream_parity": 0
+        }
+      ],
+      "emitted_degree_counts": {
+        "0": 1,
+        "1": 2,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      },
+      "emitted_terms": 3,
+      "maximum_live_emitted_term_variables": 1,
+      "plan": {
+        "N": 19641572457949707961259416691569045003053018905409893944982032627031991934206278830467881556778532303197669485021582593419726196028566281708137858795029032882952773251071914031944172201877960163608384654037349397360393572756991934322260169188883693693201973050784541227077526933110439085671367359729249293427897563913758832915389677285453379337459539136185625723315491577836004240779431083603157200592185561756031509763164080589811651074092806653233809884972826372977758068565816458081841971821660089050415190125009034505261607228602524388549833299560423867053012483904279769168219425688011016391545921468943159344303,
+        "alpha": 1024,
+        "beta": 1024,
+        "caps": {
+          "max_emitted_terms": 3000000,
+          "max_input_bits": 8192,
+          "max_logical_live_bits": 2000000,
+          "max_source_terms": 5000,
+          "max_variables": 131072
+        },
+        "carry_bits": 10,
+        "certified_unique_anf_terms": 3,
+        "coefficient_modulus": 2048,
+        "column": 2047,
+        "columns": 2048,
+        "diagonal_terms": 2,
+        "expected_degree_counts": {
+          "0": 1,
+          "1": 2,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "expected_emitted_terms": 3,
+        "first_partial_index": 1024,
+        "input_bits": 2048,
+        "label_bytes": 2,
+        "last_partial_index": 1023,
+        "logical_live_bound_bits": 11228,
+        "odd_source_terms": 2,
+        "partial_products": 0,
+        "source_terms": 11,
+        "status": "ready",
+        "uniqueness": "Disjoint column products; degree and variable classes distinguish every diagonal and pair support, before operand pins.",
+        "variables": 22518
+      },
+      "source_acquisition_seconds": 1.2625008821487427e-05,
+      "source_serialized_bytes": 140,
+      "source_sha256": "b4b0b6b9dd8a38a12c858743e670cebec62b02935b19d4be2727c941a7ced17c",
+      "source_terms_acquired": 11,
+      "status": "completed",
+      "stream_encoding": "For each coefficient-one term: one degree byte, then sorted fixed-width little-endian variable indices. No large term table.",
+      "stream_hash_and_diagnostics_seconds": 1.2040953151881695e-05,
+      "stream_hash_bytes": 7,
+      "stream_sha256": "17be25c78a6dc31fd3df9388d09fd52a092c510c23b57b501d9aee80b960712f",
+      "total_measurement_seconds": 6.308301817625761e-05,
+      "unique_anf_terms": 3,
+      "uniqueness_certified_not_large_deduplicated": true
+    },
+    {
+      "cost_scope": "Actual elapsed times include hash/evaluation work as labeled; logical payload excludes Python allocator overhead and is not measured resident memory.",
+      "diagnostics": [
+        {
+          "expected_divided_parity": 0,
+          "integer_source_value": 4096,
+          "source_residue": 0,
+          "stream_parity": 0
+        },
+        {
+          "expected_divided_parity": 0,
+          "integer_source_value": 4096,
+          "source_residue": 0,
+          "stream_parity": 0
+        }
+      ],
+      "emitted_degree_counts": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 0,
+        "4": 0
+      },
+      "emitted_terms": 3,
+      "maximum_live_emitted_term_variables": 2,
+      "plan": {
+        "N": 644188327078394118515306193698313220579869751275405531261392580586871743023537512601899959035714821855470296100027691572818453359456487975443922219067321984948678039263076558973363175140325709150362217666999335278560732137849052001103959150388594680526359782845104020576228033044419467935888191653961873399352770244280522701795356674973087441125077353241035889395994736261205183839193227075499345882571807749802377100185550559675990438584497834784314231706051339529168867027900962477507014421562530619085236553844144304859747713036322781792230286222120085921952609835064864402444720595632399544794078470537311086190068427122250254848372382772361859962358661089925262440338603462156423045277240274666438944239311158053716479381633041644334810394370771860751799832389932185015731395062033182068951213757050847699389394546009148928180071344309884055949049622655982720424081949763322491130442936235849725950007198454790481109377572100517233253365379866469976978478175497936093979001812560163917849425421446755515474205889944665926694859497470523996914630272396881307465273357963093298117401141346909144179226562397832638752032385540060730129307803971966432682507398637741399075309089827277512635073217364401551326819056759746302987670373,
+        "alpha": 2048,
+        "beta": 2048,
+        "caps": {
+          "max_emitted_terms": 3000000,
+          "max_input_bits": 8192,
+          "max_logical_live_bits": 2000000,
+          "max_source_terms": 5000,
+          "max_variables": 131072
+        },
+        "carry_bits": 11,
+        "certified_unique_anf_terms": 3,
+        "coefficient_modulus": 4096,
+        "column": 0,
+        "columns": 4096,
+        "diagonal_terms": 2,
+        "expected_degree_counts": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4": 0
+        },
+        "expected_emitted_terms": 3,
+        "first_partial_index": 0,
+        "input_bits": 4096,
+        "label_bytes": 2,
+        "last_partial_index": 0,
+        "logical_live_bound_bits": 14304,
+        "odd_source_terms": 2,
+        "partial_products": 1,
+        "source_terms": 13,
+        "status": "ready",
+        "uniqueness": "Disjoint column products; degree and variable classes distinguish every diagonal and pair support, before operand pins.",
+        "variables": 49141
+      },
+      "source_acquisition_seconds": 1.0375049896538258e-05,
+      "source_serialized_bytes": 178,
+      "source_sha256": "b8a85f335a2c7faeeb3eeaf3d8024bf4a8bcb4725501b3a5f7b19e6d9ec07f50",
+      "source_terms_acquired": 13,
+      "status": "completed",
+      "stream_encoding": "For each coefficient-one term: one degree byte, then sorted fixed-width little-endian variable indices. No large term table.",
+      "stream_hash_and_diagnostics_seconds": 8.874922059476376e-06,
+      "stream_hash_bytes": 9,
+      "stream_sha256": "50da0e3358e92a468338cd3b7dd1c49437613ec7342a1049184728222aada460",
+      "total_measurement_seconds": 4.4208019971847534e-05,
+      "unique_anf_terms": 3,
+      "uniqueness_certified_not_large_deduplicated": true
+    },
+    {
+      "cost_scope": "Actual elapsed times include hash/evaluation work as labeled; logical payload excludes Python allocator overhead and is not measured resident memory.",
+      "diagnostics": [
+        {
+          "expected_divided_parity": 0,
+          "integer_source_value": 12288,
+          "source_residue": 0,
+          "stream_parity": 0
+        },
+        {
+          "expected_divided_parity": 0,
+          "integer_source_value": 12289,
+          "source_residue": 1,
+          "stream_parity": 0
+        }
+      ],
+      "emitted_degree_counts": {
+        "0": 0,
+        "1": 2,
+        "2": 0,
+        "3": 2048,
+        "4": 2096128
+      },
+      "emitted_terms": 2098178,
+      "maximum_live_emitted_term_variables": 4,
+      "plan": {
+        "N": 644188327078394118515306193698313220579869751275405531261392580586871743023537512601899959035714821855470296100027691572818453359456487975443922219067321984948678039263076558973363175140325709150362217666999335278560732137849052001103959150388594680526359782845104020576228033044419467935888191653961873399352770244280522701795356674973087441125077353241035889395994736261205183839193227075499345882571807749802377100185550559675990438584497834784314231706051339529168867027900962477507014421562530619085236553844144304859747713036322781792230286222120085921952609835064864402444720595632399544794078470537311086190068427122250254848372382772361859962358661089925262440338603462156423045277240274666438944239311158053716479381633041644334810394370771860751799832389932185015731395062033182068951213757050847699389394546009148928180071344309884055949049622655982720424081949763322491130442936235849725950007198454790481109377572100517233253365379866469976978478175497936093979001812560163917849425421446755515474205889944665926694859497470523996914630272396881307465273357963093298117401141346909144179226562397832638752032385540060730129307803971966432682507398637741399075309089827277512635073217364401551326819056759746302987670373,
+        "alpha": 2048,
+        "beta": 2048,
+        "caps": {
+          "max_emitted_terms": 3000000,
+          "max_input_bits": 8192,
+          "max_logical_live_bits": 2000000,
+          "max_source_terms": 5000,
+          "max_variables": 131072
+        },
+        "carry_bits": 11,
+        "certified_unique_anf_terms": 2098178,
+        "coefficient_modulus": 4096,
+        "column": 2047,
+        "columns": 4096,
+        "diagonal_terms": 2,
+        "expected_degree_counts": {
+          "0": 0,
+          "1": 2,
+          "2": 0,
+          "3": 2048,
+          "4": 2096128
+        },
+        "expected_emitted_terms": 2098178,
+        "first_partial_index": 0,
+        "input_bits": 4096,
+        "label_bytes": 2,
+        "last_partial_index": 2047,
+        "logical_live_bound_bits": 1002080,
+        "odd_source_terms": 2049,
+        "partial_products": 2048,
+        "source_terms": 2070,
+        "status": "ready",
+        "uniqueness": "Disjoint column products; degree and variable classes distinguish every diagonal and pair support, before operand pins.",
+        "variables": 49141
+      },
+      "source_acquisition_seconds": 0.0006229579448699951,
+      "source_serialized_bytes": 31968,
+      "source_sha256": "789029d014ce002be8e99bf2c5dea5cd50595c0df745719c83db474f2cd9e79e",
+      "source_terms_acquired": 2070,
+      "status": "completed",
+      "stream_encoding": "For each coefficient-one term: one degree byte, then sorted fixed-width little-endian variable indices. No large term table.",
+      "stream_hash_and_diagnostics_seconds": 4.83443712501321,
+      "stream_hash_bytes": 18879494,
+      "stream_sha256": "dc2b186be8ad4e1cf99577d29db0fbc8c8d410637cf89029e4857674e0a74862",
+      "total_measurement_seconds": 4.836883540963754,
+      "unique_anf_terms": 2098178,
+      "uniqueness_certified_not_large_deduplicated": true
+    },
+    {
+      "cost_scope": "Actual elapsed times include hash/evaluation work as labeled; logical payload excludes Python allocator overhead and is not measured resident memory.",
+      "diagnostics": [
+        {
+          "expected_divided_parity": 0,
+          "integer_source_value": 4096,
+          "source_residue": 0,
+          "stream_parity": 0
+        },
+        {
+          "expected_divided_parity": 0,
+          "integer_source_value": 4096,
+          "source_residue": 0,
+          "stream_parity": 0
+        }
+      ],
+      "emitted_degree_counts": {
+        "0": 1,
+        "1": 2,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      },
+      "emitted_terms": 3,
+      "maximum_live_emitted_term_variables": 1,
+      "plan": {
+        "N": 644188327078394118515306193698313220579869751275405531261392580586871743023537512601899959035714821855470296100027691572818453359456487975443922219067321984948678039263076558973363175140325709150362217666999335278560732137849052001103959150388594680526359782845104020576228033044419467935888191653961873399352770244280522701795356674973087441125077353241035889395994736261205183839193227075499345882571807749802377100185550559675990438584497834784314231706051339529168867027900962477507014421562530619085236553844144304859747713036322781792230286222120085921952609835064864402444720595632399544794078470537311086190068427122250254848372382772361859962358661089925262440338603462156423045277240274666438944239311158053716479381633041644334810394370771860751799832389932185015731395062033182068951213757050847699389394546009148928180071344309884055949049622655982720424081949763322491130442936235849725950007198454790481109377572100517233253365379866469976978478175497936093979001812560163917849425421446755515474205889944665926694859497470523996914630272396881307465273357963093298117401141346909144179226562397832638752032385540060730129307803971966432682507398637741399075309089827277512635073217364401551326819056759746302987670373,
+        "alpha": 2048,
+        "beta": 2048,
+        "caps": {
+          "max_emitted_terms": 3000000,
+          "max_input_bits": 8192,
+          "max_logical_live_bits": 2000000,
+          "max_source_terms": 5000,
+          "max_variables": 131072
+        },
+        "carry_bits": 11,
+        "certified_unique_anf_terms": 3,
+        "coefficient_modulus": 4096,
+        "column": 4095,
+        "columns": 4096,
+        "diagonal_terms": 2,
+        "expected_degree_counts": {
+          "0": 1,
+          "1": 2,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "expected_emitted_terms": 3,
+        "first_partial_index": 2048,
+        "input_bits": 4096,
+        "label_bytes": 2,
+        "last_partial_index": 2047,
+        "logical_live_bound_bits": 13856,
+        "odd_source_terms": 2,
+        "partial_products": 0,
+        "source_terms": 12,
+        "status": "ready",
+        "uniqueness": "Disjoint column products; degree and variable classes distinguish every diagonal and pair support, before operand pins.",
+        "variables": 49141
+      },
+      "source_acquisition_seconds": 1.4374963939189911e-05,
+      "source_serialized_bytes": 155,
+      "source_sha256": "2a431528526ec390f98aa9c499089a65c7436469dd97e02347590fa5fdafb0b5",
+      "source_terms_acquired": 12,
+      "status": "completed",
+      "stream_encoding": "For each coefficient-one term: one degree byte, then sorted fixed-width little-endian variable indices. No large term table.",
+      "stream_hash_and_diagnostics_seconds": 1.5040975995361805e-05,
+      "stream_hash_bytes": 7,
+      "stream_sha256": "3482aee869aff5b018d768cbd85801883fdf63d6fbf7ac5e6bebe92f4ea0b404",
+      "total_measurement_seconds": 7.54999928176403e-05,
+      "unique_anf_terms": 3,
+      "uniqueness_certified_not_large_deduplicated": true
+    }
+  ],
+  "schema": "valuation-column-large-v1",
+  "scope": "Actual large-input selected-column representation streams and post-plan diagnostic evaluations; no factor search, whole-system closure, tensor allocation or progress-rate inference.",
+  "source_sha256": "f05b5b458da71bd84cea40f0d1e2c85f20f4f14f27474c58d8c3be343515fac5",
+  "total_wall_seconds": 6.76448012504261
+}

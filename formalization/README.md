@@ -260,7 +260,13 @@ surjective nilpotent scalar action forces the module to be zero. This
 is the lifting step in the module-flatness/reduced-field-flatness
 equivalence. The quotient interpretation and carry-system obstruction
 remain ordinary proofs.
-The library now has 60 theorem-bearing modules
+[ValuationFrobenius](Wimmelbilder/ValuationFrobenius.lean) checks
+precision-reduced content cancellation, the exact recursive divisibility
+equivalence for the divided Frobenius defect, representative independence,
+addition and Boolean-term certificates, and the full-adder identities.
+Polynomial support construction, degree growth, and a mixed-precision
+inference algorithm are not formalized.
+The library now has 61 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -280,7 +286,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 60 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 61 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

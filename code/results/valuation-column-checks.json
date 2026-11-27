@@ -1,0 +1,484 @@
+{
+  "all_passed": true,
+  "counts": {
+    "assignments": 11312,
+    "cap_controls": 5,
+    "columns": 31,
+    "small_emissions": 181
+  },
+  "independent_source_sha256": "9968c4e6bdf35723422aa611b28ca6fc5d7eb38f0ba8331b649aac5d3d369a7b",
+  "records": [
+    {
+      "N": 15,
+      "active_assignment_variables": 3,
+      "alpha": 2,
+      "beta": 3,
+      "column": 0,
+      "emitted_terms": 3,
+      "source_terms": 3
+    },
+    {
+      "N": 15,
+      "active_assignment_variables": 6,
+      "alpha": 2,
+      "beta": 3,
+      "column": 1,
+      "emitted_terms": 8,
+      "source_terms": 5
+    },
+    {
+      "N": 15,
+      "active_assignment_variables": 6,
+      "alpha": 2,
+      "beta": 3,
+      "column": 2,
+      "emitted_terms": 8,
+      "source_terms": 5
+    },
+    {
+      "N": 15,
+      "active_assignment_variables": 4,
+      "alpha": 2,
+      "beta": 3,
+      "column": 3,
+      "emitted_terms": 5,
+      "source_terms": 4
+    },
+    {
+      "N": 15,
+      "active_assignment_variables": 1,
+      "alpha": 2,
+      "beta": 3,
+      "column": 4,
+      "emitted_terms": 0,
+      "source_terms": 1
+    },
+    {
+      "N": 21,
+      "active_assignment_variables": 3,
+      "alpha": 2,
+      "beta": 3,
+      "column": 0,
+      "emitted_terms": 3,
+      "source_terms": 3
+    },
+    {
+      "N": 21,
+      "active_assignment_variables": 6,
+      "alpha": 2,
+      "beta": 3,
+      "column": 1,
+      "emitted_terms": 4,
+      "source_terms": 4
+    },
+    {
+      "N": 21,
+      "active_assignment_variables": 6,
+      "alpha": 2,
+      "beta": 3,
+      "column": 2,
+      "emitted_terms": 8,
+      "source_terms": 5
+    },
+    {
+      "N": 21,
+      "active_assignment_variables": 4,
+      "alpha": 2,
+      "beta": 3,
+      "column": 3,
+      "emitted_terms": 2,
+      "source_terms": 3
+    },
+    {
+      "N": 21,
+      "active_assignment_variables": 1,
+      "alpha": 2,
+      "beta": 3,
+      "column": 4,
+      "emitted_terms": 2,
+      "source_terms": 2
+    },
+    {
+      "N": 35,
+      "active_assignment_variables": 4,
+      "alpha": 3,
+      "beta": 3,
+      "column": 0,
+      "emitted_terms": 3,
+      "source_terms": 4
+    },
+    {
+      "N": 35,
+      "active_assignment_variables": 8,
+      "alpha": 3,
+      "beta": 3,
+      "column": 1,
+      "emitted_terms": 9,
+      "source_terms": 7
+    },
+    {
+      "N": 35,
+      "active_assignment_variables": 10,
+      "alpha": 3,
+      "beta": 3,
+      "column": 2,
+      "emitted_terms": 8,
+      "source_terms": 7
+    },
+    {
+      "N": 35,
+      "active_assignment_variables": 8,
+      "alpha": 3,
+      "beta": 3,
+      "column": 3,
+      "emitted_terms": 5,
+      "source_terms": 6
+    },
+    {
+      "N": 35,
+      "active_assignment_variables": 6,
+      "alpha": 3,
+      "beta": 3,
+      "column": 4,
+      "emitted_terms": 3,
+      "source_terms": 5
+    },
+    {
+      "N": 35,
+      "active_assignment_variables": 2,
+      "alpha": 3,
+      "beta": 3,
+      "column": 5,
+      "emitted_terms": 3,
+      "source_terms": 3
+    },
+    {
+      "N": 77,
+      "active_assignment_variables": 4,
+      "alpha": 3,
+      "beta": 4,
+      "column": 0,
+      "emitted_terms": 3,
+      "source_terms": 4
+    },
+    {
+      "N": 77,
+      "active_assignment_variables": 8,
+      "alpha": 3,
+      "beta": 4,
+      "column": 1,
+      "emitted_terms": 5,
+      "source_terms": 6
+    },
+    {
+      "N": 77,
+      "active_assignment_variables": 10,
+      "alpha": 3,
+      "beta": 4,
+      "column": 2,
+      "emitted_terms": 13,
+      "source_terms": 8
+    },
+    {
+      "N": 77,
+      "active_assignment_variables": 10,
+      "alpha": 3,
+      "beta": 4,
+      "column": 3,
+      "emitted_terms": 13,
+      "source_terms": 8
+    },
+    {
+      "N": 77,
+      "active_assignment_variables": 8,
+      "alpha": 3,
+      "beta": 4,
+      "column": 4,
+      "emitted_terms": 5,
+      "source_terms": 6
+    },
+    {
+      "N": 77,
+      "active_assignment_variables": 6,
+      "alpha": 3,
+      "beta": 4,
+      "column": 5,
+      "emitted_terms": 3,
+      "source_terms": 5
+    },
+    {
+      "N": 77,
+      "active_assignment_variables": 2,
+      "alpha": 3,
+      "beta": 4,
+      "column": 6,
+      "emitted_terms": 3,
+      "source_terms": 3
+    },
+    {
+      "N": 143,
+      "active_assignment_variables": 4,
+      "alpha": 4,
+      "beta": 4,
+      "column": 0,
+      "emitted_terms": 3,
+      "source_terms": 4
+    },
+    {
+      "N": 143,
+      "active_assignment_variables": 8,
+      "alpha": 4,
+      "beta": 4,
+      "column": 1,
+      "emitted_terms": 9,
+      "source_terms": 7
+    },
+    {
+      "N": 143,
+      "active_assignment_variables": 10,
+      "alpha": 4,
+      "beta": 4,
+      "column": 2,
+      "emitted_terms": 13,
+      "source_terms": 8
+    },
+    {
+      "N": 143,
+      "active_assignment_variables": 12,
+      "alpha": 4,
+      "beta": 4,
+      "column": 3,
+      "emitted_terms": 18,
+      "source_terms": 9
+    },
+    {
+      "N": 143,
+      "active_assignment_variables": 10,
+      "alpha": 4,
+      "beta": 4,
+      "column": 4,
+      "emitted_terms": 8,
+      "source_terms": 7
+    },
+    {
+      "N": 143,
+      "active_assignment_variables": 8,
+      "alpha": 4,
+      "beta": 4,
+      "column": 5,
+      "emitted_terms": 5,
+      "source_terms": 6
+    },
+    {
+      "N": 143,
+      "active_assignment_variables": 6,
+      "alpha": 4,
+      "beta": 4,
+      "column": 6,
+      "emitted_terms": 3,
+      "source_terms": 5
+    },
+    {
+      "N": 143,
+      "active_assignment_variables": 2,
+      "alpha": 4,
+      "beta": 4,
+      "column": 7,
+      "emitted_terms": 3,
+      "source_terms": 3
+    }
+  ],
+  "resource_records": [
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "caps": {
+        "max_emitted_terms": 3000000,
+        "max_input_bits": 0,
+        "max_logical_live_bits": 2000000,
+        "max_source_terms": 5000,
+        "max_variables": 131072
+      },
+      "carry_bits": 2,
+      "certified_unique_anf_terms": 18,
+      "coefficient_modulus": 8,
+      "column": 3,
+      "columns": 8,
+      "diagonal_terms": 3,
+      "expected_degree_counts": {
+        "0": 1,
+        "1": 3,
+        "2": 4,
+        "3": 4,
+        "4": 6
+      },
+      "expected_emitted_terms": 18,
+      "first_partial_index": 0,
+      "input_bits": 8,
+      "label_bytes": 1,
+      "last_partial_index": 3,
+      "logical_live_bound_bits": 7180,
+      "odd_source_terms": 6,
+      "partial_products": 4,
+      "reason": "input_bits",
+      "source_terms": 9,
+      "status": "resource_limit",
+      "uniqueness": "Disjoint column products; degree and variable classes distinguish every diagonal and pair support, before operand pins.",
+      "variables": 22
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "caps": {
+        "max_emitted_terms": 3000000,
+        "max_input_bits": 8192,
+        "max_logical_live_bits": 2000000,
+        "max_source_terms": 5000,
+        "max_variables": 0
+      },
+      "carry_bits": 2,
+      "certified_unique_anf_terms": 18,
+      "coefficient_modulus": 8,
+      "column": 3,
+      "columns": 8,
+      "diagonal_terms": 3,
+      "expected_degree_counts": {
+        "0": 1,
+        "1": 3,
+        "2": 4,
+        "3": 4,
+        "4": 6
+      },
+      "expected_emitted_terms": 18,
+      "first_partial_index": 0,
+      "input_bits": 8,
+      "label_bytes": 1,
+      "last_partial_index": 3,
+      "logical_live_bound_bits": 7180,
+      "odd_source_terms": 6,
+      "partial_products": 4,
+      "reason": "variables",
+      "source_terms": 9,
+      "status": "resource_limit",
+      "uniqueness": "Disjoint column products; degree and variable classes distinguish every diagonal and pair support, before operand pins.",
+      "variables": 22
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "caps": {
+        "max_emitted_terms": 3000000,
+        "max_input_bits": 8192,
+        "max_logical_live_bits": 2000000,
+        "max_source_terms": 0,
+        "max_variables": 131072
+      },
+      "carry_bits": 2,
+      "certified_unique_anf_terms": 18,
+      "coefficient_modulus": 8,
+      "column": 3,
+      "columns": 8,
+      "diagonal_terms": 3,
+      "expected_degree_counts": {
+        "0": 1,
+        "1": 3,
+        "2": 4,
+        "3": 4,
+        "4": 6
+      },
+      "expected_emitted_terms": 18,
+      "first_partial_index": 0,
+      "input_bits": 8,
+      "label_bytes": 1,
+      "last_partial_index": 3,
+      "logical_live_bound_bits": 7180,
+      "odd_source_terms": 6,
+      "partial_products": 4,
+      "reason": "source_terms",
+      "source_terms": 9,
+      "status": "resource_limit",
+      "uniqueness": "Disjoint column products; degree and variable classes distinguish every diagonal and pair support, before operand pins.",
+      "variables": 22
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "caps": {
+        "max_emitted_terms": 0,
+        "max_input_bits": 8192,
+        "max_logical_live_bits": 2000000,
+        "max_source_terms": 5000,
+        "max_variables": 131072
+      },
+      "carry_bits": 2,
+      "certified_unique_anf_terms": 18,
+      "coefficient_modulus": 8,
+      "column": 3,
+      "columns": 8,
+      "diagonal_terms": 3,
+      "expected_degree_counts": {
+        "0": 1,
+        "1": 3,
+        "2": 4,
+        "3": 4,
+        "4": 6
+      },
+      "expected_emitted_terms": 18,
+      "first_partial_index": 0,
+      "input_bits": 8,
+      "label_bytes": 1,
+      "last_partial_index": 3,
+      "logical_live_bound_bits": 7180,
+      "odd_source_terms": 6,
+      "partial_products": 4,
+      "reason": "emitted_terms",
+      "source_terms": 9,
+      "status": "resource_limit",
+      "uniqueness": "Disjoint column products; degree and variable classes distinguish every diagonal and pair support, before operand pins.",
+      "variables": 22
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "caps": {
+        "max_emitted_terms": 3000000,
+        "max_input_bits": 8192,
+        "max_logical_live_bits": 0,
+        "max_source_terms": 5000,
+        "max_variables": 131072
+      },
+      "carry_bits": 2,
+      "certified_unique_anf_terms": 18,
+      "coefficient_modulus": 8,
+      "column": 3,
+      "columns": 8,
+      "diagonal_terms": 3,
+      "expected_degree_counts": {
+        "0": 1,
+        "1": 3,
+        "2": 4,
+        "3": 4,
+        "4": 6
+      },
+      "expected_emitted_terms": 18,
+      "first_partial_index": 0,
+      "input_bits": 8,
+      "label_bytes": 1,
+      "last_partial_index": 3,
+      "logical_live_bound_bits": 7180,
+      "odd_source_terms": 6,
+      "partial_products": 4,
+      "reason": "logical_live_bits",
+      "source_terms": 9,
+      "status": "resource_limit",
+      "uniqueness": "Disjoint column products; degree and variable classes distinguish every diagonal and pair support, before operand pins.",
+      "variables": 22
+    }
+  ],
+  "source_sha256": "f05b5b458da71bd84cea40f0d1e2c85f20f4f14f27474c58d8c3be343515fac5"
+}

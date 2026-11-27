@@ -71,6 +71,7 @@ MODULES = (
     'FlatQuotientDescent',
     'BoundaryProjection',
     'NilpotentFlatness',
+    'ValuationFrobenius',
 )
 
 

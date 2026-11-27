@@ -576,3 +576,45 @@ payloads independently.
 python3 code/geometric_quadratic_family.py --output code/results/geometric-quadratic-family-replay.local.json --proof-directory code/results/geometric-quadratic-family-proofs.local
 python3 code/check_geometric_quadratic_family.py --input code/results/geometric-quadratic-family-replay.local.json --output code/results/geometric-quadratic-family-audit.local.json
 ```
+
+## Fixed-degree flat completion
+
+[degree_flat_completion.py](degree_flat_completion.py) implements bounded
+degree-$D$ closure, exact flat-quotient repair, and joint-eigenspace point
+readout. All three phases have separate resource ledgers and explicit
+incomplete statuses. The [independent checker](check_degree_flat_completion.py)
+compares them with repeated degree closure and literal Boolean zero sets.
+Its [saved controls](results/degree-flat-completion-checks.json) contain
+236 cases, including 234 flat inputs, 217 nontrivial repairs and 73
+nonliteral unit sections, plus sixteen resource exits. Exact large-input
+dimensions are recorded without allocating those matrices.
+
+The [proof and scope](../notes/degree-flat-completion.md) distinguish
+fixed-degree polynomial completion from acquiring useful arithmetic
+relations. Selected bit-work and logical array bounds do not measure
+all Python operations or allocator memory.
+
+```sh
+python3 code/check_degree_flat_completion.py --output code/results/degree-flat-completion-replay.local.json
+```
+
+## Divided-Frobenius column streams
+
+[valuation_column_stream.py](valuation_column_stream.py) acquires one
+public carry-column equation and streams its first divided-defect parity
+polynomial. The [declared six runs](results/valuation-column-declaration.json)
+use columns zero, middle and last on the existing 2048/4096-bit fixtures.
+The [results](results/valuation-column-large.json) and
+[experiment note](../notes/valuation-column-stream.md) record source
+acquisition, emitted terms, hash bytes, logical payload, actual time, and
+separate diagnostic evaluation. The middle streams emit 524,802 and
+2,098,178 terms. No factor search or consequence closure is performed.
+
+Small checks cover 31 columns and 11,312 assignments, with independent
+integer expansion, source equality and five resource controls.
+
+```sh
+python3 code/valuation_column_stream.py checks --output code/results/valuation-column-checks.local.json
+python3 code/valuation_column_stream.py declare --output code/results/valuation-column-declaration.local.json
+python3 -u code/valuation_column_stream.py large --declaration code/results/valuation-column-declaration.local.json --output code/results/valuation-column-large.local.json
+```

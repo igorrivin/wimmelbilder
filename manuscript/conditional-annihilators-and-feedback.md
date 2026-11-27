@@ -41,6 +41,10 @@ Section 41 computes its least fixed point with one persistent cubic
 matrix and improves the elementary fixed-chart cost bound.
 Section 42 gives a separate semantic certificate for the quadratic fixed
 point, using acquired solutions and an exact rank calculation.
+Sections 43–48 develop stronger cubic inference, early readout, affine
+refreshes, flat completion, precision reduction, and boundary projection.
+Section 49 extends exact flat completion to fixed higher degree.
+Section 50 recovers successive precision constraints by divided Frobenius.
 
 ## 2. Geometric differences and support saturation
 
@@ -2922,3 +2926,143 @@ independent quadratic monomials and failing (*). Either useful condition,
 acquired with a sufficient fixed-input probability at polynomial total
 cost, would support the expected-time reduction. No uniform acquisition
 bound for either condition is established here.
+
+## 49. Fixed-degree flat completion and cubic boundary sources
+
+The exact completion theorem of Section 46 extends to every fixed
+Boolean degree $D\ge1$. Write $C_D(V)=\sum_{j=0}^{\min(D,V)}\binom Vj$,
+and set
+$$
+ L_D(R)=\left(R+\sum_i x_iR\right)\cap F_D.
+$$
+Suppose $R\subseteq F_D$ satisfies $F_D=R+F_{D-1}$. Put
+$A=R\cap F_{D-1}$ and $U=F_D/R$, with quotient $\nu$ and a linear
+section $s:U\to F_{D-1}$. Define $T_i u=\nu(x_i s(u))$. As before,
+let $W$ be the least $T_i$-invariant subspace containing the alias
+vectors $\nu(x_i a)$ for $a\in A$, and all images of the idempotence
+and commutator defects. Then
+$$
+                  R_\infty=R+s(W),\qquad
+                  |Z(R)|=\dim(U/W)\le C_{D-1}(V).       \tag{49.1}
+$$
+
+For completeness, the degree-sensitive parts of the proof are as
+follows. With $f=s(u)$, $a_i=s(T_i u)$ and $r_i=x_i f-a_i\in R$,
+the identities
+$$
+ x_i a_i-a_i=r_i-x_i r_i,\qquad
+ x_i a_j-x_j a_i=x_jr_i-x_ir_j
+$$
+have left sides in $F_D$ and right sides in the prolongation of $R$.
+Thus all defects belong to $\nu(L_D(R))$. The image
+$\nu(R_\infty)$ is invariant, because $s\nu(r)-r\in R$ and
+$s\nu(r)\in F_{D-1}$ for $r\in R_\infty$. This gives one inclusion.
+
+On $Q=U/W$, aliases imply multiplication compatibility on all of
+$F_{D-1}$. Induction on squarefree monomials gives
+$$
+ f(\overline T)e=\pi\nu(f)\quad(f\in F_D),\qquad
+ e=\pi\nu(1).
+$$
+The commuting idempotents therefore define a cyclic representation of
+the whole Boolean ring whose kernel intersects $F_D$ in $R+s(W)$.
+This intersection is $L_D$-stable, giving the reverse inclusion.
+Simultaneous zero/one eigenspaces each have dimension one by cyclicity.
+They recover exactly the Boolean zero set; every inference step
+preserves that set. The statement includes the empty case.
+
+After input-basis acquisition, dense normal forms, defect construction,
+invariant closure and spectral readout cost
+$$
+ O\!\left(C_D^3+V^2C_{D-1}^3+VC_{D-1}^3\right)
+       =\widetilde O(V^{3D})
+$$
+with explicit index costs included in the soft bound. Without flatness,
+a persistent degree-$D$ worklist has at most $C_D$ independent low rows
+to multiply and at most $C_{D+1}$ retained rows. Its conservative dense
+bound for $I$ supplied rows is $O((I+VC_D)C_{D+1}^2)$, in addition to
+input reading and index handling. These are fixed-degree bounds;
+uncontrolled growth of $D$ changes the complexity conclusion.
+
+There is a corresponding way to strengthen boundary acquisition. Let
+$S\subseteq F_3(x)$ include the full sound cubic space retained by a
+quadratic worklist, and let $\phi$ substitute affine factor-bit forms.
+Acquire
+$$
+ R_B^{(3)}=\{g\in F_3(y):\phi(g)\in S\}.
+$$
+The kernel calculation must retain every residual cubic coordinate,
+including coordinates absent from a sparse stored source. Degree-three
+boundary closure lifts into global degree-three closure by filtered
+substitution. Containment in the former degree-two closure is not
+asserted. If $F_3(y)=R_B^{(3)}+F_2(y)$, (49.1) gives at most
+$C_2(\alpha)$ candidates, all subject to the original public checks.
+
+Higher-degree closure of the same old boundary equations preserves all
+their zeros. Acquiring the richer source preimage is a separate step
+that may remove spurious boundary points. Neither this possibility nor
+the fixed-degree termination bound proves a uniform arithmetic
+flatness or mean-cost/success theorem. The exact Boolean completion and
+costs here are ordinary proofs; the existing Lean operator-descent and
+worklist modules check their abstract component statements.
+
+## 50. Divided Frobenius and exact recursive precision
+
+There is a sound inference beyond the plain coefficient reduction in
+Section 47. For an integer-valued Boolean polynomial $q$, define
+$$
+                         \mathcal F(q)=\frac{q^2-q}{2}.
+$$
+This has integer coefficients after Boolean reduction. Indeed, if
+$q=\sum_m a_m m$ in distinct squarefree monomials, then
+$$
+ \mathcal F(q)=\sum_m\binom{a_m}{2}m+
+                    \sum_{m<r}a_ma_r\,mr.                \tag{50.1}
+$$
+At each Boolean assignment, for every $k\ge0$,
+$$
+ 2^{k+1}\mid q\quad\Longleftrightarrow\quad
+      2\mid q\ \text{ and }\ 2^k\mid\mathcal F(q).       \tag{50.2}
+$$
+The forward direction follows from $2\mathcal F(q)=q(q-1)$.
+For the reverse direction write $q=2t$. Then
+$\mathcal F(q)=t(2t-1)$, and the odd factor cannot contribute a
+power of two. Changing $q$ by a multiple of $2^{k+1}$ changes
+$\mathcal F(q)$ by a multiple of $2^k$, so the operation is well-defined
+at the reduced precision. More generally, cancelling supplied
+coefficient content $2^a$ reduces the modulus by exactly the same
+power; division by a nonunit at unchanged precision is not used.
+
+Iterating (50.2) expresses $q\equiv0\pmod{2^b}$ as $b$ parity
+equations from $q,\mathcal F(q),\ldots,\mathcal F^{b-1}(q)$. These
+are recursive constraints, not an assertion that the later parities
+are the literal binary digits of $q$. Formula (50.1) emits at most
+$T+\binom T2$ terms for a $T$-term input, and at most doubles degree.
+Cancellations can reduce the resulting support, but their acquisition
+cost must be counted.
+
+For the integer full-adder error $q=a+b+c-s-2t$ on Boolean inputs,
+the next parity equation is
+$$
+ \mathcal F(q)\equiv ab+ac+bc+s+s(a+b+c)+t\pmod2.
+$$
+Together with $a+b+c+s=0$, this is exactly
+$t+ab+ac+bc=0$, the direct quadratic carry equation. Thus the divided
+operation recovers arithmetic information lost by plain reduction.
+
+There is a precise cost distinction. A circuit evaluating $b$ successive
+divided defects has $O(b)$ new arithmetic gates. Without intermediate
+reduction, its integer bit lengths are at most
+$O(2^b(B+1))$ for an initial $B$-bit value, giving polynomial evaluation
+when $b=O(\log n)$ and $B$ is polynomial. Expanded polynomial support
+can nevertheless grow much faster; succinct evaluation does not give
+polynomial linear consequence closure or contraction. An inference
+procedure using this precision must prove its own representation and
+acquisition bounds.
+
+[ValuationFrobenius](../formalization/Wimmelbilder/ValuationFrobenius.lean)
+checks content cancellation, (50.2), representative independence,
+addition and Boolean-term certificates, and the full-adder identities.
+The polynomial support construction and complexity statements above
+are ordinary proofs. No general acquisition probability follows from
+these identities alone.
