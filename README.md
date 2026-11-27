@@ -19,6 +19,7 @@ The current results are **conditional reductions and measured experiments**. The
 - [Exact distributions of their arithmetic subgroup images](notes/subgroup-image-distribution.md)
 - [Exact character kernels and adaptive subgroup sampling](notes/jacobi-subgroup-filter.md)
 - [Shared monomial compilation: constructive and restricted lower bounds](notes/monomial-compilation-complexity.md)
+- [Inherited subgroup images and exact projective sampling](notes/subgroup-image-critical-path.md)
 - [Complexity results to discuss with Blake](notes/complexity-for-blake.md)
 - [Selection-safe relation completion](notes/sprint-relations.md) and [accepted-relation batches](notes/sprint-sources.md)
 - [Working manuscript](manuscript/conditional-annihilators-and-feedback.md)
