@@ -1,0 +1,217 @@
+# What remains to prove polynomial expected work
+
+The decisive unresolved statement is an acquisition theorem, not a certificate-size or verification theorem. The repository now proves how sufficiently frequent positive relations for fresh uniform units would yield expected-polynomial factoring. It does not yet construct a source with that frequency on every promised semiprime.
+
+This note reviews that implication, the exact contributions of the current algebraic constructions, and the next arithmetic statements worth trying to prove. It concerns distinct odd semiprimes $N=pq$, with $n=\operatorname{bitlength}N$. Even and square semiprimes admit separate elementary preludes. No claim about arbitrary-composite recognition follows merely from this promised search problem.
+
+## 1. The sufficient algorithmic statement
+
+There must be **one public, uniform algorithm**, with no factor-dependent advice, and fixed polynomial bounds. Given $N$, a fresh uniform unit $u\bmod N$, and its own bounded state, it must do polynomial bit work and return one of:
+
+- a checked proper factor of $N$;
+- a positive integer $M$, of polynomial bit length, with the verified identity $u^M=1\pmod N$;
+- failure.
+
+For every promised input, the probability of either useful output must be at least a known usable lower bound $\rho\ge n^{-d}$, for a fixed $d$. A stateless algorithm with fresh independent attempts suffices. If state is retained, the same work, state-size and probability bounds must hold **conditional on every old history at which the next attempt begins**. Averaging over favorable histories or conditioning on resource completion is insufficient.
+
+A returned factor can be converted, on this promise, to the positive relation $M=(p-1)(q-1)$. Thus allowing direct factors does not weaken the reduction. It does preserve potentially useful exits that a relation-only analysis could miss. Zero is never an acceptable exponent. All construction, parameter search, quotient acquisition, output writing and verification costs count toward the attempt bound.
+
+Exact uniform units can be sampled by raw sampling in $1,\ldots,N-1$ and gcd rejection. Proper raw gcds can be retained. On distinct odd semiprimes the unit fraction exceeds $1/2$; expected sampling work is polynomial. These internal sampling rejections are different from unsuccessful acquisition attempts.
+
+The word **uniform** has two roles that should not be conflated: the acquisition algorithm is one algorithm for all inputs, and its fresh source has the specified uniform distribution. A relation accepted from that source need not retain a uniform conditional distribution.
+
+## 2. The established route from acquisition to factoring
+
+The detailed proof and costs are in [polynomial-reduction.md](polynomial-reduction.md). Its construction is explicit:
+
+\[
+B=\lceil2/\rho\rceil,\qquad t=\lceil\log_2(4n)\rceil,
+\qquad K=\operatorname{lcm}(M_1,\ldots,M_t)(B!)^n. \tag{1}
+\]
+
+Obtain $t$ verified accepted relations, then test $K$ on a new independent uniform unit, retaining a proper endpoint gcd and otherwise using ordinary halving when the endpoint is one.
+
+For a required prime $r\mid p-1$, a uniform cyclic coordinate fails to contain the full $r$-primary order with probability exactly $1/r$. Since acceptance has conditional probability at least $\rho$, the probability that an accepted relation omits that primary component is at most $1/(r\rho)$. This is a ratio bound, not an independence assertion. It remains valid for the next acceptance after a random waiting time by summing over possible preceding histories.
+
+For $r>B$, the conditional omission probability is at most $1/2$. After $t$ acceptances it is at most $2^{-t}$, without independence between accepted outputs. A union bound over fewer than $2n$ required prime occurrences gives full large-prime coverage with probability at least $1/2$. The explicit factor $(B!)^n$ supplies the small primary parts. Therefore $K$ annihilates both local unit groups with probability at least $1/2$.
+
+A fresh independent unit yields a factor by halving with probability at least $1/2$ for every such group annihilator. A block consequently succeeds with probability at least $1/4$, conditional on the history before the block. Incorrect guesses of full coverage remain harmless: endpoint checks and gcds keep all outputs sound.
+
+If accepted exponents have at most $L$ bits, acquisition work is bounded by $P(n)$, and the rational $\rho$ has $w$ encoding bits, set
+
+\[
+b=\lceil\log_2(B+1)\rceil,\qquad H=tL+nBb+2.
+\]
+
+One safe expected block-cost bound is
+
+\[
+W=O\!\left(w^2+\frac t\rho(P(n)+Ln^2+n^3)
+ +t^4L^3+(nBb)^2+H^2+Hn^2+n^3\right). \tag{2}
+\]
+
+The total expectation is at most $4W$: condition on reaching each block before charging its expected cost, then sum the geometric reach probabilities. Cost need not be independent of success. Numerical $B$, factorial construction, lcm growth and exact uniform sampling are included. Polynomial $P,L,1/\rho,w$ therefore suffice.
+
+This implication is substantial, but its premise is not known. Conversely, a Las Vegas factor finder with a uniform known expected polynomial bound can be clocked at twice that bound; Markov's inequality gives a checked factor with probability at least $1/2$. Returning $(p-1)(q-1)$ then satisfies the acquisition interface. Thus the two promised search tasks are equivalent under the stated randomized expected-polynomial reductions. Reformulating acquisition as a graph or matrix certificate does not, by itself, move it closer to a general solution.
+
+## 3. Which parts have actually been formalized?
+
+| Dependency | Checked Lean content | Mathematical work not supplied by that check |
+|---|---|---|
+| Short certificates | [RelationExistence](../formalization/Wimmelbilder/RelationExistence.lean) proves a positive relation bounded by finite-group cardinality. | Efficiently finding it. |
+| Completion | [SupportSaturation](../formalization/Wimmelbilder/SupportSaturation.lean), [ResidualAnnihilator](../formalization/Wimmelbilder/ResidualAnnihilator.lean), and [SmallPrimeCompletion](../formalization/Wimmelbilder/SmallPrimeCompletion.lean) prove deterministic divisibility/annihilation implications. | Acquiring the required support or cyclic relation. |
+| Selection-safe probability | [PrimeDeficiencyProbability](../formalization/Wimmelbilder/PrimeDeficiencyProbability.lean) and [AcceptedBatch](../formalization/Wimmelbilder/AcceptedBatch.lean) prove finite counts, conditional inequalities, survival and union-bound algebra. | Their connection to the full random-waiting protocol, the halving law and the bit-cost theorem (2), presently proved in prose. |
+| Graph and spectral compilation | [PowerPermutationCertificate](../formalization/Wimmelbilder/PowerPermutationCertificate.lean), [VariablePowerCycle](../formalization/Wimmelbilder/VariablePowerCycle.lean), and [RootedRelationGraph](../formalization/Wimmelbilder/RootedRelationGraph.lean) prove supplied-edge/cycle certificates, including unreduced root-path joins and commutative defects. | Finding useful edges, the spectral matching/lifting argument, and the graph implementation's cost. |
+| Collision distributions | [CollisionFiber](../formalization/Wimmelbilder/CollisionFiber.lean) and [CollisionStar](../formalization/Wimmelbilder/CollisionStar.lean) give exact fiber and shared-anchor product equivalences. | The probabilistic interpretation, occupancy laws and halving distribution. |
+| Controlled feedback | [ControlProbability](../formalization/Wimmelbilder/ControlProbability.lean) and [InitialDistribution](../formalization/Wimmelbilder/InitialDistribution.lean) turn a supplied short-path premise and good-start mass into a probability bound. | Proving that arithmetic starting states have enough such paths. |
+
+The field identities in [CayleyFeedback](../formalization/Wimmelbilder/CayleyFeedback.lean) and [TracePowerSelector](../formalization/Wimmelbilder/TracePowerSelector.lean) are also checked. Their separate basin and density arguments remain ordinary proofs. None of these modules is a complete formal verification of a randomized factoring machine or its running time.
+
+## 4. What the present acquisition mechanisms remove
+
+**Power graphs remove cycle enumeration.** Supplied unit nodes and verified edges $x_i^a=x_j^b$ give unreduced rooted pairs $u^{A_i}=x_i^{B_i}$. An inconsistent edge produces
+
+\[
+M=|A_i a B_j-A_j b B_i|>0.
+\]
+
+A spanning tree and one edge scan detect every weight inconsistency in the root's component. Connected identity vertices also give relations. Common exponent factors cannot be cancelled: the separate defect $u^{A_i/g}x_i^{-B_i/g}$, $g=\gcd(A_i,B_i)$, is an annihilated unit that may instead reveal a factor. The [graph note](relation-graphs.md) charges all these operations. It does not establish that suitable graphs are cheaply acquired.
+
+**Matrix compilation removes a spectral readout obstacle.** A verified scalar root $\chi_T(u)=0$ and power-spectrum equality $\chi_{T^a}=\chi_{T^b}$, $a>b\ge1$, produce a polynomial-bit scalar certificate by the [product compiler](acquisition-interface.md). But with fixed $a,b$ and polynomial dimension cap $R$, all accepted units already lie in the kernel of the one public exponent $\prod_{j=1}^R(a^j-b^j)$ on squarefree inputs. Sample-dependent matrices do not alter that containment. Cayley--Hamilton alone supplies no root-of-unity certificate.
+
+**A large implicit parameter catalog is not a density theorem.** The [trace selector](adaptive-power-selection.md) chooses its exponent from the current sample, yet on balanced odd semiprimes its complete raw useful-output probability is at most $\min(1,32/\sqrt{p-1})$. The proof retains the same-source CRT dependence. This excludes that specified selector, not arbitrary adaptive algebraic selection.
+
+**Collision pools remove selection bias.** Image-only selection from independent uniform samples gives an exactly uniform kernel ratio; one need not assume that a chosen colliding pair behaves like an unconditioned original source. This is a useful positive distribution theorem. The known exponent annihilates that derived ratio, not necessarily the original acquisition source. The pool supplies a direct checked factor route; its ratio certificate must not be relabeled as an accepted relation for a different unit. The size of the image still controls whether a collision is obtained.
+
+### A further fixed-alphabet containment for graphs
+
+Suppose all edge exponents belong to a public alphabet $\mathcal A_N$ of $s$ positive integers, fixed before sampling $u$. Use a common label bound $L\ge1$ bits, and suppose every explicit graph has at most $V\ge1$ vertices. If a graph cover is used, $V$ bounds the **total vertices after taking the cover**, not the vertices of the base graph. The alphabet must itself be supplied explicitly or constructed with charged polynomial work. Let $d=2V-1$, and let $\mathcal P_d$ be the distinct products of at most $d$ labels, including the empty product. Then
+
+\[
+|\mathcal P_d|\le Q:=\binom{d+s}{s}\le(d+1)^s,
+\qquad P<2^{dL}\quad(P\in\mathcal P_d), \tag{3}
+\]
+
+where the strict size inequality also holds for the empty product because $dL\ge1$.
+
+Every rooted identity-anchor exponent is in $\mathcal P_d$. Each side of a joined edge is also in $\mathcal P_d$, since it uses two tree paths and one edge. Consequently the public integer
+
+\[
+C_N=\left(\prod_{P\in\mathcal P_d}P\right)
+\left(\prod_{\substack{P,Q'\in\mathcal P_d\\P<Q'}}(Q'-P)\right) \tag{4}
+\]
+
+is divisible by **every** positive root certificate returned by either of these branches. There are at most $Q^2$ factors in (4), each at most $2^{dL}$, so
+
+\[
+\operatorname{bitlength}C_N\le dLQ^2+1. \tag{5}
+\]
+
+For fixed constant $s$ and polynomial $V,L$, enumerating the monomials, forming their differences and constructing the actual product all take polynomial bit work. Duplicate monomials are removed; zero differences are never included. A simple exhaustive enumeration of the $s$-tuples of counts already suffices.
+
+Thus sample-dependent topology and exponentially many possible walks remain inside one precompiled scalar kernel for this stated alphabet and total explicit vertex bound. For uniform units the root-certificate acceptance probability is at most
+
+\[
+\frac{\gcd(C_N,p-1)}{p-1}\,
+\frac{\gcd(C_N,q-1)}{q-1}. \tag{6}
+\]
+
+This is not a theorem that the rate is small: $C_N$ might itself be a useful public filter. Nor is it an upper bound for node gcds, edge-difference gcds, or normalization-defect **factor** exits. Those channels need separate laws. The containment also does not cover an alphabet chosen from the current sample, or an alphabet whose size grows so that the bound $Q$ is no longer polynomial. The precise containment is relative to the specified total vertex bound; it is not invariance of the certificate under a graph cover.
+
+**Covers can add information beyond the base graph.** A single loop labeled $(2,1)$ imposes $u^2=u$, hence $u=1$ in a group. Its three-sheeted cycle cover instead has labels $u,u^2,u^4$ and closes when $u^8=u$, giving the weaker constraint $u^7=1$, which admits new nonidentity sources. Thus it would be false to claim that the exponent of the base graph controls all its covers. Formula (4) is a new envelope built from the allowed size of the whole cover; with $V\ge3$ it includes $2^3-1=7$ among its difference factors. A polynomial-size explicit cover is covered by this enlarged envelope and can still improve on the original base test.
+
+A succinctly described cover with exponentially many vertices is **outside the polynomial-cost conclusion** of (3)--(5). Nothing here rules out extracting useful new information from a deck-group, permutation, or other compressed description. Such a proposal needs a separate bound for constructing and checking its compressed relations, extracting a positive polynomial-bit scalar certificate or a checked factor, and acquiring that event often enough. For example, a binary description of a $k$-cycle labeled $(2,1)$ gives the formal exponent $2^k-1$, but its ordinary binary representation has $k$ bits; binary encoding of $k$ alone does not provide a polynomial-bit certificate. This observation about that direct expansion is not a general lower bound for succinct covers.
+
+## 5. Shared anchors: exact gain, unchanged image requirement
+
+Fix a homomorphism of finite groups, with image size $K\ge1$. Draw $m$ independent uniform sources. Classes here mean **equal full images**, including equality modulo all of $N$ for the power-map application. Conditional on the complete image list, choose one anchor in every occupied class using only that list and independent selection coins. If $D_m$ classes are occupied, the remaining $m-D_m$ source values give ratios to their anchors.
+
+The product of the classwise star equivalences shows these ratios are **jointly iid uniform kernel elements**, conditional on the image list. A shared anchor introduces no residual correlation: the inverse map reconstructs every nonanchor as its independently chosen kernel ratio times the anchor. This requires a forest, not all edges of a cyclic comparison graph; cycle ratios satisfy deterministic constraints.
+
+For the even-power map on units modulo distinct odd $pq$, let $\gamma\le1/2$ be the exact failure probability of one uniform-kernel halving-only readout, as in [image-collision-pool.md](image-collision-pool.md). Testing every star ratio until success has failure
+
+\[
+F_m=\mathbb E\,\gamma^{m-D_m}
+ =K^{-m}\sum_{d=0}^{\min(m,K)}(K)_d\,{m\brace d}\,\gamma^{m-d}. \tag{7}
+\]
+
+Here \({m\brace d}\) is a Stirling number of the second kind. A direct recurrence, with out-of-range terms zero, is
+
+\[
+A_{0,0}=1,\qquad
+A_{m+1,d}=\frac{K-d+1}{K}A_{m,d-1}
+             +\frac{\gamma d}{K}A_{m,d},\qquad F_m=\sum_d A_{m,d}. \tag{8}
+\]
+
+New images preserve the number of ratios; repeated images add one independent halving failure. This proves (8) without pretending the ratios are independent of the random number $D_m$.
+
+Put $c_m=\Pr(D_m<m)=1-(K)_m/K^m$. Pointwise in $D_m$,
+
+\[
+(1-\gamma)c_m\le1-F_m\le c_m
+ \le\min\!\left(1,\frac{m(m-1)}{2K}\right). \tag{9}
+\]
+
+The lower endpoint is the single-selected-collision method. At fixed $m$, all forest readouts improve its success probability by a factor at most $1/(1-\gamma)\le2$. A polynomial pool cannot have inverse-polynomial unit-channel success when $K$ is superpolynomial. For constant success, $m=\Omega(\sqrt K)$ is necessary in this fixed-homomorphism collision family. A public polynomial upper bound on $K$ remains sufficient.
+
+There is also an exact amplification inequality. Independent blocks satisfy $D_{s+t}\le D_s+D'_t$, hence
+
+\[
+F_{s+t}\le F_sF_t. \tag{10}
+\]
+
+A block of $O(\sqrt K)$ samples has failure at most $3/4$; partitioning a larger pool into such blocks bounds its failure by $\delta$ using $O(\sqrt K\log(1/\delta))$ samples for $0<\delta\le1/2$. The full forest can reuse anchors across those blocks, but this does not change polynomiality.
+
+The [forest construction](image-collision-forest.md) also has a useful positive cost identity when readouts stop at their first factor:
+
+\[
+\mathbb E[\text{ratio readouts}]
+ =\mathbb E\frac{1-\gamma^{m-D_m}}{1-\gamma}
+ =\frac{1-F_m}{1-\gamma}\le2. \tag{11}
+\]
+
+This controls the expected extra readout work, not the acquisition of all $m$ images or the worst-case $m-D_m$ readouts. It follows from joint conditional independence, not just equal marginal ratio laws.
+
+Equations (7)--(11) concern uniform units and the full-image kernel-halving channel. With raw sampling, proper initial gcds add the separate term: if $w=\varphi(N)/(N-1)$, full-pool success is $1-w^m+w^m(1-F_m)$. A small prime factor can make this raw channel useful even when $K$ is large.
+
+Nor does (9) cover **partial local collisions** detected by $\gcd(x^E-y^E,N)$. Write the two local image sizes as $H_p,H_q$, so $K=H_pH_q$. For one pair of independent uniform units the exact proper-gcd probability is
+
+\[
+\frac1{H_p}+\frac1{H_q}-\frac2K.
+\]
+
+Including halving on a whole-modulus collision gives
+
+\[
+\frac1{H_p}+\frac1{H_q}-\frac{1+\gamma}{K}.
+\]
+
+Indeed the unrestricted ratio $xy^{-1}$ is uniform in the whole unit group, so this pair procedure has the same law as the existing fixed-$E$ local-identity/halving readout. One polynomial local image size can suffice even when $K$ is huge. Computing partial-collision gcds is an additional operation absent from the equality-only forest. The small-$K$ necessity in (9) therefore applies neither to all fixed-$E$ pool methods nor to arbitrary correlated sources or general factoring algorithms.
+
+## 6. Ranked next proof targets
+
+The first two targets concern the missing arithmetic, rather than another certificate compiler. Neither is established, and a reformulation of the acquisition premise is not evidence that it will hold.
+
+**1. A quantitative separation theorem for an explicit enlarged control family.** There is already a polynomial-work quotient backend and a checked finite-control implication. A concrete candidate worth a sharply bounded analysis is the following family, which is different from the archived ratio-only rules. Set $R=\max(6,n)$, use states $(r,c)$, $2\le r\le R$, $c\in(\mathbb Z/N\mathbb Z)^\times$, and acquire
+
+\[
+D_{r,c}(X)=(1+X)^N-1-X^N\pmod{X^r-c}.
+\]
+
+Read every coefficient gcd. On a miss, permit ordered unit-coefficient ratios with exponents $1,r$, translations $c\mapsto c\pm1$, and conductor changes $r\mapsto r\pm1$ within the allowed range. Guard proposed new $c$ by gcd; retain a proper factor and make a whole-modulus zero a self-loop. Omit unavailable coefficient ratios. There are at most $2R(R-1)+4$ actions, and every action/readout has polynomial bit work. No unknown local operation is used.
+
+Here is a falsifiable sufficient target: there exist fixed $C,d$ such that, for every promised $N$, at least $n^{-C}$ of starting states, with $r$ uniform on $\{2,\ldots,R\}$ and $c$ independently uniform among units, admit a successful word of length at most $d$ in this family. The finite-control theorem would give an inverse-polynomial success probability. More generally it suffices to bound the reciprocal probability of a particular good word polynomially; a long word with exponentially small sampling probability does not suffice.
+
+Translations and conductor changes remove the *assumption* that one stays in a fixed multiplicative-coset invariant of a ratio-only rule. They do not prove a large separating basin or a short path. Translation alone can require a numerical number of steps, and leaving a coset is not a factor. This candidate has not been given a general density theorem or a new experimental success claim. The next mathematical task is to prove or refute its stated short-path bound, not assume mixing. A refutation would concern this family and these quantitative bounds, not randomized factoring generally.
+
+**2. A non-tautological rooted-edge generator with a proved distribution.** A proposed graph builder must specify how it constructs nodes and sample-dependent labels, and prove a lower bound on the event “checked factor, connected identity anchor, or unequal rooted cross-products.” Merely verifying edges cheaply, increasing their number, or finding a polynomial-dimensional representation is insufficient. Fixed $a,b$, constant public label alphabets and the present trace selector have the precise containments above. A viable new proposal must either escape these hypotheses or prove that their resulting public scalar filter is already sufficiently good. If it relies on defect factors, their actual derived-source law must be analyzed; the defect is not automatically uniform in a kernel.
+
+An especially useful intermediate result would be a theorem for a fully specified arithmetic generator that correlates its labels with the original unit's order while its useful event remains inverse-polynomial **after** all gcd, unit and resource guards. Such a theorem would be a new acquisition result. No such general generator is supplied in this note. This target is intentionally not declared solved by the graph compiler or by the existence of short relations.
+
+**3. Close the formal probability composition while arithmetic work continues.** Formalize the random-waiting transfer to the next accepted relation, the fresh CRT halving law, and their composition with the already checked completion and batch lemmas. A subsequent machine-cost development could certify (2). This would strengthen assurance of the reduction and prevent conditioning mistakes, but would not supply the acquisition premise. It is worthwhile in parallel, not a replacement for targets 1 or 2.
+
+## 7. Present conclusion
+
+There is a rigorous conditional route to expected polynomial bit work, and several exact ways to compile or exploit acquired structure. No reviewed source yet proves the uniform inverse-polynomial acquisition or separation premise. The forest and graph improvements identify useful algebraic sharing, but their exact laws also locate the remaining requirements.
+
+The next successful theoretical step must provide a new quantitative arithmetic statement for an explicit public construction. Compact representation, reliable verification, a richer implicit catalog, removal of one invariant, or a finite favorable model cannot substitute for that statement.

@@ -6,6 +6,7 @@ The current results are **conditional reductions and measured experiments**. The
 
 ## Start here
 
+- [Critical path to a polynomial expected-time theorem](notes/critical-path.md)
 - [Research status and next proof targets](notes/research-status.md)
 - [Polynomiality first: the exact acquisition target](notes/relation-acquisition-target.md)
 - [Explicit conditional polynomial reduction](notes/polynomial-reduction.md)

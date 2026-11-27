@@ -6,6 +6,10 @@ The research question is whether structured sources or coefficient-dependent dyn
 
 We are prioritizing a uniform probability-and-bit-cost theorem before practical tuning. The large timings measure individual attempts, not expected time to find a factor. Every unit has a positive relation of at most the input bit length; the new [checked existence theorem](../formalization/Wimmelbilder/RelationExistence.lean) makes clear that efficient acquisition is the unresolved step. See [the acquisition target](relation-acquisition-target.md) for the precise quantifiers.
 
+The [critical-path review](critical-path.md) now identifies the exact missing theorem and reviews the available constructions. The [conditional reduction](polynomial-reduction.md) proves expected polynomial bit work from uniformly frequent verified relations. The [matrix](acquisition-interface.md) and [graph](relation-graphs.md) constructions supply positive certificates; the [adaptive trace analysis](adaptive-power-selection.md) bounds one specified selector. The [image pool](image-collision-pool.md) and [shared-anchor forest](image-collision-forest.md) have exact conditional laws, with their image-size premise retained.
+
+The [manuscript](../manuscript/conditional-annihilators-and-feedback.md) is theoretical. Numerical runs and their outcomes are retained in working notes and saved data, outside that manuscript. The critical-path review distinguishes explicit polynomial-size graph covers from succinct covers and does not impose an explicit-expansion bound on the latter.
+
 ## Checked chain of implications
 
 Write `n` for an input bit bound. Let `a > 0` be an annihilating order bound for an element `x`, let `E` be an existing exponent, and let `S > 0` be a compiled source.
@@ -35,6 +39,6 @@ The coefficient-feedback experiment completed sixteen trajectories of three read
 
 No finite collection of failed seeds rules out a probabilistic algorithm. Conversely, restarting only yields polynomial expected time after an adequate per-attempt success probability and per-attempt cost have been established.
 
-## Scope of this initial repository
+## Scope of this repository
 
 This is a curated starting point from a longer mathematical discussion. It includes the currently checked Lean development and portable versions of the latest experiments. It does not claim to archive or formalize every earlier round. Complexity assessments and the manuscript distinguish checked theorems, ordinary mathematical proofs, observations, and open premises.
