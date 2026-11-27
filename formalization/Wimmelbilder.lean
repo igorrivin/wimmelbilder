@@ -18,3 +18,4 @@ import Wimmelbilder.VariablePowerCycle
 import Wimmelbilder.RootedRelationGraph
 import Wimmelbilder.TracePowerSelector
 import Wimmelbilder.CollisionFiber
+import Wimmelbilder.CollisionStar

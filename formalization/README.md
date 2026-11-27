@@ -84,6 +84,8 @@ The [graph extractor](../notes/relation-graphs.md) uses a spanning tree and an e
 
 [CollisionFiber](Wimmelbilder/CollisionFiber.lean) proves that ordered pairs in a homomorphism fiber are equivalent to one fiber element and one kernel element. For every specified kernel ratio it checks an exact fiber-cardinality equality. The group need not be commutative. The finite iid interpretation, image-only selection theorem, birthday law, and halving probability are ordinary proofs in [the collision-pool note](../notes/image-collision-pool.md).
 
+[CollisionStar](Wimmelbilder/CollisionStar.lean) extends this to an arbitrary family sharing one anchor. The complete vector of kernel ratios and the anchor determine all the lifts bijectively, and every fixed ratio vector has the same fiber cardinality. The joint iid interpretation across image classes, occupancy recurrence, and expected stopping cost are ordinary proofs in [the forest note](../notes/image-collision-forest.md).
+
 ## Optional numerical observations
 
 [observations/LargeStreamChecks.lean](observations/LargeStreamChecks.lean) retains two endpoint fixtures from the R114 2048- and 4096-bit experiments. It checks them by executing `fastResidueStream`. It is a separate executable, is not imported by `Wimmelbilder`, and contains no theorem certifying the literal expected endpoints.

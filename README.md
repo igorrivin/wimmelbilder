@@ -13,6 +13,7 @@ The current results are **conditional reductions and measured experiments**. The
 - [Variable-power graphs and torsion readouts](notes/relation-graphs.md)
 - [A sample-dependent trace selector and its probability bound](notes/adaptive-power-selection.md)
 - [Image-only collision selection and its exact kernel law](notes/image-collision-pool.md)
+- [Shared anchors, independent ratios, and the forest success law](notes/image-collision-forest.md)
 - [Complexity results to discuss with Blake](notes/complexity-for-blake.md)
 - [Selection-safe relation completion](notes/sprint-relations.md) and [accepted-relation batches](notes/sprint-sources.md)
 - [Working manuscript](manuscript/conditional-annihilators-and-feedback.md)

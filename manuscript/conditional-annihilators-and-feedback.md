@@ -6,7 +6,7 @@
 
 Let `N = pq`, where `p` and `q` are distinct odd primes, and let `n = bitlength(N)`. We consider public computations using `N` and auxiliary parameters, without being given either factor.
 
-The central route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Each construction retains its quantitative acquisition premise.
+The central route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Each construction retains its quantitative acquisition premise.
 
 An algorithm with expected time polynomial in `n` would require both a polynomial cost for an attempt and an inverse-polynomial success probability, or a suitable progress theorem. Efficient arithmetic by itself supplies only the first part.
 
@@ -375,3 +375,50 @@ O\!\left(m\ell n^2+mn^3+m\log(m)(n+\log m)+\ell n^2+n^3\right).
 $$
 
 Thus polynomial construction of a polynomial-bit $E$ and a proved polynomial bound on $K$ suffices for expected-polynomial work. The [pool derivation](../notes/image-collision-pool.md) specifies the protocol and its costs. The image bound remains an assumption. It is already sufficient for the earlier fixed-exponent local-identity readout: for $H_pH_q=K$, its identity-union mass satisfies $H_p^{-1}+H_q^{-1}-K^{-1}\ge2/\sqrt K-1/K$. The new content is the exact selection and pooling law, not a stronger unconditional factorization conclusion.
+
+## 13. A shared anchor gives joint independence
+
+### Proposition 11: the complete image-forest law
+
+In the setting of Proposition 10, fix one anchor in each equal-image class, using only the full image list. Form the ratio of every other element of the class to its anchor. If $D_m$ distinct images occur, all $m-D_m$ ratios are jointly independent and uniform in $J$, conditional on that image list.
+
+**Proof.** In each class, choosing the anchor lift and every kernel ratio reconstructs every original lift uniquely: $X_j=H_jX_a$. Across $D_m$ classes, every prescribed ratio vector therefore has exactly $|J|^{D_m}$ lift tuples, among $|J|^m$ possibilities. This proves the joint law, including shared anchors. `CollisionStar` checks the star product equivalence and exact joint-fiber cardinality; the product across classes and probability interpretation are ordinary counting arguments.
+
+For the even-power map and halving-only readout of Section 12, let $\gamma=\gamma_E$. The forest is fixed before any ratio is examined. Execute its readouts in a predetermined order, stopping at the first factor. Given the images, complete failure has probability $\gamma^{m-D_m}$. Hence
+
+$$
+F_m=\mathbb E\,\gamma^{m-D_m}
+=\frac1{K^m}\sum_{d=0}^{\min(m,K)}(K)_d S(m,d)\gamma^{m-d},
+\qquad \Pr(\text{factor}\mid\text{unit pool})=1-F_m,
+$$
+
+where $S(m,d)$ is the Stirling number of the second kind. An exact nonnegative recurrence avoids a sum over image tuples: if $\gamma=A/B$, initialize $W_{0,0}=1$ and use
+
+$$
+W_{j+1,d}=B(K-d+1)W_{j,d-1}+A d W_{j,d},
+\qquad F_m=\frac{\sum_dW_{m,d}}{(KB)^m},
+$$
+
+with unavailable entries zero. For example, the general symbolic laws are
+
+$$
+1-F_2=\frac{1-\gamma}{K},\qquad
+1-F_3=\frac{(1-\gamma)(3K-2+\gamma)}{K^2}.
+$$
+
+The exact expected number of executed ratio readouts is
+
+$$
+\mathbb E[\text{readouts}]=\frac{1-F_m}{1-\gamma}\le2.
+$$
+
+Indeed, for $r=m-D_m$ available independent trials, the expectation is $1+\gamma+\cdots+\gamma^{r-1}$, interpreted as zero for $r=0$. All $m$ image powers remain charged, and a complete miss may execute all $m-D_m$ ratios. With a cached inverse per used anchor, the expected bit-cost bound of Section 12 continues to hold. Raw sampling changes success to $1-w^m+w^m(1-F_m)$.
+
+The gain and its scope are exact. With $c_m=1-(K)_m/K^m$,
+
+$$
+(1-\gamma)c_m\le1-F_m\le c_m
+\le\min\left(1,\frac{m(m-1)}{2K}\right).
+$$
+
+Thus the forest improves single-selected-collision success by at most a factor of two, and constant success still requires $m=\Omega(\sqrt K)$ for this full-image collision channel. This bound does not cover partial local collisions detected by gcds of unequal images, other readouts, or other source distributions. The [forest proof](../notes/image-collision-forest.md) specifies the full algorithm and its costs. Shared anchors remove a correlation obstacle; a general polynomial-cost acquisition theorem remains open.

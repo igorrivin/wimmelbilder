@@ -31,6 +31,7 @@ MODULES = (
     'RootedRelationGraph',
     'TracePowerSelector',
     'CollisionFiber',
+    'CollisionStar',
 )
 
 
