@@ -153,3 +153,40 @@ python3 code/modular_conjunction_probe.py --output code/results/modular-conjunct
 
 Its saved [exact controls](results/modular-conjunction-checks.json) accompany
 the [tensorCSP review](../notes/tensorcsp-residue-review.md).
+
+## Parity recovery and two arithmetic evaluators
+
+[parity_factor_recovery.py](parity_factor_recovery.py) recovers a factor
+from a supplied parity callback using at most `2*N.bit_length()-1` queries,
+each with at most two unary first-factor pins. It checks the final divisor.
+Its standalone tests use charged literal enumeration; they are not an
+efficient general counter.
+
+[shared_residue_network.py](shared_residue_network.py) constructs actual
+shared-digit residue and interval constraints, then performs capped exact
+variable elimination modulo two or four. It supplies the callback for a
+small end-to-end factor-recovery control. All disconnected scalar factors
+and declared unused variables are counted. Its 2048/4096-bit records are
+architecture descriptors only, without large tensor allocations or
+factorization attempts.
+
+[boolean_linear_closure.py](boolean_linear_closure.py) builds a parsimonious
+quadratic multiplication circuit for one factor-length class. It computes
+all affine consequences in its stated degree space and substitutes them.
+It gives an exact count on contradiction or after verifying at most two
+remaining candidates. Stalls and resource caps give no count.
+
+```sh
+python3 code/parity_factor_recovery.py --output code/results/parity-factor-recovery-replay.local.json
+python3 code/shared_residue_network.py --output code/results/shared-residue-network-replay.local.json
+python3 code/boolean_linear_closure.py --output code/results/boolean-linear-closure-replay.local.json
+```
+
+The saved [protocol checks](results/parity-factor-recovery-checks.json),
+[residue-network checks](results/shared-residue-network-checks.json), and
+[closure checks](results/boolean-linear-closure-checks.json) retain all
+declared outcomes. The [parity reduction](../notes/parity-isolation.md),
+[residue representation](../notes/shared-residue-network.md), and
+[closure derivation](../notes/boolean-linear-closure.md) state the respective
+proofs and remaining complexity premises. Numerical observations remain
+outside the theoretical manuscript.

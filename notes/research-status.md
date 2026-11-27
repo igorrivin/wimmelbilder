@@ -8,6 +8,18 @@ We are prioritizing a uniform probability-and-bit-cost theorem before practical 
 
 The [critical-path review](critical-path.md) now identifies the exact missing theorem and reviews the available constructions. The [conditional reduction](polynomial-reduction.md) proves expected polynomial bit work from uniformly frequent verified relations. The [matrix](acquisition-interface.md) and [graph](relation-graphs.md) constructions supply positive certificates; the [adaptive trace analysis](adaptive-power-selection.md) bounds one specified selector. The [image pool](image-collision-pool.md) and [shared-anchor forest](image-collision-forest.md) have exact conditional laws, with their image-size premise retained.
 
+The current arithmetic counting target now requires **parity alone**.
+The two proper ordered-factor solutions have different first-factor bit
+vectors, so scanning unary one-bit pins finds an odd count in at most
+$n$ queries. That pin isolates a singleton. Each remaining bit is read by
+adding just its own pin to the isolating pin, using at most $n-1$ further
+queries that can run in parallel. The
+[checked finite identities](../formalization/Wimmelbilder/TwoPointIsolation.lean)
+support this deterministic isolation; the resulting target is an evaluator
+for at most $2n-1$ networks with at most two unary pins each, with no
+accumulating prefix or new comparator tensors.
+See [parity isolation](parity-isolation.md).
+
 The current source target is more quantitative. [Local collision mass](local-collision-mass.md) has the checked identity $s=A+B-2Q$ and sufficient lower bound $s\ge|A-B|$ for two independent draws from an arbitrary joint local law. Uniform-marginal coupling and polynomial-cost rejection have explicit limits for this fixed pair event. [Norm-one torus sources](torus-local-concentration.md) supply an exact public sampler, complete fixed-power conditioning laws, and exact coefficient/readout probabilities. At $E=N+1$, the negative-character filter is erased from the powered-output distribution; raw gcd exits have a separate exact full-attempt formula. A public source with the needed inverse-polynomial local concentration remains unconstructed.
 
 The [manuscript](../manuscript/conditional-annihilators-and-feedback.md) is theoretical. Numerical runs and their outcomes are retained in working notes and saved data, outside that manuscript. The critical-path review distinguishes explicit polynomial-size graph covers from succinct covers and does not impose an explicit-expansion bound on the latter.
@@ -25,12 +37,14 @@ use separately constructed close-prime inputs; original-input bounded
 misses remain in the working note.
 
 The architect's [precision-two target](precision-two-counting-target.md)
-identifies another route. Proper-factor prefix counts on a distinct
+remains a stronger sufficient route. Proper-factor prefix counts on a distinct
 semiprime are at most two, so exact counts modulo four suffice. A
 precision-preserving recursion with bounded unchanged-precision branching
 would have polynomial cost. Existing contraction recovery raises precision
 and does not provide the required identity or closure invariant. This
 is an explicit open construction, independent of the source-rate route.
+The new bit-isolation reduction no longer requires that precision: a
+parity-preserving representation of its actual pinned queries is enough.
 
 A concrete tractable contraction class is now implemented in
 [`affine_mod4_contraction.py`](../code/affine_mod4_contraction.py).
@@ -45,8 +59,10 @@ are checked in Lean; Gaussian implementation and cost bounds are separate
 algorithmic arguments. Saved large controls are known-value contractions,
 not factor-counting experiments.
 
-The missing step is a public polynomial-size, count-preserving representation
-of the multiplication-prefix instances in that class. The
+For parity alone, the affine class needs only its base Gaussian system;
+the even corrections require no readout. The missing step is a public
+polynomial-size, parity-preserving representation of the one- and two-pin
+multiplication instances in that class. The
 [gauge compiler](affine-gauge-compiler.md) solves compatibility for a fixed
 local gate library and proves that the unmodified schoolbook multiplier,
 and one specified fusion, fail that particular gauge test. This does not
@@ -58,8 +74,26 @@ where $m\le n+1$. A shared recurrence constructs its multilinear arithmetic
 coefficients in $\operatorname{poly}(n)e^{2\sqrt{n+1}}$ work. The subsequent
 carry-sensitive interval count is still unresolved; sparse arithmetic
 coefficients do not make those Boolean tests affine. A stated fixed-degree
-linear-consequence procedure would suffice if its completeness were proved,
-but that completeness is an open target.
+linear-consequence procedure would suffice if its completeness were proved.
+It need only reduce to an affine candidate space of dimension $O(\log n)$,
+since polynomially many candidates can then be reconstructed and rechecked.
+Shared evaluation and exact candidate rechecking are now
+[Lean-checked](../formalization/Wimmelbilder/BooleanConsequences.lean);
+bounded-degree completeness remains open.
+
+The two live constructive probes are shared-residue elimination, with the
+same factor bits retained across every modulus, and fixed-degree Boolean
+consequence closure with explicit affine substitutions. The roadmap in
+[critical-path.md](critical-path.md#9-next-measurable-proof-questions)
+states their separate representation, cost and completeness requirements.
+They are alternative sufficient paths, not tasks that must all succeed.
+A random sound presentation need not always leave a small affine space:
+with polynomial preparation and per-candidate work, a polynomial bound on
+$\mathbb E[2^R]$ for its residual dimension $R$ suffices for exhaustive
+candidate checking in expected polynomial work. A useful low-dimension
+event with a proved cost-to-probability bound also suffices by restarting.
+Neither distributional claim is established, and mere invertible affine
+coordinate changes do not randomize full fixed-degree closure dimension.
 
 ## Checked chain of implications
 
@@ -87,7 +121,7 @@ The coefficient-feedback experiment completed sixteen trajectories of three read
 - Alternatively, prove that an inverse-polynomial fraction of initial joint states admit separating control words with inverse-polynomial `B^(-d)`. Together with the checked control theorem, this would give an explicit success bound.
 - For sample-dependent sources and feedback, count the actual joint law. A uniform-source estimate cannot be reused after conditioning on a relation extracted from that same source.
 - Separate space savings from arithmetic savings. Shared tables and streamed exponents help only to the extent that the costs of construction, lookup, readout, and coverage are all bounded.
-- Construct a polynomial-size representation of the proper-factor prefix count in an evaluable precision-two class, or prove the explicit arithmetic elimination/completeness target above. The small number of final solutions does not supply that representation.
+- Construct a polynomial-size, parity-preserving representation for the required one- and two-pin arithmetic queries, or prove the explicit shared-residue or fixed-degree completeness target above. The small number of final solutions does not supply that representation.
 
 No finite collection of failed seeds rules out a probabilistic algorithm.
 For fresh independent trials on each fixed input, the relevant expected

@@ -386,3 +386,38 @@ cost-to-success theorem; it need not succeed quickly on every seed.
 The accounting remains the same $\mu_N/s_N$ expected-work ratio described
 above, including failed searches, verification and evaluation. No such
 general representation-acquisition law is established here.
+
+## A sharper parity target with only two unary pins
+
+The newest reduction no longer requires the full prefix count modulo
+four. On the distinct-semiprime promise, proper ordered factors give two
+solutions with first-factor bit vectors $p,q$. Define, in $\mathbb F_2$,
+$$
+ a_i=p_i+q_i,\qquad b_{ij}=p_ip_j+q_iq_j.
+$$
+Some $a_i$ is one, and then the row $b_{ij}$ is one factor's bit vector.
+At most $n$ one-pin queries find such an $i$, followed by $n-1$ two-pin
+queries to read the other bits. The second stage is nonadaptive. These
+finite parity and isolation statements are checked in
+[TwoPointIsolation](../formalization/Wimmelbilder/TwoPointIsolation.lean);
+the [reduction note](parity-isolation.md) supplies the arithmetic and
+expected-work composition.
+
+This weakens the required representation theorem to parity preservation
+for the original multiplication network with at most two unary pins.
+The [shared-residue compiler](shared-residue-network.md) now builds actual
+networks for bounded exact contraction, and the
+[Boolean consequence procedure](boolean-linear-closure.md) computes a
+specified fixed-degree closure on actual multiplication equations.
+Neither has a proved polynomial expected completion bound on general
+inputs. The implementations distinguish exact completion, degree stalls
+and resource exits.
+
+A useful probabilistic target is a bound on expected candidate size.
+If a sound sampled presentation leaves affine dimension $R$, checking
+all candidates costs a polynomial factor times $2^R$. Thus polynomial
+$\mathbb E[2^R]$ suffices even with rare large residual dimensions.
+Merely randomizing pivot order or applying invertible affine coordinates
+cannot change the full fixed-degree closure space; a proposed sampler
+must vary something that can change its mathematical outcome, and its
+acquisition and evaluation costs remain charged.

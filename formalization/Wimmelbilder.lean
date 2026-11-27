@@ -36,3 +36,5 @@ import Wimmelbilder.CostTruncation
 import Wimmelbilder.SquareZeroContraction
 import Wimmelbilder.AffineFiberParity
 import Wimmelbilder.ModularConjunction
+import Wimmelbilder.BooleanConsequences
+import Wimmelbilder.TwoPointIsolation

@@ -151,8 +151,18 @@ product modulus, and become exact equality under an explicit range bound.
 It checks equality of the filtered solution sets and an indicator-count
 identity. A separate theorem checks componentwise contraction in a product
 coefficient ring. None of these identities presumes independent witnesses
-or inexpensive contraction. The library now has 38 theorem-bearing
-modules plus its umbrella.
+or inexpensive contraction.
+
+[BooleanConsequences](Wimmelbilder/BooleanConsequences.lean) checks
+soundness of evaluated equation combinations and Boolean reduction, and
+exact count preservation by rechecking an acquired candidate set that
+contains all genuine solutions. It does not prove bounded-degree
+completeness. [TwoPointIsolation](Wimmelbilder/TwoPointIsolation.lean)
+checks parity partitions, isolation of two distinguishable solutions by
+one coordinate pin, and singleton bit readout by a second pin. The
+semiprime interpretation, query count and expected-work amplification in
+[the parity note](../notes/parity-isolation.md) remain ordinary proofs.
+The library now has 40 theorem-bearing modules plus its umbrella.
 
 ## Optional numerical observations
 

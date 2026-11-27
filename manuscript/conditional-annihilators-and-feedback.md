@@ -21,6 +21,8 @@ reciprocal representation, while retaining the missing arithmetic
 representation and interval-counting premises.
 Section 27 distinguishes shared modular constraints from reductions of
 the coefficient ring.
+Section 28 sharpens the required precision to parity, using only one-
+and two-bit pins on the first factor.
 
 ## 2. Geometric differences and support saturation
 
@@ -1528,3 +1530,132 @@ This observation supplies no modulo-three evaluator. Modulo four is
 useful here because Section 25 actually evaluates its stated affine-parity
 class. Nested moduli such as $2,4,8$ add no congruence information beyond
 their largest member.
+
+## 28. Two-point isolation and parity-only factor recovery
+
+The modulo-four criterion in Section 23 is sufficient, but unnecessary
+for count precision. On the distinct-semiprime promise the proper
+ordered factor assignments are $(p,q)$ and $(q,p)$. Their first-factor
+bit vectors differ. Let $S_{i,1}$ denote the assignments with that bit
+$i$ equal to one. Then
+$$
+ a_i=|S_{i,1}|\bmod2=p_i+q_i\quad\text{in }\mathbb F_2.
+$$
+Some $a_i$ is one. That pin isolates exactly one of the two assignments.
+For any other bit $j$, a query with just the two pins $i=1,j=1$ returns
+$$
+ b_{ij}=p_i p_j+q_i q_j,
+$$
+which is bit $j$ of the isolated factor. Hence at most $n$ isolation
+queries and $n-1$ readout queries recover a factor. The second stage is
+nonadaptive and no growing prefix or orientation comparator is required.
+Direct division verifies the final answer.
+
+The finite pin-parity, two-point isolation and singleton bit-readout
+statements are **Lean-checked** in
+[TwoPointIsolation](../formalization/Wimmelbilder/TwoPointIsolation.lean).
+The semiprime divisor classification, parsimonious circuit encoding and
+$2n-1$ query bound are ordinary arguments. The resulting sufficient
+interface is a polynomial-cost parity evaluator for the proper-factor
+network with at most two unary first-factor pins. A representation may
+depend on the query, and need only preserve parity. Constructing that
+representation remains open. For the acquired affine-parity class,
+parity uses only its affine base count; even corrections disappear.
+
+The moment queries can also share a fixed arithmetic contraction
+schedule. In the square-zero algebra
+$D=\mathbb F_2[\epsilon_0,\ldots,\epsilon_{n-1}]/
+(\epsilon_j\epsilon_k:\text{all }j,k)$, attach weight
+$1+b_j\epsilon_j$ to factor bit $j$. Contraction gives
+$|S|+\sum_j a_j\epsilon_j$. After choosing $a_i=1$, a second pass in
+$D_i[u]/(u^2)$, where $D_i$ omits $\epsilon_i$, weights bit $i$ by
+$1+b_i u$ and the others by $1+b_j\epsilon_j$. The mixed coefficients
+are $b_{ij}$. Both algebras have dimension $O(n)$ and multiplication
+cost $O(n)$ over $\mathbb F_2$. A schedule valid for these boundary
+weights therefore lifts from $W$ scalar operations to $O(nW)$ bit work.
+This ordinary sharing identity does not bound $W$ for the arithmetic
+network, or justify a scalar-only simplification over the lifted algebra.
+For example $z^2=z$ holds on scalar $\mathbb F_2$ values but fails for
+nonzero square-zero elements; agreement only on scalar inputs does not
+justify such a lift.
+
+Probabilistic polynomiality suffices. Put $Q=2n-1$. If each query aborts
+or gives a wrong answer with conditional probability at most $1/(2Q)$,
+uniformly over reached histories, an entire attempt succeeds with
+probability at least one half. Arithmetic verification excludes false
+factor outputs. Mean attempt cost $\mu_N$ then gives mean restarted
+work at most $2\mu_N$, without cost-success independence within a trial.
+
+For example, suppose fresh independent repetitions of each query return
+a bit almost surely, with correctness probability at least $1/2+\gamma$
+and mean cost at most $M$, uniformly over the allowed queries. An odd
+number $r\ge Q/(2\gamma^2)$ of repetitions has majority error at most
+$1/(4r\gamma^2)\le1/(2Q)$ by the variance bound for the number of
+correct answers. The mean attempt cost is at most
+$QrM+\operatorname{poly}(n)$. Polynomial $M$ and inverse-polynomial
+$\gamma$ thus suffice for polynomial expected factorization. These are
+ordinary conditional probability arguments, not guarantees established
+for the current contraction constructions.
+
+## 29. Sound linear consequences and expected candidate size
+
+Encode the multiplication circuit and its unary pins by quadratic
+equations $g_a=0$ in the Boolean ring
+$$
+ \mathcal B_V=\mathbb F_2[x_1,\ldots,x_V]/(x_i^2-x_i).
+$$
+The uniquely determined internal wires preserve the count. Let $F_d$
+be the vector space of multilinear polynomials of degree at most $d$.
+For a fixed degree bound $D$, form the row space
+$$
+ \mathcal M_D(g)=\sum_{a:\deg g_a\le D}g_aF_{D-\deg g_a}.
+$$
+Its intersection with $F_1$ consists of sound affine consequences.
+Eliminate higher-degree columns first to acquire that intersection,
+then substitute independent affine equations into the original gates
+and repeat. Affine substitution and Boolean reduction preserve degree
+at most two. Every successful substitution round removes at least one
+free coordinate, so there are at most $V$ such rounds. With polynomially
+many gates and fixed $D$, the matrices and the entire procedure have
+$V^{O(D)}$ bit cost. This is a bound on computing the specified closure,
+not a completeness theorem for it.
+
+The sound evaluation of equation multiples and combinations, Boolean
+reduction at Boolean assignments, and exact rechecking of a candidate
+set containing all genuine solutions are **Lean-checked** in
+[BooleanConsequences](../formalization/Wimmelbilder/BooleanConsequences.lean).
+The matrix algorithm, degree accounting and reconstruction of the affine
+candidate space are ordinary proofs. A contradiction proves count zero.
+If the residual affine dimension is $R$, checking all $2^R$ candidates
+against the original gates recovers the exact count. Thus
+$R=O(\log n)$ suffices for polynomial work; dimension at most one is a
+particularly small special case.
+
+A randomized presentation may suffice without a uniform bound on every
+resulting dimension. For a nonnegative integer-valued residual dimension
+$R_N$, the exact tail identity is
+$$
+ \mathbb E[2^{R_N}]
+     =1+\sum_{k\ge1}2^{k-1}\Pr(R_N\ge k).
+$$
+It follows by summing
+$2^r=1+\sum_{k=1}^r2^{k-1}$ and using nonnegative summands.
+Polynomial expected preparation cost and polynomial
+$\mathbb E[2^{R_N}]$, with polynomial work per checked candidate, give
+polynomial expected evaluation. Alternatively, polynomial-cost attempts
+that reach $R_N\le c\log_2 n$ with inverse-polynomial probability can
+be restarted after verifying that dimension bound. These are sufficient
+distributional targets; no such presentation sampler is supplied here.
+
+One class of seed changes cannot alter full closure completeness.
+An invertible affine coordinate change is an automorphism of
+$\mathcal B_V$ preserving each $F_d$ bijectively. It preserves the degree
+of every nonzero polynomial and carries $\mathcal M_D(g)$ exactly onto
+$\mathcal M_D(\phi(g))$, including their affine intersections. After
+restriction the same argument applies to the remaining free coordinates.
+Thus row order, pivot order and invertible affine reparametrization cannot
+change the result of the fully computed closure for the fixed generator
+presentation. They can change running time and capped behavior. Sampling
+a different gate presentation or auxiliary-variable construction is a
+different operation whose acquisition costs and dimension law must be
+analyzed. No lower bound against those alternatives follows here.

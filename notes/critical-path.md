@@ -1,6 +1,6 @@
 # What remains to prove polynomial expected work
 
-For the relation-based route, the decisive unresolved statement is an acquisition theorem, not a certificate-size or verification theorem. The repository now proves how sufficiently frequent positive relations for fresh uniform units would yield expected-polynomial factoring. It does not yet construct a source with that frequency on every promised semiprime. The separate counting route now has an exact polynomial evaluator for supplied affine-parity networks modulo four; constructing a suitable representation of the multiplication-prefix count remains open.
+For the relation-based route, the decisive unresolved statement is an acquisition theorem, not a certificate-size or verification theorem. The repository now proves how sufficiently frequent positive relations for fresh uniform units would yield expected-polynomial factoring. It does not yet construct a source with that frequency on every promised semiprime. The current counting target is weaker than full counting modulo four: deterministic bit isolation reduces factoring to at most $2n-1$ parity queries, each with at most two unary pins on the original proper-factor network. An exact polynomial evaluator is available for supplied affine-parity networks, but constructing a suitable arithmetic representation remains open.
 
 This note reviews that implication, the exact contributions of the current algebraic constructions, and the next arithmetic statements worth trying to prove. It concerns distinct odd semiprimes $N=pq$, with $n=\operatorname{bitlength}N$. Even and square semiprimes admit separate elementary preludes. No claim about arbitrary-composite recognition follows merely from this promised search problem.
 
@@ -391,7 +391,49 @@ Translations and conductor changes remove the *assumption* that one stays in a f
 
 **3. Close the formal probability composition while arithmetic work continues.** Formalize the random-waiting transfer to the next accepted relation, the fresh CRT halving law, and their composition with the already checked completion and batch lemmas. A subsequent machine-cost development could certify (2). This would strengthen assurance of the reduction and prevent conditioning mistakes, but would not supply the acquisition premise. It is worthwhile in parallel, not a replacement for targets 1 or 2.
 
-## 8. An alternative exact-counting target
+## 8. The current parity target and its alternatives
+
+### Unary pins reduce the required count precision to one bit
+
+The parsimonious proper-factor network for $N=pq$ has exactly two full
+solutions, corresponding to $(p,q)$ and $(q,p)$. Their first-factor bit
+vectors differ. For a first-factor coordinate $i$, pinning that bit to one
+leaves count parity $p_i+q_i$ in $\mathbb F_2$. At least one coordinate
+therefore gives odd count. Scan at most $n$ coordinates to find it.
+This first odd answer isolates one of the two solutions without a
+comparison gate or a change to the original tensor family.
+
+Retain the isolating pin $i=1$. For every other coordinate $j$, query the
+same original network with just the two pins $i=1,j=1$. Because the first
+pin already isolates a singleton, the answer is that solution's bit $j$.
+These $n-1$ queries need no accumulating prefix and can be evaluated in
+parallel once $i$ is known. Equivalently, the first moments are
+$a_i=p_i+q_i$, and the second moments are
+$b_{ij}=p_ip_j+q_iq_j$ over $\mathbb F_2$; any row with $a_i=1$ recovers
+one factor's bits. Check the reconstructed proper divisor directly.
+Thus parity on networks with at most two unary pins suffices in at most
+$2n-1$ queries. The generic pin identities, existence
+of an isolating coordinate for two distinct bit vectors, and odd-branch
+rule are checked in
+[TwoPointIsolation](../formalization/Wimmelbilder/TwoPointIsolation.lean).
+The arithmetic circuit semantics and query-cost composition are ordinary
+proofs, described in [parity isolation](parity-isolation.md).
+
+The more general odd-count branch rule is also checked: the zero and one
+branches partition the current solutions, so querying one branch suffices
+to retain odd count without a uniqueness assumption. That rule remains
+useful for other solution sets, but the two-solution promise gives the
+stronger two-pin interface above.
+
+Consequently a new representation needs to preserve only parity for
+these queries. If its local tables reduce to supplied affine Boolean
+constraints, only the base Gaussian calculation is needed; even
+corrections and single-insertion calculations disappear modulo two.
+No general multiplication representation in that class is known. The
+previous modulo-four evaluator remains useful and correct, but precision
+two is no longer a necessary target for this factoring reduction.
+
+### The stronger modulo-four route remains sufficient
 
 The [architect's precision-two analysis](precision-two-counting-target.md)
 uses the proper ordered-factor prefix count $C_N(z)\in\{0,1,2\}$.
@@ -410,8 +452,8 @@ children evaluated modulo two, polynomial descriptor and entry costs,
 and a constant-size base case. The two recurrence bounds in the linked
 note prove polynomial total work under these requirements. The unresolved
 operation is recovery with those properties; a sparse input solution set
-alone does not establish it. This is a second primary construction target,
-alongside the source and control targets in Section 7.
+alone does not establish it. This remains an alternative sufficient
+construction, alongside parity evaluation and the source/control routes.
 
 ### An evaluator has now been acquired for an explicit class
 
@@ -480,17 +522,45 @@ effect on that indicator's count modulo four. The note gives polynomial
 floor-sum evaluation on a supplied sufficiently pinned chart, but the
 number of those charts may be exponential. Its other concrete target is
 a constant-degree Macaulay consequence procedure: acquire enough linear
-consequences to leave at most two candidate assignments, then check them
-against every original gate. Fixed-degree work is polynomial; completeness
-on every promised arithmetic prefix is the unproved part. The at-most-two
-true solutions do not imply that bounded degree suffices.
+consequences to leave a polynomial-size affine candidate set, then check
+every candidate against every original gate. Residual dimension at most
+$C\log_2 n$ for a fixed $C$ is sufficient; dimension at most one is a
+stronger convenient stopping condition. Fixed-degree work is polynomial;
+completeness on every required one- or two-pin instance is the unproved part.
+The at-most-two true solutions do not imply that bounded degree suffices.
 
 For any randomized rewriting or consequence search, failed attempts and
 verification remain charged. The intended goal is a polynomial mean-work
 to success-probability ratio on each fixed input, not a worst-case time
 bound on every seed. The existing truncation theorem permits rare costly
 runs under its stated mean-cost and success guarantees; it does not supply
-those guarantees for a new representation finder.
+those guarantees for a new representation finder. A sufficient uniform
+condition is $\mu_{N,z}/s_{N,z}\le n^C$ for each required one- or two-pin set
+$z$, with a successful attempt returning a sound exact parity result and
+an unsuccessful one explicitly inconclusive. Fresh restarts then give
+expected total query work $O(n^{C+1})$. Averaging over pin sets or over
+an input distribution does not establish that conditional guarantee.
+
+There is also a direct expected-work criterion without restarting or a
+uniform small-dimension bound. Suppose a genuinely sampled presentation
+and sound closure leave an affine candidate space of random dimension
+$R_{N,z}$. If preparation and each reconstruction/recheck cost polynomial
+work, a variant that checks all $2^{R_{N,z}}$ candidates has polynomial
+expected work whenever $\mathbb E[2^{R_{N,z}}]$ is polynomial, uniformly
+for the required pin sets. Rare large dimensions are allowed. The exact
+tail identity is
+
+\[
+\mathbb E[2^{R_{N,z}}]
+ =1+\sum_{k\ge1}2^{k-1}\Pr(R_{N,z}\ge k).
+\]
+
+Alternatively, polynomial-cost capped trials with
+$\Pr(R_{N,z}\le c\log_2 n)\ge n^{-b}$ give a sufficient restart bound
+for fixed $b,c$. Neither law is established for the current arithmetic
+family. Invertible affine reparameterizations alone do not change the
+full fixed-degree closure dimension; a useful distribution theorem needs
+genuinely different presentations or another explicitly analyzed operation.
 
 The [adaptive prime-sum search](weighted-sum-search.md) meanwhile supplies
 a fully constructive gap-dependent branch. With a known fifth-root
@@ -503,7 +573,55 @@ windows and explicit caps; the general fallback is a theorem-level
 composition with the cited algorithm. Further weighted-grid compression
 must handle both square-root centering errors and all candidate witnesses.
 
-## 9. Present conclusion
+## 9. Next measurable proof questions
+
+The following are alternative sufficient paths. A proof need not solve
+all of them.
+
+1. **Shared-residue elimination.** Keep every modulus coupled to the same
+   factor bits, and give an explicit representation that stays closed under
+   the at-most-two unary pins used above. Prove both exact joint parity and a polynomial
+   expected construction/evaluation cost. The next concrete question is
+   which intermediate symbolic state or elimination invariant can be
+   bounded without expanding the full residue-product domain. A product
+   of separately computed counts does not answer it.
+
+2. **Fixed-degree Boolean consequence closure.** For a fixed public degree
+   $D$, preserve the original quadratic gates and explicit affine
+   expressions for every original wire. Substitution creates at most
+   quadratic expressions, with $O(V^2)$ Boolean monomials per gate; it does
+   not cause unbounded polynomial degree. A degree-$D$ row space has
+   $V^{O(D)}$ size, and independent linear rank growth gives at most $V$
+   rounds. Reconstruction from free variables and rechecking every
+   original equation make completed counts sound. Preservation of satisfied
+   equations under shared evaluation, and exact rechecking of an explicitly
+   covering candidate set, are checked in
+   [BooleanConsequences](../formalization/Wimmelbilder/BooleanConsequences.lean),
+   not the affine-substitution compiler, rank algorithm or completeness.
+   A next theorem to prove or refute is a uniform residual-dimension bound
+   of $O(\log n)$ for this procedure, or one of the expected-size or
+   capped-trial distribution bounds above for genuine random presentations.
+   These are sufficient alternatives, not a requirement that every
+   sampled presentation have small dimension. Rank stalls
+   and resource caps are inconclusive. Small checks should retain stalls
+   and track residual dimensions, row/term growth and reconstruction
+   correctness; successful examples alone do not establish the theorem.
+
+3. **A different parity-preserving representation.** Acquire an explicit
+   polynomial-size rewriting into the affine class, or another proved
+   tractable parity class. Charge local tables, auxiliary assignments,
+   verification and all shared variables. Equivalence must preserve parity;
+   introducing an even multiplicity can erase the needed odd answer.
+   A randomized finder is acceptable under the per-query mean-cost to
+   completion-probability bound above. No per-seed worst-case polynomial
+   claim is required.
+
+The relation, source and control targets in Sections 1–7 remain independent
+alternatives with their own quantitative premises. Improvements to a
+particular representation or sampler should be committed as checked
+partial results while the missing arithmetic premise stays explicit.
+
+## 10. Present conclusion
 
 The [shared-modulus construction](tensorcsp-residue-review.md) provides
 another exact representation target. Each small-modulus digit tracker is
@@ -519,6 +637,6 @@ so ordinary low-rank compression across the complete factor cut cannot
 be presumed. This does not exclude a symbolic or differently ordered
 representation.
 
-There is a rigorous conditional route to expected polynomial bit work, and several exact ways to compile or exploit acquired structure. No reviewed source yet proves the uniform inverse-polynomial acquisition or separation premise. The forest and graph improvements identify useful algebraic sharing. Exact character-kernel construction now has a linear compiler, and projective actions admit an exact public uniform sampler. An exact norm-one sampler and fixed-filter character law now separate publicly available asymmetry from actual local concentration. The counting route now also has an exact polynomial evaluator for the supplied affine-parity class and a public subexponential reciprocal-coefficient construction. It still lacks a polynomial acquisition or elimination theorem for the multiplication-prefix family.
+There is a rigorous conditional route to expected polynomial bit work, and several exact ways to compile or exploit acquired structure. No reviewed source yet proves the uniform inverse-polynomial acquisition or separation premise. The forest and graph improvements identify useful algebraic sharing. Exact character-kernel construction now has a linear compiler, and projective actions admit an exact public uniform sampler. An exact norm-one sampler and fixed-filter character law now separate publicly available asymmetry from actual local concentration. The counting route now also has a deterministic parity-only reduction, an exact polynomial evaluator for the supplied affine-parity class, and a public subexponential reciprocal-coefficient construction. It still lacks a polynomial acquisition or elimination theorem for the required unary-pinned multiplication networks.
 
-The next successful theoretical step must provide a quantitative arithmetic source theorem or an evaluable, count-preserving representation of the arithmetic family. Compact representation, reliable verification, a richer implicit catalog, removal of one invariant, or a finite favorable model cannot substitute for that statement.
+The next successful theoretical step must provide a quantitative arithmetic source theorem or an evaluable, parity-preserving representation of the required one- and two-pin arithmetic family. Compact representation, reliable verification, a richer implicit catalog, removal of one invariant, or a finite favorable model cannot substitute for that statement.

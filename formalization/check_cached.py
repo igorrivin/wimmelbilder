@@ -49,6 +49,8 @@ MODULES = (
     'SquareZeroContraction',
     'AffineFiberParity',
     'ModularConjunction',
+    'BooleanConsequences',
+    'TwoPointIsolation',
 )
 
 
