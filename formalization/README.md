@@ -70,6 +70,12 @@ The [acquisition target](../notes/relation-acquisition-target.md) identifies the
 
 [PowerPermutationCertificate](Wimmelbilder/PowerPermutationCertificate.lean) proves the iterated power-label identity, annihilation from a supplied cycle, positivity of the product of differences, coverage of cycles of length at most `r`, and the explicit bound `P <= a^(r*r)`. The spectral argument producing local permutations from characteristic-polynomial equality and the repeated-prime lift are ordinary mathematical proofs in [the acquisition interface](../notes/acquisition-interface.md). The module does not claim to formalize those steps or to find the required collisions efficiently.
 
+## Variable-power relation graphs
+
+[VariablePowerCycle](Wimmelbilder/VariablePowerCycle.lean) checks propagation along varying edge exponents, the closed-cycle annihilator, positivity when the two products differ, and its bit-size bound. [RootedRelationGraph](Wimmelbilder/RootedRelationGraph.lean) checks the join of two unreduced root-path certificates and the commutative normalization-defect identity. It never cancels a common exponent without retaining its root-of-unity defect.
+
+The [graph extractor](../notes/relation-graphs.md) uses a spanning tree and an edge scan. Its Python search, bit-cost analysis, and the unresolved probability of acquiring useful edges are not formalized by these algebraic lemmas.
+
 ## Optional numerical observations
 
 [observations/LargeStreamChecks.lean](observations/LargeStreamChecks.lean) retains two endpoint fixtures from the R114 2048- and 4096-bit experiments. It checks them by executing `fastResidueStream`. It is a separate executable, is not imported by `Wimmelbilder`, and contains no theorem certifying the literal expected endpoints.

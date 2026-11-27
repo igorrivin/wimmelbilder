@@ -27,6 +27,8 @@ MODULES = (
     'RelationExistence',
     'AcceptedBatch',
     'PowerPermutationCertificate',
+    'VariablePowerCycle',
+    'RootedRelationGraph',
 )
 
 

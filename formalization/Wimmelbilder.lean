@@ -14,3 +14,5 @@ import Wimmelbilder.PrimeDeficiencyProbability
 import Wimmelbilder.RelationExistence
 import Wimmelbilder.AcceptedBatch
 import Wimmelbilder.PowerPermutationCertificate
+import Wimmelbilder.VariablePowerCycle
+import Wimmelbilder.RootedRelationGraph
