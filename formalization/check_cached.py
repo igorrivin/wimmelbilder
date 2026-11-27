@@ -57,6 +57,7 @@ MODULES = (
     'ProjectionReadout',
     'CarryWindows',
     'ReverseDifferentiation',
+    'AffineCaseSplit',
 )
 
 

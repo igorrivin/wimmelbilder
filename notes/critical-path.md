@@ -23,7 +23,7 @@ literal carry-window keys can remain exponentially numerous.
 | Alternative route | Acquired result | Missing quantitative statement |
 |---|---|---|
 | Arithmetic DAG / semantic aggregation | Exact residue compiler and linear coefficient-cost reverse readout | Polynomial expected total acquisition and evaluation, or a polynomial useful-trial ratio |
-| Projected divisor candidates | Sound affine image, exact checking of its $2^r$ candidates | Useful low $r$ on a sampled factor-containing class, with its probability and preparation cost |
+| Projected divisor candidates | Sound affine images, case-based constraints, exact checking of $2^r$ candidates | Useful low $r$, or effective empty-half refutation with a conditional cost/rate bound on a factor-containing class |
 | Verified positive relations | Selection-safe completion and independent halving readout | A public relation source with sufficient accepted mass at its actual cost |
 
 For fresh direct-factor trials the common sufficient target is
@@ -671,12 +671,90 @@ factor event. Fresh restart work is the actual trial ratio $\mu_N/s_N$;
 no independence between trial cost and success is required. This is an
 alternative to the parity/moment route, not an extra requirement on it.
 
-The current grid does not prove this probability bound. All 96 capped
+The earlier unbranched grid does not prove this probability bound. All 96 capped
 projected readouts finish on its small controls, but every unpinned
 degree-two first-factor projection still has rank $\alpha-2$, the full
 odd fixed-length candidate range. Much of the observed completion is
 therefore bounded trial enumeration, despite changes in internal ranks.
 No polynomial expected-size or useful-seed theorem is established.
+
+### Case splitting acquires additional projected information
+
+The [case-closure backend](affine-case-closure.md) now implements a stronger
+sound inference rule. For a current first-factor cover $A$ and a linear
+form $\ell$, close the two systems with $\ell(x)=0$ and $1$. Intersect
+each returned cover with its known half even if the call caps, then set
+\[
+ A'=A\cap\operatorname{Aff}(B_0\cup B_1).
+\]
+Every genuine solution remains covered. Retain the original quadratics
+and all global affine equations; only consequences valid across the case
+union become global. A missing chart falls back to its known half, and a
+resource exit never establishes emptiness. Synthetic controls demonstrate
+new common affine equations even when both branches are nonempty.
+
+[AffineCaseSplit](../formalization/Wimmelbilder/AffineCaseSplit.lean)
+checks this covering argument, Boolean gating, and the exact identity
+$\operatorname{Aff}_{\mathbb F_2}\{p,q\}=\{p,q\}$ using arbitrary finite
+affine combinations. Thus the exact first-factor affine hull would solve
+the two-point promise, but its public acquisition remains the problem.
+For fixed degree, polynomially many calls and hull operations have
+polynomial work. Sweeps repeated only after strict projected-rank decrease
+use at most $O(\alpha^2)$ branch calls for an $\alpha$-mask schedule.
+This bounds the sound inference procedure, not its final rank.
+
+The six declared coordinate-split trials make three strict projected
+gains. At $N=60491$, the two presentations change ranks $6\to5$ and
+$6\to4$. The latter enables the unchanged 16-candidate readout where
+its baseline capped; the other four trials retain ranks four or five.
+All three gains come from derived empty-branch contradictions, with every
+closure call and failed branch charged. This is actual new factor
+information, but no asymptotic useful-rank or seed-rate theorem.
+
+A narrower [inherited-matrix procedure](case-split-derivations.md) also
+shares one base degree-$D$ row basis across both cases of several forms. Its raw common affine
+consequences have degree-$D+1$ certificates. That inclusion does not
+extend automatically to branch substitution that lowers generator degree,
+semantic contradiction completion, or iterated affine closure. The actual
+shared-matrix control acquires three global rows and, after a charged root
+refresh, reduces full residual dimension $38\to31$ while first-factor
+rank stays $4\to4$. Reduced matrix construction work and reduced internal
+dimension must still be distinguished from better factor acquisition.
+
+### Random directions give a precise remaining refutation target
+
+The [public direction sampler](random-affine-refutation.md) makes the
+geometric part explicit. If a sound rank-$r$ cover contains the two true
+vectors and $r\ge2$, a uniformly nonzero functional puts both in one half
+with probability
+\[
+ \frac{2^{r-1}-1}{2^r-1}\ge\frac13.
+\]
+The other half is empty of genuine solutions. This finite count is
+Lean-checked. Sampling an ambient uniform word and rejecting constant
+restrictions produces exactly this law. One raw word, treating a constant
+restriction as failure, instead has favorable probability
+$1/2-2^{-r}\ge1/4$. No factors are needed to sample either distribution.
+
+What remains is effective arithmetic refutation. Conditional on every
+reached history, suppose the complete trial has mean bit cost at most $M$.
+Conditional additionally on a favorable split, suppose it commits a
+useful sound refutation/update with probability at least $\eta$. Include both branches,
+sampling, merging and refresh; a contradiction computed before a later
+cap that prevents installation is not this event. Then expected work to
+rank at most one is bounded by $3\alpha M/\eta$ for accepted directions,
+or $4\alpha M/\eta$ for one raw word, plus preparation and final checking.
+This follows by summing costs over reached trials, with no within-trial
+cost/success independence. Stopping at rank $O(\log n)$ also suffices.
+Only a useful public length class needs the bound for direct search;
+capped uniform class selection costs an additional $O(n)$ factor.
+
+The six random-mask trials retain all 48 completed splits: 27 favorable
+same-half splits, one committed rank gain, and no additional completed
+16-candidate readout. Eight actual 2048-/4096-bit controls test the sampler
+alone, with no refutation or factoring claim. These records do not prove
+uniform inverse-polynomial $\eta$. They identify exactly which arithmetic
+step must improve; the constant geometric probability is already known.
 
 ### Smaller exact column descriptions are available
 
@@ -770,11 +848,24 @@ all of them.
    [BooleanConsequences](../formalization/Wimmelbilder/BooleanConsequences.lean),
    not the affine-substitution compiler, rank algorithm or completeness.
    The sharper multiplication-specific question is whether genuine public
-   presentation sampling yields a useful first-factor projection-rank law.
-   Prove the expected-size criterion or the actual-class low-rank event
-   above, charging public class selection and rechecking. Internal rank
-   changes alone are insufficient. The direct projected route can return
-   checked factors without supplying every pinned parity answer. For a
+   presentation sampling or sound case inference yields a useful
+   first-factor projection-rank law. The new specific target is a uniform
+   conditional lower bound for committing an empty-half refutation under
+   the public sampler and actual trial budget. The geometric favorable
+   probability alone is insufficient. A concrete next sampler can use only
+   one or two independent chart coordinates: choose a uniform unordered
+   pair from the zero functional and the $r$ coordinate projections, and
+   add them. If the hidden difference has weight $t$, its favorable
+   fraction is $1-t(r+1-t)/\binom{r+1}{2}\ge1/3$ for $r\ge2$.
+   Free observed coordinates of an affine chart give such projections,
+   so the actual pins can be individual factor bits or their pairwise XORs.
+   This unimplemented choice may change the refuter's cost or effective
+   rate; the same geometric bound alone establishes neither improvement.
+   Alternatively prove the expected-size criterion or the actual-class
+   low-rank event above, charging public class
+   selection and rechecking. Internal rank changes alone are insufficient.
+   The direct projected route can return checked factors without supplying
+   every pinned parity answer. For a
    parity backend, the completion guarantee must instead cover its actual
    required pin sets. Keep these alternative targets distinct. Rank stalls
    and closure caps remain inconclusive even if a separately charged

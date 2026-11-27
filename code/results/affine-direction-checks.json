@@ -1,0 +1,249 @@
+{
+  "all_passed": true,
+  "models": [
+    {
+      "accepted_ambient_words": 3,
+      "basis": [
+        1,
+        2
+      ],
+      "distinct_nonconstant_restrictions": 3,
+      "equal_fiber_size": 1,
+      "offset": 0,
+      "width": 2
+    },
+    {
+      "accepted_ambient_words": 6,
+      "basis": [
+        3,
+        6
+      ],
+      "distinct_nonconstant_restrictions": 3,
+      "equal_fiber_size": 2,
+      "offset": 1,
+      "width": 3
+    },
+    {
+      "accepted_ambient_words": 14,
+      "basis": [
+        3,
+        5,
+        8
+      ],
+      "distinct_nonconstant_restrictions": 7,
+      "equal_fiber_size": 2,
+      "offset": 5,
+      "width": 4
+    },
+    {
+      "accepted_ambient_words": 24,
+      "basis": [
+        3,
+        12
+      ],
+      "distinct_nonconstant_restrictions": 3,
+      "equal_fiber_size": 8,
+      "offset": 17,
+      "width": 5
+    },
+    {
+      "accepted_ambient_words": 31,
+      "basis": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "distinct_nonconstant_restrictions": 31,
+      "equal_fiber_size": 1,
+      "offset": 0,
+      "width": 5
+    }
+  ],
+  "resource_controls": [
+    {
+      "caps": {
+        "max_bit_work": 250000000,
+        "max_rank": 8192,
+        "max_raw_draws": 0,
+        "max_width": 8192
+      },
+      "draws": [],
+      "logical_basis_bits_bound": 6,
+      "logical_index_bits_bound": 24,
+      "logical_vector_and_draw_bits_bound": 38,
+      "rank": 2,
+      "reason": "raw_draws",
+      "status": "resource_limit",
+      "width": 3,
+      "work": {
+        "basis_xor_bits": 0,
+        "basis_xors": 0,
+        "charged_bit_work": 9,
+        "dot_bit_work_bound": 0,
+        "dot_products": 0,
+        "input_bit_reads": 9,
+        "random_bits": 0,
+        "random_words": 0,
+        "restriction_encoding_bit_work_bound": 0
+      }
+    },
+    {
+      "caps": {
+        "max_bit_work": 250000000,
+        "max_rank": 8192,
+        "max_raw_draws": 2,
+        "max_width": 8192
+      },
+      "draws": [
+        {
+          "accepted": false,
+          "mask_hex": "0x0",
+          "offset_value": 0,
+          "restriction_hex": "0x0"
+        },
+        {
+          "accepted": false,
+          "mask_hex": "0x0",
+          "offset_value": 0,
+          "restriction_hex": "0x0"
+        }
+      ],
+      "logical_basis_bits_bound": 6,
+      "logical_index_bits_bound": 40,
+      "logical_vector_and_draw_bits_bound": 52,
+      "rank": 2,
+      "reason": "raw_draws",
+      "status": "resource_limit",
+      "width": 3,
+      "work": {
+        "basis_xor_bits": 0,
+        "basis_xors": 0,
+        "charged_bit_work": 81,
+        "dot_bit_work_bound": 54,
+        "dot_products": 6,
+        "input_bit_reads": 9,
+        "random_bits": 6,
+        "random_words": 2,
+        "restriction_encoding_bit_work_bound": 12
+      }
+    },
+    {
+      "caps": {
+        "max_bit_work": 250000000,
+        "max_rank": 8192,
+        "max_raw_draws": 8,
+        "max_width": 2
+      },
+      "draws": [],
+      "rank": 2,
+      "reason": "shape",
+      "status": "resource_limit",
+      "width": 3,
+      "work": {
+        "basis_xor_bits": 0,
+        "basis_xors": 0,
+        "charged_bit_work": 0,
+        "dot_bit_work_bound": 0,
+        "dot_products": 0,
+        "input_bit_reads": 0,
+        "random_bits": 0,
+        "random_words": 0,
+        "restriction_encoding_bit_work_bound": 0
+      }
+    },
+    {
+      "caps": {
+        "max_bit_work": 0,
+        "max_rank": 8192,
+        "max_raw_draws": 8,
+        "max_width": 8192
+      },
+      "draws": [],
+      "rank": 2,
+      "reason": "validation_bit_work",
+      "status": "resource_limit",
+      "width": 3,
+      "work": {
+        "basis_xor_bits": 0,
+        "basis_xors": 0,
+        "charged_bit_work": 0,
+        "dot_bit_work_bound": 0,
+        "dot_products": 0,
+        "input_bit_reads": 0,
+        "random_bits": 0,
+        "random_words": 0,
+        "restriction_encoding_bit_work_bound": 0
+      }
+    },
+    {
+      "caps": {
+        "max_bit_work": 9,
+        "max_rank": 8192,
+        "max_raw_draws": 8,
+        "max_width": 8192
+      },
+      "draws": [],
+      "logical_basis_bits_bound": 6,
+      "logical_index_bits_bound": 176,
+      "logical_vector_and_draw_bits_bound": 94,
+      "rank": 2,
+      "reason": "sampling_bit_work",
+      "status": "resource_limit",
+      "width": 3,
+      "work": {
+        "basis_xor_bits": 0,
+        "basis_xors": 0,
+        "charged_bit_work": 9,
+        "dot_bit_work_bound": 0,
+        "dot_products": 0,
+        "input_bit_reads": 9,
+        "random_bits": 0,
+        "random_words": 0,
+        "restriction_encoding_bit_work_bound": 0
+      }
+    }
+  ],
+  "schema": "affine-direction-v1",
+  "source_sha256": "5734ab74777f270d132d02c3729814532f3b0530e51bd18243be58fed0016a5d",
+  "stopped_sources": [
+    {
+      "accepted_restriction_counts": {
+        "1": 2,
+        "2": 2,
+        "3": 2
+      },
+      "failures": 2,
+      "raw_draw_cap": 1,
+      "raw_streams": 8
+    },
+    {
+      "accepted_restriction_counts": {
+        "1": 20,
+        "2": 20,
+        "3": 20
+      },
+      "failures": 4,
+      "raw_draw_cap": 2,
+      "raw_streams": 64
+    },
+    {
+      "accepted_restriction_counts": {
+        "1": 168,
+        "2": 168,
+        "3": 168
+      },
+      "failures": 8,
+      "raw_draw_cap": 3,
+      "raw_streams": 512
+    }
+  ],
+  "summary": {
+    "malformed_controls": 4,
+    "nonzero_difference_checks": 47,
+    "resource_controls": 5,
+    "source_words": 92,
+    "stopped_source_streams": 584
+  }
+}

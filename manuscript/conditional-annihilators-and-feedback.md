@@ -28,6 +28,9 @@ divisors, and an exact quadratic description with bounded column carries.
 Section 32 obtains the required moments by reverse differentiation of an
 acquired arithmetic circuit. Section 33 analyzes exact carry-window
 restriction, including a bound specific to literal residual keys.
+Sections 34–36 strengthen affine inference by Boolean cases, give an exact
+random-direction law and a conditional expected rank-reduction theorem,
+and share an inherited-degree matrix basis across case tests.
 
 ## 2. Geometric differences and support saturation
 
@@ -1928,3 +1931,203 @@ for this completed counter. Randomizing branch visitation alone does not
 alter that conclusion. A polynomial expected method along this route must
 use additional structure beyond this particular ordering and exact-key
 sharing rule; the short window length by itself supplies no such bound.
+
+## 34. Affine consequences obtained by Boolean cases
+
+Let $\mathcal S\subseteq\mathbb F_2^V$ be the solution set of the
+original quadratic multiplication equations and their public pins. Let
+$\pi$ retain the first-factor coordinates, and let an acquired affine
+space $A\subseteq\mathbb F_2^\alpha$ cover $\pi(\mathcal S)$.
+Choose a linear form $\ell$ nonconstant on $A$. The cases
+$\ell(\pi(s))=0$ and $1$ partition $\mathcal S$.
+
+Run a sound consequence procedure on each case. Intersect its projected
+cover with the known half $A\cap\{\ell=c\}$, even if the procedure stops
+before using the case pin. Call the resulting covers $B_0,B_1$. Then
+$$
+ A'=A\cap\operatorname{Aff}_{\mathbb F_2}(B_0\cup B_1)
+ \quad\text{satisfies}\quad
+ \pi(\mathcal S)\subseteq A'\subseteq A.
+$$
+A missing branch chart can conservatively use its entire known half.
+A resource exit alone cannot supply an empty cover. Only a sound
+contradiction or complete verification of an empty candidate set does so.
+
+For nonempty covers $B_0=a+U$, $B_1=b+W$, their hull is
+$a+\operatorname{span}(U\cup W\cup\{a+b\})$. Gaussian elimination
+computes it and its intersection with $A$. New projected equations can
+be inserted into the original system; all original quadratics and all
+previously acquired global affine equations remain in force. Case-local
+internal equations require the same union argument before becoming global.
+
+Boolean partition and branch-cover/hull/intersection soundness are
+**Lean-checked** in
+[AffineCaseSplit](../formalization/Wimmelbilder/AffineCaseSplit.lean).
+That module also proves
+$$
+ \operatorname{Aff}_{\mathbb F_2}\{p,q\}=\{p,q\}
+$$
+using the definition by arbitrary finite affine combinations. Thus the
+exact affine hull of the two first-factor vectors would suffice for
+readout; it is its acquisition that remains open.
+
+Case inference can produce relations absent from the degree-two affine
+intersection in Section 29. For example, the equations
+$$
+ x+bz=0,\qquad y+bx=0
+$$
+have distinct quadratic pivots and no nonzero affine combination with
+constant multipliers. The case $b=0$ gives $x=y=0$, and $b=1$ gives
+$x=z=y$. Their union hull proves $x+y=0$. Both cases are nonempty.
+This is a strict comparison with the stated degree-two procedure, not
+with every larger degree or every possible Boolean simplification.
+
+For a fixed degree and polynomial-size system, polynomially many case
+calls and Gaussian hull operations have polynomial total work. A full
+sweep through $\alpha$ chosen forms may be repeated only after a strict
+projected-rank decrease; there are at most $\alpha$ such decreases.
+This gives a polynomial procedure for the specified sound closure.
+It supplies no bound on the dimension at which that closure stabilizes.
+The exact candidate readout of Section 30 retains its $2^{\dim A}$ cost.
+
+## 35. Uniform affine directions and conditional expected progress
+
+Suppose a reached cover $A=a+U$ has dimension $r\ge2$ and contains two
+distinct genuine factor vectors $p,q$. The nonzero vector $d=p+q$ lies
+in $U$. Of the $2^r-1$ nonzero functionals in $U^*$, exactly
+$2^{r-1}-1$ vanish on $d$. Consequently a uniform nonconstant affine
+split puts both genuine factors in the same half with probability
+$$
+ \theta_r=\frac{2^{r-1}-1}{2^r-1}\ge\frac13.
+$$
+The other half is empty of genuine factors but is a nonempty affine
+candidate set. The exact finite count and one-third inequality are
+**Lean-checked** in
+[AffineCaseSplit](../formalization/Wimmelbilder/AffineCaseSplit.lean).
+
+This distribution has a public sampler. Draw a uniform ambient coefficient
+vector $w\in\mathbb F_2^\alpha$ and reject when it is orthogonal to every
+supplied basis vector of $U$. The restriction map to $U^*$ is surjective,
+with equal fibers of size $2^{\alpha-r}$. Thus acceptance has probability
+$1-2^{-r}\ge3/4$, and the accepted restriction is uniform nonzero.
+The expected number of raw words is at most $4/3$, with every word and
+basis dot product charged. A cap of $R$ fresh raw words fails with exact
+probability $2^{-rR}$ and preserves the accepted distribution.
+
+Alternatively use one raw word per trial and treat a constant restriction
+as failure. The probability of a nonconstant split having an empty half
+is then
+$$
+ (1-2^{-r})\theta_r=\frac12-2^{-r}\ge\frac14.
+$$
+These are probabilities over the algorithm's coins for each fixed input
+and reached cover. The unknown difference $d$ is used only in the proof.
+
+A precise sufficient arithmetic premise can now be stated. Conditional
+on every reached history and on a favorable split, suppose the complete
+branch procedure obtains and retains a sound refutation of its empty
+half with probability at least $\eta>0$. The bound may average over
+favorable directions, but must include the actual branch order, caps,
+and completion of the update. Suppose also that complete trials have
+conditional mean bit cost at most $M$, including all acquisition and
+refresh costs. A retained refutation removes one half of $A$, so reduces
+rank by at least one.
+
+The conditional progress probability is at least $\eta/3$ for accepted
+nonconstant directions, or $\eta/4$ for one raw word. If this lower bound
+is $\rho$, the chance of reaching the $j$-th unsuccessful-stage trial is
+at most $(1-\rho)^{j-1}$. Summing conditional mean costs bounds expected
+work until a rank decrease by $M/\rho$, without cost-success independence.
+There are at most $\alpha$ decreases before rank is at most one. Therefore
+the respective sufficient expected bounds, including final checking, are
+$$
+ \frac{3\alpha M}{\eta}+\operatorname{poly}(n),\qquad
+ \frac{4\alpha M}{\eta}+\operatorname{poly}(n),
+$$
+plus charged initial preparation. Stopping instead at rank $O(\log n)$
+also permits polynomial candidate enumeration. A one-solution length
+class has an empty half for every nonconstant split. Classes containing
+no factor are handled by the capped public class-selection argument of
+Section 30: a known polynomial mean completion bound on a useful class
+can be truncated at twice that bound, retaining success at least one half.
+
+These expected-cost statements are ordinary conditional proofs. The
+uniform effective-refutation premise is not established for the current
+bounded-degree procedure. Cases can also yield common affine relations
+when both branches contain solutions; that additional progress is not
+needed for the sufficient bound above.
+
+## 36. Sharing a matrix basis across affine case tests
+
+A conservative version of case inference admits explicit matrix sharing.
+Fix the original generators $g$ and retain the degree convention of
+Section 29. Compute one echelon basis for
+$$
+ R=\mathcal M_D(g).
+$$
+For an affine form $\ell$ and $c\in\mathbb F_2$, augment this fixed space
+only by
+$$
+ (\ell+c)F_{D-1}.
+$$
+Its affine intersection $E_c$ consists of valid case equations. The common
+space $E_0\cap E_1$ therefore gives global affine equations. One may pool
+these common equations from several chosen forms and add them to the
+original system for another sound consequence computation.
+
+Keep higher-degree columns above affine columns. During one case, row
+insertion adds new pivots without changing old basis rows. After extracting
+the affine intersection, remove precisely those new pivots. This restores
+the original basis for the next case and gives exactly the same row space
+as rebuilding the augmented matrix from its original rows.
+
+Write
+$$
+ C=\sum_{j=0}^{\min(D,V)}\binom Vj,\qquad
+ P=\sum_{j=0}^{\min(D-1,V)}\binom Vj,
+$$
+and let $R_0$ be the number of generated original rows. For $s$ forms,
+the shared construction generates $R_0+2sP$ rows, whereas independent
+rebuilding generates $2s(R_0+P)$. Elementary bitset elimination takes
+$O(R_0C^2+sPC^2)$ bit operations, plus polynomial affine merging and
+indexing costs; its working matrix has $O(C^2)$ bits. Storing all returned
+affine rows takes an additional $O(sV^2)$ bits. Fixed $D$ and polynomial
+$s$ give polynomial work. Enumerating all affine directions is still
+exponential; the sampler in Section 35 selects directions without doing so.
+
+This inherited-budget construction has a useful degree certificate.
+For a common equation $f\in E_0\cap E_1$, choose representations
+$$
+ f=r_0+\ell h_0=r_1+(\ell+1)h_1,\qquad r_0,r_1\in\mathcal M_D(g).
+$$
+In the Boolean ring, $\ell(1+\ell)=0$ and hence
+$$
+ f=(1+\ell)r_0+\ell r_1\in\mathcal M_{D+1}(g).
+$$
+Each original-generator multiplier acquires at most one extra degree.
+The gated evaluation identity is **Lean-checked** in
+[AffineCaseSplit](../formalization/Wimmelbilder/AffineCaseSplit.lean);
+this multiplier-budget inclusion and the matrix algorithm are ordinary proofs.
+It does not automatically apply to a procedure that first lowers generator
+degrees by restriction and then increases their permitted multiplier degrees,
+or repeatedly substitutes newly acquired affine equations.
+Here $E_c$ is the raw affine row space. Replacing a space containing the
+constant equation $1=0$ by every affine form is an additional valid semantic
+inference, but is not part of this $D+1$ certificate statement.
+
+For a concrete family, take variables $b,z_j,x_j,y_j$, $1\le j\le k$,
+and generators
+$$
+ g_{1j}=x_j+bz_j,\qquad g_{2j}=y_j+b+bx_j.
+$$
+Their degree-two row space has distinct quadratic pivots and no nonzero
+affine equation. One split on $b$ makes both cases affine. Their common
+consequences include the $k$ independent equations
+$$
+ x_j+y_j+b=0,
+ \qquad (1+b)g_{1j}+g_{2j}=x_j+y_j+b
+$$
+after Boolean reduction. Thus one shared pair of case computations can
+acquire several new correlations. This proved family demonstrates the
+inference and sharing mechanism; it supplies no arithmetic completeness
+or useful-direction probability theorem for multiplication.

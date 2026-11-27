@@ -44,3 +44,4 @@ import Wimmelbilder.CarryColumns
 import Wimmelbilder.ProjectionReadout
 import Wimmelbilder.CarryWindows
 import Wimmelbilder.ReverseDifferentiation
+import Wimmelbilder.AffineCaseSplit

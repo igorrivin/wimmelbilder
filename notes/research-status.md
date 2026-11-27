@@ -134,12 +134,56 @@ it need not solve every pinned parity query. Empty small-rank classes
 are not successes. The generic expected-work target remains $\mu_N/s_N$
 for the entire trial, with conditional-history bounds if state persists.
 
-The 96 bounded projected controls complete, including 77 incomplete
+The earlier 96 bounded projected controls complete, including 77 incomplete
 closures, under a 64-candidate cap. However, all unpinned degree-two
 first-factor ranks remain $\alpha-2$, the full odd fixed-length range.
 These are useful soundness and cost controls, largely bounded trial
 enumeration, not evidence of a useful asymptotic rank law. That law is
 unproved.
+
+The new [affine case procedure](affine-case-closure.md) does acquire
+additional first-factor information. It closes both halves of a chosen
+linear form, merges their affine covers, and intersects with the current
+cover. Original equations and global affine consequences remain retained;
+capped branches keep conservative covers rather than becoming empty.
+[AffineCaseSplit](../formalization/Wimmelbilder/AffineCaseSplit.lean)
+checks this soundness mechanism and proves that the finite affine hull of
+two binary points is exactly those points. Efficient acquisition of that
+hull is not established.
+
+Across six declared coordinate-split trials, three strict gains occur at
+$N=60491$: projected ranks $6\to5$ and $6\to4$ for the two presentations.
+The second permits the same 16-candidate readout that capped at baseline;
+the remaining four trials retain their ranks. All 87 closure calls and
+the unchanged cumulative budgets are recorded. A control of the
+[shared-matrix procedure](case-split-derivations.md) acquires three global
+affine rows and reduces internal dimension
+$38\to31$ after refresh, but leaves first-factor rank $4\to4$. This
+distinguishes arithmetic sharing from improved factor information. Its
+degree-$D+1$ certificate applies to inherited raw row spaces, not arbitrary
+iterated branch substitution.
+
+The [random-direction theorem](random-affine-refutation.md) separates a
+proved geometric rate from the missing arithmetic rate. At cover rank
+$r\ge2$, a uniform nonconstant functional puts both true factor vectors
+in one half with probability $(2^{r-1}-1)/(2^r-1)\ge1/3$. A single raw
+ambient word has favorable probability at least $1/4$. The sampler is
+public and the finite count is Lean-checked. Suppose complete trials have
+conditional mean bit cost at most $M$ after every reached history.
+If, conditional additionally on a favorable split, the trial commits an
+empty-half refutation with probability at least $\eta$, expected rank reduction costs at most
+$3\alpha M/\eta$ or $4\alpha M/\eta$, respectively, plus preparation
+and final checking. This uses no cost-success independence. Caps, branch
+order and installation of the update are part of the event; a partial
+refutation is not sufficient.
+
+The six random-mask controls complete 48 splits, including 27 same-half
+diagnostics, but retain only one rank gain and no additional completed
+16-candidate readout. Eight actual 2048-/4096-bit controls exercise only
+the direction sampler. No inverse-polynomial effective-refutation rate
+is inferred. Proving that rate, or another useful projected-rank law on
+an actual publicly selected factor-containing class, remains the direct
+search target; it does not require solving every pinned parity query.
 
 A separate [carry-column compiler](carry-column-system.md) now streams
 an exact quadratic representation with $O(n\log n)$ Boolean variables

@@ -263,3 +263,49 @@ Both suites are bounded small controls. They introduce no new large-input
 factoring results. The theoretical low-interleaved residual-state bound
 appears in Section 33 of the
 [manuscript](../manuscript/conditional-annihilators-and-feedback.md).
+
+## Affine case inference and sampled directions
+
+[affine_case_closure.py](affine_case_closure.py) retains the original
+quadratic system, computes sound projected covers for both Boolean cases,
+and installs only affine consequences of their union. It accepts bit
+splits or general affine masks and charges cumulative closure and Gaussian
+work. The [case checks](results/affine-case-checks.json) compare baseline
+and final candidate covers under the same divisor budget, retaining all
+stalls and caps.
+
+[affine_direction_sampler.py](affine_direction_sampler.py) samples a
+nonconstant linear form on a supplied affine cover by ambient rejection.
+Its [exact finite checks](results/affine-direction-checks.json) verify
+equal fibers and stopped-source laws. Its
+[large controls](results/affine-direction-large.json) actually sample
+directions on public odd-word covers for the existing 2048/4096-bit inputs.
+They perform no branch refutation or factor search.
+[random_affine_case_probe.py](random_affine_case_probe.py) applies declared
+fresh ambient masks to the small multiplier grid; its
+[records](results/random-affine-case-checks.json) distinguish geometric
+empty halves from empty halves that the algebra actually proves.
+
+[shared_case_matrix.py](shared_case_matrix.py) retains one inherited-degree
+matrix basis and rolls back only the pivots introduced by each affine pin.
+The [matrix checks](results/shared-case-matrix-checks.json) compare every
+branch space with an independent fresh matrix, charging public preprocessing
+and one subsequent refresh separately. The
+[algebraic controls](case_split_examples.py) and their
+[records](results/case-split-examples.json) exhibit new correlations and
+check explicit Boolean certificates. They do not establish arithmetic
+completeness.
+
+```sh
+python3 code/affine_case_closure.py --output code/results/affine-case-replay.local.json
+python3 code/affine_direction_sampler.py checks --output code/results/affine-direction-replay.local.json
+python3 code/affine_direction_sampler.py large --output code/results/affine-direction-large-replay.local.json
+python3 code/random_affine_case_probe.py --output code/results/random-affine-case-replay.local.json
+python3 code/shared_case_matrix.py --output code/results/shared-case-matrix-replay.local.json
+python3 code/case_split_examples.py --output code/results/case-split-examples-replay.local.json
+```
+
+The [case note](../notes/affine-case-closure.md),
+[probability note](../notes/random-affine-refutation.md), and
+[shared-matrix derivations](../notes/case-split-derivations.md) separate
+proved inference and sampling laws from the unproved useful-refutation rate.

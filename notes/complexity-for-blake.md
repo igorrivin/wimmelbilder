@@ -24,6 +24,26 @@ discussion.
 | Fixed large recipes have very small success probability on two inputs | Exact order-size bounds, plus actual runs | A lower bound against other algorithms or sources |
 | Affine-parity local tables admit exact modulo-four contraction | A public Gaussian evaluator, checked expansion and affine-fiber parity | A polynomial-size rewriting of the multiplication-prefix count into this class |
 
+The current counting route has sharper intermediate bounds. Parity with
+at most two unary pins suffices for the promised two-solution network.
+After acquiring a formal moment circuit with $W$ gates, reverse
+differentiation extracts the needed moments in $O(W+n)$ coefficient work,
+with acquisition and full graph/tape costs retained. The
+[case-closure extension](affine-case-closure.md) supplies new affine
+consequences, and a [shared inherited-degree matrix](case-split-derivations.md)
+avoids rebuilding its base for every branch.
+
+The new [probability target](random-affine-refutation.md) is particularly
+concrete: a random nonconstant affine split of a rank-$r$ candidate cover
+has an empty half with probability at least $1/3$ when the genuine support
+has two points and $r\ge2$. If the complete bounded procedure recognizes
+and retains that empty-half refutation with conditional probability
+$\eta$, uniform conditional mean trial work $M$ gives sufficient expected
+work $3\alpha M/\eta$ for rank reduction, plus preparation and checking.
+The geometric count is Lean-checked; a uniform effective-refutation bound
+is not supplied. Internal dimension reduction alone is still distinct
+from reducing the number of candidate divisors.
+
 ## 1. The source-to-annihilator bridge is conditional but concrete
 
 Let $a>0$, $S>0$, $a<2^n$, and let $E\ge0$ be an existing

@@ -1,0 +1,4022 @@
+{
+  "affine_functional_control": {
+    "affine_branches": [
+      {
+        "closure": {
+          "caps": {
+            "max_bitset_xors": 2000000,
+            "max_candidate_checks": 2,
+            "max_columns": 50000,
+            "max_degree": 4,
+            "max_equations": 1536,
+            "max_generated_rows": 150000,
+            "max_input_bits": 16,
+            "max_matrix_bits": 100000000,
+            "max_polynomial_terms": 100000,
+            "max_rounds": 384,
+            "max_term_operations": 4000000,
+            "max_variables": 384,
+            "max_xor_bit_work": 300000000
+          },
+          "degree": 2,
+          "equation_count": 3,
+          "equations_digest": "d26926f942500da179e211d911fffa7765ea9485944b56dd64028ebc91eb5121",
+          "expressions": [
+            2,
+            2,
+            8,
+            0,
+            0
+          ],
+          "reason": "degree_stalled",
+          "residual_dimension": 2,
+          "rounds": [
+            {
+              "affine_rank": 1,
+              "affine_rows": [
+                6
+              ],
+              "contradiction": false,
+              "free_variables": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "phase": "direct_affine",
+              "residual_dimension": 5,
+              "round": 0,
+              "substituted_digest": "7084b765886a0a7589e85aaf92ce310acc2540e6a683f179b5efadd8287be3f5",
+              "substituted_equations": 3
+            },
+            {
+              "affine_rank": 2,
+              "affine_rows": [
+                16,
+                32
+              ],
+              "contradiction": false,
+              "free_variables": [
+                0,
+                2,
+                3,
+                4
+              ],
+              "phase": "direct_affine",
+              "residual_dimension": 4,
+              "round": 1,
+              "substituted_digest": "ffb2dbf038c08d0ce9be0bb82486b2cfa3f87e1cc42e7d4213143ed5ba3377a6",
+              "substituted_equations": 2
+            },
+            {
+              "affine_rank": 0,
+              "affine_rows": [],
+              "contradiction": false,
+              "free_variables": [
+                0,
+                2
+              ],
+              "matrix": {
+                "affine_rows": [],
+                "basis_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "columns": 4,
+                "degree": 2,
+                "free_variables": 2,
+                "generated_row_bound": 0,
+                "logical_matrix_bit_bound": 24,
+                "matrix_rank": 0
+              },
+              "phase": "macaulay",
+              "residual_dimension": 2,
+              "round": 2,
+              "substituted_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "substituted_equations": 0
+            }
+          ],
+          "status": "inconclusive",
+          "variables": 5,
+          "work": {
+            "affine_row_insertions": 3,
+            "affine_substitutions": 3,
+            "bitset_xors": 3,
+            "candidate_checks": 0,
+            "completed_rounds": 3,
+            "generated_columns": 4,
+            "generated_rows": 0,
+            "matrix_pivot_tests": 0,
+            "maximum_basis_rows": 0,
+            "maximum_columns": 4,
+            "original_verification_terms": 0,
+            "substituted_equations": 9,
+            "term_operations": 74,
+            "xor_bit_work": 14
+          }
+        },
+        "pin": [
+          1,
+          2
+        ],
+        "points": [
+          0,
+          3,
+          4,
+          7
+        ],
+        "value": 0
+      },
+      {
+        "closure": {
+          "caps": {
+            "max_bitset_xors": 2000000,
+            "max_candidate_checks": 2,
+            "max_columns": 50000,
+            "max_degree": 4,
+            "max_equations": 1536,
+            "max_generated_rows": 150000,
+            "max_input_bits": 16,
+            "max_matrix_bits": 100000000,
+            "max_polynomial_terms": 100000,
+            "max_rounds": 384,
+            "max_term_operations": 4000000,
+            "max_variables": 384,
+            "max_xor_bit_work": 300000000
+          },
+          "degree": 2,
+          "equation_count": 3,
+          "equations_digest": "57e516540a9fc4322ca40283429b09d409545deb16b3984fda744c0754ab05fd",
+          "expressions": [
+            2,
+            3,
+            8,
+            8,
+            9
+          ],
+          "reason": "degree_stalled",
+          "residual_dimension": 2,
+          "rounds": [
+            {
+              "affine_rank": 1,
+              "affine_rows": [
+                7
+              ],
+              "contradiction": false,
+              "free_variables": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "phase": "direct_affine",
+              "residual_dimension": 5,
+              "round": 0,
+              "substituted_digest": "738aec71bb933d0afa4b1152add416d727eab6cc795d68d0a9a078ba88c1ecd8",
+              "substituted_equations": 3
+            },
+            {
+              "affine_rank": 2,
+              "affine_rows": [
+                49,
+                24
+              ],
+              "contradiction": false,
+              "free_variables": [
+                0,
+                2,
+                3,
+                4
+              ],
+              "phase": "direct_affine",
+              "residual_dimension": 4,
+              "round": 1,
+              "substituted_digest": "79bc49ad4472c379e55fdf179fb02a38c1b75b589d54609e517cee0149972157",
+              "substituted_equations": 2
+            },
+            {
+              "affine_rank": 0,
+              "affine_rows": [],
+              "contradiction": false,
+              "free_variables": [
+                0,
+                2
+              ],
+              "matrix": {
+                "affine_rows": [],
+                "basis_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "columns": 4,
+                "degree": 2,
+                "free_variables": 2,
+                "generated_row_bound": 0,
+                "logical_matrix_bit_bound": 24,
+                "matrix_rank": 0
+              },
+              "phase": "macaulay",
+              "residual_dimension": 2,
+              "round": 2,
+              "substituted_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "substituted_equations": 0
+            }
+          ],
+          "status": "inconclusive",
+          "variables": 5,
+          "work": {
+            "affine_row_insertions": 3,
+            "affine_substitutions": 3,
+            "bitset_xors": 4,
+            "candidate_checks": 0,
+            "completed_rounds": 3,
+            "generated_columns": 4,
+            "generated_rows": 0,
+            "matrix_pivot_tests": 0,
+            "maximum_basis_rows": 0,
+            "maximum_columns": 4,
+            "original_verification_terms": 0,
+            "substituted_equations": 9,
+            "term_operations": 108,
+            "xor_bit_work": 19
+          }
+        },
+        "pin": [
+          0,
+          1,
+          2
+        ],
+        "points": [
+          13,
+          14,
+          17,
+          18
+        ],
+        "value": 1
+      }
+    ],
+    "baseline": {
+      "caps": {
+        "max_bitset_xors": 2000000,
+        "max_candidate_checks": 2,
+        "max_columns": 50000,
+        "max_degree": 4,
+        "max_equations": 1536,
+        "max_generated_rows": 150000,
+        "max_input_bits": 16,
+        "max_matrix_bits": 100000000,
+        "max_polynomial_terms": 100000,
+        "max_rounds": 384,
+        "max_term_operations": 4000000,
+        "max_variables": 384,
+        "max_xor_bit_work": 300000000
+      },
+      "degree": 2,
+      "equation_count": 2,
+      "equations_digest": "189c3bf391b0db88919e174bdc8a5f6036f232d82f419cebb345e4e85a913662",
+      "expressions": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "reason": "degree_stalled",
+      "residual_dimension": 5,
+      "rounds": [
+        {
+          "affine_rank": 0,
+          "affine_rows": [],
+          "contradiction": false,
+          "free_variables": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "matrix": {
+            "affine_rows": [],
+            "basis_digest": "5a13578acea831e0848a70acac5041d96ecf0e26cae8b8c040f8e9eabebe0361",
+            "columns": 16,
+            "degree": 2,
+            "free_variables": 5,
+            "generated_row_bound": 2,
+            "logical_matrix_bit_bound": 160,
+            "matrix_rank": 2
+          },
+          "phase": "macaulay",
+          "residual_dimension": 5,
+          "round": 0,
+          "substituted_digest": "59d21169f27c1bbddb78fad5ca4d707c6721ed745c7a29862d71eb1465347f49",
+          "substituted_equations": 2
+        }
+      ],
+      "status": "inconclusive",
+      "variables": 5,
+      "work": {
+        "affine_row_insertions": 0,
+        "affine_substitutions": 0,
+        "bitset_xors": 8,
+        "candidate_checks": 0,
+        "completed_rounds": 1,
+        "generated_columns": 16,
+        "generated_rows": 2,
+        "matrix_pivot_tests": 2,
+        "maximum_basis_rows": 2,
+        "maximum_columns": 16,
+        "original_verification_terms": 0,
+        "substituted_equations": 2,
+        "term_operations": 36,
+        "xor_bit_work": 68
+      }
+    },
+    "certificate": [
+      1,
+      2,
+      8,
+      16
+    ],
+    "equations": [
+      [
+        5,
+        6,
+        8
+      ],
+      [
+        1,
+        2,
+        9,
+        10,
+        16
+      ]
+    ],
+    "exact_points": [
+      0,
+      3,
+      4,
+      7,
+      13,
+      14,
+      17,
+      18
+    ],
+    "expected_relation": 54,
+    "individual_observed_bit_splits": [
+      {
+        "branches": [
+          {
+            "caps": {
+              "max_bitset_xors": 2000000,
+              "max_candidate_checks": 2,
+              "max_columns": 50000,
+              "max_degree": 4,
+              "max_equations": 1536,
+              "max_generated_rows": 150000,
+              "max_input_bits": 16,
+              "max_matrix_bits": 100000000,
+              "max_polynomial_terms": 100000,
+              "max_rounds": 384,
+              "max_term_operations": 4000000,
+              "max_variables": 384,
+              "max_xor_bit_work": 300000000
+            },
+            "degree": 2,
+            "equation_count": 3,
+            "equations_digest": "48da5fd2471b87423bbdc680de4527b1197b8203855b4d81b64cafdac1f46267",
+            "expressions": [
+              0,
+              4,
+              8,
+              16,
+              32
+            ],
+            "reason": "degree_stalled",
+            "residual_dimension": 4,
+            "rounds": [
+              {
+                "affine_rank": 1,
+                "affine_rows": [
+                  2
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 5,
+                "round": 0,
+                "substituted_digest": "867291779784950ad65a32e3e5776eb38bd77ee2ee30a6b068d4f272222650bc",
+                "substituted_equations": 3
+              },
+              {
+                "affine_rank": 0,
+                "affine_rows": [],
+                "contradiction": false,
+                "free_variables": [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "matrix": {
+                  "affine_rows": [],
+                  "basis_digest": "5cb6af1b3430396c83a1f3c4ca8f69b38c23fa8ed98aeb52bbb10cb39d27f318",
+                  "columns": 11,
+                  "degree": 2,
+                  "free_variables": 4,
+                  "generated_row_bound": 2,
+                  "logical_matrix_bit_bound": 110,
+                  "matrix_rank": 2
+                },
+                "phase": "macaulay",
+                "residual_dimension": 4,
+                "round": 1,
+                "substituted_digest": "2eceff5faac12b21026e8e319e2cdd202613f1a36fdb042f59890bcae79d0385",
+                "substituted_equations": 2
+              }
+            ],
+            "status": "inconclusive",
+            "variables": 5,
+            "work": {
+              "affine_row_insertions": 1,
+              "affine_substitutions": 1,
+              "bitset_xors": 6,
+              "candidate_checks": 0,
+              "completed_rounds": 2,
+              "generated_columns": 11,
+              "generated_rows": 2,
+              "matrix_pivot_tests": 2,
+              "maximum_basis_rows": 2,
+              "maximum_columns": 11,
+              "original_verification_terms": 0,
+              "substituted_equations": 6,
+              "term_operations": 48,
+              "xor_bit_work": 30
+            }
+          },
+          {
+            "caps": {
+              "max_bitset_xors": 2000000,
+              "max_candidate_checks": 2,
+              "max_columns": 50000,
+              "max_degree": 4,
+              "max_equations": 1536,
+              "max_generated_rows": 150000,
+              "max_input_bits": 16,
+              "max_matrix_bits": 100000000,
+              "max_polynomial_terms": 100000,
+              "max_rounds": 384,
+              "max_term_operations": 4000000,
+              "max_variables": 384,
+              "max_xor_bit_work": 300000000
+            },
+            "degree": 2,
+            "equation_count": 3,
+            "equations_digest": "dd217cfa17734d76ccf026c5161edc12ca116b91a717d6efd0e4072dec6a7ab0",
+            "expressions": [
+              1,
+              4,
+              8,
+              16,
+              32
+            ],
+            "reason": "degree_stalled",
+            "residual_dimension": 4,
+            "rounds": [
+              {
+                "affine_rank": 1,
+                "affine_rows": [
+                  3
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 5,
+                "round": 0,
+                "substituted_digest": "80301cd69838aa8e6e5399b51fc58f8ff48d403802675f9e493d7b0806a0bf7e",
+                "substituted_equations": 3
+              },
+              {
+                "affine_rank": 0,
+                "affine_rows": [],
+                "contradiction": false,
+                "free_variables": [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "matrix": {
+                  "affine_rows": [],
+                  "basis_digest": "b2d14b88c9c5abf156554fa2dc592dd4d93679b85498e40780ebb815da9382fd",
+                  "columns": 11,
+                  "degree": 2,
+                  "free_variables": 4,
+                  "generated_row_bound": 2,
+                  "logical_matrix_bit_bound": 110,
+                  "matrix_rank": 2
+                },
+                "phase": "macaulay",
+                "residual_dimension": 4,
+                "round": 1,
+                "substituted_digest": "ed06cf64bedc5016e3e04bbba1d307176ea5ee9dc6fc3dc2e1c961d40f5e0b59",
+                "substituted_equations": 2
+              }
+            ],
+            "status": "inconclusive",
+            "variables": 5,
+            "work": {
+              "affine_row_insertions": 1,
+              "affine_substitutions": 1,
+              "bitset_xors": 9,
+              "candidate_checks": 0,
+              "completed_rounds": 2,
+              "generated_columns": 11,
+              "generated_rows": 2,
+              "matrix_pivot_tests": 2,
+              "maximum_basis_rows": 2,
+              "maximum_columns": 11,
+              "original_verification_terms": 0,
+              "substituted_equations": 6,
+              "term_operations": 64,
+              "xor_bit_work": 38
+            }
+          }
+        ],
+        "merged_relations": [],
+        "variable": 0
+      },
+      {
+        "branches": [
+          {
+            "caps": {
+              "max_bitset_xors": 2000000,
+              "max_candidate_checks": 2,
+              "max_columns": 50000,
+              "max_degree": 4,
+              "max_equations": 1536,
+              "max_generated_rows": 150000,
+              "max_input_bits": 16,
+              "max_matrix_bits": 100000000,
+              "max_polynomial_terms": 100000,
+              "max_rounds": 384,
+              "max_term_operations": 4000000,
+              "max_variables": 384,
+              "max_xor_bit_work": 300000000
+            },
+            "degree": 2,
+            "equation_count": 3,
+            "equations_digest": "256628bebd58c6f466213841bf5772590af9a6b22df5db0ea7dc318b9087962f",
+            "expressions": [
+              2,
+              0,
+              8,
+              16,
+              32
+            ],
+            "reason": "degree_stalled",
+            "residual_dimension": 4,
+            "rounds": [
+              {
+                "affine_rank": 1,
+                "affine_rows": [
+                  4
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 5,
+                "round": 0,
+                "substituted_digest": "9759cea98bcb8234f63c73282800793494980fc58331e8ae8f951b5faa066968",
+                "substituted_equations": 3
+              },
+              {
+                "affine_rank": 0,
+                "affine_rows": [],
+                "contradiction": false,
+                "free_variables": [
+                  0,
+                  2,
+                  3,
+                  4
+                ],
+                "matrix": {
+                  "affine_rows": [],
+                  "basis_digest": "5cb6af1b3430396c83a1f3c4ca8f69b38c23fa8ed98aeb52bbb10cb39d27f318",
+                  "columns": 11,
+                  "degree": 2,
+                  "free_variables": 4,
+                  "generated_row_bound": 2,
+                  "logical_matrix_bit_bound": 110,
+                  "matrix_rank": 2
+                },
+                "phase": "macaulay",
+                "residual_dimension": 4,
+                "round": 1,
+                "substituted_digest": "41854a34c201de28d7234b44b4efe523ed39081e0b7594f9ec9c3d1a619bfe9f",
+                "substituted_equations": 2
+              }
+            ],
+            "status": "inconclusive",
+            "variables": 5,
+            "work": {
+              "affine_row_insertions": 1,
+              "affine_substitutions": 1,
+              "bitset_xors": 6,
+              "candidate_checks": 0,
+              "completed_rounds": 2,
+              "generated_columns": 11,
+              "generated_rows": 2,
+              "matrix_pivot_tests": 2,
+              "maximum_basis_rows": 2,
+              "maximum_columns": 11,
+              "original_verification_terms": 0,
+              "substituted_equations": 6,
+              "term_operations": 48,
+              "xor_bit_work": 31
+            }
+          },
+          {
+            "caps": {
+              "max_bitset_xors": 2000000,
+              "max_candidate_checks": 2,
+              "max_columns": 50000,
+              "max_degree": 4,
+              "max_equations": 1536,
+              "max_generated_rows": 150000,
+              "max_input_bits": 16,
+              "max_matrix_bits": 100000000,
+              "max_polynomial_terms": 100000,
+              "max_rounds": 384,
+              "max_term_operations": 4000000,
+              "max_variables": 384,
+              "max_xor_bit_work": 300000000
+            },
+            "degree": 2,
+            "equation_count": 3,
+            "equations_digest": "a623f72f719d427800f8c4975b9aa97fc08ba6a021ea0dd3a9e3e6125d353408",
+            "expressions": [
+              2,
+              1,
+              8,
+              16,
+              32
+            ],
+            "reason": "degree_stalled",
+            "residual_dimension": 4,
+            "rounds": [
+              {
+                "affine_rank": 1,
+                "affine_rows": [
+                  5
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 5,
+                "round": 0,
+                "substituted_digest": "c79df53918e21d29141ab0f89a81d338eebd55897a63c808431d75a35ea55ff5",
+                "substituted_equations": 3
+              },
+              {
+                "affine_rank": 0,
+                "affine_rows": [],
+                "contradiction": false,
+                "free_variables": [
+                  0,
+                  2,
+                  3,
+                  4
+                ],
+                "matrix": {
+                  "affine_rows": [],
+                  "basis_digest": "b2d14b88c9c5abf156554fa2dc592dd4d93679b85498e40780ebb815da9382fd",
+                  "columns": 11,
+                  "degree": 2,
+                  "free_variables": 4,
+                  "generated_row_bound": 2,
+                  "logical_matrix_bit_bound": 110,
+                  "matrix_rank": 2
+                },
+                "phase": "macaulay",
+                "residual_dimension": 4,
+                "round": 1,
+                "substituted_digest": "82caeed1a4a728d3f2857f0dcee47f517d2e2c37be9a425b05d888b286b07c6e",
+                "substituted_equations": 2
+              }
+            ],
+            "status": "inconclusive",
+            "variables": 5,
+            "work": {
+              "affine_row_insertions": 1,
+              "affine_substitutions": 1,
+              "bitset_xors": 9,
+              "candidate_checks": 0,
+              "completed_rounds": 2,
+              "generated_columns": 11,
+              "generated_rows": 2,
+              "matrix_pivot_tests": 2,
+              "maximum_basis_rows": 2,
+              "maximum_columns": 11,
+              "original_verification_terms": 0,
+              "substituted_equations": 6,
+              "term_operations": 64,
+              "xor_bit_work": 39
+            }
+          }
+        ],
+        "merged_relations": [],
+        "variable": 1
+      }
+    ],
+    "merged_relations": [
+      54
+    ],
+    "names": [
+      "a",
+      "c",
+      "z",
+      "x",
+      "y"
+    ],
+    "scope": "splitting a or c alone fails here; no claim about all other coordinate splits",
+    "selector": [
+      1,
+      2
+    ],
+    "shared_inherited_matrix": {
+      "branches": [
+        {
+          "affine_rows": [
+            6,
+            16,
+            38
+          ],
+          "new_pivots": [
+            2,
+            6,
+            4,
+            5,
+            12
+          ],
+          "value": 0
+        },
+        {
+          "affine_rows": [
+            7,
+            24,
+            54
+          ],
+          "new_pivots": [
+            2,
+            6,
+            4,
+            5,
+            12
+          ],
+          "value": 1
+        }
+      ],
+      "columns": 16,
+      "degree": 2,
+      "generated_rows": 14,
+      "initial_rank": 2,
+      "logical_matrix_bit_bound": 336,
+      "merged_affine_rows": [
+        54
+      ],
+      "pin_rows_per_branch": 6,
+      "work": {
+        "bitset_xors": 7,
+        "peak_basis_rows": 7,
+        "pivot_tests": 19,
+        "polynomial_term_visits": 34,
+        "rolled_back_pivots": 10,
+        "row_insertions": 14,
+        "xor_operand_bits": 63
+      }
+    }
+  },
+  "cap_records": [
+    {
+      "control": "family",
+      "message": "declared family has 1 <= k <= 4"
+    },
+    {
+      "control": "variables",
+      "message": "bounded diagnostic variable cap"
+    },
+    {
+      "control": "assignments",
+      "message": "bounded literal assignment cap"
+    }
+  ],
+  "dependencies": {
+    "boolean_linear_closure.py": "f0b8ec21cc550267c390e55e6516c5311048cdad1ef0bae48f7d5b2b41ab278f"
+  },
+  "families": [
+    {
+      "baseline": {
+        "caps": {
+          "max_bitset_xors": 2000000,
+          "max_candidate_checks": 2,
+          "max_columns": 50000,
+          "max_degree": 4,
+          "max_equations": 1536,
+          "max_generated_rows": 150000,
+          "max_input_bits": 16,
+          "max_matrix_bits": 100000000,
+          "max_polynomial_terms": 100000,
+          "max_rounds": 384,
+          "max_term_operations": 4000000,
+          "max_variables": 384,
+          "max_xor_bit_work": 300000000
+        },
+        "degree": 2,
+        "equation_count": 2,
+        "equations_digest": "fcc79d1342ba497897032a89162f95c98af035027d2cd923061863c542a1901d",
+        "expressions": [
+          2,
+          4,
+          8,
+          16
+        ],
+        "reason": "degree_stalled",
+        "residual_dimension": 4,
+        "rounds": [
+          {
+            "affine_rank": 0,
+            "affine_rows": [],
+            "contradiction": false,
+            "free_variables": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "matrix": {
+              "affine_rows": [],
+              "basis_digest": "5cb6af1b3430396c83a1f3c4ca8f69b38c23fa8ed98aeb52bbb10cb39d27f318",
+              "columns": 11,
+              "degree": 2,
+              "free_variables": 4,
+              "generated_row_bound": 2,
+              "logical_matrix_bit_bound": 99,
+              "matrix_rank": 2
+            },
+            "phase": "macaulay",
+            "residual_dimension": 4,
+            "round": 0,
+            "substituted_digest": "412e36f3e3f04d19e933fec9ad714afe82f58b001f0492ae63726c54a6bae786",
+            "substituted_equations": 2
+          }
+        ],
+        "status": "inconclusive",
+        "variables": 4,
+        "work": {
+          "affine_row_insertions": 0,
+          "affine_substitutions": 0,
+          "bitset_xors": 5,
+          "candidate_checks": 0,
+          "completed_rounds": 1,
+          "generated_columns": 11,
+          "generated_rows": 2,
+          "matrix_pivot_tests": 2,
+          "maximum_basis_rows": 2,
+          "maximum_columns": 11,
+          "original_verification_terms": 0,
+          "substituted_equations": 2,
+          "term_operations": 22,
+          "xor_bit_work": 28
+        }
+      },
+      "branches": [
+        {
+          "affine_relations": [
+            2,
+            8,
+            16
+          ],
+          "closure": {
+            "candidates": [
+              {
+                "assignment": 0,
+                "failed_equations": [],
+                "free_values": [
+                  0
+                ],
+                "satisfied": true
+              },
+              {
+                "assignment": 2,
+                "failed_equations": [],
+                "free_values": [
+                  1
+                ],
+                "satisfied": true
+              }
+            ],
+            "caps": {
+              "max_bitset_xors": 2000000,
+              "max_candidate_checks": 2,
+              "max_columns": 50000,
+              "max_degree": 4,
+              "max_equations": 1536,
+              "max_generated_rows": 150000,
+              "max_input_bits": 16,
+              "max_matrix_bits": 100000000,
+              "max_polynomial_terms": 100000,
+              "max_rounds": 384,
+              "max_term_operations": 4000000,
+              "max_variables": 384,
+              "max_xor_bit_work": 300000000
+            },
+            "count": 2,
+            "degree": 2,
+            "equation_count": 3,
+            "equations_digest": "0a68f7fa62e4115f6b0aa82fe754a57ec409e125b5e6e2d6e0a34ad813cdd97c",
+            "expressions": [
+              0,
+              4,
+              0,
+              0
+            ],
+            "reason": "verified_candidates",
+            "residual_dimension": 1,
+            "rounds": [
+              {
+                "affine_rank": 1,
+                "affine_rows": [
+                  2
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 4,
+                "round": 0,
+                "substituted_digest": "8eefeedfa92d26a7d1e84ef9cd25bbada662f7eaf5883ab692500590065798da",
+                "substituted_equations": 3
+              },
+              {
+                "affine_rank": 2,
+                "affine_rows": [
+                  8,
+                  16
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  1,
+                  2,
+                  3
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 3,
+                "round": 1,
+                "substituted_digest": "e2f48d0041dffede9c9f1eb2ac9825e496380469b19d19d8c9416283d9dcb83f",
+                "substituted_equations": 2
+              }
+            ],
+            "solutions": [
+              0,
+              2
+            ],
+            "status": "complete",
+            "variables": 4,
+            "work": {
+              "affine_row_insertions": 3,
+              "affine_substitutions": 3,
+              "bitset_xors": 3,
+              "candidate_checks": 2,
+              "completed_rounds": 2,
+              "generated_columns": 0,
+              "generated_rows": 0,
+              "matrix_pivot_tests": 0,
+              "maximum_basis_rows": 0,
+              "maximum_columns": 0,
+              "original_verification_terms": 12,
+              "substituted_equations": 6,
+              "term_operations": 24,
+              "xor_bit_work": 11
+            }
+          },
+          "pin": [
+            1
+          ],
+          "points": [
+            0,
+            2
+          ],
+          "value": 0
+        },
+        {
+          "affine_relations": [
+            25,
+            26,
+            12
+          ],
+          "closure": {
+            "candidates": [
+              {
+                "assignment": 9,
+                "failed_equations": [],
+                "free_values": [
+                  0
+                ],
+                "satisfied": true
+              },
+              {
+                "assignment": 7,
+                "failed_equations": [],
+                "free_values": [
+                  1
+                ],
+                "satisfied": true
+              }
+            ],
+            "caps": {
+              "max_bitset_xors": 2000000,
+              "max_candidate_checks": 2,
+              "max_columns": 50000,
+              "max_degree": 4,
+              "max_equations": 1536,
+              "max_generated_rows": 150000,
+              "max_input_bits": 16,
+              "max_matrix_bits": 100000000,
+              "max_polynomial_terms": 100000,
+              "max_rounds": 384,
+              "max_term_operations": 4000000,
+              "max_variables": 384,
+              "max_xor_bit_work": 300000000
+            },
+            "count": 2,
+            "degree": 2,
+            "equation_count": 3,
+            "equations_digest": "426f265362b5cc29352f0eeae29b5e13101f0a7970bffc01a955ef0c6e339174",
+            "expressions": [
+              1,
+              4,
+              4,
+              5
+            ],
+            "reason": "verified_candidates",
+            "residual_dimension": 1,
+            "rounds": [
+              {
+                "affine_rank": 1,
+                "affine_rows": [
+                  3
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 4,
+                "round": 0,
+                "substituted_digest": "6bdf01783b9b7abd70d3d0a5307e7198702178fed9997a9d9914096d923c1f85",
+                "substituted_equations": 3
+              },
+              {
+                "affine_rank": 2,
+                "affine_rows": [
+                  25,
+                  12
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  1,
+                  2,
+                  3
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 3,
+                "round": 1,
+                "substituted_digest": "9eb51d0e4d2809869104d8c8fa11795cf296bd3ba256be24d84a071e7d63b92b",
+                "substituted_equations": 2
+              }
+            ],
+            "solutions": [
+              9,
+              7
+            ],
+            "status": "complete",
+            "variables": 4,
+            "work": {
+              "affine_row_insertions": 3,
+              "affine_substitutions": 3,
+              "bitset_xors": 4,
+              "candidate_checks": 2,
+              "completed_rounds": 2,
+              "generated_columns": 0,
+              "generated_rows": 0,
+              "matrix_pivot_tests": 0,
+              "maximum_basis_rows": 0,
+              "maximum_columns": 0,
+              "original_verification_terms": 14,
+              "substituted_equations": 6,
+              "term_operations": 37,
+              "xor_bit_work": 15
+            }
+          },
+          "pin": [
+            0,
+            1
+          ],
+          "points": [
+            7,
+            9
+          ],
+          "value": 1
+        }
+      ],
+      "certificates": [
+        {
+          "generator_indices": [
+            0,
+            1
+          ],
+          "identity": [
+            1,
+            4,
+            8
+          ],
+          "maximum_pre_reduction_product_degree": 3,
+          "multipliers": [
+            [
+              0,
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "target": [
+            1,
+            4,
+            8
+          ]
+        }
+      ],
+      "degree3": {
+        "caps": {
+          "max_bitset_xors": 2000000,
+          "max_candidate_checks": 2,
+          "max_columns": 50000,
+          "max_degree": 4,
+          "max_equations": 1536,
+          "max_generated_rows": 150000,
+          "max_input_bits": 16,
+          "max_matrix_bits": 100000000,
+          "max_polynomial_terms": 100000,
+          "max_rounds": 384,
+          "max_term_operations": 4000000,
+          "max_variables": 384,
+          "max_xor_bit_work": 300000000
+        },
+        "degree": 3,
+        "equation_count": 2,
+        "equations_digest": "fcc79d1342ba497897032a89162f95c98af035027d2cd923061863c542a1901d",
+        "expressions": [
+          2,
+          4,
+          8,
+          10
+        ],
+        "reason": "degree_stalled",
+        "residual_dimension": 3,
+        "rounds": [
+          {
+            "affine_rank": 1,
+            "affine_rows": [
+              26
+            ],
+            "contradiction": false,
+            "free_variables": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "matrix": {
+              "affine_rows": [
+                26
+              ],
+              "basis_digest": "e90de93be8f6ec2d33dbd69d32ae1b57c8852c37f45567fd6944833e72791d34",
+              "columns": 15,
+              "degree": 3,
+              "free_variables": 4,
+              "generated_row_bound": 10,
+              "logical_matrix_bit_bound": 255,
+              "matrix_rank": 10
+            },
+            "phase": "macaulay",
+            "residual_dimension": 4,
+            "round": 0,
+            "substituted_digest": "412e36f3e3f04d19e933fec9ad714afe82f58b001f0492ae63726c54a6bae786",
+            "substituted_equations": 2
+          },
+          {
+            "affine_rank": 0,
+            "affine_rows": [],
+            "contradiction": false,
+            "free_variables": [
+              0,
+              1,
+              2
+            ],
+            "matrix": {
+              "affine_rows": [],
+              "basis_digest": "640090e50744cd4984971ba31ab3110f4436b9e9246fae904025a420c546afee",
+              "columns": 8,
+              "degree": 3,
+              "free_variables": 3,
+              "generated_row_bound": 8,
+              "logical_matrix_bit_bound": 112,
+              "matrix_rank": 4
+            },
+            "phase": "macaulay",
+            "residual_dimension": 3,
+            "round": 1,
+            "substituted_digest": "cd15a47ef25fa9660601e6b105ca3ebe719a1d2347a25efda565aa71eafb0b01",
+            "substituted_equations": 2
+          }
+        ],
+        "status": "inconclusive",
+        "variables": 4,
+        "work": {
+          "affine_row_insertions": 1,
+          "affine_substitutions": 1,
+          "bitset_xors": 55,
+          "candidate_checks": 0,
+          "completed_rounds": 2,
+          "generated_columns": 23,
+          "generated_rows": 18,
+          "matrix_pivot_tests": 24,
+          "maximum_basis_rows": 10,
+          "maximum_columns": 15,
+          "original_verification_terms": 0,
+          "substituted_equations": 4,
+          "term_operations": 72,
+          "xor_bit_work": 397
+        }
+      },
+      "equations": [
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          5,
+          8
+        ]
+      ],
+      "exact_solution_points": [
+        0,
+        2,
+        7,
+        9
+      ],
+      "expected_relations": [
+        26
+      ],
+      "k": 1,
+      "merged_affine_relations": [
+        26
+      ],
+      "names": [
+        "b",
+        "z0",
+        "x0",
+        "y0"
+      ],
+      "observed_variables": [
+        0,
+        2,
+        3
+      ],
+      "original_affine_hull_dimension": 3,
+      "projected_hull_dimension": 2,
+      "projected_points": [
+        0,
+        3,
+        5
+      ],
+      "shared_inherited_matrix": {
+        "branches": [
+          {
+            "affine_rows": [
+              2,
+              8,
+              18
+            ],
+            "new_pivots": [
+              1,
+              3,
+              4,
+              7
+            ],
+            "value": 0
+          },
+          {
+            "affine_rows": [
+              3,
+              12,
+              26
+            ],
+            "new_pivots": [
+              1,
+              3,
+              4,
+              7
+            ],
+            "value": 1
+          }
+        ],
+        "columns": 11,
+        "degree": 2,
+        "generated_rows": 12,
+        "initial_rank": 2,
+        "logical_matrix_bit_bound": 165,
+        "merged_affine_rows": [
+          26
+        ],
+        "pin_rows_per_branch": 5,
+        "work": {
+          "bitset_xors": 5,
+          "peak_basis_rows": 6,
+          "pivot_tests": 15,
+          "polynomial_term_visits": 18,
+          "rolled_back_pivots": 8,
+          "row_insertions": 12,
+          "xor_operand_bits": 28
+        }
+      },
+      "work_comparison": {
+        "degree2_branches_peak_columns": 0,
+        "degree2_two_branches_total": {
+          "affine_row_insertions": 6,
+          "affine_substitutions": 6,
+          "bitset_xors": 7,
+          "candidate_checks": 4,
+          "completed_rounds": 4,
+          "generated_columns": 0,
+          "generated_rows": 0,
+          "matrix_pivot_tests": 0,
+          "original_verification_terms": 26,
+          "substituted_equations": 12,
+          "term_operations": 61,
+          "xor_bit_work": 26
+        },
+        "degree2_unsplit": {
+          "affine_row_insertions": 0,
+          "affine_substitutions": 0,
+          "bitset_xors": 5,
+          "candidate_checks": 0,
+          "completed_rounds": 1,
+          "generated_columns": 11,
+          "generated_rows": 2,
+          "matrix_pivot_tests": 2,
+          "maximum_basis_rows": 2,
+          "maximum_columns": 11,
+          "original_verification_terms": 0,
+          "substituted_equations": 2,
+          "term_operations": 22,
+          "xor_bit_work": 28
+        },
+        "degree3_unsplit": {
+          "affine_row_insertions": 1,
+          "affine_substitutions": 1,
+          "bitset_xors": 55,
+          "candidate_checks": 0,
+          "completed_rounds": 2,
+          "generated_columns": 23,
+          "generated_rows": 18,
+          "matrix_pivot_tests": 24,
+          "maximum_basis_rows": 10,
+          "maximum_columns": 15,
+          "original_verification_terms": 0,
+          "substituted_equations": 4,
+          "term_operations": 72,
+          "xor_bit_work": 397
+        },
+        "scope": "declared systems only; no global dominance claim"
+      }
+    },
+    {
+      "baseline": {
+        "caps": {
+          "max_bitset_xors": 2000000,
+          "max_candidate_checks": 2,
+          "max_columns": 50000,
+          "max_degree": 4,
+          "max_equations": 1536,
+          "max_generated_rows": 150000,
+          "max_input_bits": 16,
+          "max_matrix_bits": 100000000,
+          "max_polynomial_terms": 100000,
+          "max_rounds": 384,
+          "max_term_operations": 4000000,
+          "max_variables": 384,
+          "max_xor_bit_work": 300000000
+        },
+        "degree": 2,
+        "equation_count": 4,
+        "equations_digest": "79288868d04127937cd32dd1b63fdf1e260e672346c8d774a78e0e21e6a454af",
+        "expressions": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "reason": "degree_stalled",
+        "residual_dimension": 7,
+        "rounds": [
+          {
+            "affine_rank": 0,
+            "affine_rows": [],
+            "contradiction": false,
+            "free_variables": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "matrix": {
+              "affine_rows": [],
+              "basis_digest": "3f1eca8ae3da41b17acc2981eca92d845582d02253ce6fd84d638b83e853a0bb",
+              "columns": 29,
+              "degree": 2,
+              "free_variables": 7,
+              "generated_row_bound": 4,
+              "logical_matrix_bit_bound": 406,
+              "matrix_rank": 4
+            },
+            "phase": "macaulay",
+            "residual_dimension": 7,
+            "round": 0,
+            "substituted_digest": "22f09d5dd0808da2af0e75834f8d0e01d1fd14a513c33e52e20b52c4ed78d36c",
+            "substituted_equations": 4
+          }
+        ],
+        "status": "inconclusive",
+        "variables": 7,
+        "work": {
+          "affine_row_insertions": 0,
+          "affine_substitutions": 0,
+          "bitset_xors": 10,
+          "candidate_checks": 0,
+          "completed_rounds": 1,
+          "generated_columns": 29,
+          "generated_rows": 4,
+          "matrix_pivot_tests": 4,
+          "maximum_basis_rows": 4,
+          "maximum_columns": 29,
+          "original_verification_terms": 0,
+          "substituted_equations": 4,
+          "term_operations": 44,
+          "xor_bit_work": 92
+        }
+      },
+      "branches": [
+        {
+          "affine_relations": [
+            2,
+            8,
+            16,
+            64,
+            128
+          ],
+          "closure": {
+            "caps": {
+              "max_bitset_xors": 2000000,
+              "max_candidate_checks": 2,
+              "max_columns": 50000,
+              "max_degree": 4,
+              "max_equations": 1536,
+              "max_generated_rows": 150000,
+              "max_input_bits": 16,
+              "max_matrix_bits": 100000000,
+              "max_polynomial_terms": 100000,
+              "max_rounds": 384,
+              "max_term_operations": 4000000,
+              "max_variables": 384,
+              "max_xor_bit_work": 300000000
+            },
+            "degree": 2,
+            "equation_count": 5,
+            "equations_digest": "0ebe786031c3df04a7665b073fc8bb8d5dfede0b77baf5e91c82b46c7b1b3e58",
+            "expressions": [
+              0,
+              4,
+              0,
+              0,
+              32,
+              0,
+              0
+            ],
+            "reason": "degree_stalled",
+            "residual_dimension": 2,
+            "rounds": [
+              {
+                "affine_rank": 1,
+                "affine_rows": [
+                  2
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 7,
+                "round": 0,
+                "substituted_digest": "2ad3724ba60309aac6a316fcf1d467d20a9c49a3f98b0312b67382d306695d80",
+                "substituted_equations": 5
+              },
+              {
+                "affine_rank": 4,
+                "affine_rows": [
+                  8,
+                  16,
+                  64,
+                  128
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 6,
+                "round": 1,
+                "substituted_digest": "4479e6b04a76379544486f48414efa12b601c1d2bca8982110c45b00797c2283",
+                "substituted_equations": 4
+              },
+              {
+                "affine_rank": 0,
+                "affine_rows": [],
+                "contradiction": false,
+                "free_variables": [
+                  1,
+                  4
+                ],
+                "matrix": {
+                  "affine_rows": [],
+                  "basis_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "columns": 4,
+                  "degree": 2,
+                  "free_variables": 2,
+                  "generated_row_bound": 0,
+                  "logical_matrix_bit_bound": 32,
+                  "matrix_rank": 0
+                },
+                "phase": "macaulay",
+                "residual_dimension": 2,
+                "round": 2,
+                "substituted_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "substituted_equations": 0
+              }
+            ],
+            "status": "inconclusive",
+            "variables": 7,
+            "work": {
+              "affine_row_insertions": 5,
+              "affine_substitutions": 5,
+              "bitset_xors": 5,
+              "candidate_checks": 0,
+              "completed_rounds": 3,
+              "generated_columns": 4,
+              "generated_rows": 0,
+              "matrix_pivot_tests": 0,
+              "maximum_basis_rows": 0,
+              "maximum_columns": 4,
+              "original_verification_terms": 0,
+              "substituted_equations": 15,
+              "term_operations": 45,
+              "xor_bit_work": 26
+            }
+          },
+          "pin": [
+            1
+          ],
+          "points": [
+            0,
+            2,
+            16,
+            18
+          ],
+          "value": 0
+        },
+        {
+          "affine_relations": [
+            193,
+            194,
+            212,
+            216,
+            96
+          ],
+          "closure": {
+            "caps": {
+              "max_bitset_xors": 2000000,
+              "max_candidate_checks": 2,
+              "max_columns": 50000,
+              "max_degree": 4,
+              "max_equations": 1536,
+              "max_generated_rows": 150000,
+              "max_input_bits": 16,
+              "max_matrix_bits": 100000000,
+              "max_polynomial_terms": 100000,
+              "max_rounds": 384,
+              "max_term_operations": 4000000,
+              "max_variables": 384,
+              "max_xor_bit_work": 300000000
+            },
+            "degree": 2,
+            "equation_count": 5,
+            "equations_digest": "153b4a64d5be98fd50ac44c01dde8fe1aa5b100ad21cd0eaff89cd80ef14c94f",
+            "expressions": [
+              1,
+              4,
+              4,
+              5,
+              32,
+              32,
+              33
+            ],
+            "reason": "degree_stalled",
+            "residual_dimension": 2,
+            "rounds": [
+              {
+                "affine_rank": 1,
+                "affine_rows": [
+                  3
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 7,
+                "round": 0,
+                "substituted_digest": "552d48b4139115693b4989434788a9ca0a8463e17e747c7fa907cf0884e10fc1",
+                "substituted_equations": 5
+              },
+              {
+                "affine_rank": 4,
+                "affine_rows": [
+                  25,
+                  193,
+                  12,
+                  96
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 6,
+                "round": 1,
+                "substituted_digest": "e2caec3da38f3cb001716c3481d3a341b6642c20979a82b7f59f50845da5d5fc",
+                "substituted_equations": 4
+              },
+              {
+                "affine_rank": 0,
+                "affine_rows": [],
+                "contradiction": false,
+                "free_variables": [
+                  1,
+                  4
+                ],
+                "matrix": {
+                  "affine_rows": [],
+                  "basis_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "columns": 4,
+                  "degree": 2,
+                  "free_variables": 2,
+                  "generated_row_bound": 0,
+                  "logical_matrix_bit_bound": 32,
+                  "matrix_rank": 0
+                },
+                "phase": "macaulay",
+                "residual_dimension": 2,
+                "round": 2,
+                "substituted_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "substituted_equations": 0
+              }
+            ],
+            "status": "inconclusive",
+            "variables": 7,
+            "work": {
+              "affine_row_insertions": 5,
+              "affine_substitutions": 5,
+              "bitset_xors": 7,
+              "candidate_checks": 0,
+              "completed_rounds": 3,
+              "generated_columns": 4,
+              "generated_rows": 0,
+              "matrix_pivot_tests": 0,
+              "maximum_basis_rows": 0,
+              "maximum_columns": 4,
+              "original_verification_terms": 0,
+              "substituted_equations": 15,
+              "term_operations": 97,
+              "xor_bit_work": 37
+            }
+          },
+          "pin": [
+            0,
+            1
+          ],
+          "points": [
+            55,
+            57,
+            71,
+            73
+          ],
+          "value": 1
+        }
+      ],
+      "certificates": [
+        {
+          "generator_indices": [
+            0,
+            1
+          ],
+          "identity": [
+            1,
+            4,
+            8
+          ],
+          "maximum_pre_reduction_product_degree": 3,
+          "multipliers": [
+            [
+              0,
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "target": [
+            1,
+            4,
+            8
+          ]
+        },
+        {
+          "generator_indices": [
+            2,
+            3
+          ],
+          "identity": [
+            1,
+            32,
+            64
+          ],
+          "maximum_pre_reduction_product_degree": 3,
+          "multipliers": [
+            [
+              0,
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "target": [
+            1,
+            32,
+            64
+          ]
+        }
+      ],
+      "degree3": {
+        "caps": {
+          "max_bitset_xors": 2000000,
+          "max_candidate_checks": 2,
+          "max_columns": 50000,
+          "max_degree": 4,
+          "max_equations": 1536,
+          "max_generated_rows": 150000,
+          "max_input_bits": 16,
+          "max_matrix_bits": 100000000,
+          "max_polynomial_terms": 100000,
+          "max_rounds": 384,
+          "max_term_operations": 4000000,
+          "max_variables": 384,
+          "max_xor_bit_work": 300000000
+        },
+        "degree": 3,
+        "equation_count": 4,
+        "equations_digest": "79288868d04127937cd32dd1b63fdf1e260e672346c8d774a78e0e21e6a454af",
+        "expressions": [
+          2,
+          4,
+          8,
+          10,
+          32,
+          64,
+          66
+        ],
+        "reason": "degree_stalled",
+        "residual_dimension": 5,
+        "rounds": [
+          {
+            "affine_rank": 2,
+            "affine_rows": [
+              26,
+              194
+            ],
+            "contradiction": false,
+            "free_variables": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "matrix": {
+              "affine_rows": [
+                26,
+                194
+              ],
+              "basis_digest": "d23bf9bc972cab992a4e5ed76ff1ae9f9d9c67a81bad0270ea706e7f3b7ea977",
+              "columns": 64,
+              "degree": 3,
+              "free_variables": 7,
+              "generated_row_bound": 32,
+              "logical_matrix_bit_bound": 2688,
+              "matrix_rank": 32
+            },
+            "phase": "macaulay",
+            "residual_dimension": 7,
+            "round": 0,
+            "substituted_digest": "22f09d5dd0808da2af0e75834f8d0e01d1fd14a513c33e52e20b52c4ed78d36c",
+            "substituted_equations": 4
+          },
+          {
+            "affine_rank": 0,
+            "affine_rows": [],
+            "contradiction": false,
+            "free_variables": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "matrix": {
+              "affine_rows": [],
+              "basis_digest": "cd145379a6c5527f9ee465309193731ff796c93bfa006099b7f7ab1a85dc7f72",
+              "columns": 26,
+              "degree": 3,
+              "free_variables": 5,
+              "generated_row_bound": 24,
+              "logical_matrix_bit_bound": 858,
+              "matrix_rank": 14
+            },
+            "phase": "macaulay",
+            "residual_dimension": 5,
+            "round": 1,
+            "substituted_digest": "3a3e81590cdbba00a53d54d53d5db91c510a749979e534660919f2c4c7540e8f",
+            "substituted_equations": 4
+          }
+        ],
+        "status": "inconclusive",
+        "variables": 7,
+        "work": {
+          "affine_row_insertions": 2,
+          "affine_substitutions": 2,
+          "bitset_xors": 166,
+          "candidate_checks": 0,
+          "completed_rounds": 2,
+          "generated_columns": 90,
+          "generated_rows": 56,
+          "matrix_pivot_tests": 76,
+          "maximum_basis_rows": 32,
+          "maximum_columns": 64,
+          "original_verification_terms": 0,
+          "substituted_equations": 8,
+          "term_operations": 190,
+          "xor_bit_work": 3105
+        }
+      },
+      "equations": [
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          5,
+          8
+        ],
+        [
+          17,
+          32
+        ],
+        [
+          1,
+          33,
+          64
+        ]
+      ],
+      "exact_solution_points": [
+        0,
+        2,
+        16,
+        18,
+        55,
+        57,
+        71,
+        73
+      ],
+      "expected_relations": [
+        26,
+        194
+      ],
+      "k": 2,
+      "merged_affine_relations": [
+        194,
+        216
+      ],
+      "names": [
+        "b",
+        "z0",
+        "x0",
+        "y0",
+        "z1",
+        "x1",
+        "y1"
+      ],
+      "observed_variables": [
+        0,
+        2,
+        3,
+        5,
+        6
+      ],
+      "original_affine_hull_dimension": 5,
+      "projected_hull_dimension": 3,
+      "projected_points": [
+        0,
+        11,
+        13,
+        19,
+        21
+      ],
+      "shared_inherited_matrix": {
+        "branches": [
+          {
+            "affine_rows": [
+              2,
+              8,
+              18,
+              64,
+              130
+            ],
+            "new_pivots": [
+              1,
+              3,
+              4,
+              10,
+              6,
+              7,
+              13
+            ],
+            "value": 0
+          },
+          {
+            "affine_rows": [
+              3,
+              12,
+              26,
+              96,
+              194
+            ],
+            "new_pivots": [
+              1,
+              3,
+              4,
+              10,
+              6,
+              7,
+              13
+            ],
+            "value": 1
+          }
+        ],
+        "columns": 29,
+        "degree": 2,
+        "generated_rows": 20,
+        "initial_rank": 4,
+        "logical_matrix_bit_bound": 1044,
+        "merged_affine_rows": [
+          194,
+          216
+        ],
+        "pin_rows_per_branch": 8,
+        "work": {
+          "bitset_xors": 9,
+          "peak_basis_rows": 11,
+          "pivot_tests": 27,
+          "polynomial_term_visits": 32,
+          "rolled_back_pivots": 14,
+          "row_insertions": 20,
+          "xor_operand_bits": 90
+        }
+      },
+      "work_comparison": {
+        "degree2_branches_peak_columns": 4,
+        "degree2_two_branches_total": {
+          "affine_row_insertions": 10,
+          "affine_substitutions": 10,
+          "bitset_xors": 12,
+          "candidate_checks": 0,
+          "completed_rounds": 6,
+          "generated_columns": 8,
+          "generated_rows": 0,
+          "matrix_pivot_tests": 0,
+          "original_verification_terms": 0,
+          "substituted_equations": 30,
+          "term_operations": 142,
+          "xor_bit_work": 63
+        },
+        "degree2_unsplit": {
+          "affine_row_insertions": 0,
+          "affine_substitutions": 0,
+          "bitset_xors": 10,
+          "candidate_checks": 0,
+          "completed_rounds": 1,
+          "generated_columns": 29,
+          "generated_rows": 4,
+          "matrix_pivot_tests": 4,
+          "maximum_basis_rows": 4,
+          "maximum_columns": 29,
+          "original_verification_terms": 0,
+          "substituted_equations": 4,
+          "term_operations": 44,
+          "xor_bit_work": 92
+        },
+        "degree3_unsplit": {
+          "affine_row_insertions": 2,
+          "affine_substitutions": 2,
+          "bitset_xors": 166,
+          "candidate_checks": 0,
+          "completed_rounds": 2,
+          "generated_columns": 90,
+          "generated_rows": 56,
+          "matrix_pivot_tests": 76,
+          "maximum_basis_rows": 32,
+          "maximum_columns": 64,
+          "original_verification_terms": 0,
+          "substituted_equations": 8,
+          "term_operations": 190,
+          "xor_bit_work": 3105
+        },
+        "scope": "declared systems only; no global dominance claim"
+      }
+    },
+    {
+      "baseline": {
+        "caps": {
+          "max_bitset_xors": 2000000,
+          "max_candidate_checks": 2,
+          "max_columns": 50000,
+          "max_degree": 4,
+          "max_equations": 1536,
+          "max_generated_rows": 150000,
+          "max_input_bits": 16,
+          "max_matrix_bits": 100000000,
+          "max_polynomial_terms": 100000,
+          "max_rounds": 384,
+          "max_term_operations": 4000000,
+          "max_variables": 384,
+          "max_xor_bit_work": 300000000
+        },
+        "degree": 2,
+        "equation_count": 6,
+        "equations_digest": "0895f05478c6b5b103bd965628940e5213bc42a6770d22456fbef971862d0036",
+        "expressions": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024
+        ],
+        "reason": "degree_stalled",
+        "residual_dimension": 10,
+        "rounds": [
+          {
+            "affine_rank": 0,
+            "affine_rows": [],
+            "contradiction": false,
+            "free_variables": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "matrix": {
+              "affine_rows": [],
+              "basis_digest": "519b8b838d20ef143603570c0117390da9c9c1fcc76403684f57b78800087bd8",
+              "columns": 56,
+              "degree": 2,
+              "free_variables": 10,
+              "generated_row_bound": 6,
+              "logical_matrix_bit_bound": 1064,
+              "matrix_rank": 6
+            },
+            "phase": "macaulay",
+            "residual_dimension": 10,
+            "round": 0,
+            "substituted_digest": "bf175b7bdd7e5bc1549139b55c2210836783a2391a5c7a377bb7cd48255157bc",
+            "substituted_equations": 6
+          }
+        ],
+        "status": "inconclusive",
+        "variables": 10,
+        "work": {
+          "affine_row_insertions": 0,
+          "affine_substitutions": 0,
+          "bitset_xors": 15,
+          "candidate_checks": 0,
+          "completed_rounds": 1,
+          "generated_columns": 56,
+          "generated_rows": 6,
+          "matrix_pivot_tests": 6,
+          "maximum_basis_rows": 6,
+          "maximum_columns": 56,
+          "original_verification_terms": 0,
+          "substituted_equations": 6,
+          "term_operations": 66,
+          "xor_bit_work": 192
+        }
+      },
+      "branches": [
+        {
+          "affine_relations": [
+            2,
+            8,
+            16,
+            64,
+            128,
+            512,
+            1024
+          ],
+          "closure": {
+            "caps": {
+              "max_bitset_xors": 2000000,
+              "max_candidate_checks": 2,
+              "max_columns": 50000,
+              "max_degree": 4,
+              "max_equations": 1536,
+              "max_generated_rows": 150000,
+              "max_input_bits": 16,
+              "max_matrix_bits": 100000000,
+              "max_polynomial_terms": 100000,
+              "max_rounds": 384,
+              "max_term_operations": 4000000,
+              "max_variables": 384,
+              "max_xor_bit_work": 300000000
+            },
+            "degree": 2,
+            "equation_count": 7,
+            "equations_digest": "a6725148d70cc3ef44672c7f1e1197c6d233340add2162343fc9d94475aeb922",
+            "expressions": [
+              0,
+              4,
+              0,
+              0,
+              32,
+              0,
+              0,
+              256,
+              0,
+              0
+            ],
+            "reason": "degree_stalled",
+            "residual_dimension": 3,
+            "rounds": [
+              {
+                "affine_rank": 1,
+                "affine_rows": [
+                  2
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 10,
+                "round": 0,
+                "substituted_digest": "4ec5ab660e265565eff5ddf30936abd0e69744414318ab689351ba3da3c8422d",
+                "substituted_equations": 7
+              },
+              {
+                "affine_rank": 6,
+                "affine_rows": [
+                  8,
+                  16,
+                  64,
+                  128,
+                  512,
+                  1024
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 9,
+                "round": 1,
+                "substituted_digest": "c4a54d2cd383af66ac2fcfbd1ebcc7018c50474e25dffc412c0b51d6e13ae676",
+                "substituted_equations": 6
+              },
+              {
+                "affine_rank": 0,
+                "affine_rows": [],
+                "contradiction": false,
+                "free_variables": [
+                  1,
+                  4,
+                  7
+                ],
+                "matrix": {
+                  "affine_rows": [],
+                  "basis_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "columns": 7,
+                  "degree": 2,
+                  "free_variables": 3,
+                  "generated_row_bound": 0,
+                  "logical_matrix_bit_bound": 77,
+                  "matrix_rank": 0
+                },
+                "phase": "macaulay",
+                "residual_dimension": 3,
+                "round": 2,
+                "substituted_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "substituted_equations": 0
+              }
+            ],
+            "status": "inconclusive",
+            "variables": 10,
+            "work": {
+              "affine_row_insertions": 7,
+              "affine_substitutions": 7,
+              "bitset_xors": 7,
+              "candidate_checks": 0,
+              "completed_rounds": 3,
+              "generated_columns": 7,
+              "generated_rows": 0,
+              "matrix_pivot_tests": 0,
+              "maximum_basis_rows": 0,
+              "maximum_columns": 7,
+              "original_verification_terms": 0,
+              "substituted_equations": 21,
+              "term_operations": 66,
+              "xor_bit_work": 47
+            }
+          },
+          "pin": [
+            1
+          ],
+          "points": [
+            0,
+            2,
+            16,
+            18,
+            128,
+            130,
+            144,
+            146
+          ],
+          "value": 0
+        },
+        {
+          "affine_relations": [
+            1537,
+            1538,
+            1556,
+            1560,
+            1696,
+            1728,
+            768
+          ],
+          "closure": {
+            "caps": {
+              "max_bitset_xors": 2000000,
+              "max_candidate_checks": 2,
+              "max_columns": 50000,
+              "max_degree": 4,
+              "max_equations": 1536,
+              "max_generated_rows": 150000,
+              "max_input_bits": 16,
+              "max_matrix_bits": 100000000,
+              "max_polynomial_terms": 100000,
+              "max_rounds": 384,
+              "max_term_operations": 4000000,
+              "max_variables": 384,
+              "max_xor_bit_work": 300000000
+            },
+            "degree": 2,
+            "equation_count": 7,
+            "equations_digest": "46ed84bdc486cd07dd9019a1d5c1e9192f06e1d8f1e3566a6e9099c48cab965b",
+            "expressions": [
+              1,
+              4,
+              4,
+              5,
+              32,
+              32,
+              33,
+              256,
+              256,
+              257
+            ],
+            "reason": "degree_stalled",
+            "residual_dimension": 3,
+            "rounds": [
+              {
+                "affine_rank": 1,
+                "affine_rows": [
+                  3
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 10,
+                "round": 0,
+                "substituted_digest": "2e7cdb432d1b5187815aa4ee4f7f3457b234799f6d26e1cd21984748443fd65c",
+                "substituted_equations": 7
+              },
+              {
+                "affine_rank": 6,
+                "affine_rows": [
+                  25,
+                  193,
+                  1537,
+                  12,
+                  96,
+                  768
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 9,
+                "round": 1,
+                "substituted_digest": "dc8ec596fa9faec21177a5e9d56439ee0347516155af211983817f6079fdef14",
+                "substituted_equations": 6
+              },
+              {
+                "affine_rank": 0,
+                "affine_rows": [],
+                "contradiction": false,
+                "free_variables": [
+                  1,
+                  4,
+                  7
+                ],
+                "matrix": {
+                  "affine_rows": [],
+                  "basis_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "columns": 7,
+                  "degree": 2,
+                  "free_variables": 3,
+                  "generated_row_bound": 0,
+                  "logical_matrix_bit_bound": 77,
+                  "matrix_rank": 0
+                },
+                "phase": "macaulay",
+                "residual_dimension": 3,
+                "round": 2,
+                "substituted_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "substituted_equations": 0
+              }
+            ],
+            "status": "inconclusive",
+            "variables": 10,
+            "work": {
+              "affine_row_insertions": 7,
+              "affine_substitutions": 7,
+              "bitset_xors": 10,
+              "candidate_checks": 0,
+              "completed_rounds": 3,
+              "generated_columns": 7,
+              "generated_rows": 0,
+              "matrix_pivot_tests": 0,
+              "maximum_basis_rows": 0,
+              "maximum_columns": 7,
+              "original_verification_terms": 0,
+              "substituted_equations": 21,
+              "term_operations": 140,
+              "xor_bit_work": 68
+            }
+          },
+          "pin": [
+            0,
+            1
+          ],
+          "points": [
+            439,
+            441,
+            455,
+            457,
+            567,
+            569,
+            583,
+            585
+          ],
+          "value": 1
+        }
+      ],
+      "certificates": [
+        {
+          "generator_indices": [
+            0,
+            1
+          ],
+          "identity": [
+            1,
+            4,
+            8
+          ],
+          "maximum_pre_reduction_product_degree": 3,
+          "multipliers": [
+            [
+              0,
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "target": [
+            1,
+            4,
+            8
+          ]
+        },
+        {
+          "generator_indices": [
+            2,
+            3
+          ],
+          "identity": [
+            1,
+            32,
+            64
+          ],
+          "maximum_pre_reduction_product_degree": 3,
+          "multipliers": [
+            [
+              0,
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "target": [
+            1,
+            32,
+            64
+          ]
+        },
+        {
+          "generator_indices": [
+            4,
+            5
+          ],
+          "identity": [
+            1,
+            256,
+            512
+          ],
+          "maximum_pre_reduction_product_degree": 3,
+          "multipliers": [
+            [
+              0,
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "target": [
+            1,
+            256,
+            512
+          ]
+        }
+      ],
+      "degree3": {
+        "caps": {
+          "max_bitset_xors": 2000000,
+          "max_candidate_checks": 2,
+          "max_columns": 50000,
+          "max_degree": 4,
+          "max_equations": 1536,
+          "max_generated_rows": 150000,
+          "max_input_bits": 16,
+          "max_matrix_bits": 100000000,
+          "max_polynomial_terms": 100000,
+          "max_rounds": 384,
+          "max_term_operations": 4000000,
+          "max_variables": 384,
+          "max_xor_bit_work": 300000000
+        },
+        "degree": 3,
+        "equation_count": 6,
+        "equations_digest": "0895f05478c6b5b103bd965628940e5213bc42a6770d22456fbef971862d0036",
+        "expressions": [
+          2,
+          4,
+          8,
+          10,
+          32,
+          64,
+          66,
+          256,
+          512,
+          514
+        ],
+        "reason": "degree_stalled",
+        "residual_dimension": 7,
+        "rounds": [
+          {
+            "affine_rank": 3,
+            "affine_rows": [
+              26,
+              194,
+              1538
+            ],
+            "contradiction": false,
+            "free_variables": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "matrix": {
+              "affine_rows": [
+                26,
+                194,
+                1538
+              ],
+              "basis_digest": "915d081a961cb366c0a116b85a5ce422ed2910471fac5afc5ab4bda29e210217",
+              "columns": 176,
+              "degree": 3,
+              "free_variables": 10,
+              "generated_row_bound": 66,
+              "logical_matrix_bit_bound": 13904,
+              "matrix_rank": 66
+            },
+            "phase": "macaulay",
+            "residual_dimension": 10,
+            "round": 0,
+            "substituted_digest": "bf175b7bdd7e5bc1549139b55c2210836783a2391a5c7a377bb7cd48255157bc",
+            "substituted_equations": 6
+          },
+          {
+            "affine_rank": 0,
+            "affine_rows": [],
+            "contradiction": false,
+            "free_variables": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              7,
+              8
+            ],
+            "matrix": {
+              "affine_rows": [],
+              "basis_digest": "67be83f18eacf04c238852e99b8f0f07470606d89ccd022959f57001efceee9f",
+              "columns": 64,
+              "degree": 3,
+              "free_variables": 7,
+              "generated_row_bound": 48,
+              "logical_matrix_bit_bound": 3840,
+              "matrix_rank": 30
+            },
+            "phase": "macaulay",
+            "residual_dimension": 7,
+            "round": 1,
+            "substituted_digest": "0f19e26f1eb2102ddf27061907b92c8183a05d3e416ba3fd92a7533880c9d8d8",
+            "substituted_equations": 6
+          }
+        ],
+        "status": "inconclusive",
+        "variables": 10,
+        "work": {
+          "affine_row_insertions": 3,
+          "affine_substitutions": 3,
+          "bitset_xors": 333,
+          "candidate_checks": 0,
+          "completed_rounds": 2,
+          "generated_columns": 240,
+          "generated_rows": 114,
+          "matrix_pivot_tests": 156,
+          "maximum_basis_rows": 66,
+          "maximum_columns": 176,
+          "original_verification_terms": 0,
+          "substituted_equations": 12,
+          "term_operations": 354,
+          "xor_bit_work": 12796
+        }
+      },
+      "equations": [
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          5,
+          8
+        ],
+        [
+          17,
+          32
+        ],
+        [
+          1,
+          33,
+          64
+        ],
+        [
+          129,
+          256
+        ],
+        [
+          1,
+          257,
+          512
+        ]
+      ],
+      "exact_solution_points": [
+        0,
+        2,
+        16,
+        18,
+        128,
+        130,
+        144,
+        146,
+        439,
+        441,
+        455,
+        457,
+        567,
+        569,
+        583,
+        585
+      ],
+      "expected_relations": [
+        26,
+        194,
+        1538
+      ],
+      "k": 3,
+      "merged_affine_relations": [
+        1538,
+        1560,
+        1728
+      ],
+      "names": [
+        "b",
+        "z0",
+        "x0",
+        "y0",
+        "z1",
+        "x1",
+        "y1",
+        "z2",
+        "x2",
+        "y2"
+      ],
+      "observed_variables": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9
+      ],
+      "original_affine_hull_dimension": 7,
+      "projected_hull_dimension": 4,
+      "projected_points": [
+        0,
+        43,
+        45,
+        51,
+        53,
+        75,
+        77,
+        83,
+        85
+      ],
+      "shared_inherited_matrix": {
+        "branches": [
+          {
+            "affine_rows": [
+              2,
+              8,
+              18,
+              64,
+              130,
+              512,
+              1026
+            ],
+            "new_pivots": [
+              1,
+              3,
+              4,
+              13,
+              6,
+              7,
+              16,
+              9,
+              10,
+              19
+            ],
+            "value": 0
+          },
+          {
+            "affine_rows": [
+              3,
+              12,
+              26,
+              96,
+              194,
+              768,
+              1538
+            ],
+            "new_pivots": [
+              1,
+              3,
+              4,
+              13,
+              6,
+              7,
+              16,
+              9,
+              10,
+              19
+            ],
+            "value": 1
+          }
+        ],
+        "columns": 56,
+        "degree": 2,
+        "generated_rows": 28,
+        "initial_rank": 6,
+        "logical_matrix_bit_bound": 3696,
+        "merged_affine_rows": [
+          1538,
+          1560,
+          1728
+        ],
+        "pin_rows_per_branch": 11,
+        "work": {
+          "bitset_xors": 13,
+          "peak_basis_rows": 16,
+          "pivot_tests": 39,
+          "polynomial_term_visits": 46,
+          "rolled_back_pivots": 20,
+          "row_insertions": 28,
+          "xor_operand_bits": 188
+        }
+      },
+      "work_comparison": {
+        "degree2_branches_peak_columns": 7,
+        "degree2_two_branches_total": {
+          "affine_row_insertions": 14,
+          "affine_substitutions": 14,
+          "bitset_xors": 17,
+          "candidate_checks": 0,
+          "completed_rounds": 6,
+          "generated_columns": 14,
+          "generated_rows": 0,
+          "matrix_pivot_tests": 0,
+          "original_verification_terms": 0,
+          "substituted_equations": 42,
+          "term_operations": 206,
+          "xor_bit_work": 115
+        },
+        "degree2_unsplit": {
+          "affine_row_insertions": 0,
+          "affine_substitutions": 0,
+          "bitset_xors": 15,
+          "candidate_checks": 0,
+          "completed_rounds": 1,
+          "generated_columns": 56,
+          "generated_rows": 6,
+          "matrix_pivot_tests": 6,
+          "maximum_basis_rows": 6,
+          "maximum_columns": 56,
+          "original_verification_terms": 0,
+          "substituted_equations": 6,
+          "term_operations": 66,
+          "xor_bit_work": 192
+        },
+        "degree3_unsplit": {
+          "affine_row_insertions": 3,
+          "affine_substitutions": 3,
+          "bitset_xors": 333,
+          "candidate_checks": 0,
+          "completed_rounds": 2,
+          "generated_columns": 240,
+          "generated_rows": 114,
+          "matrix_pivot_tests": 156,
+          "maximum_basis_rows": 66,
+          "maximum_columns": 176,
+          "original_verification_terms": 0,
+          "substituted_equations": 12,
+          "term_operations": 354,
+          "xor_bit_work": 12796
+        },
+        "scope": "declared systems only; no global dominance claim"
+      }
+    },
+    {
+      "baseline": {
+        "caps": {
+          "max_bitset_xors": 2000000,
+          "max_candidate_checks": 2,
+          "max_columns": 50000,
+          "max_degree": 4,
+          "max_equations": 1536,
+          "max_generated_rows": 150000,
+          "max_input_bits": 16,
+          "max_matrix_bits": 100000000,
+          "max_polynomial_terms": 100000,
+          "max_rounds": 384,
+          "max_term_operations": 4000000,
+          "max_variables": 384,
+          "max_xor_bit_work": 300000000
+        },
+        "degree": 2,
+        "equation_count": 8,
+        "equations_digest": "1da8dca01e207f70fda349f27bf3705a3a7ec64eb4d91cd7528f674b8bab59c1",
+        "expressions": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024,
+          2048,
+          4096,
+          8192
+        ],
+        "reason": "degree_stalled",
+        "residual_dimension": 13,
+        "rounds": [
+          {
+            "affine_rank": 0,
+            "affine_rows": [],
+            "contradiction": false,
+            "free_variables": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "matrix": {
+              "affine_rows": [],
+              "basis_digest": "951cf2e371fe5c702832a63ecd512944eabb9aebba057807606bc864524226a6",
+              "columns": 92,
+              "degree": 2,
+              "free_variables": 13,
+              "generated_row_bound": 8,
+              "logical_matrix_bit_bound": 2208,
+              "matrix_rank": 8
+            },
+            "phase": "macaulay",
+            "residual_dimension": 13,
+            "round": 0,
+            "substituted_digest": "c6a96dd321d685d246a56f7a3c80ce63ce9f46f87de5c070657ac29a42e68182",
+            "substituted_equations": 8
+          }
+        ],
+        "status": "inconclusive",
+        "variables": 13,
+        "work": {
+          "affine_row_insertions": 0,
+          "affine_substitutions": 0,
+          "bitset_xors": 20,
+          "candidate_checks": 0,
+          "completed_rounds": 1,
+          "generated_columns": 92,
+          "generated_rows": 8,
+          "matrix_pivot_tests": 8,
+          "maximum_basis_rows": 8,
+          "maximum_columns": 92,
+          "original_verification_terms": 0,
+          "substituted_equations": 8,
+          "term_operations": 88,
+          "xor_bit_work": 328
+        }
+      },
+      "branches": [
+        {
+          "affine_relations": [
+            2,
+            8,
+            16,
+            64,
+            128,
+            512,
+            1024,
+            4096,
+            8192
+          ],
+          "closure": {
+            "caps": {
+              "max_bitset_xors": 2000000,
+              "max_candidate_checks": 2,
+              "max_columns": 50000,
+              "max_degree": 4,
+              "max_equations": 1536,
+              "max_generated_rows": 150000,
+              "max_input_bits": 16,
+              "max_matrix_bits": 100000000,
+              "max_polynomial_terms": 100000,
+              "max_rounds": 384,
+              "max_term_operations": 4000000,
+              "max_variables": 384,
+              "max_xor_bit_work": 300000000
+            },
+            "degree": 2,
+            "equation_count": 9,
+            "equations_digest": "5b92f211468ce4b03fc0012eed72b60e9bbec873ad7442cb87dc5cc697dc8501",
+            "expressions": [
+              0,
+              4,
+              0,
+              0,
+              32,
+              0,
+              0,
+              256,
+              0,
+              0,
+              2048,
+              0,
+              0
+            ],
+            "reason": "degree_stalled",
+            "residual_dimension": 4,
+            "rounds": [
+              {
+                "affine_rank": 1,
+                "affine_rows": [
+                  2
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 13,
+                "round": 0,
+                "substituted_digest": "6113286f8f58dd9e87fdf14c3107f5f8cdc7727e35de117e21c47a728cbd1efa",
+                "substituted_equations": 9
+              },
+              {
+                "affine_rank": 8,
+                "affine_rows": [
+                  8,
+                  16,
+                  64,
+                  128,
+                  512,
+                  1024,
+                  4096,
+                  8192
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 12,
+                "round": 1,
+                "substituted_digest": "a227b47c26a62786d26875d04cbddb5d4cd47ec08abf53c97f3308bc27d35f53",
+                "substituted_equations": 8
+              },
+              {
+                "affine_rank": 0,
+                "affine_rows": [],
+                "contradiction": false,
+                "free_variables": [
+                  1,
+                  4,
+                  7,
+                  10
+                ],
+                "matrix": {
+                  "affine_rows": [],
+                  "basis_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "columns": 11,
+                  "degree": 2,
+                  "free_variables": 4,
+                  "generated_row_bound": 0,
+                  "logical_matrix_bit_bound": 154,
+                  "matrix_rank": 0
+                },
+                "phase": "macaulay",
+                "residual_dimension": 4,
+                "round": 2,
+                "substituted_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "substituted_equations": 0
+              }
+            ],
+            "status": "inconclusive",
+            "variables": 13,
+            "work": {
+              "affine_row_insertions": 9,
+              "affine_substitutions": 9,
+              "bitset_xors": 9,
+              "candidate_checks": 0,
+              "completed_rounds": 3,
+              "generated_columns": 11,
+              "generated_rows": 0,
+              "matrix_pivot_tests": 0,
+              "maximum_basis_rows": 0,
+              "maximum_columns": 11,
+              "original_verification_terms": 0,
+              "substituted_equations": 27,
+              "term_operations": 87,
+              "xor_bit_work": 74
+            }
+          },
+          "pin": [
+            1
+          ],
+          "points": [
+            0,
+            2,
+            16,
+            18,
+            128,
+            130,
+            144,
+            146,
+            1024,
+            1026,
+            1040,
+            1042,
+            1152,
+            1154,
+            1168,
+            1170
+          ],
+          "value": 0
+        },
+        {
+          "affine_relations": [
+            12289,
+            12290,
+            12308,
+            12312,
+            12448,
+            12480,
+            13568,
+            13824,
+            6144
+          ],
+          "closure": {
+            "caps": {
+              "max_bitset_xors": 2000000,
+              "max_candidate_checks": 2,
+              "max_columns": 50000,
+              "max_degree": 4,
+              "max_equations": 1536,
+              "max_generated_rows": 150000,
+              "max_input_bits": 16,
+              "max_matrix_bits": 100000000,
+              "max_polynomial_terms": 100000,
+              "max_rounds": 384,
+              "max_term_operations": 4000000,
+              "max_variables": 384,
+              "max_xor_bit_work": 300000000
+            },
+            "degree": 2,
+            "equation_count": 9,
+            "equations_digest": "56a09cc4c9c1cfce2f6517e74157f95e357214a9b24abdd4254d3912172aa88d",
+            "expressions": [
+              1,
+              4,
+              4,
+              5,
+              32,
+              32,
+              33,
+              256,
+              256,
+              257,
+              2048,
+              2048,
+              2049
+            ],
+            "reason": "degree_stalled",
+            "residual_dimension": 4,
+            "rounds": [
+              {
+                "affine_rank": 1,
+                "affine_rows": [
+                  3
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 13,
+                "round": 0,
+                "substituted_digest": "4aecb44f056a532d25a7809dc62614d7a168c2b234d83201c7cca497ac3c64bf",
+                "substituted_equations": 9
+              },
+              {
+                "affine_rank": 8,
+                "affine_rows": [
+                  25,
+                  193,
+                  1537,
+                  12289,
+                  12,
+                  96,
+                  768,
+                  6144
+                ],
+                "contradiction": false,
+                "free_variables": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12
+                ],
+                "phase": "direct_affine",
+                "residual_dimension": 12,
+                "round": 1,
+                "substituted_digest": "a8b71fb82cb757cb7591811338932b887242c63444b10080fe8ec0c38805ca9c",
+                "substituted_equations": 8
+              },
+              {
+                "affine_rank": 0,
+                "affine_rows": [],
+                "contradiction": false,
+                "free_variables": [
+                  1,
+                  4,
+                  7,
+                  10
+                ],
+                "matrix": {
+                  "affine_rows": [],
+                  "basis_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "columns": 11,
+                  "degree": 2,
+                  "free_variables": 4,
+                  "generated_row_bound": 0,
+                  "logical_matrix_bit_bound": 154,
+                  "matrix_rank": 0
+                },
+                "phase": "macaulay",
+                "residual_dimension": 4,
+                "round": 2,
+                "substituted_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "substituted_equations": 0
+              }
+            ],
+            "status": "inconclusive",
+            "variables": 13,
+            "work": {
+              "affine_row_insertions": 9,
+              "affine_substitutions": 9,
+              "bitset_xors": 13,
+              "candidate_checks": 0,
+              "completed_rounds": 3,
+              "generated_columns": 11,
+              "generated_rows": 0,
+              "matrix_pivot_tests": 0,
+              "maximum_basis_rows": 0,
+              "maximum_columns": 11,
+              "original_verification_terms": 0,
+              "substituted_equations": 27,
+              "term_operations": 183,
+              "xor_bit_work": 108
+            }
+          },
+          "pin": [
+            0,
+            1
+          ],
+          "points": [
+            3511,
+            3513,
+            3527,
+            3529,
+            3639,
+            3641,
+            3655,
+            3657,
+            4535,
+            4537,
+            4551,
+            4553,
+            4663,
+            4665,
+            4679,
+            4681
+          ],
+          "value": 1
+        }
+      ],
+      "certificates": [
+        {
+          "generator_indices": [
+            0,
+            1
+          ],
+          "identity": [
+            1,
+            4,
+            8
+          ],
+          "maximum_pre_reduction_product_degree": 3,
+          "multipliers": [
+            [
+              0,
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "target": [
+            1,
+            4,
+            8
+          ]
+        },
+        {
+          "generator_indices": [
+            2,
+            3
+          ],
+          "identity": [
+            1,
+            32,
+            64
+          ],
+          "maximum_pre_reduction_product_degree": 3,
+          "multipliers": [
+            [
+              0,
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "target": [
+            1,
+            32,
+            64
+          ]
+        },
+        {
+          "generator_indices": [
+            4,
+            5
+          ],
+          "identity": [
+            1,
+            256,
+            512
+          ],
+          "maximum_pre_reduction_product_degree": 3,
+          "multipliers": [
+            [
+              0,
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "target": [
+            1,
+            256,
+            512
+          ]
+        },
+        {
+          "generator_indices": [
+            6,
+            7
+          ],
+          "identity": [
+            1,
+            2048,
+            4096
+          ],
+          "maximum_pre_reduction_product_degree": 3,
+          "multipliers": [
+            [
+              0,
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "target": [
+            1,
+            2048,
+            4096
+          ]
+        }
+      ],
+      "degree3": {
+        "caps": {
+          "max_bitset_xors": 2000000,
+          "max_candidate_checks": 2,
+          "max_columns": 50000,
+          "max_degree": 4,
+          "max_equations": 1536,
+          "max_generated_rows": 150000,
+          "max_input_bits": 16,
+          "max_matrix_bits": 100000000,
+          "max_polynomial_terms": 100000,
+          "max_rounds": 384,
+          "max_term_operations": 4000000,
+          "max_variables": 384,
+          "max_xor_bit_work": 300000000
+        },
+        "degree": 3,
+        "equation_count": 8,
+        "equations_digest": "1da8dca01e207f70fda349f27bf3705a3a7ec64eb4d91cd7528f674b8bab59c1",
+        "expressions": [
+          2,
+          4,
+          8,
+          10,
+          32,
+          64,
+          66,
+          256,
+          512,
+          514,
+          2048,
+          4096,
+          4098
+        ],
+        "reason": "degree_stalled",
+        "residual_dimension": 9,
+        "rounds": [
+          {
+            "affine_rank": 4,
+            "affine_rows": [
+              26,
+              194,
+              1538,
+              12290
+            ],
+            "contradiction": false,
+            "free_variables": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "matrix": {
+              "affine_rows": [
+                26,
+                194,
+                1538,
+                12290
+              ],
+              "basis_digest": "787ea85907f8d9fdc6250dd0a2fd4a1807075bf16723f101616181ed8f5c659b",
+              "columns": 378,
+              "degree": 3,
+              "free_variables": 13,
+              "generated_row_bound": 112,
+              "logical_matrix_bit_bound": 48384,
+              "matrix_rank": 112
+            },
+            "phase": "macaulay",
+            "residual_dimension": 13,
+            "round": 0,
+            "substituted_digest": "c6a96dd321d685d246a56f7a3c80ce63ce9f46f87de5c070657ac29a42e68182",
+            "substituted_equations": 8
+          },
+          {
+            "affine_rank": 0,
+            "affine_rows": [],
+            "contradiction": false,
+            "free_variables": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              7,
+              8,
+              10,
+              11
+            ],
+            "matrix": {
+              "affine_rows": [],
+              "basis_digest": "49e8cfc38a0578b07d5bed2c6a70ef1177d29f5caea09fd20c60b58e1f6b643f",
+              "columns": 130,
+              "degree": 3,
+              "free_variables": 9,
+              "generated_row_bound": 80,
+              "logical_matrix_bit_bound": 12350,
+              "matrix_rank": 52
+            },
+            "phase": "macaulay",
+            "residual_dimension": 9,
+            "round": 1,
+            "substituted_digest": "bbd6c9f5af7befc2da033379bed64e9ad0be73aaff8a0f1ae230af574360e08f",
+            "substituted_equations": 8
+          }
+        ],
+        "status": "inconclusive",
+        "variables": 13,
+        "work": {
+          "affine_row_insertions": 4,
+          "affine_substitutions": 4,
+          "bitset_xors": 556,
+          "candidate_checks": 0,
+          "completed_rounds": 2,
+          "generated_columns": 508,
+          "generated_rows": 192,
+          "matrix_pivot_tests": 264,
+          "maximum_basis_rows": 112,
+          "maximum_columns": 378,
+          "original_verification_terms": 0,
+          "substituted_equations": 16,
+          "term_operations": 564,
+          "xor_bit_work": 37058
+        }
+      },
+      "equations": [
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          5,
+          8
+        ],
+        [
+          17,
+          32
+        ],
+        [
+          1,
+          33,
+          64
+        ],
+        [
+          129,
+          256
+        ],
+        [
+          1,
+          257,
+          512
+        ],
+        [
+          1025,
+          2048
+        ],
+        [
+          1,
+          2049,
+          4096
+        ]
+      ],
+      "exact_solution_points": [
+        0,
+        2,
+        16,
+        18,
+        128,
+        130,
+        144,
+        146,
+        1024,
+        1026,
+        1040,
+        1042,
+        1152,
+        1154,
+        1168,
+        1170,
+        3511,
+        3513,
+        3527,
+        3529,
+        3639,
+        3641,
+        3655,
+        3657,
+        4535,
+        4537,
+        4551,
+        4553,
+        4663,
+        4665,
+        4679,
+        4681
+      ],
+      "expected_relations": [
+        26,
+        194,
+        1538,
+        12290
+      ],
+      "k": 4,
+      "merged_affine_relations": [
+        12290,
+        12312,
+        12480,
+        13824
+      ],
+      "names": [
+        "b",
+        "z0",
+        "x0",
+        "y0",
+        "z1",
+        "x1",
+        "y1",
+        "z2",
+        "x2",
+        "y2",
+        "z3",
+        "x3",
+        "y3"
+      ],
+      "observed_variables": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        11,
+        12
+      ],
+      "original_affine_hull_dimension": 9,
+      "projected_hull_dimension": 5,
+      "projected_points": [
+        0,
+        171,
+        173,
+        179,
+        181,
+        203,
+        205,
+        211,
+        213,
+        299,
+        301,
+        307,
+        309,
+        331,
+        333,
+        339,
+        341
+      ],
+      "shared_inherited_matrix": {
+        "branches": [
+          {
+            "affine_rows": [
+              2,
+              8,
+              18,
+              64,
+              130,
+              512,
+              1026,
+              4096,
+              8194
+            ],
+            "new_pivots": [
+              1,
+              3,
+              4,
+              16,
+              6,
+              7,
+              19,
+              9,
+              10,
+              22,
+              12,
+              13,
+              25
+            ],
+            "value": 0
+          },
+          {
+            "affine_rows": [
+              3,
+              12,
+              26,
+              96,
+              194,
+              768,
+              1538,
+              6144,
+              12290
+            ],
+            "new_pivots": [
+              1,
+              3,
+              4,
+              16,
+              6,
+              7,
+              19,
+              9,
+              10,
+              22,
+              12,
+              13,
+              25
+            ],
+            "value": 1
+          }
+        ],
+        "columns": 92,
+        "degree": 2,
+        "generated_rows": 36,
+        "initial_rank": 8,
+        "logical_matrix_bit_bound": 9660,
+        "merged_affine_rows": [
+          12290,
+          12312,
+          12480,
+          13824
+        ],
+        "pin_rows_per_branch": 14,
+        "work": {
+          "bitset_xors": 17,
+          "peak_basis_rows": 21,
+          "pivot_tests": 51,
+          "polynomial_term_visits": 60,
+          "rolled_back_pivots": 26,
+          "row_insertions": 36,
+          "xor_operand_bits": 322
+        }
+      },
+      "work_comparison": {
+        "degree2_branches_peak_columns": 11,
+        "degree2_two_branches_total": {
+          "affine_row_insertions": 18,
+          "affine_substitutions": 18,
+          "bitset_xors": 22,
+          "candidate_checks": 0,
+          "completed_rounds": 6,
+          "generated_columns": 22,
+          "generated_rows": 0,
+          "matrix_pivot_tests": 0,
+          "original_verification_terms": 0,
+          "substituted_equations": 54,
+          "term_operations": 270,
+          "xor_bit_work": 182
+        },
+        "degree2_unsplit": {
+          "affine_row_insertions": 0,
+          "affine_substitutions": 0,
+          "bitset_xors": 20,
+          "candidate_checks": 0,
+          "completed_rounds": 1,
+          "generated_columns": 92,
+          "generated_rows": 8,
+          "matrix_pivot_tests": 8,
+          "maximum_basis_rows": 8,
+          "maximum_columns": 92,
+          "original_verification_terms": 0,
+          "substituted_equations": 8,
+          "term_operations": 88,
+          "xor_bit_work": 328
+        },
+        "degree3_unsplit": {
+          "affine_row_insertions": 4,
+          "affine_substitutions": 4,
+          "bitset_xors": 556,
+          "candidate_checks": 0,
+          "completed_rounds": 2,
+          "generated_columns": 508,
+          "generated_rows": 192,
+          "matrix_pivot_tests": 264,
+          "maximum_basis_rows": 112,
+          "maximum_columns": 378,
+          "original_verification_terms": 0,
+          "substituted_equations": 16,
+          "term_operations": 564,
+          "xor_bit_work": 37058
+        },
+        "scope": "declared systems only; no global dominance claim"
+      }
+    }
+  ],
+  "hyperplane_controls": [
+    {
+      "accepted": 12,
+      "ambient_dimension": 4,
+      "annihilating": 4,
+      "basis": [
+        5,
+        6
+      ],
+      "cover_dimension": 2,
+      "fraction": [
+        1,
+        3
+      ],
+      "nonzero_difference": 5,
+      "raw_acceptance_fraction": [
+        3,
+        4
+      ],
+      "restriction_histogram": {
+        "0": 4,
+        "1": 4,
+        "2": 4,
+        "3": 4
+      }
+    },
+    {
+      "accepted": 28,
+      "ambient_dimension": 5,
+      "annihilating": 12,
+      "basis": [
+        9,
+        10,
+        12
+      ],
+      "cover_dimension": 3,
+      "fraction": [
+        3,
+        7
+      ],
+      "nonzero_difference": 9,
+      "raw_acceptance_fraction": [
+        7,
+        8
+      ],
+      "restriction_histogram": {
+        "0": 4,
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 4
+      }
+    },
+    {
+      "accepted": 60,
+      "ambient_dimension": 6,
+      "annihilating": 28,
+      "basis": [
+        17,
+        18,
+        20,
+        24
+      ],
+      "cover_dimension": 4,
+      "fraction": [
+        7,
+        15
+      ],
+      "nonzero_difference": 17,
+      "raw_acceptance_fraction": [
+        15,
+        16
+      ],
+      "restriction_histogram": {
+        "0": 4,
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "11": 4,
+        "12": 4,
+        "13": 4,
+        "14": 4,
+        "15": 4
+      }
+    }
+  ],
+  "schema": "case-split-examples-v1",
+  "source_sha256": "63e5563d37264109333ae159bd54565b7538b3df75e85301ea37ce04dce0aaf6",
+  "summary": {
+    "affine_functional_models": 1,
+    "cap_controls": 3,
+    "degree3_certificates": 11,
+    "family_models": 4,
+    "full_solution_points": 68,
+    "hyperplane_models": 3,
+    "literal_assignments": 9392,
+    "no_factorization_inputs": true
+  }
+}

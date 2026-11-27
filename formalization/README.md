@@ -183,7 +183,15 @@ checks exact square-zero perturbations and the forward/reverse derivative
 pairing for fixed addition/product expressions over a commutative ring.
 The shared-DAG implementation, tape costs, and the residual-prefix state
 bound in the manuscript remain ordinary proofs or numerical checks.
-The library now has 46 theorem-bearing modules
+[AffineCaseSplit](Wimmelbilder/AffineCaseSplit.lean) checks Boolean case
+partition, sound branch-hull/intersection coverage, gated consequences,
+and the exact finite-affine-combination hull of two Boolean points.
+It also checks the count of nonzero functionals annihilating a nonzero
+vector and the resulting one-third inequality in dimension at least two.
+The public ambient rejection sampler, closure implementation, and expected
+rank-reduction theorem conditional on an effective refuter are ordinary
+arguments, not a proved refutation-rate guarantee.
+The library now has 47 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
