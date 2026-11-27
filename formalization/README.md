@@ -119,7 +119,13 @@ Python search and expected bit-cost bound in
 [the weighted-sum note](../notes/weighted-sum-search.md) are ordinary
 proofs and numerical checks, not asserted by these Lean lemmas.
 
-The library now has 33 theorem-bearing modules plus its umbrella.
+[GapCost](Wimmelbilder/GapCost.lean) checks the consecutive-square
+certificate for a narrow gap, the exact window identity, and the
+integer bound `0 ≤ S-L ≤ D^2/(2*L)` under its stated square and
+positivity hypotheses. Root computation, bit-scale estimates and
+algorithm costs in [the gap note](../notes/gap-bit-complexity.md)
+remain ordinary arguments. The library now has 34 theorem-bearing
+modules plus its umbrella.
 
 ## Optional numerical observations
 

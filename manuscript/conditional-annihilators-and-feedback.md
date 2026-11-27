@@ -1251,6 +1251,27 @@ expected bit complexity. This promise is not supplied for arbitrary
 semiprimes. The bound is a composition of classical searches, not an
 improved general exponent. See the [complete derivation](../notes/weighted-sum-search.md).
 
+### Bit-length specialization
+
+If $b=\operatorname{bitlength}N$ and $D<2^g$, the short-window bound
+is $\widetilde O(2^{\max(0,g-b/4)})$ and the hybrid bound is
+$\widetilde O(2^{\min\{b/5,\max(0,g-b/4)\}})$.
+Thus the displayed guarantee is polynomial when the excess $g-b/4$
+is $O(\log b)$. This is an upper bound for the specified algorithm,
+not a lower bound outside that range. Gap size and the width of an
+arbitrary interval of possible sums are different parameters.
+
+For integer arithmetic, $L^2\ge4N$ and $S\ge L>0$ give
+$$
+ (S-L)(S+L)=D^2-(L^2-4N),\qquad
+ 0\le S-L\le\left\lfloor D^2/(2L)\right\rfloor.
+$$
+These identities and the consecutive-square certificate
+$D^2<2S-1\Longrightarrow(S-1)^2<4N\le S^2$ are
+**Lean-checked** in [GapCost](../formalization/Wimmelbilder/GapCost.lean).
+The [bit-scale derivation](../notes/gap-bit-complexity.md) distinguishes
+the formal integer bounds from their complexity interpretation.
+
 ## 23. A precision-preserving counting criterion
 
 For a binary prefix $z$, let $C_N(z)$ count ordered pairs $(d,e)$ with

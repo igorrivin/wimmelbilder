@@ -44,6 +44,7 @@ MODULES = (
     'QuadraticNormCoordinates',
     'WeightedSumCertificate',
     'WeightedSumSearch',
+    'GapCost',
 )
 
 

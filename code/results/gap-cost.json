@@ -1,0 +1,141 @@
+{
+  "checks": {
+    "all_passed": true,
+    "integer_product_identities": 3160,
+    "gap_bound_windows": 12640,
+    "large_500_bit_gap_implications": 2
+  },
+  "bit_scenarios": [
+    {
+      "input_bits": 2048,
+      "gap_bits_upper": 500,
+      "sum_offset_upper_is_zero": true,
+      "window_upper_ceil_log2": 0,
+      "baby_upper_ceil_log2": 0,
+      "leading_window_exponent": 0,
+      "leading_baby_exponent": 0,
+      "fifth_root_exponent_upper": [
+        2048,
+        5
+      ],
+      "scope": "upper bounds on list dimensions; polynomial bit factors and doubling constants separate"
+    },
+    {
+      "input_bits": 2048,
+      "gap_bits_upper": 700,
+      "sum_offset_upper_is_zero": false,
+      "window_upper_ceil_log2": 375,
+      "baby_upper_ceil_log2": 188,
+      "leading_window_exponent": 376.0,
+      "leading_baby_exponent": 188.0,
+      "fifth_root_exponent_upper": [
+        2048,
+        5
+      ],
+      "scope": "upper bounds on list dimensions; polynomial bit factors and doubling constants separate"
+    },
+    {
+      "input_bits": 2048,
+      "gap_bits_upper": 1000,
+      "sum_offset_upper_is_zero": false,
+      "window_upper_ceil_log2": 975,
+      "baby_upper_ceil_log2": 488,
+      "leading_window_exponent": 976.0,
+      "leading_baby_exponent": 488.0,
+      "fifth_root_exponent_upper": [
+        2048,
+        5
+      ],
+      "scope": "upper bounds on list dimensions; polynomial bit factors and doubling constants separate"
+    },
+    {
+      "input_bits": 4096,
+      "gap_bits_upper": 500,
+      "sum_offset_upper_is_zero": true,
+      "window_upper_ceil_log2": 0,
+      "baby_upper_ceil_log2": 0,
+      "leading_window_exponent": 0,
+      "leading_baby_exponent": 0,
+      "fifth_root_exponent_upper": [
+        4096,
+        5
+      ],
+      "scope": "upper bounds on list dimensions; polynomial bit factors and doubling constants separate"
+    },
+    {
+      "input_bits": 4096,
+      "gap_bits_upper": 1100,
+      "sum_offset_upper_is_zero": false,
+      "window_upper_ceil_log2": 151,
+      "baby_upper_ceil_log2": 76,
+      "leading_window_exponent": 152.0,
+      "leading_baby_exponent": 76.0,
+      "fifth_root_exponent_upper": [
+        4096,
+        5
+      ],
+      "scope": "upper bounds on list dimensions; polynomial bit factors and doubling constants separate"
+    },
+    {
+      "input_bits": 4096,
+      "gap_bits_upper": 1400,
+      "sum_offset_upper_is_zero": false,
+      "window_upper_ceil_log2": 751,
+      "baby_upper_ceil_log2": 376,
+      "leading_window_exponent": 752.0,
+      "leading_baby_exponent": 376.0,
+      "fifth_root_exponent_upper": [
+        4096,
+        5
+      ],
+      "scope": "upper bounds on list dimensions; polynomial bit factors and doubling constants separate"
+    }
+  ],
+  "fixture_diagnostics": [
+    {
+      "fixture": "orders-inputs.json",
+      "fixture_sha256": "8272fd5ec84c4cfc96b850a6b55d43dad72ee83e095aa6c2ed571fc9abf52af2",
+      "input_bits": 2048,
+      "actual_gap_bits": 683,
+      "actual_sum_offset_bits": 340,
+      "balanced_baby_size_for_minimal_window": 1309969724948602620081843349292035701058392598145480,
+      "balanced_baby_ceil_log2_for_minimal_window": 170,
+      "factor_use": "known factors only for diagnostic cost calculation",
+      "search_executed": false
+    },
+    {
+      "fixture": "orders-inputs.json",
+      "fixture_sha256": "8272fd5ec84c4cfc96b850a6b55d43dad72ee83e095aa6c2ed571fc9abf52af2",
+      "input_bits": 4096,
+      "actual_gap_bits": 1366,
+      "actual_sum_offset_bits": 681,
+      "balanced_baby_size_for_minimal_window": 2842576244863804471784190408145311255652442615182021538954147024086121343984361859895161297961987202522,
+      "balanced_baby_ceil_log2_for_minimal_window": 341,
+      "factor_use": "known factors only for diagnostic cost calculation",
+      "search_executed": false
+    },
+    {
+      "fixture": "weighted-close-inputs.json",
+      "fixture_sha256": "834a05f02b1fec477365b2184ad164915de56cf40dfa379e9e6f204b48d363c7",
+      "input_bits": 2048,
+      "actual_gap_bits": 518,
+      "actual_sum_offset_bits": 11,
+      "balanced_baby_size_for_minimal_window": 37,
+      "balanced_baby_ceil_log2_for_minimal_window": 6,
+      "factor_use": "known factors only for diagnostic cost calculation",
+      "search_executed": false
+    },
+    {
+      "fixture": "weighted-close-inputs.json",
+      "fixture_sha256": "834a05f02b1fec477365b2184ad164915de56cf40dfa379e9e6f204b48d363c7",
+      "input_bits": 4096,
+      "actual_gap_bits": 1033,
+      "actual_sum_offset_bits": 15,
+      "balanced_baby_size_for_minimal_window": 151,
+      "balanced_baby_ceil_log2_for_minimal_window": 8,
+      "factor_use": "known factors only for diagnostic cost calculation",
+      "search_executed": false
+    }
+  ],
+  "source_sha256": "8fce69bfd0a60e008fac1845bf456d764e6b19d9cf2c46b4c279736490777ce8"
+}

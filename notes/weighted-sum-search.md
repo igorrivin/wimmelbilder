@@ -323,6 +323,11 @@ replacement is established here.
 
 ## 6. Lean scope and numerical controls
 
+The [bit-scale analysis](gap-bit-complexity.md) distinguishes the size of
+the gap from uncertainty in the sum, and gives the resulting exponents
+at 2048 and 4096 bits. Its integer inequality is checked separately in
+`GapCost.lean`.
+
 [WeightedSumCertificate](../formalization/Wimmelbilder/WeightedSumCertificate.lean)
 checks the discriminant identity, recovery of the two weighted integer
 roots, and the local monoid exponent reduction.

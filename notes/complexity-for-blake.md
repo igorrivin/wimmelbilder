@@ -286,6 +286,15 @@ This gives matrix methods a precise target in the discussion. For fixed public p
 
 ## Two further concrete bounds
 
+For interpreting the large input sizes, see
+[gap bits and search exponents](gap-bit-complexity.md). A $g$-bit gap
+at a $b$-bit modulus gives the short-window upper bound
+$\widetilde O(2^{\max(0,g-b/4)})$.
+A 500-bit gap at 2048 or 4096 bits forces one sum candidate; a
+500-bit interval of possible sums instead gives a $2^{250}$ table
+scale. The note includes exact integer bounds and actual fixture sizes,
+without treating those bounds as a general lower bound.
+
 The [prime-sum analysis](weighted-sum-search.md) supplies an exact raw-base
 rejection law and a gap-sensitive expected bound
 $\widetilde O(\min\{N^{1/5},1+(q-p)/N^{1/4}\})$, using a known

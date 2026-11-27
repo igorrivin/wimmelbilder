@@ -31,3 +31,4 @@ import Wimmelbilder.LocalCollisionMass
 import Wimmelbilder.QuadraticNormCoordinates
 import Wimmelbilder.WeightedSumCertificate
 import Wimmelbilder.WeightedSumSearch
+import Wimmelbilder.GapCost

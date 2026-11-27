@@ -28,6 +28,7 @@ python code/projective_collision_pool.py check
 python code/local_collision_mass.py
 python code/torus_source.py check
 python code/weighted_sum_search.py check
+python code/gap_cost.py
 python code/fixtures/orders-completion-checks.py
 ```
 
