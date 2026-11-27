@@ -64,7 +64,7 @@ See [relation completion](../notes/sprint-relations.md) and [accepted batches](.
 
 [AcceptedBatch](Wimmelbilder/AcceptedBatch.lean) checks the conditional deficiency bound `1/(r*tau)`, including finite accepted subsets of cyclic coordinates; finite history-weighted survival; the tail `2^(-t)`; and the union bound becoming at most one half. Its acceptance lower bound, per-history fresh-coordinate law, and correspondence to the actual acquisition algorithm remain explicit assumptions. No independence of accepted outputs is required by these inequalities.
 
-The [acquisition target](../notes/relation-acquisition-target.md) identifies the open algorithmic premise. These proofs do not formalize a machine cost model or establish an unconditional factorization algorithm.
+The [acquisition target](../notes/relation-acquisition-target.md) identifies the open algorithmic premise. The [explicit expected-bit-cost reduction](../notes/polynomial-reduction.md) combines these with ordinary mathematical arguments. These proofs do not formalize a machine cost model or establish an unconditional factorization algorithm.
 
 ## Optional numerical observations
 

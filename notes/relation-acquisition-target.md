@@ -36,7 +36,7 @@ For a fresh uniform unit `u` and the procedure's internal randomness, it must re
 
 The accepted-batch reduction also permits a history-dependent procedure if the acceptance lower bound holds conditional on every old history. A stateless procedure with independent fresh attempts is sufficient; the stronger adaptive formulation is not a necessary extra burden.
 
-The [completion proof](sprint-relations.md) and [accepted batches](sprint-sources.md) show how such an acquisition theorem would give a factorization algorithm with polynomial expected bit work. The positive exponent requirement prevents the vacuous certificate `M = 0`.
+The [explicit reduction](polynomial-reduction.md) proves the expected polynomial bit bound, using [completion](sprint-relations.md) and [accepted batches](sprint-sources.md). It also proves the converse reduction on the promised semiprime search problem, so this acquisition premise is computationally substantial. The positive exponent requirement prevents the vacuous certificate `M = 0`.
 
 This is the current Socratic fork: a new construction must justify **recoverability**, not just certificate existence or verification. Fixed source catalogs, feedback, and algebraic norm certificates are candidate mechanisms; none currently supplies the required general acquisition theorem.
 
