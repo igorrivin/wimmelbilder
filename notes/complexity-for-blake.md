@@ -283,3 +283,25 @@ replace their unresolved arithmetic or probability premises.
 The [power-spectrum compiler](acquisition-interface.md) converts a verified scalar root and a matrix-power characteristic-polynomial collision into a positive exponent of polynomial bit length. Its finite-cycle algebra and quadratic representation bound are now checked in Lean. The spectral and repeated-prime arguments are ordinary mathematical proofs.
 
 This gives matrix methods a precise target in the discussion. For fixed public powers and a polynomial dimension cap, however, all resulting relations are covered by one public product exponent; the note proves the resulting exact fixed-kernel bound. The richer unresolved target is a public method choosing useful powers from the sampled algebraic data with inverse-polynomial probability. Faster matrix arithmetic can improve the cost of this method, but does not by itself establish its acquisition rate.
+
+## Two further concrete bounds
+
+The [prime-sum analysis](weighted-sum-search.md) supplies an exact raw-base
+rejection law and a gap-sensitive expected bound
+$\widetilde O(\min\{N^{1/5},1+(q-p)/N^{1/4}\})$, using a known
+fifth-root fallback in the theoretical hybrid. The short-window branch
+has a public implementation and two Lean modules. This is polynomial on
+the explicit close-gap family $q-p\le N^{1/4}(\log N)^C$ for fixed $C$.
+It does not give a smaller general exponent within this weighted route.
+
+The [precision-two contraction target](precision-two-counting-target.md)
+connects recent valuation-weighted tensor contractions to the exact
+factor-count query needed here. Ordered proper-factor prefix counts are
+at most two on the promise, so residues modulo four suffice. The note
+proves a polynomial recurrence from constant size shrinkage, bounded
+unchanged-precision branching, polynomially many precision-consuming
+corrections and polynomial descriptor costs. Its source analysis
+identifies the unproved operation: recover the original count at the
+same precision while preserving that interface. This is a specific
+conditional theorem and construction target, not a consequence already
+obtained from faster matrix multiplication or a small rank alone.

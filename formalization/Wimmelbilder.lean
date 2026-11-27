@@ -29,3 +29,5 @@ import Wimmelbilder.EqualityPartition
 import Wimmelbilder.CollisionDerivative
 import Wimmelbilder.LocalCollisionMass
 import Wimmelbilder.QuadraticNormCoordinates
+import Wimmelbilder.WeightedSumCertificate
+import Wimmelbilder.WeightedSumSearch

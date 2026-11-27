@@ -106,7 +106,23 @@ The [graph extractor](../notes/relation-graphs.md) uses a spanning tree and an e
 
 [LocalCollisionMass](Wimmelbilder/LocalCollisionMass.lean) checks the exact weighted one-coordinate mismatch count, its squared-marginal identity, and the lower bound by the absolute difference of marginal squared masses. It requires no independence between coordinates; normalization and independent sampling remain separate assumptions. [QuadraticNormCoordinates](Wimmelbilder/QuadraticNormCoordinates.lean) checks quadratic norm multiplicativity, the norm-one coordinates over any commutative ring with a supplied scalar inverse, the field division version, and the two field coordinate-collision implications. Finite-field torus orders, uniformity, character conditioning and costs are ordinary proofs in [the torus note](../notes/torus-local-concentration.md).
 
+## Weighted-sum certificates and finite search
+
+[WeightedSumCertificate](Wimmelbilder/WeightedSumCertificate.lean) checks
+the weighted discriminant identity, the two integer root candidates, and
+the local exponent reduction in a monoid with a supplied relation.
+[WeightedSumSearch](Wimmelbilder/WeightedSumSearch.lean) checks the
+prime-sum exponent identity from a supplied product annihilator, the
+first-simultaneous-divisibility lemma, and exact quotient/remainder
+coverage of a finite interval. The cyclic-order counts, CRT interpretation,
+Python search and expected bit-cost bound in
+[the weighted-sum note](../notes/weighted-sum-search.md) are ordinary
+proofs and numerical checks, not asserted by these Lean lemmas.
+
+The library now has 33 theorem-bearing modules plus its umbrella.
+
 ## Optional numerical observations
+
 
 [observations/LargeStreamChecks.lean](observations/LargeStreamChecks.lean) retains two endpoint fixtures from the R114 2048- and 4096-bit experiments. It checks them by executing `fastResidueStream`. It is a separate executable, is not imported by `Wimmelbilder`, and contains no theorem certifying the literal expected endpoints.
 

@@ -10,6 +10,11 @@ The central route seeks a verified positive relation for a freshly sampled unit.
 
 An algorithm with expected time polynomial in `n` would require both a polynomial cost for an attempt and an inverse-polynomial success probability, or a suitable progress theorem. Efficient arithmetic by itself supplies only the first part.
 
+Sections 16–21 analyze subgroup compilers, shared collision readouts and
+local source laws. Section 22 adds an adaptive prime-sum search with a
+gap-dependent expected bound. Section 23 gives a separate conditional
+polynomiality criterion for precision-preserving tensor counting.
+
 ## 2. Geometric differences and support saturation
 
 ### Proposition 1: geometric support — Lean-checked
@@ -1156,3 +1161,142 @@ $$
 Thus unchanged powered-output laws do not imply unchanged raw-exit
 probabilities: rejecting more unit proposals exposes more raw gcds.
 The formula charges those proposals and keeps their contribution explicit.
+
+## 22. Adaptive prime-sum search and its exact rejection law
+
+This section gives a gap-dependent algorithm and a quantitative base
+selection law. It does not require a gap bound as input. Write
+$D=q-p$, $L=\lceil2\sqrt N\rceil$, and $Y=p+q-L\ge0$.
+
+### Proposition 22: the first local-order hit
+
+Fix $m\ge1$ and draw $\alpha$ uniformly from $\{0,\ldots,N-1\}$.
+First test $\gcd(\alpha,N)$, retaining a proper factor and rejecting
+zero. For a unit, inspect $\gcd(\alpha^i-1,N)$ in increasing order
+$1\le i<m$. Stop at the first nonunit gcd: retain a proper factor;
+reject if it equals $N$. If there is no hit, retain the base.
+The exact raw rejection probability is
+$$
+ R_m=\frac{1+\sum_{d\mid\gcd(p-1,q-1),\ d<m}\varphi(d)^2}{N}
+ <\frac1N+\frac{m^3}{3N}.
+$$
+Indeed, the first hit is at the smaller local order. Unequal orders give
+a proper gcd; equal orders $d<m$ give rejection. Cyclic groups have
+$\varphi(d)$ elements of order $d$, so CRT gives the displayed count,
+including the one raw zero. The bound follows from $\varphi(d)\le d$
+and the sum of squares. Accepted bases have both local orders at least
+$m$. If $N\ge32$ and $m\le\lfloor N^{1/5}\rfloor$, then
+$R_m<11/96<1/8$. Fresh proposals therefore require fewer than $8/7$
+trials in expectation to obtain a factor or a retained base.
+
+The abstract first-simultaneous-divisibility lemma is **Lean-checked**;
+the cyclic counts, CRT interpretation and waiting-time statement are
+ordinary proofs. No order is supplied to the algorithm.
+
+### Proposition 23: complete search of a prime-sum window
+
+For a positive width $W$, choose $m=\lceil\sqrt W\rceil$ and
+$J=\lceil W/m\rceil$. With a retained base, form
+$$
+ \beta_i=\alpha^i\ (0\le i<m),\qquad
+ v_j=\alpha^{N+1-L}(\alpha^{-m})^j\ (0\le j<J).
+$$
+The identity $N+1-(p+q)=(p-1)(q-1)$ gives
+$\alpha^{N+1}=\alpha^{p+q}\pmod N$. If $Y<W$, division with
+remainder gives $Y=jm+i$ in the displayed ranges, hence $v_j=\beta_i$.
+Sort the baby list and test every giant. For each match, check
+$i+jm<W$, put $S=L+i+jm$, test the discriminant $S^2-4N$ and integer
+parity, and verify the product of the candidate roots. A false candidate
+is skipped while the remaining giants are retained. The true match
+therefore gives a proper factor. Accepted babies are distinct, so its
+index is unambiguous.
+
+The exponent identity from a supplied annihilator, the discriminant
+algebra, and exact interval coverage are **Lean-checked** in
+[WeightedSumCertificate](../formalization/Wimmelbilder/WeightedSumCertificate.lean)
+and [WeightedSumSearch](../formalization/Wimmelbilder/WeightedSumSearch.lean).
+The complete algorithmic interpretation is an ordinary proof. There are
+$O(1+\sqrt W)$ stored records and expected
+$\widetilde O(1+\sqrt W)$ bit operations under Proposition 22's range
+for $m$. Sorting and all scalar arithmetic are charged; no polynomial
+product evaluator is required for these global matches.
+
+### Corollary: an adaptive gap-dependent bound
+
+Let $M=\lfloor N^{1/5}\rfloor$. Test widths $1,2,4,\ldots$ up to
+$M^2$, clipping the last stage to that cap. After completed exhaustion
+of the cap, invoke the known deterministic
+$\widetilde O(N^{1/5})$ factorization algorithm.
+[Harvey's theorem](https://arxiv.org/html/2010.05450v1) supplies this
+fallback; the present executable implements the bounded window branch.
+At each stage the guard uses fresh uniform proposals conditional on the
+complete preceding history.
+
+If $Y<M^2$, the first covering width is at most $2(Y+1)$; the sum of
+the square roots of the preceding widths is $O(\sqrt{Y+1})$.
+If $Y\ge M^2$, all window work is $\widetilde O(M)$ before the
+fallback. Since
+$$
+ Y\le p+q-2\sqrt N
+   =\frac{D^2}{p+q+2\sqrt N}\le\frac{D^2}{4\sqrt N},
+$$
+both cases give the expected bound
+$$
+ \boxed{\widetilde O\!\left(
+       \min\{N^{1/5},\ 1+D/N^{1/4}\}\right).}
+$$
+The algorithm is public and the argument permits unbalanced factors.
+For fixed $c$, the promise $D\le N^{1/4}(\log N)^c$ gives polynomial
+expected bit complexity. This promise is not supplied for arbitrary
+semiprimes. The bound is a composition of classical searches, not an
+improved general exponent. See the [complete derivation](../notes/weighted-sum-search.md).
+
+## 23. A precision-preserving counting criterion
+
+For a binary prefix $z$, let $C_N(z)$ count ordered pairs $(d,e)$ with
+$2\le d,e<N$, $de=N$, and the fixed-length binary encoding of $d$
+beginning with $z$. On the distinct-semiprime promise,
+$$
+ C_N(z)\in\{0,1,2\},\qquad
+ C_N(z)=0\ \Longleftrightarrow\ C_N(z)\equiv0\pmod4.
+$$
+An exact modulo-four evaluator therefore finds a proper divisor using
+at most $n$ prefix queries: query extension by zero, retain it if nonzero,
+and otherwise take extension by one. A deterministic multiplication
+circuit with prefix and proper-factor tests gives a polynomial-size
+Boolean tensor network with exactly this count, since every input has a
+unique extension to its internal wires.
+
+Here is a sufficient contraction interface, stated as an open premise.
+It requires one uniform step procedure with fixed constants and polynomial
+exponents independent of $N$, the prefix and the recursion depth.
+For every generated descriptor, suppose a step has polynomial bit cost,
+shrinks an integer size $M$ to at most $\rho M$ for fixed $0<\rho<1$,
+and preserves the unscaled value modulo $2^j$, $j\in\{1,2\}$.
+Require at most a fixed $B$ child occurrences at unchanged precision,
+and at most $(M+1)^d$ additional child occurrences at precision one,
+whose terms have an explicit factor two. The latter terms vanish at
+precision one. Descriptor lengths, coefficients, entry evaluation and
+constant-size base cases must all have polynomial bit cost. No extra
+precision or division by a nonunit is allowed in recovery.
+
+Under these premises, after suppressing polynomial factors in $n$,
+$$
+ \begin{aligned}
+ T_1(M)&\le B T_1(\rho M)+O((M+1)^a),\\
+ T_2(M)&\le B T_2(\rho M)
+            +O((M+1)^d T_1(\rho M)+(M+1)^a).
+ \end{aligned}
+$$
+Choose $c>\max\{a,\log B/\log(1/\rho)\}$. Induction gives
+$T_1(M)=O((M+1)^c)$ and $T_2(M)=O((M+1)^{c+d})$.
+Polynomial initial size and at most $n$ queries then give polynomial
+factorization on the promise. These are ordinary conditional proofs.
+
+The [architect's source analysis](../notes/precision-two-counting-target.md)
+explains why the existing valuation-weighted contraction does not yet
+satisfy this interface: its recovery raises precision, and its generated
+entry costs and unchanged-precision branch budget are larger. The next
+construction must establish an exact recovery identity with the stated
+closure and cost properties. The small initial count alone does not
+establish that identity.

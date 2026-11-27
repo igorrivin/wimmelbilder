@@ -1,6 +1,6 @@
 # What remains to prove polynomial expected work
 
-The decisive unresolved statement is an acquisition theorem, not a certificate-size or verification theorem. The repository now proves how sufficiently frequent positive relations for fresh uniform units would yield expected-polynomial factoring. It does not yet construct a source with that frequency on every promised semiprime.
+For the relation-based route, the decisive unresolved statement is an acquisition theorem, not a certificate-size or verification theorem. The repository now proves how sufficiently frequent positive relations for fresh uniform units would yield expected-polynomial factoring. It does not yet construct a source with that frequency on every promised semiprime. A separate counting route now has a specific precision-preserving contraction target, described below.
 
 This note reviews that implication, the exact contributions of the current algebraic constructions, and the next arithmetic statements worth trying to prove. It concerns distinct odd semiprimes $N=pq$, with $n=\operatorname{bitlength}N$. Even and square semiprimes admit separate elementary preludes. No claim about arbitrary-composite recognition follows merely from this promised search problem.
 
@@ -378,7 +378,40 @@ Translations and conductor changes remove the *assumption* that one stays in a f
 
 **3. Close the formal probability composition while arithmetic work continues.** Formalize the random-waiting transfer to the next accepted relation, the fresh CRT halving law, and their composition with the already checked completion and batch lemmas. A subsequent machine-cost development could certify (2). This would strengthen assurance of the reduction and prevent conditioning mistakes, but would not supply the acquisition premise. It is worthwhile in parallel, not a replacement for targets 1 or 2.
 
-## 8. Present conclusion
+## 8. An alternative exact-counting target
+
+The [architect's precision-two analysis](precision-two-counting-target.md)
+uses the proper ordered-factor prefix count $C_N(z)\in\{0,1,2\}$.
+Its exact residue modulo four therefore answers each binary-search query.
+The current OpenAI mode decomposition assigns a factor $2^w$ to weight
+$w$, suggesting that only weights zero and one would survive at this
+precision. Existing Hermite recovery raises precision first, and its
+local representations also have larger costs; that algorithm does not
+already give the desired evaluator.
+
+The concrete target is an exact, integral identity preserving the
+**unscaled** count modulo four throughout the generated arithmetic family.
+Require constant size shrinkage $M\mapsto\rho M$, at most a fixed $B$
+unchanged-precision children in total, polynomially many correction
+children evaluated modulo two, polynomial descriptor and entry costs,
+and a constant-size base case. The two recurrence bounds in the linked
+note prove polynomial total work under these requirements. The unresolved
+operation is recovery with those properties; a sparse input solution set
+alone does not establish it. This is a second primary construction target,
+alongside the source and control targets in Section 7.
+
+The [adaptive prime-sum search](weighted-sum-search.md) meanwhile supplies
+a fully constructive gap-dependent branch. With a known fifth-root
+fallback its expected bound is
+$\widetilde O(\min\{N^{1/5},1+(q-p)/N^{1/4}\})$.
+The exact guard law removes a base-acquisition premise. A bound
+$q-p\le N^{1/4}(\log N)^C$ makes this branch polynomial, but arbitrary
+inputs do not satisfy that promise. The executable includes bounded
+windows and explicit caps; the general fallback is a theorem-level
+composition with the cited algorithm. Further weighted-grid compression
+must handle both square-root centering errors and all candidate witnesses.
+
+## 9. Present conclusion
 
 There is a rigorous conditional route to expected polynomial bit work, and several exact ways to compile or exploit acquired structure. No reviewed source yet proves the uniform inverse-polynomial acquisition or separation premise. The forest and graph improvements identify useful algebraic sharing. Exact character-kernel construction now has a linear compiler, and projective actions admit an exact public uniform sampler. An exact norm-one sampler and fixed-filter character law now separate publicly available asymmetry from actual local concentration. These supplied constructions do not yet establish the required acquisition rate.
 

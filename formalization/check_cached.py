@@ -42,6 +42,8 @@ MODULES = (
     'CollisionDerivative',
     'LocalCollisionMass',
     'QuadraticNormCoordinates',
+    'WeightedSumCertificate',
+    'WeightedSumSearch',
 )
 
 

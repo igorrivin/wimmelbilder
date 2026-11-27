@@ -12,6 +12,26 @@ The current source target is more quantitative. [Local collision mass](local-col
 
 The [manuscript](../manuscript/conditional-annihilators-and-feedback.md) is theoretical. Numerical runs and their outcomes are retained in working notes and saved data, outside that manuscript. The critical-path review distinguishes explicit polynomial-size graph covers from succinct covers and does not impose an explicit-expansion bound on the latter.
 
+## Weighted search and the counting target
+
+The [adaptive prime-sum branch](weighted-sum-search.md) now has an exact
+raw-base rejection law and a portable bounded implementation. Combined
+theoretically with the known fifth-root fallback, its expected bound is
+$\widetilde O(\min\{N^{1/5},1+(q-p)/N^{1/4}\})$. It is polynomial on
+the promised family $q-p\le N^{1/4}(\log N)^C$ for fixed $C$; it does not
+supply that gap for arbitrary inputs. Two additional Lean modules check
+its certificate algebra and finite interval coverage. Successful controls
+use separately constructed close-prime inputs; original-input bounded
+misses remain in the working note.
+
+The architect's [precision-two target](precision-two-counting-target.md)
+identifies another route. Proper-factor prefix counts on a distinct
+semiprime are at most two, so exact counts modulo four suffice. A
+precision-preserving recursion with bounded unchanged-precision branching
+would have polynomial cost. Existing contraction recovery raises precision
+and does not provide the required identity or closure invariant. This
+is an explicit open construction, independent of the source-rate route.
+
 ## Checked chain of implications
 
 Write `n` for an input bit bound. Let `a > 0` be an annihilating order bound for an element `x`, let `E` be an existing exponent, and let `S > 0` be a compiled source.

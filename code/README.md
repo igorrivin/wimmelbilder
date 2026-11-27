@@ -27,6 +27,7 @@ python code/jacobi_subgroup_sampler.py check
 python code/projective_collision_pool.py check
 python code/local_collision_mass.py
 python code/torus_source.py check
+python code/weighted_sum_search.py check
 python code/fixtures/orders-completion-checks.py
 ```
 
@@ -75,6 +76,37 @@ The [projective-pool size controls](results/projective-collision-large.json) con
 
 The order extraction reproduced three selected large traces exactly. The feedback extraction reproduced all 42 archived large acquisitions, including coefficients, transport, character patterns, and tested minor values. The portable feedback reader directly enumerates the complete coefficient and within-block two-by-two-minor family; historical timings of the older optimized reader are not attributed to this implementation.
 
-No large trajectory in these saved experiments found a factor. This does not establish a general impossibility. Exact probability bounds for the fixed order-source recipes, and the different scope of dependent feedback, are explained in [the notes](../notes/research-status.md).
+The archived order-source, feedback, projective and torus experiments found no factor. This does not establish a general impossibility. Exact probability bounds for the fixed order-source recipes, and the different scope of dependent feedback, are explained in [the notes](../notes/research-status.md).
+
+## Adaptive prime-sum search
+
+The standard-library [weighted_sum_search.py](weighted_sum_search.py)
+implements first-hit order guards, sorted global baby/giant matches,
+checked discriminants and doubled public windows. It takes no factors or
+gap as input. `window_exhausted` means only the stated interval was
+completed; table and raw-draw caps instead return `resource_limit`.
+The theoretical fifth-root fallback is not implemented in this file.
+
+```sh
+python code/weighted_sum_search.py check
+python code/weighted_sum_search.py large --output code/results/weighted-sum-close-replay.local.json
+python code/weighted_sum_search.py large --fixture code/fixtures/orders-inputs.json --max-width 4096 --seeds 20261127 --output code/results/weighted-sum-original-replay.local.json
+python code/build_weighted_close_fixtures.py --output code/fixtures/weighted-close-rebuilt.local.json
+```
+
+The final command needs FLINT for construction-only probable-prime
+screening. Its selected inputs have explicit primality certificates;
+those certificates, not the screen, prove primality. The search itself
+uses Python integers. Fixed seeds give reproducible controls; the
+probability theorem assumes independent uniform raw draws.
+
+The [close-input results](results/weighted-sum-close-large.json) contain
+two seeds at each actual size, 2048 and 4096 bits, with every run
+returning checked factors. These inputs were deliberately constructed
+with close primes. The [original-input controls](results/weighted-sum-original-large.json)
+retain two bounded misses on the earlier inputs. All outcomes, operation
+counts and interpretation are in the [working note](../notes/weighted-sum-search.md),
+outside the theoretical manuscript. These controls verify the implemented
+gap-dependent branch and make no claim of general polynomial complexity.
 
 Numerical arithmetic, prime-certificate checks, and wall-clock measurements are distinct from the kernel-checked algebra in [formalization](../formalization/README.md).

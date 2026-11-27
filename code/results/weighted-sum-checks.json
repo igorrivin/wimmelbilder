@@ -1,0 +1,15 @@
+{
+  "all_passed": true,
+  "checks": {
+    "raw_guard_cases": 40260,
+    "exact_rejection_laws": 280,
+    "complete_interval_cases": 16104,
+    "seeded_doubling_runs": 112,
+    "interval_partitions": 257,
+    "named_regressions": 10,
+    "malformed_inputs": 4
+  },
+  "scope": "finite exact laws, complete interval coverage, seeds, caps; no asymptotic inference",
+  "source_sha256": "3c2909900290835b596dfa9148414294ce4596867fd3b1290dd7b76d97373fd9",
+  "python": "3.14.6"
+}

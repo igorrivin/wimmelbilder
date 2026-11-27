@@ -23,6 +23,8 @@ The current results are **conditional reductions and measured experiments**. The
 - [Projective collision pools: exact probability and shared polynomial readout](notes/projective-collision-pool.md)
 - [Local collision mass, concentration, and rejection cost](notes/local-collision-mass.md)
 - [Quadratic norm-one sources and their exact conditioning laws](notes/torus-local-concentration.md)
+- [Weighted sums, exact base rejection and adaptive close-gap search](notes/weighted-sum-search.md)
+- [Precision-preserving counting modulo four: a new contraction target](notes/precision-two-counting-target.md)
 - [Complexity results to discuss with Blake](notes/complexity-for-blake.md)
 - [Selection-safe relation completion](notes/sprint-relations.md) and [accepted-relation batches](notes/sprint-sources.md)
 - [Working manuscript](manuscript/conditional-annihilators-and-feedback.md)
@@ -44,7 +46,7 @@ The Lean development covers geometric-table prime support, saturation of that su
 
 Native numerical evaluations are recorded separately from kernel-checked proofs. The 2048- and 4096-bit measurements use two constructed, certified semiprimes. Their factors appear only in input certification and explicitly labeled diagnostic calculations; the public routines receive the modulus and public parameters.
 
-The historical large runs found no factors. For the fixed order-source recipes, exact residual-order calculations provide much stronger information than the small sample of misses. For coefficient feedback, the saved misses supply no general success-probability conclusion.
+The historical order-source and feedback runs found no factors. For the fixed order-source recipes, exact residual-order calculations provide much stronger information than the small sample of misses. For coefficient feedback, the saved misses supply no general success-probability conclusion. The later prime-sum search succeeds on separately constructed, certified 2048- and 4096-bit close-prime inputs. These controls test the gap-dependent branch and do not establish a general acquisition rate.
 
 ## Build and reproduce
 
