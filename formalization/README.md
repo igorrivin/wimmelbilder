@@ -133,7 +133,25 @@ Weights and costs are nonnegative rationals; normalization and
 cost-success independence are not required. The interpretation for
 randomized algorithms, stochastic stopping times and expected restart
 bit costs in [the expected-work note](../notes/expected-weighted-search.md)
-remains an ordinary proof. The library now has 35 theorem-bearing
+remains an ordinary proof.
+
+[SquareZeroContraction](Wimmelbilder/SquareZeroContraction.lean) proves
+the finite product and contraction expansions for pairwise annihilating
+corrections, including the actual ring `ZMod 4`. Its arbitrary assignment
+set can be exponentially large; the identity alone is not an evaluator.
+[AffineFiberParity](Wimmelbilder/AffineFiberParity.lean) proves the
+fiber/kernel equivalence and the odd-count/unique-solution equivalence
+for finite Boolean affine systems. Gaussian correctness and machine
+costs in [the shared evaluator note](../notes/affine-mod4-contraction.md)
+are ordinary proofs.
+
+[ModularConjunction](Wimmelbilder/ModularConjunction.lean) proves that
+pairwise coprime congruences on one shared assignment combine to the
+product modulus, and become exact equality under an explicit range bound.
+It checks equality of the filtered solution sets and an indicator-count
+identity. A separate theorem checks componentwise contraction in a product
+coefficient ring. None of these identities presumes independent witnesses
+or inexpensive contraction. The library now has 38 theorem-bearing
 modules plus its umbrella.
 
 ## Optional numerical observations

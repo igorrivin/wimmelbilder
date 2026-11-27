@@ -1,0 +1,365 @@
+{
+  "all_passed": true,
+  "records": [
+    {
+      "expected_mod4": 3,
+      "factor_count": 2048,
+      "family": "upper_triangular_chain",
+      "independent_transfer_mod4": 3,
+      "input_recipe": {
+        "edge": [
+          1,
+          2,
+          0,
+          1
+        ],
+        "endpoint": null,
+        "pin": [
+          1,
+          0
+        ]
+      },
+      "input_sha256": "a13c6d29d2e95c69adeba6bdb7599efca86ed8f3f1ad5eac3ba8a3a668c529ce",
+      "n_variables": 2048,
+      "result": {
+        "base": {
+          "consistent": true,
+          "nullity": 0,
+          "rank": 2048,
+          "value_mod4": 1
+        },
+        "corrections": {
+          "excessive_nullity": 0,
+          "inconsistent_outside": 0,
+          "local_assignments_tested": 2047,
+          "nonzero_corrections": 2047,
+          "parity_sum": 1,
+          "uniquely_pinned_assignments": 2047,
+          "zero_correction": 1
+        },
+        "factor_count": 2048,
+        "limits": {
+          "max_arity": 8,
+          "max_bitset_xors": 16777216,
+          "max_factors": 16384,
+          "max_input_coefficient_bits": 16777216,
+          "max_logical_state_bits": 2147483648,
+          "max_row_insertions": 2000000,
+          "max_table_entries": 1048576,
+          "max_variables": 8192,
+          "max_xor_bit_work": 137438953472
+        },
+        "n_variables": 2048,
+        "plan": {
+          "bitset_width": 2049,
+          "descriptor_index_bits": 14,
+          "equation_upper_bound": 4095,
+          "equations": 2048,
+          "input_coefficient_bits": 10237,
+          "logical_state_bit_upper_bound": 108128237,
+          "maximum_arity": 2,
+          "outside_row_bound": 22528,
+          "outside_row_upper_bound": 45045,
+          "pin_row_bound": 4094,
+          "pin_row_upper_bound": 16378,
+          "preparation_local_bit_operation_bound": 3832368,
+          "preparation_row_encoding_bit_bound": 151027692,
+          "recursion_depth": 11,
+          "table_entries": 8190,
+          "total_row_bound": 28670,
+          "total_row_upper_bound": 65518
+        },
+        "status": "complete",
+        "value_mod4": 3,
+        "work": {
+          "base_row_insertions": 2048,
+          "bitset_xors": 2109428,
+          "max_basis_rows": 2048,
+          "max_rollback_entries": 2048,
+          "outside_row_insertions": 22528,
+          "pin_row_insertions": 4094,
+          "pivot_tests": 2136051,
+          "rollback_changes": 26623,
+          "total_row_insertions": 28670,
+          "xor_bit_work": 4305458165
+        }
+      },
+      "seconds": 1.169331790995784
+    },
+    {
+      "expected_mod4": 2,
+      "factor_count": 2049,
+      "family": "inconsistent_base_repair",
+      "independent_transfer_mod4": 2,
+      "input_recipe": {
+        "edge": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "endpoint": [
+          2,
+          1
+        ],
+        "pin": [
+          1,
+          0
+        ]
+      },
+      "input_sha256": "ef6a09ff25b5e78ceec42a255f409af694509468ea8af7dfc1a24085b1468704",
+      "n_variables": 2048,
+      "result": {
+        "base": {
+          "consistent": false,
+          "nullity": 0,
+          "rank": 2048,
+          "value_mod4": 0
+        },
+        "corrections": {
+          "excessive_nullity": 0,
+          "inconsistent_outside": 0,
+          "local_assignments_tested": 1,
+          "nonzero_corrections": 1,
+          "parity_sum": 1,
+          "uniquely_pinned_assignments": 1,
+          "zero_correction": 2048
+        },
+        "factor_count": 2049,
+        "limits": {
+          "max_arity": 8,
+          "max_bitset_xors": 16777216,
+          "max_factors": 16384,
+          "max_input_coefficient_bits": 16777216,
+          "max_logical_state_bits": 2147483648,
+          "max_row_insertions": 2000000,
+          "max_table_entries": 1048576,
+          "max_variables": 8192,
+          "max_xor_bit_work": 137438953472
+        },
+        "n_variables": 2048,
+        "plan": {
+          "bitset_width": 2049,
+          "descriptor_index_bits": 14,
+          "equation_upper_bound": 4096,
+          "equations": 2049,
+          "input_coefficient_bits": 8193,
+          "logical_state_bit_upper_bound": 108144393,
+          "maximum_arity": 2,
+          "outside_row_bound": 24588,
+          "outside_row_upper_bound": 49152,
+          "pin_row_bound": 1,
+          "pin_row_upper_bound": 16380,
+          "preparation_local_bit_operation_bound": 3832752,
+          "preparation_row_encoding_bit_bound": 151060476,
+          "recursion_depth": 12,
+          "table_entries": 8192,
+          "total_row_bound": 26638,
+          "total_row_upper_bound": 69628
+        },
+        "status": "complete",
+        "value_mod4": 2,
+        "work": {
+          "base_row_insertions": 2049,
+          "bitset_xors": 13303,
+          "max_basis_rows": 2048,
+          "max_rollback_entries": 2049,
+          "outside_row_insertions": 22541,
+          "pin_row_insertions": 1,
+          "pivot_tests": 37893,
+          "rollback_changes": 24590,
+          "total_row_insertions": 24591,
+          "xor_bit_work": 12596213
+        }
+      },
+      "seconds": 0.0312590830726549
+    },
+    {
+      "expected_mod4": 3,
+      "factor_count": 4096,
+      "family": "upper_triangular_chain",
+      "independent_transfer_mod4": 3,
+      "input_recipe": {
+        "edge": [
+          1,
+          2,
+          0,
+          1
+        ],
+        "endpoint": null,
+        "pin": [
+          1,
+          0
+        ]
+      },
+      "input_sha256": "2e4035ffa5f2abb5e988f4acd19bf366eb92af71ecd5b7f21c70c6c75c8f73d6",
+      "n_variables": 4096,
+      "result": {
+        "base": {
+          "consistent": true,
+          "nullity": 0,
+          "rank": 4096,
+          "value_mod4": 1
+        },
+        "corrections": {
+          "excessive_nullity": 0,
+          "inconsistent_outside": 0,
+          "local_assignments_tested": 4095,
+          "nonzero_corrections": 4095,
+          "parity_sum": 1,
+          "uniquely_pinned_assignments": 4095,
+          "zero_correction": 1
+        },
+        "factor_count": 4096,
+        "limits": {
+          "max_arity": 8,
+          "max_bitset_xors": 16777216,
+          "max_factors": 16384,
+          "max_input_coefficient_bits": 16777216,
+          "max_logical_state_bits": 2147483648,
+          "max_row_insertions": 2000000,
+          "max_table_entries": 1048576,
+          "max_variables": 8192,
+          "max_xor_bit_work": 137438953472
+        },
+        "n_variables": 4096,
+        "plan": {
+          "bitset_width": 4097,
+          "descriptor_index_bits": 15,
+          "equation_upper_bound": 8191,
+          "equations": 4096,
+          "input_coefficient_bits": 20477,
+          "logical_state_bit_upper_bound": 418631661,
+          "maximum_arity": 2,
+          "outside_row_bound": 49152,
+          "outside_row_upper_bound": 98292,
+          "pin_row_bound": 8190,
+          "pin_row_upper_bound": 32762,
+          "preparation_local_bit_operation_bound": 7666224,
+          "preparation_row_encoding_bit_bound": 604045292,
+          "recursion_depth": 12,
+          "table_entries": 16382,
+          "total_row_bound": 61438,
+          "total_row_upper_bound": 139245
+        },
+        "status": "complete",
+        "value_mod4": 3,
+        "work": {
+          "base_row_insertions": 4096,
+          "bitset_xors": 8415219,
+          "max_basis_rows": 4096,
+          "max_rollback_entries": 4096,
+          "outside_row_insertions": 49152,
+          "pin_row_insertions": 8190,
+          "pivot_tests": 8472562,
+          "rollback_changes": 57343,
+          "total_row_insertions": 61438,
+          "xor_bit_work": 34405886964
+        }
+      },
+      "seconds": 6.225144042051397
+    },
+    {
+      "expected_mod4": 2,
+      "factor_count": 4097,
+      "family": "inconsistent_base_repair",
+      "independent_transfer_mod4": 2,
+      "input_recipe": {
+        "edge": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "endpoint": [
+          2,
+          1
+        ],
+        "pin": [
+          1,
+          0
+        ]
+      },
+      "input_sha256": "823d6d64d20f701788589f4c08e4384bbf03b139bce8d8a569811b54debbd3a3",
+      "n_variables": 4096,
+      "result": {
+        "base": {
+          "consistent": false,
+          "nullity": 0,
+          "rank": 4096,
+          "value_mod4": 0
+        },
+        "corrections": {
+          "excessive_nullity": 0,
+          "inconsistent_outside": 0,
+          "local_assignments_tested": 1,
+          "nonzero_corrections": 1,
+          "parity_sum": 1,
+          "uniquely_pinned_assignments": 1,
+          "zero_correction": 4096
+        },
+        "factor_count": 4097,
+        "limits": {
+          "max_arity": 8,
+          "max_bitset_xors": 16777216,
+          "max_factors": 16384,
+          "max_input_coefficient_bits": 16777216,
+          "max_logical_state_bits": 2147483648,
+          "max_row_insertions": 2000000,
+          "max_table_entries": 1048576,
+          "max_variables": 8192,
+          "max_xor_bit_work": 137438953472
+        },
+        "n_variables": 4096,
+        "plan": {
+          "bitset_width": 4097,
+          "descriptor_index_bits": 15,
+          "equation_upper_bound": 8192,
+          "equations": 4097,
+          "input_coefficient_bits": 16385,
+          "logical_state_bit_upper_bound": 418662281,
+          "maximum_arity": 2,
+          "outside_row_bound": 53261,
+          "outside_row_upper_bound": 106496,
+          "pin_row_bound": 1,
+          "pin_row_upper_bound": 32764,
+          "preparation_local_bit_operation_bound": 7666608,
+          "preparation_row_encoding_bit_bound": 604110844,
+          "recursion_depth": 13,
+          "table_entries": 16384,
+          "total_row_bound": 57359,
+          "total_row_upper_bound": 147452
+        },
+        "status": "complete",
+        "value_mod4": 2,
+        "work": {
+          "base_row_insertions": 4097,
+          "bitset_xors": 28662,
+          "max_basis_rows": 4096,
+          "max_rollback_entries": 4097,
+          "outside_row_insertions": 49166,
+          "pin_row_insertions": 1,
+          "pivot_tests": 81925,
+          "rollback_changes": 53263,
+          "total_row_insertions": 53264,
+          "xor_bit_work": 54553588
+        }
+      },
+      "seconds": 0.07119420799426734
+    }
+  ],
+  "schema": "affine-mod4-large-v1",
+  "scope": "Connected known-value contraction controls; no modulus, factors, or factor-count oracle.",
+  "source_sha256": "286fcb62163679df7c2ec90d8c584189c5bdae6faed1d6b960be45e0a7df7bda",
+  "summary": {
+    "controls": 4,
+    "observed_residues": [
+      2,
+      3
+    ],
+    "variable_sizes": [
+      2048,
+      4096
+    ]
+  }
+}

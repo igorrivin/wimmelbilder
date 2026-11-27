@@ -33,3 +33,6 @@ import Wimmelbilder.WeightedSumCertificate
 import Wimmelbilder.WeightedSumSearch
 import Wimmelbilder.GapCost
 import Wimmelbilder.CostTruncation
+import Wimmelbilder.SquareZeroContraction
+import Wimmelbilder.AffineFiberParity
+import Wimmelbilder.ModularConjunction

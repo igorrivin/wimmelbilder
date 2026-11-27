@@ -1,5 +1,7 @@
 # Conditional relation acquisition and probabilistic semiprime factorization
 
+Thanksgiving, 2026
+
 **Working theoretical manuscript.** This draft proves a conditional expected-polynomial reduction from verified positive relations, together with algebraic certificate constructions and probability bounds for specified acquisition rules. It does not establish an unconditional polynomial-time algorithm. Statements marked **Lean-checked** have corresponding proofs in the repository; other proofs below are ordinary mathematical arguments. Numerical experiments and their outcomes are maintained separately in the working notes and data, outside this manuscript.
 
 ## 1. Parameters and the missing theorem
@@ -8,12 +10,17 @@ Let `N = pq`, where `p` and `q` are distinct odd primes, and let `n = bitlength(
 
 The central route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
-An algorithm with expected time polynomial in `n` would require both a polynomial cost for an attempt and an inverse-polynomial success probability, or a suitable progress theorem. Efficient arithmetic by itself supplies only the first part.
+A sufficient bounded-attempt interface is polynomial cost and inverse-polynomial success probability. More generally, fresh restarts require a polynomial ratio of mean trial cost to success probability; individual trials may be expensive. Section 24 proves this distinction and a truncation criterion. Efficient arithmetic alone does not establish the success bound.
 
 Sections 16–21 analyze subgroup compilers, shared collision readouts and
 local source laws. Section 22 adds an adaptive prime-sum search with a
 gap-dependent expected bound. Section 23 gives a separate conditional
 polynomiality criterion for precision-preserving tensor counting.
+Sections 25–26 give an acquired tractable contraction class and a public
+reciprocal representation, while retaining the missing arithmetic
+representation and interval-counting premises.
+Section 27 distinguishes shared modular constraints from reductions of
+the coefficient ring.
 
 ## 2. Geometric differences and support saturation
 
@@ -1362,3 +1369,162 @@ goal when that total contribution is controlled. For a randomized
 weighted-search source, the remaining task is to prove a polynomial
 mean-cost/success ratio or a suitable adaptive progress theorem. No
 such general source is constructed by these inequalities.
+
+## 25. Polynomial contraction with affine parity and even corrections
+
+Let $T_v$ be explicit local tensors over $\mathbb Z/4\mathbb Z$, depending
+on subsets of $w$ declared Boolean variables. Suppose each tensor's odd
+support is affine over $\mathbb F_2$, allowing the empty set. Its canonical
+zero-one indicator $A_v$ gives a unique decomposition $T_v=A_v+2B_v$ with
+a zero-one table $B_v$. The finite identity
+$$
+ Z(T)=\sum_x\prod_v A_v(x)
+       +2\sum_v\sum_x B_v(x)\prod_{u\ne v}A_u(x)\pmod4
+$$
+is **Lean-checked** in
+[SquareZeroContraction](../formalization/Wimmelbilder/SquareZeroContraction.lean).
+Every product of two even corrections vanishes.
+
+The first sum is an affine solution count: zero if inconsistent, and
+$2^{w-r}$ otherwise, where $r$ is the rank. For the insertion at $v$,
+enumerate the local assignments with $B_v=1$ and pin their variables in
+the affine system supplied by all other tensors. Only parity is needed.
+A finite Boolean affine fiber has odd cardinality exactly when it has a
+unique solution; this statement is **Lean-checked** in
+[AffineFiberParity](../formalization/Wimmelbilder/AffineFiberParity.lean).
+Gaussian elimination therefore evaluates every required contribution.
+Variables absent after removing a tensor remain part of the declared
+space. In particular an inconsistent base can have a nonzero correction.
+
+The outside systems admit shared computation. Recursively bisect the
+tensor list, maintaining a rollback Gaussian basis for the equations
+outside the current interval. For a child, insert its sibling's equations;
+afterward roll back. At a leaf this is precisely the required deleted-tensor
+system. If there are $V$ tensors and $R$ affine rows, the total number of
+row insertions, including the base and pins, is at most
+$$
+ R\bigl(1+\lceil\log_2\max(1,V)\rceil\bigr)
+       +\sum_v h_v\lvert\operatorname{supp}B_v\rvert,
+$$
+where $h_v$ is the local arity. A triangular insertion takes at most $w$
+XORs of $w+1$ bits. Affine recognition and equation construction are
+polynomial in the explicit table size. These give a polynomial bit-cost
+evaluator in the variable count, table description length and coefficient
+bit length. The algorithm and cost proof are ordinary mathematical
+arguments, separate from the two formal identities above.
+
+Unary pins preserve the class. A polynomial-size representation in this
+class preserving the multiplication circuit's open factor boundary would
+therefore support the prefix queries of Section 23. Constructing that
+representation is an open premise. The local gauge classification in
+[the compiler note](../notes/affine-gauge-compiler.md) supplies some explicit
+compatible networks; it does not place the standard multiplier in this
+class. A representation of the closed scalar alone is insufficient for
+prefix recovery.
+
+## 26. A public reciprocal representation and its remaining interval count
+
+Let $N$ be odd of bit length $n$. An ordered proper factor pair has
+lengths $\alpha,\beta\ge2$ with $\alpha+\beta\in\{n,n+1\}$.
+For each of these $O(n)$ length classes put $m=\alpha+\beta$. For odd
+$d\in[2^{\alpha-1},2^\alpha)$, define
+$$
+ Q_N(d)=[Nd^{-1}]_{2^m}.
+$$
+Then $d$ belongs to a pair of this length class exactly when
+$2^{\beta-1}\le Q_N(d)<2^\beta$. Both $dQ_N(d)$, under that interval
+condition, and $N$ lie in $[0,2^m)$, so their congruence forces equality.
+Every ordered pair is counted once. Prefix restrictions on $d$ fix some
+bits and leave the exact public parametrization
+$$
+ d=a+\sum_{j\in J}2^j x_j,\qquad x_j\in\{0,1\},\quad a\text{ odd}.
+$$
+
+Over $R=\mathbb Z/2^m\mathbb Z$, the reciprocal has a unique multilinear
+expansion $Q(x)=\sum_{S\subseteq J}c_S\prod_{j\in S}x_j$.
+Writing $w(S)=\sum_{j\in S}j$, its coefficients satisfy
+$$
+ c_S\in 2^{w(S)+v_2(|S|!)}R.
+$$
+Indeed expand $N(a+z)^{-1}$ geometrically for
+$z=\sum_j2^jx_j$ and reduce $x_j^k=x_j$ for $k>0$.
+A term of support $S$ and total degree $|S|+h$ has power weight at
+least $w(S)+h$; its multinomial coefficient has valuation at least
+$v_2(|S|!)-h$. Thus each such term has the claimed divisibility.
+
+In particular only subsets with $w(S)<m$ need be retained. They number
+at most
+$$
+ \inf_{t>0}\exp\left(tm+\frac1t\right)=e^{2\sqrt m},
+$$
+using the generating product $\prod_{j\ge1}(1+e^{-tj})$.
+Their coefficients can be acquired with shared work. Equating coefficients
+in $(a+\sum_j2^jx_j)Q=N$ in the Boolean multilinear quotient gives
+$$
+ c_\varnothing=Na^{-1},\qquad
+ \left(a+\sum_{j\in S}2^j\right)c_S
+     =-\sum_{j\in S}2^j c_{S\setminus\{j\}}
+       \quad(S\ne\varnothing).
+$$
+Every diagonal coefficient is odd and therefore invertible. The retained
+subsets are downward closed, so size-ordered evaluation has total bit
+cost $\operatorname{poly}(n)e^{2\sqrt{n+1}}$. These are ordinary proofs;
+the construction does not use the factors of $N$.
+
+This bound concerns acquisition of an arithmetic polynomial. It does
+not evaluate the number of Boolean inputs for which its least residue
+lies in the required interval. Carries can make the output-bit functions
+nonlinear even when the arithmetic polynomial is linear. A polynomial
+method for that interval count, or for a suitable representation closed
+under these boundary tests, remains to be constructed.
+
+## 27. Shared modular constraints and coefficient reductions
+
+For a finite assignment pool $\Omega$, let $f,g:\Omega\to\mathbb N$
+have values below $B$. For pairwise coprime positive moduli $m_j$ with
+$M=\prod_jm_j\ge B$, the exact identity is
+$$
+ \sum_{x\in\Omega}\prod_j[\,f(x)\equiv g(x)\pmod{m_j}\,]
+       =\sum_{x\in\Omega}[\,f(x)=g(x)\,].
+$$
+Each modular predicate uses the same assignment. This is the CRT
+conjunction followed by the no-overflow bound. These implications, the
+equality of the filtered solution sets and the two-modulus indicator
+identity are **Lean-checked** in
+[ModularConjunction](../formalization/Wimmelbilder/ModularConjunction.lean).
+The product of separately summed modular counts is a different expression:
+it permits different assignments in different components.
+
+For multiplication one can use the length classes of Section 26, so
+$B=2^{\alpha+\beta}$ bounds both candidate products and $N$.
+In base $D$, each residue tracker has the deterministic transition
+$r\mapsto Dr+d\pmod{m_j}$. Sharing the same digit $d$ across all trackers
+gives a polynomial local description when the block alphabet, number of
+blocks and $\sum_jm_j$ are polynomial. This local description
+does not by itself bound the joint intermediate tables in a contraction.
+
+A precise example distinguishes point evaluation from low tensor rank.
+If $\gcd(N,M)=1$, the matrix
+$$
+ P_M(a,b)=[\,ab=N\pmod M\,],\qquad
+ a,b\in(\mathbb Z/M\mathbb Z)^\times,
+$$
+is a permutation matrix: $b=Na^{-1}$. It has rank $\varphi(M)$ over
+every field. For pairwise coprime moduli, CRT identifies it, up to
+coordinate permutations, with $\bigotimes_jP_{m_j}$, whose rank is
+$\prod_j\varphi(m_j)$. This bounds an ordinary linear bond across the
+full $a\mid b$ cut; it is not a lower bound for arbitrary symbolic
+algorithms. The permutation itself has an inexpensive inverse-map
+description. The open constructive question is whether a concise state
+description can also support shared digit and interval filtering and
+exact contraction with polynomial expected work.
+
+Reducing the coefficient ring is a separate operation. Contraction over
+$R\times S$ equals the pair of contractions over $R$ and $S$; this finite
+identity is also **Lean-checked**. CRT can reconstruct a bounded integer
+count from sufficiently many coprime coefficient residues. In particular,
+the promised prefix counts $0,1,2$ are already distinguished modulo three.
+This observation supplies no modulo-three evaluator. Modulo four is
+useful here because Section 25 actually evaluates its stated affine-parity
+class. Nested moduli such as $2,4,8$ add no congruence information beyond
+their largest member.

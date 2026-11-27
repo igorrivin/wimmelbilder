@@ -46,6 +46,9 @@ MODULES = (
     'WeightedSumSearch',
     'GapCost',
     'CostTruncation',
+    'SquareZeroContraction',
+    'AffineFiberParity',
+    'ModularConjunction',
 )
 
 

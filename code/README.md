@@ -111,3 +111,45 @@ outside the theoretical manuscript. These controls verify the implemented
 gap-dependent branch and make no claim of general polynomial complexity.
 
 Numerical arithmetic, prime-certificate checks, and wall-clock measurements are distinct from the kernel-checked algebra in [formalization](../formalization/README.md).
+
+## Affine-parity contraction and precision controls
+
+The standard-library gauge compiler and shared rollback Gaussian evaluator
+have separate interfaces. The former recognizes compatible local basis
+choices; the latter computes an exact modulo-four contraction when every
+local odd support is affine. An unsupported support or resource cap does
+not mean the contraction is zero.
+
+```sh
+python3 code/affine_gauge_search.py
+python3 code/affine_mod4_contraction.py checks
+python3 code/affine_mod4_contraction.py large
+python3 code/cauchy_precision_probe.py
+```
+
+Saved results are [gauge checks](results/affine-gauge-search-checks.json),
+[literal contraction comparisons](results/affine-mod4-checks.json),
+[connected size controls](results/affine-mod4-large.json), and
+[fixed-precision checks](results/cauchy-precision-probe-checks.json).
+The connected controls have 2048 or 4096 Boolean variables and independently
+known counts. They are not runs on factoring inputs. The Cauchy probe is
+a bounded exact-rational calculation for the specific recovery interface
+in [the precision note](../notes/precision-preserving-recovery.md).
+
+The [contraction proof and cost accounting](../notes/affine-mod4-contraction.md)
+and [reciprocal arithmetic frontier](../notes/arithmetic-parity-frontier.md)
+identify what remains before this evaluator could answer factor-prefix
+queries. No such general arithmetic representation is currently supplied.
+
+The [shared-modulus probe](modular_conjunction_probe.py) compares actual
+intersection counts with products of separate counts, verifies the small
+CRT permutation-rank identities, and computes symbolic state dimensions
+at 2048/4096-bit range bounds. It does not allocate the large state spaces
+or attempt factorization.
+
+```sh
+python3 code/modular_conjunction_probe.py --output code/results/modular-conjunction-replay.local.json
+```
+
+Its saved [exact controls](results/modular-conjunction-checks.json) accompany
+the [tensorCSP review](../notes/tensorcsp-residue-review.md).

@@ -2,7 +2,7 @@
 
 Mathematical experiments and Lean proofs about semiprime factorization, structured order sources, and coefficient feedback in polynomial quotients.
 
-The current results are **conditional reductions and measured experiments**. They do not prove a probabilistic polynomial-time factorization algorithm, nor a lower bound against all such algorithms. The open step is a quantitative source-coverage or controlled-reachability theorem.
+The current results are **conditional reductions, tractable contraction classes and measured experiments**. They do not prove a probabilistic polynomial-time factorization algorithm, nor a lower bound against all such algorithms. Open constructions include a sufficiently effective relation source or a polynomially evaluable representation of the multiplication-prefix count.
 
 ## Start here
 
@@ -27,6 +27,11 @@ The current results are **conditional reductions and measured experiments**. The
 - [Gap bits and the actual search exponent at large input sizes](notes/gap-bit-complexity.md)
 - [Expected weighted-search work, rare costly runs and checked truncation](notes/expected-weighted-search.md)
 - [Precision-preserving counting modulo four: a new contraction target](notes/precision-two-counting-target.md)
+- [Shared polynomial contraction for affine parity with even corrections](notes/affine-mod4-contraction.md)
+- [Exact local gauge compilation and its multiplication frontier](notes/affine-gauge-compiler.md)
+- [Public reciprocal compression and the remaining interval count](notes/arithmetic-parity-frontier.md)
+- [What fixed-precision recovery must preserve](notes/precision-preserving-recovery.md)
+- [Shared modular tensors and the tensorCSP review](notes/tensorcsp-residue-review.md)
 - [Complexity results to discuss with Blake](notes/complexity-for-blake.md)
 - [Selection-safe relation completion](notes/sprint-relations.md) and [accepted-relation batches](notes/sprint-sources.md)
 - [Working manuscript](manuscript/conditional-annihilators-and-feedback.md)

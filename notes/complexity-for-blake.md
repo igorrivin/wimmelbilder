@@ -5,7 +5,10 @@ with enough arithmetic coverage** and **applying a source once it has
 been constructed**. The latter now has small executable examples,
 large numerical runs and several checked algebraic reductions. A
 general inverse-polynomial coverage or controlled-hitting theorem is
-still missing. This briefing makes no claim of novelty and does not
+still missing. A separate exact evaluator is now available for supplied
+affine-parity tensor networks modulo four; acquiring a suitable
+multiplication representation remains open. This briefing makes no claim
+of novelty and does not
 assume anything about Blake beyond the request for a complexity-focused
 discussion.
 
@@ -19,6 +22,7 @@ discussion.
 | Iterated small powers equal the large filtered power | Checked identity and portable implementation | Fewer exponent bits' worth of modular arithmetic |
 | A length-$d$ successful control path gives probability at least $B^{-d}$ | Checked conditional finite-control theorem | General short-path reachability or a large good-start set |
 | Fixed large recipes have very small success probability on two inputs | Exact order-size bounds, plus actual runs | A lower bound against other algorithms or sources |
+| Affine-parity local tables admit exact modulo-four contraction | A public Gaussian evaluator, checked expansion and affine-fiber parity | A polynomial-size rewriting of the multiplication-prefix count into this class |
 
 ## 1. The source-to-annihilator bridge is conditional but concrete
 
@@ -324,3 +328,61 @@ identifies the unproved operation: recover the original count at the
 same precision while preserving that interface. This is a specific
 conditional theorem and construction target, not a consequence already
 obtained from faster matrix multiplication or a small rank alone.
+
+## A constructed precision-two evaluator and its missing arithmetic input
+
+There is now an implemented evaluator beyond the conditional recurrence.
+For explicit local tables over $\mathbb Z/4\mathbb Z$ whose odd supports
+are affine Boolean sets, choose their zero-one affine indicators $A_v$ and
+write $T_v=A_v+2B_v$. The exact contraction is
+
+$$
+ Z(T)=Z(A)+2\sum_v Z(B_v;A_{u\ne v})\pmod4.
+$$
+
+Two correction insertions vanish. The base count is obtained from one
+affine system; each insertion needs only the parity of an affine system
+after its local assignment is pinned. That parity is one exactly when
+the pinned system has a unique solution. The
+[expansion](../formalization/Wimmelbilder/SquareZeroContraction.lean) and
+[fiber-parity theorem](../formalization/Wimmelbilder/AffineFiberParity.lean)
+are Lean-checked. The actual
+[evaluator](../code/affine_mod4_contraction.py) shares Gaussian elimination
+across insertions and records its work and resource exits. Its polynomial
+bound is in the explicit input size and total local-table size; bounded
+or logarithmic arity provides the intended polynomial-size interface.
+
+This makes the next arithmetic requirement concrete: construct an exact
+polynomial-size representation of each proper-factor prefix count in
+this class, or another class with a proved evaluator. The
+[gauge classification](affine-gauge-compiler.md) supplies such a compiler
+for its stated gate networks, but excludes the unfused standard
+multiplier and one particular fused tensor under that gauge interface.
+Those local exclusions are not a bound against other rewritings.
+
+The [reciprocal elimination](arithmetic-parity-frontier.md) gives a
+separate acquired representation. For odd
+$d=a+\sum_{j\in J}2^j x_j$ with $j\ge1$ and $m\le n+1$, write
+$Nd^{-1}\bmod2^m=\sum_S c_S x_S$. Its coefficients satisfy
+
+$$
+ c_\varnothing=Na^{-1},\qquad
+ \left(a+\sum_{j\in S}2^j\right)c_S
+   =-\sum_{j\in S}2^j c_{S\setminus\{j\}}\pmod{2^m}
+   \quad(S\ne\varnothing).
+$$
+
+Only subsets with $\sum_{j\in S}j<m$ need be retained, and the diagonal
+coefficient is always odd. This constructs the coefficient table in
+$\operatorname{poly}(n)e^{2\sqrt{n+1}}$ bit work, with no hidden factors
+or coefficient oracle. It is a subexponential representation algorithm,
+not a subexponential or polynomial algorithm for the associated interval
+count: the upper-bit tests still contain carries. The proposed
+fixed-degree linear-consequence procedure has polynomial work at each
+fixed degree, but its completeness on the arithmetic family is unproved.
+
+A randomized representation finder would also suffice with an appropriate
+cost-to-success theorem; it need not succeed quickly on every seed.
+The accounting remains the same $\mu_N/s_N$ expected-work ratio described
+above, including failed searches, verification and evaluation. No such
+general representation-acquisition law is established here.

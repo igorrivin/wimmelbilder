@@ -1,0 +1,4259 @@
+{
+  "affine_rank_controls": [
+    {
+      "affine_sets": 307,
+      "rank_histogram": {
+        "1": 121,
+        "2": 162,
+        "4": 24
+      },
+      "row_legs": [
+        0,
+        1
+      ]
+    },
+    {
+      "affine_sets": 307,
+      "rank_histogram": {
+        "1": 121,
+        "2": 162,
+        "4": 24
+      },
+      "row_legs": [
+        0,
+        2
+      ]
+    },
+    {
+      "affine_sets": 307,
+      "rank_histogram": {
+        "1": 121,
+        "2": 162,
+        "4": 24
+      },
+      "row_legs": [
+        0,
+        3
+      ]
+    }
+  ],
+  "all_passed": true,
+  "fused_cut": {
+    "column_legs": [
+      1,
+      3
+    ],
+    "rank": 3,
+    "row_legs": [
+      0,
+      2
+    ],
+    "rows": [
+      5,
+      0,
+      1,
+      8
+    ]
+  },
+  "library_resource_records": [
+    {
+      "limits": {
+        "max_nodes": 0
+      },
+      "result": {
+        "reason": "network_size",
+        "status": "resource_limit",
+        "work": {
+          "coefficient_entries": 0,
+          "edge_domain_tests": 0
+        }
+      }
+    },
+    {
+      "limits": {
+        "max_edges": 0
+      },
+      "result": {
+        "reason": "network_size",
+        "status": "resource_limit",
+        "work": {
+          "coefficient_entries": 0,
+          "edge_domain_tests": 0
+        }
+      }
+    }
+  ],
+  "literal_two_bit_products": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      3,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      2
+    ],
+    [
+      1,
+      3,
+      3
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      1,
+      2
+    ],
+    [
+      2,
+      2,
+      4
+    ],
+    [
+      2,
+      3,
+      6
+    ],
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      3,
+      1,
+      3
+    ],
+    [
+      3,
+      2,
+      6
+    ],
+    [
+      3,
+      3,
+      9
+    ]
+  ],
+  "local_classifications": [
+    {
+      "allowed": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "arity": 3,
+      "name": "copy",
+      "tensor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "tested": 216
+    },
+    {
+      "allowed": [
+        [
+          2,
+          2,
+          4
+        ],
+        [
+          2,
+          2,
+          5
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          5
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          3,
+          2,
+          5
+        ],
+        [
+          3,
+          3,
+          4
+        ],
+        [
+          3,
+          3,
+          5
+        ]
+      ],
+      "arity": 3,
+      "name": "and_gate",
+      "tensor": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "tested": 216
+    },
+    {
+      "allowed": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "arity": 3,
+      "name": "xor_gate",
+      "tensor": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "tested": 216
+    },
+    {
+      "allowed": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "arity": 2,
+      "name": "equality",
+      "tensor": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "tested": 36
+    },
+    {
+      "allowed": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "arity": 1,
+      "name": "any",
+      "tensor": [
+        1,
+        1
+      ],
+      "tested": 6
+    },
+    {
+      "allowed": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "arity": 1,
+      "name": "zero",
+      "tensor": [
+        1,
+        0
+      ],
+      "tested": 6
+    },
+    {
+      "allowed": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "arity": 1,
+      "name": "one",
+      "tensor": [
+        0,
+        1
+      ],
+      "tested": 6
+    },
+    {
+      "allowed": [],
+      "arity": 4,
+      "name": "fused_and_copy",
+      "tensor": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "tested": 1296
+    }
+  ],
+  "matrices": [
+    {
+      "dual": 0,
+      "entries": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "name": "I"
+    },
+    {
+      "dual": 1,
+      "entries": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "name": "X"
+    },
+    {
+      "dual": 4,
+      "entries": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "name": "L"
+    },
+    {
+      "dual": 5,
+      "entries": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "name": "XL"
+    },
+    {
+      "dual": 2,
+      "entries": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "name": "U"
+    },
+    {
+      "dual": 3,
+      "entries": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "name": "XU"
+    }
+  ],
+  "networks": [
+    {
+      "contraction_mod4": [
+        0,
+        0
+      ],
+      "library_contraction_mod4": 0,
+      "library_result": {
+        "classifications": [
+          "and",
+          "and",
+          "scalar_or_unary",
+          "scalar_or_unary",
+          "scalar_or_unary",
+          "scalar_or_unary"
+        ],
+        "edge_gauges": [
+          2,
+          2,
+          4,
+          2,
+          4
+        ],
+        "status": "satisfiable",
+        "transformed": [
+          {
+            "name": "a",
+            "parity": {
+              "affine": true,
+              "dimension": 1,
+              "empty": false,
+              "support": [
+                0,
+                7
+              ]
+            },
+            "tensor_mod4": [
+              1,
+              0,
+              2,
+              0,
+              2,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "b",
+            "parity": {
+              "affine": true,
+              "dimension": 1,
+              "empty": false,
+              "support": [
+                0,
+                7
+              ]
+            },
+            "tensor_mod4": [
+              1,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "input_x",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                1
+              ]
+            },
+            "tensor_mod4": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "input_y",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                1
+              ]
+            },
+            "tensor_mod4": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "input_z",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                1
+              ]
+            },
+            "tensor_mod4": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "output_o",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                0
+              ]
+            },
+            "tensor_mod4": [
+              1,
+              0
+            ]
+          }
+        ],
+        "work": {
+          "coefficient_entries": 24,
+          "edge_domain_tests": 30
+        }
+      },
+      "name": "and_chain",
+      "network": {
+        "edges": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        ],
+        "nodes": [
+          {
+            "name": "a",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "b",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "input_x",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "input_y",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "input_z",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "output_o",
+            "tensor": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "result": {
+        "edge_gauges": [
+          2,
+          2,
+          4,
+          2,
+          4
+        ],
+        "plan": {
+          "edges": 5,
+          "local_tuple_bound": 456,
+          "max_arity": 3,
+          "nodes": 6,
+          "search_node_cap": 1000
+        },
+        "status": "satisfiable",
+        "transformed": [
+          {
+            "name": "a",
+            "parity": {
+              "affine": true,
+              "dimension": 1,
+              "empty": false,
+              "support": [
+                0,
+                7
+              ]
+            },
+            "tensor_mod4": [
+              1,
+              0,
+              2,
+              0,
+              2,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "b",
+            "parity": {
+              "affine": true,
+              "dimension": 1,
+              "empty": false,
+              "support": [
+                0,
+                7
+              ]
+            },
+            "tensor_mod4": [
+              1,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "input_x",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                1
+              ]
+            },
+            "tensor_mod4": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "input_y",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                1
+              ]
+            },
+            "tensor_mod4": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "input_z",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                1
+              ]
+            },
+            "tensor_mod4": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "output_o",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                0
+              ]
+            },
+            "tensor_mod4": [
+              1,
+              0
+            ]
+          }
+        ],
+        "work": {
+          "arc_row_tests": 280,
+          "local_tuple_coverage": 456,
+          "search_nodes": 6
+        }
+      }
+    },
+    {
+      "contraction_mod4": [
+        1,
+        1
+      ],
+      "library_contraction_mod4": 1,
+      "library_result": {
+        "classifications": [
+          "and",
+          "and",
+          "scalar_or_unary",
+          "scalar_or_unary"
+        ],
+        "edge_gauges": [
+          2,
+          2,
+          4,
+          2
+        ],
+        "status": "satisfiable",
+        "transformed": [
+          {
+            "name": "a",
+            "parity": {
+              "affine": true,
+              "dimension": 1,
+              "empty": false,
+              "support": [
+                0,
+                7
+              ]
+            },
+            "tensor_mod4": [
+              1,
+              0,
+              2,
+              0,
+              2,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "b",
+            "parity": {
+              "affine": true,
+              "dimension": 1,
+              "empty": false,
+              "support": [
+                0,
+                7
+              ]
+            },
+            "tensor_mod4": [
+              1,
+              0,
+              2,
+              0,
+              0,
+              0,
+              2,
+              1
+            ]
+          },
+          {
+            "name": "input_a",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                1
+              ]
+            },
+            "tensor_mod4": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "input_b",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                1
+              ]
+            },
+            "tensor_mod4": [
+              0,
+              1
+            ]
+          }
+        ],
+        "work": {
+          "coefficient_entries": 20,
+          "edge_domain_tests": 24
+        }
+      },
+      "name": "and_cycle",
+      "network": {
+        "edges": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        ],
+        "nodes": [
+          {
+            "name": "a",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "b",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "input_a",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "input_b",
+            "tensor": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "result": {
+        "edge_gauges": [
+          2,
+          2,
+          4,
+          2
+        ],
+        "plan": {
+          "edges": 4,
+          "local_tuple_bound": 444,
+          "max_arity": 3,
+          "nodes": 4,
+          "search_node_cap": 1000
+        },
+        "status": "satisfiable",
+        "transformed": [
+          {
+            "name": "a",
+            "parity": {
+              "affine": true,
+              "dimension": 1,
+              "empty": false,
+              "support": [
+                0,
+                7
+              ]
+            },
+            "tensor_mod4": [
+              1,
+              0,
+              2,
+              0,
+              2,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "b",
+            "parity": {
+              "affine": true,
+              "dimension": 1,
+              "empty": false,
+              "support": [
+                0,
+                7
+              ]
+            },
+            "tensor_mod4": [
+              1,
+              0,
+              2,
+              0,
+              0,
+              0,
+              2,
+              1
+            ]
+          },
+          {
+            "name": "input_a",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                1
+              ]
+            },
+            "tensor_mod4": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "input_b",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                1
+              ]
+            },
+            "tensor_mod4": [
+              0,
+              1
+            ]
+          }
+        ],
+        "work": {
+          "arc_row_tests": 168,
+          "local_tuple_coverage": 444,
+          "search_nodes": 5
+        }
+      }
+    },
+    {
+      "contraction_mod4": [
+        2,
+        2
+      ],
+      "library_contraction_mod4": 2,
+      "library_result": {
+        "classifications": [
+          "and",
+          "and",
+          "scalar_or_unary",
+          "scalar_or_unary",
+          "scalar_or_unary",
+          "scalar_or_unary"
+        ],
+        "edge_gauges": [
+          2,
+          2,
+          4,
+          2,
+          4
+        ],
+        "status": "satisfiable",
+        "transformed": [
+          {
+            "name": "a",
+            "parity": {
+              "affine": true,
+              "dimension": 1,
+              "empty": false,
+              "support": [
+                0,
+                7
+              ]
+            },
+            "tensor_mod4": [
+              3,
+              0,
+              2,
+              2,
+              0,
+              0,
+              2,
+              3
+            ]
+          },
+          {
+            "name": "b",
+            "parity": {
+              "affine": true,
+              "dimension": 1,
+              "empty": false,
+              "support": [
+                0,
+                7
+              ]
+            },
+            "tensor_mod4": [
+              1,
+              0,
+              0,
+              0,
+              2,
+              2,
+              0,
+              3
+            ]
+          },
+          {
+            "name": "input_x",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                1
+              ]
+            },
+            "tensor_mod4": [
+              2,
+              3
+            ]
+          },
+          {
+            "name": "input_y",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                1
+              ]
+            },
+            "tensor_mod4": [
+              2,
+              1
+            ]
+          },
+          {
+            "name": "input_z",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                1
+              ]
+            },
+            "tensor_mod4": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "output_o",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                0
+              ]
+            },
+            "tensor_mod4": [
+              1,
+              2
+            ]
+          }
+        ],
+        "work": {
+          "coefficient_entries": 24,
+          "edge_domain_tests": 30
+        }
+      },
+      "name": "weighted_mod4_and_chain",
+      "network": {
+        "edges": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        ],
+        "nodes": [
+          {
+            "name": "a",
+            "tensor": [
+              3,
+              0,
+              1,
+              2,
+              1,
+              0,
+              2,
+              1
+            ]
+          },
+          {
+            "name": "b",
+            "tensor": [
+              1,
+              0,
+              3,
+              0,
+              1,
+              2,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "input_x",
+            "tensor": [
+              1,
+              3
+            ]
+          },
+          {
+            "name": "input_y",
+            "tensor": [
+              3,
+              1
+            ]
+          },
+          {
+            "name": "input_z",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "output_o",
+            "tensor": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      "result": {
+        "edge_gauges": [
+          2,
+          2,
+          4,
+          2,
+          4
+        ],
+        "plan": {
+          "edges": 5,
+          "local_tuple_bound": 456,
+          "max_arity": 3,
+          "nodes": 6,
+          "search_node_cap": 1000
+        },
+        "status": "satisfiable",
+        "transformed": [
+          {
+            "name": "a",
+            "parity": {
+              "affine": true,
+              "dimension": 1,
+              "empty": false,
+              "support": [
+                0,
+                7
+              ]
+            },
+            "tensor_mod4": [
+              3,
+              0,
+              2,
+              2,
+              0,
+              0,
+              2,
+              3
+            ]
+          },
+          {
+            "name": "b",
+            "parity": {
+              "affine": true,
+              "dimension": 1,
+              "empty": false,
+              "support": [
+                0,
+                7
+              ]
+            },
+            "tensor_mod4": [
+              1,
+              0,
+              0,
+              0,
+              2,
+              2,
+              0,
+              3
+            ]
+          },
+          {
+            "name": "input_x",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                1
+              ]
+            },
+            "tensor_mod4": [
+              2,
+              3
+            ]
+          },
+          {
+            "name": "input_y",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                1
+              ]
+            },
+            "tensor_mod4": [
+              2,
+              1
+            ]
+          },
+          {
+            "name": "input_z",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                1
+              ]
+            },
+            "tensor_mod4": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "output_o",
+            "parity": {
+              "affine": true,
+              "dimension": 0,
+              "empty": false,
+              "support": [
+                0
+              ]
+            },
+            "tensor_mod4": [
+              1,
+              2
+            ]
+          }
+        ],
+        "work": {
+          "arc_row_tests": 280,
+          "local_tuple_coverage": 456,
+          "search_nodes": 6
+        }
+      }
+    },
+    {
+      "library_result": {
+        "contradiction": {
+          "edge": 0,
+          "first": [
+            0,
+            2
+          ],
+          "first_allowed": [
+            4,
+            5
+          ],
+          "required_at_first": [
+            0,
+            1
+          ],
+          "second": [
+            1,
+            0
+          ],
+          "second_allowed": [
+            0,
+            1
+          ]
+        },
+        "status": "unsatisfiable",
+        "work": {
+          "coefficient_entries": 24,
+          "edge_domain_tests": 6
+        }
+      },
+      "name": "and_copy_edge",
+      "network": {
+        "edges": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        ],
+        "nodes": [
+          {
+            "name": "and",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "copy",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "0",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "1",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "2",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "3",
+            "tensor": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "result": {
+        "first_contradiction": {
+          "edge_domains": {
+            "0": [
+              4,
+              5
+            ],
+            "3": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "4": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "name": "copy",
+          "node": 1
+        },
+        "plan": {
+          "edges": 5,
+          "local_tuple_bound": 456,
+          "max_arity": 3,
+          "nodes": 6,
+          "search_node_cap": 1000
+        },
+        "status": "unsatisfiable",
+        "work": {
+          "arc_row_tests": 16,
+          "local_tuple_coverage": 456,
+          "search_nodes": 1
+        }
+      }
+    },
+    {
+      "library_result": {
+        "contradiction": {
+          "edge": 0,
+          "first": [
+            0,
+            2
+          ],
+          "first_allowed": [
+            4,
+            5
+          ],
+          "required_at_first": [
+            0,
+            1
+          ],
+          "second": [
+            1,
+            0
+          ],
+          "second_allowed": [
+            0,
+            1
+          ]
+        },
+        "status": "unsatisfiable",
+        "work": {
+          "coefficient_entries": 24,
+          "edge_domain_tests": 6
+        }
+      },
+      "name": "and_xor_edge",
+      "network": {
+        "edges": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        ],
+        "nodes": [
+          {
+            "name": "and",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "xor",
+            "tensor": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "0",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "1",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "2",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "3",
+            "tensor": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "result": {
+        "first_contradiction": {
+          "edge_domains": {
+            "0": [
+              4,
+              5
+            ],
+            "3": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "4": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "name": "xor",
+          "node": 1
+        },
+        "plan": {
+          "edges": 5,
+          "local_tuple_bound": 456,
+          "max_arity": 3,
+          "nodes": 6,
+          "search_node_cap": 1000
+        },
+        "status": "unsatisfiable",
+        "work": {
+          "arc_row_tests": 16,
+          "local_tuple_coverage": 456,
+          "search_nodes": 1
+        }
+      }
+    },
+    {
+      "library_result": {
+        "node": 1,
+        "reason": "local_parity",
+        "status": "unsupported",
+        "work": {
+          "coefficient_entries": 12,
+          "edge_domain_tests": 0
+        }
+      },
+      "name": "and_equality_copy_path",
+      "network": {
+        "edges": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              2
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        ],
+        "nodes": [
+          {
+            "name": "and",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "wire",
+            "tensor": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "copy",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "0",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "1",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "2",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "3",
+            "tensor": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "result": {
+        "first_contradiction": {
+          "edge_domains": {
+            "1": [
+              4,
+              5
+            ],
+            "4": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "5": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "name": "copy",
+          "node": 2
+        },
+        "plan": {
+          "edges": 6,
+          "local_tuple_bound": 492,
+          "max_arity": 3,
+          "nodes": 7,
+          "search_node_cap": 1000
+        },
+        "status": "unsatisfiable",
+        "work": {
+          "arc_row_tests": 28,
+          "local_tuple_coverage": 492,
+          "search_nodes": 1
+        }
+      }
+    },
+    {
+      "library_result": {
+        "node": 0,
+        "reason": "arity",
+        "status": "unsupported",
+        "work": {
+          "coefficient_entries": 0,
+          "edge_domain_tests": 0
+        }
+      },
+      "name": "fused_and_copy",
+      "network": {
+        "edges": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        ],
+        "nodes": [
+          {
+            "name": "fused",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "0",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "1",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "2",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "3",
+            "tensor": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "result": {
+        "first_contradiction": {
+          "edge_domains": {
+            "0": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "1": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "2": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "3": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "name": "fused",
+          "node": 0
+        },
+        "plan": {
+          "edges": 4,
+          "local_tuple_bound": 1320,
+          "max_arity": 4,
+          "nodes": 5,
+          "search_node_cap": 1000
+        },
+        "status": "unsatisfiable",
+        "work": {
+          "arc_row_tests": 0,
+          "local_tuple_coverage": 1320,
+          "search_nodes": 1
+        }
+      }
+    },
+    {
+      "library_result": {
+        "contradiction": {
+          "edge": 0,
+          "first": [
+            0,
+            0
+          ],
+          "first_allowed": [
+            2,
+            3
+          ],
+          "required_at_first": [
+            0,
+            1
+          ],
+          "second": [
+            16,
+            0
+          ],
+          "second_allowed": [
+            0,
+            1
+          ]
+        },
+        "status": "unsatisfiable",
+        "work": {
+          "coefficient_entries": 144,
+          "edge_domain_tests": 6
+        }
+      },
+      "name": "two_bit_multiplier_open",
+      "network": {
+        "edges": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              16,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              16,
+              1
+            ]
+          ],
+          [
+            [
+              8,
+              0
+            ],
+            [
+              16,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              17,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              17,
+              1
+            ]
+          ],
+          [
+            [
+              10,
+              0
+            ],
+            [
+              17,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              12,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              18,
+              0
+            ]
+          ],
+          [
+            [
+              3,
+              1
+            ],
+            [
+              18,
+              1
+            ]
+          ],
+          [
+            [
+              11,
+              0
+            ],
+            [
+              18,
+              2
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              19,
+              0
+            ]
+          ],
+          [
+            [
+              4,
+              0
+            ],
+            [
+              19,
+              1
+            ]
+          ],
+          [
+            [
+              5,
+              0
+            ],
+            [
+              19,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              20,
+              0
+            ]
+          ],
+          [
+            [
+              3,
+              0
+            ],
+            [
+              20,
+              1
+            ]
+          ],
+          [
+            [
+              9,
+              0
+            ],
+            [
+              20,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              2
+            ],
+            [
+              21,
+              0
+            ]
+          ],
+          [
+            [
+              4,
+              1
+            ],
+            [
+              21,
+              1
+            ]
+          ],
+          [
+            [
+              5,
+              1
+            ],
+            [
+              21,
+              2
+            ]
+          ],
+          [
+            [
+              3,
+              2
+            ],
+            [
+              22,
+              0
+            ]
+          ],
+          [
+            [
+              6,
+              0
+            ],
+            [
+              22,
+              1
+            ]
+          ],
+          [
+            [
+              7,
+              0
+            ],
+            [
+              22,
+              2
+            ]
+          ],
+          [
+            [
+              4,
+              2
+            ],
+            [
+              13,
+              0
+            ]
+          ],
+          [
+            [
+              5,
+              2
+            ],
+            [
+              23,
+              0
+            ]
+          ],
+          [
+            [
+              6,
+              1
+            ],
+            [
+              23,
+              1
+            ]
+          ],
+          [
+            [
+              7,
+              1
+            ],
+            [
+              23,
+              2
+            ]
+          ],
+          [
+            [
+              6,
+              2
+            ],
+            [
+              14,
+              0
+            ]
+          ],
+          [
+            [
+              7,
+              2
+            ],
+            [
+              15,
+              0
+            ]
+          ]
+        ],
+        "nodes": [
+          {
+            "name": "p00",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "p01",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "p10",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "p11",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "s1",
+            "tensor": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "c1",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "s2",
+            "tensor": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "c2",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "input_a0",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "input_a1",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "input_b0",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "input_b1",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "output_p00",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "output_s1",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "output_s2",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "output_c2",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "copy_a0",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "copy_b0",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "copy_b1",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "copy_p01",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "copy_a1",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "copy_p10",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "copy_p11",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "copy_c1",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "result": {
+        "first_contradiction": {
+          "edge_domains": {
+            "0": [
+              2,
+              3
+            ],
+            "1": [
+              2,
+              3
+            ],
+            "2": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "name": "copy_a0",
+          "node": 16
+        },
+        "plan": {
+          "edges": 28,
+          "local_tuple_bound": 3504,
+          "max_arity": 3,
+          "nodes": 24,
+          "search_node_cap": 1000
+        },
+        "status": "unsatisfiable",
+        "work": {
+          "arc_row_tests": 120,
+          "local_tuple_coverage": 3504,
+          "search_nodes": 1
+        }
+      }
+    },
+    {
+      "library_result": {
+        "contradiction": {
+          "edge": 0,
+          "first": [
+            0,
+            0
+          ],
+          "first_allowed": [
+            2,
+            3
+          ],
+          "required_at_first": [
+            0,
+            1
+          ],
+          "second": [
+            16,
+            0
+          ],
+          "second_allowed": [
+            0,
+            1
+          ]
+        },
+        "status": "unsatisfiable",
+        "work": {
+          "coefficient_entries": 144,
+          "edge_domain_tests": 6
+        }
+      },
+      "name": "two_bit_multiplier_output_six",
+      "network": {
+        "edges": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              16,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              16,
+              1
+            ]
+          ],
+          [
+            [
+              8,
+              0
+            ],
+            [
+              16,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              17,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              17,
+              1
+            ]
+          ],
+          [
+            [
+              10,
+              0
+            ],
+            [
+              17,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              12,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              18,
+              0
+            ]
+          ],
+          [
+            [
+              3,
+              1
+            ],
+            [
+              18,
+              1
+            ]
+          ],
+          [
+            [
+              11,
+              0
+            ],
+            [
+              18,
+              2
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              19,
+              0
+            ]
+          ],
+          [
+            [
+              4,
+              0
+            ],
+            [
+              19,
+              1
+            ]
+          ],
+          [
+            [
+              5,
+              0
+            ],
+            [
+              19,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              20,
+              0
+            ]
+          ],
+          [
+            [
+              3,
+              0
+            ],
+            [
+              20,
+              1
+            ]
+          ],
+          [
+            [
+              9,
+              0
+            ],
+            [
+              20,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              2
+            ],
+            [
+              21,
+              0
+            ]
+          ],
+          [
+            [
+              4,
+              1
+            ],
+            [
+              21,
+              1
+            ]
+          ],
+          [
+            [
+              5,
+              1
+            ],
+            [
+              21,
+              2
+            ]
+          ],
+          [
+            [
+              3,
+              2
+            ],
+            [
+              22,
+              0
+            ]
+          ],
+          [
+            [
+              6,
+              0
+            ],
+            [
+              22,
+              1
+            ]
+          ],
+          [
+            [
+              7,
+              0
+            ],
+            [
+              22,
+              2
+            ]
+          ],
+          [
+            [
+              4,
+              2
+            ],
+            [
+              13,
+              0
+            ]
+          ],
+          [
+            [
+              5,
+              2
+            ],
+            [
+              23,
+              0
+            ]
+          ],
+          [
+            [
+              6,
+              1
+            ],
+            [
+              23,
+              1
+            ]
+          ],
+          [
+            [
+              7,
+              1
+            ],
+            [
+              23,
+              2
+            ]
+          ],
+          [
+            [
+              6,
+              2
+            ],
+            [
+              14,
+              0
+            ]
+          ],
+          [
+            [
+              7,
+              2
+            ],
+            [
+              15,
+              0
+            ]
+          ]
+        ],
+        "nodes": [
+          {
+            "name": "p00",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "p01",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "p10",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "p11",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "s1",
+            "tensor": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "c1",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "s2",
+            "tensor": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "c2",
+            "tensor": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "input_a0",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "input_a1",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "input_b0",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "input_b1",
+            "tensor": [
+              1,
+              1
+            ]
+          },
+          {
+            "name": "output_p00",
+            "tensor": [
+              1,
+              0
+            ]
+          },
+          {
+            "name": "output_s1",
+            "tensor": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "output_s2",
+            "tensor": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "output_c2",
+            "tensor": [
+              1,
+              0
+            ]
+          },
+          {
+            "name": "copy_a0",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "copy_b0",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "copy_b1",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "copy_p01",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "copy_a1",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "copy_p10",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "copy_p11",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "copy_c1",
+            "tensor": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "result": {
+        "first_contradiction": {
+          "edge_domains": {
+            "0": [
+              2,
+              3
+            ],
+            "1": [
+              2,
+              3
+            ],
+            "2": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "name": "copy_a0",
+          "node": 16
+        },
+        "plan": {
+          "edges": 28,
+          "local_tuple_bound": 3504,
+          "max_arity": 3,
+          "nodes": 24,
+          "search_node_cap": 1000
+        },
+        "status": "unsatisfiable",
+        "work": {
+          "arc_row_tests": 120,
+          "local_tuple_coverage": 3504,
+          "search_nodes": 1
+        }
+      }
+    }
+  ],
+  "resource_records": [
+    {
+      "limits": {
+        "max_nodes": 0
+      },
+      "result": {
+        "plan": {
+          "edges": 5,
+          "local_tuple_bound": 456,
+          "max_arity": 3,
+          "nodes": 6,
+          "search_node_cap": 1000
+        },
+        "reason": "nodes",
+        "status": "resource_limit",
+        "work": {
+          "arc_row_tests": 0,
+          "local_tuple_coverage": 0,
+          "search_nodes": 0
+        }
+      }
+    },
+    {
+      "limits": {
+        "max_edges": 0
+      },
+      "result": {
+        "plan": {
+          "edges": 5,
+          "local_tuple_bound": 456,
+          "max_arity": 3,
+          "nodes": 6,
+          "search_node_cap": 1000
+        },
+        "reason": "edges",
+        "status": "resource_limit",
+        "work": {
+          "arc_row_tests": 0,
+          "local_tuple_coverage": 0,
+          "search_nodes": 0
+        }
+      }
+    },
+    {
+      "limits": {
+        "max_arity": 2
+      },
+      "result": {
+        "plan": {
+          "edges": 5,
+          "local_tuple_bound": 456,
+          "max_arity": 3,
+          "nodes": 6,
+          "search_node_cap": 1000
+        },
+        "reason": "arity",
+        "status": "resource_limit",
+        "work": {
+          "arc_row_tests": 0,
+          "local_tuple_coverage": 0,
+          "search_nodes": 0
+        }
+      }
+    },
+    {
+      "limits": {
+        "max_local_tuples": 0
+      },
+      "result": {
+        "plan": {
+          "edges": 5,
+          "local_tuple_bound": 456,
+          "max_arity": 3,
+          "nodes": 6,
+          "search_node_cap": 1000
+        },
+        "reason": "local_tuples",
+        "status": "resource_limit",
+        "work": {
+          "arc_row_tests": 0,
+          "local_tuple_coverage": 0,
+          "search_nodes": 0
+        }
+      }
+    },
+    {
+      "limits": {
+        "max_search_nodes": 0
+      },
+      "result": {
+        "plan": {
+          "edges": 5,
+          "local_tuple_bound": 456,
+          "max_arity": 3,
+          "nodes": 6,
+          "search_node_cap": 0
+        },
+        "reason": "search_nodes",
+        "status": "resource_limit",
+        "work": {
+          "arc_row_tests": 0,
+          "local_tuple_coverage": 456,
+          "search_nodes": 0
+        }
+      }
+    }
+  ],
+  "schema": "affine-gauge-search-v1",
+  "scope": {
+    "csp_is_capped_not_a_polynomial_algorithm": true,
+    "fixed_tensorization_only": true,
+    "library_compiler_is_linear_in_nodes_plus_edges": true,
+    "local_arity_cap": 4,
+    "no_fusion_or_elimination_search": true
+  },
+  "source_sha256": "5129e10e4276d772e8f7fc83769589aba57ae77e00c16e28831e28b24a7c9dc0",
+  "summary": {
+    "affine_cut_rank_checks": 921,
+    "affine_four_leg_sets": 307,
+    "caps": 7,
+    "compatible_two_gate_links": 40,
+    "library_supported_networks": 7,
+    "literal_multiplier_inputs": 16,
+    "local_gauge_tuples": 1998,
+    "negative_networks": 6,
+    "networks": 9,
+    "positive_networks": 3,
+    "two_gate_links": 81
+  },
+  "two_gate_links": [
+    {
+      "left": "copy",
+      "left_leg": 0,
+      "right": "copy",
+      "right_leg": 0,
+      "status": "satisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 0,
+      "right": "copy",
+      "right_leg": 1,
+      "status": "satisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 0,
+      "right": "copy",
+      "right_leg": 2,
+      "status": "satisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 1,
+      "right": "copy",
+      "right_leg": 0,
+      "status": "satisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 1,
+      "right": "copy",
+      "right_leg": 1,
+      "status": "satisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 1,
+      "right": "copy",
+      "right_leg": 2,
+      "status": "satisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 2,
+      "right": "copy",
+      "right_leg": 0,
+      "status": "satisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 2,
+      "right": "copy",
+      "right_leg": 1,
+      "status": "satisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 2,
+      "right": "copy",
+      "right_leg": 2,
+      "status": "satisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 0,
+      "right": "xor_gate",
+      "right_leg": 0,
+      "status": "satisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 0,
+      "right": "xor_gate",
+      "right_leg": 1,
+      "status": "satisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 0,
+      "right": "xor_gate",
+      "right_leg": 2,
+      "status": "satisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 1,
+      "right": "xor_gate",
+      "right_leg": 0,
+      "status": "satisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 1,
+      "right": "xor_gate",
+      "right_leg": 1,
+      "status": "satisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 1,
+      "right": "xor_gate",
+      "right_leg": 2,
+      "status": "satisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 2,
+      "right": "xor_gate",
+      "right_leg": 0,
+      "status": "satisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 2,
+      "right": "xor_gate",
+      "right_leg": 1,
+      "status": "satisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 2,
+      "right": "xor_gate",
+      "right_leg": 2,
+      "status": "satisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 0,
+      "right": "and_gate",
+      "right_leg": 0,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 0,
+      "right": "and_gate",
+      "right_leg": 1,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 0,
+      "right": "and_gate",
+      "right_leg": 2,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 1,
+      "right": "and_gate",
+      "right_leg": 0,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 1,
+      "right": "and_gate",
+      "right_leg": 1,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 1,
+      "right": "and_gate",
+      "right_leg": 2,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 2,
+      "right": "and_gate",
+      "right_leg": 0,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 2,
+      "right": "and_gate",
+      "right_leg": 1,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "copy",
+      "left_leg": 2,
+      "right": "and_gate",
+      "right_leg": 2,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 0,
+      "right": "copy",
+      "right_leg": 0,
+      "status": "satisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 0,
+      "right": "copy",
+      "right_leg": 1,
+      "status": "satisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 0,
+      "right": "copy",
+      "right_leg": 2,
+      "status": "satisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 1,
+      "right": "copy",
+      "right_leg": 0,
+      "status": "satisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 1,
+      "right": "copy",
+      "right_leg": 1,
+      "status": "satisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 1,
+      "right": "copy",
+      "right_leg": 2,
+      "status": "satisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 2,
+      "right": "copy",
+      "right_leg": 0,
+      "status": "satisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 2,
+      "right": "copy",
+      "right_leg": 1,
+      "status": "satisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 2,
+      "right": "copy",
+      "right_leg": 2,
+      "status": "satisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 0,
+      "right": "xor_gate",
+      "right_leg": 0,
+      "status": "satisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 0,
+      "right": "xor_gate",
+      "right_leg": 1,
+      "status": "satisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 0,
+      "right": "xor_gate",
+      "right_leg": 2,
+      "status": "satisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 1,
+      "right": "xor_gate",
+      "right_leg": 0,
+      "status": "satisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 1,
+      "right": "xor_gate",
+      "right_leg": 1,
+      "status": "satisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 1,
+      "right": "xor_gate",
+      "right_leg": 2,
+      "status": "satisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 2,
+      "right": "xor_gate",
+      "right_leg": 0,
+      "status": "satisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 2,
+      "right": "xor_gate",
+      "right_leg": 1,
+      "status": "satisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 2,
+      "right": "xor_gate",
+      "right_leg": 2,
+      "status": "satisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 0,
+      "right": "and_gate",
+      "right_leg": 0,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 0,
+      "right": "and_gate",
+      "right_leg": 1,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 0,
+      "right": "and_gate",
+      "right_leg": 2,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 1,
+      "right": "and_gate",
+      "right_leg": 0,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 1,
+      "right": "and_gate",
+      "right_leg": 1,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 1,
+      "right": "and_gate",
+      "right_leg": 2,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 2,
+      "right": "and_gate",
+      "right_leg": 0,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 2,
+      "right": "and_gate",
+      "right_leg": 1,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "xor_gate",
+      "left_leg": 2,
+      "right": "and_gate",
+      "right_leg": 2,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 0,
+      "right": "copy",
+      "right_leg": 0,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 0,
+      "right": "copy",
+      "right_leg": 1,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 0,
+      "right": "copy",
+      "right_leg": 2,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 1,
+      "right": "copy",
+      "right_leg": 0,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 1,
+      "right": "copy",
+      "right_leg": 1,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 1,
+      "right": "copy",
+      "right_leg": 2,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 2,
+      "right": "copy",
+      "right_leg": 0,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 2,
+      "right": "copy",
+      "right_leg": 1,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 2,
+      "right": "copy",
+      "right_leg": 2,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 0,
+      "right": "xor_gate",
+      "right_leg": 0,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 0,
+      "right": "xor_gate",
+      "right_leg": 1,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 0,
+      "right": "xor_gate",
+      "right_leg": 2,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 1,
+      "right": "xor_gate",
+      "right_leg": 0,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 1,
+      "right": "xor_gate",
+      "right_leg": 1,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 1,
+      "right": "xor_gate",
+      "right_leg": 2,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 2,
+      "right": "xor_gate",
+      "right_leg": 0,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 2,
+      "right": "xor_gate",
+      "right_leg": 1,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 2,
+      "right": "xor_gate",
+      "right_leg": 2,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 0,
+      "right": "and_gate",
+      "right_leg": 0,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 0,
+      "right": "and_gate",
+      "right_leg": 1,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 0,
+      "right": "and_gate",
+      "right_leg": 2,
+      "status": "satisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 1,
+      "right": "and_gate",
+      "right_leg": 0,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 1,
+      "right": "and_gate",
+      "right_leg": 1,
+      "status": "unsatisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 1,
+      "right": "and_gate",
+      "right_leg": 2,
+      "status": "satisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 2,
+      "right": "and_gate",
+      "right_leg": 0,
+      "status": "satisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 2,
+      "right": "and_gate",
+      "right_leg": 1,
+      "status": "satisfiable"
+    },
+    {
+      "left": "and_gate",
+      "left_leg": 2,
+      "right": "and_gate",
+      "right_leg": 2,
+      "status": "unsatisfiable"
+    }
+  ]
+}

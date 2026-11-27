@@ -1,6 +1,6 @@
 # What remains to prove polynomial expected work
 
-For the relation-based route, the decisive unresolved statement is an acquisition theorem, not a certificate-size or verification theorem. The repository now proves how sufficiently frequent positive relations for fresh uniform units would yield expected-polynomial factoring. It does not yet construct a source with that frequency on every promised semiprime. A separate counting route now has a specific precision-preserving contraction target, described below.
+For the relation-based route, the decisive unresolved statement is an acquisition theorem, not a certificate-size or verification theorem. The repository now proves how sufficiently frequent positive relations for fresh uniform units would yield expected-polynomial factoring. It does not yet construct a source with that frequency on every promised semiprime. The separate counting route now has an exact polynomial evaluator for supplied affine-parity networks modulo four; constructing a suitable representation of the multiplication-prefix count remains open.
 
 This note reviews that implication, the exact contributions of the current algebraic constructions, and the next arithmetic statements worth trying to prove. It concerns distinct odd semiprimes $N=pq$, with $n=\operatorname{bitlength}N$. Even and square semiprimes admit separate elementary preludes. No claim about arbitrary-composite recognition follows merely from this promised search problem.
 
@@ -413,6 +413,85 @@ operation is recovery with those properties; a sparse input solution set
 alone does not establish it. This is a second primary construction target,
 alongside the source and control targets in Section 7.
 
+### An evaluator has now been acquired for an explicit class
+
+The [changed recovery](precision-preserving-recovery.md) has a constructive
+specialization. Given local tables $T_v=A_v+2B_v$ over $\mathbb Z/4\mathbb Z$,
+where each $A_v$ is the zero-one indicator of an affine Boolean constraint,
+the contraction is exactly its affine base count plus twice the sum of
+single-insertion parities. All terms containing two even corrections vanish.
+The [implementation](../code/affine_mod4_contraction.py) recognizes the
+supplied affine supports and uses rollback Gaussian elimination to share
+the systems with one vertex removed. A pinned insertion contributes odd
+parity exactly when its affine system has a unique solution. All declared
+variables remain counted when removing a constraint makes them free.
+
+For polynomial total local-table size this is polynomial work in the
+explicit input description. Constant or logarithmic arity is sufficient;
+an exponentially large table is not implicitly acquired. Resource exits
+remain inconclusive. The saved large controls evaluate connected networks
+with independently known counts, not multiplication-prefix instances.
+[SquareZeroContraction](../formalization/Wimmelbilder/SquareZeroContraction.lean)
+checks the finite expansion, and
+[AffineFiberParity](../formalization/Wimmelbilder/AffineFiberParity.lean)
+checks the affine-fiber/kernel bijection and the uniqueness/parity
+criterion. Neither module formalizes Gaussian bit cost or supplies a
+rewriting of multiplication.
+
+The representation question has consequently become sharper. The
+[local gauge compiler](affine-gauge-compiler.md) completely handles its
+stated COPY/XOR/AND library, but the unmodified standard multiplication
+network fails the necessary edge compatibility. A particular AND–COPY
+fusion also has an invariant rank-three cut, excluding affine support
+under invertible leg gauges. These are exact exclusions for those layouts;
+larger fusion, elimination, auxiliary variables and other tractable classes
+remain outside them. A globally affine final solution set does not itself
+provide its defining equations.
+
+### What reciprocal elimination acquires, and what it leaves
+
+The [arithmetic frontier](arithmetic-parity-frontier.md) eliminates one
+odd factor exactly. In a length class with $m=\alpha+\beta\le n+1$, the
+proper-factor contribution is an interval count of
+$Q_N(d)=Nd^{-1}\bmod2^m$. Both the product and $N$ are less than $2^m$
+once the candidate partner lies in its prescribed length interval, so
+there is no omitted final overflow constraint.
+
+For odd $a$ and $d=a+\sum_{j\in J}2^j x_j$ with $j\ge1$, the
+multilinear arithmetic coefficients obey, for nonempty $S$,
+
+\[
+\left(a+\sum_{j\in S}2^j\right)c_S
+ =-\sum_{j\in S}2^j c_{S\setminus\{j\}},\qquad
+c_\varnothing=Na^{-1}\pmod{2^m}.
+\]
+
+The diagonal coefficient is odd. The possibly nonzero subsets satisfy
+$\sum_{j\in S}j<m$, a downward-closed family with at most $e^{2\sqrt m}$
+members. Recursive subset generation and the recurrence therefore acquire
+the whole table with polynomial work per member, or
+$\operatorname{poly}(n)e^{2\sqrt{n+1}}$ bit work. The stronger valuation
+bound in the note can remove further entries. This is an actual public
+coefficient algorithm, not an assumed sparse coefficient oracle.
+
+It still does not evaluate the carry-sensitive interval indicator.
+Divisibility of an arithmetic coefficient by four does not erase its
+effect on that indicator's count modulo four. The note gives polynomial
+floor-sum evaluation on a supplied sufficiently pinned chart, but the
+number of those charts may be exponential. Its other concrete target is
+a constant-degree Macaulay consequence procedure: acquire enough linear
+consequences to leave at most two candidate assignments, then check them
+against every original gate. Fixed-degree work is polynomial; completeness
+on every promised arithmetic prefix is the unproved part. The at-most-two
+true solutions do not imply that bounded degree suffices.
+
+For any randomized rewriting or consequence search, failed attempts and
+verification remain charged. The intended goal is a polynomial mean-work
+to success-probability ratio on each fixed input, not a worst-case time
+bound on every seed. The existing truncation theorem permits rare costly
+runs under its stated mean-cost and success guarantees; it does not supply
+those guarantees for a new representation finder.
+
 The [adaptive prime-sum search](weighted-sum-search.md) meanwhile supplies
 a fully constructive gap-dependent branch. With a known fifth-root
 fallback its expected bound is
@@ -426,6 +505,20 @@ must handle both square-root centering errors and all candidate witnesses.
 
 ## 9. Present conclusion
 
-There is a rigorous conditional route to expected polynomial bit work, and several exact ways to compile or exploit acquired structure. No reviewed source yet proves the uniform inverse-polynomial acquisition or separation premise. The forest and graph improvements identify useful algebraic sharing. Exact character-kernel construction now has a linear compiler, and projective actions admit an exact public uniform sampler. An exact norm-one sampler and fixed-filter character law now separate publicly available asymmetry from actual local concentration. These supplied constructions do not yet establish the required acquisition rate.
+The [shared-modulus construction](tensorcsp-residue-review.md) provides
+another exact representation target. Each small-modulus digit tracker is
+cheap to build, and all trackers must use the same factor digits. CRT and
+an explicit product-range bound then make their conjunction exact; these
+identities are checked in
+[ModularConjunction](../formalization/Wimmelbilder/ModularConjunction.lean).
+The outstanding construction is a joint representation closed under digit
+and interval restrictions with polynomial expected contraction cost.
+Separate modular counts do not supply the joint count. The unit-product
+relation is a succinct inverse permutation but has full permutation rank,
+so ordinary low-rank compression across the complete factor cut cannot
+be presumed. This does not exclude a symbolic or differently ordered
+representation.
 
-The next successful theoretical step must provide a new quantitative arithmetic statement for an explicit public construction. Compact representation, reliable verification, a richer implicit catalog, removal of one invariant, or a finite favorable model cannot substitute for that statement.
+There is a rigorous conditional route to expected polynomial bit work, and several exact ways to compile or exploit acquired structure. No reviewed source yet proves the uniform inverse-polynomial acquisition or separation premise. The forest and graph improvements identify useful algebraic sharing. Exact character-kernel construction now has a linear compiler, and projective actions admit an exact public uniform sampler. An exact norm-one sampler and fixed-filter character law now separate publicly available asymmetry from actual local concentration. The counting route now also has an exact polynomial evaluator for the supplied affine-parity class and a public subexponential reciprocal-coefficient construction. It still lacks a polynomial acquisition or elimination theorem for the multiplication-prefix family.
+
+The next successful theoretical step must provide a quantitative arithmetic source theorem or an evaluable, count-preserving representation of the arithmetic family. Compact representation, reliable verification, a richer implicit catalog, removal of one invariant, or a finite favorable model cannot substitute for that statement.

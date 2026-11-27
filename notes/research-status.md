@@ -32,6 +32,35 @@ would have polynomial cost. Existing contraction recovery raises precision
 and does not provide the required identity or closure invariant. This
 is an explicit open construction, independent of the source-rate route.
 
+A concrete tractable contraction class is now implemented in
+[`affine_mod4_contraction.py`](../code/affine_mod4_contraction.py).
+For explicitly supplied local tables whose odd supports are affine Boolean
+sets, write each table as $A_v+2B_v$. Its exact contraction modulo four is
+the affine base count plus twice the single-insertion parities. Shared
+rollback Gaussian elimination evaluates these terms in polynomial work
+when the local tables have polynomial total size. The
+[square-zero identity](../formalization/Wimmelbilder/SquareZeroContraction.lean)
+and [affine-fiber parity criterion](../formalization/Wimmelbilder/AffineFiberParity.lean)
+are checked in Lean; Gaussian implementation and cost bounds are separate
+algorithmic arguments. Saved large controls are known-value contractions,
+not factor-counting experiments.
+
+The missing step is a public polynomial-size, count-preserving representation
+of the multiplication-prefix instances in that class. The
+[gauge compiler](affine-gauge-compiler.md) solves compatibility for a fixed
+local gate library and proves that the unmodified schoolbook multiplier,
+and one specified fusion, fail that particular gauge test. This does not
+exclude a different representation or elimination scheme.
+
+The [arithmetic frontier](arithmetic-parity-frontier.md) makes one elimination
+explicit: a factor's odd reciprocal determines its partner modulo $2^m$,
+where $m\le n+1$. A shared recurrence constructs its multilinear arithmetic
+coefficients in $\operatorname{poly}(n)e^{2\sqrt{n+1}}$ work. The subsequent
+carry-sensitive interval count is still unresolved; sparse arithmetic
+coefficients do not make those Boolean tests affine. A stated fixed-degree
+linear-consequence procedure would suffice if its completeness were proved,
+but that completeness is an open target.
+
 ## Checked chain of implications
 
 Write `n` for an input bit bound. Let `a > 0` be an annihilating order bound for an element `x`, let `E` be an existing exponent, and let `S > 0` be a compiled source.
@@ -58,8 +87,14 @@ The coefficient-feedback experiment completed sixteen trajectories of three read
 - Alternatively, prove that an inverse-polynomial fraction of initial joint states admit separating control words with inverse-polynomial `B^(-d)`. Together with the checked control theorem, this would give an explicit success bound.
 - For sample-dependent sources and feedback, count the actual joint law. A uniform-source estimate cannot be reused after conditioning on a relation extracted from that same source.
 - Separate space savings from arithmetic savings. Shared tables and streamed exponents help only to the extent that the costs of construction, lookup, readout, and coverage are all bounded.
+- Construct a polynomial-size representation of the proper-factor prefix count in an evaluable precision-two class, or prove the explicit arithmetic elimination/completeness target above. The small number of final solutions does not supply that representation.
 
-No finite collection of failed seeds rules out a probabilistic algorithm. Conversely, restarting only yields polynomial expected time after an adequate per-attempt success probability and per-attempt cost have been established.
+No finite collection of failed seeds rules out a probabilistic algorithm.
+For fresh independent trials on each fixed input, the relevant expected
+restart work is the ratio $\mu_N/s_N$ of mean bit cost to success probability;
+cost and success within a trial may be correlated, and rare expensive runs
+are allowed. Conditional bounds are needed when state persists between
+trials. See [expected weighted search](expected-weighted-search.md).
 
 ## Scope of this repository
 
