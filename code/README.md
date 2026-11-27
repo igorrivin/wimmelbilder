@@ -22,6 +22,7 @@ python code/relation_graph.py check
 python code/trace_power_selector.py check
 python code/image_collision_pool.py check
 python code/image_collision_forest.py check
+python code/subgroup_image_distribution.py check
 python code/fixtures/orders-completion-checks.py
 ```
 
@@ -32,6 +33,8 @@ The standard-library [trace selector](trace_power_selector.py) implements a samp
 The standard-library [image collision pool](image_collision_pool.py) chooses one pair using only a complete table of power images. Its [saved checks](results/image-collision-pool-checks.json) verify exact unit and raw-sampling laws, all conditional kernel fibers in the declared small models, fixed seeds, and resource exits. A polynomial image-size bound remains a premise of the [expected-time conclusion](../notes/image-collision-pool.md).
 
 The separate [image collision forest](image_collision_forest.py) fixes every shared-anchor ratio from the images before executing readouts. Its [saved checks](results/image-collision-forest-checks.json) verify the joint kernel law, nonnegative occupancy recurrence, exact raw law, and expected readout count. The [proof](../notes/image-collision-forest.md) charges the full pool and retains the same image-size premise.
+
+The standard-library [subgroup image checks](subgroup_image_distribution.py) enumerate bounded finite linear spaces and literal modular subgroups. Their [saved results](results/subgroup-image-distribution-checks.json) verify the full subspace law, character-conditioned laws, relative power classes and guards. No factorization probability is inferred from those diagnostic enumerations.
 
 ## Actual 2048- and 4096-bit runs
 

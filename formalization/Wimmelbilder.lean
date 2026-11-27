@@ -22,3 +22,4 @@ import Wimmelbilder.CollisionStar
 import Wimmelbilder.GraphCovers
 import Wimmelbilder.MonomialCertificate
 import Wimmelbilder.CompactSubgroups
+import Wimmelbilder.SubgroupPowerImage

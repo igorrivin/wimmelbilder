@@ -35,6 +35,7 @@ MODULES = (
     'GraphCovers',
     'MonomialCertificate',
     'CompactSubgroups',
+    'SubgroupPowerImage',
 )
 
 

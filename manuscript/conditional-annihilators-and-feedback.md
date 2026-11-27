@@ -499,3 +499,68 @@ $$
 Pulling these subgroups back under the free group on $2k$ generators preserves the compact action and index, although the full free rank is $1+2^k(2k-1)$. Thus an exponentially large subgroup family and exponential cover degree are both compatible with a polynomial-size sampling description. This is a concrete candidate family in the finite-quotient approach to subgroup growth; it does not rely on an asymptotic counting estimate.
 
 The remaining arithmetic assertion is a success bound for a specified construction using these samples. A representation of the finite elementary-abelian group itself has only elements of order dividing two in its image. A free-group representation can contain an arbitrary source, but a zero syndrome then asserts membership rather than arithmetic annihilation. A valid construction must bridge that distinction by producing verified linked relations, a suitable representation, or a direct factor with inverse-polynomial probability. The [critical-path review](../notes/critical-path.md) keeps this quantitative target separate from the established sampling and certificate theorems.
+
+## 16. Arithmetic images of the compact subgroup family
+
+### Proposition 14: power containment — algebra Lean-checked
+
+For commuting units $a_i,b_j$, let $K=\langle a_i,b_j\rangle$ and map
+$\mathbb Z^{2k}$ onto $K$ by these generators. For a prime $\ell$ and
+$A\in\operatorname{Mat}_k(\mathbb F_\ell)$, lift the graph to
+
+$$
+L_A=\{(x,y):y-Ax\in\ell\mathbb Z^k\}.
+$$
+
+Its arithmetic image is
+
+$$
+S_A=\left\langle c_i=a_i\prod_j b_j^{A_{ji}},\ b_j^\ell\right\rangle,
+\qquad K^\ell\subseteq S_A\subseteq K.
+$$
+
+Indeed $a_i^\ell=c_i^\ell\prod_j(b_j^\ell)^{-A_{ji}}\in S_A$;
+commutativity then supplies the power of every element of $K$.
+`SubgroupPowerImage` checks this generator argument for signed integer
+exponents, as well as power containment under arbitrary surjective group
+homomorphisms.
+
+Let $V=K/K^\ell$, and let $U,W$ record the classes of the two generator
+lists. With $\pi:K\to V$, the exact image description is
+
+$$
+S_A=\pi^{-1}\!\left(\operatorname{im}(U+WA)\right).
+$$
+
+For a semiprime unit group, $|K/K^\ell|=|K[\ell]|\le\ell^2$, so
+$\dim_{\mathbb F_\ell}V\le2$. In particular, the binary family has at most
+five possible arithmetic images under this fixed representation. The
+relative quotient $K/K^2$ need not embed in the ambient square-class
+quotient; the torsion count proves the bound without assuming that embedding.
+Every binary image retains the entire odd-order part of $K$.
+
+The image law can be counted exactly. Fix $U,W$ before a fresh uniform
+matrix $A$, write $H=\operatorname{im}W$, $w=\dim H$, $d=\dim V$,
+$m=d-w$, and $n_0=k-m$. A subspace $T$ has positive probability only if
+$T+H=V$. For $t=\dim(T\cap H)\le n_0$,
+
+$$
+\Pr(\operatorname{im}(U+WA)=T)
+=\frac{\prod_{i=0}^{t-1}(\ell^{n_0}-\ell^i)}
+       {\ell^{wn_0+m(w-t)}}.
+$$
+
+To prove the formula, choose a complement of $H$ and column coordinates
+in which projection of $U$ is $[I_m\ 0]$. The remaining $n_0$ columns are
+uniform in $H$; their full-rank count on $T\cap H$ gives the numerator.
+Each of the first $m$ columns must lie in a specified coset of $T\cap H$,
+giving the remaining denominator. This is an ordinary counting proof;
+the [distribution note](../notes/subgroup-image-distribution.md) includes
+all degenerate cases.
+
+For example, when $d=w=2$ and $\ell=2$, the zero subspace has mass
+$4^{-k}$, each of the three lines has mass $(2^k-1)/4^k$, and the full
+plane has mass $1-3\cdot2^{-k}+2\cdot4^{-k}$. These are probabilities of
+subgroup images, not probabilities of uniformly sampled elements inside
+them. The theorem does not constrain parameter choices depending on an
+arithmetic character; that conditional law must be computed separately.

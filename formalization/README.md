@@ -94,6 +94,10 @@ The [graph extractor](../notes/relation-graphs.md) uses a spanning tree and an e
 
 [CompactSubgroups](Wimmelbilder/CompactSubgroups.lean) proves that the graph of a linear map is the kernel of the syndrome `(x,y) ↦ y-Ax`, that the syndrome is surjective, and that distinct maps have distinct graphs. It also checks triangular coordinates and explicit graph/fiber equivalences. These support the ordinary finite binary counts and compact sampler in the cover note; no arithmetic acquisition probability is asserted.
 
+## Arithmetic subgroup images
+
+[SubgroupPowerImage](Wimmelbilder/SubgroupPowerImage.lean) proves that power containment passes through a surjective group homomorphism, and relates it to the exponent of an actual normal quotient. In a commutative group it checks the compiled-monomial containment `K^ell ≤ S ≤ K` through explicit generator membership. The semiprime quotient dimension, number of possible subgroup images, and exact uniform/conditioned matrix laws in [the distribution note](../notes/subgroup-image-distribution.md) are ordinary mathematical proofs.
+
 ## Optional numerical observations
 
 [observations/LargeStreamChecks.lean](observations/LargeStreamChecks.lean) retains two endpoint fixtures from the R114 2048- and 4096-bit experiments. It checks them by executing `fastResidueStream`. It is a separate executable, is not imported by `Wimmelbilder`, and contains no theorem certifying the literal expected endpoints.
