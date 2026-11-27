@@ -185,6 +185,45 @@ is inferred. Proving that rate, or another useful projected-rank law on
 an actual publicly selected factor-containing class, remains the direct
 search target; it does not require solving every pinned parity query.
 
+The new [sparse structural theorem](sparse-acquisition-path.md) reduces the
+unknown two-point hull to $r-1$ independent signed singleton/pair equations.
+[SparseAffineSplit](../formalization/Wimmelbilder/SparseAffineSplit.lean)
+checks their exact solution set, independence and sharp finite sampling
+law. A polynomial catalog of $\binom{r+1}{2}$ forms preserves the one-third
+geometric lower bound. The dynamic sparse wrapper is now implemented;
+its 48 attempts cost 151 closure calls because repeated baselines are
+charged. It produces one rank gain on the declared six-trial grid, with
+no additional bounded divisor completion. The large controls test only
+the sampler.
+
+Complete catalog tests on two fixed rank-five covers for $N=10403$ find
+10 geometrically favorable forms among 15, but zero effective refutations
+or projected gains. This is an exact finite zero rate for those unchanged
+states and that refuter, not a general obstruction. The
+[full internal iteration](iterated-case-pool.md) changes the state more
+substantively: on $N=2491$, its sparse pool reduces full dimension
+$38\to29\to26\to1$ and projected rank $4\to4\to4\to1$, then checks the
+two original assignments giving 47 and 53. The fixed-three comparison
+stalls at full dimension 29 and projected rank four.
+
+The whole-pool preflight on the two $N=10403$ direct presentations is
+separately retained. [Batching](batched-case-pool.md) at most eight
+selectors per call, with the same residual base and unchanged caps,
+allows the actual inference to run. It reduces internal dimensions to
+35 and 43, but both first-factor ranks remain five and both procedures
+stop at no common affine gain. Repeated bases and the union are charged;
+this is not an unexecuted pool being treated as a failure of its mathematics.
+
+A sufficient remaining target is at least one useful catalog member at
+every reached chart, with conditional probability $\sigma$ of installing
+a new global affine equation and conditional mean trial cost $M$.
+Uniform selection then gives a bound
+$V_0\binom{\alpha+1}{2}M/\sigma$ plus preparation and checking, allowing
+internal progress before projected rank drops. This uniform acquisition
+premise remains unproved. Fixed-base pin-template caching is the next
+concrete sharing implementation; it can reduce repeated elimination work
+but does not by itself establish useful-member existence or probability.
+
 A separate [carry-column compiler](carry-column-system.md) now streams
 an exact quadratic representation with $O(n\log n)$ Boolean variables
 and $O(n^2)$ terms. Actual 2048- and 4096-bit streams contain 1,090,516

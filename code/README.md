@@ -309,3 +309,52 @@ The [case note](../notes/affine-case-closure.md),
 [probability note](../notes/random-affine-refutation.md), and
 [shared-matrix derivations](../notes/case-split-derivations.md) separate
 proved inference and sampling laws from the unproved useful-refutation rate.
+
+## Sparse selectors and retained internal affine relations
+
+[sparse_case_closure.py](sparse_case_closure.py) recomputes independent
+observed coordinates after each update and samples uniformly from their
+singleton/pair-XOR catalogue. Its [saved checks](results/sparse-case-checks.json)
+include exact finite sampling laws, all declared closure trials, atomic
+resource exits, and 2048/4096-coordinate sampler controls. Those large
+controls sample forms; they do not solve multiplication equations.
+
+[sparse_case_catalog.py](sparse_case_catalog.py) evaluates every form on two
+fixed covers, with each trial starting from the same publicly acquired
+state. Its [records](results/sparse-case-catalog-checks.json) distinguish
+geometrically empty halves from those actually refuted. The separate
+[full-hull comparison](full_affine_case_probe.py) retains internal equations
+as well as observed ones; its [records](results/full-affine-case-checks.json)
+preserve sound partial charts when the declared operation cap is reached.
+
+[iterated_case_pool.py](iterated_case_pool.py) pools common full-variable
+rows, lifts them through an anchored affine chart, and refreshes the
+immutable original equations. The [declared comparison](results/iterated-case-pool-checks.json)
+contains both the fixed-three and sparse-catalogue paths. The same
+per-call limits stop the [direct-input probe](iterated_case_direct_probe.py)
+at a matrix-merge preflight; its [resource records](results/iterated-case-direct-checks.json)
+are retained separately.
+
+[batched_case_pool.py](batched_case_pool.py) groups the full catalogue into
+batches of at most eight forms on the same residual system, then merges
+all acquired rows before one refresh. Its
+[checks](results/batched-case-pool-checks.json) compare batched and whole
+row spaces and charge every repeated base, union and refresh. The
+declared arithmetic runs complete their matrix calls under the existing
+caps and eventually stall. No general progress theorem follows from
+these bounded successes or stalls.
+
+```sh
+python3 code/sparse_case_closure.py --output code/results/sparse-case-replay.local.json
+python3 code/sparse_case_catalog.py --output code/results/sparse-case-catalog-replay.local.json
+python3 code/full_affine_case_probe.py --output code/results/full-affine-case-replay.local.json
+python3 code/iterated_case_pool.py --output code/results/iterated-case-pool-replay.local.json
+python3 code/iterated_case_direct_probe.py --output code/results/iterated-case-direct-replay.local.json
+python3 code/batched_case_pool.py --output code/results/batched-case-pool-replay.local.json
+```
+
+The [sparse law](../notes/sparse-case-closure.md),
+[acquisition target](../notes/sparse-acquisition-path.md),
+[iterated chart identities](../notes/iterated-case-pool.md), and
+[batching note](../notes/batched-case-pool.md) state the proofs and costs.
+All numerical outcomes remain in working notes and saved records.

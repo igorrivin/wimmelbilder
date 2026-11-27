@@ -23,7 +23,7 @@ literal carry-window keys can remain exponentially numerous.
 | Alternative route | Acquired result | Missing quantitative statement |
 |---|---|---|
 | Arithmetic DAG / semantic aggregation | Exact residue compiler and linear coefficient-cost reverse readout | Polynomial expected total acquisition and evaluation, or a polynomial useful-trial ratio |
-| Projected divisor candidates | Sound affine images, case-based constraints, exact checking of $2^r$ candidates | Useful low $r$, or effective empty-half refutation with a conditional cost/rate bound on a factor-containing class |
+| Projected divisor candidates | Sound affine images, sparse relation catalogs, retained internal equations and exact candidate checks | Useful low projected rank, or uniform completed-update progress at its conditional cost on a factor-containing class |
 | Verified positive relations | Selection-safe completion and independent halving readout | A public relation source with sufficient accepted mass at its actual cost |
 
 For fresh direct-factor trials the common sufficient target is
@@ -756,6 +756,80 @@ alone, with no refutation or factoring claim. These records do not prove
 uniform inverse-polynomial $\eta$. They identify exactly which arithmetic
 step must improve; the constant geometric probability is already known.
 
+### The two-point target has a sparse relation basis
+
+The checked [SparseAffineSplit](../formalization/Wimmelbilder/SparseAffineSplit.lean)
+strengthens the structural description. For two binary vectors $p\ne q$,
+choose a differing coordinate $h$. Fix $x_i=p_i$ where $p_i=q_i$; otherwise
+impose $x_i+x_h=p_i+p_h$ for $i\ne h$. These $r-1$ independent singleton
+or pair equations have exactly the two desired solutions. Unique extension
+for every choice of row right-hand sides and anchor value certifies their
+independence. The unknown anchor and signs are proof witnesses, not supplied
+factor information.
+
+Choose independent actual observed-coordinate restrictions of the current
+cover and add the zero functional. Uniform distinct label pairs give a
+catalog of $K_r=\binom{r+1}{2}$ nonconstant singleton/pair forms. If the
+hidden difference has weight $t$, the favorable count is
+$\binom t2+\binom{r+1-t}{2}$. Its sharp minimum fraction is
+$\lfloor r/2\rfloor/(2\lfloor r/2\rfloor+1)\ge1/3$, also Lean-checked.
+Dense affine directions are therefore unnecessary for this geometric
+bound. The [dynamic sparse sampler](sparse-case-closure.md) is now
+implemented, with chart refresh, rejection words, explicit masks, repeated
+baselines and atomic update costs charged. Its six controls complete 48
+attempts and 151 closure calls, with one projected gain and no additional
+16-candidate completion. Its eight 2048-/4096-bit draws are sampler-only
+controls, not arithmetic refutations.
+
+A more discriminating [complete catalog test](sparse-acquisition-path.md)
+examines every one of the 15 forms on each of two fixed rank-five covers
+for $N=10403$. Ten forms are geometrically favorable, but all 15 fixed
+trials stall without a refutation or projected gain. This is an exact zero
+rate for those fixed acquisition states and that unchanged refuter, not a
+few-seed estimate or a restriction on other inference rules. Merely
+resampling the same static procedure cannot change that result.
+
+### Retained internal equations can change later acquisition
+
+The [iterated full-variable pool](iterated-case-pool.md) makes a real
+state change: lift every acquired common affine row to original variables,
+retain it, and resubstitute the immutable quadratics in a refreshed chart.
+On the declared $N=2491$ control, the full sparse pool changes full dimensions
+$38\to29\to26\to1$ and first-factor ranks $4\to4\to4\to1$. The final two
+full candidates reconstruct and verify the factors 47 and 53. No larger
+enumeration threshold is used. The fixed-three policy instead stops at
+full dimension 29 and projected rank four. This demonstrates useful
+internal information whose effect on factors appears only later; it does
+not prove a general progress rate or outperform all small-input baselines.
+
+For the two direct $N=10403$ presentations, a whole-pool call first stopped
+at its existing merge preflight. The separately charged
+[batched implementation](batched-case-pool.md) keeps the residual
+system fixed across batches of at most eight selectors, unions their
+common rows, and refreshes only afterward. Repeated base constructions and
+the final union remain charged. Both controls now execute their pools:
+full dimensions change $48\to42\to35\to35$ and $48\to43\to43$, while
+projected rank remains five. They stop at no common affine gain, not at
+the earlier preflight cap. No larger resource allowance or useful-rank
+inference is substituted for that outcome.
+
+The polynomial catalog permits a sharper conditional target. At each
+reached nonsolved chart, suppose at least one catalog member yields a
+completed, installed, genuinely new global affine relation with probability
+at least $\sigma$. It need not immediately shrink the first-factor image.
+With conditional mean complete trial cost at most $M$, uniform catalog
+sampling gives sufficient expected work
+\[
+ V_0\binom{\alpha+1}{2}M/\sigma
+\]
+plus preparation and checking, since there are at most $V_0$ full-parameter
+rank decreases. A deterministic effective member can instead be found by
+a full fixed-state catalog sweep. The premise must hold after every
+reached history, with the actual caps and update rule. It is not established
+by the sparse representation theorem or the successful finite control.
+Only a useful factor-containing length class needs this direct-search
+premise, with public class-selection costs retained.
+
 ### Smaller exact column descriptions are available
 
 The [column compiler](carry-column-system.md) acquires a parsimonious
@@ -852,15 +926,22 @@ all of them.
    first-factor projection-rank law. The new specific target is a uniform
    conditional lower bound for committing an empty-half refutation under
    the public sampler and actual trial budget. The geometric favorable
-   probability alone is insufficient. A concrete next sampler can use only
-   one or two independent chart coordinates: choose a uniform unordered
-   pair from the zero functional and the $r$ coordinate projections, and
-   add them. If the hidden difference has weight $t$, its favorable
-   fraction is $1-t(r+1-t)/\binom{r+1}{2}\ge1/3$ for $r\ge2$.
-   Free observed coordinates of an affine chart give such projections,
-   so the actual pins can be individual factor bits or their pairwise XORs.
-   This unimplemented choice may change the refuter's cost or effective
-   rate; the same geometric bound alone establishes neither improvement.
+   probability alone is insufficient. Sparse sampling and repeated full
+   internal retention are now implemented. The weaker useful-member target
+   above allows internal affine progress before projected rank changes.
+   A concrete next sharing construction caches normal forms of all pin
+   templates at one fixed base row space. If $C$ is the column count, $P$
+   the pin-monomial count, $r_0$ the base rank and $r$ the coordinate rank,
+   precompute $\pi(m)$ and $\pi(\ell_i m)$. Each sparse branch row is then
+   $\pi(\ell_i m)+\pi(\ell_j m)+c\pi(m)$. The normal-form map is linear,
+   not multiplicative; products must be formed before reduction. This gives
+   base work plus $O(rP(r_0+1)C+r^2P^2C)$ coefficient-bit work and
+   $O((r+1)PC)$ cached bits, with row construction, affine pooling and
+   metadata charged. Reacquire the cache after any base/chart change.
+   This is the next implementation target, not a new refutation-rate
+   theorem. If only signed projected equations are retained, parity
+   union-find can separately simplify bookkeeping; it does not replace
+   general internal affine inference.
    Alternatively prove the expected-size criterion or the actual-class
    low-rank event above, charging public class
    selection and rechecking. Internal rank changes alone are insufficient.

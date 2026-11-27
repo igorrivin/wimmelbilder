@@ -58,6 +58,7 @@ MODULES = (
     'CarryWindows',
     'ReverseDifferentiation',
     'AffineCaseSplit',
+    'SparseAffineSplit',
 )
 
 

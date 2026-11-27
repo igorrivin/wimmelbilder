@@ -191,7 +191,14 @@ vector and the resulting one-third inequality in dimension at least two.
 The public ambient rejection sampler, closure implementation, and expected
 rank-reduction theorem conditional on an effective refuter are ordinary
 arguments, not a proved refutation-rate guarantee.
-The library now has 47 theorem-bearing modules
+[SparseAffineSplit](Wimmelbilder/SparseAffineSplit.lean) checks an exact
+singleton/pair equation description of two Boolean points, with a unique
+extension certificate for its independent rows. It proves that distinct
+coordinate labels give nonconstant sparse forms, counts favorable pairs,
+and checks both the one-third bound and its sharp finite minimum.
+These are structural and sampling statements; acquiring the unknown
+equations and proving empty cases remain separate algorithmic tasks.
+The library now has 48 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

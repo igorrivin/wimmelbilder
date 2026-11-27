@@ -31,6 +31,9 @@ restriction, including a bound specific to literal residual keys.
 Sections 34–36 strengthen affine inference by Boolean cases, give an exact
 random-direction law and a conditional expected rank-reduction theorem,
 and share an inherited-degree matrix basis across case tests.
+Sections 37–38 give sparse descriptions of the exact two-point hull,
+a polynomial catalogue of split directions, and repeated inference that
+retains internal relations while updating the affine chart.
 
 ## 2. Geometric differences and support saturation
 
@@ -2131,3 +2134,144 @@ after Boolean reduction. Thus one shared pair of case computations can
 acquire several new correlations. This proved family demonstrates the
 inference and sharing mechanism; it supplies no arithmetic completeness
 or useful-direction probability theorem for multiplication.
+
+## 37. Sparse descriptions and sparse random splits
+
+The exact affine hull in Section 34 needs only singleton and pair
+equations. Let $p\ne q\in\mathbb F_2^r$, choose an index $h$ with
+$p_h\ne q_h$, and put $I=\{i:p_i\ne q_i\}$. Impose
+$$
+ z_i=p_i\quad(i\notin I),\qquad
+ z_i+z_h=p_i+p_h\quad(i\in I\setminus\{h\}).
+$$
+There is one equation for each index other than $h$. Once $z_h$ is
+specified, every other coordinate is uniquely determined. The two
+possible anchor values give exactly $p$ and $q$. The equations are
+independent: arbitrary right-hand sides and an anchor value still have
+a unique extension. These exact two-point, affine-hull and unique-extension
+statements are **Lean-checked** in
+[SparseAffineSplit](../formalization/Wimmelbilder/SparseAffineSplit.lean).
+The unknown vectors and anchor are proof witnesses, not supplied
+information for the factor algorithm.
+
+Now let a public affine cover have dimension $r\ge2$. Choose $r$
+independent observed coordinate restrictions, for example its RREF free
+coordinates; together they identify the cover affinely with
+$\mathbb F_2^r$. Write $\ell_i$ for these coordinate functionals and
+$\ell_0=0$. Choose an unordered distinct pair of labels from
+$\{0,1,\ldots,r\}$ uniformly, and use their sum as the split form.
+This samples uniformly from
+$$
+ \ell_i\quad(1\le i\le r),\qquad
+ \ell_i+\ell_j\quad(1\le i<j\le r),
+$$
+a catalogue of $K_r=\binom{r+1}{2}$ nonconstant forms. It does not choose
+the two possible support sizes with equal probability. An ordered distinct
+pair followed by forgetting order gives the same law.
+
+If the two true factor vectors differ in $t$ of these coordinates, the
+number of forms constant on both is
+$$
+ G_{r,t}=(r-t)+\binom t2+\binom{r-t}{2}
+        =\binom t2+\binom{r+1-t}{2}.
+$$
+The extra zero label makes this the count of same-valued label pairs.
+Its sharp minimum is
+$$
+ \min_{1\le t\le r}\frac{G_{r,t}}{K_r}
+ =\frac{\lfloor r/2\rfloor}{2\lfloor r/2\rfloor+1}
+ \ge\frac13.
+$$
+The nonconstant-form property, exact finite counts and sharp minimum
+are **Lean-checked** in the same module. Thus the conditional expected
+bound of Section 35 applies with sparse equations as well, provided
+the effective-refutation premise holds for this new distribution.
+A pairwise XOR equation is one affine constraint; it is not two fixed
+unary pins. The coordinate basis must be recomputed when the retained
+cover changes if this sampling law is to be used at the next stage.
+
+The catalogue's polynomial size permits a weaker sufficient premise.
+Suppose every reached nonsolved chart has at least one catalogue member
+whose capped procedure obtains and installs a sound new relation. If
+that procedure succeeds with probability at least $\sigma$ on that
+member, uniform catalogue sampling has progress probability at least
+$\sigma/K_r$. A deterministic effective member corresponds to
+$\sigma=1$; a full catalogue sweep then finds progress without randomness.
+This does not require a positive constant fraction of all directions
+to be effectively refutable.
+
+Let $V_0$ be the initial number of independent parameters in a retained
+full-variable affine chart. If each installed relation removes at least
+one such parameter, at most $V_0$ improving stages are needed. With
+uniform conditional mean trial bit cost $M$, one sufficient expected
+bound is
+$$
+ \frac{V_0\binom{\alpha+1}{2}M}{\sigma},
+$$
+plus initial preparation and final checking. Here $r\le\alpha$ is the
+current first-factor image rank. This is an ordinary conditional bound,
+using the same reached-trial cost summation as Section 35. The existence
+of a useful, cheaply acquired member at every reached arithmetic chart
+remains an additional theorem to prove. Sparse descriptions of the final
+hull alone do not establish that acquisition statement.
+
+## 38. Repeated global affine inference and chart updates
+
+Projecting branch consequences immediately can discard internal relations
+that become useful after substitution into the original multiplication
+equations. A repeated full-variable procedure retains these relations.
+Write the current chart as
+$$
+ v=a+Bz,\qquad z\in\mathbb F_2^V,
+$$
+covering every genuine original assignment. Choose original coordinate
+anchors whose values are precisely the parameters $z$. Substitute this
+chart into every immutable original quadratic and every previously
+installed global affine equation. The resulting equations remain
+quadratic. Select independent nonconstant first-factor coordinate forms
+on the chart and pool inherited-degree case consequences as in Section 36.
+
+Every returned affine row in $z$ lifts to an equation on the original
+anchor coordinates. Retain it globally. A fresh sound closure gives a
+local chart $z=c+Dw$; compose the charts to obtain
+$$
+ v=(a+Bc)+(BD)w.
+$$
+Thus no internal equation is forgotten, and every genuine solution
+remains represented. The new anchor set and its coordinate expressions
+are tracked explicitly. When a candidate set is small enough, reconstruct
+its original assignments and check all original and retained equations.
+An incomplete phase retains a sound covering chart, using the previous
+chart if no new one is certified; it does not produce a count.
+
+A nonzero new affine row on genuinely free chart coordinates either
+proves inconsistency or removes at least one parameter. On a
+factor-containing class the latter applies. Repetition only after strict
+full-rank decreases has at most $V_0$ improving rounds. Fixed degree,
+polynomially many sparse forms, and polynomial-size original equations
+give polynomial work for this specified sound inference process. Its
+stabilized first-factor image need not be small by anything proved here;
+the missing arithmetic theorem concerns progress before that image is
+small enough for the readout.
+
+An empty-half refutation gives a useful row even in the raw inherited
+matrix construction. If $1\in E_c$, then its branch pin
+$\ell+c\in E_c$ implies $1+\ell+c\in E_c$. The latter is the opposite
+branch's pin, so also lies in $E_{1-c}$. It therefore belongs to
+$E_0\cap E_1$ and excludes the refuted half. This particular useful row
+retains the degree-$D+1$ certificate from Section 36; it does not require
+replacing an inconsistent branch row space by every affine form.
+
+The sparse catalogue can also be processed in batches. For one fixed
+residual system, each split's common row space depends only on that
+system and its own two pins. Spanning the returned rows over all batches
+therefore gives exactly the same global relation space as processing
+the whole catalogue together, provided no inter-batch refresh changes
+the base system. If $s$ forms are divided into $B$ batches and each batch
+rebuilds its base, the generated-row count is
+$$
+ B R_0+2sP,
+$$
+with the notation of Section 36. The repeated bases and final affine
+union are charged. Batching reduces a phase's storage or work allowance;
+it does not erase total work or prove the missing progress condition.

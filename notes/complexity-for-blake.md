@@ -44,6 +44,26 @@ The geometric count is Lean-checked; a uniform effective-refutation bound
 is not supplied. Internal dimension reduction alone is still distinct
 from reducing the number of candidate divisors.
 
+The [sparse acquisition target](sparse-acquisition-path.md) weakens the
+required rate further. In independent observed coordinates, singleton
+and pair-XOR forms give only $K_r=\binom{r+1}{2}$ possibilities, yet
+contain $r-1$ independent signed equations whose solutions are exactly
+the two genuine factor vectors. Lean checks this description, its
+independence, and the sparse sampler's sharp favorable-half count.
+The hidden signs and differing anchor are proof witnesses, not data
+supplied to the procedure.
+
+It therefore suffices that at each reached nonsolved chart at least one
+catalogue member produces a retained new equation with conditional
+probability at least $\sigma$. With conditional mean trial cost $M$ and
+at most $V_0$ full affine rank decreases, this gives the sufficient bound
+$V_0\binom{\alpha+1}{2}M/\sigma$, plus preparation and checking.
+Retaining internal equations permits later projected gains: the new
+[iterated procedure](iterated-case-pool.md) implements that distinction.
+The existence of an effective catalogue member on every reached
+arithmetic chart remains unproved. Batching and matrix sharing reduce
+explicit work while preserving the inference being evaluated.
+
 ## 1. The source-to-annihilator bridge is conditional but concrete
 
 Let $a>0$, $S>0$, $a<2^n$, and let $E\ge0$ be an existing

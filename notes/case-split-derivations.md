@@ -291,7 +291,8 @@ No degree or resource cap is raised to rescue a control.
 ## 6. A precise conditional random-split target
 
 Suppose a sound first-factor affine cover is \(A=a+U\subseteq\mathbb F_2^\alpha\),
-with \(\dim U=r\ge2\), and contains distinct possible factor vectors \(p,q\).
+with \(\dim U=r\ge2\), and the genuine projected factor set is exactly
+the two distinct vectors \(p,q\) contained in that cover.
 Sample \(w\) uniformly in the ambient \(\mathbb F_2^\alpha\) and reject it
 exactly when its dot product with every basis vector of \(U\) is zero.
 The restriction map \(w\mapsto(u\mapsto w\cdot u)\) is onto \(U^*\), with

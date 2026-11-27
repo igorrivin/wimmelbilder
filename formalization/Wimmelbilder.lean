@@ -45,3 +45,4 @@ import Wimmelbilder.ProjectionReadout
 import Wimmelbilder.CarryWindows
 import Wimmelbilder.ReverseDifferentiation
 import Wimmelbilder.AffineCaseSplit
+import Wimmelbilder.SparseAffineSplit
