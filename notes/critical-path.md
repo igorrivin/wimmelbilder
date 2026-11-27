@@ -830,6 +830,52 @@ by the sparse representation theorem or the successful finite control.
 Only a useful factor-containing length class needs this direct-search
 premise, with public class-selection costs retained.
 
+### Separate equal-space reuse from stronger quadratic inference
+
+The [pin-template cache](cached-case-matrix.md) is implemented on one
+fixed inherited row space. It precomputes $\pi(m)$ and $\pi(\ell_i m)$,
+then constructs every sparse branch residual by at most three XORs.
+The additive normal-form map is not multiplicative: products precede
+projection, every base pivot must be processed, and base affine rows stay
+in the output. [PinTemplate](../formalization/Wimmelbilder/PinTemplate.lean)
+checks the abstract replacement identities. The implementation acquires
+exactly the reference branch spaces. Across its five arithmetic batches,
+term construction falls from 9,004 to 3,030 operations, while XOR bit work
+rises from 1,708,422 to 1,962,368, plus 65,040 normal-form pivot tests.
+Thus it demonstrates reuse, not a net runtime or acquisition-rate gain.
+Any new base or chart requires a new charged cache.
+
+A different [quadratic-retention theorem](quadratic-case-saturation.md)
+changes the inference space. Write $F_d$ for Boolean polynomials of degree
+at most $d$, and retain a sound quadratic row space $R\subseteq F_2$.
+For every affine selector $\ell$,
+\[
+ (R+\ell F_1)\cap(R+(1+\ell)F_1)
+ \ \subseteq\ L(R):=\left(R+\sum_i x_iR\right)\cap F_2.
+\]
+The identity $q=(1+\ell)r_0+\ell r_1$ proves the containment. One cubic
+matrix therefore contains all common quadratic case consequences without
+listing exponentially many affine directions. Cubic coefficients must be
+eliminated, not dropped. Iterating $L$ on a fixed chart is sound,
+inflationary and polynomial: at most $\dim F_2-\dim R$ strict rank gains
+and one stopping pass. All learned quadratics must survive any affine
+refresh. [QuadraticCaseSplit](../formalization/Wimmelbilder/QuadraticCaseSplit.lean)
+checks the evaluated selector identity, strict AND quadratic consequences,
+and an abstract strict-rank bound; the operator and bit-cost proof are
+ordinary mathematics. No completeness claim follows from stabilization.
+
+The [one-pass cubic implementation](cubic-affine-quotient.md) already
+computes $M_3\cap F_2$ on the two previously stalled $N=10403$ charts.
+Its low-degree ranks are 196 and 222, above the old quadratic ranks 41
+and 46; its affine parts contain two and one new rows. A
+[separately charged degree-two refresh](cubic-affine-refresh.md) installs
+only those three affine rows, reducing full dimensions $35\to33$ and
+$43\to37$. Both first-factor ranks remain five and both 16-candidate
+readouts remain capped. This is actual new internal information, not a
+factor count or a useful projected-rank result. The entire new quadratic
+spaces are saved, but their retention and repeated saturation have not
+been implemented in this stage.
+
 ### Smaller exact column descriptions are available
 
 The [column compiler](carry-column-system.md) acquires a parsimonious
@@ -929,19 +975,17 @@ all of them.
    probability alone is insufficient. Sparse sampling and repeated full
    internal retention are now implemented. The weaker useful-member target
    above allows internal affine progress before projected rank changes.
-   A concrete next sharing construction caches normal forms of all pin
-   templates at one fixed base row space. If $C$ is the column count, $P$
-   the pin-monomial count, $r_0$ the base rank and $r$ the coordinate rank,
-   precompute $\pi(m)$ and $\pi(\ell_i m)$. Each sparse branch row is then
-   $\pi(\ell_i m)+\pi(\ell_j m)+c\pi(m)$. The normal-form map is linear,
-   not multiplicative; products must be formed before reduction. This gives
-   base work plus $O(rP(r_0+1)C+r^2P^2C)$ coefficient-bit work and
-   $O((r+1)PC)$ cached bits, with row construction, affine pooling and
-   metadata charged. Reacquire the cache after any base/chart change.
-   This is the next implementation target, not a new refutation-rate
-   theorem. If only signed projected equations are retained, parity
-   union-find can separately simplify bookkeeping; it does not replace
-   general internal affine inference.
+   The fixed-base pin-template cache is now implemented and preserves the
+   old spaces exactly. The next stronger experiment retains the entire
+   quadratic output of $L(R)$, repeats prolongation/intersection, and keeps
+   every learned quadratic through affine refresh. Record exact space
+   growth, stopping status, projected rank and all matrix work. A
+   polynomial stopping bound for this algorithm is proved; a useful-rank
+   bound on multiplication systems is not. Reseeding the same deterministic
+   saturated space cannot add information. Genuine presentation changes,
+   stronger inference, or a theorem for the attained space are required.
+   If only signed projected equations are retained, parity union-find can
+   simplify bookkeeping; it does not replace general internal inference.
    Alternatively prove the expected-size criterion or the actual-class
    low-rank event above, charging public class
    selection and rechecking. Internal rank changes alone are insufficient.

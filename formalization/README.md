@@ -198,7 +198,19 @@ coordinate labels give nonconstant sparse forms, counts favorable pairs,
 and checks both the one-third bound and its sharp finite minimum.
 These are structural and sampling statements; acquiring the unknown
 equations and proving empty cases remain separate algorithmic tasks.
-The library now has 48 theorem-bearing modules
+[PinTemplate](Wimmelbilder/PinTemplate.lean) checks additive normal-form
+identities, the sparse pin-template formula, and exact replacement of
+extension rows while retaining a fixed base kernel. The replacement
+theorem assumes idempotence and preserves intersection with any fixed
+predicate, including the affine-column subspace. It does not construct
+the elimination map, verify the Python cache, or prove a progress rate.
+[QuadraticCaseSplit](Wimmelbilder/QuadraticCaseSplit.lean) checks the
+Boolean common-case certificate identity, strict new quadratic AND
+consequences despite no nonzero affine consequence, exact quadratic
+truth-table completion for AND, and an abstract strict-rank pass bound.
+The polynomial-ring degree filtration, saturation operator and matrix
+complexity bounds remain ordinary proofs; arithmetic completeness is open.
+The library now has 50 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

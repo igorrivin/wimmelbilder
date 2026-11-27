@@ -64,6 +64,28 @@ The existence of an effective catalogue member on every reached
 arithmetic chart remains unproved. Batching and matrix sharing reduce
 explicit work while preserving the inference being evaluated.
 
+There is now a stronger way to pool the affine directions. For a sound
+quadratic space $R$, define
+$L(R)=(R+\sum_i x_iR)\cap F_2$, with $F_2$ the degree-at-most-two
+Boolean polynomial space. The case-certificate identity proves that this
+single cubic matrix contains every raw common quadratic consequence of
+every affine split. Iterating $L$ on a fixed chart has at most
+$\dim F_2-\dim R$ strict rank increases, giving a conservative
+$\widetilde O(V^{11})$ fixed-chart bound with ordinary elimination and
+bounded input-basis size. The [derivation](quadratic-case-saturation.md)
+keeps construction and storage explicit. Lean checks the Boolean
+certificate identities, an AND example of strict quadratic gain, and the
+abstract strict-rank pass bound; the full operator argument is ordinary
+mathematics.
+
+The [implemented cubic pass](cubic-affine-quotient.md) already acquires
+new affine equations beyond the specified stalled sparse pools. Its
+[affine-only continuation](cubic-affine-refresh.md) makes internal
+progress but leaves projected rank unchanged. Full quadratic saturation
+is the next implementation target. The missing theorem concerns its
+useful factor image on arbitrary inputs or a suitably sampled public
+presentation; finite-dimensional termination alone is not completeness.
+
 ## 1. The source-to-annihilator bridge is conditional but concrete
 
 Let $a>0$, $S>0$, $a<2^n$, and let $E\ge0$ be an existing

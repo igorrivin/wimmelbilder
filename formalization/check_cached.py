@@ -59,6 +59,8 @@ MODULES = (
     'ReverseDifferentiation',
     'AffineCaseSplit',
     'SparseAffineSplit',
+    'PinTemplate',
+    'QuadraticCaseSplit',
 )
 
 

@@ -220,9 +220,37 @@ a new global affine equation and conditional mean trial cost $M$.
 Uniform selection then gives a bound
 $V_0\binom{\alpha+1}{2}M/\sigma$ plus preparation and checking, allowing
 internal progress before projected rank drops. This uniform acquisition
-premise remains unproved. Fixed-base pin-template caching is the next
-concrete sharing implementation; it can reduce repeated elimination work
-but does not by itself establish useful-member existence or probability.
+premise remains unproved.
+
+The [fixed-base pin-template cache](cached-case-matrix.md) now reproduces
+exactly the old branch spaces. Five arithmetic batches reduce construction
+terms from 9,004 to 3,030, but increase XOR bit work from 1,708,422 to
+1,962,368 and add 65,040 full normal-form pivot tests. This is an exact
+sharing tradeoff, not a new refutation rate or an established runtime win.
+[PinTemplate](../formalization/Wimmelbilder/PinTemplate.lean) checks the
+additive projection identities; matrix construction and cost are separate.
+
+The stronger [quadratic case operator](quadratic-case-saturation.md)
+$L(R)=(R+\sum_i x_iR)\cap F_2$ contains the common quadratic rows from
+**every affine selector** in one polynomial-size cubic calculation.
+Its iteration has at most $\dim F_2-\dim R$ strict rank gains on a fixed
+chart. Learned quadratics must be retained through affine substitution.
+[QuadraticCaseSplit](../formalization/Wimmelbilder/QuadraticCaseSplit.lean)
+checks the selector identity, a strict AND example, and the abstract rank
+bound; the operator/complexity theorem remains an ordinary proof.
+
+An actual [one-pass cubic calculation](cubic-affine-quotient.md) on the two
+stalled $N=10403$ charts acquires low-degree ranks 196 and 222 from old
+ranks 41 and 46, including two and one new affine rows. Installing those
+affine rows in a [separate degree-two refresh](cubic-affine-refresh.md)
+reduces internal dimensions $35\to33$ and $43\to37$, but both first-factor
+ranks remain five and both 16-candidate readouts stay capped. Full
+quadratic retention and repeated saturation are the next implementation
+target, not a completed result. A fixed point is not a supplied
+completeness certificate. For a deterministic saturated space, changing
+only sampling seeds supplies no new inference; an acquisition theorem
+must concern the space itself, a genuinely different presentation, or a
+stronger rule with its complete cost charged.
 
 A separate [carry-column compiler](carry-column-system.md) now streams
 an exact quadratic representation with $O(n\log n)$ Boolean variables
@@ -286,6 +314,7 @@ The coefficient-feedback experiment completed sixteen trajectories of three read
 - Alternatively, prove that an inverse-polynomial fraction of initial joint states admit separating control words with inverse-polynomial `B^(-d)`. Together with the checked control theorem, this would give an explicit success bound.
 - For sample-dependent sources and feedback, count the actual joint law. A uniform-source estimate cannot be reused after conditioning on a relation extracted from that same source.
 - Separate space savings from arithmetic savings. Shared tables and streamed exponents help only to the extent that the costs of construction, lookup, readout, and coverage are all bounded.
+- Test full retained-quadratic saturation on the already declared stalled charts. Its finite polynomial stopping bound is known; useful first-factor projection rank remains the missing theorem. Keep the one-pass gain and affine-only refresh distinct from that unimplemented iteration.
 - Construct a polynomial-size, parity-preserving representation for the required one- and two-pin arithmetic queries, prove a tractable shared-residue elimination law, or prove useful direct projected-factor acquisition. The last alternative needs good rank on an actual publicly sampled length class, not every pin set. Few final solutions alone establish none of these bounds.
 
 No finite collection of failed seeds rules out a probabilistic algorithm.

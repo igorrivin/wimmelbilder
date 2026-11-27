@@ -358,3 +358,42 @@ The [sparse law](../notes/sparse-case-closure.md),
 [iterated chart identities](../notes/iterated-case-pool.md), and
 [batching note](../notes/batched-case-pool.md) state the proofs and costs.
 All numerical outcomes remain in working notes and saved records.
+
+## Normal-form caching and a larger cubic consequence space
+
+[cached_case_matrix.py](cached_case_matrix.py) computes the same inherited
+branch spaces from a shared table of reduced pin templates. Its
+[checks](results/cached-case-matrix-checks.json) compare exact row spans
+on all256 two-generator systems in two variables and five declared
+arithmetic batches. Template construction uses fewer term operations;
+XOR work increases on this grid. The
+[note](../notes/cached-case-matrix.md) records both costs and the unchanged
+inference scope, including an interruption after a completed split.
+
+[cubic_affine_quotient.py](cubic_affine_quotient.py) computes the full
+affine part of M3 on two previously stalled residual charts. Its
+explicit new degree-three caps include source-row witnesses and their
+independent expansion. The [saved pass](results/cubic-affine-quotient-checks.json)
+finds three new affine equations and records the larger quadratic spaces.
+It rejects nonzero generators of degree below two, whose multiplier
+budgets would require additional rows in this interface.
+
+[cubic_affine_refresh.py](cubic_affine_refresh.py) separately installs
+those certified affine equations and executes one old-budget degree-two
+refresh. The [continuation records](results/cubic-affine-refresh-checks.json)
+retain prior acquisition costs, fresh certificate replay, and the same
+16-candidate readout before and after. Internal dimensions decrease;
+factor-image ranks remain five. Neither continuation completes a readout.
+
+```sh
+python3 code/cached_case_matrix.py --output code/results/cached-case-matrix-replay.local.json
+python3 code/cubic_affine_quotient.py --output code/results/cubic-affine-quotient-replay.local.json
+python3 code/cubic_affine_refresh.py --output code/results/cubic-affine-refresh-replay.local.json
+```
+
+The [cubic-space proof](../notes/cubic-affine-quotient.md),
+[continuation scope](../notes/cubic-affine-refresh.md), and
+[quadratic saturation target](../notes/quadratic-case-saturation.md)
+distinguish this implemented one-pass calculation from repeated retention
+of every new quadratic. A polynomial number of strict row-space increases
+is proved for the latter operator; its arithmetic completeness remains open.

@@ -34,6 +34,9 @@ and share an inherited-degree matrix basis across case tests.
 Sections 37–38 give sparse descriptions of the exact two-point hull,
 a polynomial catalogue of split directions, and repeated inference that
 retains internal relations while updating the affine chart.
+Sections 39–40 give exact normal-form sharing and a polynomial saturation
+procedure whose cubic matrices contain all raw quadratic case consequences.
+The arithmetic completeness of that stronger procedure remains open.
 
 ## 2. Geometric differences and support saturation
 
@@ -2275,3 +2278,136 @@ $$
 with the notation of Section 36. The repeated bases and final affine
 union are charged. Batching reduces a phase's storage or work allowance;
 it does not erase total work or prove the missing progress condition.
+
+## 39. A shared normal-form table for sparse case matrices
+
+Fix one residual system and its inherited row space $R=\mathcal M_D(g)$
+in the $C$ Boolean-monomial columns of degree at most $D$. Echelon
+reduction at every base pivot defines an additive idempotent map
+$\pi:F_D\to F_D$ with kernel $R$. A reduction that stops at the first
+non-base leading column need not have this property. Here every base
+pivot is processed, in descending order, so all base-pivot coordinates
+of $\pi(f)$ vanish.
+
+For any finite family of extension rows $u_a$,
+$$
+ R+\operatorname{span}\{u_a\}
+   =R+\operatorname{span}\{\pi(u_a)\}.
+$$
+Indeed $u_a-\pi(u_a)\in R$, and idempotence gives
+$\pi(\pi(u_a))=\pi(u_a)$. Intersecting either side with the affine-column
+subspace preserves equality. [PinTemplate](../formalization/Wimmelbilder/PinTemplate.lean)
+checks these identities using explicit finite Boolean row combinations
+and an assumed additive idempotent map. Constructing the echelon map and
+its cost remain separate ordinary arguments.
+
+Let $\ell_1,\ldots,\ell_r$ be independent observed affine coordinate
+forms, and put $\ell_0=0$. For every pin multiplier $m$ of degree at most
+$D-1$, precompute
+$$
+ \pi(m),\quad \pi(\ell_1m),\ldots,\pi(\ell_rm).
+$$
+All singleton/pair case rows are obtained from this table by
+$$
+ \pi((\ell_i+\ell_j+c)m)
+   =\pi(\ell_i m)+\pi(\ell_j m)+c\pi(m),\qquad c\in\mathbb F_2.
+$$
+This identity uses additivity, not multiplicativity: each product is
+formed before applying $\pi$. The term for label zero is zero; the
+separately stored $\pi(m)$ supplies the constant pin term.
+
+Eliminate the resulting rows using only newly introduced pivots. Their
+base-pivot coordinates remain zero. The base and extension echelon rows
+together span the original branch space. With all higher-degree columns
+ordered above affine ones, its affine intersection is spanned by the
+affine-pivot rows from both bases. Thus base affine rows must be appended
+when extracting branch consequences. Subsequent raw branch intersections
+and pooling give exactly the same inference as the uncached construction.
+
+Write $r_0=\dim R$, $P=\dim F_{D-1}$, and let $s$ be the number of
+selected sparse forms. Besides base acquisition, product-row construction,
+affine intersections and metadata, a conservative coefficient-bit bound is
+$$
+ O\!\left(C\big((r+1)P(r_0+1)+sP(P+1)\big)\right).
+$$
+The first term reduces the templates once; the second assembles and
+eliminates at most $P$ residual rows per branch. Cached coefficients use
+$O((r+1)PC)$ bits, in addition to the base and branch matrices. The full
+sparse catalogue has $s=\binom{r+1}{2}$. Any change to the base or chart
+requires a new charged cache. These bounds identify shared work; they
+give neither a universal finite-size speedup nor a new consequence or
+progress probability.
+
+## 40. Pooling affine case consequences through cubic multiplication
+
+The same case argument extends beyond retaining affine rows. Work in the
+Boolean polynomial ring and write $F_d$ for the vector space of
+multilinear polynomials of degree at most $d$. Fix a sound quadratic
+relation space $R\subseteq F_2$. For an affine selector $\ell$, its raw
+common quadratic space is
+$$
+ Q_\ell=(R+\ell F_1)\cap(R+(\ell+1)F_1).
+$$
+If $q=r_0+\ell a_0=r_1+(\ell+1)a_1$ lies in this intersection, then
+$\ell^2=\ell$ gives
+$$
+ q=(1+\ell)r_0+\ell r_1
+   =r_0+\ell(r_0+r_1).
+$$
+Consequently,
+$$
+ Q_\ell\subseteq L(R),\qquad
+ L(R):=\left(R+\sum_{i=1}^{V}x_iR\right)\cap F_2.
+$$
+This holds for every affine selector, including those outside the sparse
+catalogue. Computing $L(R)$ therefore acquires a sound containing space
+for all their common quadratic consequences in one matrix calculation.
+No converse inclusion is asserted: cubic cancellation can combine
+different multipliers.
+
+Keeping quadratics can strengthen a space that has no new affine row.
+For the single AND equation $g=xy+z$, splitting on $x$ acquires
+$$
+ z+xz=g+x(y+z)=(x+1)z.
+$$
+This quadratic is not in the original one-dimensional span of $g$.
+It is a valid consequence, as is $z+yz$. Discarding every non-affine
+common row loses this particular enlargement.
+
+[QuadraticCaseSplit](../formalization/Wimmelbilder/QuadraticCaseSplit.lean)
+checks the Boolean case-certificate identity, the strict AND consequence,
+absence of a nonzero affine consequence for that gate, and an abstract
+strict-rank pass bound. The polynomial-ring filtration, operator and
+matrix-cost argument below are ordinary mathematical proofs.
+
+The operator $L$ is monotone, inflationary and sound. Retain its entire
+quadratic output and repeat. With
+$$
+ C_2=\sum_{j=0}^{\min(2,V)}\binom Vj,
+ \qquad C_3=\sum_{j=0}^{\min(3,V)}\binom Vj,
+$$
+there are at most $C_2-\dim R$ strict enlargements and one final
+equality-checking pass. Each pass has at most $(V+1)C_2$ source rows and
+$C_3$ columns. Ordering cubic columns above quadratic ones makes the
+quadratic-pivot echelon rows span the exact intersection with $F_2$.
+Ordinary bitset Gaussian elimination gives the conservative total
+coefficient-bit bound
+$$
+ O\!\left((V+1)C_2(C_2+1)C_3^2\right),
+$$
+plus polynomial row-construction, storage and indexing costs. Thus this
+fixed-chart saturation is a polynomial procedure with an exact stopping
+test. Affine chart changes may accelerate it, provided all learned
+quadratics are lifted, retained and resubstituted along with the original
+equations; retaining only their affine projection defines a weaker process.
+
+The remaining arithmetic statement is whether a publicly acquired
+multiplication presentation reaches a fixed point with a sufficiently
+small first-factor affine image. A proof for every relevant input would
+yield a polynomial algorithm through the checked divisor readout. A
+sampled-presentation theorem with inverse-polynomial useful probability
+and polynomial mean total cost would instead suffice for polynomial
+expected time. Neither conclusion follows merely from finite-dimensional
+saturation. The degree-three bound describes each current matrix;
+successive learned quadratics need not have degree-three certificates in
+the original generators.

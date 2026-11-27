@@ -46,3 +46,5 @@ import Wimmelbilder.CarryWindows
 import Wimmelbilder.ReverseDifferentiation
 import Wimmelbilder.AffineCaseSplit
 import Wimmelbilder.SparseAffineSplit
+import Wimmelbilder.PinTemplate
+import Wimmelbilder.QuadraticCaseSplit
