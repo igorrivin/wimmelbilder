@@ -286,7 +286,17 @@ contraction through one shared separator, the conjunction-count identity,
 and the contraction of two supplied eight-entry tables. It does not
 formalize acquiring those tables from the arithmetic preimage or establish
 a general contraction-width bound.
-The library now has 65 theorem-bearing modules
+[RestrictedMoments](Wimmelbilder/RestrictedMoments.lean) checks the
+additive identities recovering every one- and two-bit restricted count
+from supplied total, first and second moments, including the diagonal.
+It also checks the conditional product formula for cross-private mixed
+moments at a common separator. Table acquisition and bit costs are separate.
+[SharedPushforward](Wimmelbilder/SharedPushforward.lean) checks exact
+contraction by fiber sums when one factor depends on a supplied quotient
+label. The other factor need not be invariant. Its corollaries retain
+the cardinalities of pinned, unequal or empty fibers, without division.
+Linear-syndrome acquisition and schedule complexity remain ordinary proofs.
+The library now has 67 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -306,7 +316,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 65 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 67 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

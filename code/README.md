@@ -689,3 +689,24 @@ are checked in Lean.
 ```sh
 python3 code/shared_boundary_tensor.py --output code/results/shared-boundary-tensor-checks.local.json
 ```
+
+## Reusing conditional moments for all small pin sets
+
+[shared_boundary_moments.py](shared_boundary_moments.py) reuses the saved
+local validity masks to obtain 29 moments and all 99 restrictions of at
+most two observed bits. Its [record](results/shared-boundary-moments-checks.json)
+charges 48 private-mask intersections/popcounts, 154 conditional products
+and additions, and 21 additions/91 subtractions for query recovery.
+It performs no new cubic or full-domain assignment evaluations.
+
+The [independent auditor](check_shared_boundary_moments.py) reconstructs
+the masks and moments, checks the conditional counts, and compares all
+29 moments and 99 queries with a separately charged 128-word literal
+audit. The [producer](../notes/shared-boundary-moments.md) and
+[audit](../notes/shared-boundary-moments-audit.md) notes distinguish the
+84-word boundary relaxation from the original factor solutions.
+
+```sh
+python3 code/shared_boundary_moments.py --output code/results/shared-boundary-moments-checks.local.json
+python3 code/check_shared_boundary_moments.py --output code/results/shared-boundary-moments-audit.local.json
+```

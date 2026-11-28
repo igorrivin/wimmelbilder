@@ -76,6 +76,8 @@ MODULES = (
     'ArithmeticCubicWitness',
     'RestrictedPivotKernel',
     'SharedSeparator',
+    'RestrictedMoments',
+    'SharedPushforward',
 )
 
 

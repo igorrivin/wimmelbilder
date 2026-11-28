@@ -12,18 +12,48 @@ of novelty and does not
 assume anything about Blake beyond the request for a complexity-focused
 discussion.
 
-## Results worth separating
+## Current complexity table
 
-| Statement | What is established | What it does not provide |
+Here $n=\operatorname{bitlength}N$, $V$ is the number of Boolean
+variables in the acquired presentation, and $h\le n$ is the number of
+observed factor bits queried. Write
+$C_D(V)=\sum_{j=0}^{\min(D,V)}\binom Vj$, and let $I$ count supplied
+polynomial rows. For tensor computations, $R$ counts retained separator
+states; it is not the input bit length or an algebraic row rank.
+If all integer intermediates have at most $B$ bits, addition costs
+$O(B)$ and multiplication costs $M(B)$; schoolbook $M(B)=O(B^2)$ is
+sufficient for the stated polynomial implications. The soft bounds hide
+index/logarithmic factors, not acquisition or an exponential table.
+
+| Component | Bound and charged premise | Current status and missing condition |
 |---|---|---|
-| Residual source support becomes an annihilator | A checked divisibility/monoid theorem | A cheap source covering unknown residual primes |
-| Accepted random-element relations can be completed | A conditional probability proof, including adversarial selection | A polynomial-cost relation finder with a useful acceptance rate |
-| Geometric table differences share a compiler | $O(m)$ sources and updates, $O(m^2\log b)$ state-bit bound | Polynomial cost in the binary encoding of an exponentially large cutoff |
-| Iterated small powers equal the large filtered power | Checked identity and portable implementation | Fewer exponent bits' worth of modular arithmetic |
-| A length-$d$ successful control path gives probability at least $B^{-d}$ | Checked conditional finite-control theorem | General short-path reachability or a large good-start set |
-| Fixed large recipes have very small success probability on two inputs | Exact order-size bounds, plus actual runs | A lower bound against other algorithms or sources |
-| Affine-parity local tables admit exact modulo-four contraction | A public Gaussian evaluator, checked expansion and affine-fiber parity | A polynomial-size rewriting of the multiplication-prefix count into this class |
-| A supplied flat space at fixed Boolean degree $D$ admits exact completion | A quotient-operator construction with $\widetilde O(V^{3D})$ coefficient-bit cost after input-basis acquisition; quadratic case $D=2$ | A theorem that public arithmetic inference acquires sufficient flatness at its actual cost |
+| Persistent quadratic closure $L$ using cubic columns | $\widetilde O((I+VC_2)C_3^2)$ coefficient-bit work; for basis-sized inputs this is $\widetilde O(V^9)$ | Implemented with certificates and early readout. Useful projected rank on every arithmetic input is not proved. |
+| Stronger eligible-cubic closure $P$ | Shared systematic kernels give $\widetilde O(IC_3^2+V^9)$ work and $\widetilde O(IC_3+V^6)$ coefficient/provenance storage | Ordinary algorithm/cost proof and bounded update primitives checked; full arithmetic engine still pending. This is not unrestricted $L_3$. |
+| Flat completion at fixed degree $D$ | After input-basis acquisition, $\widetilde O(V^{3D})$ coefficient-bit work; at most $C_{D-1}(V)$ Boolean candidates | General helper independently checked on 236 controls. Acquiring a useful flat arithmetic space remains unproved; growing $D$ changes the bound. |
+| One shared-separator join | For private domains of sizes $A_{\rm priv},B_{\rm priv}$: $R(A_{\rm priv}+B_{\rm priv})$ local predicate evaluations, then $O(R)$ products/additions, or $O(R(M(B)+B))$ join bit work; local source acquisition/evaluation is additional | Actual $R=8$, private sizes 4 and 4: 64 local evaluations, eight products, exact count 84. This is a relaxation count, not factor recovery. |
+| All at-most-two-pin queries from local moments | After acquiring the local moment tables: $O(Rh^2)$ scalar products/additions plus $O(h^2)$ inclusion–exclusion, hence $O(Rh^2(M(B)+B))$ bit work | All 29 moments and 99 queries for seven observed bits independently pass. Reuse does not prove small $R$ or cheap moment acquisition for a general arithmetic family. |
+| Query-aware four-state quotient of that example | Four-state joins after exact fiber-sum/table acquisition; no division or independent-separator assumption | Derived by exact identities and checked generic pushforward algebra; separately charged numerical comparison pending. One private mixed message is not pointwise invariant. |
+| Required factor moments from a supplied arithmetic DAG | After acquisition of a valid $W$-gate formal circuit, $O(W+h)$ coefficient work for the first moments and one required mixed row; tape/index costs retained | Reverse readout implemented. Polynomial expected acquisition of that exact arithmetic circuit is not established. |
+| Verified relation acquisition followed by completion | Polynomial expected work under the explicit uniform inverse-polynomial acceptance, exponent-bit and attempt-cost hypotheses; full formula below | Conditional reduction proved. A public relation finder satisfying those hypotheses on every promised fixed input remains missing. |
+| Geometric support compilation | $O(m)$ source/update operations and $O(m^2\log b)$ state bits; gcd/power work at those bit sizes is charged | Exact support sharing is proved. Polynomial cost in numerical $m$ does not mean polynomial cost in $\log m$. |
+
+The matrix bounds concern explicit Boolean coefficient spaces; the tensor
+bounds concern acquired messages or circuits. Neither automatically
+bounds the cost of constructing the other's input. For unweighted Boolean
+counts, a valid calculation over at most $V$ variables has counts with
+$O(V)$ bits, but representation construction, index work, certificates,
+and all repeated attempts remain in the complete ledger.
+
+The next tensor test is no longer whether sharing is possible at all:
+the [eight-state contraction](shared-boundary-tensor.md) and
+[29-moment/99-query audit](shared-boundary-moments-audit.md) demonstrate it.
+The next mathematical target is a family invariant controlling the sum of
+retained/joined state work, or the actual conditional mean-cost/success
+ratio. The [syndrome-message discussion](syndrome-message-sharing.md)
+gives one precise sufficient invariant and shows why scalar compression
+must not silently erase private-query information. The
+[adaptive roadmap](adaptive-critical-path.md) states the acquisition,
+representation and readout branch conditions.
 
 The current counting route has sharper intermediate bounds. Parity with
 at most two unary pins suffices for the promised two-solution network.

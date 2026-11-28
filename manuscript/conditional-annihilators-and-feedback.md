@@ -47,6 +47,9 @@ Section 49 extends exact flat completion to fixed higher degree.
 Section 50 recovers successive precision constraints by divided Frobenius.
 Sections 51–52 share reduced bases across eligible-cubic tests and contract
 local constraints through a common separator.
+Section 53 reuses conditional moments for every one- and two-bit restriction.
+Section 54 contracts through exact fiber sums and gives a sufficient
+joined-rank invariant for supplied linear-syndrome representations.
 
 ## 2. Geometric differences and support saturation
 
@@ -3226,3 +3229,136 @@ provided its operations and equality identifications are exact and
 their cost is proved. Establishing such a bound for the required
 arithmetic family remains the acquisition problem; the existence of a
 small final tensor alone does not bound intermediate representations.
+
+## 53. Shared moments for all one- and two-bit restrictions
+
+For a finite weighted Boolean family, let $Z$ be its total weight,
+$M_i$ the weight with bit $i$ equal to one, and $M_{ij}$ the weight
+with both bits equal to one. For the four joint restricted weights,
+the exact additive identities are
+$$
+ C_{11}=M_{ij},\qquad C_{10}+M_{ij}=M_i,\qquad
+ C_{01}+M_{ij}=M_j,\qquad C_{00}+M_i+M_j=Z+M_{ij}.
+$$
+For a unary restriction, $C_0+M_i=Z$. These identities hold in any
+additive commutative monoid: partition the family by the observed bit
+values and add the resulting disjoint weights. Thus they apply both to
+natural counts and reduced count coefficients. Over natural numbers,
+the recovered subtractions are justified by the same partition.
+Repeated coordinates satisfy $M_{ii}=M_i$.
+
+The shared-separator construction acquires these moments without
+contracting a new full network for every pin choice. Split the observed
+variables into separator $S$ and disjoint private sets $A,B$. For a
+subset $J$ of at most two observed coordinates, define conditional local
+moments
+$$
+ A_{J\cap A}(s)=\sum_a f(s,a)\prod_{i\in J\cap A}a_i,
+ \qquad
+ B_{J\cap B}(s)=\sum_b g(s,b)\prod_{i\in J\cap B}b_i.
+$$
+Finite distributivity gives
+$$
+ M_J=\sum_s\left(\prod_{i\in J\cap S}s_i\right)
+                  A_{J\cap A}(s)B_{J\cap B}(s).          \tag{53.1}
+$$
+In particular cross-private second moments use two conditional first
+moments at the same separator. Products of independently summed moments
+would not express (53.1).
+
+There are $1+\alpha+\binom\alpha2$ required moments for $\alpha$
+observed bits. Once the conditional local moments are acquired on $R$
+separator states, their contractions cost $O(R\alpha^2)$ coefficient
+operations. All $1+2\alpha+4\binom\alpha2$ unary and pair assignments
+then follow with $O(\alpha^2)$ further additions and subtractions.
+For coefficients bounded by $B$ bits, charge their arithmetic and index
+costs as well; the contraction arithmetic is bounded by
+$O(R\alpha^2\mathsf M(B))$ with an appropriate integer multiplication
+bound. Construction and storage of the conditional local moments remain
+additional work and may dominate this bound.
+
+[RestrictedMoments](../formalization/Wimmelbilder/RestrictedMoments.lean)
+checks the additive recovery identities, diagonal identity and the
+cross-private version of (53.1). The full general subset interpretation
+and acquisition costs are ordinary arguments. For a relaxation of the
+original factor network, these are moments of its possibly larger
+support; the two-point isolation theorem requires the exact promised
+support or a separate useful-readout argument.
+
+## 54. Fiber sums and exact linear-syndrome elimination
+
+Suppose a separator map $L:S\to U$ is supplied and one message has the
+form $b(s)=\overline b(Ls)$. The other message need not be invariant.
+Define its pushforward by the exact finite fiber sum
+$$
+ (L_*a)(u)=\sum_{s:Ls=u}a(s).
+$$
+Finite distributivity gives
+$$
+ \sum_s a(s)\overline b(Ls)=\sum_u(L_*a)(u)\overline b(u). \tag{54.1}
+$$
+If $a=\overline a\circ L$, its pushforward is the fiber cardinality
+times $\overline a(u)$. A restriction on $s$ replaces that cardinality
+by the number of retained fiber points, which may be zero or unequal
+between labels. No division or averaging is involved.
+[SharedPushforward](../formalization/Wimmelbilder/SharedPushforward.lean)
+checks these identities over a commutative semiring for supplied finite
+states and maps.
+
+Linear syndromes give a constructive family of such representations.
+Suppose $h_j(s)=\overline h_j(L_js)$ for $s\in\mathbb F_2^m$.
+Take a row-space basis $L$ of the stacked maps, of rank $r$, and write
+$L_j=D_jL$. For affine pins $Ps=b$, put $\rho=\operatorname{rank}[L;P]$.
+Every consistent pair $(z,b)$ has $2^{m-\rho}$ preimages, hence
+$$
+ \sum_{s:Ps=b}\prod_j h_j(s)
+ =2^{m-\rho}\sum_{z:(z,b)\in\operatorname{im}[L;P]}
+                     \prod_j\overline h_j(D_jz).          \tag{54.2}
+$$
+Gaussian elimination determines consistency and multiplicity. After
+descriptor and local-table acquisition, the displayed join uses
+$O(2^r J)$ coefficient operations for $J$ messages, plus linear algebra
+and index handling. It is the stacked rank that controls this bound.
+
+The representation is also closed under exact elimination. Suppose a
+joined factor is $F(y,z)=\overline F(Ay+Bz)$, with $[A\ B]$ of full
+row rank $r$. For $U=\operatorname{im}B$,
+$$
+ \sum_z F(y,z)
+   =2^{\dim z-\operatorname{rank}B}
+                \sum_{u\in U}\overline F(Ay+u).           \tag{54.3}
+$$
+Choose $Q$ with kernel $U$. The inner sum depends only on $QAy$.
+Its table can be built in one pass over the $2^r$ input labels,
+accumulating each coefficient at its coset label $Qw$. It retains at
+most $2^{r-\operatorname{rank}B}$ entries. Multiplicities and coefficient
+bit lengths remain charged.
+
+Consider an exact variable-elimination schedule with polynomial
+descriptor acquisition and polynomially many messages at each join.
+Each active factor occurrence is consumed once by its join, with disjoint
+factor provenance for the incoming partial contractions.
+Let $r_t$ be the joined syndrome rank immediately before each elimination,
+including every factor being joined. If coefficient bit lengths are
+polynomially bounded and
+$$
+                         \sum_t2^{r_t}\le\operatorname{poly}(n),
+                                                               \tag{54.4}
+$$
+then this construction has polynomial total bit cost, including its
+Gaussian and index operations under polynomial-size explicit descriptors.
+Small outgoing rank alone does not suffice: producing it may require
+an expensive joined table. An exact schedule is required; arbitrary
+iterative updates around cycles are outside this assertion.
+
+Query information also matters. For any Boolean function $f(s)$, the
+private-bit factor taking values $f(s)$ at $z=0$ and $1-f(s)$ at $z=1$
+sums to the constant one over $z$. Pinning $z=0$ recovers arbitrary
+$f$. Thus a small scalar message after elimination need not encode the
+restricted messages needed later. Their channels must be retained,
+certified by further pushforwards such as (54.1), or reacquired at their
+actual cost. Formula (54.4) is a sufficient invariant for supplied
+representations; proving it, or a suitable expected-cost version, for
+the arithmetic family remains a separate task. The linear constructions
+and complexity implications are ordinary proofs, distinct from the
+Lean-checked finite identities.

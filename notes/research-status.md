@@ -48,6 +48,12 @@ assignment enumeration. This is one completed sharing example on an
 actual acquired arithmetic boundary; a useful representation bound for
 the full multiplication family remains open.
 
+The same local masks now supply [all small pin queries](shared-boundary-moments.md):
+29 moments recover all 99 one- and two-bit restrictions, with no new
+polynomial evaluations in production. Independent replay checks every
+count. The resulting support remains the 84-word relaxation, so the
+original two-point isolation premise is not supplied by these counts.
+
 [Divided Frobenius](valuation-frobenius.md) provides another exact
 inference route: $2^{k+1}\mid q$ iff $2\mid q$ and
 $2^k\mid(q^2-q)/2$. Its pointwise certificates are Lean-checked and

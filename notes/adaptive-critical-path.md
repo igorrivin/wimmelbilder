@@ -68,14 +68,15 @@ separate verified sampling/readout theorem supplies adequate factor
 success. An inexpensive count of a huge spurious set alone is not that
 readout.
 
-The next concrete reuse test is to acquire the29 moments consisting of
+The next concrete reuse test has now completed: the29 moments consisting of
 the total count, seven first moments and21 distinct mixed moments from
-the already saved local validity masks. These determine all99 assignments
+the already saved local validity masks determine all99 assignments
 of at most two unary pins (including the unpinned query) by exact
 inclusion–exclusion. The intended comparison is shared acquisition plus
 moment readout against99 independent contractions, with every new
-operation charged. This checkpoint is in development, not a reported
-completed result. In parallel, exact shared-state/rank/affine compilation
+operation charged. The [producer and independent replay](shared-boundary-moments.md)
+agree on all moments and restricted counts, with no new polynomial
+evaluation in production. In parallel, exact shared-state/rank/affine compilation
 methods are being assessed for a family theorem; a citation or generic
 low-rank description will not replace arithmetic acquisition.
 
