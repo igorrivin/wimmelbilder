@@ -455,7 +455,18 @@ cost bounds. Infinite expectation, termination, conditional histories
 and arithmetic completion probabilities are not formalized by that
 finite algebra. These three modules and the registered umbrella passed
 targeted cached checks; no full rebuild of earlier modules was made.
-The library now has 103 theorem-bearing modules
+[MaskedOrbitPeeling](Wimmelbilder/MaskedOrbitPeeling.lean) checks finite
+fixed-point/boundary peeling, unique unmatched representatives and the
+rectangle remainder bound. [BoundedScaleRay](Wimmelbilder/BoundedScaleRay.lean)
+checks bounded cross-product equality, a unique primitive-ray parameter
+and its modular converse with explicit coprimality.
+[HalfTurnMaskSplit](Wimmelbilder/HalfTurnMaskSplit.lean) checks the exact
+two-state mask identity, its finite aggregate, and supplied-bijection
+transport of involutions and commutation. Floor-sum boundary acquisition,
+dyadic endpoint bounds and the proposed random-origin admission law are
+not supplied by these finite/algebraic proofs. These three latest modules
+and the registered umbrella passed targeted cached checks.
+The library now has 106 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -475,7 +486,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 103 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 106 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

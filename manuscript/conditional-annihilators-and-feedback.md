@@ -5578,3 +5578,183 @@ sequential equations, and bounding their sum by $qB/\eta$. The
 infinite-expectation, termination and reached-history arguments above
 are ordinary proofs; the finite equations do not supply the arithmetic
 cost or completion hypotheses.
+
+## 90. Exact parity from an acquired mask boundary
+
+Let $I,J$ be masks in the odd units modulo $M=2^m$. For a supplied
+odd scale $u$, put $T=u^{-1}J$, $S=I\cap T$, and
+$g(a)=u^{-1}Na^{-1}$. Split the two masks into their common part and
+$A=I\setminus T$, $B=T\setminus I$. Since $g$ is an involution,
+$$
+ K_N(I,J)\equiv
+ \#\{a\in S:a^2=u^{-1}N\}
+ +\sum_{a\in A}[g(a)\in T]
+ +\sum_{b\in B}[g(b)\in S]\pmod2.
+$$
+The common-to-common nonfixed orbits cancel. The remaining common-to-$B$
+edges are reversed by $g$, producing the last sum. Both correction sums
+therefore enumerate exactly
+$$
+ D(u)=|I\mathbin\triangle u^{-1}J|
+     =|I|+|J|-2|I\cap u^{-1}J|
+$$
+candidate words. [MaskedOrbitPeeling](../formalization/Wimmelbilder/MaskedOrbitPeeling.lean)
+checks finite parity peeling, the unique unmatched boundary representative,
+and the rectangle remainder's injection into the symmetric difference.
+
+For interval masks, $D(u)$ is acquired by one affine modular progression
+count. Prefix counts of $I\setminus u^{-1}J$ are obtained by subtracting
+that intersection count from the source prefix length. Binary search
+unranks their words. For the other difference, unrank the corresponding
+words of $J\setminus uI$ and multiply by $u^{-1}$. These are bijective
+enumerations. Together with at most four root membership tests, this
+gives a conservative $O((D(u)+1)m^4)$ bit bound, with input reduction
+charged separately. The actual integer pair count is not asserted to
+equal the fixed-point count.
+
+In particular, two enormous intervals differing only by a polynomial
+number of endpoint positions have a polynomial-cost parity evaluator
+with $u=1$. A finite public scale catalogue can be scored before any
+boundary words are enumerated. The size of that catalogue, its
+construction and every score computation remain charged.
+
+## 91. Nonwrapping matched masks lie on one primitive ray
+
+Suppose positive masks lie in $[1,A)$ and $[1,B)$ with $AB\le M$.
+For two matched points $b_i\equiv ua_i\pmod M$,
+$$
+ a_1b_2\equiv a_2b_1\pmod M.
+$$
+Both cross-products are below $M$, so they are equal as integers.
+Thus every matched point lies on the same positive rational ray. Write
+one acquired point as $(a,b)=(rt,st)$ with $t=\gcd(a,b)$ and
+$\gcd(r,s)=1$. Every other point is uniquely $(rk,sk)$. All these
+parameters are odd, so $t$ is invertible modulo $2^m$; cancelling it in
+the original congruence gives $ur\equiv s$. Consequently the entire
+matched mask is exactly the odd progression of $k$ satisfying both
+interval bounds. A first point is acquired by floor-sum prefix counting
+and unranking; no list of all matched points is required.
+
+[BoundedScaleRay](../formalization/Wimmelbilder/BoundedScaleRay.lean)
+checks bounded cross-product equality, the unique primitive-ray
+parameter, and the converse with an explicit coprimality hypothesis
+for cancelling $t$. The gcd decomposition and first-point algorithm
+above are ordinary acquisition arguments.
+
+This also identifies a limitation of boundary enumeration on the
+proper-factor boxes. Let disjoint positive nonwrapping interval masks
+have $a,b\ge2$ odd members. If the ray is $(1,1)$, disjointness makes
+the intersection empty. Otherwise one primitive odd coefficient is at
+least three. The matched intersection then has at most
+$\lceil a/3\rceil\le a/2$ members, or at most
+$\lceil b/3\rceil\le b/2$, respectively. Therefore every scale obeys
+$$
+                         D(u)\ge\min(a,b).
+$$
+This is a bound on this particular boundary-enumeration parameter.
+It does not bound other representations or a full factoring algorithm.
+Its constructive implication is to use the boundary evaluator where
+the masks overlap suitably, including possible intermediate modular
+queries, while seeking a different aggregate for disjoint nonwrapping
+boxes.
+
+## 92. A polynomially acquired dyadic decomposition
+
+Write $K_m(S,T)$ for inverse-rectangle parity modulo $2^m$. For $m\ge2$
+put $H=2^{m-1}$. Inversion satisfies
+$f_N(x+H)=f_N(x)+H$. Let $S_0,S_1,T_0,T_1$ be the lower and translated
+upper slices in $[0,H)$, and put
+$A=S_0\mathbin\triangle S_1$, $B=T_0\mathbin\triangle T_1$.
+For odd $x<H$, write the inverse as $y+eH$, where
+$y=f_N(x)\bmod H$ and $e\in\{0,1\}$. Over $\mathbb F_2$, the two
+source positions contribute
+$$
+ S_0(x)T_0(y)+S_1(x)T_1(y)+eA(x)B(y).
+$$
+[HalfTurnMaskSplit](../formalization/Wimmelbilder/HalfTurnMaskSplit.lean)
+checks this two-state identity and its finite aggregate for a supplied
+lift. The dyadic arithmetic instantiation and endpoint-count bound below
+are ordinary proofs.
+The last term retains the otherwise missing high inverse bit.
+Since $K_m(A,H+A)$ is a half-turn matched-mask root query $R_m(A)$,
+linearity gives the exact recurrence
+$$
+ K_m(S,T)=K_{m-1}(S_0,T_0)+K_{m-1}(S_1,T_1)
+          +R_m(A)+K_m(A,H+(A\mathbin\triangle B)).
+$$
+Only the two smaller-modulus diagonal terms recurse. A full-side term
+is the other mask's cardinality, and empty terms vanish. At any depth,
+a nonterminal dyadic block must contain an endpoint of each original
+interval. There are at most two such blocks per depth. Each split emits
+one root term and at most eight interval rectangles from the XOR masks.
+Hence the acquired expression has $O(m)$ nodes and obligations, with
+$O(m^2)$ elementary descriptor work. This is a construction of the
+decomposition, rather than a supplied representation hypothesis.
+
+Its complete evaluation still charges the residuals. With chart leaf
+bounds $L_j$ at residual widths $m_j$, a conservative bound is
+$$
+ O\!\left(B^2+m^3+\sum_j(L_j+1)m_j^3\right),
+$$
+where $B$ is the supplied numerator's bit length. The last term need
+not be polynomial. In particular a cross-half rectangle can reproduce
+or enlarge itself under root peeling; the construction leaves it as an
+explicit obligation rather than repeating that operation indefinitely.
+
+## 93. Random origins and screening before residual evaluation
+
+A seed can change the acquired decomposition itself. Sample an even
+$v$ uniformly modulo $M=2^m$ and conjugate the inverse map:
+$$
+ f_v(x)=N(x+v)^{-1}-v\pmod M.
+$$
+Translate both requested masks by $-v$. The count is preserved, $f_v$
+is an involution, and it commutes with the half-turn. Reduction to each
+smaller power of two preserves this form. The identity and half-turn
+matched terms have fixed-point equations
+$$
+ (x+v)^2=N,
+ \qquad (x+v)^2=N+2^{m-1}\pmod{2^m},
+$$
+respectively. Existing roots can therefore be shifted and tested against
+the current mask. General translations do not preserve the negation
+shortcut; that shortcut is omitted here.
+
+Cyclic interval masks have two boundary points, so the $O(m)$ acquired
+piece bound survives. Translating a residual rectangle back to the
+original inverse coordinates splits it into at most four ordinary
+rectangles. This is a public randomized mathematical construction;
+its translated implementation and admission probabilities remain to be
+established. A single seed correlates the dyadic origins at all widths.
+The supplied-bijection transport of involution and commutation is also
+checked in `HalfTurnMaskSplit`; that generic theorem does not assert
+the arithmetic cost or probability bound.
+
+For each acquired residual, score its chart bound $L_j$ and its boundary
+size $D_j(u)$ for a fixed constant-sized public catalogue of scales.
+With empty terms removed, define
+$$
+ C_j=\min\{L_j,\min_u D_j(u)\},\qquad
+ \Lambda(v)=\sum_j(C_j+1).
+$$
+The score costs $O(m^4)$ bit work to acquire. Choosing the corresponding
+exact evaluator for each residual gives total evaluation work
+$O(m^4(1+\Lambda(v)))$. Thus a chosen cutoff $K$ rejects an expensive
+representation before enumeration, while every admitted representation
+can be evaluated with the stated sufficient resources.
+
+Let $\rho_K=\Pr(\Lambda(v)\le K)>0$, let $A$ be screening work, and
+let $C$ be the subsequent evaluation work on admission. Fresh local
+retries have mean cost
+$$
+ \frac{\mathbb E[A]}{\rho_K}
+       +\mathbb E[C\mid\Lambda(v)\le K].
+$$
+This follows by applying Section 89 to the attempt cost
+$A+\mathbf1_{\{\Lambda\le K\}}C$. For fixed $c,d\ge0$, $m=O(n)$,
+$K\le n^c$ and $\rho_K\ge n^{-d}$ uniformly at reached query histories,
+the sufficient full prefix-query
+bound is $O(n^{\max(c,d)+5})$, plus outside preparation and readout.
+Only the screening work is paid again on rejected seeds. The remaining
+probability theorem now concerns an explicit, publicly scored event;
+the decomposition theorem itself does not establish that probability.

@@ -1,0 +1,119 @@
+{
+  "all_passed": true,
+  "auditor": {
+    "bytes": 6109,
+    "path": "code/audit_inverse_dyadic_certificates.py",
+    "sha256": "7bce404fdd1a3d1529bd077d681b0ad2d4d5ea39577eff94a16f79f0707c99bc"
+  },
+  "counts": {
+    "full_image": 12,
+    "matched": 6,
+    "nodes": 12326,
+    "residual_rectangles": 12326,
+    "root_obligations": 12314,
+    "split": 12308
+  },
+  "large": [
+    {
+      "counts": {
+        "full_image": 1,
+        "matched": 1,
+        "nodes": 2051,
+        "residual_rectangles": 2051,
+        "root_obligations": 2050,
+        "split": 2049
+      },
+      "input_bits": 2048,
+      "shape": "factor_initial"
+    },
+    {
+      "counts": {
+        "full_image": 1,
+        "matched": 1,
+        "nodes": 2052,
+        "residual_rectangles": 2052,
+        "root_obligations": 2051,
+        "split": 2050
+      },
+      "input_bits": 2048,
+      "shape": "factor_left_half"
+    },
+    {
+      "counts": {
+        "matched": 1,
+        "nodes": 1,
+        "residual_rectangles": 0,
+        "root_obligations": 1
+      },
+      "input_bits": 2048,
+      "shape": "quarter_matched"
+    },
+    {
+      "counts": {
+        "full_image": 4,
+        "nodes": 11,
+        "residual_rectangles": 12,
+        "root_obligations": 7,
+        "split": 7
+      },
+      "input_bits": 2048,
+      "shape": "long_skew"
+    },
+    {
+      "counts": {
+        "full_image": 1,
+        "matched": 1,
+        "nodes": 4099,
+        "residual_rectangles": 4099,
+        "root_obligations": 4098,
+        "split": 4097
+      },
+      "input_bits": 4096,
+      "shape": "factor_initial"
+    },
+    {
+      "counts": {
+        "full_image": 1,
+        "matched": 1,
+        "nodes": 4100,
+        "residual_rectangles": 4100,
+        "root_obligations": 4099,
+        "split": 4098
+      },
+      "input_bits": 4096,
+      "shape": "factor_left_half"
+    },
+    {
+      "counts": {
+        "matched": 1,
+        "nodes": 1,
+        "residual_rectangles": 0,
+        "root_obligations": 1
+      },
+      "input_bits": 4096,
+      "shape": "quarter_matched"
+    },
+    {
+      "counts": {
+        "full_image": 4,
+        "nodes": 11,
+        "residual_rectangles": 12,
+        "root_obligations": 7,
+        "split": 7
+      },
+      "input_bits": 4096,
+      "shape": "long_skew"
+    }
+  ],
+  "producer_calls": 0,
+  "record_binding": {
+    "bytes": 24440548,
+    "path": "code/results/inverse-dyadic-cancellation-checks.json.gz",
+    "sha256": "98abe9e17a506ce892d709bd28f1a5e689e3c3a94e7bf9dfa96d715c61f3cd3c"
+  },
+  "residual_calls": 0,
+  "root_calls": 0,
+  "schema": "inverse-dyadic-certificate-audit-v1",
+  "scope": "Independent endpoint-cell reconstruction of all eight saved large decomposition certificates; no full parity or factor answer.",
+  "seconds": 1.692158583085984
+}

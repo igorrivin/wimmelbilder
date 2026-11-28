@@ -1,0 +1,127 @@
+{
+  "call_count_method": "Reconstructed from the deterministic declared loops; failure occurs after the final check_plan has returned.",
+  "cause": "The surviving original cross-half rectangle can merge with its adjacent matched interval, so its exact descriptor need not appear. Correct invariant is target containment and no smaller source/leaf bound.",
+  "checker_sha256": "7485419c44e30250e7fc7563b2fcf5912f6fbbb96589bed1a7961fd91e6a71a6",
+  "checker_source": "#!/usr/bin/env python3\n\"\"\"Predeclared literal checks and large descriptor-only controls.\"\"\"\nimport argparse\nfrom collections import Counter\nfrom hashlib import sha256\nimport json\nfrom math import isqrt\nfrom pathlib import Path\nimport random\nfrom time import perf_counter\n\nfrom inverse_dyadic_cancellation import decompose_inverse_rectangle\n\nHERE = Path(__file__).resolve().parent\nDECL = HERE/'results/inverse-dyadic-cancellation-declaration.json'\nRESULT = HERE/'results/inverse-dyadic-cancellation-checks.json'\nMAPS = {}\n\n\ndef seal(path):\n    data = path.read_bytes()\n    return dict(path=str(path.relative_to(HERE.parent)), bytes=len(data),\n                sha256=sha256(data).hexdigest())\n\n\ndef declare():\n    fixture = HERE/'results/large-carry-incidence-declaration.json'\n    inputs = json.loads(fixture.read_text())['inputs']\n    data = dict(schema='inverse-dyadic-cancellation-declaration-v1',\n                source=seal(HERE/'inverse_dyadic_cancellation.py'),\n                checker=seal(Path(__file__)), input_binding=seal(fixture),\n                exhaustive_widths=[2, 3], random_widths=list(range(4, 11)),\n                random_cases_per_width=256, seed=161803398,\n                width_one_N=[1,3], width_one_intervals=[[0,0],[0,1],[0,2],[1,2],[2,2]],\n                nonshrinking_case=dict(N=1,bits=6,incoming=[0,8],target=[40,48]),\n                arbitrary_mask_widths=list(range(2, 7)), arbitrary_masks_per_width=128,\n                eight_fiber_widths=list(range(6, 11)), eight_fiber_N=[1, 3, 5, 7, 11],\n                large_inputs=[dict(N=x['N'],input_bits=x['input_bits']) for x in inputs],\n                large_shapes=['factor_initial','factor_left_half','quarter_matched','long_skew'],\n                scope='Literal bounded parity controls; large decomposition acquisition only. No residual-chart calls or factor readout.')\n    DECL.write_text(json.dumps(data,indent=2,sort_keys=True)+'\\n')\n    return data\n\n\ndef values(N,m):\n    key = N%(1<<m),m\n    if key not in MAPS:\n        M=1<<m\n        MAPS[key]={a:N*pow(a,-1,M)%M for a in range(1,M,2)}\n    return MAPS[key]\n\n\ndef count(N,m,left,right):\n    return sum(left[0]<=a<left[1] and right[0]<=b<right[1]\n               for a,b in values(N,m).items())\n\n\ndef root_parity(N,term,stats):\n    M=1<<term['bits'];u=term['scale']\n    stats['literal_root_candidates']+=M//2\n    return sum(a*a*u%M==N%M and any(l<=a//2<h for l,h in term['source_indices'])\n               for a in range(1,M,2))%2\n\n\ndef check_plan(N,m,left,right,stats):\n    plan=decompose_inverse_rectangle(N,m,left,right)\n    stats['decomposition_calls']+=1\n    stats['nodes']+=len(plan['trace'])\n    stats['root_obligations']+=len(plan['root_terms'])\n    stats['residual_rectangles']+=len(plan['residual_rectangles'])\n    depth=Counter(x['depth'] for x in plan['trace'] if x['decision']=='split')\n    assert max(depth.values(),default=0)<=2\n    assert len(plan['trace'])<=4*m+1\n    assert len(plan['residual_rectangles'])<=8*plan['work']['splits']\n    answer=plan['constant_parity']\n    for term in plan['root_terms']:\n        answer ^= root_parity(N,term,stats)\n    for term in plan['residual_rectangles']:\n        M=1<<term['bits'];a,b=term['incoming'],term['target']\n        assert 0<=a[0]<a[1]<=M//2<=b[0]<b[1]<=M\n        answer ^= count(N,term['bits'],a,b)%2\n    expected=count(N,m,left,right)%2\n    assert answer==expected,(N,m,left,right,plan,answer,expected)\n    stats['literal_complete_answers']+=1\n    return plan\n\n\ndef large_shape(N,n,name):\n    if name.startswith('factor_'):\n        m=n+(n+1)//2\n        upper=isqrt(N)+1\n        if name=='factor_left_half':upper=(2+upper)//2\n        return m,(2,upper),(2,N)\n    M=1<<n\n    if name=='quarter_matched':return n,(0,M//4),(M//4,M//2)\n    return n,(M//7,6*M//7),(M//5,4*M//5)\n\n\ndef leaf_bound(m,left,right):\n    return min(1<<((m+1)//2-1),left[1]//2-left[0]//2,right[1]//2-right[0]//2)\n\n\ndef run():\n    declaration=json.loads(DECL.read_text())\n    assert declaration['source']==seal(HERE/'inverse_dyadic_cancellation.py')\n    assert declaration['checker']==seal(Path(__file__))\n    stats=Counter();randomizer=random.Random(declaration['seed'])\n    for m in declaration['exhaustive_widths']:\n        M=1<<m;intervals=[(a,b) for a in range(M+1) for b in range(a,M+1)]\n        for N in range(1,M,2):\n            for left in intervals:\n                for right in intervals:check_plan(N,m,left,right,stats)\n    # Width one tests the degenerate one-unit base separately.\n    for N in (1,3):\n        for left in ((0,0),(0,1),(0,2),(1,2),(2,2)):\n            for right in ((0,0),(0,1),(0,2),(1,2),(2,2)):\n                check_plan(N,1,left,right,stats)\n    for m in declaration['random_widths']:\n        M=1<<m\n        for _ in range(declaration['random_cases_per_width']):\n            N=randomizer.randrange(M)|1\n            left=tuple(sorted(randomizer.randrange(M+1) for _ in range(2)))\n            right=tuple(sorted(randomizer.randrange(M+1) for _ in range(2)))\n            check_plan(N,m,left,right,stats)\n    for m in declaration['arbitrary_mask_widths']:\n        M=1<<m;H=M//2;units=list(range(1,M,2));small=list(range(1,H,2))\n        for _ in range(declaration['arbitrary_masks_per_width']):\n            N=randomizer.randrange(M)|1\n            S={x for x in units if randomizer.getrandbits(1)}\n            T={x for x in units if randomizer.getrandbits(1)}\n            s0={x for x in small if x in S};s1={x for x in small if x+H in S}\n            t0={x for x in small if x in T};t1={x for x in small if x+H in T}\n            A,B=s0^s1,t0^t1;D=A^B\n            f,g=values(N,m),values(N,m-1)\n            lhs=sum(f[x] in T for x in S)%2\n            lower=(sum(g[x] in t0 for x in s0)+sum(g[x] in t1 for x in s1))%2\n            matched=sum(x*x*(1+H)%M==N%M for x in A)%2\n            residual=sum(f[x]-H in D for x in A)%2\n            assert lhs==lower^matched^residual\n            for x in small:\n                y=g[x];e=f[x]//H\n                pair=(int(x in S)*int(f[x] in T)+int(x+H in S)*int(f[x+H] in T))%2\n                formula=(int(x in s0)*int(y in t0)+int(x in s1)*int(y in t1)+e*int(x in A)*int(y in B))%2\n                assert pair==formula\n                stats['literal_half_fiber_identities']+=1\n            stats['arbitrary_mask_identities']+=1\n    for m in declaration['eight_fiber_widths']:\n        M=1<<m;h=M//8\n        for N in declaration['eight_fiber_N']:\n            f=values(N,m)\n            for a in range(1,h,2):\n                for j in range(8):\n                    assert f[a+j*h]==(f[a]-N*j*h)%M\n                    stats['eight_fiber_values']+=1\n    # An actual recurrence obstruction: this cross-half rectangle survives.\n    nonshrinking=check_plan(1,6,(0,8),(40,48),stats)\n    assert any(t['bits']==6 and t['incoming']==[0,8] and t['target']==[40,48]\n               for t in nonshrinking['residual_rectangles'])\n    large=[]\n    for fixture in declaration['large_inputs']:\n        N,n=fixture['N'],fixture['input_bits'];assert N.bit_length()==n\n        for name in declaration['large_shapes']:\n            m,left,right=large_shape(N,n,name);start=perf_counter()\n            plan=decompose_inverse_rectangle(N,m,left,right)\n            seconds=perf_counter()-start\n            splits=Counter(t['depth'] for t in plan['trace'] if t['decision']=='split')\n            assert max(splits.values(),default=0)<=2\n            assert len(plan['trace'])<=4*m+1\n            assert len(plan['residual_rectangles'])<=8*plan['work']['splits']\n            total_bound=sum(leaf_bound(t['bits'],t['incoming'],t['target']) for t in plan['residual_rectangles'])\n            original_bound=leaf_bound(m,left,right)\n            for t in plan['residual_rectangles']:\n                modulus=1<<t['bits']\n                assert t['incoming'][1]<=modulus//2<=t['target'][0]\n            large.append(dict(input_bits=n,N=N,shape=name,bits=m,incoming=left,target=right,\n                              acquisition_seconds=seconds,plan=plan,\n                              original_chart_leaf_bound=original_bound,\n                              residual_chart_leaf_bound_sum=total_bound,\n                              actual_root_calls=0,actual_residual_calls=0,\n                              scope='Decomposition acquisition only; no full parity or factor answer.'))\n            stats['large_decomposition_calls']+=1\n    assert declaration['source']==seal(HERE/'inverse_dyadic_cancellation.py')\n    return dict(schema='inverse-dyadic-cancellation-checks-v1',all_passed=True,\n                declaration_binding=seal(DECL),source=declaration['source'],\n                checker=declaration['checker'],counts=dict(stats),large=large,\n                nonshrinking_example=nonshrinking,\n                execution_history='One declared execution. No prior producer calls, restarts, or abandoned controls.')\n\n\ndef main():\n    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--declare',action='store_true')\n    args=parser.parse_args()\n    if args.declare:\n        declare();print('declaration written');return\n    start=perf_counter();result=run();result['seconds']=perf_counter()-start\n    RESULT.write_text(json.dumps(result,separators=(',',':'),sort_keys=True)+'\\n')\n    print(json.dumps(dict(all_passed=True,counts=result['counts'],seconds=result['seconds'])))\n\n\nif __name__=='__main__':main()\n",
+  "completed_before_failure": {
+    "arbitrary_mask_identities": 640,
+    "decomposition_calls": 10393,
+    "eight_fiber_values": 4960,
+    "large_decomposition_calls": 0,
+    "literal_complete_answers": 10393
+  },
+  "declaration": {
+    "arbitrary_mask_widths": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "arbitrary_masks_per_width": 128,
+    "checker": {
+      "bytes": 9313,
+      "path": "code/check_inverse_dyadic_cancellation.py",
+      "sha256": "7485419c44e30250e7fc7563b2fcf5912f6fbbb96589bed1a7961fd91e6a71a6"
+    },
+    "eight_fiber_N": [
+      1,
+      3,
+      5,
+      7,
+      11
+    ],
+    "eight_fiber_widths": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "exhaustive_widths": [
+      2,
+      3
+    ],
+    "input_binding": {
+      "bytes": 3250,
+      "path": "code/results/large-carry-incidence-declaration.json",
+      "sha256": "b4450e3e19adaeffddf466263bb33d5457ca961a448cf408c586b42d6b3917a8"
+    },
+    "large_inputs": [
+      {
+        "N": 19641572457949707961259416691569045003053018905409893944982032627031991934206278830467881556778532303197669485021582593419726196028566281708137858795029032882952773251071914031944172201877960163608384654037349397360393572756991934322260169188883693693201973050784541227077526933110439085671367359729249293427897563913758832915389677285453379337459539136185625723315491577836004240779431083603157200592185561756031509763164080589811651074092806653233809884972826372977758068565816458081841971821660089050415190125009034505261607228602524388549833299560423867053012483904279769168219425688011016391545921468943159344303,
+        "input_bits": 2048
+      },
+      {
+        "N": 644188327078394118515306193698313220579869751275405531261392580586871743023537512601899959035714821855470296100027691572818453359456487975443922219067321984948678039263076558973363175140325709150362217666999335278560732137849052001103959150388594680526359782845104020576228033044419467935888191653961873399352770244280522701795356674973087441125077353241035889395994736261205183839193227075499345882571807749802377100185550559675990438584497834784314231706051339529168867027900962477507014421562530619085236553844144304859747713036322781792230286222120085921952609835064864402444720595632399544794078470537311086190068427122250254848372382772361859962358661089925262440338603462156423045277240274666438944239311158053716479381633041644334810394370771860751799832389932185015731395062033182068951213757050847699389394546009148928180071344309884055949049622655982720424081949763322491130442936235849725950007198454790481109377572100517233253365379866469976978478175497936093979001812560163917849425421446755515474205889944665926694859497470523996914630272396881307465273357963093298117401141346909144179226562397832638752032385540060730129307803971966432682507398637741399075309089827277512635073217364401551326819056759746302987670373,
+        "input_bits": 4096
+      }
+    ],
+    "large_shapes": [
+      "factor_initial",
+      "factor_left_half",
+      "quarter_matched",
+      "long_skew"
+    ],
+    "nonshrinking_case": {
+      "N": 1,
+      "bits": 6,
+      "incoming": [
+        0,
+        8
+      ],
+      "target": [
+        40,
+        48
+      ]
+    },
+    "random_cases_per_width": 256,
+    "random_widths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "schema": "inverse-dyadic-cancellation-declaration-v1",
+    "scope": "Literal bounded parity controls; large decomposition acquisition only. No residual-chart calls or factor readout.",
+    "seed": 161803398,
+    "source": {
+      "bytes": 6873,
+      "path": "code/inverse_dyadic_cancellation.py",
+      "sha256": "2d1830f8af55daabce3759ac21579bf67fa6d387d0b391d07132a933a77f5ac5"
+    },
+    "width_one_N": [
+      1,
+      3
+    ],
+    "width_one_intervals": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  "declaration_sha256": "60aa9194fbada080039f297967b191abb882452b7a9565123821296d9e4b19d9",
+  "schema": "inverse-dyadic-cancellation-initial-attempt-v1",
+  "source_changed": false,
+  "status": "failed_checker_obstruction_expectation"
+}

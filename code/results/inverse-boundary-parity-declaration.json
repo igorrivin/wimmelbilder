@@ -1,0 +1,23 @@
+{
+  "source_sha256": {
+    "inverse_boundary_parity.py": "7d5f4685a2d2ac2ad3289caaa02dbaa44d85f624d589e99e94ad8803ebe6f71a",
+    "carry_interval_counts.py": "99b0806afe44835ec6273ffe3b2d1419105adebdd1b84f62a43840e940238835",
+    "inverse_involution_parity.py": "16e2da5fec85c1348b786ea5bc84bbc1ade52b91cec533348dd881f4f014ff23",
+    "check_inverse_boundary_parity.py": "08d6885a945e218846c9b1db7764fc02fbb7da497f0b4bf290b66e0e139a5cb4"
+  },
+  "caps": {
+    "max_word_bits": 4096,
+    "max_input_bits": 8192,
+    "max_boundary": 4096,
+    "max_prefix_counts": 100000,
+    "max_bit_work": 2000000000
+  },
+  "policy": "scale1 direct interval differences; other scales exact floor-prefix unranking; no scale search",
+  "small": "m1..3 every odd N,scale and every interval pair; m4..8 128 seeded signed cases each",
+  "seed": 99991,
+  "large": "m2048/4096,N=2^m-159,u1,I=[M/4,3M/4),J=I shifted by0 or2",
+  "tall": "m2048/4096,n=floor(2m/3),N=2^n-159,I=[2,isqrtN+1),J=[2,N),u1; default Dcap",
+  "cap_controls": "all budgets0..511 plus every503 through one fixed generic completion; Dcap,prefixcap,widthcap,inputcap",
+  "development": "No calls to this new producer before this declaration; frozen primitives have their own prior records",
+  "scope": "parity only; no public factor readout or semiprimality claim for large inputs"
+}

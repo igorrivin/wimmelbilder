@@ -59,9 +59,14 @@ inverse charts reduce to the existing affine floor sums, with all chart
 construction charged. Its general chart bound is exponential. A distinct
 [involution identity](inverse-aggregation-formalization.md) merges scaled
 copies of the same mask directly in parity, using at most four modular
-square roots. The next structural question is whether the unrelated
-interval masks reached by factor bisection admit similarly inexpensive
-aggregations or decompositions.
+square roots. The [boundary correction](inverse-mask-peeling.md) extends
+this to masks with a cheaply acquired small symmetric difference.
+For disjoint positive nonwrapping interval masks, however, every scale's
+boundary size is at least the smaller mask cardinality (when both are
+at least two). A new checked primitive-ray theorem explains that scoped
+limitation. Boundary enumeration is therefore useful for suitable
+intermediate modular masks, while the original oriented boxes need a
+different aggregate.
 
 The probabilistic requirement can be localized to these reached queries.
 [Certified local retries](prefix-retry-composition.md) give the sum of
@@ -71,24 +76,37 @@ every unused prefix. A useful next randomized policy must change the
 acquired aggregation and prove this pathwise expected bound; merely
 retrying the deterministic chart traversal leaves its cost unchanged.
 
-One concrete next decomposition would express a reached query's Boolean
-indicator as an XOR of $h$ matched-mask terms and acquired residual
-interval terms. Matched terms use the checked involution identity;
-residual terms use the complete chart counter. If $D$ charges acquiring
-and certifying the decomposition and its membership descriptors, and
-$L_j$ bounds the acquired charts of residual term $j$, the resulting
-query work is bounded by
+That decomposition is now [actually acquired](inverse-dyadic-cancellation.md):
+the half-turn recurrence produces $O(m)$ root and residual interval
+obligations in polynomial work. Only two smaller-modulus diagonal terms
+recurse; unmatched cross-half terms remain explicit. The complete chart
+evaluation has bound
 $$
- D+O\!\left(hm^2+\text{membership work}
-                      +\sum_j(L_j+1)m^3\right).
+ O\!\left(B^2+m^3+\sum_j(L_j+1)m_j^3\right).
 $$
-The decomposition must preserve the actual query indicator, including
-both masks; a supplied list with no acquired identity is insufficient.
-A bound on this complete expression in expectation, divided by exact
-completion probability, would address the local-retry target even if
-some decompositions are large. The present depth-first child order only
-permutes a fixed semantic chart tree. New randomness must change the
-aggregation, the residual terms, or a separately verified stopping rule.
+The actual-width construction controls acquire all descriptors and retain
+all residuals; their available chart bounds do not improve. The next
+policy should therefore change these residuals or their evaluation,
+rather than only reorder a fixed tree.
+
+[Random dyadic origins](random-dyadic-origins.md) now supply a specific
+mathematical seed law: sample even $v$, conjugate the inverse map by that
+translation and translate both masks. The half-turn recurrence survives;
+general negation shortcuts do not. Each residual translates back into at
+most four ordinary inverse-interval queries. Score both chart and selected
+boundary bounds before expensive work, and reject a decomposition whose
+total score exceeds a public threshold. The exact mean work is screening
+cost divided by admission probability, plus evaluation cost conditional
+on admission. One seed correlates all smaller dyadic origins.
+
+The next implementation checkpoint is the translated construction with
+only identity and half-turn matched shortcuts, independently checked
+against literal parity. Then declare the seed law and compare complete
+screened trials, including every rejection and all residual work. The
+theoretical checkpoint is an inverse-polynomial admission probability on
+the reached arithmetic queries, or a sharper bound using actual work
+when the conservative score is too large. Neither is inferred from the
+origin-zero descriptor controls.
 
 The next structural target is a shared sum of those acquired fibers with
 both arithmetic endpoints retained. A proved family merge, a sufficiently

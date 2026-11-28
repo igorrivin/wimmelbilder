@@ -1,0 +1,333 @@
+{
+  "all_passed": true,
+  "checker": {
+    "bytes": 10013,
+    "path": "code/check_inverse_dyadic_cancellation.py",
+    "sha256": "9797596fc07783d1d1f0d7117033043933acd5b476678d58a5fa19c279410999"
+  },
+  "counts": {
+    "arbitrary_mask_identities": 640,
+    "decomposition_calls": 10393,
+    "eight_fiber_values": 4960,
+    "large_decomposition_calls": 8,
+    "literal_complete_answers": 10393,
+    "literal_half_fiber_identities": 3968,
+    "literal_root_candidates": 475564,
+    "nodes": 18190,
+    "residual_rectangles": 12383,
+    "root_obligations": 9703
+  },
+  "declaration_binding": {
+    "bytes": 3791,
+    "path": "code/results/inverse-dyadic-cancellation-declaration.json",
+    "sha256": "54ee5174634eef269a975b0ed9633cffc7ff22cedbd2a1d2f35d5cfacd103f11"
+  },
+  "execution_history": {
+    "corrected_checker_execution": 1,
+    "initial_attempt_binding": {
+      "bytes": 14252,
+      "path": "code/results/inverse-dyadic-cancellation-initial-attempt.json",
+      "sha256": "339fed4f02a4ac57be85e7e90ff2d3ef3f88128f1d2e76b4f7e16b243e6dfff3"
+    },
+    "prior_decomposition_calls": 10393,
+    "scope": "Initial run stopped on an overly strict descriptor-equality expectation after all literal identities passed; this corrected pass retains all repeated work. Producer source unchanged.",
+    "total_arbitrary_mask_identities": 1280,
+    "total_decomposition_calls": 20794,
+    "total_eight_fiber_values": 9920
+  },
+  "full_record": {
+    "bytes": 24440548,
+    "encoding": "gzip, mtime=0; exact original JSON bytes; no arithmetic rerun",
+    "path": "code/results/inverse-dyadic-cancellation-checks.json.gz",
+    "sha256": "98abe9e17a506ce892d709bd28f1a5e689e3c3a94e7bf9dfa96d715c61f3cd3c",
+    "uncompressed_bytes": 110235840,
+    "uncompressed_sha256": "3d468f82595381f4dde0383dafd7c3029af809e5e4b3a52f259274bc994d0dd8"
+  },
+  "large": [
+    {
+      "acquisition_seconds": 0.03942804201506078,
+      "actual_residual_calls": 0,
+      "actual_root_calls": 0,
+      "bits": 3072,
+      "input_bits": 2048,
+      "original_chart_leaf_bound": 70074197209011442162006303249187108873423455191319824928906071423425854651526067593401026632601535292985363164479375138663903960505192506178217421117809012026709394691157629749716691480599565058456051044807599502240951039581253941319328066814768573587431909673706896522296444710407483774127976243236911789271,
+      "original_leaf_bound_bits": 1023,
+      "residual_chart_leaf_bound_sum": 72145969847140982691153403955994063286367686179379690859259965433016085402922772381555562829004184281917088083800189660765488157207647120467522138918629329455696604346329855588874306872868230217934768775080899627984952702749644215506103372526496705061100780210533781746909319682896141334414412038483459122592390,
+      "residual_leaf_bound_sum_bits": 1033,
+      "scope": "Decomposition acquisition only; no full parity or factor answer.",
+      "shape": "factor_initial",
+      "work": {
+        "acquisition_bit_upper_model": 6457137152,
+        "descriptor_bit_proxy": 121840701,
+        "max_pending": 2,
+        "nodes": 2051,
+        "residual_rectangles": 2051,
+        "root_calls": 0,
+        "root_terms": 2050,
+        "splits": 2049,
+        "stored_interval_endpoints": 12306
+      }
+    },
+    {
+      "acquisition_seconds": 0.03443633299320936,
+      "actual_residual_calls": 0,
+      "actual_root_calls": 0,
+      "bits": 3072,
+      "input_bits": 2048,
+      "original_chart_leaf_bound": 35037098604505721081003151624593554436711727595659912464453035711712927325763033796700513316300767646492681582239687569331951980252596253089108710558904506013354697345578814874858345740299782529228025522403799751120475519790626970659664033407384286793715954836853448261148222355203741887063988121618455894635,
+      "original_leaf_bound_bits": 1022,
+      "residual_chart_leaf_bound_sum": 36143059120779502787738708281246218752057266544881165254558888787931468556112912258371182441134693676251529405064574205521407982564328752739939286880432473736523059585370436149293363878363253142155998983437159069063826941483962354175984270129594546562411965092432633223355443572720007447994691508876554221563928,
+      "residual_leaf_bound_sum_bits": 1032,
+      "scope": "Decomposition acquisition only; no full parity or factor answer.",
+      "shape": "factor_left_half",
+      "work": {
+        "acquisition_bit_upper_model": 6460283904,
+        "descriptor_bit_proxy": 121888828,
+        "max_pending": 2,
+        "nodes": 2052,
+        "residual_rectangles": 2052,
+        "root_calls": 0,
+        "root_terms": 2051,
+        "splits": 2050,
+        "stored_interval_endpoints": 12312
+      }
+    },
+    {
+      "acquisition_seconds": 3.124994691461325e-05,
+      "actual_residual_calls": 0,
+      "actual_root_calls": 0,
+      "bits": 2048,
+      "input_bits": 2048,
+      "original_chart_leaf_bound": 89884656743115795386465259539451236680898848947115328636715040578866337902750481566354238661203768010560056939935696678829394884407208311246423715319737062188883946712432742638151109800623047059726541476042502884419075341171231440736956555270413618581675255342293149119973622969239858152417678164812112068608,
+      "original_leaf_bound_bits": 1024,
+      "residual_chart_leaf_bound_sum": 0,
+      "residual_leaf_bound_sum_bits": 0,
+      "scope": "Decomposition acquisition only; no full parity or factor answer.",
+      "shape": "quarter_matched",
+      "work": {
+        "acquisition_bit_upper_model": 4198400,
+        "descriptor_bit_proxy": 34833,
+        "max_pending": 1,
+        "nodes": 1,
+        "residual_rectangles": 0,
+        "root_calls": 0,
+        "root_terms": 1,
+        "splits": 0,
+        "stored_interval_endpoints": 2
+      }
+    },
+    {
+      "acquisition_seconds": 0.0002013749908655882,
+      "actual_residual_calls": 0,
+      "actual_root_calls": 0,
+      "bits": 2048,
+      "input_bits": 2048,
+      "original_chart_leaf_bound": 89884656743115795386465259539451236680898848947115328636715040578866337902750481566354238661203768010560056939935696678829394884407208311246423715319737062188883946712432742638151109800623047059726541476042502884419075341171231440736956555270413618581675255342293149119973622969239858152417678164812112068608,
+      "original_leaf_bound_bits": 1024,
+      "residual_chart_leaf_bound_sum": 808961910688042158478187335855061130128089640524037957730435365209797041124754334097188147950833912095040512459421270109464553959664874801217813437877633559699955520411894683743359988205607423537538873284382525959771678070541082966632608997433722567235077298080638342079762606723158723371759103483309008617472,
+      "residual_leaf_bound_sum_bits": 1027,
+      "scope": "Decomposition acquisition only; no full parity or factor answer.",
+      "shape": "long_skew",
+      "work": {
+        "acquisition_bit_upper_model": 25180160,
+        "descriptor_bit_proxy": 493641,
+        "max_pending": 3,
+        "nodes": 11,
+        "residual_rectangles": 12,
+        "root_calls": 0,
+        "root_terms": 7,
+        "splits": 7,
+        "stored_interval_endpoints": 64
+      }
+    },
+    {
+      "acquisition_seconds": 0.10404904198367149,
+      "actual_residual_calls": 0,
+      "actual_root_calls": 0,
+      "bits": 6144,
+      "input_bits": 4096,
+      "original_chart_leaf_bound": 12690432686461030578000813771099756366267938786111323492733243818889263797070971433754212995396284490384711062007710168781207022007385059869037560034536353717936829304405342128904166864408903369336049794118340067095404881514278554308588895072749074688971010358732044108141787314309921784598831829147516104794287772028946869474678998572505811479124949398851849529571660435524636548899998288110986357721791813565894545695705419714119951707925501544619131554950908545028342250571223196434095766701281234356599000951053161508029638337350560586264657071295055094711054413955836292239608916630507434649012882975434643621391,
+      "original_leaf_bound_bits": 2047,
+      "residual_chart_leaf_bound_sum": 26060394446002884722780383921214270259175986552984039967628013417969404702931430301523088054969302403242731106138735454189749721696297248712491123783220509758609067780702657702474196436653050462615034185375099545180952204204427934643077661888546828357550123891611458770841693357541190646020811633980679461318605865110789468287601151651217365559470084696533628361223643213798623988972896697785084215564275575436343976654790470600981131119454283688984503245671587501897790429766152297868141121276652873847675049868762563442250577001150839066744816308726736195732171179392826585540723285618867981038861725801733077327497774,
+      "residual_leaf_bound_sum_bits": 2058,
+      "scope": "Decomposition acquisition only; no full parity or factor answer.",
+      "shape": "factor_initial",
+      "work": {
+        "acquisition_bit_upper_model": 25799172096,
+        "descriptor_bit_proxy": 486950973,
+        "max_pending": 2,
+        "nodes": 4099,
+        "residual_rectangles": 4099,
+        "root_calls": 0,
+        "root_terms": 4098,
+        "splits": 4097,
+        "stored_interval_endpoints": 24594
+      }
+    },
+    {
+      "acquisition_seconds": 0.1039470419054851,
+      "actual_residual_calls": 0,
+      "actual_root_calls": 0,
+      "bits": 6144,
+      "input_bits": 4096,
+      "original_chart_leaf_bound": 6345216343230515289000406885549878183133969393055661746366621909444631898535485716877106497698142245192355531003855084390603511003692529934518780017268176858968414652202671064452083432204451684668024897059170033547702440757139277154294447536374537344485505179366022054070893657154960892299415914573758052397143886014473434737339499286252905739562474699425924764785830217762318274449999144055493178860895906782947272847852709857059975853962750772309565777475454272514171125285611598217047883350640617178299500475526580754014819168675280293132328535647527547355527206977918146119804458315253717324506441487717321810695,
+      "original_leaf_bound_bits": 2046,
+      "residual_chart_leaf_bound_sum": 13042887655687903391968192774378234885954261215278131307306739952803591615262786122195298240480047486111750264131375437263656067870156009416114599451644791233022470719655734193366002385190934134676853142481668112657571506983728245875847419839346163253464032956164461429528988466084905244795004648819487246764097175385095309455377561591551418865595826848241192472477074909814547197866396971939869917020528977647732602844620972871865270813992863741881247542533084790962829115160291155759185580850127406634664260664594313631191108601242184478238304333157027946151505806482697982488041264914579878025003666944759567251334948,
+      "residual_leaf_bound_sum_bits": 2057,
+      "scope": "Decomposition acquisition only; no full parity or factor answer.",
+      "shape": "factor_left_half",
+      "work": {
+        "acquisition_bit_upper_model": 25805464576,
+        "descriptor_bit_proxy": 487047228,
+        "max_pending": 2,
+        "nodes": 4100,
+        "residual_rectangles": 4100,
+        "root_calls": 0,
+        "root_terms": 4099,
+        "splits": 4098,
+        "stored_interval_endpoints": 24600
+      }
+    },
+    {
+      "acquisition_seconds": 5.025009158998728e-05,
+      "actual_residual_calls": 0,
+      "actual_root_calls": 0,
+      "bits": 4096,
+      "input_bits": 4096,
+      "original_chart_leaf_bound": 16158503035655503650357438344334975980222051334857742016065172713762327569433945446598600705761456731844358980460949009747059779575245460547544076193224141560315438683650498045875098875194826053398028819192033784138396109321309878080919047169238085235290822926018152521443787945770532904303776199561965192760957166694834171210342487393282284747428088017663161029038902829665513096354230157075129296432088558362971801859230928678799175576150822952201848806616643615613562842355410104862578550863465661734839271290328348967522998634176499319107762583194718667771801067716614802322659239302476074096777926805529798115328,
+      "original_leaf_bound_bits": 2048,
+      "residual_chart_leaf_bound_sum": 0,
+      "residual_leaf_bound_sum_bits": 0,
+      "scope": "Decomposition acquisition only; no full parity or factor answer.",
+      "shape": "quarter_matched",
+      "work": {
+        "acquisition_bit_upper_model": 8394752,
+        "descriptor_bit_proxy": 69649,
+        "max_pending": 1,
+        "nodes": 1,
+        "residual_rectangles": 0,
+        "root_calls": 0,
+        "root_terms": 1,
+        "splits": 0,
+        "stored_interval_endpoints": 2
+      }
+    },
+    {
+      "acquisition_seconds": 0.00028866599313914776,
+      "actual_residual_calls": 0,
+      "actual_root_calls": 0,
+      "bits": 4096,
+      "input_bits": 4096,
+      "original_chart_leaf_bound": 16158503035655503650357438344334975980222051334857742016065172713762327569433945446598600705761456731844358980460949009747059779575245460547544076193224141560315438683650498045875098875194826053398028819192033784138396109321309878080919047169238085235290822926018152521443787945770532904303776199561965192760957166694834171210342487393282284747428088017663161029038902829665513096354230157075129296432088558362971801859230928678799175576150822952201848806616643615613562842355410104862578550863465661734839271290328348967522998634176499319107762583194718667771801067716614802322659239302476074096777926805529798115328,
+      "original_leaf_bound_bits": 2048,
+      "residual_chart_leaf_bound_sum": 145426527320899532853216945099014783821998462013719678144586554423860948124905509019387406351853110586599230824148541087723538016177209144927896685739017274042838948152854482412875889876753434480582259372728304057245564983891788902728271424523142767117617406334163372692994091511934796138733985796057686734848614500253507540893082386539540562726852792158968449261350125466989617867188071413676163667888797025266746216733078358109192580185357406569816639259549792540522065581198690943763206957771190955613553441612955140707706987707588493871969863248752468009946209609449533220903933153722284666871001341249768183037952,
+      "residual_leaf_bound_sum_bits": 2051,
+      "scope": "Decomposition acquisition only; no full parity or factor answer.",
+      "shape": "long_skew",
+      "work": {
+        "acquisition_bit_upper_model": 50348032,
+        "descriptor_bit_proxy": 987209,
+        "max_pending": 3,
+        "nodes": 11,
+        "residual_rectangles": 12,
+        "root_calls": 0,
+        "root_terms": 7,
+        "splits": 7,
+        "stored_interval_endpoints": 64
+      }
+    }
+  ],
+  "nonshrinking_example": {
+    "bits": 6,
+    "constant_parity": 0,
+    "residual_rectangles": [
+      {
+        "bits": 6,
+        "incoming": [
+          0,
+          8
+        ],
+        "origin": 0,
+        "target": [
+          32,
+          48
+        ]
+      }
+    ],
+    "root_terms": [
+      {
+        "bits": 6,
+        "origin": 0,
+        "scale": 33,
+        "source_indices": [
+          [
+            0,
+            4
+          ]
+        ]
+      }
+    ],
+    "schema": "inverse-dyadic-decomposition-v1",
+    "scope": "Exact decomposition only; residual parities remain unevaluated.",
+    "trace": [
+      {
+        "A": [
+          [
+            0,
+            4
+          ]
+        ],
+        "B": [
+          [
+            4,
+            8
+          ]
+        ],
+        "bits": 6,
+        "decision": "split",
+        "depth": 0,
+        "difference": [
+          [
+            0,
+            8
+          ]
+        ],
+        "global_index_block": [
+          0,
+          32
+        ],
+        "id": 0,
+        "incoming_indices": [
+          0,
+          4
+        ],
+        "residual_indices": [
+          0
+        ],
+        "root_index": 0,
+        "target_indices": [
+          20,
+          24
+        ]
+      }
+    ],
+    "work": {
+      "acquisition_bit_upper_model": 14337,
+      "descriptor_bit_proxy": 161,
+      "max_pending": 1,
+      "nodes": 1,
+      "residual_rectangles": 1,
+      "root_calls": 0,
+      "root_terms": 1,
+      "splits": 1,
+      "stored_interval_endpoints": 6
+    }
+  },
+  "schema": "inverse-dyadic-cancellation-summary-v1",
+  "seconds": 0.7811987500172108,
+  "source": {
+    "bytes": 6873,
+    "path": "code/inverse_dyadic_cancellation.py",
+    "sha256": "2d1830f8af55daabce3759ac21579bf67fa6d387d0b391d07132a933a77f5ac5"
+  }
+}

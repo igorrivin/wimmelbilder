@@ -114,6 +114,9 @@ MODULES = (
     'InverseInvolutionParity',
     'SquareZeroInverse',
     'RetryCostComposition',
+    'MaskedOrbitPeeling',
+    'BoundedScaleRay',
+    'HalfTurnMaskSplit',
 )
 
 
