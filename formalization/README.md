@@ -682,7 +682,18 @@ the dyadic root algorithm and bit bounds remain ordinary constructions.
 Its target and registered umbrella passed on the first check, with only
 standard axioms and no numerical execution.
 
-The library now has 129 theorem-bearing modules
+[MaskDenominatorContinuant](Wimmelbilder/MaskDenominatorContinuant.lean)
+checks the actual natural div/mod update preserving
+`M = p*v + r*u`, positivity and the bound by `M` for the next exponent
+`u + (p/r)*v`, and its monoid-power interpretation. Iteration along the
+mask evaluator's Euclidean chain, polynomial root counts, sampling and
+expected bit costs remain ordinary arguments.
+The target and registered umbrella passed on the first check, with only
+`propext` and `Quot.sound` among the printed axioms and no numerical calls.
+The ordinary expectation theorem is recorded in
+[compact-mask-expected-evaluation.md](../notes/compact-mask-expected-evaluation.md).
+
+The library now has 130 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

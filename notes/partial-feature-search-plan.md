@@ -150,6 +150,18 @@ enlarged menu, not a claim about the frozen four-root menu alone.
 Do not silently add product-zero claims for compact masks. Ordinary
 interval product tests would be a separate declared menu extension.
 
+Both menus also receive the named **semiprime-promise equation**
+$Q_{\rm initial}=1$. For distinct odd primes $p<q$ with $N=pq$,
+exactly $p$ belongs to $[2,\lfloor\sqrt N\rfloor+1)$, and its
+partner $q$ belongs to $[2,N)$. The public product bound above removes
+modular wrapping, proving this count without knowing either factor.
+In the direct representation the right-hand side is one; in the retained
+representation it is one XOR the complete acquired constant contribution
+for that output. This equation does not supply the left-half answer or
+assume balanced factors. Generic controls without the distinct-semiprime
+promise omit it. Its contribution is present in both compared menus and
+is not reported as a gain from the enriched root rows.
+
 Field fingerprints acquire binary coordinates, not extension-field
 linear coordinates. On the simultaneous faithful-fingerprint event,
 the tensor-coordinate map is injective. Generate the original four target
@@ -169,6 +181,9 @@ reported separately from control coordinates. A rank comparison between
 different ambient fingerprint bases is not an admissible substitute.
 No target disappears merely because its current sampled coordinate is
 zero; that event carries the explicit identity-error allocation.
+In particular, formal non-determination of the initial row by an earlier
+restricted root menu was not a failure of the known semiprime count-one
+statement. The added promise row records that additional arithmetic fact.
 
 The retained representation adds its fully acquired external constants
 to these equations before comparing original-query readouts. Quotient
@@ -246,6 +261,14 @@ anchors are:
 | `code/results/negation-orbit-readout-declaration.json` | `00589b9c496ca94927abfc5e2f40ecb1c4bf791e045cded49ad0ad2b92e299e5` |
 | `code/results/negation-orbit-readout-large-summary.json` | `dedb0cb1b05282ed7bc515da342e9ef510f77e88c0109f9b2f223d7871863eba` |
 | `code/compact_mask_evaluator.py` | `4499837b88c56a05ae4cf934c5ba721c586c7276ff58252f00d22e97a3aae694` |
+| `code/results/prefix-parity-reduction-checks.json` | `8fdefd9d360619b40f16f18a0e34d45dafc7cc16e914a7c07dd237daf0d737fc` |
+
+The last saved certification record binds the original input fixture and
+its checked Proth/Pocklington, distinctness and product certificates. The
+new sampler and coordinate construction receive only the public inputs;
+diagnostic factor values are not used to choose pivots or field points.
+The named promise equation is valid on that input class, while the root
+and marginal identities continue to have their broader odd-input scope.
 
 The retained-family extractor must verify the complete ordered chunk
 manifest and raw-stream digest, not just a convenient final fragment.

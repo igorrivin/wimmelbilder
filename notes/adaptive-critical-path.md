@@ -312,6 +312,26 @@ closure. The immediate arithmetic experiment should measure partial
 source-span progress on the original query block, comparing direct
 compact queries with retained decompositions under separate full costs.
 
+The [bounded partial-feature plan](partial-feature-search-plan.md) now
+specifies that comparison. Direct original queries need at most seven
+nonconstant features, while the retained representation keeps every saved
+term and its external constants. Both menus include exact marginals and
+the semiprime-promise count $Q_{\rm initial}=1$; this known total does
+not supply the left-child answer. A fixed two-pivot scale box and a
+predeclared uniform-pivot control vary actual source relations. Shared
+fingerprint randomness is separate and cannot improve the ideal span by
+itself. Source implementation, independent small controls and a fresh
+executable declaration still precede any run of this plan.
+
+There is now a proved [expected evaluation improvement](compact-mask-expected-evaluation.md)
+for those compact masks. The Euclidean denominator exponents are bounded
+by the mask modulus, so a uniform field point invokes exact series fallback
+with a bounded small probability. At the stated field dimension, expected
+arithmetic cost is $O(k^2D^2+D^3)$ per descriptor. Sharing the point across
+the family needs no independence assumption for this cost sum. The exact
+div/mod bound is Lean-checked. This lowers acquisition cost without
+assuming that the acquired equations determine an arithmetic prefix.
+
 The following structural checkpoint is a decomposition/progress theorem:
 do the reached prefix expressions admit enough such aligned pieces while
 the complete retained representation has polynomial expected visited

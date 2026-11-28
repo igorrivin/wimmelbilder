@@ -140,6 +140,7 @@ MODULES = (
     'SharedTensorCoordinates',
     'CyclicRootReadout',
     'OrbitBasisRootReadout',
+    'MaskDenominatorContinuant',
 )
 
 
