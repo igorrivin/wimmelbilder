@@ -1,0 +1,193 @@
+# An adaptive mathematical route, with explicit branch points
+
+The next decisions concern **what information is acquired, how it is
+represented, and what the readout can certify**. They are not a calendar
+schedule. Several reductions and one actual shared contraction are
+complete; a uniform arithmetic progress or cost/success theorem is not.
+This roadmap concerns distinct odd semiprimes, on each fixed public
+input $N$ of bit length $n$. Length classes and presentations must be
+constructed or sampled publicly, with their costs included.
+
+## What is already available
+
+- Public multiplication circuits and carry descriptions preserve their
+  stated arithmetic solutions. The coefficient precision of a carry
+  equation must not be confused with count parity.
+- Sound fixed-degree inference, exact boundary preimages, affine
+  projection and checked divisor readout are implemented. A supplied
+  flat space at any fixed degree has an exact polynomial completion and
+  candidate readout; acquiring that flatness is a separate task.
+- The stronger eligible-cubic rule has a proved implementation plan and
+  checked restricted-pivot update primitives. Its full persistent
+  arithmetic engine has not yet been implemented by those checks.
+- One actual tensor-sharing operation is complete. The two acquired
+  source14 relations have private pairs $(x_0,x_4)$ and $(x_5,x_6)$ and
+  common separator $(x_1,x_2,x_3)$. Two eight-entry tables contract to
+  exactly84 zeros, using64 local evaluations rather than a new enumeration
+  of all128 joint assignments. The separator is retained, not replaced
+  by independent copies. This counts the acquired two-relation system,
+  not the original two-factor solution set.
+
+The last item is a concrete reason to continue the sharing approach.
+Its [producer, certificates and proof](shared-boundary-tensor.md) supply
+an example, not a general separator-width bound.
+
+## The next dependency branches
+
+```mermaid
+flowchart TD
+    P["Public arithmetic constraints; charge acquisition"] --> T["Current priority: shared separator tables"]
+    T --> M["Reuse tables for moments and pinned queries"]
+    M --> S["Bound retained states, joins and readout cost"]
+    P --> E["Parallel branch: eligible-cubic inference"]
+    E --> R["Test projected rank and boundary flatness"]
+    R -->|"usable candidate representation"| D["Verify candidate divisors"]
+    R -->|"no direct readout"| T
+    S -->|"exact useful readout contract"| D
+    S -->|"growth or excess spurious candidates"| A["Change acquisition, representation or presentation"]
+    A --> P
+```
+
+**Immediate tensor checkpoint: aggregate the remaining information rather than merely
+relabel it.** Continue from the acquired eight-state contraction, retaining the actual
+shared-variable conjunction when building local tensors. The eight-state
+example shows one exact aggregation. The next step is to extend the
+collection of constraints or the sequence of eliminations while recording
+the growth of retained separators and tables. Table equality, residual
+reuse and eliminated private variables must be proved to preserve the
+same joint problem. Local marginal probabilities are not a substitute
+for that proof.
+
+The final readout contract must remain explicit. An exact contraction
+of the full parsimonious factor network supports the established parity
+moment recovery. A contraction of fewer sound constraints generally
+counts spurious points too; the two-point isolation theorem does not
+apply to that larger support. Such a representation is useful if it
+produces only polynomially many candidates for original checks, or if a
+separate verified sampling/readout theorem supplies adequate factor
+success. An inexpensive count of a huge spurious set alone is not that
+readout.
+
+The next concrete reuse test is to acquire the29 moments consisting of
+the total count, seven first moments and21 distinct mixed moments from
+the already saved local validity masks. These determine all99 assignments
+of at most two unary pins (including the unpinned query) by exact
+inclusion–exclusion. The intended comparison is shared acquisition plus
+moment readout against99 independent contractions, with every new
+operation charged. This checkpoint is in development, not a reported
+completed result. In parallel, exact shared-state/rank/affine compilation
+methods are being assessed for a family theorem; a citation or generic
+low-rank description will not replace arithmetic acquisition.
+
+**Readout decision: take the cheapest sound readout the state supports.** If
+the acquired first-factor affine image has dimension
+$r\le c\log_2 n$, enumerate its at most $n^c$ distinct words and check
+proper divisibility and public class constraints. Internal affine
+nullity need not be small. Alternatively, if a boundary space is flat at
+fixed degree $D$, exact repair supplies at most
+$C_{D-1}(\alpha)$ candidates, even when its affine rank is large.
+These are alternative sufficient tests, not requirements to satisfy
+simultaneously. Candidate verification is essential: sound boundary
+constraints can have zeros that do not extend to the original circuit.
+
+**Parallel acquisition milestone: finish the stronger inference implementation.** The
+[eligible-cubic plan](eligible-cubic-implementation-plan.md) maintains
+one shared global reduced basis and exact per-variable restriction
+kernels. It targets
+$P(S)=S+\sum_i x_i(S\cap K_i)$, using cubic columns only. The checked
+primitives do not yet verify its persistent queue, versioned provenance,
+atomic caps or arithmetic driver. The next acceptance test is equality
+with independent small reference closures, including eligible
+combinations that are absent as individual old basis rows. Then run the
+four declared ambient source continuations under the fixed proposed
+budgets, retaining every outcome.
+
+The smaller boundary prototype is a validation step: its $P$ closure is
+contained in the already completed boundary $L_3$ closure. It cannot
+improve the previously completed boundary readouts by itself. The ambient
+continuation is the new acquisition test, because it may expose further
+relations before projection. This distinction prevents a successful
+primitive demonstration from being called new arithmetic progress.
+
+## What each outcome tells us to change
+
+| Observed outcome | Mathematical implication | Next decision |
+|---|---|---|
+| Verified factor after a small cover or flat readout | This particular public acquisition/readout succeeds | Retain its complete cost and test the proposed general rank/flatness invariant |
+| Cap during source reconstruction or kernel warm-up | The prescribed acquisition did not finish at this budget | Improve representation or scheduling, or disclose a new budget; do not call it a fixed-point failure |
+| Cap after sound partial inference | Retained equations remain usable, but closure is unknown | Attempt a separately charged readout or representation change; preserve the cap and all pending work |
+| Completed $P$ fixed point, with no usable direct readout | This fixed inference space has stopped growing | Change inference, tensor aggregation or genuine public presentation; repeating its completed deterministic queue adds nothing |
+| Small tensors with controlled join costs, but many spurious zeros | Representation is cheaper, acquisition/readout still too weak | Retain more original constraints or prove a useful candidate/sampling law |
+| Fast growth of separators or retained entries | This contraction schedule lacks the desired cost bound | Seek a different exact aggregate, elimination order or presentation, with all rebuilding charged |
+| A reproducible gain on finite controls | A construction or local mechanism is demonstrated | Formulate the invariant it suggests; do not infer a fixed-input probability theorem from the sample |
+
+A new presentation can change the inference or contraction being run.
+A random seed that changes only the processing order of the same exact
+completed operator cannot create a larger terminal space, although its
+capped cost can change. A proof of affine-coordinate invariance for one
+operator must not be transferred to a different rule without checking
+its hypotheses.
+
+## The next-stage ledger
+
+Every declared trial should retain the following, including misses and
+resource exits:
+
+| Ledger | Required entries |
+|---|---|
+| Public selection | $N$ bit length, operand class, presentation rule, declared seed law, and every cap; no factor-dependent selection |
+| Acquisition and inference work | Inherited acquisition plus newly paid reconstruction, rows, term visits, XOR/bit charges, lookups, certificates and output; logical payload separately from measured physical memory |
+| Algebraic state | Source variables, active columns, independent row ranks, pending inputs/updates/queue, projected rank $r$, tested degree $D$, and flatness defect $\delta_D=\dim(F_D/R)-\dim\operatorname{im}F_{D-1}$ |
+| Tensor state | Actual shared variable labels, separator sizes, retained nonzero/total entries, entry bit lengths, join products/additions, index work and peak live tables; count scalar components and multiplicities |
+| Readout | Candidate contract and cap, number actually checked, original equation/class checks, verified factor or explicit inconclusive result |
+| Completion status | Checked early factor, completed exact closure/contraction, or the precise resource stage; no conditioning away expensive or unsuccessful trials |
+
+A bound on the largest separator is useful only together with the
+number of tables/steps, their entry bit lengths, and all join/index work.
+For example, polynomially many dense binary tables of width
+$O(\log n)$ permit polynomial table work under an appropriate charged
+elimination schedule. Arbitrary sparse joins need their own bound;
+small final output does not control intermediate work.
+
+## Target theorems that would finish a route
+
+There are several alternatives; proving every one is unnecessary.
+
+1. **A uniform useful-representation theorem.** For every promised $N$,
+   a public construction acquires, in polynomial work, either a small
+   verified-candidate representation or an exact factor-counting network
+   whose *total* contraction and readout work is polynomial. A suitable
+   rank, flatness or retained-width invariant would establish the relevant
+   part of this statement. The invariant must address the actual
+   arithmetic family, not only generic systems or the finite controls.
+
+2. **A useful-trial theorem.** Let a complete fresh public trial include
+   length-class/presentation selection, acquisition, all caps and readout.
+   If its mean cost is $\mu_N$ and verified-factor success probability is
+   $s_N>0$, proving $\mu_N/s_N\le n^C$ uniformly in $N$ suffices for
+   expected-polynomial restarts. Cost and success within a trial may be
+   correlated. A sufficient special case is polynomial bounded trial
+   cost and an inverse-polynomial probability of jointly selecting a
+   factor-containing class and acquiring a usable representation. Low
+   rank on an empty class does not satisfy that event.
+
+3. **A conditional progress theorem for retained state.** Supply a
+   nonnegative, nonincreasing potential tied to a useful readout, a polynomial initial
+   bound, a uniform inverse-polynomial progress rate conditional on every
+   reached history, and a corresponding conditional expected work bound.
+   For example, at most $\alpha$ necessary rank decreases, each committed
+   with probability at least $\eta$ and conditional mean trial work at
+   most $M$, give the bound $\alpha M/\eta$ for that phase. This requires
+   that completing the decreases reaches the specified readout, and that
+   the probability includes actual budget/order/installation behavior.
+   Internal row-rank growth that ends at an unusable fixed point is not
+   such a potential by itself.
+
+These targets say precisely how the route may change. If stronger
+inference reliably shrinks the candidate boundary, prove that structural
+or probabilistic law. If exact tensor sharing controls retained state
+instead, prove its total-work invariant and readout contract. If either
+works only for some public presentations, include their sampling and
+rebuilding in the conditional or restart law. The completed eight-state
+contraction is enough to continue this line of construction; the general
+arithmetic bounds must still be established rather than extrapolated.

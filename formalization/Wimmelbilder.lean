@@ -61,3 +61,5 @@ import Wimmelbilder.NilpotentFlatness
 import Wimmelbilder.ValuationFrobenius
 import Wimmelbilder.ValuationPacket
 import Wimmelbilder.ArithmeticCubicWitness
+import Wimmelbilder.RestrictedPivotKernel
+import Wimmelbilder.SharedSeparator

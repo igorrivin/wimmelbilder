@@ -276,7 +276,17 @@ consequence in a commutative algebra over `ZMod 2`. It also checks the
 exact disjoint affine decomposition of the cubic's zero set over `ZMod 2`.
 Acquisition of this row from the arithmetic source is certified separately
 by Python row identities, not by this Lean module.
-The library now has 63 theorem-bearing modules
+[RestrictedPivotKernel](Wimmelbilder/RestrictedPivotKernel.lean) checks
+that the kernel inside a reduced row span is obtained from the allowed
+pivot rows, while retaining all remaining projection equations. The
+systematic kernel updates and their improved time/storage bounds remain
+ordinary proofs with bounded primitive checks.
+[SharedSeparator](Wimmelbilder/SharedSeparator.lean) checks finite
+contraction through one shared separator, the conjunction-count identity,
+and the contraction of two supplied eight-entry tables. It does not
+formalize acquiring those tables from the arithmetic preimage or establish
+a general contraction-width bound.
+The library now has 65 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -296,7 +306,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 63 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 65 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

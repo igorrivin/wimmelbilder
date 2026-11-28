@@ -152,6 +152,21 @@ ambient cap statuses remain unchanged.
 This strengthens the available acquisition interface without establishing
 a uniform useful-input frequency.
 
+There is now a sharper [eligible-cubic implementation bound](eligible-cubic-implementation-plan.md):
+$\widetilde O(IC_3^2+V^9)$ work and
+$\widetilde O(IC_3+V^6)$ storage, using one globally reduced basis and
+small restriction kernels. The exact kernel restriction is Lean-checked;
+the two dynamic updates pass 46,900 bounded comparisons on 817 matrices.
+The full persistent arithmetic engine remains a next implementation step.
+
+The [first shared tensor contraction](shared-boundary-tensor.md) is
+also complete on two actual acquired boundary equations: two eight-entry
+tables on three common bits give count 84, from 64 local evaluations and
+eight products. This establishes an exact reuse example, with source
+acquisition separately charged. It neither identifies a factor nor
+establishes polynomial retained representation size under further
+contractions.
+
 The smaller carry-column presentation uses coefficients modulo $2^b$.
 Its possible module closure has at most $b\dim F_2$ strict enlargements,
 but torsion changes direct counting:

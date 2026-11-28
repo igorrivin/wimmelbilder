@@ -74,6 +74,8 @@ MODULES = (
     'ValuationFrobenius',
     'ValuationPacket',
     'ArithmeticCubicWitness',
+    'RestrictedPivotKernel',
+    'SharedSeparator',
 )
 
 

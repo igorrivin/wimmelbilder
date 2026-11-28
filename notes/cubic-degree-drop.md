@@ -167,3 +167,17 @@ stalls. A general theorem still needs useful projected rank, or a
 sufficient conditional cost/success ratio, on every promised input.
 Neither the finite strict example nor a polynomial fixed-point bound
 supplies that acquisition premise.
+
+## 5. Subsequent shared-basis improvement
+
+The [implementation plan](eligible-cubic-implementation-plan.md) improves
+the full auxiliary-basis construction in Section 3 by sharing one
+globally reduced basis. Each variable then needs only a restricted
+kernel with at most $V^2-V+2$ rows. Exact systematic-basis updates give
+$\widetilde O(IC_3^2+V^9)$ work and
+$\widetilde O(IC_3+V^6)$ coefficient/provenance storage. The dynamic
+primitive has bounded exact checks; the full arithmetic engine is still
+a proposed implementation. A separately acquired
+[arithmetic cubic witness](higher-boundary-completion.md) demonstrates a
+strict new quadratic consequence of eligible multiplication, without
+constituting a complete run of this engine.

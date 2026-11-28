@@ -33,6 +33,21 @@ distinguishes these completed boundary computations from the old capped
 global queues. This gives a specific next inference step, without a
 general progress-rate conclusion.
 
+The [shared-basis implementation plan](eligible-cubic-implementation-plan.md)
+improves the eligible-cubic closure bound to
+$\widetilde O(IC_3^2+V^9)$ work and $\widetilde O(IC_3+V^6)$ storage.
+Its restricted-kernel premise is Lean-checked, and its dynamic matrix
+primitive passes 46,900 updates on 817 matrices. The complete ambient
+engine is still to be implemented and independently checked.
+
+A [shared-separator contraction](shared-boundary-tensor.md) now counts
+the joint zeros of two acquired cubic boundary equations using two
+eight-entry tables. It obtains 84 from 64 local evaluations and eight
+products, matching the earlier independent count without a new full
+assignment enumeration. This is one completed sharing example on an
+actual acquired arithmetic boundary; a useful representation bound for
+the full multiplication family remains open.
+
 [Divided Frobenius](valuation-frobenius.md) provides another exact
 inference route: $2^{k+1}\mid q$ iff $2\mid q$ and
 $2^k\mid(q^2-q)/2$. Its pointwise certificates are Lean-checked and

@@ -647,3 +647,45 @@ python3 code/higher_boundary_completion.py --small-only
 python3 code/higher_boundary_completion.py --output code/results/higher-boundary-completion-replay.local.json
 python3 code/check_higher_boundary_completion.py --output code/results/higher-boundary-completion-audit-replay.local.json
 ```
+
+## Shared restricted-pivot updates
+
+[check_restricted_pivot_update.py](check_restricted_pivot_update.py) checks
+the two dynamic kernel updates in the
+[improved eligible-cubic plan](../notes/eligible-cubic-implementation-plan.md).
+It exhausts binary matrices up to three rows and three columns with all
+admissible update choices, plus 128 fixed larger matrices. The
+[record](results/restricted-pivot-update-checks.json) contains 817 matrices
+and 46,900 updates. Each verifies the matrix identity, invertible coefficient
+transformation, systematic pivots, exact fresh-elimination kernel, old
+kernel transport and at most one new kernel direction.
+
+This implements the bounded algebraic primitive; the full persistent
+eligible-cubic arithmetic engine remains to be implemented. Row-operation
+counts are distinct from full bit costs, which also charge the coefficient
+transformations and source rows.
+
+```sh
+python3 code/check_restricted_pivot_update.py --output code/results/restricted-pivot-update-checks.local.json
+```
+
+## One shared-separator tensor contraction
+
+[shared_boundary_tensor.py](shared_boundary_tensor.py) extracts the two
+previously identified cubic equations from the frozen canonical source14
+preimage. It contracts two eight-entry tables on their three common bits,
+giving 84 from 64 local evaluations and eight products. The
+[record](results/shared-boundary-tensor-checks.json) binds extraction,
+local validity masks, costs and comparison with the earlier independent
+count. It performs no new full seven-bit assignment enumeration.
+
+The [note](../notes/shared-boundary-tensor.md) retains the shared-variable
+semantics, separately charged source acquisition and the accidental
+agreement with the product of marginal probabilities on this fixture.
+This is an exact sharing example, not a factor readout or general width
+bound. The generic contraction identity and supplied table contraction
+are checked in Lean.
+
+```sh
+python3 code/shared_boundary_tensor.py --output code/results/shared-boundary-tensor-checks.local.json
+```

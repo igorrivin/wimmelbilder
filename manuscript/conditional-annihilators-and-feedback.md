@@ -45,6 +45,8 @@ Sections 43–48 develop stronger cubic inference, early readout, affine
 refreshes, flat completion, precision reduction, and boundary projection.
 Section 49 extends exact flat completion to fixed higher degree.
 Section 50 recovers successive precision constraints by divided Frobenius.
+Sections 51–52 share reduced bases across eligible-cubic tests and contract
+local constraints through a common separator.
 
 ## 2. Geometric differences and support saturation
 
@@ -3102,3 +3104,125 @@ $$
 Every initial subpacket certifies its corresponding precision. This
 statement makes no assumption that expanded polynomial coefficients or
 their consequence spaces can be cheaply constructed.
+
+## 51. Sharing one reduced basis across eligible cubic kernels
+
+The stronger cubic rule of Section 43 admits a sharper implementation
+bound than maintaining a full auxiliary basis for every variable. Put
+$C=C_3(V)$, and let $\pi_i$ retain the cubic monomials not containing
+$i$. Then
+$$
+ K_i=\ker\pi_i,\qquad
+ k=\dim K_i=V^2-V+2,\qquad
+ P(S)=S+\sum_i x_i(S\cap K_i).
+$$
+The criterion $x_i f\in F_3\iff f\in K_i$ uses only the existing
+cubic coordinates. Work with one globally reduced basis $b_p$ of $S$,
+whose pivot columns form an identity matrix. If a vector lies in
+$S\cap K_i$, its coefficient on every forbidden-pivot row must be zero.
+Consequently, with $J_i$ the allowed pivots,
+$$
+ S\cap K_i=
+ \left\{\sum_{p\in J_i}\lambda_p b_p:
+       \sum_{p\in J_i}\lambda_p\pi_i(b_p)=0\right\}.       \tag{51.1}
+$$
+There are at most $k$ such rows for each $i$. Remaining forbidden
+nonpivot coordinates still impose equations. Full reduced pivot columns
+are essential; distinct leading pivots alone do not imply (51.1).
+[RestrictedPivotKernel](../formalization/Wimmelbilder/RestrictedPivotKernel.lean)
+checks this restriction under explicit coordinate hypotheses.
+
+Let $H_i$ consist of these at-most-$k$ projected rows. Maintain
+$E_i=T_iH_i$, with $T_i$ invertible and the nonzero rows of $E_i$
+having identity columns at chosen pivots. Canonical numerical pivot
+order is unnecessary. The zero rows of $E_i$, interpreted through
+$T_i$, give a basis of eligible polynomials.
+
+Insert a new global reduced row $r$ with pivot $p$, after recording the
+old coefficients $v_j=(b_j)_p$. Global backward clearing replaces
+$b_j$ by $b_j+v_jr$. Write $w=\pi_i(r)$. There are two updates.
+
+If $p$ is allowed, then
+$$
+ H_i'=\begin{pmatrix}H_i+v w\\w\end{pmatrix}.
+$$
+Replacing each old coefficient row $t$ by $(t,tv)$ preserves its image
+$tH_i$. Append the row selecting $w$, reduce it against the chosen
+pivots, and install a new pivot if it is nonzero. Old eligible
+polynomials remain unchanged as physical vectors.
+
+If $p$ is forbidden, then $v=H_i[:,p]$ and $w_p=1$. When $E_i[:,p]$
+is nonzero, exchange one chosen pivot for column $p$ and clear that
+column in the other rows. Under the update $H_i'=H_i+v w$, only the
+chosen row now changes, by addition of $w$. Reduce and reinsert that
+single row. When $E_i[:,p]=0$, no change is needed. Old zero rows are
+unchanged because their coefficient vectors satisfy $tv=0$.
+
+Each update costs $O(a_i C+a_i^2)$ coefficient-bit operations for
+$a_i=|J_i|\le k$. It creates at most one new kernel direction. Store
+the corresponding actual eligible polynomial and queue its coordinate
+multiple once. Since $\dim(S\cap K_i)\le k$, there are at most
+$Vk$ product attempts in total. At most $C$ independent global
+insertions trigger auxiliary updates.
+
+For $I$ supplied input rows, the resulting conservative bounds are
+$$
+ \begin{aligned}
+ \text{bit work}&=\widetilde O\!\left(
+       (I+Vk)C^2+CV(kC+k^2)\right)
+       =\widetilde O(IC^2+V^9),\\
+ \text{stored bits}&=\widetilde O(IC+V^6).
+ \end{aligned}                                             \tag{51.2}
+$$
+The storage bound includes current global and auxiliary coefficient
+rows, coefficient transformations, queued eligible polynomials, and
+an immutable operation DAG with versioned row references. It does not
+store every historical dense coefficient row. Source acquisition and
+inherited source certificates remain additional charged inputs.
+
+When all source rows, auxiliary updates and queued products have been
+processed, the stored eligible vectors span every $S\cap K_i$, so
+$P(S)=S$. Each operation belongs to every $P$-stable extension of the
+input, proving leastness. A resource exit certifies only a partial sound
+space. This computes the least eligible-cubic closure; it does not
+include every cancellation through fourth-degree intermediate rows
+allowed by full $L_3$ closure. The dynamic algorithm and bounds are
+ordinary proofs, with their restricted-kernel premise separately checked
+in Lean. No uniform arithmetic progress bound follows from (51.2).
+
+## 52. Exact contraction through a shared separator
+
+Tensor sharing can be expressed without expanding a union of local
+pieces. Let $s\in S$ be the variables shared by two local predicates,
+and let $a\in A$, $b\in B$ be their disjoint private variables. For
+functions $f:S\times A\to K$ and $g:S\times B\to K$ over a
+commutative semiring,
+$$
+ \sum_{s,a,b}f(s,a)g(s,b)
+   =\sum_s\left(\sum_a f(s,a)\right)
+           \left(\sum_b g(s,b)\right).                  \tag{52.1}
+$$
+This follows by finite distributivity. With zero/one predicates and
+$K=\mathbb N$, it counts their joint satisfying assignments. Reducing
+in $\mathbb F_2$ gives their joint parity. The separator assignment is
+the same in both factors; independently summing it twice changes the
+represented problem.
+
+[SharedSeparator](../formalization/Wimmelbilder/SharedSeparator.lean)
+checks (52.1) and its conjunction-count specialization for finite sets.
+The cost of acquiring a particular arithmetic table is separate.
+
+The two local tables require $|S|(|A|+|B|)$ predicate evaluations and
+$O(|S|)$ contraction operations, instead of inspecting all
+$|S||A||B|$ joint assignments. Table acquisition, coefficient bit lengths
+and retained payload must be counted. Unary restrictions on shared or
+private variables can be included in their corresponding local factors.
+
+Repeated contraction uses the same identity. If a supplied elimination
+schedule has polynomially many retained entries and polynomially bounded
+coefficient lengths, all its table operations have polynomial bit cost.
+A more compact symbolic representation may replace entrywise tables,
+provided its operations and equality identifications are exact and
+their cost is proved. Establishing such a bound for the required
+arithmetic family remains the acquisition problem; the existence of a
+small final tensor alone does not bound intermediate representations.

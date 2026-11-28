@@ -6,6 +6,11 @@ This note reviews that implication, the exact contributions of the current algeb
 
 ## Current construction roadmap
 
+The [adaptive roadmap](adaptive-critical-path.md) records the current
+tensor-first discussion, exact next checkpoints, required measurements,
+and the evidence that redirects acquisition, representation or sampling.
+It supplements the detailed route inventory below.
+
 ```mermaid
 flowchart LR
     N["Public N; sample length class and presentation"] --> Q["Direct quadratic circuit; retain full low space"]
@@ -54,6 +59,26 @@ acquiring a useful exact aggregate is still a separate construction.
 For fresh direct-factor trials the common sufficient target is
 $\mu_N/s_N\le n^C$ on every promised fixed input. These routes are
 alternatives; a theorem for one need not solve the others.
+
+The next bounded milestones are now explicit in the
+[eligible-cubic implementation plan](eligible-cubic-implementation-plan.md).
+Sharing one globally reduced basis yields a reviewed
+$\widetilde O(IC_3^2+V^9)$ work and
+$\widetilde O(IC_3+V^6)$ storage bound. Its restricted-kernel lemma is
+Lean-checked; 46,900 primitive updates pass on 817 matrices. The remaining
+engineering stages are the persistent engine with complete certificates
+and resource states, followed by the fixed four ambient continuations.
+No favorable outcome is presumed for those runs.
+
+The first tensor-sharing milestone is already complete:
+[two acquired cubic constraints](shared-boundary-tensor.md) contract
+through a common three-bit separator using two eight-entry tables.
+Their exact joint count is 84 from 64 local evaluations and eight
+products. This demonstrates actual reuse once; it is not yet a factor
+readout. The next tensor question is how the retained representation
+grows as further arithmetic constraints are incorporated. A calendar
+estimate for the general acquisition/probability theorem is not justified
+by completing either of these bounded milestones.
 
 ## 1. The sufficient algorithmic statement
 

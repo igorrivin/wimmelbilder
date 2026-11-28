@@ -1,0 +1,46 @@
+{
+  "all_passed": true,
+  "checked_claims": [
+    "Exact transported matrix and invertible coefficient transformation",
+    "Identity pivot columns; canonical numerical ordering is not required",
+    "Exact kernel agrees with fresh independent elimination",
+    "Old zero-row vectors transport unchanged as physical source combinations",
+    "At most one new independent kernel generator in either update",
+    "At most2a row operations for allowed and3a-1 for nonempty forbidden update"
+  ],
+  "comparison_digest": "d0818f0d8ffb6287cb277d8a1ae29908690058efb8de678c5d5a18d44cff3f0b",
+  "counts": {
+    "allowed_updates": 38501,
+    "checked_systematic_row_operations": 73001,
+    "forbidden_updates": 8399,
+    "initial_matrices": 817,
+    "new_kernel_directions": 28525,
+    "unchanged_kernel_dimensions": 18375
+  },
+  "exhaustive_counts": {
+    "allowed_updates": 37477,
+    "checked_systematic_row_operations": 59397,
+    "forbidden_updates": 7375,
+    "initial_matrices": 689,
+    "new_kernel_directions": 27995,
+    "unchanged_kernel_dimensions": 16857
+  },
+  "exhaustive_dimensions": {
+    "max_columns": 3,
+    "max_rows": 3
+  },
+  "independent_elimination_sha256": "e3f89424d6b6e117504b61d6f821d6af8f174127732687ae035d62f394fde7ed",
+  "larger_controls": {
+    "matrices": 128,
+    "max_columns": 32,
+    "max_rows": 12,
+    "seed": 20261127
+  },
+  "maxima": {
+    "allowed_row_operations": 17,
+    "forbidden_row_operations": 23
+  },
+  "schema": "restricted-pivot-update-checks-v1",
+  "scope": "Bounded linear-algebra primitive checks only; no global eligible-cubic engine, arithmetic input, factoring run or asymptotic implementation measurement.",
+  "source_sha256": "f8df21ff9475ea57abcdab01a968a1d4405883246050e3445dea782776f8ff4b"
+}

@@ -1,0 +1,243 @@
+{
+  "accounting_scope": "Logical coefficient/count payload and exact loop operation counts; JSON/provenance, extraction and Python object overhead remain separate.",
+  "all_passed": true,
+  "contraction": {
+    "discrepancy_from_product_of_marginals": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "entrywise_products": [
+      12,
+      12,
+      12,
+      6,
+      6,
+      12,
+      12,
+      12
+    ],
+    "full_variable_count": 7,
+    "independent_separator_product_count": 672,
+    "local_factors": [
+      {
+        "indexing": "Bit j of each table index is separator[j]; bit j of each four-bit validity mask is private assignment j.",
+        "local_assignment_count": 32,
+        "local_zero_count": 24,
+        "polynomial": [
+          5,
+          8,
+          9,
+          10,
+          12,
+          14,
+          18,
+          19,
+          21,
+          24
+        ],
+        "private": [
+          0,
+          4
+        ],
+        "private_validity_masks": [
+          15,
+          11,
+          13,
+          9,
+          6,
+          13,
+          11,
+          15
+        ],
+        "scope": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "separator": [
+          1,
+          2,
+          3
+        ],
+        "table": [
+          4,
+          3,
+          3,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "work": {
+          "integer_additions": 32,
+          "local_evaluations": 32,
+          "monomial_tests": 320,
+          "parity_xors": 320,
+          "table_entries": 8
+        }
+      },
+      {
+        "indexing": "Bit j of each table index is separator[j]; bit j of each four-bit validity mask is private assignment j.",
+        "local_assignment_count": 32,
+        "local_zero_count": 28,
+        "polynomial": [
+          64,
+          66,
+          68,
+          70,
+          72,
+          74,
+          76,
+          96,
+          98,
+          100
+        ],
+        "private": [
+          5,
+          6
+        ],
+        "private_validity_masks": [
+          11,
+          15,
+          15,
+          7,
+          7,
+          15,
+          15,
+          11
+        ],
+        "scope": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        "separator": [
+          1,
+          2,
+          3
+        ],
+        "table": [
+          3,
+          4,
+          4,
+          3,
+          3,
+          4,
+          4,
+          3
+        ],
+        "work": {
+          "integer_additions": 32,
+          "local_evaluations": 32,
+          "monomial_tests": 320,
+          "parity_xors": 320,
+          "table_entries": 8
+        }
+      }
+    ],
+    "product_of_marginals_prediction": {
+      "denominator": 1,
+      "numerator": 84
+    },
+    "representation": {
+      "compiled_count_entries": 16,
+      "compiled_count_payload_bits": 48,
+      "count_entry_bound_bits": 3,
+      "input_mask_payload_bits": 140,
+      "input_monomial_masks": 20,
+      "mask_width_bits": 7,
+      "optional_local_validity_bits": 64,
+      "output_count_bound_bits": 8,
+      "product_bound_bits": 5,
+      "product_entries": 8
+    },
+    "scope": "One shared separator; local tables use64 five-bit evaluations in total. No full seven-bit assignment enumeration, factor readout, or claimed general width bound.",
+    "separate_lifted_counts": [
+      96,
+      112
+    ],
+    "separate_local_counts": [
+      24,
+      28
+    ],
+    "separator_assignments": 8,
+    "shared_count": 84,
+    "status": "complete",
+    "work": {
+      "contraction_integer_additions": 8,
+      "contraction_integer_multiplications": 8,
+      "full_assignment_evaluations": 0,
+      "local_assignment_or_operations": 64,
+      "local_evaluations": 64,
+      "local_integer_additions": 64,
+      "local_mask_popcount_checks": 16,
+      "local_total_additions": 16,
+      "monomial_tests": 640,
+      "parity_xors": 640,
+      "private_coordinate_bit_reads": 128,
+      "shared_coordinate_bit_reads": 48
+    }
+  },
+  "declaration": {
+    "local_evaluations_per_factor": 32,
+    "private": [
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "selection": "The two previously identified source14 cubic rows; no search or tuning.",
+    "separator": [
+      1,
+      2,
+      3
+    ],
+    "source_trial": 14
+  },
+  "extraction": {
+    "acquisition_scope": "Endpoint substitution and exact row-space extraction from the frozen source preimage.",
+    "boundary_rows": 68,
+    "elimination_xors": 0,
+    "endpoint_substitutions": 68,
+    "nonalias_rank": 2,
+    "public_parameters": {
+      "N": 130813,
+      "alpha": 9,
+      "beta": 9,
+      "presentation": "direct",
+      "tree_seed": null
+    },
+    "source_term_visits": 152,
+    "source_trial": 14,
+    "substituted_term_visits": 20
+  },
+  "inherited_audit": {
+    "bytes": 44408,
+    "path": "results/higher-boundary-completion-audit.json",
+    "sha256": "98fc831973a20feb4f9070c9196b7a73df2c16bc5681993374f5eec1cff183c9"
+  },
+  "inherited_auditor_source_sha256": "cadc46434ea0ca5d0cf8318bca2f0ff0dc2aee19de90a99c2b33fd36f7ff1869",
+  "inherited_producer_source_sha256": "6f5fdc032f15a48d62df556bd3b223997d938af1b24bf4ebc553fc530c82c422",
+  "inherited_result": {
+    "bytes": 1454991,
+    "path": "results/higher-boundary-completion-checks.json",
+    "sha256": "ebbf4ae0b7165f0071473530404506698c4370ec549125c242701a493764ad31"
+  },
+  "schema": "shared-boundary-tensor-v1",
+  "source_sha256": "89eb824fedda30b90fa51d485e9343131e55d3c8d34d61c60cfc64a34d1275a2",
+  "validation": {
+    "exact_agreement": true,
+    "no_factors_supplied": true,
+    "no_new_full_assignment_enumeration": true,
+    "preexisting_independent_literal_count": 84
+  }
+}
