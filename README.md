@@ -12,9 +12,11 @@ We have proved polynomial bounds for individual algebraic operations and for coe
 
 Exact symbolic profiles now describe the current residual score for every dyadic origin in polynomial work. Budgeted seed pools support exact counting, ranking and unranking in time polynomial in the numerical budget. For the initial nested first-quarter factor masks, however, that score is exponentially large for every origin.
 
-The shared inverse-residual normalizer applies product-span modulus reductions, complementary-lift fusion and duplicate cancellation. An active endpoint grid now extends fusion to overlapping masks with polynomial acquisition work. Both preserve each requested output separately; the retained inverse queries still need evaluation.
+The shared inverse-residual normalizer applies product-span modulus reductions, complementary-lift fusion and duplicate cancellation. An active endpoint grid now extends fusion to overlapping masks with polynomial acquisition work. A fixed product pass and two mask-merging passes now preserve those outputs while recompressing the subdivided cells. The retained inverse queries still need evaluation.
 
-For a specified nested interval family, three public origins now acquire a block whose parity is read from at most four modular roots in polynomial work. The remaining pieces of its prefix expression stay explicit.
+A sparse readout theorem now identifies exactly which outputs follow from the specified grid equations. Its two-lift algebra is Lean-checked; implementing that readout is the next step.
+
+For a specified nested interval family, three public origins reduce every residual at one selected width to $[N\equiv1\pmod8]$. Three uniform origins expose a fixed root-readable block with probability at least $21/256$, independently of scale. The remaining widths and root obligations stay explicit.
 
 **The next target is a stronger residual evaluator or joint contraction with [polynomial expected total work](notes/expected-visited-contraction.md) for each fixed input, along its actually visited prefixes.** Rare expensive seeds are allowed; shared acquisition, rejected attempts and verification all remain charged. The score obstruction concerns the current cost estimate, not actual runtime or arbitrary tensor contraction. Numerical results remain in the working notes.
 

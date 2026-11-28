@@ -538,7 +538,26 @@ constant-probability window proofs. Geometry of the Python source and
 expected total readout cost are not formalized by this module. Its target
 and the registered umbrella passed cached checks.
 
-The library now has 113 theorem-bearing modules
+[TripleOriginCharge](Wimmelbilder/TripleOriginCharge.lean) checks the
+actual upper XOR event for three categorical draws, its product-weight
+mass, and the combined upper/lower charge. At occupied mass one half,
+the expected upper charge remains $C/2$ and the lower charge contributes
+$3Dp_0p_1$. Nonnegative lower prices therefore do not yield a decrease
+in this particular fixed-point model. The source geometry giving half
+density and any whole-expression runtime comparison remain ordinary
+proof obligations. The target and registered umbrella passed; all five
+new axiom reports use only standard Lean axioms.
+
+[LiftOrbitReadout](Wimmelbilder/LiftOrbitReadout.lean) checks a two-lift
+block over $\mathbf F_2$: from $a+b=L$, the query $\alpha a+\beta b$
+equals $(\alpha+\beta)a+\beta L$. Nine theorems cover equal weights,
+zero constraints, the complete two-solution fiber and constancy exactly
+when the weights agree. This last statement ranges over the entire
+fiber; additional equations can restrict it. The target and registered
+umbrella passed with standard axioms only. Arithmetic grid acquisition
+and global elimination bounds are separate ordinary proofs.
+
+The library now has 115 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -558,7 +577,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 113 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 115 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

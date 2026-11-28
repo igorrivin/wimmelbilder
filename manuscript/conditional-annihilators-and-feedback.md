@@ -6421,3 +6421,242 @@ family and source law. The other pieces of the pooled expression still
 require evaluation. Repeated use would need a closure or progress law
 for those remaining pieces; neither the positive probability nor the
 readable block establishes that law for arbitrary factor-prefix queries.
+
+The same family permits an exact expectation calculation. Fix integer
+$x\in X$, $y\in Y$, and let $t$ be the right endpoint of the translated
+native block containing $x$, lifted so that $x<t\le x+4d$.
+A uniform origin makes $t$ uniform on these $4d$ integers. The only
+target lifts contributing to its folded parity are $y+2d$ and $y+4d$.
+Their contribution is nonzero exactly for $y+2d<t\le y+4d$.
+Whole-half orientation gives phase zero for
+$y+2d<t\le x+2d$ and phase one for
+$x+2d<t\le y+4d$. An earlier full-target stop cannot remove a
+nonzero folded contribution. Thus
+$$
+ p_0=\frac{x-y}{4d},\qquad
+ p_1=\frac{2d-x+y}{4d},\qquad p_e=\frac12.
+$$
+This exact law also strengthens the simultaneous block probability.
+Write the origin index modulo $4d$ as $s$, so that $t=s$ for $s>x$
+and $t=s+4d$ otherwise. The three disjoint residue windows
+$$
+ \begin{aligned}
+ V_0&=[5d/2,7d/2),\\
+ V_1&=[15d/4,4d)\ \cup\ [0,d/4),\\
+ V_e&=[d/2,9d/4)
+ \end{aligned}
+$$
+force phase zero, phase one and absence, respectively, simultaneously
+for every integer $x\in X$, $y\in Y$. For example, $s\in V_0$
+gives $t=s$ and $y+2d<t\le x+2d$ throughout the block. The two
+parts of $V_1$ give the two choices of $t$ in the phase-one interval;
+$V_e$ puts $t$ outside the occupied interval. Each residue occurs
+eight times among the full $32d$ origins. Their probabilities are
+$1/4,1/8,7/16$, giving the stronger bound
+$$
+ \Pr(\text{common coefficient throughout }X\times Y)
+                  \ge 6\cdot\frac14\cdot\frac18\cdot\frac7{16}
+                  =\frac{21}{256}.
+$$
+
+There is also a deterministic whole-width simplification. Physical
+origins $0,6d,2d$ contribute, at the selected native modulus $8d$,
+phase one on $I\times[0,2d)$, phase zero on $I\times[0,d)$,
+and no residual, respectively. Their pool leaves a common block
+$I\times[0,d)$ and the unmatched phase-one diagonal $I\times I$.
+After fusion the former is a negative-mask query modulo $4d$; the
+latter is a diagonal query modulo $8d$. Both are root-readable.
+The first has even parity, since the roots of $a^2\equiv-N\pmod{4d}$
+occur in pairs in its upper-half mask. For the second, an odd square
+target modulo $8d$ has four roots, one in each odd-index quarter,
+exactly when the target is one modulo eight. Its target is $N+4d$.
+Thus the entire residual contribution at this selected width is
+$$
+                              [N\equiv1\pmod8].
+$$
+Other widths and source root/constant contributions remain in the
+complete expression.
+
+For three independent origins, let $U$ be the remaining upper coefficient
+and $G$ the common coefficient transferred downward. Writing $p=p_0+p_1$,
+the actual finite categorical events have masses
+$$
+ \mathbb E[U]=p^3+3pp_e^2,\qquad
+ \mathbb E[G]=6p_0p_1p_e.
+$$
+The first equality counts an odd number of occupied draws. Both event
+identities and the resulting charge formula are Lean-checked. At the
+actual half density, supplied upper and lower prices $C,D$ satisfy
+$$
+ \mathbb E[CU+DG]=C/2+3Dp_0p_1\ge C/2\qquad(D\ge0).
+$$
+The single-origin expected upper price is also $C/2$. Even a free lower
+readout therefore leaves this particular upper-incidence expectation
+unchanged. This calculation does not price shared whole-rectangle
+evaluation and is not a runtime lower bound. Targeting the public windows
+uses a different law. Its relevant comparison must retain every root,
+constant and unmatched rectangle of the complete expression.
+
+## 104. A finite product pass and exact mask recompression
+
+Subdivision in Section 101 may expose product exclusions or shorter
+product spans. A fixed composition can use that information without
+requiring an unproved bound on indefinite alternation. Partition the
+acquired residual list into consecutive batches of a fixed size. Apply
+the restricted normalizer of Section 99 once to each batch, concatenate
+its retained lists, and add its constant output vectors. Each call
+preserves the supplied expression. Their sum therefore preserves every
+output, with no assumption about the arithmetic relations between batches.
+Caller-owned constants and root obligations remain part of the full
+expression. An incomplete call supplies no complete-family answer.
+
+For each fixed modulus, numerator and entire output vector, parity is
+linear in either mask:
+$$
+ K_k(n;A,B)+K_k(n;A,C)=K_k(n;A,B\triangle C).
+$$
+Group the post-pass records first by their source mask, replacing their
+target masks by their symmetric difference. Then group the resulting
+records by their target mask and symmetrically combine their source
+masks. The keys also retain the modulus, numerator and entire output
+vector. This ensures that the two operations preserve every requested
+coordinate, even when other records have overlapping output supports.
+
+A parity sweep on $2s$ interval endpoints produces at most $s$ intervals.
+Each group retains its fixed mask once and emits at most one record.
+Consequently neither pass increases record count or total interval-piece
+count. Sorted endpoint sweeps and explicit grouping certificates have
+polynomial bit cost in the acquired records, interval pieces and word
+widths. The number of normalizer calls is linear in the original list
+length, and each has the bound of Section 99. Full certificate writing
+is charged in its explicit size. This proves polynomial acquisition for
+the fixed composition.
+
+Fewer records do not imply a smaller separate-query evaluation bound:
+symmetric difference can split one mask into several long components.
+For a completed candidate expression $\mathcal R$, one conservative
+remaining-evaluation bound is a polynomial word-cost factor times
+$$
+ V(\mathcal R)=\sum_{q\in\mathcal R}
+               \bigl(1+\min(|A_q|,|B_q|)\bigr).
+$$
+Enumerating the smaller mask and testing the unique inverse image
+evaluates each query; its value serves all attached output coordinates.
+Known root or constant terms may be removed only after their readout is
+included in the accounting. Chart-based bounds can improve this supplied
+bound and must also include their own acquisition and evaluation costs.
+
+Keeping several complete representations permits a public choice of the
+least of their certified full evaluation bounds. Include bound
+computation and selection in the joint paid acquisition $P$. If the
+bounds are $B_0,\ldots,B_j$, this policy has total work at most
+$$
+                         P+\min_{0\le i\le j}B_i.
+$$
+For random representations the same inequality holds in expectation,
+without independence between the bounds. It allows shared information
+and occasional expensive seeds. A polynomial bound on this expectation,
+or conditional progress toward it, still concerns complete expressions
+on each fixed input and every reached prefix. The finite acquisition
+theorem alone does not supply that arithmetic estimate.
+
+## 105. Complete sparse readout for a specified grid equation system
+
+A common grid can use more relations than complementary fusion alone.
+At each modulus $M=2^k$, $k\ge2$, include all gaps on both axes, use identical
+axis partitions, and close their cuts under the physical half-turn
+$H=2^{k-1}$. Include the projections of all higher cuts in each lower
+grid. This closure still has $O(m(E+1)^2)$ cells across widths up to
+$m$, for $E$ supplied endpoints. Consider exactly these equations:
+transposition, half-turn/phase transport, full rows and columns,
+diagonal square-root parities, product-span zeros, complementary lifts,
+and the width-one value. Both numerator phases are tested for product
+exclusion. This finite system has an explicit parameterization.
+
+Choose its lower-half cells as representatives of the half-turn orbits.
+For distinct representatives $A,B$, all entries between their orbits
+reduce to two variables
+$$
+ a=K_{2H}(N;A,B),\qquad
+ b=K_{2H}(N+H;A,B),\qquad a+b=L_{A,B},
+$$
+where $L_{A,B}$ is the entire projected lower rectangle, including
+every subdivision in the finer lower grid. With binary coefficients,
+$$
+               \alpha a+\beta b
+                    =(\alpha+\beta)a+\beta L_{A,B}.
+$$
+The supplied-value identity, its zero-coordinate cases, and constancy
+on the whole two-solution fiber exactly when $\alpha=\beta$ are
+Lean-checked in `LiftOrbitReadout`. The geometric acquisition and the
+following full-system argument are ordinary proofs.
+
+Product exclusions outside the base rectangle add no stronger condition.
+Let its positive odd extrema be $a_0,a_1,b_0,b_1$, and write
+$l=a_0b_0$, $u=a_1b_1$. Shifting its first axis by $H$ gives
+$$
+ [l+Hb_0,u+Hb_1]\supseteq[l+Hb_0,u+Hb_0].
+$$
+The constant offset is $H$ modulo $2H$. Thus a shifted-span exclusion
+implies the opposite base-phase exclusion. Shifting both axes instead
+contains the translated base span with offset
+$H(a_0+b_0)+H^2$, which is zero modulo $2H$. Transposition and the
+other single shift give the remaining cases. Testing both base phases
+therefore acquires every zero imposed by a shifted product-span test.
+
+If both base phases are excluded, $[l,u]$ misses the class $N$ modulo
+$H$. Every lower refined rectangle has a contained product span and is
+already excluded. Hence imposing $a=b=0$ supplies no new constraint on
+the lower variables. Orbit-diagonal values are root constants, whose
+sum is the lower diagonal parity. Upper rows sum $a+b$ over the target
+orbits and follow from the lower complete rows; columns follow by
+transposition.
+
+Starting at width one, each distinct representative pair consequently
+has precisely the following parameterization. If neither base phase
+is excluded, introduce an independent bit $z$ and put $a=z$, $b=z+L$.
+If only $a$ is excluded, put $a=0$, $b=L$; reverse this when only $b$
+is excluded. If both are excluded, both are zero. Set orbit diagonals
+to their root values and reconstruct the remaining cells by symmetry.
+Every assignment of the new bits extends upward, and every solution of
+the specified equations arises uniquely this way. These are formal
+solutions of the linear equations; they need not be inverse-permutation
+counts.
+
+To read an output, process its coefficients downward. At an unexcluded
+pair retain coefficient $\alpha+\beta$ on $z$ and send $\beta$ to the
+lower rectangle. A zero first or second coordinate sends $\beta$ or
+$\alpha$, respectively. Resolve diagonals by roots. Each output becomes
+$$
+                          c+\sum_j\gamma_jz_j.
+$$
+It is determined by this equation system exactly when every $\gamma_j$
+vanishes. The local substitutions give a certificate of the determined
+value. Otherwise toggling a bit with nonzero coefficient, then
+reconstructing upward, gives two formal solutions with different output
+values. This certifies insufficiency of this particular equation menu,
+not a lower bound on the arithmetic problem.
+
+The unresolved expression also retains an exact arithmetic meaning:
+each $z_j$ denotes its actual base-phase inverse query, with the complete
+output vector attached. Those queries may be evaluated by another
+charged method. No value is assigned by choosing an arbitrary formal
+solution.
+
+Let $G$ count all grid cells, $J$ the supplied interval pairs and $q$
+the output coordinates. Each lower projection is one consecutive
+rectangle on the finer grid. Four-corner XOR updates and one prefix
+scan per level acquire all substitutions in $O(G+J)$ rectangle updates
+and $O(G)$ cell visits. Product tests, root acquisition, sorting, index
+lookup and coefficient-vector operations have polynomial bit cost.
+A conservative bound is
+$$
+ \widetilde O\bigl((G+J+1)(m+q+1)^2+m^4\bigr),
+$$
+plus reading the original numerator and unreduced inputs. A local
+rewriting transcript avoids expanding a dense dual witness. This proves
+a polynomial construction and complete span test for the stated
+finite equation system. Its implementation and a uniform success or
+progress law on the reached arithmetic prefixes remain separate tasks.
+Additional relations, including scaled-mask root identities, can change
+the parameterization and require their own analysis.

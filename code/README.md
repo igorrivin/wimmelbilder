@@ -1008,3 +1008,26 @@ the separate candidate check tests only all saved unrank outputs.
 
     python3 code/check_carry_fixed_prefix_masks.py --run code/results/carry-fixed-prefix-mask-declaration.json --output code/results/carry-fixed-prefix-mask-checks.local.json
     python3 code/check_fixed_prefix_candidates.py --output code/results/fixed-prefix-candidate-checks.local.json
+
+The [post-grid product pass](post_grid_product_pass.py) normalizes fixed
+batches once, then combines equal-source and equal-target records by
+mask XOR. Its [independent checker](check_post_grid_product_pass.py)
+replays every batch and both mask passes, retaining all resource exits.
+Certificates are JSONL streams split into fixed 32 MiB raw chunks; read
+the decompressed chunks in manifest order before parsing lines. The
+[controls note](../notes/post-grid-product-pass-controls.md) records the
+frozen sources, declared budgets and full acquisition costs. These runs
+do not evaluate the large terminal inverse queries.
+
+For a separate reproduction, create a fresh declaration and output directory
+inside the repository (artifact bindings use repository-relative paths):
+
+```sh
+python3 code/check_post_grid_product_pass.py declare --declaration code/results/post-grid-product-pass-declaration.local.json
+python3 code/check_post_grid_product_pass.py small --declaration code/results/post-grid-product-pass-declaration.local.json --output-dir code/results/post-grid-replay.local --execute
+python3 code/check_post_grid_product_pass.py large --declaration code/results/post-grid-product-pass-declaration.local.json --output-dir code/results/post-grid-replay.local --execute
+```
+
+The large phase retains every certificate and writes several gigabytes
+before compression. Declaration and result paths must be new; do not
+overwrite the committed experiment.

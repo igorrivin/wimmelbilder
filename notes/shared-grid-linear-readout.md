@@ -8,6 +8,13 @@ that construction and its cost interface. It is **proposed and unimplemented**;
 no numerical calls or new Lean checks are reported here. There is no
 completeness theorem for the resulting evaluator.
 
+The [subsequent orbit analysis](lift-orbit-linear-readout.md) proves that
+this exact equation menu has independent recursive two-lift parameters.
+It gives a complete sparse span test for the menu and an equivalent
+remaining-query expression, avoiding the general dense elimination bound
+below. Completeness for actual arithmetic outputs remains a separate
+question; neither proposed evaluator has been implemented yet.
+
 ## 1. Common grids, including half-turn partners
 
 Fix an odd $N$ and a coherent finite input family of maximum modulus width

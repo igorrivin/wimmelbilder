@@ -124,6 +124,8 @@ MODULES = (
     'ResidualNormalizationPotential',
     'PartialMaskFusion',
     'TripleOriginOverlap',
+    'TripleOriginCharge',
+    'LiftOrbitReadout',
 )
 
 

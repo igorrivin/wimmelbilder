@@ -1,0 +1,2083 @@
+{
+  "all_passed": true,
+  "cap_results": [
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        0,
+        {
+          "key": "max_word_bits",
+          "layer": "outer",
+          "value": 0
+        }
+      ],
+      "producer_archive": null,
+      "reason": "max_word_bits",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 810,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 1965,
+            "raw_offset": 0,
+            "raw_sha256": "32417b4b9c5fab8062528c5bb0cb8edee2daef195fd31b39a7458356e499f45f",
+            "sha256": "03afe8263178fb4a79624610187b9a8e9077f0296e756bd093ddc003fb88f6ea"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00632/return",
+        "encoder_pieces": 303,
+        "lines": 1,
+        "raw_bytes": 1965,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "32417b4b9c5fab8062528c5bb0cb8edee2daef195fd31b39a7458356e499f45f",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0007786669302731752
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        1,
+        {
+          "key": "max_input_bits",
+          "layer": "outer",
+          "value": 0
+        }
+      ],
+      "producer_archive": null,
+      "reason": "max_input_bits",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 751,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 1820,
+            "raw_offset": 0,
+            "raw_sha256": "ff5e78ad96ccd05346b16f6fdc99ab541c4499407568da01e4783853d61bb413",
+            "sha256": "ab959bb0bb8942bc999d010184f26e6b0b1ea1df7b9362dd2f2dfc32277a1c8b"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00633/return",
+        "encoder_pieces": 283,
+        "lines": 1,
+        "raw_bytes": 1820,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "ff5e78ad96ccd05346b16f6fdc99ab541c4499407568da01e4783853d61bb413",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0006276658968999982
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        2,
+        {
+          "key": "max_outputs",
+          "layer": "outer",
+          "value": 0
+        }
+      ],
+      "producer_archive": null,
+      "reason": "max_outputs",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 762,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 1841,
+            "raw_offset": 0,
+            "raw_sha256": "0fef87def5904a688894f454f65efc5164246a4720e0ce26089765c4572103d9",
+            "sha256": "5b9ac6e9554070e1054a5919125ff70c62ff90bc73dd9224d134f038f1c568be"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00634/return",
+        "encoder_pieces": 287,
+        "lines": 1,
+        "raw_bytes": 1841,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "0fef87def5904a688894f454f65efc5164246a4720e0ce26089765c4572103d9",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0005597079871222377
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        3,
+        {
+          "key": "max_input_records",
+          "layer": "outer",
+          "value": 0
+        }
+      ],
+      "producer_archive": null,
+      "reason": "max_input_records",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 759,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 1851,
+            "raw_offset": 0,
+            "raw_sha256": "2239de25b23b00e329f57816734d7e43f5811c9a96c5e551955bbcd640162a90",
+            "sha256": "d1938eac698ef991b31583089f5e6a16166719287a559e267b92e57984e0381f"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00635/return",
+        "encoder_pieces": 287,
+        "lines": 1,
+        "raw_bytes": 1851,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "2239de25b23b00e329f57816734d7e43f5811c9a96c5e551955bbcd640162a90",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0005375840701162815
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        4,
+        {
+          "key": "max_input_intervals",
+          "layer": "outer",
+          "value": 0
+        }
+      ],
+      "producer_archive": null,
+      "reason": "max_input_intervals",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 799,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 1974,
+            "raw_offset": 0,
+            "raw_sha256": "b41410be2fb46bec254fd2acaf15e798049b3fedb8bbc9d0223f35b64c093198",
+            "sha256": "df8450ac427c5e92f5c462e08ae117684cfe2ca9b14061050c04be0758a09fee"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00636/return",
+        "encoder_pieces": 303,
+        "lines": 1,
+        "raw_bytes": 1974,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "b41410be2fb46bec254fd2acaf15e798049b3fedb8bbc9d0223f35b64c093198",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0005562920123338699
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 1,
+      "label": [
+        "cap",
+        5,
+        {
+          "key": "max_retained_records",
+          "layer": "outer",
+          "value": 0
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 10705,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 169337,
+            "raw_offset": 0,
+            "raw_sha256": "f3db3a2acf841280f901bb4fd26d19a3be7df199c6da44782059d52d2dd6cd31",
+            "sha256": "c1cf5c0ee11a1504c5d7181f9cfa9ddb1881403a709369b8219b4d7c72b5ba62"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00637/producer",
+        "lines": 2,
+        "raw_bytes": 169337,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "f3db3a2acf841280f901bb4fd26d19a3be7df199c6da44782059d52d2dd6cd31"
+      },
+      "reason": "max_retained_records",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1746,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4575,
+            "raw_offset": 0,
+            "raw_sha256": "f0c4e473d354d0546596084aaf41f39710acaf9bb7062114a9212fb2a8f19aca",
+            "sha256": "f9d1d206d754c897d86abbf4b6f951c3bccff237ffcd28647346715096377935"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00637/return",
+        "encoder_pieces": 667,
+        "lines": 1,
+        "raw_bytes": 4575,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "f0c4e473d354d0546596084aaf41f39710acaf9bb7062114a9212fb2a8f19aca",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.001031082938425243
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 3,
+      "label": [
+        "cap",
+        6,
+        {
+          "key": "max_recompression_endpoints",
+          "layer": "outer",
+          "value": 0
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 21414,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 339786,
+            "raw_offset": 0,
+            "raw_sha256": "aeda9cc3022d16ff23f1fea9a08b23fadc8d0ea88b32d4e7e88f5250731879a9",
+            "sha256": "bc7672bf07189f0bc1f529d877d5d8521316af6131b763d5290ff94f5134bbe0"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00638/producer",
+        "lines": 5,
+        "raw_bytes": 339786,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "aeda9cc3022d16ff23f1fea9a08b23fadc8d0ea88b32d4e7e88f5250731879a9"
+      },
+      "reason": "max_recompression_endpoints",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 2029,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 5316,
+            "raw_offset": 0,
+            "raw_sha256": "a5d7ead81fd52d4feaba81a53ff2407bb2e7c83b1e8bd85c10b28f400ea8fc0f",
+            "sha256": "e38885db008432d3d3a52d92554fc40b26c16ea8712b98274c7dbf27c6fa5a82"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00638/return",
+        "encoder_pieces": 795,
+        "lines": 1,
+        "raw_bytes": 5316,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "a5d7ead81fd52d4feaba81a53ff2407bb2e7c83b1e8bd85c10b28f400ea8fc0f",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0010120420483872294
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        7,
+        {
+          "key": "max_payload_bits",
+          "layer": "outer",
+          "value": 0
+        }
+      ],
+      "producer_archive": null,
+      "reason": "max_payload_bits",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 760,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 1846,
+            "raw_offset": 0,
+            "raw_sha256": "7b90f0d8f7ed450f88bfde0c2fbd1eda848dede56a9341b66ab8d6aadd6b59f8",
+            "sha256": "2432c15c2fd978c7eff5080cfb855861a994278da341b4caade1012ff3b16f13"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00639/return",
+        "encoder_pieces": 287,
+        "lines": 1,
+        "raw_bytes": 1846,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "7b90f0d8f7ed450f88bfde0c2fbd1eda848dede56a9341b66ab8d6aadd6b59f8",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0004747919738292694
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        8,
+        {
+          "key": "max_bit_work",
+          "layer": "outer",
+          "value": 0
+        }
+      ],
+      "producer_archive": null,
+      "reason": "max_bit_work",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 752,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 1837,
+            "raw_offset": 0,
+            "raw_sha256": "3144918c8af3017e64c53c29ca4d092a70db1821426a9200e6b6d8b242579750",
+            "sha256": "23dc9188e93dc43b7730e8aad4b935a8a7198b499c65a998c04e0b7d7bea6d2f"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00640/return",
+        "encoder_pieces": 287,
+        "lines": 1,
+        "raw_bytes": 1837,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "3144918c8af3017e64c53c29ca4d092a70db1821426a9200e6b6d8b242579750",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0004694160306826234
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        9,
+        {
+          "key": "max_archive_bytes",
+          "layer": "outer",
+          "value": 0
+        }
+      ],
+      "producer_archive": {
+        "chunks": [],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00641/producer",
+        "lines": 0,
+        "raw_bytes": 0,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reason": "max_archive_bytes",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1060,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 2555,
+            "raw_offset": 0,
+            "raw_sha256": "843c454b6ba7032b3d3c5f1b8baa68ed0471248470bc8912a8a99ce7752e3fd3",
+            "sha256": "dea3e5f32b4a7a37067d4a4c2216db269f7d212e9d6c154b6807f43ad5b9d041"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00641/return",
+        "encoder_pieces": 351,
+        "lines": 1,
+        "raw_bytes": 2555,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "843c454b6ba7032b3d3c5f1b8baa68ed0471248470bc8912a8a99ce7752e3fd3",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0006255420157685876
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        10,
+        {
+          "key": "max_archive_chunks",
+          "layer": "outer",
+          "value": 0
+        }
+      ],
+      "producer_archive": {
+        "chunks": [],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00642/producer",
+        "lines": 0,
+        "raw_bytes": 0,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reason": "max_archive_chunks",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1060,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 2564,
+            "raw_offset": 0,
+            "raw_sha256": "8b3770d110f82487315677b811027b5e5dcdbf6e2c8c6b7d72475979b41ad722",
+            "sha256": "63fd8118481eeaafcca28a2e98ee03289f3675fd782c05d285760c3b15e03bb3"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00642/return",
+        "encoder_pieces": 351,
+        "lines": 1,
+        "raw_bytes": 2564,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "8b3770d110f82487315677b811027b5e5dcdbf6e2c8c6b7d72475979b41ad722",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0006022918969392776
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        11,
+        {
+          "key": "max_json_integer_digits",
+          "layer": "outer",
+          "value": 0
+        }
+      ],
+      "producer_archive": null,
+      "reason": "max_json_integer_digits",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 847,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 2082,
+            "raw_offset": 0,
+            "raw_sha256": "b4a9cbfabc6a475ba0e882d0207865f3b27682efb500c420c6997c747e341205",
+            "sha256": "07833541428790488ee3468713833a9184aafa9f3f3ae6a294a24029c89f75c9"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00643/return",
+        "encoder_pieces": 311,
+        "lines": 1,
+        "raw_bytes": 2082,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "b4a9cbfabc6a475ba0e882d0207865f3b27682efb500c420c6997c747e341205",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0005662919720634818
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 3,
+      "label": [
+        "cap",
+        12,
+        {
+          "key": "max_word_bits",
+          "layer": "normalizer",
+          "value": 0
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1075,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4770,
+            "raw_offset": 0,
+            "raw_sha256": "f116e3da41f9dd18a3bb4de82c8574629a2d9f55a9ce086ab5ce85c88617785a",
+            "sha256": "1990e8499343c7b2ee7be08c2981d9492b21f31bec2b7e6fd8a35d1f2151cbc6"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00644/producer",
+        "lines": 5,
+        "raw_bytes": 4770,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "f116e3da41f9dd18a3bb4de82c8574629a2d9f55a9ce086ab5ce85c88617785a"
+      },
+      "reason": "batch_resource_limit",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1597,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4183,
+            "raw_offset": 0,
+            "raw_sha256": "d80ff65b9b69440a4c8b4a26658291bea2af491eb00ab0efedd2d7891ea20f8d",
+            "sha256": "2af49428a438e518c5c7402527ea7f4260b750ebcbfcec7424f9fe849a2cce5f"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00644/return",
+        "encoder_pieces": 647,
+        "lines": 1,
+        "raw_bytes": 4183,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "d80ff65b9b69440a4c8b4a26658291bea2af491eb00ab0efedd2d7891ea20f8d",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0011581250000745058
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 3,
+      "label": [
+        "cap",
+        13,
+        {
+          "key": "max_input_bits",
+          "layer": "normalizer",
+          "value": 0
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1055,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4688,
+            "raw_offset": 0,
+            "raw_sha256": "1a4944289557f7b8e0f9735ed58b76bd34f48f90b9d9452559f54e3b7b100c41",
+            "sha256": "8b60ff5122ff97f3336c54d8c8180d3a10ef399930e6a2a92238993e480aac22"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00645/producer",
+        "lines": 5,
+        "raw_bytes": 4688,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "1a4944289557f7b8e0f9735ed58b76bd34f48f90b9d9452559f54e3b7b100c41"
+      },
+      "reason": "batch_resource_limit",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1575,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4159,
+            "raw_offset": 0,
+            "raw_sha256": "993ccd2981fb0d09d8d6219e6a82fb2b30f6f3fee1c189f4dd91e40d5c09757d",
+            "sha256": "23f3a088a5cf74ad18995838fe132aa91426d4d11550e0a8a2913bc3a1d2f4b9"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00645/return",
+        "encoder_pieces": 643,
+        "lines": 1,
+        "raw_bytes": 4159,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "993ccd2981fb0d09d8d6219e6a82fb2b30f6f3fee1c189f4dd91e40d5c09757d",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0009916250128298998
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 3,
+      "label": [
+        "cap",
+        14,
+        {
+          "key": "max_outputs",
+          "layer": "normalizer",
+          "value": 0
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1032,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4492,
+            "raw_offset": 0,
+            "raw_sha256": "2f338e4e5fcca0fc266287046d64f67e36e5b47b21324a22919448e36d52c166",
+            "sha256": "530a1124f6e234527e24d6df1ee5562974dbe7b1b8842f2fe8761e6b9b618f77"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00646/producer",
+        "lines": 5,
+        "raw_bytes": 4492,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "2f338e4e5fcca0fc266287046d64f67e36e5b47b21324a22919448e36d52c166"
+      },
+      "reason": "batch_resource_limit",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1580,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4141,
+            "raw_offset": 0,
+            "raw_sha256": "9966c81a7c89eeff0a17d8d071355213c272bd2292c223f06b2d51ddab9ebd8e",
+            "sha256": "43e6fe5925552dfee3a4b2f25cdb6bb9223006e7aacd787a13fba6d71ec5cab3"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00646/return",
+        "encoder_pieces": 643,
+        "lines": 1,
+        "raw_bytes": 4141,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "9966c81a7c89eeff0a17d8d071355213c272bd2292c223f06b2d51ddab9ebd8e",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0010613750200718641
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 3,
+      "label": [
+        "cap",
+        15,
+        {
+          "key": "max_input_records",
+          "layer": "normalizer",
+          "value": 0
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1026,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4514,
+            "raw_offset": 0,
+            "raw_sha256": "2a7633e258c7ad7eef68653017f83e127e666c30591a61818b2d1f849ec6a0cf",
+            "sha256": "20e8b19ceeef04000b009eccd02f8d6de9a3c29e18fe6e96d8c251e183d68da4"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00647/producer",
+        "lines": 5,
+        "raw_bytes": 4514,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "2a7633e258c7ad7eef68653017f83e127e666c30591a61818b2d1f849ec6a0cf"
+      },
+      "reason": "batch_resource_limit",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1574,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4166,
+            "raw_offset": 0,
+            "raw_sha256": "b516e2d4eaa687c991e8726f528e290c45be591bc967f4dfd669fa127b95b116",
+            "sha256": "58d5067b5fb8f81f119081746c7c58109af634623172f6eb83aecaa6f211bc60"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00647/return",
+        "encoder_pieces": 643,
+        "lines": 1,
+        "raw_bytes": 4166,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "b516e2d4eaa687c991e8726f528e290c45be591bc967f4dfd669fa127b95b116",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0009274999611079693
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 3,
+      "label": [
+        "cap",
+        16,
+        {
+          "key": "max_input_intervals",
+          "layer": "normalizer",
+          "value": 0
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1039,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4583,
+            "raw_offset": 0,
+            "raw_sha256": "41f0c4dfe5491bde7eaf52523b73b327037d1085f092587b904af19745d888b6",
+            "sha256": "712750a03716f5232c64d2a963e91fe046660052f1ea8e60f04656fd968a7d0d"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00648/producer",
+        "lines": 5,
+        "raw_bytes": 4583,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "41f0c4dfe5491bde7eaf52523b73b327037d1085f092587b904af19745d888b6"
+      },
+      "reason": "batch_resource_limit",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1591,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4196,
+            "raw_offset": 0,
+            "raw_sha256": "0ac58047032156be52509c6af1118f75dd0e4dc278b3ed94e4b5c17d6ec65c18",
+            "sha256": "6a4be37799c342872a8478bbaa233f3cdff1d1183f260e658e065e1be1a9b8dc"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00648/return",
+        "encoder_pieces": 647,
+        "lines": 1,
+        "raw_bytes": 4196,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "0ac58047032156be52509c6af1118f75dd0e4dc278b3ed94e4b5c17d6ec65c18",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0008917499799281359
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 3,
+      "label": [
+        "cap",
+        17,
+        {
+          "key": "max_nodes",
+          "layer": "normalizer",
+          "value": 0
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1162,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 5361,
+            "raw_offset": 0,
+            "raw_sha256": "0105e31588d0945e459b7b0170948db921a899418027390d9008cdb29f69f197",
+            "sha256": "288a1445852c44435bc7fb847adf797d58c2e75fe79f393648a579b3227a99b9"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00649/producer",
+        "lines": 5,
+        "raw_bytes": 5361,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "0105e31588d0945e459b7b0170948db921a899418027390d9008cdb29f69f197"
+      },
+      "reason": "batch_resource_limit",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1636,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4311,
+            "raw_offset": 0,
+            "raw_sha256": "b7d29337ce719ba675235fa03eb68a9a93a8f7a665d867a2a398a45c771c7e38",
+            "sha256": "dd8ce82f4d5d3c84b74e1f02a8a0dd3369a890a7a5ee28f251895e845700031b"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00649/return",
+        "encoder_pieces": 663,
+        "lines": 1,
+        "raw_bytes": 4311,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "b7d29337ce719ba675235fa03eb68a9a93a8f7a665d867a2a398a45c771c7e38",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.000905958004295826
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 3,
+      "label": [
+        "cap",
+        18,
+        {
+          "key": "max_events",
+          "layer": "normalizer",
+          "value": 0
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1161,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 5364,
+            "raw_offset": 0,
+            "raw_sha256": "d2d64298141e1ffbc63c91b90905ded2f251c8e5d56e7571d1bf3eae9a89e3d5",
+            "sha256": "f2e6851d397e3842bcc013da2af389cd4f169339adce60f368d3d61f20a25c21"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00650/producer",
+        "lines": 5,
+        "raw_bytes": 5364,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "d2d64298141e1ffbc63c91b90905ded2f251c8e5d56e7571d1bf3eae9a89e3d5"
+      },
+      "reason": "batch_resource_limit",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1637,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4315,
+            "raw_offset": 0,
+            "raw_sha256": "a43af2fefd62e2e22d705457cae908972270ab07ffd3696ea986f08f46fbc54a",
+            "sha256": "96697271aba99827585991ab514c22afa1288f9221bcc3c3fbf37468248c7b59"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00650/return",
+        "encoder_pieces": 663,
+        "lines": 1,
+        "raw_bytes": 4315,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "a43af2fefd62e2e22d705457cae908972270ab07ffd3696ea986f08f46fbc54a",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0008992919465526938
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 3,
+      "label": [
+        "cap",
+        19,
+        {
+          "key": "max_stored_intervals",
+          "layer": "normalizer",
+          "value": 0
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1162,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 5394,
+            "raw_offset": 0,
+            "raw_sha256": "7676801a238e48f6d43c78a9a292b3a879560c008a36610cbb9746202eda276a",
+            "sha256": "732a2aa443d92d4e6040c44aad7775e50ee0276e1769a2d9609ad250f37e2580"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00651/producer",
+        "lines": 5,
+        "raw_bytes": 5394,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "7676801a238e48f6d43c78a9a292b3a879560c008a36610cbb9746202eda276a"
+      },
+      "reason": "batch_resource_limit",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1638,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4355,
+            "raw_offset": 0,
+            "raw_sha256": "3c0131615b88bb2a508e201e5a6d6cec503066b12fb6a36eeb3aa086870b669b",
+            "sha256": "b0b8190b7b72c1740375ea8e21ffe80a808a04ff003824c175cf114573d3c78c"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00651/return",
+        "encoder_pieces": 663,
+        "lines": 1,
+        "raw_bytes": 4355,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "3c0131615b88bb2a508e201e5a6d6cec503066b12fb6a36eeb3aa086870b669b",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0008902499685063958
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 3,
+      "label": [
+        "cap",
+        20,
+        {
+          "key": "max_payload_bits",
+          "layer": "normalizer",
+          "value": 0
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1080,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4759,
+            "raw_offset": 0,
+            "raw_sha256": "2e340a98e65729a5b5b91be39be8e1dd9485a0128db8f425d4e57474c51e943c",
+            "sha256": "9990f470a3bb98c7d851b68bf80304a085ac67ebf2f2a3e1015702356f279b97"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00652/producer",
+        "lines": 5,
+        "raw_bytes": 4759,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "2e340a98e65729a5b5b91be39be8e1dd9485a0128db8f425d4e57474c51e943c"
+      },
+      "reason": "batch_resource_limit",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1605,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4191,
+            "raw_offset": 0,
+            "raw_sha256": "4d470b8166f880097421193d9a0502994b3914d819893fd4d0e722084049964f",
+            "sha256": "28703821c3658b423e11ebfc065faae04da499d38d72332ffbf5b389aab55789"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00652/return",
+        "encoder_pieces": 647,
+        "lines": 1,
+        "raw_bytes": 4191,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "4d470b8166f880097421193d9a0502994b3914d819893fd4d0e722084049964f",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0008878340013325214
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 3,
+      "label": [
+        "cap",
+        21,
+        {
+          "key": "max_bit_work",
+          "layer": "normalizer",
+          "value": 0
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1039,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4538,
+            "raw_offset": 0,
+            "raw_sha256": "91130c928fbe9a50de57a2efc2965ffcb603ac8e6799bd0f748a356327f354c0",
+            "sha256": "eea5db549255a44a4c8cffeb10ddb7ffc51d533b8123569dbc77e8543f36b047"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00653/producer",
+        "lines": 5,
+        "raw_bytes": 4538,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "91130c928fbe9a50de57a2efc2965ffcb603ac8e6799bd0f748a356327f354c0"
+      },
+      "reason": "batch_resource_limit",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1586,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4162,
+            "raw_offset": 0,
+            "raw_sha256": "be52daf9b3a97be065ed38bd9531e945208e8087e59fb850ac08e27d9ad66093",
+            "sha256": "a0bfeefd452ef127b286f1a0a2eff2b56d104e04d6ba1b82a24832cba0d6893e"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00653/return",
+        "encoder_pieces": 647,
+        "lines": 1,
+        "raw_bytes": 4162,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "be52daf9b3a97be065ed38bd9531e945208e8087e59fb850ac08e27d9ad66093",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0007645830046385527
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        22,
+        {
+          "key": "max_bit_work",
+          "layer": "outer",
+          "value": 1
+        }
+      ],
+      "producer_archive": null,
+      "reason": "max_bit_work",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 754,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 1838,
+            "raw_offset": 0,
+            "raw_sha256": "65672bee405b46fb63039dd3be55db9e1e005f64ddea393b356777a247df1e72",
+            "sha256": "6d1c02967457d1a5a1677be0259cbbd3503f74ec5f12434c6d46048ec855f440"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00654/return",
+        "encoder_pieces": 287,
+        "lines": 1,
+        "raw_bytes": 1838,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "65672bee405b46fb63039dd3be55db9e1e005f64ddea393b356777a247df1e72",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.00045499997213482857
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        23,
+        {
+          "key": "max_bit_work",
+          "layer": "outer",
+          "value": 1000
+        }
+      ],
+      "producer_archive": null,
+      "reason": "max_bit_work",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 780,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 1895,
+            "raw_offset": 0,
+            "raw_sha256": "93b5f7aa50c34f860fb9d2d11cb5a2cfc5b04108e5a0728c343388b127a54df9",
+            "sha256": "1e411f84743e5f9faeb24a80a8e296d6858db279ff72d2cbccf7a4549bf6734b"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00655/return",
+        "encoder_pieces": 291,
+        "lines": 1,
+        "raw_bytes": 1895,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "93b5f7aa50c34f860fb9d2d11cb5a2cfc5b04108e5a0728c343388b127a54df9",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.00044945802073925734
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        24,
+        {
+          "key": "max_bit_work",
+          "layer": "outer",
+          "value": 100000
+        }
+      ],
+      "producer_archive": null,
+      "reason": "max_bit_work",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 781,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 1899,
+            "raw_offset": 0,
+            "raw_sha256": "f5f5ee2800bd2dccd469455844e2fc27fef9b743d5dc18a1344f15f72b99d337",
+            "sha256": "3a4a5bfd0398326a65e266f960bc48d9be1ead0740208787e060382a1a2532d9"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00656/return",
+        "encoder_pieces": 291,
+        "lines": 1,
+        "raw_bytes": 1899,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "f5f5ee2800bd2dccd469455844e2fc27fef9b743d5dc18a1344f15f72b99d337",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.00043649994768202305
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        25,
+        {
+          "key": "max_bit_work",
+          "layer": "outer",
+          "value": 1000000
+        }
+      ],
+      "producer_archive": null,
+      "reason": "max_bit_work",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 782,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 1901,
+            "raw_offset": 0,
+            "raw_sha256": "9fcf40378d672803011f647f6fc47e51567d99dce21275bdf9d7a861e81f2dfb",
+            "sha256": "666a09d14a47b2ae981b57dae0a6148947b7099c725a4cdf7af42fc2f431a490"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00657/return",
+        "encoder_pieces": 291,
+        "lines": 1,
+        "raw_bytes": 1901,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "9fcf40378d672803011f647f6fc47e51567d99dce21275bdf9d7a861e81f2dfb",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.00043729098979383707
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        26,
+        {
+          "key": "max_bit_work",
+          "layer": "outer",
+          "value": 10000000
+        }
+      ],
+      "producer_archive": {
+        "chunks": [],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00658/producer",
+        "lines": 0,
+        "raw_bytes": 0,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reason": "max_bit_work",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1059,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 2560,
+            "raw_offset": 0,
+            "raw_sha256": "792326f7591eece9c14b7113931bc182ff3d3d40e1f48decedb70302580b5642",
+            "sha256": "4f6864049ea9689ef432e1cb667c9aecaa8b8211254debb362342b5accc31c29"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00658/return",
+        "encoder_pieces": 351,
+        "lines": 1,
+        "raw_bytes": 2560,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "792326f7591eece9c14b7113931bc182ff3d3d40e1f48decedb70302580b5642",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0007975000189617276
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        27,
+        {
+          "key": "max_archive_bytes",
+          "layer": "outer",
+          "value": 1
+        }
+      ],
+      "producer_archive": {
+        "chunks": [],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00659/producer",
+        "lines": 0,
+        "raw_bytes": 0,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reason": "max_archive_bytes",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1061,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 2556,
+            "raw_offset": 0,
+            "raw_sha256": "71e0ae0db40e9c8c23f752dff5ab74cb3e57076fcf6565dd73c8e06cf8786b76",
+            "sha256": "18a52938f9bf1a41824eb1803599621737dd1cdd7b0643e17be0f818aa1fcbe5"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00659/return",
+        "encoder_pieces": 351,
+        "lines": 1,
+        "raw_bytes": 2556,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "71e0ae0db40e9c8c23f752dff5ab74cb3e57076fcf6565dd73c8e06cf8786b76",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.001426875009201467
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 1,
+      "label": [
+        "cap",
+        28,
+        {
+          "key": "max_archive_bytes",
+          "layer": "outer",
+          "value": 1000
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 486,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 985,
+            "raw_offset": 0,
+            "raw_sha256": "c198e6ec336f0c17cab4a611e85c7d344992f0101c898c32cc272a401c438c7b",
+            "sha256": "af9c2adf7a37e5aa17a50ee8a65687896570273bbfcf80c73a27d391afdbfdd1"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00660/producer",
+        "lines": 1,
+        "raw_bytes": 985,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "c198e6ec336f0c17cab4a611e85c7d344992f0101c898c32cc272a401c438c7b"
+      },
+      "reason": "max_archive_bytes",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 11989,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 172693,
+            "raw_offset": 0,
+            "raw_sha256": "cbc21146d3dd1273fb923a3c612740bed085f255b99fc68a951fb3023f0657d6",
+            "sha256": "6c8fbebd0e01777fdb2a46342b80a6cf6247b46366dabd3104afa905dedb7e6c"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00660/return",
+        "encoder_pieces": 46805,
+        "lines": 1,
+        "raw_bytes": 172693,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "cbc21146d3dd1273fb923a3c612740bed085f255b99fc68a951fb3023f0657d6",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.04910941596608609
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 1,
+      "label": [
+        "cap",
+        29,
+        {
+          "key": "max_archive_bytes",
+          "layer": "outer",
+          "value": 10000
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 486,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 986,
+            "raw_offset": 0,
+            "raw_sha256": "01557e8044f2f1d9af51ff77ee3638cf060773f11d35d786f9f990b1d2d64fd5",
+            "sha256": "ce189eb314070ef42fdcf86e0d52a4d42691e7ef2a23342b7d4b6461dd0c8c84"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00661/producer",
+        "lines": 1,
+        "raw_bytes": 986,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "01557e8044f2f1d9af51ff77ee3638cf060773f11d35d786f9f990b1d2d64fd5"
+      },
+      "reason": "max_archive_bytes",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 11990,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 172695,
+            "raw_offset": 0,
+            "raw_sha256": "ab3e4c3755ebb3c13d860f403edb5d516936de9a5459b647dfa525a37053470c",
+            "sha256": "b20c7b7f486cb89784a8b313dd3d1fd267555233fc46e24aaafe5a442ed10c11"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00661/return",
+        "encoder_pieces": 46805,
+        "lines": 1,
+        "raw_bytes": 172695,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "ab3e4c3755ebb3c13d860f403edb5d516936de9a5459b647dfa525a37053470c",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.04834912496153265
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 1,
+      "label": [
+        "cap",
+        30,
+        {
+          "key": "max_archive_bytes",
+          "layer": "outer",
+          "value": 100000
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 485,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 987,
+            "raw_offset": 0,
+            "raw_sha256": "e0cb6dc982004407ce70d714ea392051e068e5338492eac632adaabc822cc1f4",
+            "sha256": "89b70db5ef6b03f4dcd005b01bae6fa69e73c493ea615794ad4fcdd8e61f3fe2"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00662/producer",
+        "lines": 1,
+        "raw_bytes": 987,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "e0cb6dc982004407ce70d714ea392051e068e5338492eac632adaabc822cc1f4"
+      },
+      "reason": "max_archive_bytes",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 11993,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 172697,
+            "raw_offset": 0,
+            "raw_sha256": "e3502c9b90606ef4e5bcf9afca4207817562a79e8cf790150ec420f7c6dfe4d1",
+            "sha256": "ff912ad6f1884e8816362d13c64dd22386dfc1ef919a83769775a116240a921c"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00662/return",
+        "encoder_pieces": 46805,
+        "lines": 1,
+        "raw_bytes": 172697,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "e3502c9b90606ef4e5bcf9afca4207817562a79e8cf790150ec420f7c6dfe4d1",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.04787229199428111
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        31,
+        {
+          "key": "max_payload_bits",
+          "layer": "outer",
+          "value": 1024
+        }
+      ],
+      "producer_archive": null,
+      "reason": "max_payload_bits",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 763,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 1853,
+            "raw_offset": 0,
+            "raw_sha256": "d62f4e5a5173006ce9ec94459e375d40e430b74e41c5db6aba4de59341ff5da9",
+            "sha256": "05701e9f33526209036b29ee7710c33da07f9ed9ab7d1c4aeb885558e2cb794f"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00663/return",
+        "encoder_pieces": 287,
+        "lines": 1,
+        "raw_bytes": 1853,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "d62f4e5a5173006ce9ec94459e375d40e430b74e41c5db6aba4de59341ff5da9",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0005766249960288405
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        32,
+        {
+          "key": "max_payload_bits",
+          "layer": "outer",
+          "value": 2097152
+        }
+      ],
+      "producer_archive": null,
+      "reason": "max_payload_bits",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 770,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 1859,
+            "raw_offset": 0,
+            "raw_sha256": "3207dc5649951fa5820054cef1f5380a2a527a8c5230ec8c0df90d1bfb83decf",
+            "sha256": "81e28fd5bb94724fd80b7ad98551d68da109e7b166e96ec3b176c213d9964abb"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00664/return",
+        "encoder_pieces": 287,
+        "lines": 1,
+        "raw_bytes": 1859,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "3207dc5649951fa5820054cef1f5380a2a527a8c5230ec8c0df90d1bfb83decf",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.000528458971530199
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 0,
+      "label": [
+        "cap",
+        33,
+        {
+          "key": "max_payload_bits",
+          "layer": "outer",
+          "value": 4194304
+        }
+      ],
+      "producer_archive": null,
+      "reason": "max_payload_bits",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 770,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 1859,
+            "raw_offset": 0,
+            "raw_sha256": "8361f7010dec62273bb7d442b2e78659ec05f3fdefb1d8f155761d145b0a7385",
+            "sha256": "7e8ca3b031713063b69fe5f8fe2fecc20cd7838d56415982a10a910ed4af18aa"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00665/return",
+        "encoder_pieces": 287,
+        "lines": 1,
+        "raw_bytes": 1859,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "8361f7010dec62273bb7d442b2e78659ec05f3fdefb1d8f155761d145b0a7385",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.000503457966260612
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 1,
+      "label": [
+        "cap",
+        34,
+        {
+          "key": "max_retained_records",
+          "layer": "outer",
+          "value": 1
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 10707,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 169337,
+            "raw_offset": 0,
+            "raw_sha256": "ebbf4cc08d70f5b5cc1809dc5dff2e8f093de54a6287bb889e6d83fd53a14756",
+            "sha256": "946dd7254660c6bf4753449c8729d265cb9feca8adb959a9ca1dfbcb5eb08ecc"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00666/producer",
+        "lines": 2,
+        "raw_bytes": 169337,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "ebbf4cc08d70f5b5cc1809dc5dff2e8f093de54a6287bb889e6d83fd53a14756"
+      },
+      "reason": "max_retained_records",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1751,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4576,
+            "raw_offset": 0,
+            "raw_sha256": "79eccce2b054953934cca2338cafd35dfb44fd698ceb5645c1b837b247d3d554",
+            "sha256": "eb566bf23f3600daf82afb51aea77efc31d63ab25581c85184796f30653b54c6"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00666/return",
+        "encoder_pieces": 667,
+        "lines": 1,
+        "raw_bytes": 4576,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "79eccce2b054953934cca2338cafd35dfb44fd698ceb5645c1b837b247d3d554",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0011719170724973083
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 2,
+      "label": [
+        "cap",
+        35,
+        {
+          "key": "max_retained_records",
+          "layer": "outer",
+          "value": 2
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 20804,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 337337,
+            "raw_offset": 0,
+            "raw_sha256": "e5a5845709c995f0bf5a923f22fab8fcf1ac71ce5146d31b2db9e64945b0f293",
+            "sha256": "7b18e4d6ca824828b2932ff4081a8abef08159888c605d564841d172f7a2870c"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00667/producer",
+        "lines": 3,
+        "raw_bytes": 337337,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "e5a5845709c995f0bf5a923f22fab8fcf1ac71ce5146d31b2db9e64945b0f293"
+      },
+      "reason": "max_retained_records",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1854,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4825,
+            "raw_offset": 0,
+            "raw_sha256": "be95f62e87a99e79e00b2b03b5857b58dc8ea37b49b081cc8568d84b1a7a7c3e",
+            "sha256": "ab27ab4a4802a0e403884068d07726cf60e1cbf2dd64f1ef8ab93934c054cb5e"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00667/return",
+        "encoder_pieces": 713,
+        "lines": 1,
+        "raw_bytes": 4825,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "be95f62e87a99e79e00b2b03b5857b58dc8ea37b49b081cc8568d84b1a7a7c3e",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0010943750385195017
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 3,
+      "label": [
+        "cap",
+        36,
+        {
+          "key": "max_bit_work",
+          "layer": "normalizer",
+          "value": 1
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1079,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4601,
+            "raw_offset": 0,
+            "raw_sha256": "a298f9c016e9343b4d96dc8f87b9481ec79d5f4a1c18acb791a7054443579da0",
+            "sha256": "28724dc68a25c72db7ec6a9b4f18f581e25b46aca2acfd9d3370c1be97fed21c"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00668/producer",
+        "lines": 5,
+        "raw_bytes": 4601,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "a298f9c016e9343b4d96dc8f87b9481ec79d5f4a1c18acb791a7054443579da0"
+      },
+      "reason": "batch_resource_limit",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1605,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4189,
+            "raw_offset": 0,
+            "raw_sha256": "89d40f1aad8763a86e7c82c05a9f364bba74bdc60d2da702354b0e3c57ea4182",
+            "sha256": "e7921d00ebc2283876717f83c5b48a07a27e30ef0be5c8d44b3e1f4c041d1eeb"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00668/return",
+        "encoder_pieces": 651,
+        "lines": 1,
+        "raw_bytes": 4189,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "89d40f1aad8763a86e7c82c05a9f364bba74bdc60d2da702354b0e3c57ea4182",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0009782500565052032
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 3,
+      "label": [
+        "cap",
+        37,
+        {
+          "key": "max_bit_work",
+          "layer": "normalizer",
+          "value": 100
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1089,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4656,
+            "raw_offset": 0,
+            "raw_sha256": "32a1b377f958c6193b147084e838609d0f15cb9d3e6eb81dca83e970681d8c31",
+            "sha256": "203212083061da3703438178a1e76c39eb985f0ea46811950feaad523ed29fe7"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00669/producer",
+        "lines": 5,
+        "raw_bytes": 4656,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "32a1b377f958c6193b147084e838609d0f15cb9d3e6eb81dca83e970681d8c31"
+      },
+      "reason": "batch_resource_limit",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1613,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4241,
+            "raw_offset": 0,
+            "raw_sha256": "c5c109cf015d0e399314ace1d76184e02fa3f333ebe5cb67a401247d2eeb7ef2",
+            "sha256": "0406950fe5c071af576b605d27d3476bd6bfbb9990ac1e1d5c5d20b06dbff476"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00669/return",
+        "encoder_pieces": 655,
+        "lines": 1,
+        "raw_bytes": 4241,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "c5c109cf015d0e399314ace1d76184e02fa3f333ebe5cb67a401247d2eeb7ef2",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0009396250825375319
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 3,
+      "label": [
+        "cap",
+        38,
+        {
+          "key": "max_bit_work",
+          "layer": "normalizer",
+          "value": 1000
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1093,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4860,
+            "raw_offset": 0,
+            "raw_sha256": "0c5a9e92e1aace7ff7832c41d6d51550c3a1adfb8902a75a20c0704c872fb943",
+            "sha256": "36ed0403bc84547b654841dbdc0d5972bc53a39f107f9d2e67cf66b7897341e3"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00670/producer",
+        "lines": 5,
+        "raw_bytes": 4860,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "0c5a9e92e1aace7ff7832c41d6d51550c3a1adfb8902a75a20c0704c872fb943"
+      },
+      "reason": "batch_resource_limit",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1609,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4220,
+            "raw_offset": 0,
+            "raw_sha256": "3682f8a857414bc85dd88644af3553e5b20f119165f885d9627d954c1c825537",
+            "sha256": "d5eba3effb7ad7f9335f1f7903c99603c6ddfd1b66ca808f6c3d415b09812a5d"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00670/return",
+        "encoder_pieces": 651,
+        "lines": 1,
+        "raw_bytes": 4220,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "3682f8a857414bc85dd88644af3553e5b20f119165f885d9627d954c1c825537",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0008974160300567746
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 3,
+      "label": [
+        "cap",
+        39,
+        {
+          "key": "max_bit_work",
+          "layer": "normalizer",
+          "value": 5000
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1389,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 6385,
+            "raw_offset": 0,
+            "raw_sha256": "bea2d35d5189c70dd041a1c8ced3bcff19b728f5ce6033e0bbebc551cda09b02",
+            "sha256": "f6938dda536dbb68b6d9d7ef92e63cc57d6fa86f1ab96901b9f76465d529a32a"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00671/producer",
+        "lines": 5,
+        "raw_bytes": 6385,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "bea2d35d5189c70dd041a1c8ced3bcff19b728f5ce6033e0bbebc551cda09b02"
+      },
+      "reason": "batch_resource_limit",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1721,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4477,
+            "raw_offset": 0,
+            "raw_sha256": "46fbf3bcb3a7a542f70313b1c9dc17ee5ac8e8729fd2285ed3e4af0ff367b52d",
+            "sha256": "7e8b6c8d2b0e5cfb8942396cfb36876db38aa4cfa162cfabc3d1cafcad634910"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00671/return",
+        "encoder_pieces": 683,
+        "lines": 1,
+        "raw_bytes": 4477,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "46fbf3bcb3a7a542f70313b1c9dc17ee5ac8e8729fd2285ed3e4af0ff367b52d",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.001222583930939436
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 3,
+      "label": [
+        "cap",
+        40,
+        {
+          "key": "max_bit_work",
+          "layer": "normalizer",
+          "value": 10000
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1479,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 7231,
+            "raw_offset": 0,
+            "raw_sha256": "9db3a4bd09b0abc807d93b9d6db31f1c1cd0a11059d5afdea002a6f10653ee53",
+            "sha256": "fe55cfed4081e0176ae27c2ba9d003331f0cbe58cade1b1c2caced3d7d4f430e"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00672/producer",
+        "lines": 5,
+        "raw_bytes": 7231,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "9db3a4bd09b0abc807d93b9d6db31f1c1cd0a11059d5afdea002a6f10653ee53"
+      },
+      "reason": "batch_resource_limit",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1715,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4488,
+            "raw_offset": 0,
+            "raw_sha256": "711a3e1a94aa3e63468b4aaa8b7424d8c500fbfc40b5611faa1b3fb526a73ba3",
+            "sha256": "c52b6523e79da7384e61707f1f0ad1a87641f96ca9d10441c3313c5eee76753d"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00672/return",
+        "encoder_pieces": 683,
+        "lines": 1,
+        "raw_bytes": 4488,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "711a3e1a94aa3e63468b4aaa8b7424d8c500fbfc40b5611faa1b3fb526a73ba3",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.0012476249830797315
+      },
+      "status": "resource_limit"
+    },
+    {
+      "attempted_batches": 3,
+      "label": [
+        "cap",
+        41,
+        {
+          "key": "max_bit_work",
+          "layer": "normalizer",
+          "value": 100000
+        }
+      ],
+      "producer_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 2346,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 21274,
+            "raw_offset": 0,
+            "raw_sha256": "57a0be4ee8c73809d67ec99053a68fc3f2550deca09805e71f8a2b1df961a20c",
+            "sha256": "142871c5dcf834e51e9fd52b8de1c25a1887981f53bfa87f9df92440f7679402"
+          }
+        ],
+        "concatenation": "Decompress chunks in manifest order, concatenate bytes, then parse JSONL.",
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00673/producer",
+        "lines": 5,
+        "raw_bytes": 21274,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "57a0be4ee8c73809d67ec99053a68fc3f2550deca09805e71f8a2b1df961a20c"
+      },
+      "reason": "batch_resource_limit",
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 1823,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 4794,
+            "raw_offset": 0,
+            "raw_sha256": "c1184ecccdcb6c534075f30c4e4f0fa953b8dbe10de0ac0478613d25daf0e6bc",
+            "sha256": "bbff6cb9677f9124825ecad0245d6953e7eeba09872fd9ca83fa42df07387329"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-small-archives/case-00673/return",
+        "encoder_pieces": 723,
+        "lines": 1,
+        "raw_bytes": 4794,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "c1184ecccdcb6c534075f30c4e4f0fa953b8dbe10de0ac0478613d25daf0e6bc",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.001041291980072856
+      },
+      "status": "resource_limit"
+    }
+  ],
+  "declaration_binding": {
+    "bytes": 14274,
+    "path": "code/results/post-grid-product-pass-declaration.json",
+    "sha256": "9533ea915dbc5d52bded79d56fd9b438137d59460288e8d186e15cbef1eb9ff1"
+  },
+  "family_counts": {
+    "batch_boundary": 8,
+    "empty": 1,
+    "random": 96,
+    "single": 520,
+    "two_axis_groups": 5,
+    "wide_integer_archive": 1
+  },
+  "helper_summed_counters": {
+    "arithmetic_bit_work": 604694035,
+    "bit_work": 789550257,
+    "candidate_tests": 5319,
+    "certificate_scan_bit_work": 6872198,
+    "chart_calls": 0,
+    "constant_reductions": 466,
+    "duplicate_merges": 1342,
+    "dyadic_expansions": 0,
+    "endpoint_conversion_bit_work": 495948,
+    "endpoint_sort_bit_work": 127932,
+    "endpoint_sweep_bit_work": 42644,
+    "events": 12367,
+    "fiber_arithmetic_bit_work": 76150,
+    "fiber_endpoint_bit_work": 85288,
+    "half_position_bit_work": 163396,
+    "half_shifts": 227,
+    "index_insertion_bit_work": 413677,
+    "index_insertion_operations": 3796,
+    "index_key_bit_work": 1873931,
+    "index_lookup_operations": 11146,
+    "input_integer_bit_work": 285805,
+    "input_intervals": 24221,
+    "input_mask_validation_bit_work": 810256,
+    "input_preflight_work": 6550,
+    "input_records": 3837,
+    "input_width_bit_work": 66232,
+    "inverse_calls": 0,
+    "lift_fusions": 1523,
+    "mask_cardinality_bit_work": 800,
+    "mask_clip_bit_work": 7458,
+    "mask_shift_bit_work": 4038,
+    "max_integer_bits": 19738,
+    "max_live_nodes": 4026,
+    "max_pending_nodes": 4026,
+    "modulus_drops": 0,
+    "node_preparation_bit_work": 507336,
+    "nodes": 12396,
+    "numerator_pair_bit_work": 35630,
+    "numerator_reduction_bit_work": 14527,
+    "output_sort_bit_work": 20517,
+    "output_vector_bit_work": 54292,
+    "payload_acquisition_bit_work": 172700078,
+    "payload_bits": 27482040,
+    "peak_payload_bits": 40678239,
+    "product_exclusions": 101,
+    "queue_index_bit_work": 93251,
+    "retained_nodes": 931,
+    "root_calls": 0,
+    "stored_intervals": 58068,
+    "tightenings": 148,
+    "width_acquisition_bit_work": 83346
+  },
+  "ledger": {
+    "archive_chunks_verified": 654,
+    "archive_compressed_bytes_read": 1122831,
+    "archive_jsonl_records_read": 5663,
+    "archive_raw_bytes_read": 6560498,
+    "capped_certificate_events": 70,
+    "certificate_events": 12297,
+    "complete_batches_audited": 645,
+    "complete_wrappers_audited": 631,
+    "literal_inverse_values": 227196,
+    "literal_recompression_memberships": 73528,
+    "literal_scalar_queries": 19954,
+    "max_wide_helper_integer_bits": 16382,
+    "normalizer_source_bytes_hashed": 19580106,
+    "own_literal_inverse_values": 228980,
+    "own_literal_queries": 13578,
+    "pending_unarchived_batches_checked": 3,
+    "recompression_endpoints_read": 36746,
+    "recompression_groups_audited": 1779,
+    "recompression_key_order_checks": 1333,
+    "recompression_sweep_points": 36719,
+    "resource_batches_audited": 47,
+    "resource_wrappers_audited": 42,
+    "rule_duplicate_merge": 1342,
+    "rule_empty": 144,
+    "rule_full_image": 98,
+    "rule_half_shift": 227,
+    "rule_input": 3767,
+    "rule_lift_fusion": 1523,
+    "rule_product_empty": 101,
+    "rule_retain": 4824,
+    "rule_singleton": 123,
+    "rule_tighten_once": 148
+  },
+  "ordered_regular_outcome_sha256": "1b1fe1671928c09e5e206c7436b283fa6b9dc40c2f0ee05b9df11481dd9ece95",
+  "outer_summed_counters": {
+    "archive_chunks": 654,
+    "archive_compressed_bytes": 1122831,
+    "archive_lines": 5663,
+    "archive_raw_bytes": 6560498,
+    "archive_write_bit_work": 471620736,
+    "attempted_batches": 692,
+    "batch_call_work": 692,
+    "batch_ledger_bit_work": 1910468,
+    "bit_work": 10315184863,
+    "capped_batches": 47,
+    "complete_batches": 645,
+    "grid_calls": 0,
+    "input_integer_bit_work": 405694,
+    "input_intervals": 36165,
+    "input_mask_bit_work": 1143960,
+    "input_record_work": 9811,
+    "input_records": 9809,
+    "inverse_calls": 0,
+    "json_container_bit_work": 27204608,
+    "json_hash_bit_work": 195165824,
+    "json_integer_conversion_bit_work": 3268039003,
+    "json_scalar_bit_work": 397248,
+    "json_string_conversion_bit_work": 443190960,
+    "output_reference_bit_work": 219280,
+    "payload_acquisition_bit_work": 5585265254,
+    "payload_bits": 5549530764,
+    "peak_payload_bits": 5551929390,
+    "recompression_endpoint_sort_work": 1742702,
+    "recompression_endpoint_sweep_work": 295790,
+    "recompression_endpoints": 36746,
+    "recompression_group_key_work": 494604,
+    "recompression_group_scan_work": 130114,
+    "recompression_groups": 1779,
+    "recompression_key_bit_work": 543514,
+    "recompression_sort_bit_work": 2206809,
+    "recompression_zero_groups": 1,
+    "retained_from_complete_batches": 931,
+    "root_calls": 0,
+    "source_binding_bit_work": 315197792
+  },
+  "regular_calls": 631,
+  "schema": "post-grid-product-pass-small-v1",
+  "scope": "Acquisition and exact expression preservation only. No large inverse/root evaluation or factor readout. External source/grid constants and roots remain bound.",
+  "seconds": 7.307821291033179,
+  "sources": {
+    "check_post_grid_product_pass.py": {
+      "bytes": 44226,
+      "path": "code/check_post_grid_product_pass.py",
+      "sha256": "337858dabde305bc5d360df8c534f308f4994279ff2bda9c2ce2cb2cd84d7f9a"
+    },
+    "check_shared_endpoint_grid.py": {
+      "bytes": 37621,
+      "path": "code/check_shared_endpoint_grid.py",
+      "sha256": "b467b3c9eb72e4ac75d5e6bf175b52784845dbc4434d87b33485630e0370f099"
+    },
+    "check_shared_inverse_residuals.py": {
+      "bytes": 29095,
+      "path": "code/check_shared_inverse_residuals.py",
+      "sha256": "d2bd81df111e89676c3bdca335718a2e356fe329bf343c8f41337925e10f1f0d"
+    },
+    "inverse_dyadic_cancellation.py": {
+      "bytes": 6873,
+      "path": "code/inverse_dyadic_cancellation.py",
+      "sha256": "2d1830f8af55daabce3759ac21579bf67fa6d387d0b391d07132a933a77f5ac5"
+    },
+    "post_grid_product_pass.py": {
+      "bytes": 27178,
+      "path": "code/post_grid_product_pass.py",
+      "sha256": "a7494520c723ca5d61aea48dd2e74d5a18523b86d0763c37a73a8d345b61b163"
+    },
+    "shared_inverse_residuals.py": {
+      "bytes": 29939,
+      "path": "code/shared_inverse_residuals.py",
+      "sha256": "80723771a9d62943f2fec80c8da838f7e50b4b4da81803a46e4916ed2189c85a"
+    },
+    "translated_inverse_reference.py": {
+      "bytes": 8121,
+      "path": "code/translated_inverse_reference.py",
+      "sha256": "76234eb745231e0a1bfcfe4ccdf960827cb9f8c76399c38d4f4c25f04da7242e"
+    }
+  },
+  "stopping_reason": null,
+  "wrapper_calls": 673
+}

@@ -1,0 +1,482 @@
+{
+  "batch_size": 128,
+  "caps": {
+    "controls": [
+      {
+        "key": "max_word_bits",
+        "layer": "outer",
+        "value": 0
+      },
+      {
+        "key": "max_input_bits",
+        "layer": "outer",
+        "value": 0
+      },
+      {
+        "key": "max_outputs",
+        "layer": "outer",
+        "value": 0
+      },
+      {
+        "key": "max_input_records",
+        "layer": "outer",
+        "value": 0
+      },
+      {
+        "key": "max_input_intervals",
+        "layer": "outer",
+        "value": 0
+      },
+      {
+        "key": "max_retained_records",
+        "layer": "outer",
+        "value": 0
+      },
+      {
+        "key": "max_recompression_endpoints",
+        "layer": "outer",
+        "value": 0
+      },
+      {
+        "key": "max_payload_bits",
+        "layer": "outer",
+        "value": 0
+      },
+      {
+        "key": "max_bit_work",
+        "layer": "outer",
+        "value": 0
+      },
+      {
+        "key": "max_archive_bytes",
+        "layer": "outer",
+        "value": 0
+      },
+      {
+        "key": "max_archive_chunks",
+        "layer": "outer",
+        "value": 0
+      },
+      {
+        "key": "max_json_integer_digits",
+        "layer": "outer",
+        "value": 0
+      },
+      {
+        "key": "max_word_bits",
+        "layer": "normalizer",
+        "value": 0
+      },
+      {
+        "key": "max_input_bits",
+        "layer": "normalizer",
+        "value": 0
+      },
+      {
+        "key": "max_outputs",
+        "layer": "normalizer",
+        "value": 0
+      },
+      {
+        "key": "max_input_records",
+        "layer": "normalizer",
+        "value": 0
+      },
+      {
+        "key": "max_input_intervals",
+        "layer": "normalizer",
+        "value": 0
+      },
+      {
+        "key": "max_nodes",
+        "layer": "normalizer",
+        "value": 0
+      },
+      {
+        "key": "max_events",
+        "layer": "normalizer",
+        "value": 0
+      },
+      {
+        "key": "max_stored_intervals",
+        "layer": "normalizer",
+        "value": 0
+      },
+      {
+        "key": "max_payload_bits",
+        "layer": "normalizer",
+        "value": 0
+      },
+      {
+        "key": "max_bit_work",
+        "layer": "normalizer",
+        "value": 0
+      },
+      {
+        "key": "max_bit_work",
+        "layer": "outer",
+        "value": 1
+      },
+      {
+        "key": "max_bit_work",
+        "layer": "outer",
+        "value": 1000
+      },
+      {
+        "key": "max_bit_work",
+        "layer": "outer",
+        "value": 100000
+      },
+      {
+        "key": "max_bit_work",
+        "layer": "outer",
+        "value": 1000000
+      },
+      {
+        "key": "max_bit_work",
+        "layer": "outer",
+        "value": 10000000
+      },
+      {
+        "key": "max_archive_bytes",
+        "layer": "outer",
+        "value": 1
+      },
+      {
+        "key": "max_archive_bytes",
+        "layer": "outer",
+        "value": 1000
+      },
+      {
+        "key": "max_archive_bytes",
+        "layer": "outer",
+        "value": 10000
+      },
+      {
+        "key": "max_archive_bytes",
+        "layer": "outer",
+        "value": 100000
+      },
+      {
+        "key": "max_payload_bits",
+        "layer": "outer",
+        "value": 1024
+      },
+      {
+        "key": "max_payload_bits",
+        "layer": "outer",
+        "value": 2097152
+      },
+      {
+        "key": "max_payload_bits",
+        "layer": "outer",
+        "value": 4194304
+      },
+      {
+        "key": "max_retained_records",
+        "layer": "outer",
+        "value": 1
+      },
+      {
+        "key": "max_retained_records",
+        "layer": "outer",
+        "value": 2
+      },
+      {
+        "key": "max_bit_work",
+        "layer": "normalizer",
+        "value": 1
+      },
+      {
+        "key": "max_bit_work",
+        "layer": "normalizer",
+        "value": 100
+      },
+      {
+        "key": "max_bit_work",
+        "layer": "normalizer",
+        "value": 1000
+      },
+      {
+        "key": "max_bit_work",
+        "layer": "normalizer",
+        "value": 5000
+      },
+      {
+        "key": "max_bit_work",
+        "layer": "normalizer",
+        "value": 10000
+      },
+      {
+        "key": "max_bit_work",
+        "layer": "normalizer",
+        "value": 100000
+      }
+    ],
+    "diagnostic_rectangle_pairs": 8000000,
+    "large": {
+      "normalizer": {
+        "max_bit_work": 10000000000000,
+        "max_events": 100000,
+        "max_input_bits": 16384,
+        "max_input_intervals": 500000,
+        "max_input_records": 128,
+        "max_nodes": 100000,
+        "max_outputs": 4096,
+        "max_payload_bits": 268435456,
+        "max_stored_intervals": 500000,
+        "max_word_bits": 8192
+      },
+      "outer": {
+        "max_archive_bytes": 8000000000,
+        "max_archive_chunks": 1024,
+        "max_bit_work": 10000000000000000,
+        "max_input_bits": 8192,
+        "max_input_intervals": 2000000,
+        "max_input_records": 500000,
+        "max_json_integer_digits": 20000,
+        "max_outputs": 4096,
+        "max_payload_bits": 8000000000,
+        "max_recompression_endpoints": 8000000,
+        "max_retained_records": 500000,
+        "max_word_bits": 8192
+      }
+    },
+    "small": {
+      "normalizer": {
+        "max_bit_work": 100000000000,
+        "max_events": 100000,
+        "max_input_bits": 16384,
+        "max_input_intervals": 500000,
+        "max_input_records": 128,
+        "max_nodes": 100000,
+        "max_outputs": 4096,
+        "max_payload_bits": 268435456,
+        "max_stored_intervals": 500000,
+        "max_word_bits": 8192
+      },
+      "outer": {
+        "max_archive_bytes": 8000000000,
+        "max_archive_chunks": 1024,
+        "max_bit_work": 2000000000,
+        "max_input_bits": 8192,
+        "max_input_intervals": 2000000,
+        "max_input_records": 500000,
+        "max_json_integer_digits": 20000,
+        "max_outputs": 4096,
+        "max_payload_bits": 268435456,
+        "max_recompression_endpoints": 8000000,
+        "max_retained_records": 500000,
+        "max_word_bits": 8192
+      }
+    }
+  },
+  "grid_summary": {
+    "bytes": 1262697,
+    "path": "code/results/shared-endpoint-grid-large-summary.json",
+    "sha256": "eca63e2a4f4f15ebdcaacb58917ac3eda6e8fb717f18b296e44095b9ea94b39a"
+  },
+  "large_inputs": [
+    {
+      "grid": {
+        "bytes": 8510342,
+        "packaging_seconds": 10.49521691701375,
+        "path": "code/results/shared-endpoint-grid-saved-2048.json.gz",
+        "sha256": "2de1e4842d355eb46135dcbe4cd83f6f7db14c5f1f77e04c4ca712dca152a884",
+        "uncompressed_bytes": 315634368,
+        "uncompressed_sha256": "32f886256e15fd76e313276d3a08285c9e45d8711d65dc82b618b4124bdabaab"
+      },
+      "input_bits": 2048,
+      "label": "saved-2048",
+      "pregrid": {
+        "bytes": 8032469,
+        "packaging_seconds": 2.013092042063363,
+        "path": "code/results/shared-inverse-residuals-saved-2048.json.gz",
+        "sha256": "226bbd0af315d93d70d6f9d484e1c178b5a259cf0d874b59efbd3417f11cd979",
+        "uncompressed_bytes": 46751053,
+        "uncompressed_sha256": "9d57bc11f8039a15fabe7014f1354bbf63d0d21bebe155f48e56f30aed391147"
+      }
+    },
+    {
+      "grid": {
+        "bytes": 4790532,
+        "packaging_seconds": 3.6157094159862027,
+        "path": "code/results/shared-endpoint-grid-origin-2048-0.json.gz",
+        "sha256": "67fdf9b9c1665620fc22a88a516bfc5c899bd78c9210aed56ad2f8c18b6fba21",
+        "uncompressed_bytes": 124546374,
+        "uncompressed_sha256": "2a44c1dd1bb7127beabeb1e36f9e45c5e90a1f489e557cc0b6e85456fb12add3"
+      },
+      "input_bits": 2048,
+      "label": "origin-2048-0",
+      "pregrid": {
+        "bytes": 20032270,
+        "packaging_seconds": 5.20706883398816,
+        "path": "code/results/shared-inverse-residuals-origin-2048-0.json.gz",
+        "sha256": "0ad730f342eebb8efdfa986b9eba3945adaf0704971e08e17b95556227ccd339",
+        "uncompressed_bytes": 123877932,
+        "uncompressed_sha256": "f33a8dcba74868a3006acc58c4f594983019dde947c9e64c7a24355290acb1fe"
+      }
+    },
+    {
+      "grid": {
+        "bytes": 4777365,
+        "packaging_seconds": 3.783756542019546,
+        "path": "code/results/shared-endpoint-grid-origin-2048-1.json.gz",
+        "sha256": "188376679e4a5949890ec207e4835e024c98dd10f8624c6756253933de91e7c9",
+        "uncompressed_bytes": 124304580,
+        "uncompressed_sha256": "17b96ede4ce446600bc97b065b6e0ce0c51090def1cd7aa8f08dc07a7f95bd8c"
+      },
+      "input_bits": 2048,
+      "label": "origin-2048-1",
+      "pregrid": {
+        "bytes": 20076731,
+        "packaging_seconds": 4.9894750830717385,
+        "path": "code/results/shared-inverse-residuals-origin-2048-1.json.gz",
+        "sha256": "1eec2a664c7fdf37ff8aabc710397011384636162bef9aad69c04368769f0c40",
+        "uncompressed_bytes": 124131892,
+        "uncompressed_sha256": "98b0d81fe3408c3a572398286c78d31ec1064dc0bc00cd8d536bd7d698a6fa33"
+      }
+    },
+    {
+      "grid": {
+        "bytes": 35206185,
+        "packaging_seconds": 34.989451459026895,
+        "path": "code/results/shared-endpoint-grid-saved-4096.json.gz",
+        "sha256": "f57d10a82916e63dd62f5bfb5f2d0d7b256451e42a3141071be0180cb289d2e7",
+        "uncompressed_bytes": 1225819177,
+        "uncompressed_sha256": "9ea08062fdeb77fa74a846dd1fe88fb64ace2b48d61fc6e362fc0e171d82c650"
+      },
+      "input_bits": 4096,
+      "label": "saved-4096",
+      "pregrid": {
+        "bytes": 30946391,
+        "packaging_seconds": 8.35483025002759,
+        "path": "code/results/shared-inverse-residuals-saved-4096.json.gz",
+        "sha256": "a71ba7e200e5f0ba64a306e6ede198efc4ea8798acadf4d60f73edbaa8d39627",
+        "uncompressed_bytes": 178765286,
+        "uncompressed_sha256": "9a544ef6b0494a84e337ce3c87ac29b28252e80e46ac9639272b7f79a0a64ad1"
+      }
+    },
+    {
+      "grid": {
+        "bytes": 22077273,
+        "packaging_seconds": 17.540752416010946,
+        "path": "code/results/shared-endpoint-grid-origin-4096-0.json.gz",
+        "sha256": "49716401a013ef0f16d1c37cb4b9ca5070e56fabae05131824c7179310b024be",
+        "uncompressed_bytes": 486220853,
+        "uncompressed_sha256": "c50c1fa5f8e48e2c0efcbc82f1a1983c91088a27ef660a9117c5e8e0e4b1f04b"
+      },
+      "input_bits": 4096,
+      "label": "origin-4096-0",
+      "pregrid": {
+        "bytes": 77759820,
+        "packaging_seconds": 26.001248333021067,
+        "path": "code/results/shared-inverse-residuals-origin-4096-0.json.gz",
+        "sha256": "42f967a7cde0cbf0c3c42f4d44533b0e1b7ade686d068bc7af7b1923d8c2ec8e",
+        "uncompressed_bytes": 483956232,
+        "uncompressed_sha256": "dff9dc82cfbc64215f33006c56bdee6e532ca6b8589809a41ba4bd044bd68a87"
+      }
+    },
+    {
+      "grid": {
+        "bytes": 22086991,
+        "packaging_seconds": 16.889277125010267,
+        "path": "code/results/shared-endpoint-grid-origin-4096-1.json.gz",
+        "sha256": "6513b4334d78a599b8cdfd483efe75ef0e784e2386061611d78aa8feb8753703",
+        "uncompressed_bytes": 485769035,
+        "uncompressed_sha256": "8fed9eb69c2f11602f6d1b8eb9c5b42b97771d4dfd4f603640705a74e1496c8d"
+      },
+      "input_bits": 4096,
+      "label": "origin-4096-1",
+      "pregrid": {
+        "bytes": 77708701,
+        "packaging_seconds": 23.383519917028025,
+        "path": "code/results/shared-inverse-residuals-origin-4096-1.json.gz",
+        "sha256": "5db61c469f22ddfe28a2118a520e8c16b64cb88f59277414ebe5f6b9b7e94939",
+        "uncompressed_bytes": 483820551,
+        "uncompressed_sha256": "8dd7e8f01605f962cee35c48e099168a694464b953efede9691e2a5e3349d287"
+      }
+    }
+  ],
+  "policy": "One fixed128-record pass. Every batchonce after helpercaps; fatal outercaps may stop later batches and are retained. Exactly two global coefficient-key mask-XOR passes after all batches complete, with no product rerun. All six families attempted once.",
+  "raw_chunk_bytes": 33554432,
+  "schema": "post-grid-product-pass-declaration-v1",
+  "scope": "Acquisition and exact expression preservation only. No large inverse/root evaluation or factor readout. External source/grid constants and roots remain bound.",
+  "small": {
+    "archive_policy": "Regular successes: audit full temporary archives, retain recipe/hash chain and aggregate work, then remove only those new temporary files. Every cap/failure archive and wrapper return is retained.",
+    "boundary_counts": [
+      0,
+      1,
+      127,
+      128,
+      129,
+      255,
+      256,
+      257
+    ],
+    "group_widths": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "max_random_records": 16,
+    "max_wall_seconds": 900,
+    "random_batches_per_width": 16,
+    "random_widths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "seed": 202611280912,
+    "single_widths": [
+      1,
+      2,
+      3
+    ],
+    "wide_integer_bits": 8192,
+    "wide_outer_bit_work": 100000000000000,
+    "wide_start_json_digit_limit": 4300
+  },
+  "sources": {
+    "check_post_grid_product_pass.py": {
+      "bytes": 44226,
+      "path": "code/check_post_grid_product_pass.py",
+      "sha256": "337858dabde305bc5d360df8c534f308f4994279ff2bda9c2ce2cb2cd84d7f9a"
+    },
+    "check_shared_endpoint_grid.py": {
+      "bytes": 37621,
+      "path": "code/check_shared_endpoint_grid.py",
+      "sha256": "b467b3c9eb72e4ac75d5e6bf175b52784845dbc4434d87b33485630e0370f099"
+    },
+    "check_shared_inverse_residuals.py": {
+      "bytes": 29095,
+      "path": "code/check_shared_inverse_residuals.py",
+      "sha256": "d2bd81df111e89676c3bdca335718a2e356fe329bf343c8f41337925e10f1f0d"
+    },
+    "inverse_dyadic_cancellation.py": {
+      "bytes": 6873,
+      "path": "code/inverse_dyadic_cancellation.py",
+      "sha256": "2d1830f8af55daabce3759ac21579bf67fa6d387d0b391d07132a933a77f5ac5"
+    },
+    "post_grid_product_pass.py": {
+      "bytes": 27178,
+      "path": "code/post_grid_product_pass.py",
+      "sha256": "a7494520c723ca5d61aea48dd2e74d5a18523b86d0763c37a73a8d345b61b163"
+    },
+    "shared_inverse_residuals.py": {
+      "bytes": 29939,
+      "path": "code/shared_inverse_residuals.py",
+      "sha256": "80723771a9d62943f2fec80c8da838f7e50b4b4da81803a46e4916ed2189c85a"
+    },
+    "translated_inverse_reference.py": {
+      "bytes": 8121,
+      "path": "code/translated_inverse_reference.py",
+      "sha256": "76234eb745231e0a1bfcfe4ccdf960827cb9f8c76399c38d4f4c25f04da7242e"
+    }
+  }
+}

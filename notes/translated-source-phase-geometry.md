@@ -225,6 +225,51 @@ readout, as follows; the remaining obligations need not become cheaper.
 The window geometry and this probability lower bound are ordinary proofs,
 not new numerical observations or Lean geometry theorems.
 
+### Wider simultaneous windows
+
+The exact phase law in Section 6 strengthens the preceding bound while
+retaining its explicit narrow-window proof. Reduce the origin index modulo
+$4d$ and use the following three disjoint sets, repeated eight times in
+the original domain $[0,32d)$:
+
+$$
+\begin{aligned}
+ V_0&=[5d/2,7d/2),\\
+ V_1&=[15d/4,4d)\ \cup\ [0,d/4),\\
+ V_e&=[d/2,9d/4).
+\end{aligned}
+$$
+
+Their probabilities are respectively $1/4,1/8,7/16$. They give the stated
+category simultaneously at every point of the same fixed $X\times Y$.
+Indeed let $t$ be the representative of $s\bmod4d$ with $x<t\le x+4d$.
+For $s\in V_0$, $t=s$, and the integer endpoint bounds give
+$y+2d<t\le x+2d$. For the upper component of $V_1$, $t=s$; for its
+lower component, $t=s+4d$. Both give $x+2d<t\le y+4d$.
+For $s\in V_e$, either $s>x$ and $t=s\le y+2d$, or $s\le x$ and
+$t=s+4d>y+4d$. Thus this last window is empty. All endpoints are integral
+because $4\mid d$; the open upper interval endpoints make these bounds
+valid even at the extreme integer choices of $x,y$.
+
+The phase law depends only on this native cut. An earlier full/empty stop
+cannot remove a nonzero native contribution, and the unique source lift
+prevents an additional block from cancelling it. Therefore repetition
+modulo $4d$ is valid for the actual native residual coefficients, even
+though the complete decompositions need not be periodic at other widths.
+
+One independent origin in each of these wider sets, in any of the six
+assignments, proves the stronger simultaneous bound
+
+$$
+ \Pr\bigl(\text{common coefficient on all of }X\times Y\bigr)
+       \ge 6\cdot\frac14\cdot\frac18\cdot\frac7{16}
+       =\frac{21}{256}.
+$$
+
+This improves only the specified event's constant. It is not an
+expected-cost decrease; the fixed-point half-density diagnosis below
+still applies to the same uniform whole-domain source law.
+
 ### The acquired common block is a square-root query
 
 Complementary-phase fusion projects this common rectangle from physical
@@ -261,6 +306,37 @@ rectangle remainders of partial-mask fusion, along with all other source
 terms, constants and root obligations. Their acquisition and readout
 remain charged separately. Neither this local result nor root tractability
 proves an expected-work decrease for the whole arithmetic factor family.
+
+### The fixed three origins resolve the entire selected width
+
+For the particular physical origins $0,6d,2d$ of Section 3, there are no
+other native-width source blocks. Pooling gives phase one on
+$I\times[0,2d)$ and phase zero on $I\times[0,d)$. Their common part is
+$I\times[0,d)$; the unmatched phase-one part is $I\times I$.
+Writing $\widehat I=\{2j+1:j\in[d,2d)\}$, the complete pooled residual
+contribution at this width is therefore
+
+$$
+ K_{4d}(N;\widehat I,-\widehat I)
+       +K_{8d}(N+4d;\widehat I,\widehat I)
+   \pmod2.
+$$
+
+Both terms are masked-involution square-root counts. In fact, for $d\ge4$
+they simplify further. At modulus $4d$, the mask $\widehat I$ is its
+upper half. An odd square congruence has either zero or four roots, with
+two in each half, so the first term is zero. At modulus $8d$, the same
+mask is its second quarter. When roots exist, the four roots
+$r,-r,r+4d,-r+4d$ occupy one point in each quarter; none is a quarter
+endpoint because the roots are odd. The second term is therefore one
+exactly when $N+4d\equiv1\pmod8$, equivalently $N\equiv1\pmod8$.
+Thus the selected-width residual equals $[N\equiv1\pmod8]$.
+
+This is an ordinary consequence of the standard odd square-root
+classification modulo powers of two. It applies to these fixed three
+origins, not to every successful wider-window draw. It resolves all
+residuals at the one selected width; it leaves every other width and the
+original source constants/root obligations in the full prefix expression.
 
 ## 5. Exact odd pooling and the checked categorical law
 
@@ -320,3 +396,142 @@ source families, followed by exact grid fusion and fully charged readout.
 Neither the positive window example nor the categorical law supplies a
 uniform arithmetic overlap rate, a terminal-evaluation bound, or a
 factorization theorem.
+
+## 6. The same example has exact half-density under uniform origins
+
+There is an exact local cost diagnosis for the interval family above.
+Fix integer indices $x\in X$, $y\in Y$ before sampling. Lift the right
+endpoint $t$ of the native block containing the original source point
+$x$ to the unique integer satisfying
+
+$$
+                       x<t\le x+4d.
+$$
+
+The block is $[t-4d,t)$ in original coordinates, with the obvious cyclic
+interpretation at the top boundary. For a uniform origin index modulo
+$32d$, this endpoint is uniform on the $4d$ integers in the displayed
+range: each residue modulo $4d$ has eight origins. Also $x>y$ and
+$x-y<2d$.
+
+Only the points $y+2d$ and $y+4d$ of $J$ can have residue $y$ modulo
+$2d$ inside this block. Its left endpoint is below both, and its right
+endpoint is below the far endpoint $9d$ of $J$. Their folded membership
+has parity one exactly when
+
+$$
+                       y+2d<t\le y+4d.
+$$
+
+Here $y\notin I$, so the folded source at the target coordinate contributes
+zero to $A\triangle B$. The source point has one lift because $|I|<2d$.
+An earlier empty/full-target stop cannot suppress a nonzero native folded
+contribution; a full-source ancestor is impossible at this width.
+
+Whole-half orientation does not alter this count. More explicitly,
+for $2d<t\le4d$ it gives target $[0,t-2d)$; the source point has phase
+zero when $t\le x+2d$ and phase one otherwise. For $4d\le t<5d$ it
+gives target $[t-4d,2d)$ and phase one. At $t\le2d$ the relevant
+source and target coincide, so their folded difference is zero; at
+$t\ge5d$ the target is full and the native node stops. These formulas
+give the exact categories
+
+$$
+\begin{aligned}
+ \text{phase zero: }&y+2d<t\le x+2d,\\
+ \text{phase one: }&x+2d<t\le y+4d,\\
+ \text{empty: }&\text{all remaining cuts}.
+\end{aligned}
+$$
+
+Consequently
+
+$$
+ p_0=\frac{x-y}{4d},\qquad
+ p_1=\frac{2d-x+y}{4d},\qquad p_e=\frac12,
+ \qquad p=p_0+p_1=\frac12.
+$$
+
+Let $U$ be the XOR of the two pooled phase bits and $G$ their common
+indicator. For three independent categorical draws, the upper bit is
+one exactly when the number of occupied draws is odd. Thus, for supplied
+fixed-point upper and lower prices $C,D$,
+
+$$
+ \mathbb E[U]=p^3+3p p_e^2,\qquad
+ \mathbb E[CU+DG]
+       =C(p^3+3p p_e^2)+6D p_0p_1p_e.
+$$
+
+At the actual half-density this becomes
+
+$$
+                   \mathbb E[CU+DG]
+                      =C/2+3D p_0p_1\ge C/2
+                         \quad(D\ge0).
+$$
+
+A single uniform origin has expected upper occupancy charge $C/2$.
+Even assigning zero cost to every common lower incidence therefore
+does not decrease this particular expected upper-incidence price.
+Positive common support alone is not a net-progress proof. The calculation
+does not price shared root computation, correlated whole rectangles,
+acquisition or all other widths, so it is not an actual-runtime lower
+bound. Summing over fixed points preserves the equality, but conditioning
+on a data-dependent cell does not inherit the same distribution for free.
+
+The public-window policy in Section 4 is different: it forces the useful
+categories instead of sampling the whole domain. A fixed occupied
+baseline with two uniform new draws is different too: its upper
+occupancy changes from one to one half at this point. Points where that
+baseline was empty can gain occupancy. Neither local comparison pays
+for the complete prefix expression without a full remaining-work ledger.
+
+[TripleOriginCharge.lean](../formalization/Wimmelbilder/TripleOriginCharge.lean)
+checks the actual `Fin 3` upper event, its finite product-weight sum,
+the combined charge formula, and the half-density nondecrease under
+explicit nonnegative category weights and lower charge. The source
+geometry giving these category probabilities is ordinary proof. No
+geometric probability or compiler-runtime claim is attributed to Lean.
+The pinned target and registered umbrella check passed; all five new
+axiom reports use only `propext`, `Classical.choice` and `Quot.sound`.
+No numerical observation or fresh dependency build was executed.
+
+## 7. What a net-progress result must compare
+
+Write three complete source certificates as $Q=c_i+R_i$. Their pooled
+certificate is their sum; it adds no new linear relation to a system
+that already contains those three certificates. The readable common
+block likewise uses the existing complementary-lift and masked-involution
+identities. If all these rows are already acquired in a common finite
+query system, the pooling step cannot enlarge their row span. It can
+still expose an economical elimination to a greedy compiler. Acquiring
+the different origins' cuts and certificates is itself additional work;
+the observation does not establish redundancy in a smaller system that
+does not yet contain them.
+
+A concrete conservative comparison is the unresolved enumeration bound
+
+$$
+       V(\mathcal R)=\sum_{q\in\mathcal R}
+                    \bigl(1+\min(|A_q|,|B_q|)\bigr).
+$$
+
+It is acquired from the supplied interval masks without enumerating their
+points. Exhausting the smaller axis evaluates every remaining inverse
+query with polynomial bit work per counted point, and one evaluated
+query serves its whole output vector. Known constants/root queries can
+be removed only after their checked values are paid for. This is a
+conservative complete-evaluator bound, not an optimal shared-evaluation
+cost and not the assertion that record count alone measures work.
+
+The relevant bounded comparison would retain one complete baseline,
+the three-source pool and the targeted-window pool, including every
+constant, root obligation and unmatched rectangle. Charge all source,
+grid and readout preparation, then compare the remaining $V$ (or a
+separately certified stronger evaluator bound). Counting only removed
+roots or only the common rectangle omits precisely the obligations
+that can erase the gain. A positive full-expression decrease and a
+controlled cost/rate for obtaining it would be a net-progress result.
+Neither is supplied by the fixed-point calculation above. No such
+additional experiment was run for this note.

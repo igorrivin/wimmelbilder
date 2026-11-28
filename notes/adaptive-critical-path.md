@@ -152,23 +152,37 @@ projections refine each grid. Its completed controls preserve all outputs;
 the sum of separate terminal evaluation bounds is still large, and cell
 subdivision can increase it.
 
-The next bounded composition is **one restricted product-normalizer pass
-on those terminal cells**. Their smaller product boxes can expose zeros
-and tighter spans unavailable before subdivision. Keep the earlier
-representations available and charge the new pass before comparing
-remaining work. Recompress compatible cell rows into union-mask queries
-before using a separate-query bound when that avoids redundant charges.
-A fixed number of such passes remains polynomial in supplied sizes;
-indefinite alternation needs a new endpoint and round-growth argument.
+The [next bounded composition](post-grid-product-pass.md) is now implemented:
+**one restricted product-normalizer pass on fixed batches of terminal
+cells, then two exact mask-recompression passes**. Smaller product boxes
+can expose zeros and tighter spans. The mask passes preserve every output
+and cannot increase record or interval-piece count. Their effect on a
+separate-query evaluation bound need not be monotone. Keep the earlier
+complete representations and charge all acquisition before selecting the
+least certified remaining cost. This finite composition has polynomial
+acquisition; indefinite alternation still needs an endpoint and
+round-growth argument.
 
-A stronger [proposed linear readout](shared-grid-linear-readout.md) acquires
-one common grid with half-turn partners and combines permutation rows,
-transposition, root diagonals, product exclusions and complementary-lift
-equations. It answers an output only with a verified equation-span witness.
-This can evaluate expressions that greedy phase fusion retains. Its
-matrix acquisition and elimination have polynomial bounds in the explicit
-grid size; implementation and arithmetic completeness remain subsequent
-checkpoints. Residual nullity is a diagnostic, not a factoring lower bound.
+The [linear equation menu](shared-grid-linear-readout.md) now has a
+[complete sparse readout theorem](lift-orbit-linear-readout.md). Each
+unordered pair of half-turn cell orbits reduces to $a+b=L$; product
+exclusions either fix the pair or leave one independent formal bit.
+Shifted zeros, diagonal roots, complete rows and higher-width equations
+introduce no further coupling for this exact menu. Descending
+substitution determines precisely which output coefficients cancel,
+using polynomial acquisition and $O(G+J)$ rectangle updates instead of
+a dense general matrix. The local two-lift algebra is Lean-checked.
+
+**The next implementation checkpoint is this certifying sparse compiler.**
+It should retain unresolved actual inverse queries and separate output
+vectors, return checked constants when their free coefficients vanish,
+and otherwise provide a reconstructible formal witness. Small controls
+can compare the exact span test with independently acquired matrices;
+the bounded large controls should reuse frozen expressions. A surviving
+witness identifies the arithmetic relation that the next extension must
+add. Negation closure and scaled-mask roots are a concrete extension,
+but the baseline completeness theorem must not be silently applied after
+changing its equation menu.
 
 The [source-geometry theorem](translated-source-phase-geometry.md) now
 distinguishes the sampling operations. A single origin has disjoint native
@@ -178,9 +192,12 @@ and descendant full-target stops can give the empty category needed for
 three-origin fusion. For a specified nested interval family, three public
 origin windows acquire a fixed block whose lower query is a negative-mask
 count, read by at most four modular roots. Uniform ambient sampling finds
-that block with probability at least $3/2^{20}$, independently of its scale;
-choosing the public windows directly acquires it with certainty. The next
-theoretical checkpoint is closure or charged progress for the remaining
+that block with probability at least $21/256$, independently of its scale.
+Three fixed origins make all residuals at the selected native width equal
+$[N\equiv1\pmod8]$. Other widths and all original roots/constants remain.
+The exact uniform-origin charge calculation nevertheless keeps the
+upper-incidence expectation at one half, so positive local overlap is
+not yet a decrease of a complete-expression cost. The next theoretical checkpoint is closure or charged progress for the remaining
 pieces and for the actual factor-prefix family. A local readable block
 alone is not full-prefix retry success.
 
