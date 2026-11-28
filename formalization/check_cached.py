@@ -166,6 +166,7 @@ MODULES = (
     'OrbitPrefixContraction',
     'GuardedCarryMask',
     'LazyGramExpectation',
+    'CachedPrefixLift',
 )
 
 

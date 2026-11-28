@@ -24,13 +24,19 @@ prefix evaluator.
 The [gate-prefix critical path](gate-prefix-critical-path.md) contracts
 this entire coordinate block and adjusts each known row's right-hand
 side before reducing the remaining coefficients. It preserves all target
-outputs, annular promise terms and product-zero rows. A lazy shared Gram
-cache pays $O(h^3P)$ arithmetic for the $P$ distinct descriptor pairs
-actually acquired, plus cache and coefficient work. Reuse across visited
-prefixes can therefore lower the actual total ledger; no independence
-between prefixes or pairs is needed to average this linear contribution.
-Coordinate construction, repeated elimination, unsuccessful proposals and
-verification still require their joint work bounds.
+outputs, annular promise terms and product-zero rows.
+[Cached endpoint lifts](cached-orbit-prefix-readout.md) sharpen the
+arithmetic to $O(Rh^3+Ph^2)$ for $R$ acquired descriptors and $P$ requested
+pairs. The source draft implements cached lifts with eager pair readout;
+it has passed static review but has no numerical controls yet. A lazy
+persistent pair cache remains a proposed integration. Reuse across visited
+prefixes gives the direct expected-work target
+$\mathbb E[A_N]+O(h^3\mathbb E[R_N]+h^2\mathbb E[P_N])$, without
+independence between these variables. Here $A_N$ includes input and
+fingerprint acquisition, cache access, coordinate construction, repeated
+elimination, provenance, unsuccessful proposals and verification. With
+whole-path means of degrees $a,r,p$ and $h\le n$, the resulting degree
+is $\max(a,r+3,p+2)$; there is no extra query-count multiplier.
 
 The next arithmetic target is a public catalogue-acquisition law for
 the actual fixed-$N$ upper-child queries: it must make their retained

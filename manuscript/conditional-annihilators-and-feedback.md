@@ -9726,3 +9726,68 @@ catalogue law that acquires the actual visited prefix tensors in the
 readable block modulo correctly valued rows, with one of these expected
 work bounds. Arbitrary physical thresholds need not belong to the
 half-prefix family already proved here.
+
+## 143. Shared half-prefix lifts make pair readout quadratic
+
+The cubic bound per descriptor pair can be amortized. Normalize each
+endpoint $r$ modulo $2M$ and acquire once
+$$
+                        L_r=3^{1-\lfloor r/2\rfloor}\pmod{2K}.
+$$
+For $r=2u+e$ and $s=2v+f$, with $e,f\in\{0,1\}$,
+$$
+ \left\lfloor\frac{r+s}{2}\right\rfloor=u+v+ef,
+ \qquad L_{r+s}=L_rL_s3^{-1-ef}\pmod{2K}.
+$$
+The full-prefix lift used for its compact mask follows from the same
+cached value:
+$$
+                         3^{1-r}=L_r^2 3^{-1-e}\pmod{2K}.
+$$
+Thus only one modular exponentiation is required per acquired
+descriptor. For each pair, the three selected-prefix membership sums
+use its two cached lifts and their constant-size product. No new
+endpoint-dependent modular exponentiation occurs in the pair readout.
+
+The actual sum $r+s$ is retained after the individual endpoint
+normalizations. Reducing this sum modulo $2M$ before halving would
+lose its coherent phase, since
+$L_{d+2M}=L_d(1+K)\pmod{2K}$. The product formula retains that phase.
+Cached translation inverses likewise supply the inverse of $ab$ and
+$3ab$ by constant-size modular products.
+
+The remaining pair operations have quadratic schoolbook cost. Newton
+inverse lifting doubles precision, with squared widths summing to
+$O(h^2)$. For an odd square root, the bit lift from precision $j$
+changes $x$ by zero or $2^{j-1}$; retaining its full square allows the
+update
+$$
+                     (x+2^{j-1})^2=x^2+x2^j+2^{2j-2}.
+$$
+There are $O(h)$ shifts and additions on $O(h)$-bit words, followed
+by constantly many verification products. The two root sets contain
+at most eight roots in total, and all selected-prefix memberships
+use constantly many $O(h)$-bit products. This gives
+$$
+                          O(Rh^3+Ph^2)
+$$
+for $R$ acquired descriptors and $P$ requested distinct pairs at a
+fixed width. Supplied word reading and all other representation,
+coefficient, cache, failure and verification costs remain charged.
+
+Writing $A_N$ for those other costs, the fixed-input expected bound is
+$$
+ \mathbb E[C_N]\le\mathbb E[A_N]
+                     +c_1h^3\mathbb E[R_N]+c_2h^2\mathbb E[P_N].
+$$
+The variables may be correlated. If $h\le n$ and their respective
+means are $O(n^a)$, $O(n^r)$ and $O(n^p)$, the resulting exponent is
+$\max(a,r+3,p+2)$. These are whole-path counts. The improvement is
+due to sharing acquired lift information across pairs; no additional
+distribution premise is used to establish this arithmetic bound.
+
+`CachedPrefixLift` checks the half-sum parity carry, cached group-power
+product and its two cases, full-prefix recovery, endpoint shift, its
+phase under a supplied power relation, and the doubled endpoint period.
+The identification with modular units and the operation-cost analysis
+above remain ordinary proofs.

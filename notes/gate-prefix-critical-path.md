@@ -46,16 +46,18 @@ $$
              G_{ij}=K_N(w_i,w_j),\qquad 1\le i,j\le t.
 $$
 
-The whole $W\otimes W$ is now readable, in $O(t^2\mathrm{poly}(h))$
-Gram acquisition plus explicitly charged coefficient contraction. A lazy
-implementation may acquire only the $P$ distinct entries actually used:
-their arithmetic costs $O(Ph^3)$, plus endpoint reading, cache access and
-output-coefficient incidences. For fixed $h$, an actual first moment of
-these visited counts bounds this part of the expected work directly,
-without independence. A bound on the mean catalogue size alone does not
-bound the mean number of pairs. This is stronger than merely installing
-diagonal and polar equations for a restricted menu, but still requires
-an acquired representation of every tensor being read.
+The whole $W\otimes W$ is now readable. The
+[cached endpoint-lift refinement](cached-orbit-prefix-readout.md) acquires
+one half-prefix lift per descriptor, then uses only quadratic-width
+arithmetic per pair. For $R$ acquired descriptors and $P$ requested
+entries the bound is $O(Rh^3+Ph^2)$, plus endpoint reading, cache access
+and coefficient work. The current source draft uses cached lifts with
+eager pair evaluation; its controls and a lazy persistent cache remain
+separate next steps. First moments of the two actual visited counts
+bound this arithmetic directly, without independence. A mean catalogue
+size alone does not bound the mean pair count. This is stronger than
+merely installing diagonal and polar equations for a restricted menu,
+but still requires an acquired representation of every tensor being read.
 
 ## 2. Eliminate the whole readable block
 
@@ -173,24 +175,27 @@ does not change ideal target readability. Final factor verification and
 all unsuccessful-attempt costs remain part of a complete search.
 
 There is now a concrete amortized component to average. At the fixed
-modulus, retain each completed Gram entry by its descriptor-pair identity
-and reuse it across every reached prefix and output. Let $P_N$ count
-actual first pair acquisitions during these cache lifetimes, and let
-$I_N$ be the paid coefficient-access and cache work. If a cache is
-discarded and a pair reacquired, count it again. The complete path ledger
-has the form
+modulus, retain each descriptor's coherent half-prefix lift and each
+completed Gram entry, reusing them across reached prefixes and outputs.
+Let $R_N,P_N$ count their actual first acquisitions during these cache
+lifetimes. If cached data are discarded and reacquired, count them again
+or charge the recomputation separately. The complete path ledger has
+the form
 
 $$
- C_N\le A_N+B_N+R_N+O(h^3P_N)+I_N+V_N,
+ C_N\le A_N+O(h^3R_N+h^2P_N),
 $$
 
-where $A_N$ is descriptor/fingerprint acquisition, $B_N$ coordinate
-construction and rewriting, $R_N$ residual reduction and provenance,
-and $V_N$ all remaining failed-attempt and final-verification work.
-For this acquired family, $O(h^3P_N)$ is an actual per-pair bound, not
-an assumed contraction oracle. Its mean is $O(h^3\mathbb E P_N)$
-even when the reached prefixes and pairs are strongly correlated.
-The other terms require their actual joint bounds; replacing repeated
+where $A_N$ includes input reading, fingerprints, cache access,
+coefficient incidences, coordinate construction/rewriting, residual
+reduction, provenance and all remaining failed-attempt and verification
+work. These are acquired descriptor/pair bounds, not an assumed
+contraction oracle. Their expectation is
+$O(h^3\mathbb E R_N+h^2\mathbb E P_N)$ even when the reached prefixes
+and pairs are strongly correlated. With $h\le n$ and mean degrees
+$a,r,p$ for $A_N,R_N,P_N$, the whole-path work has degree
+$\max(a,r+3,p+2)$, without another query-count factor.
+The remaining work requires its actual joint bound; replacing repeated
 elimination by a distinct-cell count, or replacing a joint moment by
 products of marginal means, is invalid. This permits occasional large
 profiles while preserving every requested prefix. It does not prove

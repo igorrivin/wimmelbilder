@@ -884,7 +884,13 @@ separate supplied ledger. Arithmetic success laws and infinite-execution
 expectations are not constructed by this module; see
 [the scope note](../notes/lazy-gram-expectation-formalization.md).
 
-The library now has 155 theorem-bearing modules
+[CachedPrefixLift](Wimmelbilder/CachedPrefixLift.lean) checks the actual
+half-endpoint carry and group-power reuse identities, full-prefix
+recovery and the retained endpoint-shift phase. The modular-unit
+realization and quadratic amortized pair cost are ordinary consequences;
+see [the derivation](../notes/cached-orbit-prefix-readout.md).
+
+The library now has 156 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

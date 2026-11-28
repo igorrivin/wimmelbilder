@@ -153,3 +153,4 @@ import Wimmelbilder.MixedCarryBlocks
 import Wimmelbilder.OrbitPrefixContraction
 import Wimmelbilder.GuardedCarryMask
 import Wimmelbilder.LazyGramExpectation
+import Wimmelbilder.CachedPrefixLift
