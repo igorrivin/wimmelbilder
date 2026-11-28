@@ -79,3 +79,6 @@ import Wimmelbilder.SwitchedAdderStep
 import Wimmelbilder.CarryStateTelescope
 import Wimmelbilder.FactorSwapParity
 import Wimmelbilder.CarryRowAffineSplit
+import Wimmelbilder.GlobalAffineRefresh
+import Wimmelbilder.AffineMomentCancellation
+import Wimmelbilder.AffineSmallMoments

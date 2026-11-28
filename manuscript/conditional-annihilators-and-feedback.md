@@ -4063,3 +4063,240 @@ reuses the existing expanded-row preprocessing. Python work counters
 are separate measured proxies, not a claim of constant-time hashing.
 Neither preprocessing bound controls the subsequent number of term
 products or retained affine supports.
+
+## 67. Global restriction by an acquired affine factor
+
+Suppose a current parity contraction contains one factor $[Ax=b]$.
+For a consistent system, Gaussian elimination gives a unique expression
+$x_P=\rho(x_U)$ for its pivot tuple in the remaining coordinates.
+Then, with every other factor and requested pin included in $F$,
+$$
+ \sum_{x_U}\sum_{x_P}[x_P=\rho(x_U)]F(x_P,x_U)
+       =\sum_{x_U}F(\rho(x_U),x_U).
+$$
+[GlobalAffineRefresh](../formalization/Wimmelbilder/GlobalAffineRefresh.lean)
+checks this finite-sum identity for a supplied tuple map, including
+arbitrary weighted observables and restrictions. Gaussian construction
+of the map remains an ordinary argument. Forced coordinates introduce
+no free-variable multiplicity.
+
+Substitute the same map into every active factor and remove the pivots
+from the live coordinate set. An affine term restricts to one affine
+term or zero, so this operation never branches the supplied list.
+Further XOR cancellation and parallel-coset merging can shorten it.
+An inconsistent affine factor gives zero; a row-free singleton is
+scalar one and is consumed without a rank claim. The scalar compiler
+now performs this operation, including when a partial join first becomes
+one nonconstant affine term. A resource exit before completion supplies
+no count.
+
+These equations constrain the current parity message. They need not
+hold on all original assignments before private summation. For example,
+$$
+                  \sum_{z\in\mathbb F_2}[xz=0]=[x=1].
+$$
+The original relation permits $x=0$, with two extensions whose parity
+cancels. Thus sharing the new equation across different pin queries
+requires an additional observable-preservation invariant.
+
+For $T_s$ live terms updated at nontrivial refresh $s$, dense affine
+substitution and normalization cost conservatively
+$\widetilde O((V+1)^3\sum_s(T_s+1))$. At most $V$ new pivots can be
+removed. Trigger scans, scalar-one removals and all joins remain charged.
+For the complete scalar schedule, let $E$ count private sums, $P$
+removed refresh pivots, $J$ completed binary joins and $S$ consumed
+singleton factors. Then
+$$
+                 E+P\le V,\qquad J+S\le I.
+$$
+A private sum replaces one joined factor by one output; it does not
+create another factor. A partial join installed before refresh retains
+all its unjoined factors and reduces factor count. Hence the number of
+strict operations is at most $V+I$, while their term-processing cost
+still depends on the acquired representations.
+
+## 68. One boundary message for all required factor moments
+
+Protect the first-factor coordinates during private summation. In the
+carry source, their indices precede all state indices. Highest-pivot
+Gaussian elimination therefore expresses a removed factor coordinate
+only in other factor coordinates. Maintain the resulting affine
+reconstruction $\theta(y)$ of the original factor word.
+Every remaining factor coordinate is itself an original coordinate,
+so $\theta$ is injective.
+
+The required invariant, for every observable $H$ of the original
+factor word, is
+$$
+ \sum_{a,c} f(a,c)H(a)
+       =\sum_{y,z}F(y,z)H(\theta(y))
+                  \quad\hbox{in }\mathbb F_2.
+$$
+Global restriction composes $\theta$; summation over a private coordinate
+commutes with the observable. Unused factor coordinates remain arguments
+of the message, whereas an unused private coordinate contributes zero
+parity. After all private coordinates are removed, unique auxiliary
+extension of the multiplication source implies that the boundary message
+is the indicator of valid first factors, in this chart.
+
+To read its moments termwise, acquire a complete XOR list
+$$
+                       M(y)=\sum_{t=1}^{T}[A_t y=b_t].
+$$
+All remaining boundary joins must be performed and charged.
+A product of several unjoined lists is a different representation and
+does not yet supply this interface.
+
+An affine support of dimension $d>2$ contributes zero to the total,
+first and second moments. In an affine chart, each original bit has
+degree at most one, and a product of two such bits has degree at most
+two. Each monomial therefore omits a free coordinate and cancels in
+the full Boolean sum.
+[AffineMomentCancellation](../formalization/Wimmelbilder/AffineMomentCancellation.lean)
+checks the three-free-coordinate core, including arbitrary remaining
+parameters and two independently supplied affine observables.
+The passage from affine dimension to a chart is an ordinary Gaussian
+argument.
+
+Consequently only terms of dimension at most two need be enumerated
+for these moments, using at most four points per term. This deletion
+is valid after complete message acquisition: subsequent intersection
+with another constraint could reduce a discarded term's dimension.
+The shortened list need not preserve the full boundary function.
+
+In a first pass, XOR point multiplicities to obtain total parity $Z$,
+and XOR reconstructed factor words to obtain the first-moment vector
+$A$. If the class contains one factor, $Z=1$ and $A$ is its word.
+If it contains two distinct factors $p,q$, then $Z=0$ and
+$A=p+q\ne0$. Choose an index $h$ with $A_h=1$. In a second pass,
+XOR only reconstructed words whose $h$th bit is one. This yields
+$$
+                       B_h=p_h p+q_h q,
+$$
+which is exactly one factor. Duplicate term points retain their XOR
+multiplicities. The empty class has $Z=A=0$; every proposed divisor
+is verified by division.
+
+Point enumeration also has a direct vector formula. Write a point,
+line or plane in the original factor coordinates with independent
+directions $u,w$. Its contributions are
+$$
+\begin{array}{c|c|c|c}
+ \hbox{support}&Z&A&B_h\\
+ \{v\}&1&v&v_hv\\
+ v+\langle u\rangle&0&u&u_hv+(v_h+u_h)u\\
+ v+\langle u,w\rangle&0&0&u_hw+w_hu .
+\end{array}
+$$
+Thus the plane contribution is independent of its offset.
+[AffineSmallMoments](../formalization/Wimmelbilder/AffineSmallMoments.lean)
+checks the line and plane formulas coordinatewise over $\mathbb F_2$.
+The formulas allow the same two passes to work directly with affine
+directions instead of enumerating the at most four points.
+
+With canonical affine supports and the reconstruction already supplied,
+extracting at most two free directions and transporting their points
+costs conservatively $O(Tn^2)$ bit work, up to index factors. Gaussian
+acquisition costs $O(Tn^3)$ when each supplied system has $O(n)$ rows;
+otherwise its total input row count must also be charged.
+This replaces repeated pinned contractions by one boundary acquisition
+and two moment passes. The scalar refresh is implemented; this combined
+protected-boundary interface is the next implementation step.
+
+There is a separate sufficient certificate for an earlier deletion.
+On a term's $d$-dimensional affine chart, let $G$ denote the product of
+**all** other current factors and suppose its Boolean degree is certified
+to be at most $D$. If $d>D+2$, every required observable $H$ satisfies
+$$
+                          \sum_z G(z)H(z)=0,
+$$
+because each monomial of degree at most $D+2$ omits a free coordinate.
+The term can then be deleted before the remaining joins. This ordinary
+degree argument requires acquisition and verification of the bound for
+the complete restricted product, with that work charged. It preserves
+the specified moments rather than the all-observable boundary invariant;
+the modified message must not be asserted to be the exact factor
+indicator. This is a further possible contraction rule, not part of
+the implemented scalar compiler.
+
+## 69. A finite progress target for polynomial expected work
+
+For a nonterminal exact state define
+$$
+              \Phi=|\{\hbox{live coordinates}\}|
+                        +|\{\hbox{active factors}\}|.
+$$
+A completed binary join, eligible private sum, or consumed singleton
+strictly decreases this nonnegative potential. Include the final
+boundary joins and set $\Phi=0$ at termination. Initially
+$\Phi\le V+I$, so at most $V+I$ strict steps are needed.
+Changing a presentation without such progress remains charged work.
+
+Fix a polynomial budget for retained and transient representations.
+Suppose that, conditional on every reached state and its full history,
+a fresh public attempt has mean work at most $B(n)$ and probability
+at least $\eta(n)>0$ of completing and installing a strict step within
+that budget. Failed attempts retain the previous exact state.
+Summing costs over attempt-reach events gives
+$$
+       \mathbb E[\hbox{contraction work}]
+                     \le (V+I)\frac{B(n)}{\eta(n)}.
+$$
+The reach probability of attempt $t$ is at most
+$(1-\eta)^{t-1}$. This proves the bound without independence between
+an attempt's cost and its success. Polynomial $V,I,B,1/\eta$, together
+with charged source acquisition and final readout, are sufficient.
+
+There is a deterministic version for a fixed operation catalogue.
+Let $K$ bound the total live affine terms. List all binary factor joins,
+eligible private sums and singleton restrictions: at most
+$I(I-1)/2+V+I$ candidates. Each can be tested in polynomial work in
+$V,I,K$, using separately allowed $O(K^2)$ term scratch for joins.
+If every reachable nonterminal state within the retained budget has
+at least one candidate whose completed output also fits that budget,
+exhaustive catalogue search installs a strict step and terminates after
+at most $V+I$ such steps. Uniform catalogue sampling instead supplies
+an inverse-polynomial conditional progress probability.
+
+The candidate can also be a join followed by forced simplification.
+Singleton restriction and a private sum whose entire incident product
+is already one factor each map an input affine term to at most one
+term or zero. Neither increases total piece count. Apply these moves
+until none remains; a nonterminal residual state then has no singleton
+factor, and every remaining private variable occurs in at least two
+factors. Only a join can increase the list volume. Testing one pair
+join followed by all such simplifications still costs polynomial work
+with $O(K^2)$ term scratch. The sharper premise asks that some pair
+returns this volume to at most $K$, or terminates, in every reached
+residual state. It allows a temporary increase during the join.
+
+One explicit implementation uses deterministic balanced-tree dictionaries
+for canonical affine supports. Their keys have $O(V^2)$ bits, and
+normalization of a generated term costs $O(V^3)$ bit work.
+Each merge parent consumes a term-count decrease. With copying,
+candidate rejection and at most $V+I$ cleanup operations included,
+a conservative catalogue bound is
+$$
+ \widetilde O\!\left(
+ (V+I)^2(I^2+V+I)(K+1)^2(V+1)^3
+ \right).
+$$
+For $V,I=O(n^2)$ and $K=n^c$, this is
+$\widetilde O(n^{2c+14})$ contraction work, with source acquisition and
+preprocessing additionally charged. This is a conditional bound for
+the specified catalogue construction, not a bound supplied by the
+current capped scalar implementation or its Python counters.
+
+The structural premise is the absence of a reachable state where all
+strict moves exceed the retained budget. The existence of one small
+path alone does not ensure that arbitrary earlier choices avoid such
+a state. Establishing this premise for an appropriate polynomial budget,
+or proving a weaker useful-presentation probability, is the next global
+theorem target. These reductions specify sufficient conditions; they
+do not yet prove them for the arithmetic family.
+
+Whole-factor restarts remain a weaker alternative: a public trial with
+mean cost $\mu_N$ and verified-factor probability $s_N>0$ gives expected
+work $\mu_N/s_N$. Length-class selection, failed acquisition and
+verification are included. This route need not complete every empty
+class or guarantee progress from every internal state.

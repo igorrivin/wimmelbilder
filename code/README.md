@@ -849,3 +849,17 @@ The large-source command streams and hashes every row at the declared
 factor count. Dense conversion is separately capped before allocation.
 The [audit](../notes/carry-state-compiler-audit.md) distinguishes complete
 arithmetic replay from the scope of independent large-source checks.
+
+The [global refresh variant](refreshed_carry_compiler.py) substitutes
+acquired singleton affine factors into the entire current product and
+removes their forced pivots from the live domain. Its
+[matched trials](../notes/refreshed-carry-factor-runs.md) preserve the
+previous source, policies and caps, with all new work charged.
+
+    python3 code/run_refreshed_carry_factor.py --declaration code/results/refreshed-carry-factor-declaration.json --output code/results/refreshed-carry-factor-runs.local.json
+    python3 code/check_global_affine_refresh.py --output code/results/global-affine-refresh-audit.local.json
+
+The checker covers literal restriction identities, tracked observables,
+integrated parity counts and the saved adaptive replay. The protected
+boundary and two-pass moment interface is the next construction; the
+recorded driver still acquires each requested pinned parity separately.

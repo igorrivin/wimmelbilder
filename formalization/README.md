@@ -355,7 +355,22 @@ four-piece natural-number indicator identity, disjoint branch labels,
 and the overlapping F2 variant. It requires the explicit shared-selector
 decomposition; it does not find one for an arbitrary cubic or formalize
 the source builder, witness transport or contraction cost.
-The library now has 81 theorem-bearing modules
+[GlobalAffineRefresh](Wimmelbilder/GlobalAffineRefresh.lean) checks exact
+substitution of an arbitrary supplied forced tuple, including weighted
+observables and restrictions. Gaussian acquisition and compiler costs
+remain ordinary arguments and implementation checks.
+[AffineMomentCancellation](Wimmelbilder/AffineMomentCancellation.lean)
+checks that total, first and second affine moments vanish on a supplied
+three-free-bit chart, including arbitrary remaining parameters. Obtaining
+that chart from an affine support of dimension greater than two is an
+ordinary Gaussian argument. Discarding such terms is justified only
+after the full message has been acquired, for the specified moments.
+[AffineSmallMoments](Wimmelbilder/AffineSmallMoments.lean) checks total,
+first and selected second-moment formulas on supplied line and plane
+charts. In particular, a plane's second moments depend only on its two
+directions. Gaussian chart acquisition and the full shared readout
+implementation remain separate.
+The library now has 84 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -375,7 +390,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 81 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 84 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

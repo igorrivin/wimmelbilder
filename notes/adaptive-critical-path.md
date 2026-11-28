@@ -105,26 +105,44 @@ constraints. The main quantitative target remains polynomial acquired
 and processed representations, or a fixed-input expected cost/success
 bound for an explicitly randomized construction.
 
-The [new complete-readout trials](carry-state-factor-runs.md) locate the
-remaining caps in joins or private elimination, rather than source
-acquisition or preprocessing. The next measured priority is **global
-affine refresh from a single-term live factor**. If one current parity
-message is exactly $[Ax=b]$, solve its pivots, substitute into every
-other live factor, and remove those pivots from the live/order set.
-Unique extension gives no multiplicity factor. Each nontrivial refresh
-removes a variable, but its work must charge every updated term.
-This is a constraint of the current query's parity message; it cannot
-be exported to a different pin query as an original-solution fact.
-The [compiler path](carry-state-compiler-path.md) records this precise
-next step. The current implementation does not yet perform the refresh.
+The [carry-state trials](carry-state-factor-runs.md) located the caps in
+joins or private elimination. **Global affine refresh is now implemented**
+and checked: an acquired singleton parity factor is solved against all
+current factors, and its forced pivots leave the live domain. This creates
+no term branching. The [matched refresh trials](refreshed-carry-factor-runs.md)
+record all new readouts and caps, rather than treating fewer joins as a
+factorization result by itself.
+
+The next implementation acquires **one protected factor-boundary message**.
+Maintain affine forms for original factor bits, eliminate only private
+states, and charge every final join needed to obtain one XOR list. Terms
+of affine dimension greater than two then contribute zero to all required
+moments. Two passes over at most four points per remaining term recover
+the factor, with no new pinned contraction. Tuple substitution and the
+three-free-bit moment cancellation are now Lean-checked; the integrated
+boundary compiler remains to be built and independently checked.
+
+The [global growth analysis](global-affine-refresh-path.md) gives a more
+specific proof route. The potential “live coordinates + active factors”
+permits at most V+I strict steps. Singleton restriction and eligible
+one-factor private sums do not increase affine-piece volume; only joins
+can do so. After exhausting those simplifications, test a pair join and
+its subsequent forced cleanup. The structural target is that some such
+move returns to a polynomial total-piece budget in every reached
+nonterminal state. A polynomial candidate catalogue then gives a
+polynomial algorithm, or an inverse-polynomial progress probability under
+uniform sampling. Existence of one short path alone would not suffice
+for arbitrary earlier choices. Alternatively, bound the complete public
+factor trial's mean cost divided by its verified-factor probability.
 
 ## The next dependency branches
 
 ```mermaid
 flowchart TD
-    P["Public arithmetic constraints; charge acquisition"] --> T["Current priority: cubic carry-state source"]
-    T --> M["Exact parity contraction and pinned queries"]
-    M --> S["Bound retained states, joins and readout cost"]
+    P["Public arithmetic constraints; charge acquisition"] --> T["Acquired cubic carry-state source"]
+    T --> M["Implemented global affine refresh"]
+    M --> B["Next: protected boundary and shared moments"]
+    B --> S["Bound join-and-cleanup volume or expected trial cost"]
     P --> E["Parallel branch: eligible-cubic inference"]
     E --> R["Test projected rank and boundary flatness"]
     R -->|"usable candidate representation"| D["Verify candidate divisors"]
@@ -134,12 +152,10 @@ flowchart TD
     A --> P
 ```
 
-**Immediate tensor checkpoint: aggregate the remaining information rather than merely
-relabel it.** Continue from the acquired eight-state contraction, retaining the actual
-shared-variable conjunction when building local tensors. The eight-state
-example shows one exact aggregation. The next step is to extend the
-collection of constraints or the sequence of eliminations while recording
-the growth of retained separators and tables. Table equality, residual
+**Earlier tensor checkpoint: preserve the full shared conjunction.**
+The eight-state example establishes one exact aggregation. Subsequent
+constructions extend the collection of constraints or the elimination
+sequence while recording retained separators and tables. Table equality, residual
 reuse and eliminated private variables must be proved to preserve the
 same joint problem. Local marginal probabilities are not a substitute
 for that proof.
@@ -154,7 +170,7 @@ separate verified sampling/readout theorem supplies adequate factor
 success. An inexpensive count of a huge spurious set alone is not that
 readout.
 
-The next concrete reuse test has now completed: the29 moments consisting of
+The earlier concrete moment-reuse test completed: the29 moments consisting of
 the total count, seven first moments and21 distinct mixed moments from
 the already saved local validity masks determine all99 assignments
 of at most two unary pins (including the unpinned query) by exact
@@ -275,6 +291,6 @@ inference reliably shrinks the candidate boundary, prove that structural
 or probabilistic law. If exact tensor sharing controls retained state
 instead, prove its total-work invariant and readout contract. If either
 works only for some public presentations, include their sampling and
-rebuilding in the conditional or restart law. The completed eight-state
-contraction is enough to continue this line of construction; the general
-arithmetic bounds must still be established rather than extrapolated.
+rebuilding in the conditional or restart law. The implemented affine refresh and proved moment interface now specify
+the next construction. The join-and-cleanup volume or complete-trial
+cost/success law is the remaining global arithmetic target.

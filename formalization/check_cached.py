@@ -92,6 +92,9 @@ MODULES = (
     'CarryStateTelescope',
     'FactorSwapParity',
     'CarryRowAffineSplit',
+    'GlobalAffineRefresh',
+    'AffineMomentCancellation',
+    'AffineSmallMoments',
 )
 
 
