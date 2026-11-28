@@ -1,0 +1,1098 @@
+{
+  "additional_public_factor_calls": 4,
+  "additional_public_source_work": {
+    "dense_affine_bit_proxy": 1958,
+    "dense_affine_insertions": 545,
+    "dense_index_insertions": 362,
+    "dense_mask_bit_proxy": 1270,
+    "emitted_rows": 67,
+    "max_row_degree": 18,
+    "max_row_terms": 55,
+    "output_index_bits": 1909,
+    "output_indices": 813,
+    "output_monomials": 798,
+    "sparse_product_pairs": 268,
+    "sparse_xor_visits": 1160,
+    "steps": 5630
+  },
+  "additional_public_work": {
+    "class_calls": 6,
+    "contraction_steps": 4980,
+    "moment_steps": 44,
+    "term_products": 0,
+    "total_steps": 5024
+  },
+  "all_passed": true,
+  "auditor_binding": {
+    "bytes": 4319,
+    "path": "code/check_protected_public_controls.py",
+    "sha256": "fe01f0b58c3da31e4368113a3beb73ba63c897308c060fe95b29dc2891ebdc14"
+  },
+  "controls": [
+    {
+      "purpose": "unequal_lengths_after_empty_classes",
+      "result": {
+        "N": 51,
+        "classes": [
+          {
+            "alpha": 3,
+            "beta": 3,
+            "build_work": {
+              "dense_affine_bit_proxy": 366,
+              "dense_affine_insertions": 98,
+              "dense_index_insertions": 73,
+              "dense_mask_bit_proxy": 259,
+              "emitted_rows": 12,
+              "max_row_degree": 3,
+              "max_row_terms": 12,
+              "output_index_bits": 372,
+              "output_indices": 155,
+              "output_monomials": 149,
+              "sparse_product_pairs": 53,
+              "sparse_xor_visits": 215,
+              "steps": 1076
+            },
+            "contraction": {
+              "boundary": {
+                "live": [],
+                "terms": [],
+                "tracked_rows": [],
+                "zero": true
+              },
+              "caps": {
+                "max_coefficient_bits": 16384,
+                "max_equations": 8192,
+                "max_steps": 3000000,
+                "max_term_products": 20000,
+                "max_terms": 2048,
+                "max_variables": 4096
+              },
+              "coefficient_ring": "F2",
+              "equation_digest": "c49b0d05a5616f99a9ae987f626461dd764e58d67d7fe23ad928eff570f9fe2f",
+              "equations": 12,
+              "factor_width": 3,
+              "order": "ascending",
+              "preprocessing": "inconsistent",
+              "refresh_trace": [],
+              "source": "disjoint",
+              "stage": "affine_preprocessing",
+              "status": "complete",
+              "trace": [],
+              "variables": 9,
+              "variant": "protected_factor_boundary",
+              "work": {
+                "affine_backward_tests": 62,
+                "affine_forced_eliminations": 0,
+                "affine_pivot_tests": 83,
+                "affine_rows": 23,
+                "free_eliminations": 0,
+                "input_monomials": 51,
+                "input_witness_forms": 63,
+                "max_coefficient_bits": 0,
+                "max_list_terms": 0,
+                "normalizations": 0,
+                "phase_eliminations": 0,
+                "polynomial_term_visits": 364,
+                "preprocess_passes": 3,
+                "row_xor_bit_proxy": 31,
+                "row_xors": 4,
+                "source_polynomial_products": 61,
+                "steps": 943,
+                "substitution_monomials": 54,
+                "substitution_output_terms": 52,
+                "substitution_products": 83,
+                "term_products": 0,
+                "verified_cubic_witnesses": 9
+              },
+              "zero_reason": "inconsistent_preprocessing"
+            },
+            "equations": 12,
+            "readout": {
+              "anchor": null,
+              "candidate": null,
+              "caps": {
+                "max_coefficient_bits": 16384,
+                "max_equations": 8192,
+                "max_steps": 2999057,
+                "max_term_products": 20000,
+                "max_terms": 2048,
+                "max_variables": 4096
+              },
+              "coefficient_ring": "F2",
+              "dimension_counts": {},
+              "first_word": 0,
+              "second_word": null,
+              "stage": "moment_input",
+              "status": "complete",
+              "total_parity": 0,
+              "work": {
+                "affine_forced_eliminations": 0,
+                "free_eliminations": 0,
+                "max_coefficient_bits": 0,
+                "max_list_terms": 0,
+                "moment_zero_boundary": 1,
+                "normalizations": 0,
+                "phase_eliminations": 0,
+                "steps": 1,
+                "term_products": 0
+              }
+            },
+            "source_digest": "ce98d45dda5dbdedc6fe27855d7856bcc65a0c1115b4eb40b080610b620e2253",
+            "source_status": "built",
+            "variables": 9
+          },
+          {
+            "alpha": 3,
+            "beta": 4,
+            "build_work": {
+              "dense_affine_bit_proxy": 610,
+              "dense_affine_insertions": 137,
+              "dense_index_insertions": 102,
+              "dense_mask_bit_proxy": 429,
+              "emitted_rows": 15,
+              "max_row_degree": 3,
+              "max_row_terms": 12,
+              "output_index_bits": 595,
+              "output_indices": 221,
+              "output_monomials": 204,
+              "sparse_product_pairs": 73,
+              "sparse_xor_visits": 300,
+              "steps": 1666
+            },
+            "contraction": {
+              "boundary": {
+                "live": [],
+                "terms": [],
+                "tracked_rows": [],
+                "zero": true
+              },
+              "caps": {
+                "max_coefficient_bits": 16384,
+                "max_equations": 8192,
+                "max_steps": 3000000,
+                "max_term_products": 20000,
+                "max_terms": 2048,
+                "max_variables": 4096
+              },
+              "coefficient_ring": "F2",
+              "equation_digest": "d654fd37d70c50d99885c59e4779d97b6ebb895a2efef9a18a4835dab8b78565",
+              "equations": 15,
+              "factor_width": 3,
+              "order": "ascending",
+              "preprocessing": "inconsistent",
+              "refresh_trace": [],
+              "source": "disjoint",
+              "stage": "affine_preprocessing",
+              "status": "complete",
+              "trace": [],
+              "variables": 12,
+              "variant": "protected_factor_boundary",
+              "work": {
+                "affine_backward_tests": 87,
+                "affine_forced_eliminations": 0,
+                "affine_pivot_tests": 97,
+                "affine_rows": 24,
+                "free_eliminations": 0,
+                "input_monomials": 67,
+                "input_witness_forms": 84,
+                "max_coefficient_bits": 0,
+                "max_list_terms": 0,
+                "normalizations": 0,
+                "phase_eliminations": 0,
+                "polynomial_term_visits": 523,
+                "preprocess_passes": 3,
+                "row_xor_bit_proxy": 24,
+                "row_xors": 3,
+                "source_polynomial_products": 85,
+                "steps": 1308,
+                "substitution_monomials": 88,
+                "substitution_output_terms": 83,
+                "substitution_products": 128,
+                "term_products": 0,
+                "verified_cubic_witnesses": 12
+              },
+              "zero_reason": "inconsistent_preprocessing"
+            },
+            "equations": 15,
+            "readout": {
+              "anchor": null,
+              "candidate": null,
+              "caps": {
+                "max_coefficient_bits": 16384,
+                "max_equations": 8192,
+                "max_steps": 2998692,
+                "max_term_products": 20000,
+                "max_terms": 2048,
+                "max_variables": 4096
+              },
+              "coefficient_ring": "F2",
+              "dimension_counts": {},
+              "first_word": 0,
+              "second_word": null,
+              "stage": "moment_input",
+              "status": "complete",
+              "total_parity": 0,
+              "work": {
+                "affine_forced_eliminations": 0,
+                "free_eliminations": 0,
+                "max_coefficient_bits": 0,
+                "max_list_terms": 0,
+                "moment_zero_boundary": 1,
+                "normalizations": 0,
+                "phase_eliminations": 0,
+                "steps": 1,
+                "term_products": 0
+              }
+            },
+            "source_digest": "ace6d5806a71707b5b39f19abbd826aebdfd0cbed686a9758653b103c61adaf9",
+            "source_status": "built",
+            "variables": 12
+          },
+          {
+            "alpha": 2,
+            "beta": 4,
+            "build_work": {
+              "dense_affine_bit_proxy": 289,
+              "dense_affine_insertions": 88,
+              "dense_index_insertions": 55,
+              "dense_mask_bit_proxy": 173,
+              "emitted_rows": 11,
+              "max_row_degree": 3,
+              "max_row_terms": 9,
+              "output_index_bits": 279,
+              "output_indices": 129,
+              "output_monomials": 128,
+              "sparse_product_pairs": 43,
+              "sparse_xor_visits": 187,
+              "steps": 846
+            },
+            "contraction": {
+              "boundary": {
+                "live": [],
+                "terms": [],
+                "tracked_rows": [],
+                "zero": true
+              },
+              "caps": {
+                "max_coefficient_bits": 16384,
+                "max_equations": 8192,
+                "max_steps": 3000000,
+                "max_term_products": 20000,
+                "max_terms": 2048,
+                "max_variables": 4096
+              },
+              "coefficient_ring": "F2",
+              "equation_digest": "0241276b199858f3d346cea77e3e9841c73e522b4afabba99bf2631b71d288f8",
+              "equations": 11,
+              "factor_width": 2,
+              "order": "ascending",
+              "preprocessing": "inconsistent",
+              "refresh_trace": [],
+              "source": "disjoint",
+              "stage": "affine_preprocessing",
+              "status": "complete",
+              "trace": [],
+              "variables": 8,
+              "variant": "protected_factor_boundary",
+              "work": {
+                "affine_backward_tests": 62,
+                "affine_forced_eliminations": 0,
+                "affine_pivot_tests": 78,
+                "affine_rows": 22,
+                "free_eliminations": 0,
+                "input_monomials": 40,
+                "input_witness_forms": 56,
+                "max_coefficient_bits": 0,
+                "max_list_terms": 0,
+                "normalizations": 0,
+                "phase_eliminations": 0,
+                "polynomial_term_visits": 289,
+                "preprocess_passes": 3,
+                "row_xor_bit_proxy": 19,
+                "row_xors": 3,
+                "source_polynomial_products": 51,
+                "steps": 754,
+                "substitution_monomials": 37,
+                "substitution_output_terms": 34,
+                "substitution_products": 52,
+                "term_products": 0,
+                "verified_cubic_witnesses": 8
+              },
+              "zero_reason": "inconsistent_preprocessing"
+            },
+            "equations": 11,
+            "readout": {
+              "anchor": null,
+              "candidate": null,
+              "caps": {
+                "max_coefficient_bits": 16384,
+                "max_equations": 8192,
+                "max_steps": 2999246,
+                "max_term_products": 20000,
+                "max_terms": 2048,
+                "max_variables": 4096
+              },
+              "coefficient_ring": "F2",
+              "dimension_counts": {},
+              "first_word": 0,
+              "second_word": null,
+              "stage": "moment_input",
+              "status": "complete",
+              "total_parity": 0,
+              "work": {
+                "affine_forced_eliminations": 0,
+                "free_eliminations": 0,
+                "max_coefficient_bits": 0,
+                "max_list_terms": 0,
+                "moment_zero_boundary": 1,
+                "normalizations": 0,
+                "phase_eliminations": 0,
+                "steps": 1,
+                "term_products": 0
+              }
+            },
+            "source_digest": "82cdf44bc9e41316c744a80a98aef044cd822a3d64d74f9bec6cc4dc844e06c7",
+            "source_status": "built",
+            "variables": 8
+          },
+          {
+            "alpha": 2,
+            "beta": 5,
+            "build_work": {
+              "dense_affine_bit_proxy": 424,
+              "dense_affine_insertions": 113,
+              "dense_index_insertions": 74,
+              "dense_mask_bit_proxy": 266,
+              "emitted_rows": 13,
+              "max_row_degree": 3,
+              "max_row_terms": 9,
+              "output_index_bits": 411,
+              "output_indices": 171,
+              "output_monomials": 162,
+              "sparse_product_pairs": 57,
+              "sparse_xor_visits": 238,
+              "steps": 1185
+            },
+            "contraction": {
+              "boundary": {
+                "live": [],
+                "terms": [
+                  {
+                    "rows": [],
+                    "weight": 1
+                  }
+                ],
+                "tracked_rows": [
+                  1,
+                  1
+                ],
+                "zero": false
+              },
+              "caps": {
+                "max_coefficient_bits": 16384,
+                "max_equations": 8192,
+                "max_steps": 3000000,
+                "max_term_products": 20000,
+                "max_terms": 2048,
+                "max_variables": 4096
+              },
+              "coefficient_ring": "F2",
+              "equation_digest": "3acee7c37ae7dd9848ea343889866c02bd213a974da71c88c8be68fd437f8ba9",
+              "equations": 13,
+              "factor_width": 2,
+              "order": "ascending",
+              "preprocessing": {
+                "affine_rank": 10,
+                "free_variables": 0,
+                "nonlinear_equations": 0,
+                "passes": 3,
+                "polynomial_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "remaining_variables": [],
+                "rows": [
+                  1024,
+                  512,
+                  256,
+                  128,
+                  64,
+                  32,
+                  16,
+                  9,
+                  5,
+                  3
+                ]
+              },
+              "refresh_trace": [],
+              "source": "disjoint",
+              "source_certificates": [],
+              "stage": "boundary_output",
+              "status": "complete",
+              "trace": [],
+              "variables": 10,
+              "variant": "protected_factor_boundary",
+              "work": {
+                "affine_backward_tests": 87,
+                "affine_forced_eliminations": 0,
+                "affine_pivot_tests": 106,
+                "affine_rows": 25,
+                "boundary_output_bit_proxy": 3,
+                "boundary_output_terms": 1,
+                "free_eliminations": 0,
+                "initial_chart_forms": 2,
+                "input_monomials": 49,
+                "input_witness_forms": 70,
+                "max_coefficient_bits": 1,
+                "max_list_terms": 0,
+                "normalizations": 1,
+                "phase_eliminations": 0,
+                "polynomial_term_visits": 404,
+                "preprocess_passes": 3,
+                "protected_chart_checks": 2,
+                "refresh_live_mask_indices": 0,
+                "refresh_pivot_tests": 20,
+                "row_xor_bit_proxy": 41,
+                "row_xors": 7,
+                "source_polynomial_products": 69,
+                "steps": 1172,
+                "substitution_monomials": 104,
+                "substitution_output_terms": 55,
+                "substitution_products": 100,
+                "term_products": 0,
+                "transported_source_rows": 13,
+                "verified_cubic_witnesses": 10
+              }
+            },
+            "equations": 13,
+            "readout": {
+              "anchor": null,
+              "candidate": 3,
+              "caps": {
+                "max_coefficient_bits": 16384,
+                "max_equations": 8192,
+                "max_steps": 2998828,
+                "max_term_products": 20000,
+                "max_terms": 2048,
+                "max_variables": 4096
+              },
+              "coefficient_ring": "F2",
+              "dimension_counts": {
+                "0": 1
+              },
+              "first_word": 3,
+              "second_word": null,
+              "stage": "moment_output",
+              "status": "complete",
+              "total_parity": 1,
+              "work": {
+                "affine_forced_eliminations": 0,
+                "free_eliminations": 0,
+                "max_coefficient_bits": 1,
+                "max_list_terms": 1,
+                "moment_chart_coordinate_tests": 0,
+                "moment_first_pass_terms": 1,
+                "moment_form_evaluation_bit_proxy": 4,
+                "moment_input_terms": 1,
+                "moment_live_identity_checks": 0,
+                "moment_output_bit_proxy": 3,
+                "moment_small_charts": 1,
+                "moment_tracked_validation_bit_proxy": 2,
+                "normalizations": 0,
+                "phase_eliminations": 0,
+                "row_xor_bit_proxy": 5,
+                "row_xors": 3,
+                "steps": 20,
+                "term_products": 0
+              }
+            },
+            "source_digest": "74e81420b7f08a8e01ce9d6ab4393afee4b8aabde4659565f60ae8e205fc95ed",
+            "source_status": "built",
+            "variables": 10
+          }
+        ],
+        "decisions": [
+          {
+            "alpha": 3,
+            "beta": 3,
+            "mode": "zero_moments_empty_under_promise"
+          },
+          {
+            "alpha": 3,
+            "beta": 4,
+            "mode": "zero_moments_empty_under_promise"
+          },
+          {
+            "alpha": 2,
+            "beta": 4,
+            "mode": "zero_moments_empty_under_promise"
+          },
+          {
+            "alpha": 2,
+            "anchor": null,
+            "beta": 5,
+            "mode": "shared_first_moment"
+          }
+        ],
+        "divisor": 3,
+        "input_bits": 6,
+        "method": "shared_first_moment",
+        "order": "ascending",
+        "partner": 17,
+        "source": "disjoint",
+        "status": "factor",
+        "work": {
+          "class_calls": 4,
+          "contraction_steps": 4177,
+          "moment_steps": 23,
+          "term_products": 0,
+          "total_steps": 4200
+        }
+      }
+    },
+    {
+      "purpose": "unequal_lengths_after_empty_class",
+      "result": {
+        "N": 15,
+        "classes": [
+          {
+            "alpha": 2,
+            "beta": 2,
+            "build_work": {
+              "dense_affine_bit_proxy": 91,
+              "dense_affine_insertions": 42,
+              "dense_index_insertions": 18,
+              "dense_mask_bit_proxy": 41,
+              "emitted_rows": 7,
+              "max_row_degree": 3,
+              "max_row_terms": 4,
+              "output_index_bits": 73,
+              "output_indices": 46,
+              "output_monomials": 59,
+              "sparse_product_pairs": 13,
+              "sparse_xor_visits": 84,
+              "steps": 296
+            },
+            "contraction": {
+              "boundary": {
+                "live": [],
+                "terms": [],
+                "tracked_rows": [],
+                "zero": true
+              },
+              "caps": {
+                "max_coefficient_bits": 16384,
+                "max_equations": 8192,
+                "max_steps": 3000000,
+                "max_term_products": 20000,
+                "max_terms": 2048,
+                "max_variables": 4096
+              },
+              "coefficient_ring": "F2",
+              "equation_digest": "6de86f6ed188fdeffc498b2c9520f7a84988a257764c5a387f6b95b9111a1206",
+              "equations": 7,
+              "factor_width": 2,
+              "order": "ascending",
+              "preprocessing": "inconsistent",
+              "refresh_trace": [],
+              "source": "disjoint",
+              "stage": "affine_preprocessing",
+              "status": "complete",
+              "trace": [],
+              "variables": 4,
+              "variant": "protected_factor_boundary",
+              "work": {
+                "affine_backward_tests": 3,
+                "affine_forced_eliminations": 0,
+                "affine_pivot_tests": 6,
+                "affine_rows": 4,
+                "free_eliminations": 0,
+                "input_monomials": 17,
+                "input_witness_forms": 28,
+                "max_coefficient_bits": 0,
+                "max_list_terms": 0,
+                "normalizations": 0,
+                "phase_eliminations": 0,
+                "polynomial_term_visits": 92,
+                "preprocess_passes": 1,
+                "row_xor_bit_proxy": 8,
+                "row_xors": 2,
+                "source_polynomial_products": 23,
+                "steps": 188,
+                "term_products": 0,
+                "verified_cubic_witnesses": 4
+              },
+              "zero_reason": "inconsistent_preprocessing"
+            },
+            "equations": 7,
+            "readout": {
+              "anchor": null,
+              "candidate": null,
+              "caps": {
+                "max_coefficient_bits": 16384,
+                "max_equations": 8192,
+                "max_steps": 2999812,
+                "max_term_products": 20000,
+                "max_terms": 2048,
+                "max_variables": 4096
+              },
+              "coefficient_ring": "F2",
+              "dimension_counts": {},
+              "first_word": 0,
+              "second_word": null,
+              "stage": "moment_input",
+              "status": "complete",
+              "total_parity": 0,
+              "work": {
+                "affine_forced_eliminations": 0,
+                "free_eliminations": 0,
+                "max_coefficient_bits": 0,
+                "max_list_terms": 0,
+                "moment_zero_boundary": 1,
+                "normalizations": 0,
+                "phase_eliminations": 0,
+                "steps": 1,
+                "term_products": 0
+              }
+            },
+            "source_digest": "55b440528aec5922ecdd22f699182f7d9530e8f73ea8a1fe5b19fa2de7c77d64",
+            "source_status": "built",
+            "variables": 4
+          },
+          {
+            "alpha": 2,
+            "beta": 3,
+            "build_work": {
+              "dense_affine_bit_proxy": 178,
+              "dense_affine_insertions": 67,
+              "dense_index_insertions": 40,
+              "dense_mask_bit_proxy": 102,
+              "emitted_rows": 9,
+              "max_row_degree": 3,
+              "max_row_terms": 9,
+              "output_index_bits": 179,
+              "output_indices": 91,
+              "output_monomials": 96,
+              "sparse_product_pairs": 29,
+              "sparse_xor_visits": 136,
+              "steps": 561
+            },
+            "contraction": {
+              "boundary": {
+                "live": [],
+                "terms": [
+                  {
+                    "rows": [],
+                    "weight": 1
+                  }
+                ],
+                "tracked_rows": [
+                  1,
+                  1
+                ],
+                "zero": false
+              },
+              "caps": {
+                "max_coefficient_bits": 16384,
+                "max_equations": 8192,
+                "max_steps": 3000000,
+                "max_term_products": 20000,
+                "max_terms": 2048,
+                "max_variables": 4096
+              },
+              "coefficient_ring": "F2",
+              "equation_digest": "ec29505fcf9c4c4dc9b0319519c6cb1cd7d53fec7d7bde6d93ae3d892d70ad86",
+              "equations": 9,
+              "factor_width": 2,
+              "order": "ascending",
+              "preprocessing": {
+                "affine_rank": 6,
+                "free_variables": 0,
+                "nonlinear_equations": 0,
+                "passes": 2,
+                "polynomial_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "remaining_variables": [],
+                "rows": [
+                  64,
+                  32,
+                  16,
+                  9,
+                  5,
+                  3
+                ]
+              },
+              "refresh_trace": [],
+              "source": "disjoint",
+              "source_certificates": [],
+              "stage": "boundary_output",
+              "status": "complete",
+              "trace": [],
+              "variables": 6,
+              "variant": "protected_factor_boundary",
+              "work": {
+                "affine_backward_tests": 21,
+                "affine_forced_eliminations": 0,
+                "affine_pivot_tests": 38,
+                "affine_rows": 13,
+                "boundary_output_bit_proxy": 3,
+                "boundary_output_terms": 1,
+                "free_eliminations": 0,
+                "initial_chart_forms": 2,
+                "input_monomials": 29,
+                "input_witness_forms": 42,
+                "max_coefficient_bits": 1,
+                "max_list_terms": 0,
+                "normalizations": 1,
+                "phase_eliminations": 0,
+                "polynomial_term_visits": 217,
+                "preprocess_passes": 2,
+                "protected_chart_checks": 2,
+                "refresh_live_mask_indices": 0,
+                "refresh_pivot_tests": 12,
+                "row_xor_bit_proxy": 35,
+                "row_xors": 7,
+                "source_polynomial_products": 43,
+                "steps": 615,
+                "substitution_monomials": 51,
+                "substitution_output_terms": 30,
+                "substitution_products": 51,
+                "term_products": 0,
+                "transported_source_rows": 9,
+                "verified_cubic_witnesses": 6
+              }
+            },
+            "equations": 9,
+            "readout": {
+              "anchor": null,
+              "candidate": 3,
+              "caps": {
+                "max_coefficient_bits": 16384,
+                "max_equations": 8192,
+                "max_steps": 2999385,
+                "max_term_products": 20000,
+                "max_terms": 2048,
+                "max_variables": 4096
+              },
+              "coefficient_ring": "F2",
+              "dimension_counts": {
+                "0": 1
+              },
+              "first_word": 3,
+              "second_word": null,
+              "stage": "moment_output",
+              "status": "complete",
+              "total_parity": 1,
+              "work": {
+                "affine_forced_eliminations": 0,
+                "free_eliminations": 0,
+                "max_coefficient_bits": 1,
+                "max_list_terms": 1,
+                "moment_chart_coordinate_tests": 0,
+                "moment_first_pass_terms": 1,
+                "moment_form_evaluation_bit_proxy": 4,
+                "moment_input_terms": 1,
+                "moment_live_identity_checks": 0,
+                "moment_output_bit_proxy": 3,
+                "moment_small_charts": 1,
+                "moment_tracked_validation_bit_proxy": 2,
+                "normalizations": 0,
+                "phase_eliminations": 0,
+                "row_xor_bit_proxy": 5,
+                "row_xors": 3,
+                "steps": 20,
+                "term_products": 0
+              }
+            },
+            "source_digest": "ab14194a8d701bffee19152952c47e99de04154a074efa2d615001c200437932",
+            "source_status": "built",
+            "variables": 6
+          }
+        ],
+        "decisions": [
+          {
+            "alpha": 2,
+            "beta": 2,
+            "mode": "zero_moments_empty_under_promise"
+          },
+          {
+            "alpha": 2,
+            "anchor": null,
+            "beta": 3,
+            "mode": "shared_first_moment"
+          }
+        ],
+        "divisor": 3,
+        "input_bits": 4,
+        "method": "shared_first_moment",
+        "order": "ascending",
+        "partner": 5,
+        "source": "disjoint",
+        "status": "factor",
+        "work": {
+          "class_calls": 2,
+          "contraction_steps": 803,
+          "moment_steps": 21,
+          "term_products": 0,
+          "total_steps": 824
+        }
+      }
+    },
+    {
+      "purpose": "public_square",
+      "result": {
+        "N": 49,
+        "classes": [],
+        "decisions": [],
+        "divisor": 7,
+        "input_bits": 6,
+        "method": "public_square_check",
+        "order": "ascending",
+        "partner": 7,
+        "source": "disjoint",
+        "status": "factor",
+        "work": {
+          "class_calls": 0,
+          "contraction_steps": 0,
+          "moment_steps": 0,
+          "term_products": 0,
+          "total_steps": 0
+        }
+      }
+    },
+    {
+      "purpose": "input_bits_preflight",
+      "result": {
+        "N": 8589934593,
+        "classes": [],
+        "decisions": [],
+        "input_bits": 34,
+        "order": "ascending",
+        "reason": "input_bits",
+        "source": "disjoint",
+        "status": "resource_limit",
+        "work": {
+          "class_calls": 0,
+          "contraction_steps": 0,
+          "moment_steps": 0,
+          "term_products": 0,
+          "total_steps": 0
+        }
+      }
+    }
+  ],
+  "declaration_binding": {
+    "bytes": 45878,
+    "path": "code/results/protected-carry-factor-declaration.json",
+    "sha256": "291ad7aea466c6a8c965db89ad3377a67ac3a75f5fa4827cb117620dd0ae0c47"
+  },
+  "independent_integer_references": [
+    {
+      "N": 15,
+      "alpha": 2,
+      "beta": 2,
+      "count": 0,
+      "equation_evaluations": 105,
+      "integer_divisions": 1,
+      "pairs": [],
+      "recurrence_control_assignments": 15,
+      "source_witnesses_checked": 4
+    },
+    {
+      "N": 15,
+      "alpha": 2,
+      "beta": 3,
+      "count": 1,
+      "equation_evaluations": 288,
+      "integer_divisions": 1,
+      "pairs": [
+        [
+          3,
+          5
+        ]
+      ],
+      "recurrence_control_assignments": 32,
+      "source_witnesses_checked": 6
+    },
+    {
+      "N": 51,
+      "alpha": 2,
+      "beta": 4,
+      "count": 0,
+      "equation_evaluations": 308,
+      "integer_divisions": 1,
+      "pairs": [],
+      "recurrence_control_assignments": 28,
+      "source_witnesses_checked": 8
+    },
+    {
+      "N": 51,
+      "alpha": 2,
+      "beta": 5,
+      "count": 1,
+      "equation_evaluations": 520,
+      "integer_divisions": 1,
+      "pairs": [
+        [
+          3,
+          17
+        ]
+      ],
+      "recurrence_control_assignments": 40,
+      "source_witnesses_checked": 10
+    },
+    {
+      "N": 51,
+      "alpha": 3,
+      "beta": 3,
+      "count": 0,
+      "equation_evaluations": 348,
+      "integer_divisions": 2,
+      "pairs": [],
+      "recurrence_control_assignments": 29,
+      "source_witnesses_checked": 9
+    },
+    {
+      "N": 51,
+      "alpha": 3,
+      "beta": 4,
+      "count": 0,
+      "equation_evaluations": 450,
+      "integer_divisions": 2,
+      "pairs": [],
+      "recurrence_control_assignments": 30,
+      "source_witnesses_checked": 12
+    }
+  ],
+  "independent_replay_work": {
+    "chart_assignments": 2,
+    "complete_boundaries": 6,
+    "contract_calls": 6,
+    "equation_evaluations": 2019,
+    "independent_integer_boundaries": 6,
+    "integer_divisions": 8,
+    "moment_assignments": 12,
+    "moment_calls": 6,
+    "moment_first_bits": 4,
+    "outside_image_assignments": 30,
+    "pin_checks": 74,
+    "private_eliminations": 0,
+    "public_moment_calls": 6,
+    "recurrence_control_assignments": 174,
+    "refresh_passes": 0,
+    "refreshed_pivots": 0,
+    "selected_second_bits": 0,
+    "source_builds": 6,
+    "source_witnesses_checked": 49,
+    "transported_certificates": 0,
+    "witness_image_assignments": 0
+  },
+  "independent_replays": [
+    {
+      "N": 51,
+      "all_calls_replayed": true,
+      "complete_boundaries_checked": 4,
+      "divisor": 3,
+      "method": "shared_first_moment",
+      "order": "ascending",
+      "partner": 17,
+      "reason": null,
+      "source": "disjoint",
+      "status": "factor",
+      "work": {
+        "class_calls": 4,
+        "contraction_steps": 4177,
+        "moment_steps": 23,
+        "term_products": 0,
+        "total_steps": 4200
+      }
+    },
+    {
+      "N": 15,
+      "all_calls_replayed": true,
+      "complete_boundaries_checked": 2,
+      "divisor": 3,
+      "method": "shared_first_moment",
+      "order": "ascending",
+      "partner": 5,
+      "reason": null,
+      "source": "disjoint",
+      "status": "factor",
+      "work": {
+        "class_calls": 2,
+        "contraction_steps": 803,
+        "moment_steps": 21,
+        "term_products": 0,
+        "total_steps": 824
+      }
+    },
+    {
+      "N": 49,
+      "all_calls_replayed": true,
+      "complete_boundaries_checked": 0,
+      "divisor": 7,
+      "method": "public_square_check",
+      "order": "ascending",
+      "partner": 7,
+      "reason": null,
+      "source": "disjoint",
+      "status": "factor",
+      "work": {
+        "class_calls": 0,
+        "contraction_steps": 0,
+        "moment_steps": 0,
+        "term_products": 0,
+        "total_steps": 0
+      }
+    },
+    {
+      "N": 8589934593,
+      "all_calls_replayed": true,
+      "complete_boundaries_checked": 0,
+      "divisor": null,
+      "method": null,
+      "order": "ascending",
+      "partner": null,
+      "reason": "input_bits",
+      "source": "disjoint",
+      "status": "resource_limit",
+      "work": {
+        "class_calls": 0,
+        "contraction_steps": 0,
+        "moment_steps": 0,
+        "term_products": 0,
+        "total_steps": 0
+      }
+    }
+  ],
+  "prior_full_audit_binding": {
+    "bytes": 177225,
+    "path": "code/results/protected-carry-compiler-audit.json",
+    "sha256": "58d8a0dcf8790825f88bc4bfad41bec350b92cf4b1403638ddb139091807c82d"
+  },
+  "schema": "protected-public-controls-audit-v1",
+  "scope": "Four auditor-requested branch controls, additional to the fixed 40-trial producer experiment; six acquired class boundaries/readouts are independently replayed once.",
+  "source_bindings": {
+    "affine_boundary_moments.py": {
+      "bytes": 7281,
+      "path": "code/affine_boundary_moments.py",
+      "sha256": "06eba7470c71a8573a07508b161c8e13d5d4d0f28991bf14767f76cf1fc09d32"
+    },
+    "carry_state_source.py": {
+      "bytes": 7477,
+      "path": "code/carry_state_source.py",
+      "sha256": "33650313fc28762ef49048523b95bc10b682cbf7a3bcd16536e4ad65a177fd68"
+    },
+    "check_protected_carry_compiler.py": {
+      "bytes": 33772,
+      "path": "code/check_protected_carry_compiler.py",
+      "sha256": "22afce1a5dedb26e8c6c40ae267b11501880a1f21959764c457772eb13f4bea7"
+    },
+    "protected_carry_compiler.py": {
+      "bytes": 10358,
+      "path": "code/protected_carry_compiler.py",
+      "sha256": "7d3c7fa09323ef35a3830840bc309ee4f0db8fc3dbd358087c7e2edabcc20236"
+    },
+    "public_protected_carry_factor.py": {
+      "bytes": 4222,
+      "path": "code/public_protected_carry_factor.py",
+      "sha256": "abfab720dc410a46da03a8d74174873da300c51ecbaa3ca0ef07f8468ea9c9c6"
+    }
+  }
+}

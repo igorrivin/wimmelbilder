@@ -4200,8 +4200,14 @@ costs conservatively $O(Tn^2)$ bit work, up to index factors. Gaussian
 acquisition costs $O(Tn^3)$ when each supplied system has $O(n)$ rows;
 otherwise its total input row count must also be charged.
 This replaces repeated pinned contractions by one boundary acquisition
-and two moment passes. The scalar refresh is implemented; this combined
-protected-boundary interface is the next implementation step.
+and two moment passes. The combined protected-boundary compiler and
+direct point/line/plane reader are now implemented. Highest-pivot
+substitution retains the factor chart; only private coordinates are
+summed, and every remaining boundary product is acquired before readout.
+[BoundaryObservable](../formalization/Wimmelbilder/BoundaryObservable.lean)
+checks that preservation of all observables under an injective supplied
+chart is equivalent to pointwise pullback and zero support outside its
+image. The Python implementation is checked separately.
 
 There is a separate sufficient certificate for an earlier deletion.
 On a term's $d$-dimensional affine chart, let $G$ denote the product of
@@ -4300,3 +4306,130 @@ mean cost $\mu_N$ and verified-factor probability $s_N>0$ gives expected
 work $\mu_N/s_N$. Length-class selection, failed acquisition and
 verification are included. This route need not complete every empty
 class or guarantee progress from every internal state.
+
+## 70. Public certificates for moment-preserving deletion
+
+The general cancellation fact is now kernel-checked in
+[BooleanDegreeCancellation](../formalization/Wimmelbilder/BooleanDegreeCancellation.lean):
+a Boolean monomial whose support omits a coordinate has zero sum over
+the full cube. The same holds for a finite weighted sum when each
+monomial has proper support, even when their omitted coordinates differ.
+Relating a supplied algebraic representation to those supports remains
+a separate step.
+
+There is a polynomial certificate for the degree bound in Section 68.
+Let the current factors be XOR lists of affine indicators, on the
+entire live coordinate space of dimension $v$. Choose a consistent
+term $A$ from factor $i$, of dimension $d=v-\mathrm{rank}(A)$.
+For each term $B$ of every other factor, test consistency of $A\cap B$.
+When it is nonempty, put
+$$
+                 r_{A,B}=\mathrm{rank}(A\cup B)-\mathrm{rank}(A).
+$$
+On an affine chart of $A$, the indicator of $B$ is a product of
+$r_{A,B}$ affine Boolean functions. If all terms of any other factor
+miss $A$, the entire contribution is zero. Otherwise,
+$$
+ D_A=\sum_{j\ne i}\max_{B\text{ in factor }j,\ A\cap B\ne\varnothing}
+                      r_{A,B}
+$$
+bounds the degree of the complete remaining product restricted to $A$.
+No cancellation calculation or independence of the factors is assumed.
+The inequality $d>D_A+2$ therefore certifies deletion of this contribution
+for all required moments.
+
+An additional bound is the rank $s_A$ of the span of all restricted
+row normals. The remaining product is a function of $s_A$ linear forms
+and hence has Boolean degree at most $s_A$. Replace $D_A$ by
+$\min(D_A,s_A)$ when this helps. This rank can be acquired without
+expanding a chart: after discarding terms inconsistent with $A$, let
+$R$ span their augmented rows, the rows of $A$, and the constant row $1$.
+Then
+$$
+                         s_A=\dim R-\mathrm{rank}(A)-1.
+$$
+The quotient by the equations of $A$ restricts to its chart; quotienting
+by the constant row removes offsets. Consistency of $A$ makes that
+constant row independent of its equations.
+Gaussian restriction, consistency and
+rank computations cost conservatively
+$\widetilde O((T+1)(V+1)^3)$ per candidate for $T$ supplied live terms;
+testing every candidate naively costs
+$\widetilde O((T+1)^2(V+1)^3)$ per scan. Repeated scans, cached ranks and
+their invalidation are additionally charged.
+
+After a deletion the invariant is restricted to
+$H\in\{1,a_h,a_h a_k\}$. Exact joins, private sums and affine refresh
+preserve it, and it suffices for the adaptive choice of the readout
+anchor: every possible second-moment row remains correct. The modified
+function need not be the exact factor indicator. Deletions can be
+certified and installed sequentially against the current expression.
+This rule is a further construction; the current protected compiler
+retains the stronger all-observable invariant.
+
+If final boundary materialization becomes expensive, one may instead
+traverse its product of lists by depth-first affine intersections.
+At a leaf all factors are consumed and the small-support moment formula
+applies. An internal node may be pruned using the certificate against
+all unconsumed factors. Two traversals provide the first moments and
+the selected second row, retaining XOR multiplicities of distinct
+paths. With $J$ intersection attempts and $Q$ term restrictions inspected
+for certificates, work is conservatively
+$\widetilde O((J+Q+1)(V+1)^3)$ plus transport and readout.
+The stack uses $O(I(V+1)^2)$ bits in addition to supplied lists and
+moment accumulators. This reduces materialization storage but leaves
+the possible exponential growth of $J,Q$ as an explicit obligation.
+
+## 71. Exact compression beyond parallel affine cosets
+
+There is a further exact operation before any moment-only deletion.
+For a consistent affine support $A$, let $E_A$ be the vector space of
+affine forms vanishing on it, represented by augmented rows including
+the constant column. For two supports $A,B$, their affine hull $H$
+has equation space
+$$
+                             E_H=E_A\cap E_B.
+$$
+Gaussian elimination acquires this intersection. Suppose
+$\dim E_A-\dim E_H\le1$ and $\dim E_B-\dim E_H\le1$.
+Choose extra affine forms $u,v$ such that
+$A=H\cap[u=0]$ and $B=H\cap[v=0]$, using the zero form when no
+extra equation is needed. Then
+$$
+              [A]+[B]=[H]\bigl([u=0]+[v=0]\bigr)
+                       =[H][u+v=1]\quad\hbox{in }\mathbb F_2.
+$$
+[AffineXorCompression](../formalization/Wimmelbilder/AffineXorCompression.lean)
+checks this Boolean identity with arbitrary common weights and supplied
+pullbacks. Acquisition of the common equation space and the codimension
+certificate is an ordinary Gaussian argument.
+
+This one test includes disjoint parallel cosets, deletion of a
+codimension-one subspace from its affine parent, and the symmetric
+difference of two equal-dimensional spaces meeting in codimension one.
+Identical supports cancel. The normalized result is one affine term or
+zero, so a successful operation strictly reduces the term count and
+preserves the full function. It does not need the weaker moment
+invariant of Section 70.
+
+One deterministic streaming pass tests each incoming term against the
+retained terms, reinserting a merged parent until no pair qualifies.
+For $T_0\ge1$ input terms there are at most $T_0-1$ nonzero pair reductions,
+at most $O(T_0^2)$ candidate tests and a conservative
+$\widetilde O(T_0^2(V+1)^3)$ bit bound. This is more candidate work than
+the current parallel-direction lookup; all tests and parents are
+charged. It is a proposed stronger normalization rule, with no claim
+that exhausted pair compression finds a minimum affine representation.
+Using it inside a contraction requires charging this additional work,
+rather than reusing a previous bound for a different normalization rule.
+
+Under the distinct-semiprime promise, a nonempty unequal-length
+first-factor class is a point, and a balanced class is the affine line
+$$
+                    \{p+t(p+q):t\in\mathbb F_2\}.
+$$
+An injective affine factor chart preserves this point/line description.
+Thus one affine term suffices for the final exact boundary in principle.
+This endpoint bound does not supply its public equations or bound the
+intermediate products needed to acquire them. The new compression rule
+is one concrete way to seek those equations during contraction.

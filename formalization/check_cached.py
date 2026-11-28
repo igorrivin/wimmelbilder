@@ -95,6 +95,9 @@ MODULES = (
     'GlobalAffineRefresh',
     'AffineMomentCancellation',
     'AffineSmallMoments',
+    'BoundaryObservable',
+    'BooleanDegreeCancellation',
+    'AffineXorCompression',
 )
 
 

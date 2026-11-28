@@ -860,6 +860,20 @@ previous source, policies and caps, with all new work charged.
     python3 code/check_global_affine_refresh.py --output code/results/global-affine-refresh-audit.local.json
 
 The checker covers literal restriction identities, tracked observables,
-integrated parity counts and the saved adaptive replay. The protected
-boundary and two-pass moment interface is the next construction; the
-recorded driver still acquires each requested pinned parity separately.
+integrated parity counts and the saved adaptive replay. That scalar
+driver acquires each requested pinned parity separately.
+
+The [protected compiler](protected_carry_compiler.py) instead acquires one
+factor-boundary message per public length class. The
+[direct moment reader](affine_boundary_moments.py) uses its canonical
+supports and tracked original bits in two passes. All final joins are
+charged; a balanced zero scalar is never substituted for the message.
+
+    python3 code/run_protected_carry_factor.py --declaration code/results/protected-carry-factor-declaration.json --output code/results/protected-carry-factor-runs.local.json
+    python3 code/check_protected_carry_compiler.py --output code/results/protected-carry-compiler-audit.local.json
+    python3 code/check_protected_public_controls.py --output code/results/protected-public-controls-audit.local.json
+
+The [recorded comparison](../notes/protected-carry-factor-runs.md) discloses
+that one class now shares the work allowance formerly applied to each
+pinned query. Full boundary and moment checks are separate from the
+conditional arithmetic growth theorem still sought.

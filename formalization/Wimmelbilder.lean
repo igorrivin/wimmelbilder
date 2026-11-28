@@ -82,3 +82,6 @@ import Wimmelbilder.CarryRowAffineSplit
 import Wimmelbilder.GlobalAffineRefresh
 import Wimmelbilder.AffineMomentCancellation
 import Wimmelbilder.AffineSmallMoments
+import Wimmelbilder.BoundaryObservable
+import Wimmelbilder.BooleanDegreeCancellation
+import Wimmelbilder.AffineXorCompression

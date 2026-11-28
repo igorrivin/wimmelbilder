@@ -113,14 +113,29 @@ no term branching. The [matched refresh trials](refreshed-carry-factor-runs.md)
 record all new readouts and caps, rather than treating fewer joins as a
 factorization result by itself.
 
-The next implementation acquires **one protected factor-boundary message**.
-Maintain affine forms for original factor bits, eliminate only private
-states, and charge every final join needed to obtain one XOR list. Terms
-of affine dimension greater than two then contribute zero to all required
-moments. Two passes over at most four points per remaining term recover
-the factor, with no new pinned contraction. Tuple substitution and the
-three-free-bit moment cancellation are now Lean-checked; the integrated
-boundary compiler remains to be built and independently checked.
+The **protected factor-boundary compiler and direct moment reader are now
+implemented**. Original factor bits retain affine reconstructions; only
+private states are summed. Every remaining boundary product is charged
+before the shared reader runs. Exact boundary truth, including zero
+outside the chart image, is independently checked rather than inferred
+from scalar agreement. The [protected trials](protected-carry-factor-runs.md)
+record complete acquisition and readout costs.
+
+The [next exact compression](protected-boundary-path.md) tests two affine
+supports in their common affine hull. If both relative codimensions are
+at most one, their XOR becomes a single complementary-sum constraint.
+This includes intersecting spaces and nested half-spaces as well as
+parallel cosets. Gaussian tests are polynomial, but all unsuccessful
+tests must be charged and pair exhaustion need not minimize a list.
+
+A separate degree certificate in the same analysis works before private
+joins. On a supplied affine term of dimension d, Gaussian intersections
+bound the degree D of the entire remaining product. If d>D+2, that
+contribution vanishes in every required factor moment. This would retain
+the moment invariant rather than the full boundary indicator. All
+certificate inspections must be charged. A depth-first final-product
+reader is a separate storage alternative if final joins become the
+bottleneck; it does not bound the number of intersection attempts.
 
 The [global growth analysis](global-affine-refresh-path.md) gives a more
 specific proof route. The potential “live coordinates + active factors”
@@ -141,8 +156,9 @@ factor trial's mean cost divided by its verified-factor probability.
 flowchart TD
     P["Public arithmetic constraints; charge acquisition"] --> T["Acquired cubic carry-state source"]
     T --> M["Implemented global affine refresh"]
-    M --> B["Next: protected boundary and shared moments"]
-    B --> S["Bound join-and-cleanup volume or expected trial cost"]
+    M --> B["Implemented protected boundary and shared moments"]
+    B --> C["Next: certified compression before private joins"]
+    C --> S["Bound total acquired work or expected trial cost"]
     P --> E["Parallel branch: eligible-cubic inference"]
     E --> R["Test projected rank and boundary flatness"]
     R -->|"usable candidate representation"| D["Verify candidate divisors"]

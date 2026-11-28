@@ -370,7 +370,19 @@ first and selected second-moment formulas on supplied line and plane
 charts. In particular, a plane's second moments depend only on its two
 directions. Gaussian chart acquisition and the full shared readout
 implementation remain separate.
-The library now has 84 theorem-bearing modules
+[BoundaryObservable](Wimmelbilder/BoundaryObservable.lean) checks that an
+all-observable invariant under a supplied injective chart is equivalent
+to pointwise pullback and zero weight outside the chart image.
+[BooleanDegreeCancellation](Wimmelbilder/BooleanDegreeCancellation.lean)
+checks unused-coordinate cancellation for arbitrary finite Boolean
+coordinate sets and finite weighted sums of proper-support monomials.
+Acquiring degree bounds from affine intersections remains an ordinary
+Gaussian argument.
+[AffineXorCompression](Wimmelbilder/AffineXorCompression.lean) checks the
+XOR of two zero tests as one complementary-sum test, including a common
+weight and supplied pullbacks. Acquiring a common affine hull and its
+codimension certificate is not formalized by that module.
+The library now has 87 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -390,7 +402,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 84 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 87 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.
