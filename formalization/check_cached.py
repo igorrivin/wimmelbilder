@@ -156,6 +156,8 @@ MODULES = (
     'TwoSheetCarryComposition',
     'DegreeFourJetExponent',
     'InverseCarryPairs',
+    'SingleCarryBoxGeometry',
+    'UnimodularConeLattice',
 )
 
 

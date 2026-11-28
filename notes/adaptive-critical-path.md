@@ -13,9 +13,25 @@ constructed or sampled publicly, with their costs included.
 The current half-turn completion has two sharper next steps. A single
 fixed-scale carry now has a polynomial acquisition route through a
 three-dimensional lattice generating function, with exact binary-field
-specialization. Implementing that compiler gives a new charged local
+specialization. The padded integer bands, explicit corner geometry and
+complete normal description are now Lean-checked. The
+[signed cone construction](single-carry-cone-acquisition.md) gives a
+determinant-decreasing acquisition and exact leaf numerator rule, with
+polynomial total encoding. Supplied-term specialization is implemented;
+integrating actual lattice acquisition gives the next charged local
 operation. Repeated carry images still require a shared representation
 whose total acquisition and coefficient work are controlled.
+
+For a fixed coefficient tuple $(\alpha,p,c,K)$, the new construction
+preserves an entire interval-prefix family with one shared catalogue.
+Changing endpoints or $\beta$ changes only the eight vertices and the
+leaf numerator ceilings; the signed ray bases are reused. At a fixed
+field point their denominator jets are also reused. Implement this
+family interface after the single acquisition, so the expected ledger
+pays catalogue construction on first discovery and numerator updates
+on each request. The number of distinct acquired tuples and coupled
+dimensions remain the averaging question; all prefixes need not be
+enumerated in advance.
 
 [Whole two-sheet scale words](two-sheet-carry-composition.md) now have
 an exact acquired normalization: retain the lift modulo $2K$ and

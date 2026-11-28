@@ -811,7 +811,23 @@ zero products, and translation transport gives the correctly oriented
 mask. Arithmetic gate identification and whole-readout cost remain
 separate; see [the scope note](../notes/inverse-carry-pairs-formalization.md).
 
-The library now has 145 theorem-bearing modules
+[SingleCarryBoxGeometry](Wimmelbilder/SingleCarryBoxGeometry.lean)
+checks lattice-equivalent half-expanded integer bands, their actual carry
+index linkage, an exact rational affine-box inverse, distinct exposed
+corners and a complete supporting-normal characterization with explicit
+covector reconstruction. Normal and primal determinant formulas are
+separate from primitive lattice and cone-decomposition interpretations;
+see [the scope note](../notes/single-carry-box-geometry-formalization.md).
+
+[UnimodularConeLattice](Wimmelbilder/UnimodularConeLattice.lean) derives
+the actual rational-apex cone lattice set from compatible rational and
+integer linear equivalences. Coordinatewise ceilings give its integer
+numerator and unique natural offsets; changing the apex gives an exact
+integer translation. Matrix-certificate acquisition and the rational
+generating-function valuation remain separate; see
+[the scope note](../notes/unimodular-cone-lattice-formalization.md).
+
+The library now has 147 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
