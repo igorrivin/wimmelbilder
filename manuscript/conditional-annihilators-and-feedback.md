@@ -15034,3 +15034,217 @@ proved. Neither the finite cofactor identities nor the classical
 batch computation establishes a polynomial $T(n)$, and that
 unproved statement cannot remain an assumption in the final
 unconditional factoring theorem.
+
+
+## 216. A normalized polynomial selects the quotient digit
+
+The cofactor construction can be normalized before evaluation. Let
+$\ell=dm<p$, with $d,m\ge1$, and put
+
+$$
+ F(X)=\prod_{i<\ell}(X+i),\qquad
+ C_i(X)=\prod_{\substack{j<\ell\\j\ne i}}(X+j),\qquad
+ \lambda_i=\frac{(-1)^i}{i!(\ell-1-i)!}.
+$$
+
+All denominators are units modulo $N$. At $X=-i$, the surviving
+cofactor is $(-1)^i i!(\ell-1-i)!$. The polynomials
+$\lambda_iC_i$ are therefore the Lagrange basis on the distinct
+nodes $0,-1,\ldots,-(\ell-1)$ in each prime field. Their sum is
+the constant polynomial one. Consequently the actual polynomial
+
+$$
+ H_{\ell,d}(X)=-\sum_{i<\ell}\lfloor i/d\rfloor\lambda_iC_i(X)
+$$
+
+satisfies
+
+$$
+ H_{\ell,d}(-i)=-\lfloor i/d\rfloor\qquad(0\le i<\ell).
+$$
+
+These identities hold modulo $N$ by their validity in both prime
+components. If the vanishing factor has index $i_*=s_*+dj_*$,
+then $H_{\ell,d}(a)=-j_*$ in the dividing component. Thus
+$(1,H_{\ell,d}(a))$ is a normalized selector pair. Its first
+coordinate is already acquired; only its second remains to be computed.
+The construction uses every actual interpolation node. The displayed
+formula does not make their acquisition free.
+
+NormalizedProgressionSelector.lean checks the actual cofactor partition
+of unity over a field, the quotient-digit evaluation and its child-product
+consequences. It also checks the binary sign of this same polynomial.
+Grid injectivity is an explicit premise. The factorial specialization,
+Newton formula below, matrix recurrence, CRT algorithm and complexity
+arguments remain ordinary proofs.
+
+There is a useful description in the Newton basis. Write
+$f(i)=\lfloor i/d\rfloor$ and $c_k=\Delta^k f(0)$, where
+$\Delta f(i)=f(i+1)-f(i)$. The ordinary generating functions give
+
+$$
+ \sum_{k\ge0}c_kz^k=\frac{z^d}{(1+z)^d-z^d},\qquad
+ H_{\ell,d}(X)=-\sum_{k<\ell}c_k\binom{-X}{k}.
+$$
+
+For the first identity, the generating function $F_f(t)$ of $f$ is
+$t^d/((1-t)(1-t^d))$, and the binomial transform gives
+$(1+z)^{-1}F_f(z/(1+z))$. The second polynomial agrees with the prescribed values
+at every node and has degree below $\ell$, so interpolation proves
+the equality. The denominators $k!$ are units on the stated promise.
+
+In particular, $d=2$ gives $c_0=c_1=0$ and
+$c_k=(-2)^{k-2}$ for $k\ge2$. For even $\ell\ge2$, set
+
+$$
+ S_\ell(a)=\sum_{k<\ell}(-2)^k\binom{-a}{k}.
+ \qquad
+ H_{\ell,2}(a)=\frac{1+2a-S_\ell(a)}4.
+$$
+
+At a vanishing index $i_*<\ell$ in a prime component,
+$\binom{-a}{k}=\binom{i_*}{k}$ for $k<\ell<p$; the terms with
+$k>i_*$ vanish. The finite binomial theorem now gives the exact readout
+
+$$
+                     S_\ell(a)=(-1)^{i_*}
+                     \quad\text{in that component}.
+$$
+
+This scalar records one binary digit. Its coefficients have a
+first-order recurrence, but evaluating the truncated sum at the
+public residue $a$ still needs an acquisition algorithm. In particular,
+replacing the truncation by the full binomial theorem is unjustified.
+For a nonnegative representative $A$ of $-a$, write
+$A=i_*+\rho t$ at the dividing odd prime $\rho$. The full sum is
+$(-1)^A=(-1)^{i_*}(-1)^t$. The unknown quotient parity is precisely
+what that replacement would discard.
+
+The recurrence can nevertheless be initialized entirely from public
+data. Put $s_j=\sum_{k\le j}(-2)^k\binom{-a}{k}$.
+The successive summands obey
+$(k+1)t_{k+1}=2(a+k)t_k$, which gives
+
+$$
+ (j+1)s_{j+1}=(3j+2a+1)s_j-2(j+a)s_{j-1}.
+$$
+
+After scaling $y_j=j!s_j$, this becomes a division-free recurrence,
+
+$$
+ y_{j+1}=(3j+2a+1)y_j-2j(j+a)y_{j-1},
+ \qquad y_{-1}=0,\quad y_0=1.
+$$
+
+The formula at $j=0$ gives $y_1=1+2a$ directly. Track $j!$ as
+a third coordinate and multiply by
+
+$$
+ M_a(j)=\begin{pmatrix}
+ 3j+2a+1&-2j(j+a)&0\\
+ 1&0&0\\
+ 0&0&j+1
+ \end{pmatrix}.
+$$
+
+Starting at $(1,0,1)$, the ordered product for
+$j=0,\ldots,\ell-2$ returns
+$(y_{\ell-1},y_{\ell-2},(\ell-1)!)$.
+The last coordinate is a unit on the promise, and its inverse gives
+$S_\ell(a)$. Direct evaluation costs $O(\ell)$ ring operations.
+For a block of length $b$, the matrix polynomial
+$M_a(X+b-1)\cdots M_a(X)$ has degree at most $2b$.
+Product trees, monic multipoint evaluation at the block starts,
+ordered multiplication of those acquired matrices and a direct
+short tail give $\widetilde O(b+\ell/b)$ ring operations.
+Taking $b$ near $\sqrt\ell$ gives the classical square-root
+baseline, including acquisition. The selected ratio, or its
+factor-producing readout, is now a fully initialized matrix-product
+target. A faster acquisition theorem is still required.
+
+
+## 217. Binary selection leaves one continuing child
+
+The binary case simplifies the complete descent. Retain the same public
+pool of initial states $(2^{-1},b)$. At a state $(a,L)$ with $L\ge2$,
+write $L=2m+t$, $t\in\{0,1\}$, and $\ell=2m$. If $t=1$,
+test $a+\ell$ by gcd before any selector request. On a separating
+state, a zero in that tail would return a proper factor immediately.
+If no factor is found, the unique vanishing index lies in the rectangle.
+
+Request $S_\ell(a)$, or a verified factor. A weaker output is sufficient:
+any residue $\delta$ satisfying
+$\delta=(-1)^{i_*}$ in the dividing prime component. This is a
+correctness condition to be proved for a concrete public construction;
+neither $i_*$ nor that prime is given to it. Exact evaluation of the
+preceding finite sum satisfies the condition.
+
+Test $\gcd(\delta-1,N)$ and $\gcd(\delta+1,N)$. One test has
+the dividing prime as a divisor. If neither gcd is proper, that test
+must give $N$, so $\delta$ is globally $1$ or $-1$ modulo $N$.
+Set $b=0$ or $1$, respectively, and continue only with
+
+$$
+                         \left((a+b)2^{-1},m\right).
+$$
+
+The bit $b$ equals the parity of $i_*$, so the child contains the
+vanishing factor at index $\lfloor i_*/2\rfloor$. In the other
+prime component every child factor is a unit: its double is
+$a+b+2j$, an actual parent factor with index below $2m$.
+Thus the only continuing child is separating. At $L=1$, a single
+gcd test finishes. Off the promise, a returned residue that gives
+neither a factor nor a global sign simply ends that root's chain.
+All accepted divisors are verified.
+
+There are at most $h=n+1$ states per root and $K=O(n)$ public roots.
+This counts all generated states, without branching into possible
+parities. The reached offsets also form a narrower public family.
+From a root cutoff $B$, after $t$ continuations they have the form
+
+$$
+ D_t=2^{t+1},\qquad a_t=c_tD_t^{-1},\qquad
+ 1\le c_t<D_t,\quad c_t\text{ odd},\qquad
+ L_t=\lfloor B/D_t\rfloor.
+$$
+
+The update is $c_{t+1}=c_t+bD_t$. On the guaranteed root, the
+integer factors $c_t+D_tj$ are below $B<\min(2p,q)$; their unique
+multiple of either prime is $p$. Hence $c_t=p\bmod D_t$ along
+every surviving good chain. If the zero is in a tail, its gcd test
+has already ended the chain. Acquisition need only be proved for
+this reached dyadic family, rather than for arbitrary offsets.
+
+The arithmetic question is whether a public selector job
+can return a correct sign residue or a factor almost surely, with
+conditional mean charged bit work $T(n)$ on every reached separating
+rectangle. Let $P(n)$ bound the per-state arithmetic, output parsing
+and verification outside that job. Initialization, randomness and
+internal retries belong to $T(n)$.
+
+For the guaranteed good root, every continuing state remains on this
+promise. Conditional expectation therefore bounds the mean work of
+its entire uncapped chain by $G(n)=h(T(n)+P(n))$, including early
+termination. Cap each entire root chain at $\lceil2G(n)\rceil$
+charged bit steps. A timeout or malformed output ends only that root.
+Markov's inequality gives probability at least one half that the good
+chain finishes within its cap. A complete pass through all roots costs
+$O(KG(n))$, including every off-promise computation. Fresh complete
+passes have expected count at most two and terminate almost surely.
+More generally, a direct mean bound $G(n)$ for the whole correct good
+chain suffices, charging shared acquisition once; a separate bound for
+each call is unnecessary. The displayed per-call bound gives
+$G(n)=h(T(n)+P(n))$ and therefore
+
+$$
+ \mathbb E[\text{total bit work}]
+       =O\!\left(n^2\bigl(T(n)+P(n)\bigr)\right).
+$$
+
+No independence between calls within a chain is needed. A deterministic
+polynomial promise-time bound instead supplies deterministic whole-chain
+caps. The good chain finishes within its bound, while the other chains
+remain capped, giving deterministic polynomial factoring. In either
+case, the missing theorem is the actual
+selector acquisition bound. The normalized interpolation formula and
+the shorter chain prove the reduction, not a polynomial $T(n)$.

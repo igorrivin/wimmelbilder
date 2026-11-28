@@ -1293,7 +1293,15 @@ the other prime component's transfer. The CRT descent, complete tree and
 acquisition bounds remain ordinary; see
 [the scope](../notes/progression-cofactor-children-formalization.md).
 
-The library now has 213 theorem-bearing modules
+[NormalizedProgressionSelector](Wimmelbilder/NormalizedProgressionSelector.lean)
+constructs actual Lagrange cofactors over a field and checks their
+partition of unity, quotient-digit values, zero-child products and
+binary sign. The finite grid is explicitly injective; no selector value
+is assumed. The factorial specialization, Newton/binomial identity,
+matrix recurrence, CRT readout and acquisition costs remain ordinary;
+see [the scope](../notes/normalized-progression-selector-formalization.md).
+
+The library now has 214 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

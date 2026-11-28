@@ -224,6 +224,7 @@ MODULES = (
     'HalfExponentBinomialReadout',
     'ProgressionPrefixBlocks',
     'ProgressionCofactorChildren',
+    'NormalizedProgressionSelector',
 )
 
 

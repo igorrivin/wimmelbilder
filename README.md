@@ -6,15 +6,18 @@ The aim is an unconditional classical algorithm that recovers the factors of eve
 
 ## The construction
 
-The active factor-only route now uses two block cofactor moments.
-On a separating rectangle they select its unique vanishing branch in
-one prime component. A gcd either returns a factor, or their ratio gives
-two shorter progression queries; the original tail is retained as a third.
-The full tree has polynomially many nodes in $n$, and the finite selection
-and child-transfer identities are Lean-checked. Polynomial mean acquisition
-of the two moments remains to be proved. Capped complete passes allow that
-bound to hold only on separating rectangle calls, with every other call
-still charged and every returned divisor verified.
+The active factor-only route now has one continuing child at each step.
+A normalized interpolation polynomial identifies the parity of the
+unique vanishing factor in a separating progression; its normalization
+and node readout are Lean-checked. Its scalar readout
+either gives a factor by gcd or selects the corresponding half of that
+progression. Each public root needs only $O(n)$ states. A selector with
+proved conditional mean cost $T(n)$ would give expected factoring work
+$O(n^2(T(n)+\mathrm{poly}(n)))$, with all other roots and failures
+charged by capping whole chains. The scalar has an explicitly initialized
+matrix recurrence; proving polynomial acquisition remains the next
+arithmetic task. The earlier cofactor descent and its checked finite
+selection and child-transfer identities remain an alternative.
 
 A binomial boundary formulation now reduces factoring to a public list
 of $O(n)$ scalar coefficient queries modulo $N$. Pascal cancellation

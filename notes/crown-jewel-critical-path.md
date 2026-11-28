@@ -1,154 +1,194 @@
 # Critical path to unconditional classical semiprime factoring
 
-The goal is one public classical algorithm that, for **every fixed semiprime**
-$N$, returns a verified proper divisor almost surely with expected bit work
-at most $C\,\mathrm{bitlength}(N)^k$, for constants $C,k$ independent of $N$.
-Only internal randomness is averaged. **This theorem has not been proved.**
-The active route now has a proved finite descent and a specific unresolved
-arithmetic acquisition step. That step must be proved, not left as a
-standing assumption in the final theorem.
+The endpoint is one public classical algorithm that, for **every fixed
+semiprime** $N$, returns a verified proper divisor almost surely with
+expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Only internal
+randomness is averaged. A deterministic polynomial bound also suffices.
+**This theorem has not been proved.** The active route now has a public
+root pool, an exact binary selector, and a descent with one continuing
+child. The remaining arithmetic task is to acquire a useful selector
+with a proved polynomial mean. That statement must be proved, not left
+as a standing assumption.
 
-## 1. Public roots with one guaranteed separating product
+## 1. Public initialization
 
 Parity and exact-square tests settle even semiprimes and prime squares.
-Otherwise write $N=pq$ with distinct odd primes $p<q$, put
-$n=\mathrm{bitlength}(N)$ and $S=\lfloor\sqrt N\rfloor$, and use the public
-pool $B_j=\min(2^j,2\lceil S/2\rceil)$ for $j\ge1$, stopping at its
-clipped endpoint. There are $O(n)$ roots. The endpoint is below $q$, and
-one even member satisfies $p\le B_j<\min(2p,q)$.
-
-Set $b_j=B_j/2$ and $Q_L(a)=\prod_{i=0}^{L-1}(a+i)$ in
-$R=\mathbb Z/N\mathbb Z$. Start the descent at every $(a,L)=(2^{-1},b_j)$.
-For the guaranteed member, $b_j<p$ and
+Otherwise write $N=pq$ with distinct odd primes $p<q$, let
+$n=\mathrm{bitlength}(N)$ and $S=\lfloor\sqrt N\rfloor$, and use
 
 $$
-\gcd(Q_{b_j}(2^{-1}),N)
-=\gcd\left(\prod_{i<b_j}(2i+1),N\right)=p.
+ B_j=\min(2^j,2\lceil S/2\rceil),\qquad j\ge1,
 $$
 
-The odd product contains exactly one multiple of $p$ and none of $q$.
-The [even-pool derivation](binomial-signed-query-halving.md) and
-[checked half-exponent readout](half-exponent-binomial-readout-formalization.md)
-connect this directly to the binomial boundary route. No residual binomial
-correction is needed after a verified factor. The primes and the successful
-root index are used only in the proof, never supplied to the algorithm.
-
-## 2. A proved descent with three shorter children
-
-Call $(a,L)$ **separating** when $L<p$ and $Q_L(a)$ has a proper gcd with
-$N$. Exactly one factor then vanishes modulo one prime, and none modulo
-the other. At $L<16$, test the individual factors by gcd.
-
-For $L\ge16$, choose the largest power of two $d\le\sqrt L$ and write
-$L=dm+t$, $0\le t<d$. Since $N$ is odd, $d$ is a unit. Define
+stopping at the clipped endpoint. This gives $K=O(n)$ public roots
+$(a,L)=(2^{-1},B_j/2)$. One member satisfies
+$p\le B_j<\min(2p,q)$, so its length is below $p$ and
 
 $$
-\alpha_s=(a+s)d^{-1},\qquad v_s=Q_m(\alpha_s),\qquad
-u=\sum_{s<d}\prod_{h\ne s}v_h,\qquad
-w=\sum_{s<d}\alpha_s\prod_{h\ne s}v_h.
+ \gcd\left(Q_L(a),N\right)=p,
+ \qquad Q_L(a)=\prod_{i<L}(a+i).
 $$
 
-These are requested residues, not already acquired values. **Queue the
-actual tail $(a+dm,t)$ before starting their acquisition.** If $\gcd(u,N)$
-is proper, stop. If $u$ is a unit, put $z=wu^{-1}$ and add the children
+Call such a proper-gcd state of length below $p$ **separating**.
+It has exactly one vanishing factor in one prime component and none
+in the other. This is a proof property, never a supplied test or a
+hidden parameter of the algorithm.
+
+## 2. The exact scalar to acquire
+
+At $L\ge2$, write $L=2m+t$ with $t\in\{0,1\}$ and $\ell=2m$.
+Test the single tail factor first when $t=1$. On a separating state,
+if that does not produce a factor, the unique zero has index
+$i_*<\ell$. The actual public finite sum is
 
 $$
-(a-dz,d),\qquad (z,m).
+ S_\ell(a)=\sum_{k<\ell}(-2)^k\binom{-a}{k}.
 $$
 
-If $u=0$ or no usable pair returns, skip only those two children.
-The tail and all other queued states remain.
-
-The [cofactor proof](progression-cofactor-descent.md) gives the exact
-transfer. If the unique zero is in the tail, the tail is separating. If it
-is in the rectangle, just one $v_{s_*}$ vanishes in the dividing prime
-field, so $u\ne0$ there and $w=\alpha_{s_*}u$. A unit $u$ makes both new
-child products zero there. They cannot both be zero in the other field:
-that would give indices $s<d,j<m$ with $a+s+dj=0$, contradicting the
-nonzero parent product. Thus at least one child is separating.
-
-Every child has length below $2\sqrt L$. The quantity $\log_2L-2$
-halves along every nonleaf edge. Each root therefore has depth
-$O(\log\log(L+2))$ and at most
-$O((\log(L+2))^{\log_2 3})$ nodes. This counts the **whole generated tree**,
-including unhelpful siblings. For the public pool of $K=O(n)$ roots take
-$h=\lceil\log_2(n+1)\rceil+2$ and $M=K\sum_{j=0}^{h}3^j=O(n3^h)$.
-All descriptors are $O(n)$ bits, and non-acquisition work per node is
-polynomial in $n$.
-
-## 3. The precise missing arithmetic lemma
-
-Construct one public job on input $(N,a,L)$, with the split above.
-A **rectangle-hit** input is a separating state whose unique zero lies
-among its first $dm$ factors. The required theorem is:
-
-> On every fixed rectangle-hit input, the job returns the exact pair
-> $(u,w)$ or a verified proper divisor, with conditional mean total bit work
-> at most $T(n)=C_0n^{k_0}$. The same bound holds after every reached history,
-> with fresh internal randomness. Neither the hidden prime nor its zero
-> index is an input.
-
-Initialization, entry acquisition, intermediate sizes, memory access,
-randomness, retries and bounded output handling all belong to this cost.
-**No such polynomial bound or job has been proved.** Correctness and finite
-completion mean are unnecessary on other inputs: a bounded canonical pair
-there may be arbitrary. It can generate only the same two shorter children;
-all alleged factors must still pass a public proper-divisor test.
-
-The actual shared update is concrete. A leaf is $(v_s,1,\alpha_s)$, and
-processed sets merge by
+Since $\ell<p$, every factorial denominator is a unit. Modulo the
+prime containing the zero, $-a=i_*$ and hence
 
 $$
-(P,u,w)=(P_1P_2,\ u_1P_2+P_1u_2,\ w_1P_2+P_1w_2).
+                         S_\ell(a)=(-1)^{i_*}.
 $$
 
-This provides a specific algebraic target for shared contraction. It does
-not acquire the $v_s$ or subtree products $P_i$. Acquiring all of them by
-monic batching costs $\widetilde O(m+d)$ ring operations; on a successful
-rectangle an acquired full product already factors $N$. A three-coordinate
-state alone therefore gives no new bound. The next proof must acquire the
-two cofactor sums, or a factor, without silently paying for that full state.
-Ordinary progression-parameter derivatives are not this block perturbation.
-The [fixed-progression prefix compiler](odd-product-residue-batching.md#4-a-positive-shared-prefix-compiler-for-one-fixed-progression)
-is a proved sharing baseline; norm and unit-pivot routes remain alternatives,
-not additional prerequisites for this elementary descent.
+A public job may return that exact sum, a verified proper divisor,
+or any residue $\delta$ with the same componentwise sign. The last
+condition is weaker than exact evaluation, but it must follow from
+an actual construction. The job is not given $i_*$ or either prime.
 
-## 4. Why the weaker promise suffices for unconditional expected time
+This scalar comes from a normalized Lagrange polynomial, not an
+assumed selector: for $\ell=dm$,
 
-Once the missing theorem supplies $T$, cap **every** moment job at the same
-$\lceil2hT(n)\rceil$ charged bit steps. Parse only bounded canonical residue pairs or
-bounded factor candidates; malformed output, failure and timeout discard
-only the rectangle children. Preserve the tail first. No off-promise job
-may abort the pass, emit uncharged data or block the remaining queue.
+$$
+ H_{\ell,d}(X)=
+ -\sum_{i<\ell}\lfloor i/d\rfloor
+ \frac{(-1)^i}{i!(\ell-1-i)!}
+ \prod_{j\ne i}(X+j),
+ \qquad H_{\ell,d}(-i)=-\lfloor i/d\rfloor.
+$$
 
-Fix a separating root for the proof and follow a separating child after
-each successful transfer. Tail steps need no successful moment job. At most
-$h$ rectangle-hit calls are required. Conditional Markov bounds each required
-timeout by $1/(2h)$; the union bound gives success probability at least
-$1/2$ for the complete pass. No independence of job costs is required.
-Arbitrary off-promise pairs cannot invalidate this proof path.
+The corresponding constant-coordinate sum equals one. For $d=2$,
+$H_{\ell,2}(a)=(1+2a-S_\ell(a))/4$.
+See the [selector and chain proof](binary-digit-selector-descent.md).
 
-Each pass costs $O(MhT(n)+M\,\mathrm{poly}(n))$, including every failed
-call, sibling, leaf, gcd and queue operation. Fresh complete-pass restarts
-have expected at most two passes, and almost-sure termination. Every accepted
-factor is verified. This yields the stated unconditional theorem **only when
-the public construction and the polynomial promise-mean bound are proved**.
+## 3. A useful scalar gives one shorter state
 
-## 5. Proof dependencies and next acceptance test
+Test both $\gcd(\delta-1,N)$ and $\gcd(\delta+1,N)$.
+A proper gcd finishes. If the output is correct in the dividing
+component and neither test finishes, then $\delta$ is globally $1$
+or $-1$. Set $b=0$ or $1$, respectively, and continue with
 
-The [progression block core](progression-prefix-blocks-formalization.md)
-checks actual residue partition and tail identities. The
-[cofactor-child core](progression-cofactor-children-formalization.md) checks
-finite cofactor selection, scaled grid evaluation and nonzero-parent
-transfer in a domain. Short-progression uniqueness, the CRT argument,
-public pool, tree bound and capped-pass reduction are ordinary proofs.
-Neither checked identities nor a short symbolic description acquire the
-requested residues.
+$$
+                           ((a+b)2^{-1},m).
+$$
 
-The next acceptance test is a concrete public acquisition construction for
-the two sums above, with its proved rectangle-hit mean ledger. Its proof may
-return a proper factor before either sum is completed. The final dependency
-chain is **public roots → cofactor transfer → acquired pair or factor →
-proved promise-mean bound → bounded complete passes → unconditional factoring**.
-The acquisition and mean-bound edges remain open. No further general roadmap
-or conditional endpoint substitutes for closing them.
+The bit $b$ is the parity of $i_*$. The new zero has index
+$\lfloor i_*/2\rfloor$, and twice every child factor is an actual
+parent factor. The other prime component therefore remains nonzero.
+At length one a single gcd finishes. An off-promise output giving
+neither a factor nor a global sign ends only that root's chain.
+
+Every chain has at most $h=n+1$ states, with no parity branching.
+All descriptors are $O(n)$ bits. Every accepted factor is checked.
+More precisely, its offsets are $a_t=c_t/2^{t+1}$ with odd
+$1\le c_t<2^{t+1}$ and $L_t=\lfloor B/2^{t+1}\rfloor$.
+On a surviving guaranteed good chain, $c_t=p\bmod2^{t+1}$;
+the actual integer factors remain below $B<\min(2p,q)$.
+Only this reached dyadic family needs the acquisition theorem.
+This is the active descent; the [square-root cofactor tree](progression-cofactor-descent.md)
+remains a proved alternative if its two-moment acquisition is easier.
+
+## 4. The unresolved acquisition theorem has explicit initial values
+
+Put $s_j(a)=\sum_{k\le j}(-2)^k\binom{-a}{k}$ and
+$y_j=j!s_j(a)$. The public recurrence is
+
+$$
+ y_{j+1}=(3j+2a+1)y_j-2j(j+a)y_{j-1},
+ \qquad y_{-1}=0,\quad y_0=1.
+$$
+
+Track $j!$ as a third coordinate. Multiplication by
+
+$$
+ M_a(j)=
+ \begin{pmatrix}
+ 3j+2a+1&-2j(j+a)&0\\
+ 1&0&0\\
+ 0&0&j+1
+ \end{pmatrix}
+$$
+
+sends $(y_j,y_{j-1},j!)$ to $(y_{j+1},y_j,(j+1)!)$.
+The product for $j=0,\ldots,\ell-2$ has completely known input
+$(1,0,1)$ and yields the desired ratio
+$y_{\ell-1}/(\ell-1)!$. A verified proper gcd during acquisition
+may finish instead. The matrix entries have fixed degree, but its
+length is the numerical parameter $\ell$.
+
+Direct acquisition costs $O(\ell)$ ring operations. Polynomial
+block matrices and monic multipoint evaluation give a paid
+$\widetilde O(\sqrt\ell)$ ring-operation baseline. Neither is
+polynomial in $n$. The next construction must acquire the selected
+ratio or its useful sign/factor readout more cheaply. Constant
+matrix dimension, geometric Newton coefficients, and a short
+recurrence do not themselves establish that cost bound.
+
+The precise missing theorem is an almost-surely correct public job
+with conditional mean charged bit work $T(n)=C_0n^{k_0}$ on every
+reached separating rectangle. This includes initialization,
+intermediate sizes, memory access, random draws, failures, retries
+and bounded output handling. Correctness and finite completion
+mean outside that promise are unnecessary.
+
+## 5. From that theorem to the unconditional endpoint
+
+Let $P(n)$ bound per-state work outside the job. The guaranteed good
+root's chain remains separating until it returns a verified factor.
+Conditional expectation bounds its complete mean by
+$G(n)=h(T(n)+P(n))$. Cap each **whole root chain** at
+$\lceil2G(n)\rceil$ charged bit steps. Markov's inequality gives
+probability at least one half that the good chain finishes. A timeout
+never prevents the other roots from running.
+
+A complete pass costs $O(KG(n))$, including every off-promise chain.
+Fresh passes have expected count at most two. Consequently
+
+$$
+ \mathbb E[\text{total bit work}]
+ =O\!\left(n^2\bigl(T(n)+P(n)\bigr)\right).
+$$
+
+An actual shared construction can instead prove a mean $G(n)$ for
+the entire correct good chain. The same cap gives expected $O(KG(n))$,
+without requiring separate per-call bounds or charging shared work twice.
+
+No independence between calls within a chain is required. A proved
+polynomial $T$ closes this route. A deterministic promise-time bound
+instead gives deterministic whole-chain caps: the good chain finishes
+within its bound, and off-promise chains cannot delay the other roots.
+This yields deterministic polynomial factoring.
+
+## 6. Next decision and proof boundary
+
+The next acceptance test is a **public acquisition construction** for
+the initialized scalar above, with a proved polynomial mean on the
+stated promise. A different output may replace the exact sum only
+with a proof of the sign or factor guarantee. A new representation
+must charge its construction and all intermediate work. A randomized
+shortcut must bound the actual fixed-input success and work law;
+random parity guesses alone do not preserve a chain with polynomial
+success probability.
+
+The dependency chain is now:
+
+**public roots → normalized digit selector → acquired sign or factor →
+proved conditional mean → one continuing child → capped whole chains →
+unconditional factoring.**
+
+The acquisition and mean-bound edges are open. The other arrows have
+ordinary proofs. The finite progression/cofactor identities and
+[normalized interpolation core](normalized-progression-selector-formalization.md)
+are Lean-checked within their stated scopes. Neither checked algebra nor the classical
+matrix-block baseline supplies the missing polynomial acquisition.

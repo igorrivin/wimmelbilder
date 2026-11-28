@@ -211,3 +211,4 @@ import Wimmelbilder.SparseJetEvaluation
 import Wimmelbilder.HalfExponentBinomialReadout
 import Wimmelbilder.ProgressionPrefixBlocks
 import Wimmelbilder.ProgressionCofactorChildren
+import Wimmelbilder.NormalizedProgressionSelector

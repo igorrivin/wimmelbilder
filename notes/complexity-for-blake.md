@@ -1,6 +1,17 @@
 # Complexity briefing for Blake
 
-On the distinct odd-semiprime promise, the counting route now has a
+The active binary selector route now has one continuing chain per public
+root, at most $O(n)$ states per chain and $O(n)$ roots. If a public
+selector has proved conditional mean bit cost $T(n)$ on every reached
+separating rectangle, whole-chain caps give expected factoring work
+$O(n^2(T(n)+P(n)))$, where $P(n)$ is the polynomial per-state overhead.
+The actual scalar is a truncated binomial sum with a fully initialized
+fixed-size matrix recurrence. Its classical acquisition costs
+$\widetilde O(\sqrt\ell)$ ring operations at numerical length $\ell$;
+a polynomial mean in $n$ remains to be proved. The normalized selector
+and one-child reduction make the arithmetic target explicit.
+
+On the distinct odd-semiprime promise, the earlier counting route has a
 precise conditional bound: a uniform
 evaluator of proper-factor **prefix parity**, costing $T(n)$ bit
 operations per query, would recover a factor in at most
@@ -90,6 +101,8 @@ output bits. These symbols are local to that row.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
+| [Binary digit selector and one-child descent](binary-digit-selector-descent.md) | $O(n)$ states per root, $K=O(n)$ roots; expected $O(n^2(T(n)+P(n)))$ by whole-chain caps, or $O(KG(n))$ from a direct whole-chain mean $G(n)$ | The actual cofactor normalization and quotient/sign readout are Lean-checked over a field with an injective grid. The ordinary CRT proof gives a factor or a global sign selecting an original parity subprogression. Polynomial acquisition remains unproved. The required bound may cover the actual reached dyadic family, with shared work charged once; all off-promise chains are capped and all factors verified. |
+| [Initialized selector matrix product](binary-digit-selector-descent.md) | Three coordinates, polynomial matrix entries of degree at most two; direct $O(\ell)$ or blocked $\widetilde O(\sqrt\ell)$ ring operations | Input $(1,0,1)$ is known, and the output ratio is $S_\ell(a)$. Final factorial division is by a unit on the promise. Matrix-block acquisition, evaluations and ordered products are included. Constant dimension and a first-order Newton coefficient recurrence do not prove polynomial work in $n$. |
 | [Factor-preserving cofactor descent](progression-cofactor-descent.md) | $O((\log(L+2))^{\log_2 3})$ nodes per root. With $K=O(n)$ roots, $h=O(\log n)$ and $M=K\sum_{j=0}^{h}3^j$, capped passes give expected $O(MhT(n)+M\,\mathrm{poly}(n))$ | The actual finite cofactor selector and child-product transfer are Lean-checked; CRT preservation, tree and capped-pass proofs are ordinary. The missing arithmetic theorem is conditional mean $T(n)$ for correct pair-or-factor completion on separating rectangle calls. Tails are retained before requests; all other calls are capped, charged and need no correctness promise. No polynomial $T(n)$ is established by the three-coordinate merge. |
 | [Shared progression-prefix family](odd-product-residue-batching.md#4-a-positive-shared-prefix-compiler-for-one-fixed-progression) | All $v$ declared prefixes of one fixed progression through length $L$: $\widetilde O(\sqrt L+v)$ ring operations, with conservative $\widetilde O((\sqrt L+v)n^2)$ bits for $L\le N$ | Full blocks and every unequal tail are acquired jointly. Product decomposition and zero propagation are Lean-checked; the interval-tree compiler and cost are ordinary. Monic evaluation handles nonunits and zeros. This replaces $v$ separate acquisitions, while retaining the single-query square-root scale. Later batches and different progressions require their own paid work. |
 | [Factor-producing child at an even cutoff](binomial-signed-query-halving.md) | For $p\le2b<\min(2p,q)$, $\gcd(\binom{(N-1)/2}{b},N)=p$; a guaranteed public even pool has $O(n)$ entries | The actual numerator and binomial gcd are now Lean-checked. Since $b!$ is a unit, the numerator alone suffices, avoiding a residual tensor readout. It is an odd factorial product up to a unit, so the block bound remains $\widetilde O(\sqrt b\,n+\mathrm{poly}(n))$; this does not yet lower the acquisition exponent. |

@@ -16,22 +16,24 @@ current work schedule; no new numerical run is proposed here.
 The [complete critical path](crown-jewel-critical-path.md) now fixes the
 endpoint: an unconditional classical polynomial expected-time algorithm
 for every semiprime. Every acquisition and progress statement used in
-that endpoint must be proved. The active proof search is block cofactor
-acquisition in the binomial descent; the other branches below are retained mathematical
+that endpoint must be proved. The active proof search is acquisition of
+the initialized binary digit selector; the other branches below are retained mathematical
 alternatives.
 
 ## Current tensor branch
 
 The recorded route has three concrete arithmetic branches. The active
-binomial branch now has a public cutoff pool and a factor-preserving
-cofactor descent with polynomially many queries. Its remaining target is
-the paid acquisition of two moments on separating rectangle calls. A
-capped complete pass handles the other calls, preserving the original
-tail before each request. The other two branches still need useful
+binomial branch now has a public cutoff pool and a binary descent with
+only one continuing child. Its remaining target is paid acquisition of
+the scalar sign, with a fully initialized matrix recurrence as an exact
+representation. Whole-chain caps give expected
+$O(n^2(T(n)+\mathrm{poly}(n)))$ once the promised mean $T(n)$ is
+proved. The square-root cofactor tree remains an alternative. The other two branches still need useful
 original-prefix progress:
 
 | Branch | Established structure or algorithm | Next decisive statement | What changes the route |
 |---|---|---|---|
+| [Binary selector chain](binary-digit-selector-descent.md) | A normalized quotient-digit polynomial gives the correct componentwise sign. Gcds return a factor or a literal sign selecting one original parity subprogression; $O(n)$ states per root suffice | Acquire the initialized scalar or a useful sign/factor output with polynomial conditional mean | The matrix-product input is known. A short recurrence must still be acquired at its numerical length. Whole-chain caps charge off-promise work; exact sum evaluation may be replaced only by a proved sign or factor guarantee |
 | [Block cofactor descent](progression-cofactor-descent.md) | The actual cofactor moments select the unique vanishing block; a factor exit or at most three square-root-length children preserve a separating path. The complete tree has polynomially many nodes in $n$ | Prove a public pair-or-factor job with polynomial conditional mean on separating rectangle calls | The tail is queued before acquisition. A common cap charges all other calls, even without an off-promise correctness or completion guarantee. The three-coordinate update still requires acquired subtree products; its size alone proves no acquisition bound |
 | Joined carry rows | Exact three-state tensors, or six with the range guard; an exponential identity minor at the joined horizontal cut | Acquire the joint suffix-weighted original-prefix contraction, or avoid this unrestricted retained boundary | A polynomial-state horizontal chain is ruled out for the stated block. Full-suffix preprocessing, different two-dimensional orders and actual visited-state/profile bounds remain separate possibilities |
 | Complete alignment readout | Polynomial complete menus for the patched family, now with a uniform local no-gain theorem; moment/product catalogues for broader partitions | Retain an independent selector on low cells and prove an actual useful local certificate without losing the original queries or hiding its acquisition | Outside phases alone cannot progress in the proved top-class regime. A new low-cell selector changes the coarse geometry; its scale acquisition and query readout must both be established |
