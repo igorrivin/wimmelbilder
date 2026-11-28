@@ -176,6 +176,7 @@ MODULES = (
     'LowSlopePullback',
     'FiniteSupportAtomReduction',
     'OutsideKernelAmalgamation',
+    'LabelledGramDescent',
 )
 
 

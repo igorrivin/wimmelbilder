@@ -943,7 +943,13 @@ new supported functions. It uses actual submodules and their images;
 the dimension formula and algorithmic gain law remain ordinary applications.
 See [the scope note](../notes/outside-kernel-amalgamation-formalization.md).
 
-The library now has 165 theorem-bearing modules
+[LabelledGramDescent](Wimmelbilder/LabelledGramDescent.lean) constructs the
+unique symmetric bilinear form on the actual feature span exactly when
+label dependencies annihilate the supplied Gram form. Two spanning-list
+checks give the finite matrix interface; see
+[the scope note](../notes/labelled-gram-descent-formalization.md).
+
+The library now has 166 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

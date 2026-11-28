@@ -163,3 +163,4 @@ import Wimmelbilder.DyadicLogBitLift
 import Wimmelbilder.LowSlopePullback
 import Wimmelbilder.FiniteSupportAtomReduction
 import Wimmelbilder.OutsideKernelAmalgamation
+import Wimmelbilder.LabelledGramDescent

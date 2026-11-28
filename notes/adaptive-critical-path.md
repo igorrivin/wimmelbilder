@@ -80,6 +80,17 @@ for the prescribed recipes; it does not measure pooled support or target
 gain. The executed source, checker, declaration and bound specification
 bytes are frozen at this checkpoint.
 
+The [dependency presentation](transport-dependency-gram-compiler.md) now
+sharpens the transport checkpoint. Independent labelled copies cannot
+add a base-query value. Useful transport therefore requires actual
+dependencies whose elimination constrains the base block. Pairwise
+copy intersections have a deterministic modular-interval incidence
+construction; their certified kernel supplies a sound partial test,
+while joint dependencies may require more. Bilinear descent and its
+finite generator criterion are Lean-checked. A new bounded literal
+coordinate implementation is being independently prepared to compare
+the complete first-query menus; it has not yet run.
+
 The [base-five refinement](base-five-quarter-prefix.md) supplies another
 readable block: two compact-mask calls per descriptor, physical half and
 quarter prefixes, and exact mixed readout with proper periodic lower

@@ -1279,3 +1279,12 @@ maps, without field or Gram calls. They establish catalogue arithmetic;
 localization and actual prefix gain remain separate tests. The bound
 [implementation note](../notes/boundary-gate-catalogue-implementation.md)
 preserves the earlier static-review checkpoint.
+
+The [global transport prefix oracle](global_transport_prefix.py) is a new,
+unexecuted bounded source. It acquires literal function coordinates and
+the complete first-query relation spaces for three nested $W=0$ menus,
+retaining the diagonal corrections and known-row witnesses. The
+[implementation note](../notes/global-transport-prefix-implementation.md)
+states its independent static review and eight-bit literal-domain limit.
+This finite checker target is separate from the proposed polynomial-width
+dependency acquisition.

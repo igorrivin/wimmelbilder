@@ -10480,3 +10480,105 @@ checked cores. The complete compiler, endpoint catalogue and rank
 application are ordinary constructions. Their polynomial supplied-menu
 size does not yet bound the cost of acquiring a useful menu; the actual
 conditional cost/gain law remains the next arithmetic theorem.
+
+## 152. Shared transport dependencies and the effective base equations
+
+The global menu admits a sparse presentation that identifies what must
+be acquired. The nonempty original source and target atoms are disjoint;
+let their indicators be a basis $f_1,\ldots,f_r$ of $U_0$. Empty atoms
+retain their zero provenance, and cofactor windows are unions of target
+atoms. For a distinct inverse-closed scale set $\mathcal A$ containing
+one, label $g_{a,i}=T_af_i$. Define the actual evaluation map
+
+$$
+ \phi:\mathbb F_2^{\mathcal A\times\{1,\ldots,r\}}\longrightarrow U,
+ \qquad e_{a,i}\longmapsto g_{a,i},\qquad
+ \mathcal K=\ker\phi,
+$$
+
+where $U$ is the span of these functions. Distinct labels need not be
+independent. A symmetric labelled Gram matrix $B$ descends to an actual
+bilinear form on $U$ exactly when
+
+$$
+                         B(k,e_\ell)=0
+                   \quad(k\in\mathcal K,\ \text{all labels }\ell).
+$$
+
+A spanning list of dependencies and a spanning list of labels suffice.
+Changing a preimage changes either argument by a dependency, so the
+descended bilinear form exists uniquely. `LabelledGramDescent` proves
+this statement for actual linear and bilinear maps, without assuming a
+linear section or that the supplied spanning lists are independent.
+
+Acquire the prescribed diagonal $r_\ell$ from the shared modular roots.
+After substituting it, a dependency equation has right-hand side
+$k_\ell r_\ell$. Transport contributes the sparse equations
+
+$$
+                B_{(1,i),(1,j)}+B_{(a,i),(a^{-1},j)}=0
+$$
+
+for the declared atom pairs. Add the original valued equations. With the
+full acquired $\mathcal K$, this is equivalent to the previous full
+coefficient test. Formal solutions are dual witnesses for this linear
+menu; they need not be realized by different modular inverse graphs.
+
+Separate the off-diagonal variables $x$ of the original base Gram block
+from the other variables $y$. Write the new equations as $Ax+Cy=b$.
+The exact effective equations on $x$ are
+
+$$
+                  \lambda^{\mathsf T}Ax=\lambda^{\mathsf T}b
+                  \quad(\lambda\in\ker C^{\mathsf T}).
+$$
+
+These are necessary and sufficient for extension, by the column-space
+annihilator criterion. A target is acquired precisely when its base row
+lies in the span of the original rows and these effective rows. Nonzero
+dependency rank by itself is insufficient.
+
+There is a useful exact rejection theorem. If all labelled functions
+$g_{a,i}$ are independent, the transport menu acquires no new base-query
+value, even when all base-pair transport differences are included. Take
+any symmetric base matrix $B_0$ satisfying the original equations and
+root diagonal. Set the block between copies $a,a^{-1}$ equal to $B_0$.
+On a non-involutive copy, set its own block to its prescribed diagonal;
+set all other cross-copy blocks to zero. On an involutive copy use $B_0$.
+The last choice has the correct diagonal because $a^2=1$ gives
+
+$$
+ \kappa(T_af_i,T_af_i)=\kappa(f_i,T_{a^2}f_i)=\kappa(f_i,f_i).
+$$
+
+Every original admissible base form therefore extends. A full-column-rank
+evaluation of the labelled functions certifies their actual independence:
+linear evaluation cannot create independence. This rejection is sound
+without a faithfulness assumption on a larger unrelated family. Rank
+loss still requires certification before being used as a dependence.
+
+Some dependencies can be acquired deterministically without a field
+evaluation. For two copies, form a bipartite graph of their atom supports
+$aF_i,bF_j$, joining them when their intersection is nonempty. Mark a
+vertex if its atom meets the complement of the opposite atom union.
+Each unmarked connected component gives a common function, the union of
+its atoms on either side. These component indicators form the complete
+basis of $T_aU_0\cap T_bU_0$: coefficients of a common function must
+agree along every edge and vanish on every marked component.
+
+An edge is decided by one bounded-source modular-interval count. A mark
+is decided by comparing the atom size with the sum of its disjoint
+intersection counts. Thus all pairwise copy intersections have a
+deterministic acquisition bound $O(m^2r^2\,\mathrm{poly}(n))$, with
+$m=|\mathcal A|$. Their labelled differences supply certified dependency
+rows and a sound partial Gram test. Dependencies involving three or more
+copies can remain, so this partial kernel is not silently identified with
+$\mathcal K$. A zero pairwise kernel rejects only that partial policy;
+it does not reject the complete joint menu.
+
+This gives two concrete acquisition paths: deterministic pairwise
+incidence, or a complete jointly faithful coordinate calculation. Both
+must pass the effective-base target test and pay their actual acquisition
+and elimination costs. The independent-copy extension, incidence graph,
+effective elimination and arithmetic cost are ordinary applications;
+the bilinear descent and generator criterion have the checked core above.
