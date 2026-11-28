@@ -6222,15 +6222,20 @@ are evaluated directly on the single odd residue.
 
 All rectangle updates, endpoint lookup, coefficient-vector operations,
 and certificates are charged. Each projected cell produces at most four
-lower rectangles. Even full scans of the lower grid per update give
-polynomial total acquisition in the supplied family size, widths and
-output count. A two-dimensional XOR difference table can instead acquire
-each rectangular update by four corner changes and reconstruct cell
-coefficients by prefix XOR sums, with its indexing work included.
+lower rectangles. If $G$ is the total cell count and
+$J=\sum_i \#A_i\,\#B_i$ counts the input masks' interval pairs, the
+pass uses at most $J+4G$ rectangle updates and $2G$ terminal records.
+The implemented compiler uses four-corner XOR updates and prefix XOR
+scans, with deterministic endpoint lookup and full coefficient tables
+in its certificates. Even full scans of the lower grid per update would
+give polynomial acquisition in the supplied family size, widths and
+output count.
 
-This is an ordinary construction extending the checked fusion identity;
-its implementation is a subsequent step. New quotient-derived cuts
-are excluded during this phase because they need a separate closure
+These acquisition and implementation arguments are ordinary proofs.
+`partial_mask_congruence_fusion` checks the actual finite congruence
+identity; `partial_mask_output_vectors` preserves the individual output
+coordinates. They do not formalize the Python compiler. New quotient-derived
+cuts are excluded during this phase because they need a separate closure
 bound. The number of terminal cells is polynomial, but their inverse
 counts remain unevaluated. A small expected terminal-evaluation cost
 still requires an arithmetic theorem beyond this acquisition result.

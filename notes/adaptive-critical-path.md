@@ -144,15 +144,31 @@ repeated same-width tightening cannot be hidden inside a polynomial local
 step. Strict descent by itself is not a bound for a more general branching
 procedure.
 
-The [completed controls and descriptor audit](shared-inverse-residual-controls.md)
-identify concrete opposite-phase pairs whose masks overlap without being
-identical. The next prototype is partial-mask fusion on fixed endpoint
-grids, with quotient tightening disabled during that phase. Every cut is
-an initial endpoint truncated to the current width, giving polynomially
-many cells across all widths. A lower-width overlap may meet another
-residual and start a cascade. Implement and replay that construction,
-then measure its retained terminal work; the cascade and its arithmetic
-cost law have not yet been established.
+The [active endpoint-grid compiler](shared-endpoint-grid-implementation.md)
+now implements that partial-mask fusion. With $G$ acquired cells and $J$
+input interval pairs, it uses at most $J+4G$ rectangle updates and $2G$
+terminal records. Only current/higher-width endpoints and their inherited
+projections refine each grid. Its completed controls preserve all outputs;
+the sum of separate terminal evaluation bounds is still large, and cell
+subdivision can increase it.
+
+The next bounded composition is **one restricted product-normalizer pass
+on those terminal cells**. Their smaller product boxes can expose zeros
+and tighter spans unavailable before subdivision. Keep the earlier
+representations available and charge the new pass before comparing
+remaining work. Recompress compatible cell rows into union-mask queries
+before using a separate-query bound when that avoids redundant charges.
+A fixed number of such passes remains polynomial in supplied sizes;
+indefinite alternation needs a new endpoint and round-growth argument.
+
+A stronger [proposed linear readout](shared-grid-linear-readout.md) acquires
+one common grid with half-turn partners and combines permutation rows,
+transposition, root diagonals, product exclusions and complementary-lift
+equations. It answers an output only with a verified equation-span witness.
+This can evaluate expressions that greedy phase fusion retains. Its
+matrix acquisition and elimination have polynomial bounds in the explicit
+grid size; implementation and arithmetic completeness remain subsequent
+checkpoints. Residual nullity is a diagnostic, not a factoring lower bound.
 
 For each fixed $N$, it suffices to prove polynomial expected total joint
 work along the prefixes actually visited. Some seeds and intermediate
@@ -170,6 +186,16 @@ bounded inputs must include the node that crosses the cap, preparation,
 termination detection and readout. The finite weighted cap algebra is
 [Lean-checked](visited-profile-cap-formalization.md); the needed arithmetic
 mean bound and the coupling to an implemented execution remain to be proved.
+
+The same note now isolates the **overlap moment** of shared cell
+coefficients, whose finite charge identity is Lean-checked. An alternative
+ordinary sufficient criterion is multiplicative drift of a compact score:
+polynomial-cost exact updates, an inverse-polynomial fractional decrease
+conditional on reached history, and polynomial readout at zero give
+expected update count $O((1+\log W_0)/\delta)$. An exponentially large
+but compact initial score is therefore permissible. Neither current
+acquisition completion nor the number of fusion events supplies that
+drift or a prefix-readout success probability.
 
 Counts of the existing relaxations and their samplers do not yet supply
 that joint evaluator or its expected-work law. If an intermediate

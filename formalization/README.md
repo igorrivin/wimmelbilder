@@ -521,6 +521,13 @@ The normalized-flag policy, interval-piece bound and source correctness
 are not formalized by the numerical potential module. Evaluation of the
 retained inverse queries remains a separate target.
 
+The [active endpoint-grid implementation](../notes/shared-endpoint-grid-implementation.md)
+uses the checked partial-mask identities for unequal overlapping masks.
+Its active endpoint closure, four-corner overlay, Python correctness and
+polynomial acquisition bounds have ordinary proofs and independent
+numerical replay controls. They are not formalized by `PartialMaskFusion`;
+the acquired terminal inverse queries still require evaluation.
+
 The library now has 112 theorem-bearing modules
 plus its umbrella.
 

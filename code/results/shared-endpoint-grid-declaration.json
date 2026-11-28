@@ -1,0 +1,334 @@
+{
+  "caps": {
+    "controls": [
+      {
+        "key": "max_word_bits",
+        "value": 0
+      },
+      {
+        "key": "max_input_bits",
+        "value": 0
+      },
+      {
+        "key": "max_outputs",
+        "value": 0
+      },
+      {
+        "key": "max_input_records",
+        "value": 0
+      },
+      {
+        "key": "max_input_intervals",
+        "value": 0
+      },
+      {
+        "key": "max_cut_candidates",
+        "value": 0
+      },
+      {
+        "key": "max_stored_cuts",
+        "value": 0
+      },
+      {
+        "key": "max_level_cells",
+        "value": 0
+      },
+      {
+        "key": "max_total_cells",
+        "value": 0
+      },
+      {
+        "key": "max_transfers",
+        "value": 0
+      },
+      {
+        "key": "max_terminal_records",
+        "value": 0
+      },
+      {
+        "key": "max_payload_bits",
+        "value": 0
+      },
+      {
+        "key": "max_bit_work",
+        "value": 0
+      },
+      {
+        "key": "max_bit_work",
+        "value": 1
+      },
+      {
+        "key": "max_bit_work",
+        "value": 100
+      },
+      {
+        "key": "max_bit_work",
+        "value": 1000
+      },
+      {
+        "key": "max_bit_work",
+        "value": 10000
+      },
+      {
+        "key": "max_bit_work",
+        "value": 100000
+      },
+      {
+        "key": "max_bit_work",
+        "value": 1000000
+      },
+      {
+        "key": "max_payload_bits",
+        "value": 128
+      },
+      {
+        "key": "max_payload_bits",
+        "value": 1024
+      },
+      {
+        "key": "max_payload_bits",
+        "value": 8192
+      },
+      {
+        "key": "max_payload_bits",
+        "value": 65536
+      },
+      {
+        "key": "max_total_cells",
+        "value": 1
+      },
+      {
+        "key": "max_total_cells",
+        "value": 4
+      },
+      {
+        "key": "max_total_cells",
+        "value": 16
+      },
+      {
+        "key": "max_level_cells",
+        "value": 1
+      },
+      {
+        "key": "max_level_cells",
+        "value": 4
+      },
+      {
+        "key": "max_level_cells",
+        "value": 16
+      },
+      {
+        "key": "max_transfers",
+        "value": 1
+      },
+      {
+        "key": "max_transfers",
+        "value": 4
+      },
+      {
+        "key": "max_transfers",
+        "value": 16
+      },
+      {
+        "key": "max_terminal_records",
+        "value": 1
+      },
+      {
+        "key": "max_terminal_records",
+        "value": 4
+      },
+      {
+        "key": "max_terminal_records",
+        "value": 16
+      },
+      {
+        "key": "max_stored_cuts",
+        "value": 1
+      },
+      {
+        "key": "max_stored_cuts",
+        "value": 4
+      },
+      {
+        "key": "max_stored_cuts",
+        "value": 16
+      }
+    ],
+    "diagnostic_rectangle_pairs": 8000000,
+    "large": {
+      "max_bit_work": 100000000000000,
+      "max_cut_candidates": 1000000,
+      "max_input_bits": 16384,
+      "max_input_intervals": 500000,
+      "max_input_records": 100000,
+      "max_level_cells": 262144,
+      "max_outputs": 4096,
+      "max_payload_bits": 8000000000,
+      "max_stored_cuts": 2000000,
+      "max_terminal_records": 200000,
+      "max_total_cells": 2000000,
+      "max_transfers": 200000,
+      "max_word_bits": 8192
+    },
+    "small": {
+      "max_bit_work": 2000000000,
+      "max_cut_candidates": 1000000,
+      "max_input_bits": 16384,
+      "max_input_intervals": 500000,
+      "max_input_records": 100000,
+      "max_level_cells": 262144,
+      "max_outputs": 4096,
+      "max_payload_bits": 268435456,
+      "max_stored_cuts": 2000000,
+      "max_terminal_records": 200000,
+      "max_total_cells": 2000000,
+      "max_transfers": 200000,
+      "max_word_bits": 8192
+    }
+  },
+  "execution_policy": "One pass; all six frozen normalized families; no selected seeds, source regeneration, automatic budget increase or rerun. CLI execution additionally requires --execute after parent approval.",
+  "input_summary": {
+    "bytes": 42134,
+    "path": "code/results/shared-inverse-residuals-large-summary.json",
+    "sha256": "6e85d774d13ea8ab43aae5a1c129bc9fcc9f47dc4c601db84238c68b3e5d9ddb"
+  },
+  "large_inputs": [
+    {
+      "full_record": {
+        "bytes": 8032469,
+        "packaging_seconds": 2.013092042063363,
+        "path": "code/results/shared-inverse-residuals-saved-2048.json.gz",
+        "sha256": "226bbd0af315d93d70d6f9d484e1c178b5a259cf0d874b59efbd3417f11cd979",
+        "uncompressed_bytes": 46751053,
+        "uncompressed_sha256": "9d57bc11f8039a15fabe7014f1354bbf63d0d21bebe155f48e56f30aed391147"
+      },
+      "input_bits": 2048,
+      "label": "saved-2048"
+    },
+    {
+      "full_record": {
+        "bytes": 20032270,
+        "packaging_seconds": 5.20706883398816,
+        "path": "code/results/shared-inverse-residuals-origin-2048-0.json.gz",
+        "sha256": "0ad730f342eebb8efdfa986b9eba3945adaf0704971e08e17b95556227ccd339",
+        "uncompressed_bytes": 123877932,
+        "uncompressed_sha256": "f33a8dcba74868a3006acc58c4f594983019dde947c9e64c7a24355290acb1fe"
+      },
+      "input_bits": 2048,
+      "label": "origin-2048-0"
+    },
+    {
+      "full_record": {
+        "bytes": 20076731,
+        "packaging_seconds": 4.9894750830717385,
+        "path": "code/results/shared-inverse-residuals-origin-2048-1.json.gz",
+        "sha256": "1eec2a664c7fdf37ff8aabc710397011384636162bef9aad69c04368769f0c40",
+        "uncompressed_bytes": 124131892,
+        "uncompressed_sha256": "98b0d81fe3408c3a572398286c78d31ec1064dc0bc00cd8d536bd7d698a6fa33"
+      },
+      "input_bits": 2048,
+      "label": "origin-2048-1"
+    },
+    {
+      "full_record": {
+        "bytes": 30946391,
+        "packaging_seconds": 8.35483025002759,
+        "path": "code/results/shared-inverse-residuals-saved-4096.json.gz",
+        "sha256": "a71ba7e200e5f0ba64a306e6ede198efc4ea8798acadf4d60f73edbaa8d39627",
+        "uncompressed_bytes": 178765286,
+        "uncompressed_sha256": "9a544ef6b0494a84e337ce3c87ac29b28252e80e46ac9639272b7f79a0a64ad1"
+      },
+      "input_bits": 4096,
+      "label": "saved-4096"
+    },
+    {
+      "full_record": {
+        "bytes": 77759820,
+        "packaging_seconds": 26.001248333021067,
+        "path": "code/results/shared-inverse-residuals-origin-4096-0.json.gz",
+        "sha256": "42f967a7cde0cbf0c3c42f4d44533b0e1b7ade686d068bc7af7b1923d8c2ec8e",
+        "uncompressed_bytes": 483956232,
+        "uncompressed_sha256": "dff9dc82cfbc64215f33006c56bdee6e532ca6b8589809a41ba4bd044bd68a87"
+      },
+      "input_bits": 4096,
+      "label": "origin-4096-0"
+    },
+    {
+      "full_record": {
+        "bytes": 77708701,
+        "packaging_seconds": 23.383519917028025,
+        "path": "code/results/shared-inverse-residuals-origin-4096-1.json.gz",
+        "sha256": "5db61c469f22ddfe28a2118a520e8c16b64cb88f59277414ebe5f6b9b7e94939",
+        "uncompressed_bytes": 483820551,
+        "uncompressed_sha256": "8dd7e8f01605f962cee35c48e099168a694464b953efede9691e2a5e3349d287"
+      },
+      "input_bits": 4096,
+      "label": "origin-4096-1"
+    }
+  ],
+  "saved_external_roots": {
+    "bytes": 24440548,
+    "path": "code/results/inverse-dyadic-cancellation-checks.json.gz",
+    "sha256": "98abe9e17a506ce892d709bd28f1a5e689e3c3a94e7bf9dfa96d715c61f3cd3c"
+  },
+  "schema": "shared-endpoint-grid-declaration-v1",
+  "scope": "Exact endpoint-grid expression acquisition; small literal inverse controls, large rule replay only. External constants/root obligations remain separately bound and unevaluated.",
+  "small": {
+    "max_random_records": 8,
+    "max_wall_seconds": 900,
+    "pair_vectors": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "pair_widths": [
+      2,
+      3
+    ],
+    "projection_widths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "random_batches_per_width": 64,
+    "random_widths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "seed": 202611280741,
+    "single_widths": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "sources": {
+    "check_shared_endpoint_grid.py": {
+      "bytes": 37621,
+      "path": "code/check_shared_endpoint_grid.py",
+      "sha256": "b467b3c9eb72e4ac75d5e6bf175b52784845dbc4434d87b33485630e0370f099"
+    },
+    "shared_endpoint_grid.py": {
+      "bytes": 21448,
+      "path": "code/shared_endpoint_grid.py",
+      "sha256": "1e67fcbeac0bda7a32c02cf20ce6c8989219f1a8d52d087b61c081156587f38f"
+    }
+  }
+}
