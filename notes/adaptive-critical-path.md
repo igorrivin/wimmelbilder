@@ -10,6 +10,51 @@ constructed or sampled publicly, with their costs included.
 
 ## Current tensor branch
 
+The next expected-work checkpoint now has a more economical
+[accepted-trial policy](accepted-mass-trials.md): retain a proposed cut
+only after a verified factor or certified $M'\le2M/3$. There are at
+most $O(n)$ accepted reductions, so every disposable trial has
+$E,q=O(n)$ even on paths with many failures. The complete mean cost
+divided by useful-acceptance probability pays for a transition.
+With conditional mean $\widetilde O(n^6)$ and success at least $\rho$,
+this gives $\widetilde O(n^7/\rho)$, plus preparation and final enumeration.
+The policy loses information from discarded cuts; its own acceptance law
+must be proved.
+
+The [movement-supported quotient](movement-supported-alignment-quotient.md)
+can improve that conditional exponent while preserving the complete
+prefix family. Let $u$ count the cells moved by any alignment. Eliminate
+the untouched-edge graph by a forest, retaining component balances and
+the promise, then compute the complete eligible target-combination kernel.
+Separation uses only at most $uE$ incident edges. Its prospective cost is
+$\widetilde O(E^3(n+1)^2+(1+u^2)E^4)$.
+An actual-history moment $\mathbb E[u^2\mid\mathcal H]=O(n)$, together
+with all other trial costs of mean $\widetilde O(n^5)$, changes the
+accepted-trial total to $\widetilde O(n^6/\rho)$.
+The quotient proof and costs are ordinary; this specialized implementation
+has not replaced the frozen dense-coordinate engine.
+
+The proof target is therefore concrete: for each reached accepted state,
+bound useful mass-reduction probability and full mean cost under the
+same public cut law. For a finite uniform rank pool $J$ with useful
+subset $G$, its exact fresh-reset cost is $\sum_{j\in J}c_j/|G|$.
+The new Lean central-rank theorem guarantees new cuts, not membership in
+$G$. The valued-refinement theorem proves that certified old information
+is preserved, not that enough new information appears.
+
+The parallel implementation checkpoint is a retained-cut acquisition
+primitive plus an independent exhaustive central-rank replay at fixed
+small histories. Source review of the primitive is complete; the new
+checker and its bounded protocol are being prepared. The already saved
+2048/4096-bit geometry controls remain separate from this proposed test.
+If readable cuts are rare but other relations contract mass, analyze
+that larger useful event. If useful gains disappear after rollback,
+retain a bounded pool of otherwise failed refinements and charge its
+joint geometry. If the movement moment is large, use the unconditional
+sixth-degree acquisition bound or improve the edge representation.
+None of those changes permits reusing a probability from a different
+policy.
+
 The acquisition target now has an explicit
 [diagonal prefix quotient](diagonal-prefix-quotient.md). Refining only
 reached cuts leaves $t=O(n+q)$ safe cell obligations; full tensor

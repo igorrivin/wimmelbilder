@@ -996,7 +996,19 @@ the input boundaries, with the additive cardinality bound. Compact
 endpoint sweeps, costs and probability laws remain ordinary; see
 [the scope note](../notes/interval-filter-amalgamation-formalization.md).
 
-The library now has 173 theorem-bearing modules
+[CentralCandidateCuts](Wimmelbilder/CentralCandidateCuts.lean)
+derives the exact central-rank balance and at-least-one-third new-cut
+cardinality bound from actual cumulative cell masses of at least two.
+Point cleanup, compact sampling and useful-gain probability are ordinary;
+see [the scope note](../notes/central-candidate-cuts-formalization.md).
+
+[OneHotRefinementTransport](Wimmelbilder/OneHotRefinementTransport.lean)
+derives candidate-point inclusion and mass monotonicity from explicit
+linear combinations transporting both old coefficients and original
+values into the new family. The arithmetic menu embedding is ordinary;
+see [the scope note](../notes/onehot-refinement-transport-formalization.md).
+
+The library now has 175 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

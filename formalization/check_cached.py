@@ -184,6 +184,8 @@ MODULES = (
     'ComponentBucketReadout',
     'OneHotPrefixReadout',
     'IntervalFilterAmalgamation',
+    'CentralCandidateCuts',
+    'OneHotRefinementTransport',
 )
 
 

@@ -11344,3 +11344,180 @@ resampling an existing cut is permitted and must be covered by the
 same hypothesis. The rank sampler and the implication from readout to
 mass reduction are exact. The arithmetic lower bound on $\rho(n)$ is
 the next theorem required of this particular proposed policy.
+
+## 164. New central cuts and preservation under refinement
+
+Remove each surviving source cell containing only one odd candidate by
+directly checking that candidate's divisibility, or terminate with a
+verified factor. Every remaining source-cell mass is at least two.
+Write these masses as $a_1,\ldots,a_q$ and their cumulative sums as
+$s_i$. Distinct cumulative boundaries are separated by at least two.
+Consequently, among the
+
+$$
+ T=\lfloor2M/3\rfloor-\lceil M/3\rceil+1
+$$
+
+central ranks, at most $\lceil T/2\rceil$ are old boundaries.
+For $M\ge5$, at least $\lfloor T/2\rfloor\ge T/3$ split an actual
+odd candidate block. CentralCandidateCuts.lean derives these finite
+cardinality and balance statements from the cumulative-sum definition.
+The mass-four exception is handled by a final threshold $B(n)\ge4$.
+Filtering the sorted old boundary ranks gives a compact union of at
+most $q+1$ integer gaps; exact rank and unrank sample new cuts without
+enumerating the candidate set. A new cut is not necessarily a useful
+cut.
+
+Preservation of earlier prefix information is a separate exact
+property. Let $\pi$ send a refined source label to its parent. Suppose
+each old valued row $(\lambda_r,b_r)$ has an acquired finite expression
+in the new valued rows $(\mu_s,c_s)$:
+
+$$
+ \lambda_r(\pi(j))=\sum_s a_{rs}\mu_s(j),\qquad
+ b_r=\sum_s a_{rs}c_s.
+$$
+
+Every new candidate label therefore maps to an old candidate label.
+With compatible physical labels, this implies actual point-set
+inclusion $C'\subseteq C$ and integer mass monotonicity.
+OneHotRefinementTransport.lean proves these implications using the
+actual candidate signatures and finite supports. Both coefficients and
+values must be transported; omitted point corrections invalidate the
+second equality.
+
+For the complete alignment construction, retained safe-source cuts
+preserve old source and cofactor endpoints. Old cell unions remain
+cell unions after refinement. The old full margins, point rows,
+range zeros and alignment rows therefore embed in the complete new
+menu, with their original values. Each old safe obligation is the sum
+of its child obligations modulo certified range zeros. This arithmetic
+embedding is ordinary; the Lean theorem checks the consequence of its
+explicit valued-row certificate. Incomplete acquisition instead retains
+the earlier sound filter without asserting a new complete menu.
+
+## 165. Accept only certified mass reductions
+
+There is a different policy which bounds geometry independently of the
+retry count. Keep an accepted state with candidate mass $M>B(n)\ge4$.
+Build each proposed one-cut refinement temporarily. Accept it only upon
+a verified factor or a certified reduction $M'\le2M/3$; otherwise pay
+for it and discard its temporary cut and proofs.
+
+Every path has at most
+
+$$
+ J=\left\lceil\log_{3/2}(M_0/B(n))\right\rceil=O(n)
+$$
+
+accepted reductions before final enumeration, when $M_0>B(n)$.
+Each adds at most three boundaries. Thus every temporary trial has
+$E,q=O(n)$, even if there are arbitrarily many rejected trials.
+Information from rejected refinements is lost under this policy.
+
+Let $W$ be complete trial cost and $G$ useful acceptance. For every
+reached active history $\mathcal H$, assume
+
+$$
+ \mathbb E[W\mid\mathcal H]\le C(n),\qquad
+ \Pr(G\mid\mathcal H)\ge\rho(n)>0.
+$$
+
+The geometric tail bounds expected work until the next acceptance by
+$C(n)/\rho(n)$. Cost may correlate with its own success, and successive
+accepted states may be dependent. Conditioning at each reached state
+and summing over at most $J$ acceptances gives
+
+$$
+ \mathbb E[C_{\mathrm{total}}\mid N]
+ \le C_{\mathrm{initial}}(N)+J\,C(n)/\rho(n)
+                           +O(B(n)\,\mathrm{poly}(n)).
+$$
+
+For stationary fresh retries at a fixed state, the exact cost is
+$\mu/s$, with complete mean cost $\mu$ and acceptance probability $s$.
+The sharper sufficient history-wise law
+$\mathbb E[W\mid\mathcal H]\le K(n)\Pr(G\mid\mathcal H)$ bounds an
+accepted stage by $K(n)$; almost-sure acceptance is required, or follows
+if every entered trial costs at least one unit.
+
+With complete dense-coordinate acquisition and all other overhead
+bounded in conditional mean by $\widetilde O(n^6)$, the resulting
+conditional total is $\widetilde O(n^7/\rho(n))$, plus preparation and
+enumeration. All unsuccessful acquisition, proof transport, sampling,
+logging and cleanup belong to $W$. The arithmetic acceptance law
+concerns this actual policy; discarding failed cuts may change it.
+These probability and runtime statements are ordinary deductions.
+
+## 166. Eliminate edges untouched by every alignment
+
+The component support theorem gives a smaller exact quotient while
+preserving the complete original prefix relation family. After symmetry,
+known diagonals, point corrections and range zeros, let the unknown
+unordered cell pairs form a graph $\Gamma$ with incidence equations
+$Bx=d$ and one corrected promise $p\cdot x=b$. Acquire the complete
+component catalogue. Let $U$ be the union of nonsingleton cells whose
+left and right component labels differ at some scale, and set $u=|U|$.
+Every new alignment row is supported on the unknown edges $F$ incident
+to $U$. Their number satisfies $r=|F|\le uE$.
+
+Let $R$ be the remaining edges. A spanning forest of $R$ eliminates its
+tree variables, retaining a balance equation for each $R$ component.
+For a query coefficient $w$, define the root-path potential $a_w$ and
+the fundamental-cycle signature $\sigma_R(w)$. Then
+
+$$
+ w\cdot x=a_w\cdot d+\bar w\cdot x_F+\sigma_R(w)\cdot z,\qquad
+ \bar w=w_F+B_F^{\mathsf T}a_w,
+$$
+
+where $z$ consists of the non-tree $R$ coordinates. The component
+balances are necessary and sufficient for arbitrary $z$ to extend to
+a solution of the margins. The promise either contributes one equation
+on $F$, when $\sigma_R(p)=0$, or solves one free cycle coordinate.
+
+Apply the same substitution to every original target and its constant.
+The kernel of their remaining cycle-signature map identifies all
+combinations eligible for readout on $F$. Compute that kernel in the
+original target labels, then acquire its complete valued relation space
+on $F$. This preserves combinations which are invisible when individual
+targets are tested separately. The one-hot semantic step follows this
+complete linear acquisition.
+
+The shared-bin separator now uses only $r$ edge coordinates. Each scale
+scan sorts and cancels at most $2r$ bin keys, without initializing a dense
+$E^2$ scratch array. There are at most $r$ independent row additions and
+$q$ terminal family decisions. Including the full component catalogue,
+forest and signature acquisition, root values, provenance and index work,
+the resulting prospective algorithm has the ordinary bound
+
+$$
+ \widetilde O\!\left(E^3(n+1)^2+q^2E^2+E^2r(r+q)\right)
+ \ \le\ \widetilde O\!\left(E^3(n+1)^2+(1+u^2)E^4\right)
+$$
+
+for $q=O(E)$. This uses direct cell-membership coefficients on requested
+edges, not constant-time bit access charged on newly built dense tensors.
+The graph projection and this specialized algorithm are ordinary
+deductions from the checked support and forest identities.
+
+Under the accepted-trial policy, $E=O(n)$. A uniform actual-history
+moment bound $\mathbb E[u^2\mid\mathcal H]=O(n)$ therefore gives mean
+acquisition $\widetilde O(n^5)$. If all remaining trial costs fit that
+bound and useful acceptance has probability at least $\rho(n)$, then
+
+$$
+ \mathbb E[C_{\mathrm{total}}\mid N]
+ \le C_{\mathrm{initial}}(N)+\widetilde O(n^6/\rho(n))
+                           +O(B(n)\,\mathrm{poly}(n)).
+$$
+
+The movement parameter is defined for every proposed complete partition;
+outcomes capped before its acquisition remain in the paid expectation.
+For a finite uniform rank pool $J$ with deterministic trial costs $c_j$
+and nonempty useful subset $G$, the exact fresh-reset cost is
+$\sum_{j\in J}c_j/|G|$. This identifies what must average out without
+assuming independence. Small movement alone gives no useful-gain law:
+when $u=0$, alignment adds no coefficient information beyond the baseline.
+The movement moment and the useful-acceptance law remain the arithmetic
+targets for this particular construction.
