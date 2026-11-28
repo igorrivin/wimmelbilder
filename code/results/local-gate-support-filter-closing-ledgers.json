@@ -1,0 +1,87 @@
+{
+  "schema": "local-gate-support-filter-closing-ledgers-v1",
+  "scope": "Post-run transcription of successful tool terminal closing ledgers. No producer or reference was rerun. These include final summary writes omitted from the in-file earlier snapshots.",
+  "prepare": {
+    "exit_code": 0,
+    "closing_work": {
+      "json_objects": 170,
+      "bit_work": 4338574944,
+      "measured_bytes": 5352,
+      "emission_attempt_bytes": 5215,
+      "emitted_bytes": 5215,
+      "compression_input_bytes": 2564,
+      "hash_bytes": 323217
+    }
+  },
+  "declare": {
+    "exit_code": 0,
+    "work": {
+      "hash_bytes": 625016,
+      "bit_work": 77816009344,
+      "recipe_acquisition_bit_work": 1000000000,
+      "json_objects": 18975,
+      "measured_bytes": 277801,
+      "emission_attempt_bytes": 277802,
+      "emitted_bytes": 277802
+    },
+    "loading_work": {
+      "live_bits": 1218240,
+      "peak_bits": 1218240,
+      "reserved_bits_total": 1218240,
+      "combined_reference_peak_bits": 1218240,
+      "input_bytes": 2651,
+      "reference_operations": 2677,
+      "selected_bit_work": 206592,
+      "input_integer_conversion": 26
+    }
+  },
+  "small": {
+    "session": 64461,
+    "exit_code": 0,
+    "closing_packaging": {
+      "hash_bytes": 2277729,
+      "bit_work": 25757456224,
+      "recipe_acquisition_bit_work": 1000000000,
+      "json_objects": 3463370,
+      "measured_bytes": 23209718,
+      "emission_attempt_bytes": 23209879,
+      "emitted_bytes": 23209879,
+      "compression_input_bytes": 22980454
+    },
+    "closing_loading": {
+      "live_bits": 18827904,
+      "peak_bits": 18827904,
+      "reserved_bits_total": 18827904,
+      "combined_reference_peak_bits": 18827904,
+      "input_bytes": 277802,
+      "reference_operations": 285886,
+      "selected_bit_work": 6971607616,
+      "input_integer_conversion": 8084
+    }
+  },
+  "wide": {
+    "session": 52604,
+    "exit_code": 0,
+    "closing_packaging": {
+      "hash_bytes": 3677152,
+      "bit_work": 28303610669184,
+      "recipe_acquisition_bit_work": 1000000000,
+      "json_objects": 310671,
+      "measured_bytes": 41185214,
+      "emission_attempt_bytes": 41185227,
+      "emitted_bytes": 41185227,
+      "compression_input_bytes": 41179594
+    },
+    "closing_loading": {
+      "live_bits": 22365888,
+      "peak_bits": 22365888,
+      "reserved_bits_total": 22365888,
+      "combined_reference_peak_bits": 22365888,
+      "input_bytes": 316699,
+      "reference_operations": 325534,
+      "selected_bit_work": 6975663680,
+      "input_integer_conversion": 8683,
+      "input_float_conversion": 152
+    }
+  }
+}
