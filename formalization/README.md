@@ -783,7 +783,35 @@ field jet specialization remain ordinary proofs in the
 [single-carry note](../notes/single-carry-lattice-generating-function.md).
 See the [formal scope](../notes/single-carry-lattice-formalization.md).
 
-The library now has 141 theorem-bearing modules
+[PrimitiveRayFirstOrder](Wimmelbilder/PrimitiveRayFirstOrder.lean)
+constructs the actual first-order pair multiplication, units and signed
+powers, proves the finite integer-power product coefficient, and derives
+its nonvanishing from an integer Bézout certificate and binary coefficient
+independence. It checks the denominator's constant/nonzero-linear
+dichotomy; full formal-series interpretation and lattice generating-function
+acquisition remain ordinary. See [the scope note](../notes/primitive-ray-first-order-formalization.md).
+
+[TwoSheetCarryComposition](Wimmelbilder/TwoSheetCarryComposition.lean)
+checks actual Boolean-sheet encoding/decoding and pullback composition,
+the triangular linear-map product, and lower-sheet projection with its
+explicit product of carry operators. The modular cocycle, normalization
+cost and transported root-packet formulas remain ordinary; see the
+[scope note](../notes/two-sheet-carry-composition-formalization.md).
+
+[DegreeFourJetExponent](Wimmelbilder/DegreeFourJetExponent.lean) proves
+that fifth-order nilpotence in characteristic two makes `1+x` an actual
+unit of exponent dividing eight, then reduces every signed exponent to
+a natural exponent below eight. Truncated-array correctness and runtime
+remain separate; see [the scope note](../notes/degree-four-jet-exponent-formalization.md).
+
+[InverseCarryPairs](Wimmelbilder/InverseCarryPairs.lean) checks actual
+gated pullbacks by an equivalence and its inverse: their products are
+point masks, the alternating triples reduce, complemented gates give
+zero products, and translation transport gives the correctly oriented
+mask. Arithmetic gate identification and whole-readout cost remain
+separate; see [the scope note](../notes/inverse-carry-pairs-formalization.md).
+
+The library now has 145 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

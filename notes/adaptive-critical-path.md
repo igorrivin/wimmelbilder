@@ -17,6 +17,22 @@ specialization. Implementing that compiler gives a new charged local
 operation. Repeated carry images still require a shared representation
 whose total acquisition and coefficient work are controlled.
 
+[Whole two-sheet scale words](two-sheet-carry-composition.md) now have
+an exact acquired normalization: retain the lift modulo $2K$ and
+compose before expanding the four tensor blocks. Entire opposite-leg
+certificate transports and translated readable packets respect this
+rule. Section selection is explicitly different and can multiply carry
+operators. The next implementation should preserve these types, so
+coherent translations never acquire artificial carry depth; only actual
+extractions and new seed families enter the remaining growth estimate.
+
+Inverse-lift extractions also have an exact reduction: alternating
+$E_a,E_{a^{-1}}$ words shorten to at most two operators, and a root
+row with its transpose shares a single carry predicate. Apply these
+typed rewrites before measuring new acquisition credits. Their fixed
+width and inverse-lift conditions must remain explicit; arbitrary
+same-letter and different-width corrections still need a growth law.
+
 For that second step, the
 [expected acquisition-credit criterion](expected-dimension-credit.md)
 allows large individual profiles. The actual trace satisfies

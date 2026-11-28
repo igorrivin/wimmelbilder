@@ -8943,3 +8943,139 @@ Their total encoded size and processing cost require a further bound,
 potentially the correlated expected-work criterion of Section 131.
 The bundled $H<K$ inverse-carry correction is not covered by this
 fixed-scale linear encoding.
+
+The simple-zero mechanism is now checked in `PrimitiveRayFirstOrder`:
+actual signed unit powers give the coefficient sum, an integer Bézout
+certificate gives a nonzero parity vector, and binary independence gives
+nonvanishing. Full-series interpretation and the generating-function
+algorithm remain ordinary proofs.
+
+At the required precision, $(\eta\varepsilon)^5=0$, so
+$(1+\eta\varepsilon)^8=1$. Every signed perturbation exponent can
+therefore be reduced modulo eight before jet powering. The actual unit,
+its exponent-eight relation and the signed reduction are checked in
+`DegreeFourJetExponent`. Scalar exponents at a nonzero field point
+separately reduce modulo $2^D-1$. Reading large exponents and acquiring
+these reductions remain charged; only their jet powers become bounded.
+
+## 133. Whole translation words and two-sheet carry composition
+
+Fix $K=2^h$ and canonical odd residues $0<x<K$. For odd integer $c$,
+write
+$$
+ R_cx=cx\bmod K,\qquad
+ \epsilon_c(x)=\lfloor cx/K\rfloor\bmod2.
+$$
+Writing $bx=R_bx+Kq$ and using that $a$ is odd gives
+$$
+ \epsilon_{ab}(x)=\epsilon_a(R_bx)+\epsilon_b(x).
+$$
+Thus the XOR of carries along a coherent scale word is one endpoint
+carry. The endpoint scale must be retained modulo $2K$: reducing a
+canonical product $ab=c+Kq$ modulo $K$ alone discards the constant
+phase $q\bmod2$. Multiplying $m$ supplied bounded-width scales modulo
+$2K$ acquires the endpoint in $O(m(h+1)^2)$ bit work, without expanding
+the carry masks. Reading and reducing wider inputs are additional work.
+
+In the coordinates $f=s(u)+\iota(v)$, with half restrictions
+$u=f_0+f_1$, $v=f_1$, the upper action is
+$$
+ \widetilde T_c=
+ \begin{pmatrix}T_c&0\\E_c&T_c\end{pmatrix},
+ \qquad E_cf=T_c(\epsilon_cf).
+$$
+Its product has lower-left block $E_aT_b+T_aE_b=E_{ab}$.
+No product of two carry operators appears. Once a contribution enters
+the periodic subspace, later scale actions keep it there. The actual
+Boolean-sheet encoding, pullback composition and triangular linear-map
+identity are checked in `TwoSheetCarryComposition`; their modular
+instantiation is the ordinary cocycle proof above.
+
+For two tensor legs retain the four types
+$s\otimes s$, $s\otimes\iota$, $\iota\otimes s$ and
+$\iota\otimes\iota$. Whole words collapse on each leg before this
+four-block expansion, leaving at most one endpoint carry per leg.
+The blocks remain correlated parts of one tensor. A polynomial-size
+supplied list of such words has polynomial normalization cost; this
+does not bound a branching product of sums or the number of distinct
+acquired seeds.
+
+A concrete certificate family respects this rule. Opposite-leg
+transport preserves the inverse-product kernel and sends
+$$
+ (T_a\otimes T_{a^{-1}})D_c(f)=D_{ca^{-2}}(T_af).
+$$
+Transport an entire supplied coefficient certificate and target
+together, retaining its constants. A transport word reduces to its
+endpoint. Translated section seeds also preserve packet readout:
+substitute $x=az$ and test the scale $Na^{-2}z^{-2}\bmod M$ in
+the retained packet set. Complete packets use at most four roots at
+the lower width, with the scale residue adjusted by $a^2$; clipped
+packets additionally test their actual upper-scale membership. In the
+raw seed and interval-window language, the respective costs remain
+$O(k+h^2)$ and $O(k^2+h^2)$ after word normalization.
+
+Selecting one half is a separate operation. Its coordinate matrix is
+$$
+ \Pi=\begin{pmatrix}I&I\\0&0\end{pmatrix},
+ \qquad
+ \Pi\widetilde T_a\Pi\widetilde T_b(u,0)
+ =\bigl((T_a+E_a)(T_b+E_b)u,0\bigr).
+$$
+This contains $E_aE_b$, as the Lean expansion explicitly checks.
+Such a product can also occur when an extracted correction operand
+is reused as a seed at a later descent. It is not the off-diagonal
+block of a whole translation word. The new normalization therefore
+removes carry-depth growth from coherent transports; interleaved
+section selection and general recursive coefficient acquisition still
+enter the expected-work analysis of Section 131.
+
+## 134. Inverse-lift correction pairs and transposed rows
+
+Some extracted carry products also admit exact normalization. Fix one
+width and choose $d=a^{-1}\bmod2K$, retaining the inverse lift. The
+cocycle gives
+$$
+ \epsilon_d(R_ax)=\epsilon_a(x).
+$$
+Writing $M_e$ for multiplication by a binary mask, it follows pointwise
+that
+$$
+ E_dE_a=M_{\epsilon_a},\qquad
+ E_aE_d=M_{\epsilon_d},\qquad
+ E_aE_dE_a=E_a,\qquad E_dE_aE_d=E_d.
+$$
+Replacing $d$ by its complementary lift $d+K$ makes both products
+$E_{d+K}E_a$ and $E_aE_{d+K}$ zero. Consequently an alternating
+inverse-lift carry word reduces to length at most two. For a supplied
+seed, both starting orientations produce only
+$f,E_af,E_df,\epsilon_af,\epsilon_df$. This describes typed
+alternating words; it does not assert invariance of their span under
+arbitrary further carry operations or changes of width.
+
+There is an immediate application to an actual root certificate.
+Transposition sends $D_a(f)$ to $D_d(T_af)$. Its correction seed is
+$$
+                 E_d(T_af)=T_d(E_af)=\epsilon_af.
+$$
+The forward row and its transpose thus share one acquired carry
+predicate and its translate. The same rule applies separately to the
+two seeds of a polar row, retaining their coefficient vectors. With a
+canonical inverse only modulo $K$, an additional known constant phase
+must be included: if $ad_0\equiv1+\eta K\pmod{2K}$, then
+$E_{d_0}(T_af)=(\epsilon_a+\eta)f$.
+
+For a raw modular-interval seed, all four nontrivial functions above
+use at most one fixed-scale carry predicate. The lattice construction
+of Section 132 applies; for $\epsilon_af$, use the source index as
+the generating-function exponent. The resulting fixed-dimensional
+acquisition avoids counting an inverse-pair chain as a growing list
+of independent carry constraints. Unrestricted same-letter products
+and different-width extractions retain their separate costs.
+
+`InverseCarryPairs` checks the projection, triple-product, complemented
+product and inverse-pullback transport identities as actual gated pullbacks by
+an equivalence and its inverse. These function identities require only
+a zero-valued codomain. The identification with modular carries,
+alternating-word normalization and acquisition bounds remain the ordinary
+arguments above.

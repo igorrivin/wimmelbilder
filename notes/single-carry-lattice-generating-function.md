@@ -146,6 +146,14 @@ $\langle\ell,v\rangle$ is zero, or when $z$ is a root of unity.
 It also covers negative integer coordinates. A monomial perturbation
 alone would not give this simple-zero guarantee in characteristic two.
 
+`PrimitiveRayFirstOrder` now checks this nonvanishing mechanism using
+actual units, signed powers and finite products in the first-order pair
+algebra. Primitivity is supplied by an integer Bézout certificate, from
+which the nonzero parity vector is derived. Binary independence then
+forces the linear coefficient to be nonzero. The connection from this
+pair algebra to full series is ordinary; see its
+[formal scope](primitive-ray-first-order-formalization.md).
+
 Each rational summand has at most three denominator factors, hence pole
 order $r_i\le3$. Divide each singular factor by $\varepsilon$ and
 invert the resulting unit series. To extract the summand's Laurent
@@ -155,8 +163,21 @@ singular denominator factor needs its jet through degree four, because
 division by $\varepsilon$ shifts its coefficients down by one. There
 is no exponentially large Frobenius pole order.
 
-All integer powers are computed by binary powering of bounded-length
-series; negative powers use unit-series inversion. Sum the Laurent
+There is a stronger finite-precision shortcut. In the ring truncated
+modulo $\varepsilon^5$,
+$$
+                  (1+\eta\varepsilon)^8=1.
+$$
+Thus every signed perturbation exponent reduces modulo eight. The
+construction of the actual unit and this signed exponent reduction
+are checked in `DegreeFourJetExponent`; its
+[scope note](degree-four-jet-exponent-formalization.md) separates the
+nilpotent-ring identity from an implementation of truncated series.
+The scalar exponent at $z\ne0$ independently reduces modulo $2^D-1$.
+Input reading, dot products and integer reductions still cost work,
+but no series powering depends on the numerical size of an exponent.
+Unit-series inversions remain necessary for denominator factors.
+Sum the Laurent
 constants and multiply by $z^{(c-1)/2-K/2}$. The complete expression
 $\mathcal F$ is a finite Laurent polynomial evaluated at units, so its
 negative powers of $\varepsilon$ cancel and its constant is precisely

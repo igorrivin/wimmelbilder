@@ -139,3 +139,7 @@ import Wimmelbilder.KernelDimensionDescent
 import Wimmelbilder.HalfturnPolarCompletion
 import Wimmelbilder.ExpectedDimensionCredit
 import Wimmelbilder.SingleCarryLattice
+import Wimmelbilder.PrimitiveRayFirstOrder
+import Wimmelbilder.TwoSheetCarryComposition
+import Wimmelbilder.DegreeFourJetExponent
+import Wimmelbilder.InverseCarryPairs

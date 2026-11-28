@@ -152,6 +152,10 @@ MODULES = (
     'HalfturnPolarCompletion',
     'ExpectedDimensionCredit',
     'SingleCarryLattice',
+    'PrimitiveRayFirstOrder',
+    'TwoSheetCarryComposition',
+    'DegreeFourJetExponent',
+    'InverseCarryPairs',
 )
 
 
