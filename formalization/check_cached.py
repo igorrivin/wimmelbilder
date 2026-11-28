@@ -191,6 +191,7 @@ MODULES = (
     'SparseMomentAffineReadout',
     'SafeBatchEndpointCuts',
     'CappedMeanDrift',
+    'DyadicClassVerifiedReadout',
 )
 
 

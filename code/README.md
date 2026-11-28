@@ -1328,3 +1328,12 @@ stopped at the declared horizon. All certificates, failures, archive hashes
 and closing ledgers are retained. These controls use the dense engine;
 they do not measure the prospective fast-moment implementation or supply
 a general drift law.
+
+The [auxiliary-partition extension](auxiliary_prefix_alignment_readout.py)
+preserves those original safe query labels while refining their full-cell
+coordinates at additional public endpoints. It also accepts an explicitly
+conditional dyadic source class, giving constant initial geometry at large
+input widths. Its [source contract](../notes/auxiliary-prefix-alignment-readout-plan.md)
+and geometry/algebra have passed source review. The independent 30-small,
+six-wide protocol is being completed; no numerical execution of this new
+interface is claimed at this checkpoint.

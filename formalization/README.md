@@ -1041,7 +1041,13 @@ from quarter-tail and quarter-error bounds. Conditional probability,
 arithmetic drift and bit complexity remain ordinary; see
 [the scope note](../notes/capped-mean-drift-formalization.md).
 
-The library now has 180 theorem-bearing modules
+[DyadicClassVerifiedReadout](Wimmelbilder/DyadicClassVerifiedReadout.lean)
+constructs the actual unique binary-logarithm class, proves proper-divisor
+verification sound in every class, and derives the finite class/seed success
+and total-cost identities. Only the correct class needs a success premise;
+see [the scope note](../notes/dyadic-class-verified-readout-formalization.md).
+
+The library now has 181 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

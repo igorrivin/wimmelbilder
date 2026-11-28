@@ -145,3 +145,10 @@ its exponentially many candidate integers small.
 Implementation, source review, exact fixtures/caps, independent certificate
 replay, metadata preparation and a fresh declaration are future work. No
 frozen producer, experiment or artifact is changed by this note.
+
+The [dyadic-class scope note](dyadic-class-verified-readout-formalization.md)
+now records the Lean-checked unique public class, actual remainder verifier,
+and joint class/seed success and cost identities. The checked list
+$\{1,\ldots,n-1\}$ retains publicly empty classes, giving the slightly weaker
+success denominator $n-1$. All probability, acquisition and implementation
+scope above remains explicit.

@@ -178,3 +178,4 @@ import Wimmelbilder.HubTriangleReadout
 import Wimmelbilder.SparseMomentAffineReadout
 import Wimmelbilder.SafeBatchEndpointCuts
 import Wimmelbilder.CappedMeanDrift
+import Wimmelbilder.DyadicClassVerifiedReadout

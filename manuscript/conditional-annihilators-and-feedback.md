@@ -11964,3 +11964,58 @@ Thus small conditional geometry is compatible with a general public
 algorithm after paying for class selection. This is a prospective
 construction: its useful arithmetic probability and its integrated
 implementation are separate remaining tasks.
+
+DyadicClassVerifiedReadout.lean checks the unique class acquired by the
+actual binary logarithm, the smaller-factor square-root bound, and a
+concrete remainder-based proper-divisor verifier. For the public list
+$\{1,\ldots,n-1\}$, its finite joint class/seed theorem gives success
+at least $\eta/(n-1)$ from a success premise only at the true class.
+An exact cost identity includes every other class's paid seed costs.
+The public list in this checked theorem is untrimmed; empty classes can
+be failed attempts. Retry expectations, arithmetic success and work
+bounds remain ordinary.
+
+## 174. Compact aligned packets from common preimages
+
+Let $K=2^n$, $P=K/2$, and choose odd positive $a,b<K$.
+For $c_a=(a-1)/2$, multiplication by $a$ in odd indices is
+$f_a(v)=av+c_a\bmod P$. A supplied interval $[s,t)\subseteq[0,P)$
+has the exact preimage
+
+$$
+ f_a^{-1}([s,t))=
+ \bigcup_{j=0}^{a-1}
+ \left[
+ \left\lceil\frac{s+jP-c_a}{a}\right\rceil,
+ \left\lceil\frac{t+jP-c_a}{a}\right\rceil
+ \right)\cap[0,P).
+$$
+
+This follows by partitioning $0\le av+c_a<aP$ according to its quotient
+by $P$. A union of $r$ intervals therefore has at most $ra$ preimage
+pieces, with $O(ra(n+1)^2)$ schoolbook endpoint work plus normalization.
+The numerical size of $a$ is charged; polynomial acquisition uses small
+public multipliers.
+
+For a common mask $W$, set $U=a^{-1}W$, $V=b^{-1}W$ and
+$\beta=b^{-1}a\bmod K$. These acquired masks satisfy $\beta U=V$.
+Their original-valued diagonal has the common-coordinate formula
+
+$$
+ \kappa_N(U,V)=\#\{z\in W:z^2=abN\pmod K\}\pmod2.
+$$
+
+Indeed $(x,y)\mapsto(ax,by)$ sends the counted pairs to
+$W\times W$ with product $abN$. Swapping coordinates cancels every
+off-diagonal pair in parity. The same argument gives zero-valued polars
+between masks using the same pair $a,b$.
+
+If a supplied mask family shares $e$ endpoints, all its preimages share
+$O(e(a+b))$ endpoints. Thus their cell unions and same-scale relations
+are acquired in one common partition, while preserving the original
+safe query labels. This supplies explicit packets for auxiliary
+refinement without a mask-discovery oracle. It does not establish useful
+prefix contraction: the swap acts on the full modular rectangle and its
+other paired contribution cannot be dropped from a safe-query readout.
+The packet compiler and these arithmetic identities are ordinary
+applications of the interval and involution arguments.
