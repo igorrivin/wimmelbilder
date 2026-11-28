@@ -3723,3 +3723,106 @@ subsystem has rank at least $\min(\alpha,\beta)$; taking all coordinates
 of the smaller operand attains the bound. This statement precedes
 arithmetic substitution. It directs the construction toward simplified
 or local interfaces, rather than a change of raw global orientations.
+
+## 61. Exact coalescence of parallel affine pieces
+
+Two distinct parallel affine cosets over $\mathbb F_2$ have an affine
+union. Suppose the same full-row-rank matrix $A$ describes both
+supports, with right-hand sides $b\ne c$. Put $\delta=b+c$ and choose
+$k$ with $\delta_k=1$. The parent equations are
+$$
+ (Ax)_i+b_i=\delta_i((Ax)_k+b_k),\qquad i\ne k.
+$$
+They say that $Ax+b$ is either zero or $\delta$. Thus their solution
+set is exactly the disjoint union of the children. The equations have
+rank one less than $A$: replace augmented row $i$ by row $i$ plus
+$\delta_i$ times row $k$, then remove row $k$. Therefore
+$$
+ w[Ax=b]+w[Ax=c]=w[Ax+b\in\mathrm{span}\{b+c\}].
+$$
+The parent keeps weight $w$, including when it overlaps another piece
+in the same weighted representation.
+[ParallelCosetMerge](../formalization/Wimmelbilder/ParallelCosetMerge.lean)
+checks the coordinate characterization, disjointness and natural-number
+weighted identity; canonical row operations and rank are ordinary proofs.
+
+This permits exact merging of distinct supports. One deterministic
+policy maintains a table of canonical supports and an index by linear
+row space and positive integer weight. An incoming term first combines
+with an identical support; otherwise it combines with an equal-weight
+parallel support, and the parent is reinserted by the same rule. Every
+such reduction removes one represented term. If $T$ nonzero terms enter one
+merge invocation, $R$ remain, $J$ identical-support combinations occur
+and $C$ parallel combinations occur, then
+$$
+                              T=R+J+C.
+$$
+Key construction and row normalization are polynomial in their explicit
+descriptors. Sorted or balanced comparison dictionaries suffice for a
+polynomial overhead per processed term without assuming constant-time
+hashing. This bounds the merging stage in terms of $T$; it does not
+bound the products that generated those $T$ inputs.
+
+The policy is not confluent. Six unit point indicators at
+$\{0,1,2,3,4,5\}\subseteq\mathbb F_2^3$ can merge to a plane and a
+line, or to three lines of distinct directions. Both terminal
+representations are exact. Consequently a low-cost merge identity
+does not imply that every merge order minimizes the representation.
+
+A local example explains why coalescence is useful. After summing the
+private output $z$ of $z+ab=0$, the two source branches become
+$[a=0]+[a=1]=1$, retaining both operand variables. The parallel merge
+removes a dependence that identical-support merging would retain.
+By contrast, before summing any output, the graph of $m$ independent
+AND gates has $4^m$ points and every affine subset has dimension at
+most $m$: its projection into each three-coordinate gate graph has
+dimension at most one. Any positive affine cover therefore needs at
+least $2^m$ supports. This is a statement about that retained interface,
+not a lower bound on scalar counting or on semiprime factorization.
+The resulting target is a bound along an arithmetic elimination
+schedule that preserves all remaining couplings.
+
+## 62. Compressing an affine family before enumerating its members
+
+Suppose a family of terms is supplied implicitly by matrices $A,B$,
+an offset $b$, and one common nonnegative integer weight $w$:
+$$
+ F(x)=\sum_{\sigma\in\mathbb F_2^d}w[Ax=b+B\sigma].
+$$
+Choose $Q$ with $\ker Q=\mathrm{im}B$, and put $r=\mathrm{rank}B$.
+The fiber of $B$ at a point of its image is a translate of $\ker B$,
+which has $2^{d-r}$ elements. Therefore
+$$
+                 F(x)=w\,2^{d-r}[Q(Ax+b)=0].
+$$
+Gaussian elimination constructs $Q$ and $r$ from the supplied matrix
+$B$ in polynomial bit work. The output weight needs at most $d$ more
+bits than $w$. No enumeration of the $2^d$ selectors is needed.
+Dependent columns of $B$ correspond to repeated children and explain
+why the kernel multiplicity must be retained. Restrictions on selectors
+can be incorporated as additional affine equations before projection.
+
+[AffineBundleCount](../formalization/Wimmelbilder/AffineBundleCount.lean)
+checks the finite equal-weight sum using the kernel cardinality and a
+supplied exact quotient test, including an arbitrary target pullback.
+The matrix construction and the rank-nullity expression $2^{d-r}$
+are ordinary proofs. The two-coset rule is the case $d=r=1$.
+
+This identifies an acquisition target stronger than merging an already
+expanded list: recognize a consumed multiplication block whose remaining
+families have a common support matrix, affine selector dependence on the
+right-hand side, and common weights. All constraints coupling those
+selectors to the remaining circuit must be included in the represented
+message. Selector-dependent matrices or weights do not satisfy the
+displayed hypothesis merely because each fixed selector gives an
+affine piece. A polynomial bound on the acquisition and number of these
+families along the required pinned contractions would give the counting
+bound needed by the factor-readout reduction.
+
+The distinction is visible in one source gate. Cutting $z+ab=0$ at
+$a=\sigma$ gives $z+\sigma b=0$: the selector changes the matrix
+coefficient of the retained variable $b$. Summing a private $z$ removes
+this dependence, but a carry or output used by an unconsumed constraint
+cannot be summed separately. The next block lemma must eliminate these
+selector--boundary products within a valid joint projection, or bound
+the number of pieces required to retain them.

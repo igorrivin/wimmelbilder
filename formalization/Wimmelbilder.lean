@@ -71,3 +71,5 @@ import Wimmelbilder.QuadraticPhaseElimination
 import Wimmelbilder.QuadraticPhaseStep
 import Wimmelbilder.RankTwoAffineSplit
 import Wimmelbilder.RankTwoOrientations
+import Wimmelbilder.ParallelCosetMerge
+import Wimmelbilder.AffineBundleCount

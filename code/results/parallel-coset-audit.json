@@ -1,0 +1,3990 @@
+{
+  "all_passed": true,
+  "audit_accounting": {
+    "all_reported_audit_passes": {
+      "arithmetic_replay_calls": 240,
+      "descriptor_replay_calls": 5,
+      "local_count_calls": 6693
+    },
+    "development_record_binding": {
+      "bytes": 29656,
+      "path": "code/results/parallel-coset-audit-development.json",
+      "sha256": "a2a404e79bc2dcb1ba9d7d4929b526d3bce9774bac592c63d1fad076d4fbed41"
+    },
+    "final_pass": {
+      "arithmetic_replay_calls": 120,
+      "higher_cap_descriptor_calls": 2,
+      "local_count_calls": 1675,
+      "original_descriptor_calls": 2
+    },
+    "scope": "Audit repetitions are separate from the producer ledger of 228 arithmetic and four descriptor calls."
+  },
+  "auditor_binding": {
+    "bytes": 31945,
+    "path": "code/check_parallel_coset_compiler.py",
+    "sha256": "53817b9356bd023e0b301c733c2d268b017a60d0c3f8d35341cd201c1b547d3f"
+  },
+  "cap_and_rejection_checks": {
+    "controls": [
+      {
+        "control": "parallel_pair_under_one_key_cap",
+        "passed": true
+      },
+      {
+        "control": "four_point_transient_key_cap",
+        "passed": true
+      },
+      {
+        "control": "four_point_two_key_completion",
+        "passed": true
+      },
+      {
+        "control": "empty_stream_zero_key_cap",
+        "passed": true
+      },
+      {
+        "control": "initial_coefficient_cap",
+        "passed": true
+      },
+      {
+        "control": "summed_coefficient_cap",
+        "passed": true
+      },
+      {
+        "control": "merge_step_cap",
+        "passed": true
+      },
+      {
+        "control": "input_variables",
+        "passed": true,
+        "result": {
+          "caps": {
+            "max_coefficient_bits": 16384,
+            "max_equations": 4096,
+            "max_steps": 3000000,
+            "max_term_products": 20000,
+            "max_terms": 2048,
+            "max_variables": 0
+          },
+          "cut": 0,
+          "order": "ascending",
+          "reason": "input_variables",
+          "stage": "input",
+          "status": "resource_limit",
+          "trace": [],
+          "variables": 1,
+          "work": {
+            "affine_forced_eliminations": 0,
+            "free_eliminations": 0,
+            "max_coefficient_bits": 0,
+            "max_list_terms": 0,
+            "normalizations": 0,
+            "phase_eliminations": 0,
+            "steps": 0,
+            "term_products": 0
+          }
+        }
+      },
+      {
+        "control": "input_equations",
+        "passed": true,
+        "result": {
+          "caps": {
+            "max_coefficient_bits": 16384,
+            "max_equations": 0,
+            "max_steps": 3000000,
+            "max_term_products": 20000,
+            "max_terms": 2048,
+            "max_variables": 512
+          },
+          "cut": 0,
+          "order": "ascending",
+          "reason": "input_equations",
+          "stage": "input",
+          "status": "resource_limit",
+          "trace": [],
+          "variables": 2,
+          "work": {
+            "affine_forced_eliminations": 0,
+            "free_eliminations": 0,
+            "max_coefficient_bits": 0,
+            "max_list_terms": 0,
+            "normalizations": 0,
+            "phase_eliminations": 0,
+            "steps": 0,
+            "term_products": 0
+          }
+        }
+      },
+      {
+        "control": "count_steps",
+        "passed": true,
+        "result": {
+          "caps": {
+            "max_coefficient_bits": 16384,
+            "max_equations": 4096,
+            "max_steps": 0,
+            "max_term_products": 20000,
+            "max_terms": 2048,
+            "max_variables": 512
+          },
+          "cut": 0,
+          "order": "ascending",
+          "reason": "steps",
+          "stage": "input",
+          "status": "resource_limit",
+          "trace": [],
+          "variables": 2,
+          "work": {
+            "affine_forced_eliminations": 0,
+            "free_eliminations": 0,
+            "input_monomials": 1,
+            "max_coefficient_bits": 0,
+            "max_list_terms": 0,
+            "normalizations": 0,
+            "phase_eliminations": 0,
+            "steps": 1,
+            "term_products": 0
+          }
+        }
+      },
+      {
+        "control": "count_term_products",
+        "passed": true,
+        "result": {
+          "active_variable": 0,
+          "caps": {
+            "max_coefficient_bits": 16384,
+            "max_equations": 4096,
+            "max_steps": 3000000,
+            "max_term_products": 0,
+            "max_terms": 2048,
+            "max_variables": 512
+          },
+          "cut": 0,
+          "equation_digest": "47c3a90bd5731fde4c4a53e43513ec5b6028c602751acc2df4e9af3c2ae480df",
+          "equations": 2,
+          "order": "ascending",
+          "preprocessing": {
+            "affine_rank": 0,
+            "free_variables": 3,
+            "passes": 1,
+            "quadratic_digest": "47c3a90bd5731fde4c4a53e43513ec5b6028c602751acc2df4e9af3c2ae480df",
+            "quadratic_equations": 2,
+            "remaining_variables": [
+              0,
+              1,
+              2
+            ]
+          },
+          "reason": "term_products",
+          "source_certificates": [
+            {
+              "base_ell": 0,
+              "base_u": 2,
+              "base_v": 4,
+              "cut": 0,
+              "ell": 0,
+              "kind": "rank_two",
+              "normalized_pieces": [
+                {
+                  "rows": [
+                    2
+                  ],
+                  "weight": 1
+                },
+                {
+                  "rows": [
+                    4,
+                    3
+                  ],
+                  "weight": 1
+                }
+              ],
+              "pivot_pair": 3,
+              "polynomial": [
+                3
+              ],
+              "u": 2,
+              "v": 4
+            },
+            {
+              "base_ell": 0,
+              "base_u": 2,
+              "base_v": 8,
+              "cut": 0,
+              "ell": 0,
+              "kind": "rank_two",
+              "normalized_pieces": [
+                {
+                  "rows": [
+                    2
+                  ],
+                  "weight": 1
+                },
+                {
+                  "rows": [
+                    8,
+                    3
+                  ],
+                  "weight": 1
+                }
+              ],
+              "pivot_pair": 5,
+              "polynomial": [
+                5
+              ],
+              "u": 2,
+              "v": 8
+            }
+          ],
+          "stage": "bucket_join",
+          "status": "resource_limit",
+          "trace": [],
+          "variables": 3,
+          "work": {
+            "affine_backward_tests": 2,
+            "affine_forced_eliminations": 0,
+            "affine_pivot_tests": 4,
+            "affine_rows": 8,
+            "coefficient_additions": 4,
+            "coefficient_operand_bit_proxy": 4,
+            "coset_direction_rows": 6,
+            "coset_group_lookups": 4,
+            "coset_index_insertions": 4,
+            "coset_input_terms": 4,
+            "coset_key_bit_proxy": 23,
+            "coset_sort_comparison_proxy": 8,
+            "coset_support_lookups": 4,
+            "factor_scope_tests": 2,
+            "free_eliminations": 0,
+            "input_monomials": 2,
+            "max_coefficient_bits": 1,
+            "max_list_terms": 2,
+            "normalizations": 4,
+            "phase_eliminations": 0,
+            "polynomial_term_visits": 16,
+            "preprocess_passes": 1,
+            "scope_rows": 6,
+            "source_decomposition_terms": 2,
+            "source_identity_certificates": 2,
+            "source_polynomial_products": 2,
+            "steps": 144,
+            "substitution_monomials": 2,
+            "substitution_output_terms": 2,
+            "substitution_products": 4,
+            "term_key_bit_proxy": 19,
+            "term_key_visits": 4,
+            "term_products": 1
+          }
+        }
+      },
+      {
+        "control": "count_list_terms",
+        "passed": true,
+        "result": {
+          "caps": {
+            "max_coefficient_bits": 16384,
+            "max_equations": 4096,
+            "max_steps": 3000000,
+            "max_term_products": 20000,
+            "max_terms": 1,
+            "max_variables": 512
+          },
+          "cut": 0,
+          "equation_digest": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+          "equations": 1,
+          "order": "ascending",
+          "preprocessing": {
+            "affine_rank": 0,
+            "free_variables": 2,
+            "passes": 1,
+            "quadratic_digest": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+            "quadratic_equations": 1,
+            "remaining_variables": [
+              0,
+              1
+            ]
+          },
+          "reason": "list_terms",
+          "source_certificates": [],
+          "stage": "source_affine_lists",
+          "status": "resource_limit",
+          "trace": [],
+          "variables": 2,
+          "work": {
+            "affine_backward_tests": 1,
+            "affine_forced_eliminations": 0,
+            "affine_pivot_tests": 2,
+            "affine_rows": 4,
+            "coefficient_additions": 2,
+            "coefficient_operand_bit_proxy": 2,
+            "free_eliminations": 0,
+            "input_monomials": 1,
+            "max_coefficient_bits": 1,
+            "max_list_terms": 1,
+            "normalizations": 2,
+            "phase_eliminations": 0,
+            "polynomial_term_visits": 8,
+            "preprocess_passes": 1,
+            "rejected_list_size": 2,
+            "source_decomposition_terms": 1,
+            "source_identity_certificates": 1,
+            "source_polynomial_products": 1,
+            "steps": 41,
+            "substitution_monomials": 1,
+            "substitution_output_terms": 1,
+            "substitution_products": 2,
+            "term_key_bit_proxy": 9,
+            "term_key_visits": 2,
+            "term_products": 0
+          }
+        }
+      },
+      {
+        "control": "count_coefficient_bits",
+        "passed": true,
+        "result": {
+          "active_variable": 0,
+          "caps": {
+            "max_coefficient_bits": 1,
+            "max_equations": 4096,
+            "max_steps": 3000000,
+            "max_term_products": 20000,
+            "max_terms": 2048,
+            "max_variables": 512
+          },
+          "cut": 0,
+          "equation_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "equations": 0,
+          "order": "ascending",
+          "preprocessing": {
+            "affine_rank": 0,
+            "free_variables": 1,
+            "passes": 1,
+            "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "quadratic_equations": 0,
+            "remaining_variables": [
+              0
+            ]
+          },
+          "reason": "coefficient_bits",
+          "source_certificates": [],
+          "stage": "bucket_selection",
+          "status": "resource_limit",
+          "trace": [],
+          "variables": 1,
+          "work": {
+            "affine_forced_eliminations": 0,
+            "coefficient_multiplications": 1,
+            "coefficient_operand_bit_proxy": 2,
+            "free_eliminations": 0,
+            "max_coefficient_bits": 2,
+            "max_list_terms": 0,
+            "normalizations": 0,
+            "phase_eliminations": 0,
+            "preprocess_passes": 1,
+            "steps": 4,
+            "term_products": 0
+          }
+        }
+      }
+    ],
+    "invalid_parallel_pairs": 7,
+    "invalid_terms": 4,
+    "rank_four_rejection": {
+      "caps": {
+        "max_coefficient_bits": 16384,
+        "max_equations": 4096,
+        "max_steps": 3000000,
+        "max_term_products": 20000,
+        "max_terms": 2048,
+        "max_variables": 512
+      },
+      "cut": 0,
+      "equation_digest": "ddb8c5a5aacd0385bcd9e5f9507079fea8fd3a605bf0a67d8c4c4590c8bcfab4",
+      "equations": 1,
+      "order": "ascending",
+      "preprocessing": {
+        "affine_rank": 0,
+        "free_variables": 4,
+        "passes": 1,
+        "quadratic_digest": "ddb8c5a5aacd0385bcd9e5f9507079fea8fd3a605bf0a67d8c4c4590c8bcfab4",
+        "quadratic_equations": 1,
+        "remaining_variables": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "reason": "nonaffine_rank_two_remainder",
+      "source_certificates": [],
+      "stage": "source_affine_lists",
+      "status": "unsupported_source",
+      "trace": [],
+      "variables": 4,
+      "work": {
+        "affine_forced_eliminations": 0,
+        "free_eliminations": 0,
+        "input_monomials": 2,
+        "max_coefficient_bits": 0,
+        "max_list_terms": 0,
+        "normalizations": 0,
+        "phase_eliminations": 0,
+        "polynomial_term_visits": 11,
+        "preprocess_passes": 1,
+        "source_decomposition_terms": 2,
+        "steps": 24,
+        "substitution_monomials": 2,
+        "substitution_output_terms": 2,
+        "substitution_products": 4,
+        "term_products": 0
+      }
+    }
+  },
+  "declared_scaling": {
+    "arithmetic_replay_calls": 120,
+    "audit_scaling_attempts": 1,
+    "declaration_binding": {
+      "bytes": 44339,
+      "path": "code/results/parallel-coset-declaration.json",
+      "sha256": "c30162e27439c9e7099285e82d6f87f47cc904c803a2822867893cd1c6e3a9c2"
+    },
+    "descriptor_controls": [
+      {
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 2048,
+        "work": {
+          "affine_backward_tests": 2674,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 2674,
+          "affine_rows": 248,
+          "coset_direction_rows": 1102,
+          "coset_group_lookups": 24,
+          "coset_index_insertions": 13,
+          "coset_index_removals": 11,
+          "coset_input_terms": 14,
+          "coset_key_bit_proxy": 2245175,
+          "coset_parent_rows": 259,
+          "coset_rhs_comparisons": 259,
+          "coset_support_lookups": 24,
+          "descriptor_input_bits": 782784,
+          "free_eliminations": 0,
+          "max_coefficient_bits": 2,
+          "max_list_terms": 3,
+          "normalizations": 11,
+          "parallel_coset_merges": 11,
+          "phase_eliminations": 0,
+          "steps": 3035283,
+          "term_products": 0
+        }
+      },
+      {
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 4096,
+        "work": {
+          "affine_backward_tests": 737,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 737,
+          "affine_rows": 68,
+          "coset_direction_rows": 354,
+          "coset_group_lookups": 8,
+          "coset_index_insertions": 5,
+          "coset_index_removals": 3,
+          "coset_input_terms": 6,
+          "coset_key_bit_proxy": 1446244,
+          "coset_parent_rows": 71,
+          "coset_rhs_comparisons": 71,
+          "coset_support_lookups": 8,
+          "descriptor_input_bits": 1569216,
+          "free_eliminations": 0,
+          "max_coefficient_bits": 2,
+          "max_list_terms": 2,
+          "normalizations": 3,
+          "parallel_coset_merges": 3,
+          "phase_eliminations": 0,
+          "steps": 3017534,
+          "term_products": 0
+        }
+      }
+    ],
+    "descriptor_replay_calls": 2,
+    "independent_gate_reference_binding": {
+      "bytes": 27266,
+      "path": "code/check_quadratic_phase_compiler.py",
+      "sha256": "11cd3bd93dc685ef7e05e52dda09c845a1cf84e8b8d7c834b27c9baaa551b803"
+    },
+    "initial_attempt_audit": {
+      "all_108_progress_rows_matched": true,
+      "binding": {
+        "bytes": 91169,
+        "path": "code/results/parallel-coset-initial-attempt.json",
+        "sha256": "2fdfe8bc4ee2163f427a545557290886e76a43018d45034dc0527873cd090680"
+      },
+      "exact_source_change_checked": true,
+      "history": {
+        "arithmetic_compiler_calls": 228,
+        "audit_work": "Recorded separately by independent checker.",
+        "descriptor_calls": 2,
+        "initial_attempt_compiler_calls": 108,
+        "initial_attempt_path": "results/parallel-coset-initial-attempt.json",
+        "initial_attempt_sha256": "2fdfe8bc4ee2163f427a545557290886e76a43018d45034dc0527873cd090680",
+        "initial_work_reconstructed": {
+          "attempted_plans": 10,
+          "circuit_builds": 27,
+          "products": 86632,
+          "steps": 270274386
+        },
+        "public_scaling_attempts": 2
+      },
+      "rejected_planning_call_reproduced": true
+    },
+    "integer_references": [
+      {
+        "N": 1517,
+        "alpha": 6,
+        "beta": 6,
+        "count": 2,
+        "gate_control_assignments": 47,
+        "gate_evaluations": 4512,
+        "integer_divisions": 16,
+        "odd_first_operands_tested": 16,
+        "original_equation_evaluations": 5264,
+        "pairs": [
+          [
+            37,
+            41
+          ],
+          [
+            41,
+            37
+          ]
+        ],
+        "pins": []
+      },
+      {
+        "N": 1517,
+        "alpha": 6,
+        "beta": 6,
+        "count": 0,
+        "gate_control_assignments": 45,
+        "gate_evaluations": 4320,
+        "integer_divisions": 8,
+        "odd_first_operands_tested": 16,
+        "original_equation_evaluations": 5085,
+        "pairs": [],
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 1517,
+        "alpha": 6,
+        "beta": 6,
+        "count": 0,
+        "gate_control_assignments": 45,
+        "gate_evaluations": 4320,
+        "integer_divisions": 4,
+        "odd_first_operands_tested": 16,
+        "original_equation_evaluations": 5130,
+        "pairs": [],
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 2257,
+        "alpha": 6,
+        "beta": 6,
+        "count": 2,
+        "gate_control_assignments": 48,
+        "gate_evaluations": 4608,
+        "integer_divisions": 16,
+        "odd_first_operands_tested": 16,
+        "original_equation_evaluations": 5376,
+        "pairs": [
+          [
+            37,
+            61
+          ],
+          [
+            61,
+            37
+          ]
+        ],
+        "pins": []
+      },
+      {
+        "N": 2257,
+        "alpha": 6,
+        "beta": 6,
+        "count": 0,
+        "gate_control_assignments": 46,
+        "gate_evaluations": 4416,
+        "integer_divisions": 8,
+        "odd_first_operands_tested": 16,
+        "original_equation_evaluations": 5198,
+        "pairs": [],
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 2257,
+        "alpha": 6,
+        "beta": 6,
+        "count": 0,
+        "gate_control_assignments": 46,
+        "gate_evaluations": 4416,
+        "integer_divisions": 4,
+        "odd_first_operands_tested": 16,
+        "original_equation_evaluations": 5244,
+        "pairs": [],
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 4757,
+        "alpha": 7,
+        "beta": 7,
+        "count": 2,
+        "gate_control_assignments": 50,
+        "gate_evaluations": 6650,
+        "integer_divisions": 32,
+        "odd_first_operands_tested": 32,
+        "original_equation_evaluations": 7550,
+        "pairs": [
+          [
+            67,
+            71
+          ],
+          [
+            71,
+            67
+          ]
+        ],
+        "pins": []
+      },
+      {
+        "N": 4757,
+        "alpha": 7,
+        "beta": 7,
+        "count": 2,
+        "gate_control_assignments": 50,
+        "gate_evaluations": 6650,
+        "integer_divisions": 16,
+        "odd_first_operands_tested": 32,
+        "original_equation_evaluations": 7600,
+        "pairs": [
+          [
+            67,
+            71
+          ],
+          [
+            71,
+            67
+          ]
+        ],
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 4757,
+        "alpha": 7,
+        "beta": 7,
+        "count": 1,
+        "gate_control_assignments": 49,
+        "gate_evaluations": 6517,
+        "integer_divisions": 8,
+        "odd_first_operands_tested": 32,
+        "original_equation_evaluations": 7497,
+        "pairs": [
+          [
+            71,
+            67
+          ]
+        ],
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 8509,
+        "alpha": 7,
+        "beta": 7,
+        "count": 2,
+        "gate_control_assignments": 50,
+        "gate_evaluations": 6650,
+        "integer_divisions": 32,
+        "odd_first_operands_tested": 32,
+        "original_equation_evaluations": 7550,
+        "pairs": [
+          [
+            67,
+            127
+          ],
+          [
+            127,
+            67
+          ]
+        ],
+        "pins": []
+      },
+      {
+        "N": 8509,
+        "alpha": 7,
+        "beta": 7,
+        "count": 2,
+        "gate_control_assignments": 50,
+        "gate_evaluations": 6650,
+        "integer_divisions": 16,
+        "odd_first_operands_tested": 32,
+        "original_equation_evaluations": 7600,
+        "pairs": [
+          [
+            67,
+            127
+          ],
+          [
+            127,
+            67
+          ]
+        ],
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 8509,
+        "alpha": 7,
+        "beta": 7,
+        "count": 1,
+        "gate_control_assignments": 49,
+        "gate_evaluations": 6517,
+        "integer_divisions": 8,
+        "odd_first_operands_tested": 32,
+        "original_equation_evaluations": 7497,
+        "pairs": [
+          [
+            127,
+            67
+          ]
+        ],
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 17947,
+        "alpha": 8,
+        "beta": 8,
+        "count": 2,
+        "gate_control_assignments": 50,
+        "gate_evaluations": 8800,
+        "integer_divisions": 64,
+        "odd_first_operands_tested": 64,
+        "original_equation_evaluations": 9800,
+        "pairs": [
+          [
+            131,
+            137
+          ],
+          [
+            137,
+            131
+          ]
+        ],
+        "pins": []
+      },
+      {
+        "N": 17947,
+        "alpha": 8,
+        "beta": 8,
+        "count": 1,
+        "gate_control_assignments": 49,
+        "gate_evaluations": 8624,
+        "integer_divisions": 32,
+        "odd_first_operands_tested": 64,
+        "original_equation_evaluations": 9653,
+        "pairs": [
+          [
+            131,
+            137
+          ]
+        ],
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 17947,
+        "alpha": 8,
+        "beta": 8,
+        "count": 0,
+        "gate_control_assignments": 48,
+        "gate_evaluations": 8448,
+        "integer_divisions": 16,
+        "odd_first_operands_tested": 64,
+        "original_equation_evaluations": 9504,
+        "pairs": [],
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 32881,
+        "alpha": 8,
+        "beta": 8,
+        "count": 2,
+        "gate_control_assignments": 50,
+        "gate_evaluations": 8800,
+        "integer_divisions": 64,
+        "odd_first_operands_tested": 64,
+        "original_equation_evaluations": 9800,
+        "pairs": [
+          [
+            131,
+            251
+          ],
+          [
+            251,
+            131
+          ]
+        ],
+        "pins": []
+      },
+      {
+        "N": 32881,
+        "alpha": 8,
+        "beta": 8,
+        "count": 2,
+        "gate_control_assignments": 50,
+        "gate_evaluations": 8800,
+        "integer_divisions": 32,
+        "odd_first_operands_tested": 64,
+        "original_equation_evaluations": 9850,
+        "pairs": [
+          [
+            131,
+            251
+          ],
+          [
+            251,
+            131
+          ]
+        ],
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 32881,
+        "alpha": 8,
+        "beta": 8,
+        "count": 0,
+        "gate_control_assignments": 48,
+        "gate_evaluations": 8448,
+        "integer_divisions": 16,
+        "odd_first_operands_tested": 64,
+        "original_equation_evaluations": 9504,
+        "pairs": [],
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 67591,
+        "alpha": 9,
+        "beta": 9,
+        "count": 2,
+        "gate_control_assignments": 50,
+        "gate_evaluations": 11250,
+        "integer_divisions": 128,
+        "odd_first_operands_tested": 128,
+        "original_equation_evaluations": 12350,
+        "pairs": [
+          [
+            257,
+            263
+          ],
+          [
+            263,
+            257
+          ]
+        ],
+        "pins": []
+      },
+      {
+        "N": 67591,
+        "alpha": 9,
+        "beta": 9,
+        "count": 1,
+        "gate_control_assignments": 49,
+        "gate_evaluations": 11025,
+        "integer_divisions": 64,
+        "odd_first_operands_tested": 128,
+        "original_equation_evaluations": 12152,
+        "pairs": [
+          [
+            263,
+            257
+          ]
+        ],
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 67591,
+        "alpha": 9,
+        "beta": 9,
+        "count": 1,
+        "gate_control_assignments": 49,
+        "gate_evaluations": 11025,
+        "integer_divisions": 32,
+        "odd_first_operands_tested": 128,
+        "original_equation_evaluations": 12201,
+        "pairs": [
+          [
+            263,
+            257
+          ]
+        ],
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 130813,
+        "alpha": 9,
+        "beta": 9,
+        "count": 2,
+        "gate_control_assignments": 50,
+        "gate_evaluations": 11250,
+        "integer_divisions": 128,
+        "odd_first_operands_tested": 128,
+        "original_equation_evaluations": 12350,
+        "pairs": [
+          [
+            257,
+            509
+          ],
+          [
+            509,
+            257
+          ]
+        ],
+        "pins": []
+      },
+      {
+        "N": 130813,
+        "alpha": 9,
+        "beta": 9,
+        "count": 0,
+        "gate_control_assignments": 48,
+        "gate_evaluations": 10800,
+        "integer_divisions": 64,
+        "odd_first_operands_tested": 128,
+        "original_equation_evaluations": 11904,
+        "pairs": [],
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 130813,
+        "alpha": 9,
+        "beta": 9,
+        "count": 0,
+        "gate_control_assignments": 48,
+        "gate_evaluations": 10800,
+        "integer_divisions": 32,
+        "odd_first_operands_tested": 128,
+        "original_equation_evaluations": 11952,
+        "pairs": [],
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 8402929,
+        "alpha": 12,
+        "beta": 12,
+        "count": 2,
+        "gate_control_assignments": 50,
+        "gate_evaluations": 20400,
+        "integer_divisions": 1024,
+        "odd_first_operands_tested": 1024,
+        "original_equation_evaluations": 21800,
+        "pairs": [
+          [
+            2053,
+            4093
+          ],
+          [
+            4093,
+            2053
+          ]
+        ],
+        "pins": []
+      },
+      {
+        "N": 8402929,
+        "alpha": 12,
+        "beta": 12,
+        "count": 0,
+        "gate_control_assignments": 48,
+        "gate_evaluations": 19584,
+        "integer_divisions": 512,
+        "odd_first_operands_tested": 1024,
+        "original_equation_evaluations": 20976,
+        "pairs": [],
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 8402929,
+        "alpha": 12,
+        "beta": 12,
+        "count": 0,
+        "gate_control_assignments": 48,
+        "gate_evaluations": 19584,
+        "integer_divisions": 256,
+        "odd_first_operands_tested": 1024,
+        "original_equation_evaluations": 21024,
+        "pairs": [],
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 2147188691,
+        "alpha": 16,
+        "beta": 16,
+        "count": 2,
+        "gate_control_assignments": 50,
+        "gate_evaluations": 36800,
+        "integer_divisions": 16384,
+        "odd_first_operands_tested": 16384,
+        "original_equation_evaluations": 38600,
+        "pairs": [
+          [
+            32771,
+            65521
+          ],
+          [
+            65521,
+            32771
+          ]
+        ],
+        "pins": []
+      },
+      {
+        "N": 2147188691,
+        "alpha": 16,
+        "beta": 16,
+        "count": 1,
+        "gate_control_assignments": 49,
+        "gate_evaluations": 36064,
+        "integer_divisions": 8192,
+        "odd_first_operands_tested": 16384,
+        "original_equation_evaluations": 37877,
+        "pairs": [
+          [
+            32771,
+            65521
+          ]
+        ],
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "N": 2147188691,
+        "alpha": 16,
+        "beta": 16,
+        "count": 0,
+        "gate_control_assignments": 48,
+        "gate_evaluations": 35328,
+        "integer_divisions": 4096,
+        "odd_first_operands_tested": 16384,
+        "original_equation_evaluations": 37152,
+        "pairs": [],
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    ],
+    "public_scaling_history": {
+      "arithmetic_compiler_calls": 228,
+      "audit_work": "Recorded separately by independent checker.",
+      "descriptor_calls": 2,
+      "initial_attempt_compiler_calls": 108,
+      "initial_attempt_path": "results/parallel-coset-initial-attempt.json",
+      "initial_attempt_sha256": "2fdfe8bc4ee2163f427a545557290886e76a43018d45034dc0527873cd090680",
+      "initial_work_reconstructed": {
+        "attempted_plans": 10,
+        "circuit_builds": 27,
+        "products": 86632,
+        "steps": 270274386
+      },
+      "public_scaling_attempts": 2
+    },
+    "records": [
+      {
+        "N": 1517,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "bd19885a4de1984580cc62ccdaa376f455cf461e1ad13d4c5d67dafe69c871fd",
+        "compiler": "identical_support",
+        "count": 2,
+        "equations": 112,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": null,
+        "status": "complete",
+        "variables": 108
+      },
+      {
+        "N": 1517,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "bd19885a4de1984580cc62ccdaa376f455cf461e1ad13d4c5d67dafe69c871fd",
+        "compiler": "parallel_coset",
+        "count": 2,
+        "equations": 112,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": null,
+        "status": "complete",
+        "variables": 108
+      },
+      {
+        "N": 1517,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "bd19885a4de1984580cc62ccdaa376f455cf461e1ad13d4c5d67dafe69c871fd",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 112,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 108
+      },
+      {
+        "N": 1517,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "bd19885a4de1984580cc62ccdaa376f455cf461e1ad13d4c5d67dafe69c871fd",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 112,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 108
+      },
+      {
+        "N": 1517,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "64d7d9c00fd1ca6d6bac6543efa180e6f2372cae583177693c91cea6acbac781",
+        "compiler": "identical_support",
+        "count": 0,
+        "equations": 113,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 108
+      },
+      {
+        "N": 1517,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "64d7d9c00fd1ca6d6bac6543efa180e6f2372cae583177693c91cea6acbac781",
+        "compiler": "parallel_coset",
+        "count": 0,
+        "equations": 113,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 108
+      },
+      {
+        "N": 1517,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "64d7d9c00fd1ca6d6bac6543efa180e6f2372cae583177693c91cea6acbac781",
+        "compiler": "identical_support",
+        "count": 0,
+        "equations": 113,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 108
+      },
+      {
+        "N": 1517,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "64d7d9c00fd1ca6d6bac6543efa180e6f2372cae583177693c91cea6acbac781",
+        "compiler": "parallel_coset",
+        "count": 0,
+        "equations": 113,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 108
+      },
+      {
+        "N": 1517,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "5648d8c629534527d994ae6aeb351efcb7fc3c4164215d530d509261d68c225d",
+        "compiler": "identical_support",
+        "count": 0,
+        "equations": 114,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 108
+      },
+      {
+        "N": 1517,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "5648d8c629534527d994ae6aeb351efcb7fc3c4164215d530d509261d68c225d",
+        "compiler": "parallel_coset",
+        "count": 0,
+        "equations": 114,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 108
+      },
+      {
+        "N": 1517,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "5648d8c629534527d994ae6aeb351efcb7fc3c4164215d530d509261d68c225d",
+        "compiler": "identical_support",
+        "count": 0,
+        "equations": 114,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 108
+      },
+      {
+        "N": 1517,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "5648d8c629534527d994ae6aeb351efcb7fc3c4164215d530d509261d68c225d",
+        "compiler": "parallel_coset",
+        "count": 0,
+        "equations": 114,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 108
+      },
+      {
+        "N": 2257,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "bad935e2d3af5aeac3c78e860b6ab76f5211946bb64f0093accc811b5a0bc135",
+        "compiler": "identical_support",
+        "count": 2,
+        "equations": 112,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": null,
+        "status": "complete",
+        "variables": 108
+      },
+      {
+        "N": 2257,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "bad935e2d3af5aeac3c78e860b6ab76f5211946bb64f0093accc811b5a0bc135",
+        "compiler": "parallel_coset",
+        "count": 2,
+        "equations": 112,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": null,
+        "status": "complete",
+        "variables": 108
+      },
+      {
+        "N": 2257,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "bad935e2d3af5aeac3c78e860b6ab76f5211946bb64f0093accc811b5a0bc135",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 112,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 108
+      },
+      {
+        "N": 2257,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "bad935e2d3af5aeac3c78e860b6ab76f5211946bb64f0093accc811b5a0bc135",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 112,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 108
+      },
+      {
+        "N": 2257,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "0b97098efa299338c2fb97fa9620b1fe0eea14c4a7f916dc6f08a80e0c341b8f",
+        "compiler": "identical_support",
+        "count": 0,
+        "equations": 113,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 108
+      },
+      {
+        "N": 2257,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "0b97098efa299338c2fb97fa9620b1fe0eea14c4a7f916dc6f08a80e0c341b8f",
+        "compiler": "parallel_coset",
+        "count": 0,
+        "equations": 113,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 108
+      },
+      {
+        "N": 2257,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "0b97098efa299338c2fb97fa9620b1fe0eea14c4a7f916dc6f08a80e0c341b8f",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 113,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 108
+      },
+      {
+        "N": 2257,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "0b97098efa299338c2fb97fa9620b1fe0eea14c4a7f916dc6f08a80e0c341b8f",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 113,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 108
+      },
+      {
+        "N": 2257,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "918d45220fcacb62eba602fe87dd55076beab8868e3bcf4b46bea27e13a09539",
+        "compiler": "identical_support",
+        "count": 0,
+        "equations": 114,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 108
+      },
+      {
+        "N": 2257,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "918d45220fcacb62eba602fe87dd55076beab8868e3bcf4b46bea27e13a09539",
+        "compiler": "parallel_coset",
+        "count": 0,
+        "equations": 114,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 108
+      },
+      {
+        "N": 2257,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "918d45220fcacb62eba602fe87dd55076beab8868e3bcf4b46bea27e13a09539",
+        "compiler": "identical_support",
+        "count": 0,
+        "equations": 114,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 108
+      },
+      {
+        "N": 2257,
+        "alpha": 6,
+        "beta": 6,
+        "circuit_digest": "918d45220fcacb62eba602fe87dd55076beab8868e3bcf4b46bea27e13a09539",
+        "compiler": "parallel_coset",
+        "count": 0,
+        "equations": 114,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 108
+      },
+      {
+        "N": 4757,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "4e28af3d82e90be3d5bf4c3615202948fa4d942b8f2b241cd7f44f5231ad117d",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 151,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 147
+      },
+      {
+        "N": 4757,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "4e28af3d82e90be3d5bf4c3615202948fa4d942b8f2b241cd7f44f5231ad117d",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 151,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 147
+      },
+      {
+        "N": 4757,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "4e28af3d82e90be3d5bf4c3615202948fa4d942b8f2b241cd7f44f5231ad117d",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 151,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 147
+      },
+      {
+        "N": 4757,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "4e28af3d82e90be3d5bf4c3615202948fa4d942b8f2b241cd7f44f5231ad117d",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 151,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 147
+      },
+      {
+        "N": 4757,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "a24682daaa522d006e0b07b131d66aee081d4410791ab449356c353f854613bf",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 152,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 147
+      },
+      {
+        "N": 4757,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "a24682daaa522d006e0b07b131d66aee081d4410791ab449356c353f854613bf",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 152,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 147
+      },
+      {
+        "N": 4757,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "a24682daaa522d006e0b07b131d66aee081d4410791ab449356c353f854613bf",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 152,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 147
+      },
+      {
+        "N": 4757,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "a24682daaa522d006e0b07b131d66aee081d4410791ab449356c353f854613bf",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 152,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 147
+      },
+      {
+        "N": 4757,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "cbd048dc93500b291cbcd3012417c1f694f48c43ef8269c5f72beafaee7a0946",
+        "compiler": "identical_support",
+        "count": 1,
+        "equations": 153,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 147
+      },
+      {
+        "N": 4757,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "cbd048dc93500b291cbcd3012417c1f694f48c43ef8269c5f72beafaee7a0946",
+        "compiler": "parallel_coset",
+        "count": 1,
+        "equations": 153,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 147
+      },
+      {
+        "N": 4757,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "cbd048dc93500b291cbcd3012417c1f694f48c43ef8269c5f72beafaee7a0946",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 153,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 147
+      },
+      {
+        "N": 4757,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "cbd048dc93500b291cbcd3012417c1f694f48c43ef8269c5f72beafaee7a0946",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 153,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 147
+      },
+      {
+        "N": 8509,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "d4ee2b8be52633db1cf9f162976797e9257719296a37a7de889529c43666f031",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 151,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 147
+      },
+      {
+        "N": 8509,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "d4ee2b8be52633db1cf9f162976797e9257719296a37a7de889529c43666f031",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 151,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 147
+      },
+      {
+        "N": 8509,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "d4ee2b8be52633db1cf9f162976797e9257719296a37a7de889529c43666f031",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 151,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 147
+      },
+      {
+        "N": 8509,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "d4ee2b8be52633db1cf9f162976797e9257719296a37a7de889529c43666f031",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 151,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 147
+      },
+      {
+        "N": 8509,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "4b0608213054a93ea7bbf6531c7d25c2b5a5246e309f951a751a38101b6e687f",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 152,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 147
+      },
+      {
+        "N": 8509,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "4b0608213054a93ea7bbf6531c7d25c2b5a5246e309f951a751a38101b6e687f",
+        "compiler": "parallel_coset",
+        "count": 2,
+        "equations": 152,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 147
+      },
+      {
+        "N": 8509,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "4b0608213054a93ea7bbf6531c7d25c2b5a5246e309f951a751a38101b6e687f",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 152,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 147
+      },
+      {
+        "N": 8509,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "4b0608213054a93ea7bbf6531c7d25c2b5a5246e309f951a751a38101b6e687f",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 152,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 147
+      },
+      {
+        "N": 8509,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "8b6149feb950ff514bdb031bc418725606e2a48f4e375d64825fe53c3cba4a4a",
+        "compiler": "identical_support",
+        "count": 1,
+        "equations": 153,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 147
+      },
+      {
+        "N": 8509,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "8b6149feb950ff514bdb031bc418725606e2a48f4e375d64825fe53c3cba4a4a",
+        "compiler": "parallel_coset",
+        "count": 1,
+        "equations": 153,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 147
+      },
+      {
+        "N": 8509,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "8b6149feb950ff514bdb031bc418725606e2a48f4e375d64825fe53c3cba4a4a",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 153,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 147
+      },
+      {
+        "N": 8509,
+        "alpha": 7,
+        "beta": 7,
+        "circuit_digest": "8b6149feb950ff514bdb031bc418725606e2a48f4e375d64825fe53c3cba4a4a",
+        "compiler": "parallel_coset",
+        "count": 1,
+        "equations": 153,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": null,
+        "status": "complete",
+        "variables": 147
+      },
+      {
+        "N": 17947,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "83b2b5f06eb1da38ea60919ddb1f3ee41f8ddfd390c10314561615155f40d763",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 196,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 17947,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "83b2b5f06eb1da38ea60919ddb1f3ee41f8ddfd390c10314561615155f40d763",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 196,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 17947,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "83b2b5f06eb1da38ea60919ddb1f3ee41f8ddfd390c10314561615155f40d763",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 196,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 17947,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "83b2b5f06eb1da38ea60919ddb1f3ee41f8ddfd390c10314561615155f40d763",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 196,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 17947,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "2234f82af06612379acc58db199c8ef2a16a7859c437d12a727c03526ffc5ff3",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 197,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 17947,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "2234f82af06612379acc58db199c8ef2a16a7859c437d12a727c03526ffc5ff3",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 197,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 17947,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "2234f82af06612379acc58db199c8ef2a16a7859c437d12a727c03526ffc5ff3",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 197,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 17947,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "2234f82af06612379acc58db199c8ef2a16a7859c437d12a727c03526ffc5ff3",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 197,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 17947,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "9a67bd82b94deafd653d29d95bc3233ddd6b396a51ee93be541fe1adb7c84f82",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 198,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 17947,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "9a67bd82b94deafd653d29d95bc3233ddd6b396a51ee93be541fe1adb7c84f82",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 198,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 17947,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "9a67bd82b94deafd653d29d95bc3233ddd6b396a51ee93be541fe1adb7c84f82",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 198,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 17947,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "9a67bd82b94deafd653d29d95bc3233ddd6b396a51ee93be541fe1adb7c84f82",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 198,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 32881,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "3d9ae4161738cf8f74391eb3b6141397c5748347bb5f43966f67d9b83fc5f068",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 196,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 32881,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "3d9ae4161738cf8f74391eb3b6141397c5748347bb5f43966f67d9b83fc5f068",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 196,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 32881,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "3d9ae4161738cf8f74391eb3b6141397c5748347bb5f43966f67d9b83fc5f068",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 196,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 32881,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "3d9ae4161738cf8f74391eb3b6141397c5748347bb5f43966f67d9b83fc5f068",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 196,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 32881,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "1fa2f66fc1d9415bcb9801a96f8f004181a5080de5eb45dcf52bffc5f5f18abc",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 197,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 32881,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "1fa2f66fc1d9415bcb9801a96f8f004181a5080de5eb45dcf52bffc5f5f18abc",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 197,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 32881,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "1fa2f66fc1d9415bcb9801a96f8f004181a5080de5eb45dcf52bffc5f5f18abc",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 197,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 32881,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "1fa2f66fc1d9415bcb9801a96f8f004181a5080de5eb45dcf52bffc5f5f18abc",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 197,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 32881,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "ddb88d0ae640f08629fa0ae3199fc9b883712e4f5271ccdef0923380418dc0e7",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 198,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 32881,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "ddb88d0ae640f08629fa0ae3199fc9b883712e4f5271ccdef0923380418dc0e7",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 198,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 32881,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "ddb88d0ae640f08629fa0ae3199fc9b883712e4f5271ccdef0923380418dc0e7",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 198,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 32881,
+        "alpha": 8,
+        "beta": 8,
+        "circuit_digest": "ddb88d0ae640f08629fa0ae3199fc9b883712e4f5271ccdef0923380418dc0e7",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 198,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 192
+      },
+      {
+        "N": 67591,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "3b7cd1157b2fbda9460e8ac6123693ecf5b3047d7a1e79847b0dfd4c4228e54c",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 247,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 67591,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "3b7cd1157b2fbda9460e8ac6123693ecf5b3047d7a1e79847b0dfd4c4228e54c",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 247,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 67591,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "3b7cd1157b2fbda9460e8ac6123693ecf5b3047d7a1e79847b0dfd4c4228e54c",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 247,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 67591,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "3b7cd1157b2fbda9460e8ac6123693ecf5b3047d7a1e79847b0dfd4c4228e54c",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 247,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 67591,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "2f4748c97e0256bf16af02a92597625d18a64a968bf610f704c09511a5d29705",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 248,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 67591,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "2f4748c97e0256bf16af02a92597625d18a64a968bf610f704c09511a5d29705",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 248,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 67591,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "2f4748c97e0256bf16af02a92597625d18a64a968bf610f704c09511a5d29705",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 248,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 67591,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "2f4748c97e0256bf16af02a92597625d18a64a968bf610f704c09511a5d29705",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 248,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 67591,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "7ab6f1e68931219f1e755fc362d9043e18075048afa84466f185099cde934591",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 249,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 67591,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "7ab6f1e68931219f1e755fc362d9043e18075048afa84466f185099cde934591",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 249,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 67591,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "7ab6f1e68931219f1e755fc362d9043e18075048afa84466f185099cde934591",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 249,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 67591,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "7ab6f1e68931219f1e755fc362d9043e18075048afa84466f185099cde934591",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 249,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 130813,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "dbbdc581b482f65a282a17df46ea423ced25585a5c54d84e7dd3c186080a8856",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 247,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 130813,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "dbbdc581b482f65a282a17df46ea423ced25585a5c54d84e7dd3c186080a8856",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 247,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 130813,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "dbbdc581b482f65a282a17df46ea423ced25585a5c54d84e7dd3c186080a8856",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 247,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 130813,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "dbbdc581b482f65a282a17df46ea423ced25585a5c54d84e7dd3c186080a8856",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 247,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 130813,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "6a33bd8dac3193b83e479d5727be6138a55bb78815d51580dc588e1961b84523",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 248,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 130813,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "6a33bd8dac3193b83e479d5727be6138a55bb78815d51580dc588e1961b84523",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 248,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 130813,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "6a33bd8dac3193b83e479d5727be6138a55bb78815d51580dc588e1961b84523",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 248,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 130813,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "6a33bd8dac3193b83e479d5727be6138a55bb78815d51580dc588e1961b84523",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 248,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 130813,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "0c8698d03e9db0c20b34f47f03b02fd60c489829cd8af3031b344f550e120bbc",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 249,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 130813,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "0c8698d03e9db0c20b34f47f03b02fd60c489829cd8af3031b344f550e120bbc",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 249,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 130813,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "0c8698d03e9db0c20b34f47f03b02fd60c489829cd8af3031b344f550e120bbc",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 249,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 130813,
+        "alpha": 9,
+        "beta": 9,
+        "circuit_digest": "0c8698d03e9db0c20b34f47f03b02fd60c489829cd8af3031b344f550e120bbc",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 249,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 243
+      },
+      {
+        "N": 8402929,
+        "alpha": 12,
+        "beta": 12,
+        "circuit_digest": "95a7e1908e14c3f60c76db052c34cdc155a5a3e9d70a96e23fd4b288c30212d2",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 436,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 432
+      },
+      {
+        "N": 8402929,
+        "alpha": 12,
+        "beta": 12,
+        "circuit_digest": "95a7e1908e14c3f60c76db052c34cdc155a5a3e9d70a96e23fd4b288c30212d2",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 436,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 432
+      },
+      {
+        "N": 8402929,
+        "alpha": 12,
+        "beta": 12,
+        "circuit_digest": "95a7e1908e14c3f60c76db052c34cdc155a5a3e9d70a96e23fd4b288c30212d2",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 436,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 432
+      },
+      {
+        "N": 8402929,
+        "alpha": 12,
+        "beta": 12,
+        "circuit_digest": "95a7e1908e14c3f60c76db052c34cdc155a5a3e9d70a96e23fd4b288c30212d2",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 436,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 432
+      },
+      {
+        "N": 8402929,
+        "alpha": 12,
+        "beta": 12,
+        "circuit_digest": "d8f5c3079cb64f6e43ce62c9f6be228e1dcd4333a94498cd6734b59a8e8f3d3c",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 437,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 432
+      },
+      {
+        "N": 8402929,
+        "alpha": 12,
+        "beta": 12,
+        "circuit_digest": "d8f5c3079cb64f6e43ce62c9f6be228e1dcd4333a94498cd6734b59a8e8f3d3c",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 437,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 432
+      },
+      {
+        "N": 8402929,
+        "alpha": 12,
+        "beta": 12,
+        "circuit_digest": "d8f5c3079cb64f6e43ce62c9f6be228e1dcd4333a94498cd6734b59a8e8f3d3c",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 437,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 432
+      },
+      {
+        "N": 8402929,
+        "alpha": 12,
+        "beta": 12,
+        "circuit_digest": "d8f5c3079cb64f6e43ce62c9f6be228e1dcd4333a94498cd6734b59a8e8f3d3c",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 437,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 432
+      },
+      {
+        "N": 8402929,
+        "alpha": 12,
+        "beta": 12,
+        "circuit_digest": "d73228b604c2caa6e410e6c0a503ef2865c3fc0b2774c4433fb743d9a0c7b104",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 438,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 432
+      },
+      {
+        "N": 8402929,
+        "alpha": 12,
+        "beta": 12,
+        "circuit_digest": "d73228b604c2caa6e410e6c0a503ef2865c3fc0b2774c4433fb743d9a0c7b104",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 438,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 432
+      },
+      {
+        "N": 8402929,
+        "alpha": 12,
+        "beta": 12,
+        "circuit_digest": "d73228b604c2caa6e410e6c0a503ef2865c3fc0b2774c4433fb743d9a0c7b104",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 438,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 432
+      },
+      {
+        "N": 8402929,
+        "alpha": 12,
+        "beta": 12,
+        "circuit_digest": "d73228b604c2caa6e410e6c0a503ef2865c3fc0b2774c4433fb743d9a0c7b104",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 438,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 432
+      },
+      {
+        "N": 2147188691,
+        "alpha": 16,
+        "beta": 16,
+        "circuit_digest": "a66ef485088776c08451c0df195124d46b8cae9295550ddcc82954a18b0d1626",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 772,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 768
+      },
+      {
+        "N": 2147188691,
+        "alpha": 16,
+        "beta": 16,
+        "circuit_digest": "a66ef485088776c08451c0df195124d46b8cae9295550ddcc82954a18b0d1626",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 772,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "ascending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 768
+      },
+      {
+        "N": 2147188691,
+        "alpha": 16,
+        "beta": 16,
+        "circuit_digest": "a66ef485088776c08451c0df195124d46b8cae9295550ddcc82954a18b0d1626",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 772,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 768
+      },
+      {
+        "N": 2147188691,
+        "alpha": 16,
+        "beta": 16,
+        "circuit_digest": "a66ef485088776c08451c0df195124d46b8cae9295550ddcc82954a18b0d1626",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 772,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 2,
+        "order": "descending",
+        "pins": [],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 768
+      },
+      {
+        "N": 2147188691,
+        "alpha": 16,
+        "beta": 16,
+        "circuit_digest": "3c8bbb9003f10be663404a3ea6177003c103472d73fc006314a908d65657558b",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 773,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 768
+      },
+      {
+        "N": 2147188691,
+        "alpha": 16,
+        "beta": 16,
+        "circuit_digest": "3c8bbb9003f10be663404a3ea6177003c103472d73fc006314a908d65657558b",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 773,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 768
+      },
+      {
+        "N": 2147188691,
+        "alpha": 16,
+        "beta": 16,
+        "circuit_digest": "3c8bbb9003f10be663404a3ea6177003c103472d73fc006314a908d65657558b",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 773,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 768
+      },
+      {
+        "N": 2147188691,
+        "alpha": 16,
+        "beta": 16,
+        "circuit_digest": "3c8bbb9003f10be663404a3ea6177003c103472d73fc006314a908d65657558b",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 773,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 1,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 768
+      },
+      {
+        "N": 2147188691,
+        "alpha": 16,
+        "beta": 16,
+        "circuit_digest": "8319624ce8cd059acbb8b89892627394ca00237eb67217fc8825f40ccceaabef",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 774,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 768
+      },
+      {
+        "N": 2147188691,
+        "alpha": 16,
+        "beta": 16,
+        "circuit_digest": "8319624ce8cd059acbb8b89892627394ca00237eb67217fc8825f40ccceaabef",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 774,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "ascending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 768
+      },
+      {
+        "N": 2147188691,
+        "alpha": 16,
+        "beta": 16,
+        "circuit_digest": "8319624ce8cd059acbb8b89892627394ca00237eb67217fc8825f40ccceaabef",
+        "compiler": "identical_support",
+        "count": null,
+        "equations": 774,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 768
+      },
+      {
+        "N": 2147188691,
+        "alpha": 16,
+        "beta": 16,
+        "circuit_digest": "8319624ce8cd059acbb8b89892627394ca00237eb67217fc8825f40ccceaabef",
+        "compiler": "parallel_coset",
+        "count": null,
+        "equations": 774,
+        "full_trace_and_work_reproduced": true,
+        "literal_count": 0,
+        "order": "descending",
+        "pins": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "reason": "steps",
+        "status": "resource_limit",
+        "variables": 768
+      }
+    ],
+    "result_binding": {
+      "bytes": 27211955,
+      "path": "code/results/parallel-coset-runs.json",
+      "sha256": "fee91ec497a3e374936d1ab1ae8bd036b55b5c40f98d3f5ab8e2245f298bb54b"
+    },
+    "source_hashes": {
+      "adder_presentations.py": "8153091f418867bea01c903286720270b8c74c56cefdd406e66b957e16cdd08c",
+      "boolean_linear_closure.py": "f0b8ec21cc550267c390e55e6516c5311048cdad1ef0bae48f7d5b2b41ab278f",
+      "build_quadratic_family_inputs.py": "3bf93e245e20dd542f2eab5db70e7e73e118b71188e95d9ea4d1f701b0f79409",
+      "parallel_coset_compiler.py": "4b89b78c53d879f92a4e13c7c24ac112a716a21662d0feffbc2ff32fdf2e0629",
+      "quadratic_phase_compiler.py": "01ed9169657257fd295778e8310527b63ee2e5a25fc29e4bba8773fd9b074d12",
+      "rank_two_affine_compiler.py": "4a55d54b835c1fbc38588b1fd43c0a0a486fbd421b40d8e9c29c57ca601dfb75",
+      "run_parallel_coset_compiler.py": "3341909b309ef980c4ec0fe02baa976643092d855926e31b8ea7a032da666d55"
+    },
+    "summary": {
+      "identical_support": {
+        "calls": 60,
+        "completed": 11,
+        "parallel_merges": 0,
+        "peak": 646,
+        "products": 51565,
+        "resource_exits": 49,
+        "steps": 154940962
+      },
+      "parallel_coset": {
+        "calls": 60,
+        "completed": 13,
+        "parallel_merges": 5278,
+        "peak": 496,
+        "products": 36879,
+        "resource_exits": 47,
+        "steps": 151353692
+      }
+    }
+  },
+  "larger_descriptor_caps": {
+    "declaration_binding": {
+      "bytes": 875,
+      "path": "code/results/affine-descriptor-declaration.json",
+      "sha256": "13b87ccd3e466a01a3c2d21987f8768d06015854fe59888123bba40564862d6c"
+    },
+    "descriptor_replay_calls": 2,
+    "records": [
+      {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 8192,
+          "max_steps": 8388608,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 4096
+        },
+        "final_rank": 20,
+        "final_terms": 1,
+        "initial_rank": 24,
+        "initial_terms": 16,
+        "input_digest": "1e0214faeff78668bd099102d321514f39137ef22fe93daae2004a034f2179ad",
+        "output_rows_hex": [
+          "0x1000011480868a8a25e8b2d7b7149a65b032e32f6d81dc30de4f44cba52cd6f7f13ad8e2412abf52217a35148c36d9e62a5fd641f070ac0601c061dab3c31d5fa264aae87d682ea54203f1624417b29df318128ea82b14846946a127b26ee7c49c57fd135d2aade4f7eb8b3388970242abd1a87fd4a33530afb41381de4f049a35c348dc7084124999308fc716ae8096ab73bf2e7f6f9370cda4af81704418c814ade89c13b4eff91d4ced4d2381275a2ecac5535e141890419c3f1ff6a4b10a16079848a2c5cabc905adcfb4c8439d84c30e1176b6f6cf0364ddcf1b96a3e4625de72a104c764ae4aac72bc6a957f534e6a28c35f49aacac83c8965a3f525da",
+          "0x80000163ab96d9fbbedd56b3876d122ee34300bf27ddea7d9d9ea31d8acb9a0e7283ecc2ef113e77116808746a9ee29528a10ce15f603e3f4dd15c99e04e8e42efc13976de67ccf517ebca44b6923a4e245b207fcaecf2936c100af54a9023b24f2a405730c49bfc81ef3abf1d60311fe3751f11ce702b159b8bd49c7751428ac70764a38fa988a69e7ce64022ee5af04416d1b65cb7af8116bf57fe6b37a89ebdd9947e100997411d9c56b2357df55f7947173eadaa941bf4bd7624769765a5c7a3633d66a394b043bd37866bbe2d78b84212274c2c966c59458df007ac8c73ceba8168ae80dc3d94cbddd1eb7657267f4281c7defff0ac9ed725c4eeb5c37",
+          "0x4000091961d48908bdabf65f4cbd90cb128ce94f987901828386e17379842d685b98f346de2df6e5c14d68e3d09c93f58b9a40003a9d8d93b2349ce8673b316146003de6d883b1220e1f3c2cb5579a420cdf3bb3fafdc3456a37f6bbd80d6852d7c49b707c41c765f39f95eeca47582970f66ec3b1a149661fc8f27116ed5e22a86f453fa796c7ec40ac35eff12d4635a878b756adb5be5bb70b5e90a90862c18453389332d70f21fe3a486b3b5a5cd659be85899ba9bdbe0f07233d3fc7d9db4ed265dec4474c653733e66ca6aa9dad1e658a4076f53c2478dbf300eb59651b2518d15a033aa385671f0cdf57acf92adbbdda7072b316fc1323f1cde79a1a8",
+          "0x2000042f748ddb6fdcca6d8009e728018307d2949db305fe9b87da062168c33ef1941bc6163a71f74d9114b2cbe893aa36fea29ebfb66509f481bbf3f95003cd07b3b39970153cd023ba11e02650c1f0ec88b861460f1951b72bb11809e5b0d2ad534519ca9119788c73e364df3148e9b07e02fd6af631880978bc02a45da3f6778ab47216ccac6da7ccfc4b1c6e64ccc67395270dfb9722bba4c95be4493ef8fa0dad7a6b23128a5527ccff31663457dfdf6a750422c6a10799a2fdabd430f619b40a2f3c1c0ba1f4fa9b3c2f73e6b6197ca49766ba2ae57991316429029142c28f47e1b1d9991c2a0f4f1b5b767eb6c03f20966babac3fe26339fdcf5bde7",
+          "0x1000044d6f6d0e804ba86b547a4c49ff0cfe9aaa6478e7e45d1c955ee2fc0ae9ff68b7363db4f8f0a3a23c0d2caecf714b6fba93d29be0922b8574d166319011fe3324d6e1184969b1855e1591cb1ac171b6f15ff7f36fcf493800a86fb5da51b47ba2ee2b4995fc4c79903fcb154a825701af651ec831483265d24c97ac07b52e8b63715d4d57cfdac799ada4cdc7699626d5b1f0e3577cc62e659039f0c2baa51162d11daf9a3ac77f900c6aac308595824b886e873b2541580b3a71d00f0bfa59c3afe3a51a68dcb6d16fc052b1a2ea3a8daa06c058c25627a17fbfae2a688db2173ce7bcde74337c0ccb49d67d0b1efe5e10d1df372bfe950667412083a",
+          "0x8001146f9cd04c345b5310096a9cbd0438d039476f9f49f31ecadfc78ec92404d7890e8b707ef31a15477579fde7e800574d258bb981889cf519089a79728faa8eec808a56928777bf954b4d8e9533c5c06156b3d48fe74ffe2f9df3aa88f4b554baf14fdac2c8d6f1ee7c406c99edca677ede4fa7f3150504c274e8e166a35f626a6c1f40dd1732232d2559a3f9e004e156e23cd062a0de5448d25759c3b035693c7ae1c1008c0394a6c059b33015742a2398bde25316a5fcb22528d90ec2daa1df55f8297ad7534e4665da57d324d8c76ef05c6d246ef927619fed5c2598bd034c0026965a91141bc3104602f0d8e7f8d517520314ce207a0e778454d5c5",
+          "0x400054a7dad0abfb435bbd30597709014a8b4005d1d44eb3b9046be7dc9adbe02cf94df907662d310c50e88b4713de2c3f765d708d2749ee2f9cc4ee80b5ef4fefcc1397be6fca3755c309cce7b756e312b9ade4a07904533e7cbaa1168b641cdf52b0e498dda21f947ceabee4e42360ea7aa4b0e80ffd311beb29d6b88a34f4e5ba3d99220bbc9be29f34a154bd7e7eb9f587ec01b55b301c844f1d79fd019773ea07008f00f9eef7e9db65df7be77624b85195c21ddb3067e1745fac1c41f3838f4f57b4aa7870841e3d41b51cacd11a933a7eef491ede802e78d91e27df88a1b47871c719dc721687d1ece928f3a0f645e80ae760f2e306ecefa662f0d6",
+          "0x200109b59a9ead0300e037be9615b8d7740a0c63c6e7cc51e9a21fce3527d0cfc43ad5f4b5efb1ce3d813ea9d6a6f3a8e38242170d6facb00513e374ff109bf27822a9781d7fb7bce8b0ab1e9e7766d7cde0f45988cf10e18f4c2a7707a619501f9485e0c2d958dd439ca74c614ecb1a4aab8bbe3f7fbd2fb6fd17130b80da2c8ad112cea173f5aaf9433ed0e58053a078f176955a13a0e40c988402c65b6c26d7c3d02b960af45e75c3511f0ab1ba8df67611beb593ec36c9169e0408e8f099113600225f89566582ab4c2fb329a3470a6c3bc848de2ae4675087c78a8cf343fb859fcde3fbd96f9ff5fb608e46d91d69fcbafe3014286d1a99cc901eef6f",
+          "0x1001b02608be382037d5e4edae076beb12bb13071d8c75330521fd7587480436e47150d62535ae85dd0cb37f3566668c708ec706ec1368ac0e289cefea11d8afa7982c41fa7c13d16bf789eaa8a20bde90254a0018fa799bdf821018fb413a2a182c711c06b320c754e0091ccc28b34766328d641675ff1172927983763e4c308d46a449a80985bbb417b3b062aa883157b3d7ab93b0a306af689c427cfa6da7d06e4b9e07a15b15ad79ebf00ba97f1c3a88e2e9cde49cdb07b3ef571d45af42ebc7a1d81471d184f1f57dc257d27c9492b6cbb4d5203b7dcdc192aaae904f711a8f71876df1eefe0d97538212951401d999189b20e669fcc800b80a904fd4",
+          "0x8012397b3375e11d46f8f5a86e9fe86a5fe5aaa99ecdb788b580e701a5068eaa14ab49bfb0ff2cbda917acad032e1f063ca6da4e2488367de1da1226d27f39d4b7d41217ca7d34f11a258d75a6de1702e4db278af797536559321bee884b4787b044ce8ab338a583f28e942bf4b813e053516d34fd1ba926f3149f63840ed1131f8765a9fc36f054f05c5c6063842e6e52177ccb49cc68239d89dbb00a7e32f2adff856dfb23df67d6ca1603dd10c9f522180194c5b83247faeca6aa4754d8a323e96bdc6218cc7c0025f89b513b51a2c47641955852d34a98a3bb11631bb5cb5cad3b4bed2e9898dee4aeb3454a1840066db267591559e98d896bf00ce97",
+          "0x401101d4beb8f00b97c01279fe8ee51fd5ab96cdd88b90f9a1c9f7a8eac934e8c34a8afd0863f1b448af9babf4b1a64b03f6403aadb9243ca80c0975d17dfbcf74ab655d8c1d1b5486f6eb0cbf4a7d3ac51d028a206504618870f07680dc74028fbc8f3a5b6d305d419b1df25e2d21f385e2233623ebdceab092982aa5313addb07ed9849ab2975f1952ac04f8fa442bc2abc2e67fd257321a59949878813ac41cc26f0d186e79b567c16b1cab191753de6a5d8657c6c986709f2e40bd095526ce564c34bf121950a0179c0b4c68abcfad8f476e4bffb7a452d9c579fe2f1912c98ff32888e4f6255e05821091452ebaad0a7b5e8f38c80e4b201ec5eb9ee",
+          "0x2002dbfa4b5c281dd56a050cedc1b93ae2658a677893d5e3e23ce8b73db6e5cfb52ad726307c4dc9cfe48dc3c46bd7adf874e7481c42a73c7c75a865efe1003447ed92917c17a4ef1ee8c3a4f0d4ca81af227106360e2291e1f52001fc2f733a20dd757fd345ffb0bf914d67411d69b19fb16f14b649fb770187a55745c015efe554952fa7277e17fca9f37b387900c94942700fb929170e3328c986a8933b952c55ddb10b79dacff2325ee77a870d5fce70494908b9f618d342a61c8e08b9fce63d74ecb55ee9308003b32b8c68357a476e12fad4ac5f51ff6e7ffcebd85cbaca6d62c608e4abbb0d15b009d13a9af163ea9958b37fac8f48ad2f838cbd9",
+          "0x100eeb83b01616c1b19af4d5710086aec1b42d72a2b3b0b3561aa4e1d4d7e2d33815c6f4fd9c8f6063ac47fc6d3320a5818d58e0770933ae37a507ef0abf3abb3b815a61af2f4bf403e5083a305e21a2e52247d90eedaf0239e035492b31ee70f858b378be36d63d5185c819342834d2b0b83858dbd3d175bbefd3b00c450731b22a586ee9b5680cb615efdf683866718b1d82ae3fad8439f5d89e2fb0870980af6b93685f0f4c9d649ed25ee42fa73317a2f910581a5351c6240a44a2b2fc52e278a20e4a8425d9026e16a9297c301e02b1dedf56110b4c5576afe383e07edb91b753cc047ab7504248879389a02fe9203400995d49da12520b5dd13f382",
+          "0x81c996b3442757bd8fc557451da09e92a5bdbc597e932639b7d6172294e3085e8174f281e2578923e3ccc7fa0f1c9a6baca54b653394ce3a3b44bd55c909b41f0906779125b34de095d0f808989fd148be6f1414dbbe100ae4717722490ead43b3830f4321aee982c6bf5885a279b874a5b966587004b8a8890b3d1c704e1bd0f785c84e4ec85f1b85545b867e5ae3f427b34884dcd52e4c932a95e628cde3ab4b9cab51737832ab6afa2da34b8c1a4920fedc609ada4e3a4a9825a015424675b166b8f89cd5f423aa9a21e631a3f0bf2ea28536f3d984cc4ca4e144fd2b2405cae98d98719dd95f4922b07620b9b6e932b8daf72c4867b1d6712ea5fceb",
+          "0x415f7c9c2dbeaac53156773c52b7c632c5c59cf179f3f7385545008658703b40401ba5d9aec0bde3eaba1482c954b2fe0345a32a64666e357fc5dcff55f2e6b711116f07ffb91d072745c500f32010cd9009c078e8c5c15f58d280d2ee04febdb8f392caf69a0bc680634fcaeda80a3736aa41d8f016d8c43a37557a4671d263b395fc577caf6091159375667072fa09d939eed00918c8826b7cb79d07fc684b4584355496b303c2fa54eb2bcb645e525cdd91339756d76a79552dc30da3c2426c0a1abcb6713569f6e100457f25762bfce68d507db0cbad9fcf959b7eb171052bbd8234fb15f09699405e28979e3ee6ce9bb020e417bb7778e43855ff18",
+          "0x21eeccefb27376da9312f0d0352ef5c143a83e04f5613a2c1852f711bc02179cdbe05abeb5d413c87bc4618642c51f509a68cd71e47a8a01189d8210ae4f5de1e91007950918e24fee590b0ec7557588d7a7332eb13e7dca33463056c3bb623f1f5f6d423b3730cbf6b9fc92b7f4f0eecb585fcabd799080e727d76fffeb59f5b1e72596430335dc6dcd92b7a8b0b2f4aaa105bbf85898d8d6ddd0071c9eb702ba873cc82c582617bf088e058d29cbe8c30d488d639b57c2a02d0636226b94c00562d07968e894501acc1c441409e444b0036c46bd822306a2bf20624b2011d6afd30ed9fc1f2924e5caad2120de1753b78cc3060a82c05034de6781e74b",
+          "0x1140b4871e97d21a83e47471e889c747c5d6528426f998bf49757d7afa87ed60007c69a7601d958d4940e3e2a1125c3843cd46829343ded43635176dbf2fad0d501b59f3557fdfbd5ec8e1a2047ed0eccd8a85c2aefdeabaa37a06db2311d11503d887a3ec7bda02f08c031007bd448b0c94673ad2db3bf315bb71291f76c80b6c89170e4ba7479a931c7c2bdbaf0c5e0933cc7e29c21960ea665db6f92a45cc08ba5de24d72a1eb5bf8d6b983e7e9957fb8ff6550719973cedc1333becb4affad225bc5e88b6188a8eba44de92ff050699e4fdd258adc7a892e47d21ba882584403f046d216d35f4cbc432e4c409619ddc467d8db287f1eb37b5e0dd670",
+          "0x9f00da862d83efd6308d90f35407e05a9b21ce3d343d23123875bb211f5668f192893ea7d68bacc90e3bee577d6013d21c00edf5c55bb9ff87dbceeefe4a7e3ca206ca7ac81d1f3c6281e34744733ef15a2e310de80f158493a55c378918c658dce8506bbf741490ddf76ae3d0eb22ff3782bb363133afde21ae9dc158f90150d6c591877c632736a3f19df596a35607360c42b6927a46200f0504496f3400c9b010cc74370d6b2d869a38e9ac820ba72a8c3e7aa962ecfe21919b659631f64f269f873a21382401cf6fe108039c4588c81a7ca047b4e3318c1b8f082880aded2c78ffc5fd88746d42200bb23820ff26464d39c18673657cb3ec52c7aab",
+          "0x459ed2c063d243c747e92c8129a778fb5ed5b4c91f4b1eb36e0597e7dd6da9566b2bf47b678611dc8011e7153f8e21807823c9d00b1b5b8b3b15db134f95afcc1e581194f152bac71c596fdf1257d2b3b47bf772855619573a707f064bc797c4f4989708949bbdfd40dd1ba121cefa006a325622ed66cad63d7429a71bc1bf8b4ec787e47f4da73df25b6a2ec2f5761db7ed57262797b5e12909a94b97a7441dd6aaa77ed6551aa2fb8f90350ad95d426634f6e02749151b14125dabe4aafeef2449822710f0e65ae91329fbc8696529fba159337654061fc2a340edb386aa056d16f76ea41df6fe8263b433398735b745192d93faf3f418b77ac691332",
+          "0x3c286e2a96d9e68231819e035ee27611edc659bab1b4fe93609116512d624d7cb29b8f119f7f3c8c82f1046a1103f8a4726ce8c263e1c8c690f24dc0768f5b5a1f293d04668c69bbf1e412927920f120d9311d3d853fad918f38ab3588a373b09c341e25275d6594b9d759c46c3aa5176f64860c417d52d4c66ec233f9b24bad87b1e209c5cbbd5aea59bccbd9704b2ccad2641839d9c6e882e4c98461c034787896d2c74027d896e26742885fa1ffdd20c9675a82803a661322bbfd9fb4a65ea817ad2776769da85c7c7ccf78b42e0f60c3ba8513e17c612f7c610aa6bdb7ef1fb1031d7f51e0d911f6f39629fdfc88b03acc2cf6f0606b988ec8cf0e3"
+        ],
+        "status": "complete",
+        "variables": 2048,
+        "weight": 3,
+        "work": {
+          "affine_backward_tests": 3558,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 3558,
+          "affine_rows": 334,
+          "coset_direction_rows": 1416,
+          "coset_group_lookups": 31,
+          "coset_index_insertions": 16,
+          "coset_index_removals": 15,
+          "coset_input_terms": 16,
+          "coset_key_bit_proxy": 2884757,
+          "coset_parent_rows": 349,
+          "coset_rhs_comparisons": 349,
+          "coset_sort_comparison_proxy": 1,
+          "coset_support_lookups": 31,
+          "descriptor_input_bits": 782784,
+          "free_eliminations": 0,
+          "max_coefficient_bits": 2,
+          "max_list_terms": 4,
+          "normalizations": 15,
+          "parallel_coset_merges": 15,
+          "phase_eliminations": 0,
+          "steps": 3677245,
+          "term_products": 0
+        }
+      },
+      {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 8192,
+          "max_steps": 16777216,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 4096
+        },
+        "final_rank": 20,
+        "final_terms": 1,
+        "initial_rank": 24,
+        "initial_terms": 16,
+        "input_digest": "134bdf8d6bc7b7ab787797ec643f8fa13176d4e1fea8d8bee57d00854417989f",
+        "output_rows_hex": [
+          "0x1000012c1f4d659a49b56fb1bfc72ba94cbe7fdf08bde384c774fffcb5d8aecd888547fc238f4835963eeb62ce5871fe043a77e17edb5acfba87187724e0b523e1c70caf6db4b7769786200f4fb1b9cb6db7aed5057f6438f81172793834a88f57b22e6c59f449a823572768723f556f61264800a7abe3fe2923e5e10c28439f94395851d03a1ad693a9c1ff7591ec444ea2bffea38c30a1b69498a627c5d308e703bb41d3a95b6fcdaf740579a46eede9235bf2a1f523d17d2c624cfee46f8df816136f304f49d9a9cc8ca24bec9e50a85fe950e95f706800baf27ccbd3c9d14195d537b5bc687580e19dd2a323a6c07c1af5032bffaf2be25f3611e83d98c2bfe8bc7b2ccaafa825784619f20c7926b63f5f57281cd9057b3142dc72503529a56be7f4becdfa359e6370bb9464d898e414a00d1eb70c3adad2f798f88b45f0731704e0cb9116a2cd63ca6c30b034863955dd55c0de12120fd0b04c52d2c6dacc505f68bdbc4c133cb6935c7a03b86cfa5e2a5521cffcf31ef530d817f278ae8720bdbf2ee6ea8606e633d264e3244cb6a1dbdc9e00e58fe798dadd5e6e705e0dd915b3020c54e7ca0dae59c9a755ba0269b135ac84faad6e4130ca030a9e103d1d52c2f4c2215e1067bf2ec140f3e860a6fbae93f887deb138f88f218afbf475fba56929010a6e30e86364a8ad691ea1a87f82a0219171fed5febbcf2cb54c",
+          "0x80001382bd2a1c20f2614f9a83cbf1a10d3db914f4ae4da242a302182c7206523e0141eb14ec10095b3a098d3ddc96f129ce7c13a10a99008b37dbf1cbb5b1e411a64aee6242fecdb3b063adcb6636422fc6e9df62b485dd3c3a2fd23b10aebb6a87e991a837344847d71e9b99d4937458982635a6ea22c3c2b2f2ff801984ac4678e32c44ed2c32cdbafd93d3d51a80421534758324c8b8bd0563ae25dc84d373299a0d9815b856c783160728a02f59b42370bdf62cc64b041436c49e00504c5735771517ff70b5f205a0813cae6a7c2b92d93ae63dade10f4c2995718cba55d2d2da2b23dd81786d33ce106f8dbd7dd83718c78cba0a39dce566d9def257e7aa9b8f23e0dbd72fcdf7481d983f37525d748371cd97a2ec8235d1c772c51e4ab4af363eadb3e8d44325bb0d650ed9b9b53dc8a8ac866769d2828c733ed77dd3ac031d9fc97dd196cecd45c9a531053162d23860a7e147ad98f8b6695c8224b0e348d31b5b537ff81ee066930d466b50f2e8066ff8637976eae0de8134fb75b297e53f82d26030e24921c4eaa50dc8ef9cbf2825f25c596c54be2ffcd9e94cc7313550755854a771c4b317d00850174e60abc09cc2ebdeea6362960054a49f2bff0f9937e1f262fabf3bfb4371b6648a2921c752a7f34783fcfe45f581fec1154a2c978f9f46d59b3f90f868cabeab71096ee4379043116137bd0f623928a91",
+          "0x400018ac353a33fe15ef7915d24a6da9d4e516029fbdede0865490993b6bdb68cb3afe99d20f171bc53e17acbb9443120163b3b1266fd3cbd1482dbc8d263bbb14ff341a8bb2586a626215f71739c8a638a110832a45944aaccd590770ed81ff7f5b1eb3d3984426821b503b6a15d0094e661c52802a4286957bc9b4ebfbadfbed2995f02ab2a058f4481b0f1b87b3ce4193e849e5f29bcf424ab9c5e38dd0c76f94a7080e6fbb69a33b8a14bb970e2770b924ad667bb9d051b17096e93e94b136dd29c679f6df099e94271a385f5576f03f9f8250d9d12f1e0b2ac5fba5456984778108b15de5a9d4f05898f993b1963dd618ff8966d34c19d1452e715cb17e832805f3d9367b160e95861394f8b337bd8af7759837373a23fa96fa5b02b4dfbc436a8d43983e3860ba35cda9075e5121668012ec03be2247c004e7c1c956417e89b16272f1598882680ded149cd98b446606561bedfa4b6a217ec2f436fc6d95c525d5ac7aad7a771f9a4fd3874e9676206dc44afc943d145f483ef671ce2e1836e96cb1860130139a6f6269e8624cd04c3000b2c91074c5e77c4b192e3d67d3894b13639af512aac31a1fe88145974bad8d9667a303a223cd6d88560d03b0228b42404c17693f64943dd237bcd89828baa1b19b6ac68b4c9096151e4c6ed51ac3c1784644d89b9d197de289c48d9b73bbe0d1f1ce831e728aee978fc2294",
+          "0x20000a0f5a6e400c62d3ade910158367c10e5c616e1da0dc7f9b8b7d0c45ccf02f86361500fdf6ccec169886096e297bbf7c806e45a65945017ce8f3f528ec6ef5b65516798983bfdb1b41ef925fb116993d583b47f12c9443dbbc12808cc4073061a0c6de37d9eb284a52a217511e0fbac5d7b92d291a469ec521ca005b0fa451bcb477bc498d1bcf048693e84f971180e779dc296904ab485f5fab5f427905c0003ff0d56f82ac5faed16fb273ec63f931950114c82077768e645da68c328ec93818643b7a47175e86c3421bd59fc31f601b5a2c2f2f8c3572e7882bcb1fa6089313bad4b44ae814c024a0bd22fa82fa4ddcb2cc4aaf5d8bb97163095d5a2c6a6442e326bb1faf001d8c332ce88fdde3cf2f4bc2b21adc34b962fa0a151b26a1c5c76d8905f6c6bb7f52899279930309cb27f170ba6ed6ccbce6147e195cd88ca3856cd0e4f5decd2e764c5b700bb8537f09146d8f877c594933cd88f4b99cfd68719fb50ce6a85e2779823797444617cce049a53f4b4c45fa067780a4fb5b123cbe00c517a95b7adbbae89410a24548570e4dee740ef7d768de7dbdbf23f05ef30795d9b82a6d48db1d1cc53b48fb56b34bfe9c1ebd34fffe3f40ecb046fe34c3455f966062415a8b72cecb15e444ad12e0d9d0f332cf03b74fa3917deac41776cb5b922839da27f5e4cff757cdc2b73895d6987a59eeda37064b60e83fb",
+          "0x100014201a9a808b500162af9ea794ea9f4cd9a05dad5eaf0c18525795d62ac52585862235164455b58d877ceb57e6e5ca9358fea42b1003b7c9b603f14362e5ccac56bb048e4e9d86da04364692b81914eba5cb5f7f8ca267d88774a98d1b0c14d6a8882f6422b9b856fed6256ec34dee04978cdb9f993609dac7a4ed25a8afc037cf4ec235724fd539d3508051d94c3fc927433d906d9cdc46620ba8f4562e594183e5ca6d023c635b8f76bef22c03656a1978ec066699689e19e4f7e5d3f80d4621144d0abb41d7dd4e1ff6792bd84fa40c5d5332317f1a8009a8f20e414166c4b640973e43934a0744bcf71dd480c3b9f62df862dcebd34a997e633393d374d57f2970d95b990f016e55c91a0c1fa8ae571535e88376ac1472813372adc578702ac6a1efd31f84bdb96e06853e3bb1badc3ac09bc1259bc6b46a85c07541e5f79f354bee646b9f9a1115485a051913798234b4af81b5a958046617ea8eb200cdf250242728e7657cb41909d3ee741510c4465643e2f70e3d1f3fc46c47940c4046559ab5a58be8988370da99357a8cd8955a6470345da6a2306da22dd7ee88f8c8bc6238be572e4c705c1bd203bdd8aaeed04525247f155edbe785dd2dcb0657e6af0fb50d77364bc232b9abc2a7bf9c2f7f5b233fc6fad1a913461ed6bb546c8d20c2a46a049e2361356d0faca1ec05287ef9aa5701ae00a5f61f4b4f8",
+          "0x80002f3a8800d770e63e06d6c2954368b5c322823bc9631562f36a6e0e9b3f02eb6d412e04114dc483a707f390ab540f0509edd4f8456af3959ca51f39759309fa8274985c85513691655d56e97afd7c83ccbef67c732664a343de5bfd59de6c4e55ba8ae05c5cb8e65b5b60969f3189de296f27888eb891ad46f784a0227da84641f4ec940e1b8e39b319b3470eb48772acdef2e772e8e6a678a107308571009078ca16fae8b501f5805b025f668428ad537cd49c7555b3e7e9084d5727707adb320846fa391eb8b2bc32af0d362b6635315481b10a75a68a6fc01aa8d8c9660fd48edb427a30e41915bcb15d5f18120ee89a6c779f114b2e2201862873f215f790369787876ec94abcfc5169bf0312e69ccee9f6b8c4f44be576bf4525ec03fbe7d1e38d636445406c4c7eea74cc5acef5009dad2bcda3f9c888cf26831538b6d4903f003b1cbb2cfc1457a5ecbd9f488452e509001f43a0efa8c77fe88b5e231fe1cd84fad8d7b0f9e045c982fc60ccef6c6f3575f37d547dc8313d9498a6454f4537ae707635ad09912fd8b7d59533148857e30136d4a4e1b57ebe9a19aa65eb6a6b65ce14c4fed212f2f4aaa95423249a133af25e1239732e6f558faa4a35c4b2400ab2c764afeecbef1d6241c4c733e7790bc4a7940070bb28b16d83f9d253d1c7d252e1068d9b5c99f8f3c7b9d15822931c82eb68af8167f4ec3b5b",
+          "0x4001fc7bba9982f7347e82f7b9621f6031174118b049a3b50ab3e906e0e08454a815c7fb563c89ab84bc2dba1533d1dc969c23db8f6cab2b98b807a29ed61d6ff47a8286a9e51e9b7433cbae63ad2889419def90f3c40c9dab29124bae004e47b4724d41f4d9259f5bef87fe2711bedac564be549e51d53e2ee911ba5cae156c08988b2c3e909c0d7322a2bb3d478d872b5a3da5637c8d89b122bcbfeec4c7be006a5cc57c0d8ade1a544c0d34070b40bf198c49d35a31328e54caafe94d5aeabcfd94e8976bbd85a5f3e6ab6fc8c19e57877d1b74e48f50d2d2450d859fdeaa1eb2705b4a53fdb8d77cc17bfca244e779af4af93511d7a993bdbdca0838e77c88a92108c240c0200264f4ea995e1cb56a9c7159490cb7bb07d47fe6953217dc21e6580c945740bc585c906f292981226db80d89385f41c36d18657eddca5695984f2adb641fc7549cb917a395fa6381ee1fde1522c1dff740d6bda381db2c596d54f4355a3a9ff69529c62493adfa01029c03e661a6eee3d8b7806ab12c8ffe13f28c8dbe588a4afd8e97be09152643ba515a2d85e316d9e6f66f1fa69d46e0db9e4fdfcae01c32036f99502d21cf1bad50ac7535daefdc9bf99eac6f8cabebb8e2fd064a62aa6c59b0be6f6316cf59d4fc50e9cadeb5c7f61c4a39685ce86ddf9d4668b6a9320db730c3703432684aecb8830ca498d68fd9d9d0ca46a93c",
+          "0x2001a7030a536c1a5ef346fa94e9a7acdefa5e80763e940616d9273d6be66b4ac6c26aad17fb104125bf6558b352b2490cd713a94b8c296f646a7d3f0ada3c653264cef0891be9dab13d775e0086f87dd9b55dd843b2f7206c5693bd93930e327bd5a5c60747cfb52813a97da0eaed82fa4b36b4c32bf9c5460b32e2378a406190e2961fef019c578db703ae1bcc229d492ce6e69ce1c578f0b20d562089bfe71ab78397a6b886f85c7c48a24c11eb95900045b44778dbedb30b6feb195146ad981659a145e5437f3f1840a7fae65b2a50478e6383db2291b02ae164fb2eb1cdf76d7b9dfc9a3d9c16f3c86d0526b09e2c8a295549d4a9a1b22b94ddc7321a12eabf77d4d15f5ad4aff375eb537ebd275fc649eb280a47e8d0ea7d5b8adddc2296e1b7ddf05e73b56672db5fe8c262bae7f97930328126d8726102f135b4fb1f543058dda4b733a6241395971b1b568e80a12f3a2b5db30eeabc6d42985114a1ae1ebe7c7e5b864b831dae9a5add93622b517e5da8d10632e7827c971411c01a63bbac1f59a9a8f8bb62d203b5fa027162f8e2450694ee8b3eeaddd298c0f3e10c7cb527a37d51618c4636358f826331008988e66dd48c4381faabda8de7ad9a5dbc061d076b33e438f7cc3ab7bbcbfe1f136041dea781fea39f733eba76c1d13663656cffd0fd5f422c3cf1b0c41c05a14c1512f98036f5dca3f8653c2d93",
+          "0x1001b89075d08a94f2bc9136c378867231bbaf932ca67b1a5400ee9c94b5e76c47f13d5f61b6f75db577260042258a612b0ddaf7ed3df71b2cc9f2ceb8110f31ea7b6af357a39a63a5fa54e69b2c20932539e83a298c31814d733f1ee98dcc11a94b02c99ed24fe985855cbe08bf3f1f124af5aa4db1e9ce534b98588380b0e5ef5a39d0b30aee73cff2d768a4b0a02366edd67f55ced43c438e589fe576754c934e57ddc6b4ff9440074b2ee5394467c7f23c2e988bc418874c9ce18646281dbbdaac4534b1878fb008440745b67091364beb3e0fdf958819a9f6e76b72e4b0bd2509665e8b860ede5b1ea8d4d3e2ead0f24a1ffd817ddf24092de449f78c364b87a9aa5b3a1e1f1b30272849d0698e1d45aabe86a8898d35e320cabb2065116ddcb34fcebea7540fbd5ceb814b2a543d5ec2c1465ac18ea2d75e3f3898a7b708d718d76d95b8a2cc0dd7796d11bd9743fcede6447bc158b0151d41e75d4273e61ede8db3fb2528b1799741c46728c7225210173d5cd2935b394f05f8a26ea1b082932135a39c45aa0f6be24524c02495d615c29eeb09ad33ac3743cb1812912a07f16e8ba748844411c0a6c2586426cf67a897104fd4ff909477eb3364122802e4085bf84422861d56c385af25bfe00b6868f7efb764cebb67c7a75c712de1cc8e7885e5561431c2070d838d109b0417bce93ff2e5b37e63d35666c071e2",
+          "0x801beec67c529ecb580c60640136c41812816068c471dc0567ff9e94645de511dc6d3e9faa949a3cf5fa4b091e0fa3bcc6495a038530afc15cd80acf44018726f7a694f12fd6ad3431c7919ea7fc479a9747f3f4b2ea99e5e623578d6f9693939503c60a95fccf1b9bed62d9a95c04a4a0c6357b830d524b9434d440481762d06bfb667aed4aa39e93ff18da8ffc0da370afe9b7c7c354a4ff5bf50dabd328b75c2461881d8483d02b638a303f5c9c0a3658625e6404e76809b656ea8796e25fcad0b6e4544bf9e072e3cd19f3a834897a08ac1b95250a0b7e5a355f380ecd1a14b003a5177be385242f13619358d63f7d3bda05317702de02132726a77810f922d3362d6bbf14d0e8800b5bfcd2b064da3ed0b34643aced4be164ff0eef816499fdd6c93193a666145e1ea55f115db929406694554d7bd3be85186df4d6b87c99145d113263e8886cc79000307a8e1e47701e2b544fa28a4edde8763055fffe6c42f5c1541cd6d6b1b09b5ee2b72440b18a32b33d07ca4e91f19f94a3ef81b941d014f8e5d8fe705ddf3a8908e5cee90d86856e0bce0b7fcf88115b59f7231951dc789f7c8e710542d7d03d5628aa6506448439c7aea5e686af4386e393020d025d1e02ddc1f5d8073892a75da3b8204652b7047c97a8fc7424f649d24f899fb1d58b293156c4f5d7d3f49091ba63bdacabbe56f577240bec5e1d3027675",
+          "0x4009aa3c743ecbfbfd5070eb4a647c04af5af221b2a19e3c02cb89cce6aeba9d4c56e18fab97505029045c16cfd5b472e3504b3b3d6438534e653803d3628a689b8f1c10eb8cda16e60de199f54a37c7bb0f1c03fdda51bdf42cd5f9ade41f3db5f3b152e1558f3f66dc89abc8b863c259f065237573185d41446b82d9fc4719d228d61daece7d2c54696cf84c363ffe8603f32165bc1b04fb1617d5613e134c442a0155c29e571b0bedbe4c1f7dad1414232026058b2514652c9d73d608e383267c8ef21a1420e59e76f494f76c1b754e564eced454a5c5b64bc42e1bae3c0cafcb377e8763b0f3b94f7afb521bc7b61b52f900f19cb53f76edceddcabd84f1342bb4d46b69d2d6adf32ce94bbbb768e678949fe43561ea1cf8ab5feb3df222318bcb8d9de4a4306e77101af3c49d03b783d24f528d9bae8925b5ff4d59bfdf9c05542b540141dce94b2e4a7a681c7dfeea49a8a76d7bc96d0154c2745910c0fd80e5c4f7674d5a20d8a27b3d0baac07b050d4587e0d6985df7c640095dd8c92baf74816ab704864a765a3b3ee89fe18dcdd14fa4858f5e81600503d23d0fd457872d66b071905a6a8b96a25ba44dc74dd7394aa044bf8134d63945df8b318ee0abe8fba283bdd8444750e8d86630727fddbbb119eb3edb54647be801b882f5fd9b8cb40909b2e806a348f440a795328f3c9eae871e92fb238ebd201f0e8",
+          "0x2001bb588923fc6a0ddd5fe0b482368ac9331ab026f420684d437068bbc4f2ed27e0e416b74b5528c98eb8a07503623e4f9a94aa7ea750540baf839254ded4cf02d68a4946600f730f51c59776610fdf77f63f110c22719e4c2efe49117d90f793ff0c736d7fbef1752782d8e705070f6ffe0cdf7fe2cd150516ac62b5dd45a3868cb77fc842d2c9266e210da527d6e8fca2cd6d91471dc39ec36d2792c6d6b835d59afd76b5161a11fcefa1f81190c5b620f0bc4a236a82601a7c7f067f1ce40ba0dce9bfdeceff6cf150dfb20920433545f9916b5cef411896aa9411aa24d9991e3fb6292c67dbe5f1078dfcccd3c6d5d8628513bd57f7ff100675548787825ca0004b22bf0f34b06649b15e19c928f883b8301c3adc39e6a4373b0976f27eb5d668949a3c5ae20c88b814f5a8f2165bbb07db2ab30e9a1ce5e868333bb389ba5b3908ba2e2d2388d06064f60f092f30dfa6cbc9f5df9b6aa53b1580b7ae84cf1836a28a351a007fff3d53d332bf830c9d66d1b94dadf42ab25af82eaa40f77d4b90d900d36f404810936d5b01fe0c122e4a47e3b508edf3b840169ebbaf043b0fe4186491fd7a75dabe03cc959d10d8bd0625ed73b372ec58ccc19f00d98980e7bfaf5f2d31540ca417b89d0446dd32c40b03261d6bce6e2adf052d5cf7f5a68a0326e1e34031dadbb8f767340d452e155618250b8594c4f2a523cbd41",
+          "0x1013e1bc258f6c23d901a4219a778080506c3263dc4b4f658ed8ad54bb0ac76d31d081adf535317530b7ef0eb940e256f5cab9ef81b6a0d83ade6587dcdc4ef5e5052ea4bb5d3029ce8ebcb8b41decb36d4f0eb686a25dbb14beb3c0a2ffafc8fb053d248d400ff79f7ca043eeb1d3e211d94023631e8f65a8dcbb557b3040ab3230178737fd9ac235076d99b849817a44c378d4bdeb3e8adde1464c81382ae8c33962adea3ed7a501872cffdb5f7d5565ff30f8a168b9cb4799bd882c9acd1c5bf2af967b4675e9103b620cc85ac089984ef8db2c92971c18f4c8cce425f7a496074a6079f74d26e5c353cb5142b44592927f29c6d56f2ea97d2a6c0970e3e80f0159cd9cdb079633bc57fe33149cd605027e9a9877f14d02d53195d85afba84e0c1aeb0aa3e703113fc45c8a456e678895d55b84222a3230b9123f9fa293e2b80b5a0de58ade3861602e95807d7817f64a25fec9078b7faa6f45cc3ec9308944a8d334e37a90d187b08848d24f2b404403fee458444c84cdc054d07ce20b8d440ceada41bf4b3b36e0d9df43baf7386c803ce15fdd25a2e493523eaa5cf112aa714f8bb6ddff25494467d4fc5539b4afceba15b2c307a62038dcaac1d563d44bd9dc9f5205386540c77b26ceb593a2260313758e3925e37db50a1ec4e8d7b3abbb7bf525f2968d0b37e776ee474400c5c5c81b019b5c9041cd03023aa8a",
+          "0x816b1da394370cb49f995b9a3ab1e0a14753ba5902b53239e69a0e74a51420256c2522d320c3dc5238e75cf0c4bf13a94402ed2d39997c051e0473dd38c39fcfda111f565be0caf0c1ea9a9a8fd269e1d4ea5a45125227ff7fb6da88e4600e2bb2af87a66f1734092ee4473b91f3586c65847c07099afa9eea17e0b4b338c894c28817199ab0a5e4c28b0cbf2149bc7b2d763e4dbe4a68ffcdd6713cb1ed97ea3973005bf90037e57adc723907665476d990a9e240a0756de32d9c99f5dc1ab220162226a76810b99149125478cf7f9e52714de4a47a4ed2a97f22cd7cfa0bdc1a35abddf83982a38b033ee42b9c101ef7fde876662aed6b30df090b0c87fdd5c736f19885b451c87942f127dfd848254c8a95ebbc9468d63da440984b84cc59dbc3f807aed2525bdf159ed9f3b8d4914477faba575421af8fe7f397265b261d9bc765e0a89b02a1d4945356e054de5e3ecb9ce7fe29398a82f0d103c2cf353c834b96ed5e7a39aec9709fea0f13c80d91616814bb8b42e2f6899795d9bbe706da6397b0fe7f1131d37b08489ffb4b2bcd3b8ca1ff25622a1ea7a967ded4ab5da2a57795bb652032284064fe55769d8c91f88e8f449bd0f353ae1a32f0a097255dd49f59838a2f170c9ef0d7c4aec8580cc9ed48b664eed661bd60cc7086d71f48a618914db85c11dbf2de100730b7c5cad3be99d17ab6bbf46c659936dd",
+          "0x4083b2b15332596af3ba97778dd4bc156c56dfd40222a58c6b6545b3c77025030813b15f31f49435a5030587d6700c57e71efd5c5bcafe0c4d28597d188446448a80ecdf860f84054b3a01b04e7deb847f58d9c4a63b81713916bfb85d10153940bb98d8f9dae8652c5a078f9024484f57002d042ccebb6112720915ad7f7219526a0bf8a7a9ec65f47f42b38299654f6e84b7237ba0cbf66e02f6f962b45cc5a5d47fe612335a5d75b0bc58fd5d39f7e64e6366dae49a3e2fdbbf33fdfacbebaa939cca47db1793a2f33ee5f034ec6b2d81356eb6d7067923ab8790f3a4da914057e7918e25f5b45f0c1fe60f2469ef93560e017a914e2871ee27408ee9825658165cfb0b4c9d215332abb7b961c03810058b0b6d3a886b1a7773aaeabe4228a61f3f9a0e58f58ce4b8f3bb12be3fa4ea7742f15b43e82720dbf4f16c18e1c92aaaed120a2f3e8ea1ccbb25a63b5fddaa7f7d08d056dc9011d1c2bfa4be4df1672f431372348630af67d5b4179d0a2f9979ce820d95cb880347b135422d864d794d7db8d4ab0f84ef8cbae809757f47490ed9aa8457eb148e016eb8c011ce0b8e58f017dcdf231217d0f53df15f73183b4f0b6f1a37eeefb81a180bf4c96d128ecdf254d63c4f44d8fb19c5539b51e83db7094fc040767ce40d4cba03cf936f77dd69e04aa14832868b4ea6f952e9baf8617df7c67d0292f6247bd3bb1c",
+          "0x21271ae1241465ef7ff9714ad3c9c06e27d04ade64a267099bb7cd1bbc87ab15a076a275c1a3497ad26d6ff482dec3f66a386261c313d65496d04b8786de541816959d060858fda125fcfb68fb5dc246f73bd17de078cb9b1f62b370cea6d1f759d107072cef42c9ac25eaba734271be7f4c7714fa32f3d18bb87f15ac9f2711f02a5af6a0c95f7c1cecfb38dc89cfbeacd6b32eb160cfac25818bf044297f11525a89a8af2399a7da71b1e02a3bfcc5173eed494a2475b065800733d7ef77af0682941b15c69ba238fdf3635bb44f98f6f9b5ac7818f24c8c1046f2beffc29450fa3fb3b403c47d947dd2fab5759c598912ef3b34f4cea2b7e2a3f8726e7417b912895296ee2d1b4b0388f5059b0dffa442d07e750a7c43b8864807183a8a5c55c1fca32020c079cd27c81888050bcb06bac7e86ed094b18bb7f51d9032697156baec86b712ef406e4ca2425ee135857232961c7df63709b058db6001cdb286fc4bfb075e9ba05849045ea7b4e10538c54fd9a2f7a7335c3a22c94cca9ee616b75cee9575bb1e4a588fc4fcb971fcfbf58d6582263c9de1c67bb2c77300995958c5bd0ef22e3f09e27030fe281fb5275e4890b3996d774a1cb43c1bcbb288b9a2c36317fd741265c49605402d40f420064f0b863c316ec7c279f70f9faf66c34645ecedcd1253f6b008746f72d2ead9345aab4ff960fbbf4d18d8faad15",
+          "0x119a7c35b881bc2cf6a98502d70d2709283e85c0cfe7ca7871cdc303fcbb56f9c88c3a71ac03e0f9b8d8b0115f49d6d6b8a74eb1a88528888b1d0b369639238bfa031943cfbecdc9c82eae3d548d35010d5c9a2798a7388fa97b78cf47f2668dd8185b618c3f17a1596e54f682c606bbe98a5607d2c5e844f83ce52286f50cdbe27ae45e3fa2ff3515cec48d75df522eb2e1ec30a14bd1220daf18b5cbf35be358215510accc9245713fa01ba63bb1cc299e7f6e8a01f7e51f4f58a4d6c166d3ff6606b73b6d2bdb349958adc390ef5244dde8ef887316a98b2f9a4ee640ed1e2c90cd353a1b5da6e5904e4651cb9385b30a4c7c4e1dac4e75c0e105d18012a905afcb8f995296c4975bc59e3351bdc152608d5ad5d4d28869d2df3ec21fa05269b4cb64ef528931b163eb11261317ff35403f4890df9349971c45e3db9f8ca944a928126963fa3d75926cf2936406c3b8ade40cf33782675530c72b02d410dedc747e1b6d605613a84366ec8f4d77caed5c953e559094e80c9e764a5dd18a2e6eb8f5b5c78ff86ab8762ccb77eb42cd2490fea8b458b9beb69a70c30ac00203749c6f4fa57a1d6285cfc7d41824632ab0755626ab7dff45595f660d17dee90a74fe2800da36e3026d2f3b2793f0b1e1dd87858223af4cf43e7e4b7b0e1e0ea4e568d1ec52d19054c13dde64bde67f830b3d92fe9573882425d8f952bbb6",
+          "0x9b212074a513ef4b7f604ad0d001ec6d8e96ba904971bb7b019dc2a55719d60ada727b299a6fb3b69042643f3b6866a0adb6ebf142ff0ecee614654f696ee6a4bfef51b2252b77d1920030e11e986b40137c43c57571d58062f66581bcd7468473591292130e9cb0cc514e4284976dc40927797b4919ac7d27b9be84130c36a15cb4ef3cf5de1719c6cc4505ae75abd7a3d87d276981c10eff5b92df261be54fcd802c7dfdd67d032f5cc93550067fd90cd2d1b39530feaa91b0a60d8060c77ac9235a958c67b99d52b073d9843be1e349a961c247185f9667af61bbb6fdfe82bb79fbe6d9d084c8be75d9b0b45b666e57302e9846e48c42e195b99e10bea3471079b23ca3871ab35a370bdc449af7186fb4e7b1c0838e67bf877f14a68cc9869955981bd10aa519d3a4d952a0f168d8f8c5d51b2461ca921734dd20b88d916b6241f68f19b5ce2bd30ed82d9296d5968966d1adbc1495f66fe125762f98dde4c2f8104b1d5645ebcceda1418154975d2b7b911ea2afce841cf13cffec7e1b15527b40bf8ce4dd20712214b26f07fea7837db100b351c68a62a3be2483a6ffe323b717806c7fb95432267c1f2afdc059789a24b1a76ddcc6692f16ffa372c24de58580757af9565350788c969fc245797ee88b1d4f34f8553499f552559116a68dab86f8615d8d3037fec4a926da1b85da25d2e4f3de1afccd4dec539ff",
+          "0x402e6a09bb3b3683dfac31bb2ff98419c4c9a3e62ac43e4b49e2fd43c701bec995dd5d3c528fb8ced235609c0ff5b1f5fd618499d04dc61eec65f5100714c621504ff85b2c29250f7d6d2ecc3ad0968f05d788b0f90fae17e667e8d1db19edbc435b3a9ad7c6d900754e3ce598e0fcb18c9b3668b2aa7d024f1e949f0ec888caa5da82c9af89eec61858fd9b6d371829621216d55f2fd0fdc2322b55e73b44384f84c0a065af82c0a49ba4de467d1b4da4ccba9fb48280161d6b2546de210cf3efaa994c515c8b1446813bf4a45d16b3f1616cfa43be0e7edbc7d5653c083426b0cf4554b0214d8b1577f48bce68e53a6860ab6fa51298f32ba1afd71d60d66a1b7145498756409718e72b4d869c839f01e31ea9edd1bfc66506e6cc49019c56670585e21031436d418e7151fd80f45cc0e0270543c0776d9b0de51d4533c27db411d351c82a86f65565ce9d92039c9a5c6b471de67910d6fed372d1522f4d0aaaf5d72778321f60ce13ae236e09af2775b3e2375f0740d33f19cc69b88f8f99ce85db2be1cb1f93641913c29e22918ca04699fdc794b41e6904c73b09385690c94674130cdd273b22e34f4063f207e171e16735faaa27970ac4b8a54818f9716ce23f0e7fabd636d72f956c4985352fda361f9e42de11bf13e2755b3fd22576d5703df540eee7645286190489ba032b2b5e0857e5c70d3867df7d66b96",
+          "0x2a3d7d83ad0199a6eb7695b6384efacf7179b97a34723dc31117efd8395392fe10556d330528c9df28a7f49a270d21ec29119ccd88dd3c377d0ef972c40fc41369c608c4381b3426cea1f2b0e06d993c04b44828fb9ee272d46ecb27f142032ca21d8197ea3e0ca8453b63dc9b9b283e6654a0b01e8c6144f5536f39413b60902bbfb03cf9a63a66631f1a9361bb72bf1a45b6d7f7a5d8665b5daeb233ec5277a6dead69ff65a1325ab1e1bf251b358d1defdc4ddc9768f734b4479290b39e5efc96d2a41007b2e2ad3ede002c61e32b5379b9a6569d3eb1a486d7a2177bda0fdeb0e23bd4cbce7e920f45cf40819d214208864a12c7a3e5009c9ef0b21941efb322ed0936eb1942b6fff23ffb4a63be6e2a6d51b2a6610eb856645d6557f36b57238197d5f09941a8aaa510dd1638c00a1ee2b33505da59355128a8c64645d5f24495b404792a56d8f1deede1228611ae0d14d85090378d5cbe9bad76f0affccedfa3ca725c2c6faa4493ec84e58de02ab29d091098daaf6260888ae88ac31c3750609d081336371b13c69b866551a2d8d92b0cc549d20a65bda8a70421f353fa20b4141fc1b8f2e83693d7bf9c31f684aa0789db5d62be48ef24f27124701ecfd585352656aea028a3bf65063db8077c169cdddcfaac9e5d2af2fa9f3c5b13070d88a5c512d282194ff1d92925883d22e7c5d59b4cb77169143cc24fb"
+        ],
+        "status": "complete",
+        "variables": 4096,
+        "weight": 3,
+        "work": {
+          "affine_backward_tests": 3558,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 3558,
+          "affine_rows": 334,
+          "coset_direction_rows": 1416,
+          "coset_group_lookups": 31,
+          "coset_index_insertions": 16,
+          "coset_index_removals": 15,
+          "coset_input_terms": 16,
+          "coset_key_bit_proxy": 5784725,
+          "coset_parent_rows": 349,
+          "coset_rhs_comparisons": 349,
+          "coset_sort_comparison_proxy": 1,
+          "coset_support_lookups": 31,
+          "descriptor_input_bits": 1569216,
+          "free_eliminations": 0,
+          "max_coefficient_bits": 2,
+          "max_list_terms": 4,
+          "normalizations": 15,
+          "parallel_coset_merges": 15,
+          "phase_eliminations": 0,
+          "steps": 7363645,
+          "term_products": 0
+        }
+      }
+    ],
+    "result_binding": {
+      "bytes": 34915,
+      "path": "code/results/affine-descriptor-runs.json",
+      "sha256": "05135e31d93119471af635e18bf4101b2c9ac70da27f27359384f504011e5aec"
+    },
+    "scope": "Full-rank affine RHS identity; no enumeration of the 2048/4096-dimensional Boolean cube.",
+    "source_hashes": {
+      "parallel_coset_compiler.py": "4b89b78c53d879f92a4e13c7c24ac112a716a21662d0feffbc2ff32fdf2e0629",
+      "quadratic_phase_compiler.py": "01ed9169657257fd295778e8310527b63ee2e5a25fc29e4bba8773fd9b074d12",
+      "run_affine_descriptor_controls.py": "755e4497c61f2ec971eed99dd8c6af616a9135523cf2a536704f64a045ceae83",
+      "run_parallel_coset_compiler.py": "3341909b309ef980c4ec0fe02baa976643092d855926e31b8ea7a032da666d55"
+    }
+  },
+  "local_count_checks": {
+    "count_calls": 1668,
+    "literal_assignments": 3548,
+    "systems": 278
+  },
+  "local_merge_checks": {
+    "nonconfluence": [
+      {
+        "pieces": [
+          {
+            "rows": [
+              8
+            ],
+            "weight": 1
+          },
+          {
+            "rows": [
+              9,
+              4
+            ],
+            "weight": 1
+          }
+        ],
+        "stream": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "pieces": [
+          {
+            "rows": [
+              4,
+              2
+            ],
+            "weight": 1
+          },
+          {
+            "rows": [
+              8,
+              3
+            ],
+            "weight": 1
+          },
+          {
+            "rows": [
+              10,
+              7
+            ],
+            "weight": 1
+          }
+        ],
+        "stream": [
+          0,
+          4,
+          1,
+          3,
+          2,
+          5
+        ]
+      }
+    ],
+    "summary": {
+      "affine_supports": 66,
+      "overlapping_assignment_checks": 1920,
+      "overlapping_weighted_lists": 512,
+      "parallel_parent_assignment_checks": 1962,
+      "parallel_parent_pairs": 261,
+      "weighted_pair_assignment_checks": 63933,
+      "weighted_pair_lists": 8196
+    }
+  },
+  "schema": "parallel-coset-audit-v1",
+  "source_binding": {
+    "bytes": 9620,
+    "path": "code/parallel_coset_compiler.py",
+    "sha256": "4b89b78c53d879f92a4e13c7c24ac112a716a21662d0feffbc2ff32fdf2e0629"
+  }
+}

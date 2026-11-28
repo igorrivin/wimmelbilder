@@ -1,0 +1,20 @@
+{
+  "cosets": 16,
+  "previous_record_sha256": "fee91ec497a3e374936d1ab1ae8bd036b55b5c40f98d3f5ab8e2245f298bb54b",
+  "rank": 24,
+  "schema": "affine-descriptor-declaration-v1",
+  "scope": "Two additional descriptor-only calls; earlier caps retained. Polynomial-size explicit source; no semiprime factorization.",
+  "sources": {
+    "parallel_coset_compiler.py": "4b89b78c53d879f92a4e13c7c24ac112a716a21662d0feffbc2ff32fdf2e0629",
+    "quadratic_phase_compiler.py": "01ed9169657257fd295778e8310527b63ee2e5a25fc29e4bba8773fd9b074d12",
+    "run_affine_descriptor_controls.py": "755e4497c61f2ec971eed99dd8c6af616a9135523cf2a536704f64a045ceae83",
+    "run_parallel_coset_compiler.py": "3341909b309ef980c4ec0fe02baa976643092d855926e31b8ea7a032da666d55"
+  },
+  "step_cap_per_coordinate": 4096,
+  "variables": [
+    2048,
+    4096
+  ],
+  "varying_rhs_coordinates": 4,
+  "weight": 3
+}

@@ -325,7 +325,17 @@ swapped and sum-coordinate decompositions, their exact indicator splits,
 and that a nonzero pair difference is distinguished by exactly two of
 the three cuts. This is a local finite count, not a global completion
 probability or compiler-work bound.
-The library now has 73 theorem-bearing modules
+[ParallelCosetMerge](Wimmelbilder/ParallelCosetMerge.lean) checks the
+coordinate equations for the affine union of two distinct parallel
+fibers, their disjointness, and the exact equal-weight natural-number
+indicator identity. Pullback through a supplied syndrome map is included;
+canonical row reduction, merging policy and work bounds remain separate.
+[AffineBundleCount](Wimmelbilder/AffineBundleCount.lean) checks the exact
+equal-weight count of fibers of a supplied additive map, with kernel
+multiplicity and a supplied exact quotient test. It includes arbitrary
+target pullbacks. Rank-nullity, quotient acquisition and compiler cost
+are ordinary mathematical steps, not claims of this module.
+The library now has 75 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -345,7 +355,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 73 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 75 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

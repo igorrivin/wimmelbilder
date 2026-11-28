@@ -793,3 +793,20 @@ The original phase compiler and saved baseline remain unchanged.
 
 The saved record also discloses an initial full run followed by a driver
 serialization correction and rerun; the audit accounts for both attempts.
+
+The [parallel-coset variant](parallel_coset_compiler.py) also merges
+distinct equal-weight parallel supports. It checks the retained-list
+cap after exact streaming reductions; incoming terms and normalization
+scratch space are additional. Its fixed scaling declaration includes
+source-building work, original caps and all outcomes. The separate
+large-descriptor checks are affine linear-algebra controls, not large
+semiprime factorization runs.
+
+    python3 code/run_parallel_coset_compiler.py --declaration code/results/parallel-coset-declaration.json --output code/results/parallel-coset-runs.local.json
+    python3 code/run_affine_descriptor_controls.py --declaration code/results/affine-descriptor-declaration.json --output code/results/affine-descriptor-runs.local.json
+    python3 code/check_parallel_coset_compiler.py --output code/results/parallel-coset-audit.local.json
+
+The [audit note](../notes/parallel-coset-audit.md) records literal local
+checks, arithmetic replay, the planning-cap correction and the separate
+descriptor cap increase. Neither failed attempt is removed from the
+working record.

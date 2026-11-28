@@ -2,8 +2,9 @@
 
 The [first phase-compiler runs](quadratic-phase-compiler-runs.md)
 motivate changing the initial representation while preserving the full
-original equations. This note proves the conversion. It does not claim
-that the alternative compiler has been implemented or run.
+original equations. This note proves the conversion. The resulting
+positive affine compiler and its same-suite comparison are now
+[implemented and independently audited](rank-two-affine-compiler-audit.md).
 
 Let \(q\) be a Boolean quadratic over \(\mathbb F_2\), whose polar
 bilinear form has rank at most two. If \(q\) is affine, its zero set is

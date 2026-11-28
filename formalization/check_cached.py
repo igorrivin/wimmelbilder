@@ -84,6 +84,8 @@ MODULES = (
     'QuadraticPhaseStep',
     'RankTwoAffineSplit',
     'RankTwoOrientations',
+    'ParallelCosetMerge',
+    'AffineBundleCount',
 )
 
 

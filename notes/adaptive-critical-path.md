@@ -63,10 +63,23 @@ simplification, so simply varying those global cuts does not provide the
 needed logarithmic certificate.
 
 The current next operation is to merge equal-weight parallel affine
-cosets into their affine union. This can merge distinct supports while
-preserving multiplicities. Its value must be assessed through the full
-sequence of joins, projections and merges, including work before pieces
-coalesce. Local schedules and arithmetic simplification remain essential.
+cosets into their affine union. This is now implemented, with exact
+weighted identities checked in Lean. The fixed scaling comparison
+finishes 13 of 60 queries under its cap, versus 11 for identical-support
+merging; the wider cases remain inconclusive. The results are working
+notes, not a growth theorem.
+
+The next acquisition target is an entire implicit affine family
+$\sum_\sigma w[Ax=b+B\sigma]$. Its exact reduction is one affine
+constraint with kernel multiplicity; it can avoid generating $2^d$
+children. The finite sum is now Lean-checked. Seek this structure in a
+consumed multiplication block, retaining every coupling to its boundary.
+First certify the common matrix and weight and affine selector dependence;
+then bound how many such families are acquired and joined along the
+required pinned contractions. If matrices or weights still depend on
+selectors, the block does not yet satisfy the certificate. A bounded
+number of valid splits or a stronger exact representation would be needed.
+The [parallel-coset analysis](parallel-coset-path.md) sets out this branch.
 
 ## The next dependency branches
 
