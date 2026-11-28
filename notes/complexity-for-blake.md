@@ -33,7 +33,8 @@ index/logarithmic factors, not acquisition or an exponential table.
 |---|---|---|
 | Proper-factor prefix-parity reduction | $Q_N=\lfloor\log_2(\operatorname{isqrt}N+1)\rfloor+1\le\lfloor n/2\rfloor+1$ queries; total $Q_NT(n)+\operatorname{poly}(n)$ **bit work** | Requires one uniform exact evaluator for every promised $N$ and queried prefix, including acquisition costs. The reduction is available; this evaluator is not. |
 | One bilinear column $\sum_{i=1}^m a_i b_i=c$, with fixed unary pins | $O(m)$ recurrence updates by bounded local counts; $O(m)$-bit accumulators; conservative $O(m^2)$ **bit work** | Exact even/odd convolution counts this one constraint; the unpinned column has pointwise linear-syndrome rank $2m$. Other columns and outgoing-carry constraints are not included. |
-| Affine-supported quadratic-phase sums | A single term's join, pin and private-variable elimination have polynomial descriptor/coefficient-bit cost. A list join processes all $R_1R_2$ term products before normalization | Local elimination identities are Lean-checked; general closure is an ordinary proof. Polynomial total processed terms, coefficient sizes and preservation of the required pinned responses remain arithmetic-family premises. |
+| Affine-supported quadratic-phase sums | Polynomial single-term operations; a join processes all $R_1R_2$ products. For the Boolean factor-consuming source, coefficient magnitude/denominator precision is bounded by $I+V+1$ bits | Exact capped compiler and independent replay are now available. The precision bound is an ordinary proof; polynomial total processed terms and required pinned responses remain the arithmetic target. |
+| Rank-two quadratic source as affine pieces | Two disjoint affine terms per nonaffine source equation; polynomial certified conversion; each surviving positive coefficient needs at most $e+1$ bits after summing $e$ variables | Indicator identity Lean-checked; extraction and multiplicity proof ordinary. The alternative compiler comparison remains to be implemented; fewer terms are not guaranteed. |
 | Supplied linear-syndrome elimination schedule | Table work controlled by $S=\sum_t2^{r_t}$, times incoming-factor and index costs; integer arithmetic also charges $B$ and $M(B)$ | Polynomial $S$, descriptor acquisition and bit lengths suffice. No such arithmetic-family bound is proved. Small outgoing rank alone is insufficient. |
 | Same schedule, at most two unary pins per query | $r'_t\le r_t+2$, hence $S'\le4S$ **per query**. The $2n-1$ two-pin recovery protocol costs $O(n)$ times the unpinned table-work scale | Requires structural row-space joins/intersections, pins introduced before elimination, and each factor/pin occurrence consumed once. Acquisition remains separate. This is a different interface from prefix parity. |
 | Required factor moments from a formal $W$-gate circuit | Acquisition work $A$, then $O(W+h)$ one-/two-bit coefficient operations; $O((W+h)\log(W+h+1))$ graph-metadata bits | Reverse readout is implemented. Index/key work and all acquisition joins are charged; a small final circuit does not imply small $A$. |
@@ -63,8 +64,25 @@ growth remain charged, even if the final list is small. Pins must be applied
 before their variables disappear, or their responses must be retained by a
 proved shared representation. Exact division in the count formulas is
 integer/rational arithmetic, not inversion of two modulo two or four.
-No general polynomial multi-column growth bound or new numerical total is
-asserted here.
+These local identities do not establish a general polynomial
+multi-column growth bound.
+
+The [implemented scalar phase compiler](quadratic-phase-compiler-plan.md)
+now has an unconditional precision bound: after consuming $t$ split
+constraints and summing $e$ variables, denominators divide $2^t$ and
+absolute coefficient mass is at most $2^e$. Thus the outstanding
+quantity for this source is term growth, rather than uncontrolled
+coefficient precision. The implementation uses explicit substitution
+products, whose actual work is charged separately from a possible faster
+dense matrix backend.
+
+The [fixed first suite](quadratic-phase-compiler-runs.md) has 44 completed
+small counts and two retained work-cap exits on the larger declared
+class. Most small counts are solved in affine preprocessing; two
+unpinned counts exercise the phase joins. These outcomes motivate the
+[two-affine-piece source](rank-two-affine-source.md), preserving the full
+quadratic equation and all projected multiplicities. Its comparison
+remains a next experiment, not an established speedup.
 
 The [prefix-parity proof](prefix-parity-reduction.md) uses public dyadic
 blocks covering $[0,\operatorname{isqrt}N]$ to isolate the smaller factor,

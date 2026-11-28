@@ -52,6 +52,18 @@ fixed-input \(\mu_N/s_N\) bound. The existing eligible-cubic and candidate
 sampling branches remain available, but are not prerequisites for
 exploring this closed message class.
 
+The first [complete-circuit phase suite](quadratic-phase-compiler-runs.md)
+is now recorded. Its independent audit distinguishes small cases solved
+by affine preprocessing from actual phase joins and retains both
+larger work-cap exits. The resulting next comparison is the
+[rank-two affine source](rank-two-affine-source.md): replace each
+original quadratic's two half-phases by two disjoint affine pieces,
+then keep positive integer fiber multiplicities during elimination.
+Use the same declared inputs and caps, charging conversion. Compare
+constructed products and normalization work, not only surviving pieces.
+Signed cancellation may favor the phase version, so no outcome is
+assumed in advance.
+
 ## The next dependency branches
 
 ```mermaid

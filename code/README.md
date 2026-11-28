@@ -758,3 +758,30 @@ factorization runs. The
 lengths, arithmetic work and validation.
 
     python3 code/check_bilinear_column_counts.py --output code/results/bilinear-column-counts-checks.local.json
+
+## Exact quadratic-phase compiler on complete circuits
+
+[quadratic_phase_compiler.py](quadratic_phase_compiler.py) represents
+messages as exact sums of affine-supported quadratic phases. Affine
+preprocessing preserves unique pivot extensions; bucket joins consume
+all factors using the eliminated variable. Caps return an inconclusive
+status without a count. Fraction arithmetic, source acquisition and
+actual substitution work retain their separate scope.
+
+[run_quadratic_phase_compiler.py](run_quadratic_phase_compiler.py) uses a
+saved declaration and fixed direct-adder sources, two fixed orders and
+all at-most-two interior-bit pins. Its
+[record](results/quadratic-phase-compiler-runs.json) contains 44 completed
+small counts and two retained stress caps. The
+[independent audit](check_quadratic_phase_compiler.py) checks every local
+term operation against literal boundary values, complete small quadratic
+systems, resource behavior and the full saved arithmetic replay.
+See [the results note](../notes/quadratic-phase-compiler-runs.md) for what
+affine preprocessing resolves before the phase operations begin.
+
+    python3 code/run_quadratic_phase_compiler.py --output code/results/quadratic-phase-compiler-runs.local.json
+    python3 code/check_quadratic_phase_compiler.py --output code/results/quadratic-phase-compiler-audit.local.json
+
+The alternative positive affine source is proved in
+[the conversion note](../notes/rank-two-affine-source.md) but has not yet
+been implemented in this compiler.

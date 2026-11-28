@@ -1,0 +1,4104 @@
+{
+  "declaration": {
+    "caps": {
+      "max_coefficient_bits": 16384,
+      "max_equations": 4096,
+      "max_steps": 3000000,
+      "max_term_products": 20000,
+      "max_terms": 2048,
+      "max_variables": 512
+    },
+    "models": [
+      {
+        "N": 35,
+        "alpha": 3,
+        "beta": 3,
+        "pins": [
+          [],
+          [
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "N": 65,
+        "alpha": 3,
+        "beta": 4,
+        "pins": [
+          [],
+          [
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "N": 77,
+        "alpha": 3,
+        "beta": 4,
+        "pins": [
+          [],
+          [
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "N": 143,
+        "alpha": 4,
+        "beta": 4,
+        "pins": [
+          [],
+          [
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "N": 31,
+        "alpha": 2,
+        "beta": 3,
+        "pins": [
+          []
+        ]
+      },
+      {
+        "N": 49,
+        "alpha": 3,
+        "beta": 3,
+        "pins": [
+          [],
+          [
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      }
+    ],
+    "orders": [
+      "ascending",
+      "descending"
+    ],
+    "plan_seed": null,
+    "presentation": "direct",
+    "schema": "quadratic-phase-compiler-declaration-v1",
+    "scope": "Exact length-class counts; incomplete cap exits never provide a parity.",
+    "sources": {
+      "adder_presentations.py": "8153091f418867bea01c903286720270b8c74c56cefdd406e66b957e16cdd08c",
+      "boolean_linear_closure.py": "f0b8ec21cc550267c390e55e6516c5311048cdad1ef0bae48f7d5b2b41ab278f",
+      "quadratic_phase_compiler.py": "01ed9169657257fd295778e8310527b63ee2e5a25fc29e4bba8773fd9b074d12",
+      "run_quadratic_phase_compiler.py": "ba6c628e9247549da4ae46b2ec18c9aab99086029c22771f5f9f4ff471a67476"
+    },
+    "stress": {
+      "N": 2491,
+      "alpha": 6,
+      "beta": 6,
+      "pins": [
+        []
+      ]
+    },
+    "validation": "Independent audit receives records afterward; no factors supplied to the compiler."
+  },
+  "groups": [
+    {
+      "N": 35,
+      "alpha": 3,
+      "beta": 3,
+      "order": "ascending",
+      "plan_work": {
+        "chosen_indices": 15,
+        "column_passes": 7,
+        "compression_nodes": 6,
+        "partial_tokens": 9,
+        "random_bits": 0,
+        "random_words": 0,
+        "rejected_random_words": 0,
+        "token_reads": 15,
+        "token_shift_bound": 0
+      },
+      "readout": {
+        "divisor": 7,
+        "method": "two_pin_moments",
+        "partner": 5,
+        "status": "factor"
+      },
+      "stress": false
+    },
+    {
+      "N": 35,
+      "alpha": 3,
+      "beta": 3,
+      "order": "descending",
+      "plan_work": {
+        "chosen_indices": 15,
+        "column_passes": 7,
+        "compression_nodes": 6,
+        "partial_tokens": 9,
+        "random_bits": 0,
+        "random_words": 0,
+        "rejected_random_words": 0,
+        "token_reads": 15,
+        "token_shift_bound": 0
+      },
+      "readout": {
+        "divisor": 7,
+        "method": "two_pin_moments",
+        "partner": 5,
+        "status": "factor"
+      },
+      "stress": false
+    },
+    {
+      "N": 65,
+      "alpha": 3,
+      "beta": 4,
+      "order": "ascending",
+      "plan_work": {
+        "chosen_indices": 21,
+        "column_passes": 8,
+        "compression_nodes": 8,
+        "partial_tokens": 12,
+        "random_bits": 0,
+        "random_words": 0,
+        "rejected_random_words": 0,
+        "token_reads": 21,
+        "token_shift_bound": 0
+      },
+      "readout": {
+        "divisor": 5,
+        "method": "singleton_moments",
+        "partner": 13,
+        "status": "factor"
+      },
+      "stress": false
+    },
+    {
+      "N": 65,
+      "alpha": 3,
+      "beta": 4,
+      "order": "descending",
+      "plan_work": {
+        "chosen_indices": 21,
+        "column_passes": 8,
+        "compression_nodes": 8,
+        "partial_tokens": 12,
+        "random_bits": 0,
+        "random_words": 0,
+        "rejected_random_words": 0,
+        "token_reads": 21,
+        "token_shift_bound": 0
+      },
+      "readout": {
+        "divisor": 5,
+        "method": "singleton_moments",
+        "partner": 13,
+        "status": "factor"
+      },
+      "stress": false
+    },
+    {
+      "N": 77,
+      "alpha": 3,
+      "beta": 4,
+      "order": "ascending",
+      "plan_work": {
+        "chosen_indices": 21,
+        "column_passes": 8,
+        "compression_nodes": 8,
+        "partial_tokens": 12,
+        "random_bits": 0,
+        "random_words": 0,
+        "rejected_random_words": 0,
+        "token_reads": 21,
+        "token_shift_bound": 0
+      },
+      "readout": {
+        "divisor": 7,
+        "method": "singleton_moments",
+        "partner": 11,
+        "status": "factor"
+      },
+      "stress": false
+    },
+    {
+      "N": 77,
+      "alpha": 3,
+      "beta": 4,
+      "order": "descending",
+      "plan_work": {
+        "chosen_indices": 21,
+        "column_passes": 8,
+        "compression_nodes": 8,
+        "partial_tokens": 12,
+        "random_bits": 0,
+        "random_words": 0,
+        "rejected_random_words": 0,
+        "token_reads": 21,
+        "token_shift_bound": 0
+      },
+      "readout": {
+        "divisor": 7,
+        "method": "singleton_moments",
+        "partner": 11,
+        "status": "factor"
+      },
+      "stress": false
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "order": "ascending",
+      "plan_work": {
+        "chosen_indices": 32,
+        "column_passes": 9,
+        "compression_nodes": 12,
+        "partial_tokens": 16,
+        "random_bits": 0,
+        "random_words": 0,
+        "rejected_random_words": 0,
+        "token_reads": 32,
+        "token_shift_bound": 0
+      },
+      "readout": {
+        "divisor": 11,
+        "method": "two_pin_moments",
+        "partner": 13,
+        "status": "factor"
+      },
+      "stress": false
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "order": "descending",
+      "plan_work": {
+        "chosen_indices": 32,
+        "column_passes": 9,
+        "compression_nodes": 12,
+        "partial_tokens": 16,
+        "random_bits": 0,
+        "random_words": 0,
+        "rejected_random_words": 0,
+        "token_reads": 32,
+        "token_shift_bound": 0
+      },
+      "readout": {
+        "divisor": 11,
+        "method": "two_pin_moments",
+        "partner": 13,
+        "status": "factor"
+      },
+      "stress": false
+    },
+    {
+      "N": 31,
+      "alpha": 2,
+      "beta": 3,
+      "order": "ascending",
+      "plan_work": {
+        "chosen_indices": 7,
+        "column_passes": 6,
+        "compression_nodes": 3,
+        "partial_tokens": 6,
+        "random_bits": 0,
+        "random_words": 0,
+        "rejected_random_words": 0,
+        "token_reads": 7,
+        "token_shift_bound": 0
+      },
+      "readout": {
+        "status": "empty"
+      },
+      "stress": false
+    },
+    {
+      "N": 31,
+      "alpha": 2,
+      "beta": 3,
+      "order": "descending",
+      "plan_work": {
+        "chosen_indices": 7,
+        "column_passes": 6,
+        "compression_nodes": 3,
+        "partial_tokens": 6,
+        "random_bits": 0,
+        "random_words": 0,
+        "rejected_random_words": 0,
+        "token_reads": 7,
+        "token_shift_bound": 0
+      },
+      "readout": {
+        "status": "empty"
+      },
+      "stress": false
+    },
+    {
+      "N": 49,
+      "alpha": 3,
+      "beta": 3,
+      "order": "ascending",
+      "plan_work": {
+        "chosen_indices": 15,
+        "column_passes": 7,
+        "compression_nodes": 6,
+        "partial_tokens": 9,
+        "random_bits": 0,
+        "random_words": 0,
+        "rejected_random_words": 0,
+        "token_reads": 15,
+        "token_shift_bound": 0
+      },
+      "readout": {
+        "divisor": 7,
+        "method": "singleton_moments",
+        "partner": 7,
+        "status": "factor"
+      },
+      "stress": false
+    },
+    {
+      "N": 49,
+      "alpha": 3,
+      "beta": 3,
+      "order": "descending",
+      "plan_work": {
+        "chosen_indices": 15,
+        "column_passes": 7,
+        "compression_nodes": 6,
+        "partial_tokens": 9,
+        "random_bits": 0,
+        "random_words": 0,
+        "rejected_random_words": 0,
+        "token_reads": 15,
+        "token_shift_bound": 0
+      },
+      "readout": {
+        "divisor": 7,
+        "method": "singleton_moments",
+        "partner": 7,
+        "status": "factor"
+      },
+      "stress": false
+    },
+    {
+      "N": 2491,
+      "alpha": 6,
+      "beta": 6,
+      "order": "ascending",
+      "plan_work": {
+        "chosen_indices": 84,
+        "column_passes": 13,
+        "compression_nodes": 30,
+        "partial_tokens": 36,
+        "random_bits": 0,
+        "random_words": 0,
+        "rejected_random_words": 0,
+        "token_reads": 84,
+        "token_shift_bound": 0
+      },
+      "readout": {
+        "status": "not_attempted_unpinned_stress"
+      },
+      "stress": true
+    },
+    {
+      "N": 2491,
+      "alpha": 6,
+      "beta": 6,
+      "order": "descending",
+      "plan_work": {
+        "chosen_indices": 84,
+        "column_passes": 13,
+        "compression_nodes": 30,
+        "partial_tokens": 36,
+        "random_bits": 0,
+        "random_words": 0,
+        "rejected_random_words": 0,
+        "token_reads": 84,
+        "token_shift_bound": 0
+      },
+      "readout": {
+        "status": "not_attempted_unpinned_stress"
+      },
+      "stress": true
+    }
+  ],
+  "runs": [
+    {
+      "N": 35,
+      "alpha": 3,
+      "beta": 3,
+      "circuit_digest": "994a5fcf53edf7321c8e04e87c377d976128b933e7923c0d1feb5ca8c6294902",
+      "equations": 31,
+      "order": "ascending",
+      "pins": [],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 2,
+        "equation_digest": "3764e8d9536815d8c710d267e53cf3f0d06a88b102c053ef60f61f0efadfee49",
+        "equations": 31,
+        "order": "ascending",
+        "preprocessing": {
+          "affine_rank": 26,
+          "free_variables": 1,
+          "passes": 2,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": [
+            1
+          ]
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [
+          {
+            "bucket_factors": 0,
+            "free": true,
+            "products": 0,
+            "retained_terms": 0,
+            "variable": 1
+          }
+        ],
+        "value_mod2": 0,
+        "variables": 27,
+        "work": {
+          "affine_backward_tests": 445,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 445,
+          "affine_rows": 42,
+          "coefficient_multiplications": 1,
+          "coefficient_operand_bit_proxy": 2,
+          "free_eliminations": 1,
+          "input_monomials": 74,
+          "max_coefficient_bits": 2,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 171,
+          "preprocess_passes": 2,
+          "row_xor_bit_proxy": 671,
+          "row_xors": 34,
+          "steps": 2102,
+          "substitution_monomials": 54,
+          "substitution_output_terms": 63,
+          "substitution_products": 97,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 27,
+        "consumed_plan_events": 13,
+        "emitted_equations": 31,
+        "equation_monomials": 74,
+        "gate_instructions": 21,
+        "token_membership_checks": 15,
+        "validated_events": 13,
+        "validation_shape_arithmetic_bound": 84
+      },
+      "stress": false,
+      "variables": 27
+    },
+    {
+      "N": 35,
+      "alpha": 3,
+      "beta": 3,
+      "circuit_digest": "b9380c33d27edb118b3bc6dde7eaa1dc1678c819cde4fcf7eb42c53f16a0d9e4",
+      "equations": 32,
+      "order": "ascending",
+      "pins": [
+        [
+          1,
+          0
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "ede6669105a2186ce70fa94ce087f3fcbcff9d55522e5febe4d6a88fee7708c8",
+        "equations": 32,
+        "order": "ascending",
+        "preprocessing": {
+          "affine_rank": 27,
+          "free_variables": 0,
+          "passes": 2,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 27,
+        "work": {
+          "affine_backward_tests": 487,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 512,
+          "affine_rows": 45,
+          "free_eliminations": 0,
+          "input_monomials": 75,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 154,
+          "preprocess_passes": 2,
+          "row_xor_bit_proxy": 681,
+          "row_xors": 35,
+          "steps": 2178,
+          "substitution_monomials": 52,
+          "substitution_output_terms": 56,
+          "substitution_products": 79,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 27,
+        "consumed_plan_events": 13,
+        "emitted_equations": 32,
+        "equation_monomials": 75,
+        "gate_instructions": 21,
+        "token_membership_checks": 15,
+        "validated_events": 13,
+        "validation_shape_arithmetic_bound": 84
+      },
+      "stress": false,
+      "variables": 27
+    },
+    {
+      "N": 35,
+      "alpha": 3,
+      "beta": 3,
+      "circuit_digest": "af630cce6ec8ed440a07a773266e1feed2fff96f0ca1461154cdc54170c05818",
+      "equations": 32,
+      "order": "ascending",
+      "pins": [
+        [
+          1,
+          1
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "09e16fc11e888116b63974e201c7c54eb06e448309cc5834f1dcf3010a3b77ad",
+        "equations": 32,
+        "order": "ascending",
+        "preprocessing": {
+          "affine_rank": 27,
+          "free_variables": 0,
+          "passes": 2,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 27,
+        "work": {
+          "affine_backward_tests": 487,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 512,
+          "affine_rows": 45,
+          "free_eliminations": 0,
+          "input_monomials": 76,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 158,
+          "preprocess_passes": 2,
+          "row_xor_bit_proxy": 693,
+          "row_xors": 36,
+          "steps": 2198,
+          "substitution_monomials": 52,
+          "substitution_output_terms": 55,
+          "substitution_products": 82,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 27,
+        "consumed_plan_events": 13,
+        "emitted_equations": 32,
+        "equation_monomials": 76,
+        "gate_instructions": 21,
+        "token_membership_checks": 15,
+        "validated_events": 13,
+        "validation_shape_arithmetic_bound": 84
+      },
+      "stress": false,
+      "variables": 27
+    },
+    {
+      "N": 35,
+      "alpha": 3,
+      "beta": 3,
+      "circuit_digest": "994a5fcf53edf7321c8e04e87c377d976128b933e7923c0d1feb5ca8c6294902",
+      "equations": 31,
+      "order": "descending",
+      "pins": [],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 2,
+        "equation_digest": "3764e8d9536815d8c710d267e53cf3f0d06a88b102c053ef60f61f0efadfee49",
+        "equations": 31,
+        "order": "descending",
+        "preprocessing": {
+          "affine_rank": 26,
+          "free_variables": 1,
+          "passes": 2,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": [
+            1
+          ]
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [
+          {
+            "bucket_factors": 0,
+            "free": true,
+            "products": 0,
+            "retained_terms": 0,
+            "variable": 1
+          }
+        ],
+        "value_mod2": 0,
+        "variables": 27,
+        "work": {
+          "affine_backward_tests": 445,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 445,
+          "affine_rows": 42,
+          "coefficient_multiplications": 1,
+          "coefficient_operand_bit_proxy": 2,
+          "free_eliminations": 1,
+          "input_monomials": 74,
+          "max_coefficient_bits": 2,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 171,
+          "preprocess_passes": 2,
+          "row_xor_bit_proxy": 671,
+          "row_xors": 34,
+          "steps": 2102,
+          "substitution_monomials": 54,
+          "substitution_output_terms": 63,
+          "substitution_products": 97,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 27,
+        "consumed_plan_events": 13,
+        "emitted_equations": 31,
+        "equation_monomials": 74,
+        "gate_instructions": 21,
+        "token_membership_checks": 15,
+        "validated_events": 13,
+        "validation_shape_arithmetic_bound": 84
+      },
+      "stress": false,
+      "variables": 27
+    },
+    {
+      "N": 35,
+      "alpha": 3,
+      "beta": 3,
+      "circuit_digest": "b9380c33d27edb118b3bc6dde7eaa1dc1678c819cde4fcf7eb42c53f16a0d9e4",
+      "equations": 32,
+      "order": "descending",
+      "pins": [
+        [
+          1,
+          0
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "ede6669105a2186ce70fa94ce087f3fcbcff9d55522e5febe4d6a88fee7708c8",
+        "equations": 32,
+        "order": "descending",
+        "preprocessing": {
+          "affine_rank": 27,
+          "free_variables": 0,
+          "passes": 2,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 27,
+        "work": {
+          "affine_backward_tests": 487,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 512,
+          "affine_rows": 45,
+          "free_eliminations": 0,
+          "input_monomials": 75,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 154,
+          "preprocess_passes": 2,
+          "row_xor_bit_proxy": 681,
+          "row_xors": 35,
+          "steps": 2178,
+          "substitution_monomials": 52,
+          "substitution_output_terms": 56,
+          "substitution_products": 79,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 27,
+        "consumed_plan_events": 13,
+        "emitted_equations": 32,
+        "equation_monomials": 75,
+        "gate_instructions": 21,
+        "token_membership_checks": 15,
+        "validated_events": 13,
+        "validation_shape_arithmetic_bound": 84
+      },
+      "stress": false,
+      "variables": 27
+    },
+    {
+      "N": 35,
+      "alpha": 3,
+      "beta": 3,
+      "circuit_digest": "af630cce6ec8ed440a07a773266e1feed2fff96f0ca1461154cdc54170c05818",
+      "equations": 32,
+      "order": "descending",
+      "pins": [
+        [
+          1,
+          1
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "09e16fc11e888116b63974e201c7c54eb06e448309cc5834f1dcf3010a3b77ad",
+        "equations": 32,
+        "order": "descending",
+        "preprocessing": {
+          "affine_rank": 27,
+          "free_variables": 0,
+          "passes": 2,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 27,
+        "work": {
+          "affine_backward_tests": 487,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 512,
+          "affine_rows": 45,
+          "free_eliminations": 0,
+          "input_monomials": 76,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 158,
+          "preprocess_passes": 2,
+          "row_xor_bit_proxy": 693,
+          "row_xors": 36,
+          "steps": 2198,
+          "substitution_monomials": 52,
+          "substitution_output_terms": 55,
+          "substitution_products": 82,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 27,
+        "consumed_plan_events": 13,
+        "emitted_equations": 32,
+        "equation_monomials": 76,
+        "gate_instructions": 21,
+        "token_membership_checks": 15,
+        "validated_events": 13,
+        "validation_shape_arithmetic_bound": 84
+      },
+      "stress": false,
+      "variables": 27
+    },
+    {
+      "N": 65,
+      "alpha": 3,
+      "beta": 4,
+      "circuit_digest": "5dcfe5c631b0866aa219b7709e011f1026ab36a4c5e68ce337b35df8b16fb471",
+      "equations": 39,
+      "order": "ascending",
+      "pins": [],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "98bc1a404ce12e7896a814705767247a9b7b0a62edcd85c5ad8f34df924800ce",
+        "equations": 39,
+        "order": "ascending",
+        "preprocessing": {
+          "affine_rank": 35,
+          "free_variables": 0,
+          "passes": 4,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 35,
+        "work": {
+          "affine_backward_tests": 1759,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 1794,
+          "affine_rows": 119,
+          "free_eliminations": 0,
+          "input_monomials": 96,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 301,
+          "preprocess_passes": 4,
+          "row_xor_bit_proxy": 1574,
+          "row_xors": 67,
+          "steps": 6167,
+          "substitution_monomials": 102,
+          "substitution_output_terms": 146,
+          "substitution_products": 205,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 35,
+        "consumed_plan_events": 16,
+        "emitted_equations": 39,
+        "equation_monomials": 96,
+        "gate_instructions": 28,
+        "token_membership_checks": 21,
+        "validated_events": 16,
+        "validation_shape_arithmetic_bound": 96
+      },
+      "stress": false,
+      "variables": 35
+    },
+    {
+      "N": 65,
+      "alpha": 3,
+      "beta": 4,
+      "circuit_digest": "e4b1d2ef0f3c26d9223046e5592d7c1b1ce3d9f91589693a2eb9345535abadaf",
+      "equations": 40,
+      "order": "ascending",
+      "pins": [
+        [
+          1,
+          0
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "b0f1860618bd37d452aca48181d6d412c9bce0414689386671ff17f8b7bb3ce9",
+        "equations": 40,
+        "order": "ascending",
+        "preprocessing": {
+          "affine_rank": 35,
+          "free_variables": 0,
+          "passes": 3,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 35,
+        "work": {
+          "affine_backward_tests": 1346,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 1381,
+          "affine_rows": 90,
+          "free_eliminations": 0,
+          "input_monomials": 97,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 215,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 1299,
+          "row_xors": 53,
+          "steps": 4768,
+          "substitution_monomials": 80,
+          "substitution_output_terms": 86,
+          "substitution_products": 118,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 35,
+        "consumed_plan_events": 16,
+        "emitted_equations": 40,
+        "equation_monomials": 97,
+        "gate_instructions": 28,
+        "token_membership_checks": 21,
+        "validated_events": 16,
+        "validation_shape_arithmetic_bound": 96
+      },
+      "stress": false,
+      "variables": 35
+    },
+    {
+      "N": 65,
+      "alpha": 3,
+      "beta": 4,
+      "circuit_digest": "14667d4352ce04db1aa86899216ebbcd8872d549ef8c8c19846e099e7bebe900",
+      "equations": 40,
+      "order": "ascending",
+      "pins": [
+        [
+          1,
+          1
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 0,
+        "equation_digest": "b1637726df907b00c3bca556551eae4c1701c29bf2693f7c1608eea9cec2af81",
+        "equations": 40,
+        "order": "ascending",
+        "preprocessing": "inconsistent",
+        "stage": "affine_preprocessing",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 0,
+        "variables": 35,
+        "work": {
+          "affine_backward_tests": 1346,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 1381,
+          "affine_rows": 90,
+          "free_eliminations": 0,
+          "input_monomials": 98,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 238,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 1353,
+          "row_xors": 56,
+          "steps": 4883,
+          "substitution_monomials": 80,
+          "substitution_output_terms": 98,
+          "substitution_products": 140,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 35,
+        "consumed_plan_events": 16,
+        "emitted_equations": 40,
+        "equation_monomials": 98,
+        "gate_instructions": 28,
+        "token_membership_checks": 21,
+        "validated_events": 16,
+        "validation_shape_arithmetic_bound": 96
+      },
+      "stress": false,
+      "variables": 35
+    },
+    {
+      "N": 65,
+      "alpha": 3,
+      "beta": 4,
+      "circuit_digest": "5dcfe5c631b0866aa219b7709e011f1026ab36a4c5e68ce337b35df8b16fb471",
+      "equations": 39,
+      "order": "descending",
+      "pins": [],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "98bc1a404ce12e7896a814705767247a9b7b0a62edcd85c5ad8f34df924800ce",
+        "equations": 39,
+        "order": "descending",
+        "preprocessing": {
+          "affine_rank": 35,
+          "free_variables": 0,
+          "passes": 4,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 35,
+        "work": {
+          "affine_backward_tests": 1759,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 1794,
+          "affine_rows": 119,
+          "free_eliminations": 0,
+          "input_monomials": 96,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 301,
+          "preprocess_passes": 4,
+          "row_xor_bit_proxy": 1574,
+          "row_xors": 67,
+          "steps": 6167,
+          "substitution_monomials": 102,
+          "substitution_output_terms": 146,
+          "substitution_products": 205,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 35,
+        "consumed_plan_events": 16,
+        "emitted_equations": 39,
+        "equation_monomials": 96,
+        "gate_instructions": 28,
+        "token_membership_checks": 21,
+        "validated_events": 16,
+        "validation_shape_arithmetic_bound": 96
+      },
+      "stress": false,
+      "variables": 35
+    },
+    {
+      "N": 65,
+      "alpha": 3,
+      "beta": 4,
+      "circuit_digest": "e4b1d2ef0f3c26d9223046e5592d7c1b1ce3d9f91589693a2eb9345535abadaf",
+      "equations": 40,
+      "order": "descending",
+      "pins": [
+        [
+          1,
+          0
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "b0f1860618bd37d452aca48181d6d412c9bce0414689386671ff17f8b7bb3ce9",
+        "equations": 40,
+        "order": "descending",
+        "preprocessing": {
+          "affine_rank": 35,
+          "free_variables": 0,
+          "passes": 3,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 35,
+        "work": {
+          "affine_backward_tests": 1346,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 1381,
+          "affine_rows": 90,
+          "free_eliminations": 0,
+          "input_monomials": 97,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 215,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 1299,
+          "row_xors": 53,
+          "steps": 4768,
+          "substitution_monomials": 80,
+          "substitution_output_terms": 86,
+          "substitution_products": 118,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 35,
+        "consumed_plan_events": 16,
+        "emitted_equations": 40,
+        "equation_monomials": 97,
+        "gate_instructions": 28,
+        "token_membership_checks": 21,
+        "validated_events": 16,
+        "validation_shape_arithmetic_bound": 96
+      },
+      "stress": false,
+      "variables": 35
+    },
+    {
+      "N": 65,
+      "alpha": 3,
+      "beta": 4,
+      "circuit_digest": "14667d4352ce04db1aa86899216ebbcd8872d549ef8c8c19846e099e7bebe900",
+      "equations": 40,
+      "order": "descending",
+      "pins": [
+        [
+          1,
+          1
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 0,
+        "equation_digest": "b1637726df907b00c3bca556551eae4c1701c29bf2693f7c1608eea9cec2af81",
+        "equations": 40,
+        "order": "descending",
+        "preprocessing": "inconsistent",
+        "stage": "affine_preprocessing",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 0,
+        "variables": 35,
+        "work": {
+          "affine_backward_tests": 1346,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 1381,
+          "affine_rows": 90,
+          "free_eliminations": 0,
+          "input_monomials": 98,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 238,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 1353,
+          "row_xors": 56,
+          "steps": 4883,
+          "substitution_monomials": 80,
+          "substitution_output_terms": 98,
+          "substitution_products": 140,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 35,
+        "consumed_plan_events": 16,
+        "emitted_equations": 40,
+        "equation_monomials": 98,
+        "gate_instructions": 28,
+        "token_membership_checks": 21,
+        "validated_events": 16,
+        "validation_shape_arithmetic_bound": 96
+      },
+      "stress": false,
+      "variables": 35
+    },
+    {
+      "N": 77,
+      "alpha": 3,
+      "beta": 4,
+      "circuit_digest": "268c7d3fb2846cb50411c24b2d442a19176859ba3fcbc5c5ec13c2de48779bb4",
+      "equations": 39,
+      "order": "ascending",
+      "pins": [],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "3f06005015abc8c7085377e116cffca4759c4363cf90f18917cfa46b3fc20fd6",
+        "equations": 39,
+        "order": "ascending",
+        "preprocessing": {
+          "affine_rank": 35,
+          "free_variables": 0,
+          "passes": 5,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 35,
+        "work": {
+          "affine_backward_tests": 2320,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 2354,
+          "affine_rows": 153,
+          "free_eliminations": 0,
+          "input_monomials": 98,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 285,
+          "preprocess_passes": 5,
+          "row_xor_bit_proxy": 1555,
+          "row_xors": 65,
+          "steps": 7244,
+          "substitution_monomials": 99,
+          "substitution_output_terms": 123,
+          "substitution_products": 187,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 35,
+        "consumed_plan_events": 16,
+        "emitted_equations": 39,
+        "equation_monomials": 98,
+        "gate_instructions": 28,
+        "token_membership_checks": 21,
+        "validated_events": 16,
+        "validation_shape_arithmetic_bound": 96
+      },
+      "stress": false,
+      "variables": 35
+    },
+    {
+      "N": 77,
+      "alpha": 3,
+      "beta": 4,
+      "circuit_digest": "b0936baf0843398698366b29b457f8dd2cd783282313ff27f588b24a6fdd6c3b",
+      "equations": 40,
+      "order": "ascending",
+      "pins": [
+        [
+          1,
+          0
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 0,
+        "equation_digest": "e8b91ae02286971d1b1c7f8600c50e4653eaa1600cf76968b2072228b09f4456",
+        "equations": 40,
+        "order": "ascending",
+        "preprocessing": "inconsistent",
+        "stage": "affine_preprocessing",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 0,
+        "variables": 35,
+        "work": {
+          "affine_backward_tests": 1346,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 1416,
+          "affine_rows": 91,
+          "free_eliminations": 0,
+          "input_monomials": 99,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 217,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 1303,
+          "row_xors": 53,
+          "steps": 4795,
+          "substitution_monomials": 74,
+          "substitution_output_terms": 75,
+          "substitution_products": 118,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 35,
+        "consumed_plan_events": 16,
+        "emitted_equations": 40,
+        "equation_monomials": 99,
+        "gate_instructions": 28,
+        "token_membership_checks": 21,
+        "validated_events": 16,
+        "validation_shape_arithmetic_bound": 96
+      },
+      "stress": false,
+      "variables": 35
+    },
+    {
+      "N": 77,
+      "alpha": 3,
+      "beta": 4,
+      "circuit_digest": "e28d21856c3d07d9e5396f319540d10cfc9d8f56304b2b6b38c889c222490627",
+      "equations": 40,
+      "order": "ascending",
+      "pins": [
+        [
+          1,
+          1
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "86d51edd67ed85fe80283c725285a359e5692d318665b8d95c9ed297dc8b3dce",
+        "equations": 40,
+        "order": "ascending",
+        "preprocessing": {
+          "affine_rank": 35,
+          "free_variables": 0,
+          "passes": 3,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 35,
+        "work": {
+          "affine_backward_tests": 1346,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 1381,
+          "affine_rows": 90,
+          "free_eliminations": 0,
+          "input_monomials": 100,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 234,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 1357,
+          "row_xors": 56,
+          "steps": 4858,
+          "substitution_monomials": 74,
+          "substitution_output_terms": 83,
+          "substitution_products": 134,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 35,
+        "consumed_plan_events": 16,
+        "emitted_equations": 40,
+        "equation_monomials": 100,
+        "gate_instructions": 28,
+        "token_membership_checks": 21,
+        "validated_events": 16,
+        "validation_shape_arithmetic_bound": 96
+      },
+      "stress": false,
+      "variables": 35
+    },
+    {
+      "N": 77,
+      "alpha": 3,
+      "beta": 4,
+      "circuit_digest": "268c7d3fb2846cb50411c24b2d442a19176859ba3fcbc5c5ec13c2de48779bb4",
+      "equations": 39,
+      "order": "descending",
+      "pins": [],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "3f06005015abc8c7085377e116cffca4759c4363cf90f18917cfa46b3fc20fd6",
+        "equations": 39,
+        "order": "descending",
+        "preprocessing": {
+          "affine_rank": 35,
+          "free_variables": 0,
+          "passes": 5,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 35,
+        "work": {
+          "affine_backward_tests": 2320,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 2354,
+          "affine_rows": 153,
+          "free_eliminations": 0,
+          "input_monomials": 98,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 285,
+          "preprocess_passes": 5,
+          "row_xor_bit_proxy": 1555,
+          "row_xors": 65,
+          "steps": 7244,
+          "substitution_monomials": 99,
+          "substitution_output_terms": 123,
+          "substitution_products": 187,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 35,
+        "consumed_plan_events": 16,
+        "emitted_equations": 39,
+        "equation_monomials": 98,
+        "gate_instructions": 28,
+        "token_membership_checks": 21,
+        "validated_events": 16,
+        "validation_shape_arithmetic_bound": 96
+      },
+      "stress": false,
+      "variables": 35
+    },
+    {
+      "N": 77,
+      "alpha": 3,
+      "beta": 4,
+      "circuit_digest": "b0936baf0843398698366b29b457f8dd2cd783282313ff27f588b24a6fdd6c3b",
+      "equations": 40,
+      "order": "descending",
+      "pins": [
+        [
+          1,
+          0
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 0,
+        "equation_digest": "e8b91ae02286971d1b1c7f8600c50e4653eaa1600cf76968b2072228b09f4456",
+        "equations": 40,
+        "order": "descending",
+        "preprocessing": "inconsistent",
+        "stage": "affine_preprocessing",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 0,
+        "variables": 35,
+        "work": {
+          "affine_backward_tests": 1346,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 1416,
+          "affine_rows": 91,
+          "free_eliminations": 0,
+          "input_monomials": 99,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 217,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 1303,
+          "row_xors": 53,
+          "steps": 4795,
+          "substitution_monomials": 74,
+          "substitution_output_terms": 75,
+          "substitution_products": 118,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 35,
+        "consumed_plan_events": 16,
+        "emitted_equations": 40,
+        "equation_monomials": 99,
+        "gate_instructions": 28,
+        "token_membership_checks": 21,
+        "validated_events": 16,
+        "validation_shape_arithmetic_bound": 96
+      },
+      "stress": false,
+      "variables": 35
+    },
+    {
+      "N": 77,
+      "alpha": 3,
+      "beta": 4,
+      "circuit_digest": "e28d21856c3d07d9e5396f319540d10cfc9d8f56304b2b6b38c889c222490627",
+      "equations": 40,
+      "order": "descending",
+      "pins": [
+        [
+          1,
+          1
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "86d51edd67ed85fe80283c725285a359e5692d318665b8d95c9ed297dc8b3dce",
+        "equations": 40,
+        "order": "descending",
+        "preprocessing": {
+          "affine_rank": 35,
+          "free_variables": 0,
+          "passes": 3,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 35,
+        "work": {
+          "affine_backward_tests": 1346,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 1381,
+          "affine_rows": 90,
+          "free_eliminations": 0,
+          "input_monomials": 100,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 234,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 1357,
+          "row_xors": 56,
+          "steps": 4858,
+          "substitution_monomials": 74,
+          "substitution_output_terms": 83,
+          "substitution_products": 134,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 35,
+        "consumed_plan_events": 16,
+        "emitted_equations": 40,
+        "equation_monomials": 100,
+        "gate_instructions": 28,
+        "token_membership_checks": 21,
+        "validated_events": 16,
+        "validation_shape_arithmetic_bound": 96
+      },
+      "stress": false,
+      "variables": 35
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "circuit_digest": "da4c10ab2ce5c7472a2562c9b79f500a65596c3733e9c0f37aff5f98079c86aa",
+      "equations": 52,
+      "order": "ascending",
+      "pins": [],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 2,
+        "equation_digest": "7a5e906b317f0082d173d390b79f33494870a20db6eeb53d3937452ea5a3a287",
+        "equations": 52,
+        "order": "ascending",
+        "preprocessing": {
+          "affine_rank": 45,
+          "free_variables": 3,
+          "passes": 4,
+          "quadratic_digest": "f50828f8882d38df11578488252942428079c4fe8d56f5ec8cf1d19adc432fe8",
+          "quadratic_equations": 2,
+          "remaining_variables": [
+            1,
+            2,
+            14
+          ]
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [
+          {
+            "bucket_factors": 2,
+            "bucket_input_terms": 4,
+            "joined_peak": 4,
+            "outgoing_scope": 16388,
+            "outgoing_variables": 2,
+            "products": 4,
+            "retained_terms": 3,
+            "variable": 1
+          },
+          {
+            "bucket_factors": 1,
+            "bucket_input_terms": 3,
+            "joined_peak": 3,
+            "outgoing_scope": 0,
+            "outgoing_variables": 0,
+            "products": 0,
+            "retained_terms": 1,
+            "variable": 2
+          },
+          {
+            "bucket_factors": 0,
+            "free": true,
+            "products": 0,
+            "retained_terms": 0,
+            "variable": 14
+          }
+        ],
+        "value_mod2": 0,
+        "variables": 48,
+        "work": {
+          "affine_backward_tests": 2868,
+          "affine_forced_eliminations": 2,
+          "affine_pivot_tests": 2912,
+          "affine_rows": 156,
+          "coefficient_additions": 15,
+          "coefficient_multiplications": 11,
+          "coefficient_operand_bit_proxy": 82,
+          "derivative_terms": 8,
+          "elimination_affine_rows": 2,
+          "factor_scope_tests": 4,
+          "free_eliminations": 1,
+          "input_monomials": 137,
+          "max_coefficient_bits": 3,
+          "max_list_terms": 4,
+          "normalizations": 15,
+          "phase_eliminations": 5,
+          "polynomial_term_visits": 573,
+          "preprocess_passes": 4,
+          "row_xor_bit_proxy": 2589,
+          "row_xors": 76,
+          "scope_monomials": 8,
+          "scope_rows": 2,
+          "steps": 10533,
+          "substitution_monomials": 194,
+          "substitution_output_terms": 270,
+          "substitution_products": 412,
+          "term_key_bit_proxy": 169,
+          "term_key_visits": 14,
+          "term_products": 4
+        }
+      },
+      "source_work": {
+        "allocated_variables": 48,
+        "consumed_plan_events": 21,
+        "emitted_equations": 52,
+        "equation_monomials": 137,
+        "gate_instructions": 40,
+        "token_membership_checks": 32,
+        "validated_events": 21,
+        "validation_shape_arithmetic_bound": 108
+      },
+      "stress": false,
+      "variables": 48
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "circuit_digest": "bfa5fea1c52ae0dc8c599f401e4ca20b2b7ad131ee47010bee9c09d18f3b0478",
+      "equations": 53,
+      "order": "ascending",
+      "pins": [
+        [
+          1,
+          0
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "d873d6015d2a21f23c15768eaea80c2dbbdc2f6ac8a1bfd79dfa9569b3595641",
+        "equations": 53,
+        "order": "ascending",
+        "preprocessing": {
+          "affine_rank": 48,
+          "free_variables": 0,
+          "passes": 3,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 48,
+        "work": {
+          "affine_backward_tests": 2289,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 2385,
+          "affine_rows": 117,
+          "free_eliminations": 0,
+          "input_monomials": 138,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 406,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 2928,
+          "row_xors": 91,
+          "steps": 8921,
+          "substitution_monomials": 127,
+          "substitution_output_terms": 169,
+          "substitution_products": 268,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 48,
+        "consumed_plan_events": 21,
+        "emitted_equations": 53,
+        "equation_monomials": 138,
+        "gate_instructions": 40,
+        "token_membership_checks": 32,
+        "validated_events": 21,
+        "validation_shape_arithmetic_bound": 108
+      },
+      "stress": false,
+      "variables": 48
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "circuit_digest": "472506cc10d966bbfa0321aa3af05ca3ee30fc51aac9d467b813ca1ecc4f0d0e",
+      "equations": 53,
+      "order": "ascending",
+      "pins": [
+        [
+          1,
+          1
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "e89c1c34cb592d7f164fa6746a38680ac06e61fa157cbd9ad03120a6f8dc0f1c",
+        "equations": 53,
+        "order": "ascending",
+        "preprocessing": {
+          "affine_rank": 48,
+          "free_variables": 0,
+          "passes": 3,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 48,
+        "work": {
+          "affine_backward_tests": 2289,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 2337,
+          "affine_rows": 116,
+          "free_eliminations": 0,
+          "input_monomials": 139,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 425,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 3006,
+          "row_xors": 94,
+          "steps": 9003,
+          "substitution_monomials": 131,
+          "substitution_output_terms": 177,
+          "substitution_products": 286,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 48,
+        "consumed_plan_events": 21,
+        "emitted_equations": 53,
+        "equation_monomials": 139,
+        "gate_instructions": 40,
+        "token_membership_checks": 32,
+        "validated_events": 21,
+        "validation_shape_arithmetic_bound": 108
+      },
+      "stress": false,
+      "variables": 48
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "circuit_digest": "db7b0412eb3cb928c04120f58923a7784f06025b77d4212157024a1e3fc73821",
+      "equations": 53,
+      "order": "ascending",
+      "pins": [
+        [
+          2,
+          0
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "abba6c8c7e7c15fbd02682eab84b2541fe95ba8f70c869f8e481384c4596e487",
+        "equations": 53,
+        "order": "ascending",
+        "preprocessing": {
+          "affine_rank": 48,
+          "free_variables": 0,
+          "passes": 4,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 48,
+        "work": {
+          "affine_backward_tests": 3370,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 3464,
+          "affine_rows": 164,
+          "free_eliminations": 0,
+          "input_monomials": 138,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 407,
+          "preprocess_passes": 4,
+          "row_xor_bit_proxy": 2967,
+          "row_xors": 90,
+          "steps": 11177,
+          "substitution_monomials": 133,
+          "substitution_output_terms": 171,
+          "substitution_products": 269,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 48,
+        "consumed_plan_events": 21,
+        "emitted_equations": 53,
+        "equation_monomials": 138,
+        "gate_instructions": 40,
+        "token_membership_checks": 32,
+        "validated_events": 21,
+        "validation_shape_arithmetic_bound": 108
+      },
+      "stress": false,
+      "variables": 48
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "circuit_digest": "966c6e5d8f35111a3fafb6d810763a21a83fd98e4026e1b8ea3fb579ef0503da",
+      "equations": 53,
+      "order": "ascending",
+      "pins": [
+        [
+          2,
+          1
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "e11c3f224a67f80910963a213e456edaf6ced99ad01c84f6a80cdbac4b3c5006",
+        "equations": 53,
+        "order": "ascending",
+        "preprocessing": {
+          "affine_rank": 48,
+          "free_variables": 0,
+          "passes": 4,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 48,
+        "work": {
+          "affine_backward_tests": 3370,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 3370,
+          "affine_rows": 162,
+          "free_eliminations": 0,
+          "input_monomials": 139,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 459,
+          "preprocess_passes": 4,
+          "row_xor_bit_proxy": 2997,
+          "row_xors": 93,
+          "steps": 11256,
+          "substitution_monomials": 137,
+          "substitution_output_terms": 205,
+          "substitution_products": 320,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 48,
+        "consumed_plan_events": 21,
+        "emitted_equations": 53,
+        "equation_monomials": 139,
+        "gate_instructions": 40,
+        "token_membership_checks": 32,
+        "validated_events": 21,
+        "validation_shape_arithmetic_bound": 108
+      },
+      "stress": false,
+      "variables": 48
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "circuit_digest": "91197c6be1ef9e8ebcae576c240a156f5fd4e369f82273bc7dfa8120c0421296",
+      "equations": 54,
+      "order": "ascending",
+      "pins": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 0,
+        "equation_digest": "130f7cb44624e4cd1c8daa3a00ed38771ec386d4084d72f2e86bd797fe04d548",
+        "equations": 54,
+        "order": "ascending",
+        "preprocessing": "inconsistent",
+        "stage": "affine_preprocessing",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 0,
+        "variables": 48,
+        "work": {
+          "affine_backward_tests": 2305,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 2350,
+          "affine_rows": 117,
+          "free_eliminations": 0,
+          "input_monomials": 139,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 351,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 2500,
+          "row_xors": 75,
+          "steps": 8314,
+          "substitution_monomials": 121,
+          "substitution_output_terms": 141,
+          "substitution_products": 212,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 48,
+        "consumed_plan_events": 21,
+        "emitted_equations": 54,
+        "equation_monomials": 139,
+        "gate_instructions": 40,
+        "token_membership_checks": 32,
+        "validated_events": 21,
+        "validation_shape_arithmetic_bound": 108
+      },
+      "stress": false,
+      "variables": 48
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "circuit_digest": "e456a8ba666c87e971d3a6d28565d7cfdb8274c13effb2f3e3374ad861df9c19",
+      "equations": 54,
+      "order": "ascending",
+      "pins": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "a930b6ce81e2ef20ca8ad61558f874aa142e7a2b8a1e3dc5b585a21ea430e6ef",
+        "equations": 54,
+        "order": "ascending",
+        "preprocessing": {
+          "affine_rank": 48,
+          "free_variables": 0,
+          "passes": 3,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 48,
+        "work": {
+          "affine_backward_tests": 2443,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 2587,
+          "affine_rows": 122,
+          "free_eliminations": 0,
+          "input_monomials": 140,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 360,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 2854,
+          "row_xors": 85,
+          "steps": 9079,
+          "substitution_monomials": 121,
+          "substitution_output_terms": 144,
+          "substitution_products": 220,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 48,
+        "consumed_plan_events": 21,
+        "emitted_equations": 54,
+        "equation_monomials": 140,
+        "gate_instructions": 40,
+        "token_membership_checks": 32,
+        "validated_events": 21,
+        "validation_shape_arithmetic_bound": 108
+      },
+      "stress": false,
+      "variables": 48
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "circuit_digest": "5c467f53e26b119bcc32f29414f219485cdc4f1f6f96c175bba483f8fc148197",
+      "equations": 54,
+      "order": "ascending",
+      "pins": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "2c5dcc9e37f135f20ed344563fe34604bf0ade5ac691b3b3648974d37e7a0933",
+        "equations": 54,
+        "order": "ascending",
+        "preprocessing": {
+          "affine_rank": 48,
+          "free_variables": 0,
+          "passes": 3,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 48,
+        "work": {
+          "affine_backward_tests": 2443,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 2587,
+          "affine_rows": 122,
+          "free_eliminations": 0,
+          "input_monomials": 140,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 359,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 2873,
+          "row_xors": 86,
+          "steps": 9094,
+          "substitution_monomials": 121,
+          "substitution_output_terms": 141,
+          "substitution_products": 219,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 48,
+        "consumed_plan_events": 21,
+        "emitted_equations": 54,
+        "equation_monomials": 140,
+        "gate_instructions": 40,
+        "token_membership_checks": 32,
+        "validated_events": 21,
+        "validation_shape_arithmetic_bound": 108
+      },
+      "stress": false,
+      "variables": 48
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "circuit_digest": "3aa1f4cfba609ff0e02e15688c27395bbfb56cc1973c50894e3be20934b9f531",
+      "equations": 54,
+      "order": "ascending",
+      "pins": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 0,
+        "equation_digest": "e07b09a6f4643efd1820dcd898aff5c48dd7f1d860b20a31f599087137d1a702",
+        "equations": 54,
+        "order": "ascending",
+        "preprocessing": "inconsistent",
+        "stage": "affine_preprocessing",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 0,
+        "variables": 48,
+        "work": {
+          "affine_backward_tests": 2305,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 2350,
+          "affine_rows": 117,
+          "free_eliminations": 0,
+          "input_monomials": 141,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 365,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 2708,
+          "row_xors": 83,
+          "steps": 8563,
+          "substitution_monomials": 121,
+          "substitution_output_terms": 146,
+          "substitution_products": 224,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 48,
+        "consumed_plan_events": 21,
+        "emitted_equations": 54,
+        "equation_monomials": 141,
+        "gate_instructions": 40,
+        "token_membership_checks": 32,
+        "validated_events": 21,
+        "validation_shape_arithmetic_bound": 108
+      },
+      "stress": false,
+      "variables": 48
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "circuit_digest": "da4c10ab2ce5c7472a2562c9b79f500a65596c3733e9c0f37aff5f98079c86aa",
+      "equations": 52,
+      "order": "descending",
+      "pins": [],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 2,
+        "equation_digest": "7a5e906b317f0082d173d390b79f33494870a20db6eeb53d3937452ea5a3a287",
+        "equations": 52,
+        "order": "descending",
+        "preprocessing": {
+          "affine_rank": 45,
+          "free_variables": 3,
+          "passes": 4,
+          "quadratic_digest": "f50828f8882d38df11578488252942428079c4fe8d56f5ec8cf1d19adc432fe8",
+          "quadratic_equations": 2,
+          "remaining_variables": [
+            1,
+            2,
+            14
+          ]
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [
+          {
+            "bucket_factors": 2,
+            "bucket_input_terms": 4,
+            "joined_peak": 4,
+            "outgoing_scope": 6,
+            "outgoing_variables": 2,
+            "products": 4,
+            "retained_terms": 2,
+            "variable": 14
+          },
+          {
+            "bucket_factors": 1,
+            "bucket_input_terms": 2,
+            "joined_peak": 2,
+            "outgoing_scope": 0,
+            "outgoing_variables": 0,
+            "products": 0,
+            "retained_terms": 1,
+            "variable": 2
+          },
+          {
+            "bucket_factors": 0,
+            "free": true,
+            "products": 0,
+            "retained_terms": 0,
+            "variable": 1
+          }
+        ],
+        "value_mod2": 0,
+        "variables": 48,
+        "work": {
+          "affine_backward_tests": 2868,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 2912,
+          "affine_rows": 157,
+          "coefficient_additions": 12,
+          "coefficient_multiplications": 12,
+          "coefficient_operand_bit_proxy": 78,
+          "derivative_terms": 10,
+          "factor_scope_tests": 4,
+          "free_eliminations": 1,
+          "input_monomials": 137,
+          "max_coefficient_bits": 3,
+          "max_list_terms": 4,
+          "normalizations": 14,
+          "phase_eliminations": 6,
+          "polynomial_term_visits": 566,
+          "preprocess_passes": 4,
+          "row_xor_bit_proxy": 2589,
+          "row_xors": 76,
+          "scope_monomials": 8,
+          "steps": 10435,
+          "substitution_monomials": 189,
+          "substitution_output_terms": 266,
+          "substitution_products": 408,
+          "term_key_bit_proxy": 103,
+          "term_key_visits": 11,
+          "term_products": 4
+        }
+      },
+      "source_work": {
+        "allocated_variables": 48,
+        "consumed_plan_events": 21,
+        "emitted_equations": 52,
+        "equation_monomials": 137,
+        "gate_instructions": 40,
+        "token_membership_checks": 32,
+        "validated_events": 21,
+        "validation_shape_arithmetic_bound": 108
+      },
+      "stress": false,
+      "variables": 48
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "circuit_digest": "bfa5fea1c52ae0dc8c599f401e4ca20b2b7ad131ee47010bee9c09d18f3b0478",
+      "equations": 53,
+      "order": "descending",
+      "pins": [
+        [
+          1,
+          0
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "d873d6015d2a21f23c15768eaea80c2dbbdc2f6ac8a1bfd79dfa9569b3595641",
+        "equations": 53,
+        "order": "descending",
+        "preprocessing": {
+          "affine_rank": 48,
+          "free_variables": 0,
+          "passes": 3,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 48,
+        "work": {
+          "affine_backward_tests": 2289,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 2385,
+          "affine_rows": 117,
+          "free_eliminations": 0,
+          "input_monomials": 138,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 406,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 2928,
+          "row_xors": 91,
+          "steps": 8921,
+          "substitution_monomials": 127,
+          "substitution_output_terms": 169,
+          "substitution_products": 268,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 48,
+        "consumed_plan_events": 21,
+        "emitted_equations": 53,
+        "equation_monomials": 138,
+        "gate_instructions": 40,
+        "token_membership_checks": 32,
+        "validated_events": 21,
+        "validation_shape_arithmetic_bound": 108
+      },
+      "stress": false,
+      "variables": 48
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "circuit_digest": "472506cc10d966bbfa0321aa3af05ca3ee30fc51aac9d467b813ca1ecc4f0d0e",
+      "equations": 53,
+      "order": "descending",
+      "pins": [
+        [
+          1,
+          1
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "e89c1c34cb592d7f164fa6746a38680ac06e61fa157cbd9ad03120a6f8dc0f1c",
+        "equations": 53,
+        "order": "descending",
+        "preprocessing": {
+          "affine_rank": 48,
+          "free_variables": 0,
+          "passes": 3,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 48,
+        "work": {
+          "affine_backward_tests": 2289,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 2337,
+          "affine_rows": 116,
+          "free_eliminations": 0,
+          "input_monomials": 139,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 425,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 3006,
+          "row_xors": 94,
+          "steps": 9003,
+          "substitution_monomials": 131,
+          "substitution_output_terms": 177,
+          "substitution_products": 286,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 48,
+        "consumed_plan_events": 21,
+        "emitted_equations": 53,
+        "equation_monomials": 139,
+        "gate_instructions": 40,
+        "token_membership_checks": 32,
+        "validated_events": 21,
+        "validation_shape_arithmetic_bound": 108
+      },
+      "stress": false,
+      "variables": 48
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "circuit_digest": "db7b0412eb3cb928c04120f58923a7784f06025b77d4212157024a1e3fc73821",
+      "equations": 53,
+      "order": "descending",
+      "pins": [
+        [
+          2,
+          0
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "abba6c8c7e7c15fbd02682eab84b2541fe95ba8f70c869f8e481384c4596e487",
+        "equations": 53,
+        "order": "descending",
+        "preprocessing": {
+          "affine_rank": 48,
+          "free_variables": 0,
+          "passes": 4,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 48,
+        "work": {
+          "affine_backward_tests": 3370,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 3464,
+          "affine_rows": 164,
+          "free_eliminations": 0,
+          "input_monomials": 138,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 407,
+          "preprocess_passes": 4,
+          "row_xor_bit_proxy": 2967,
+          "row_xors": 90,
+          "steps": 11177,
+          "substitution_monomials": 133,
+          "substitution_output_terms": 171,
+          "substitution_products": 269,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 48,
+        "consumed_plan_events": 21,
+        "emitted_equations": 53,
+        "equation_monomials": 138,
+        "gate_instructions": 40,
+        "token_membership_checks": 32,
+        "validated_events": 21,
+        "validation_shape_arithmetic_bound": 108
+      },
+      "stress": false,
+      "variables": 48
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "circuit_digest": "966c6e5d8f35111a3fafb6d810763a21a83fd98e4026e1b8ea3fb579ef0503da",
+      "equations": 53,
+      "order": "descending",
+      "pins": [
+        [
+          2,
+          1
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "e11c3f224a67f80910963a213e456edaf6ced99ad01c84f6a80cdbac4b3c5006",
+        "equations": 53,
+        "order": "descending",
+        "preprocessing": {
+          "affine_rank": 48,
+          "free_variables": 0,
+          "passes": 4,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 48,
+        "work": {
+          "affine_backward_tests": 3370,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 3370,
+          "affine_rows": 162,
+          "free_eliminations": 0,
+          "input_monomials": 139,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 459,
+          "preprocess_passes": 4,
+          "row_xor_bit_proxy": 2997,
+          "row_xors": 93,
+          "steps": 11256,
+          "substitution_monomials": 137,
+          "substitution_output_terms": 205,
+          "substitution_products": 320,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 48,
+        "consumed_plan_events": 21,
+        "emitted_equations": 53,
+        "equation_monomials": 139,
+        "gate_instructions": 40,
+        "token_membership_checks": 32,
+        "validated_events": 21,
+        "validation_shape_arithmetic_bound": 108
+      },
+      "stress": false,
+      "variables": 48
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "circuit_digest": "91197c6be1ef9e8ebcae576c240a156f5fd4e369f82273bc7dfa8120c0421296",
+      "equations": 54,
+      "order": "descending",
+      "pins": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 0,
+        "equation_digest": "130f7cb44624e4cd1c8daa3a00ed38771ec386d4084d72f2e86bd797fe04d548",
+        "equations": 54,
+        "order": "descending",
+        "preprocessing": "inconsistent",
+        "stage": "affine_preprocessing",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 0,
+        "variables": 48,
+        "work": {
+          "affine_backward_tests": 2305,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 2350,
+          "affine_rows": 117,
+          "free_eliminations": 0,
+          "input_monomials": 139,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 351,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 2500,
+          "row_xors": 75,
+          "steps": 8314,
+          "substitution_monomials": 121,
+          "substitution_output_terms": 141,
+          "substitution_products": 212,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 48,
+        "consumed_plan_events": 21,
+        "emitted_equations": 54,
+        "equation_monomials": 139,
+        "gate_instructions": 40,
+        "token_membership_checks": 32,
+        "validated_events": 21,
+        "validation_shape_arithmetic_bound": 108
+      },
+      "stress": false,
+      "variables": 48
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "circuit_digest": "e456a8ba666c87e971d3a6d28565d7cfdb8274c13effb2f3e3374ad861df9c19",
+      "equations": 54,
+      "order": "descending",
+      "pins": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "a930b6ce81e2ef20ca8ad61558f874aa142e7a2b8a1e3dc5b585a21ea430e6ef",
+        "equations": 54,
+        "order": "descending",
+        "preprocessing": {
+          "affine_rank": 48,
+          "free_variables": 0,
+          "passes": 3,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 48,
+        "work": {
+          "affine_backward_tests": 2443,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 2587,
+          "affine_rows": 122,
+          "free_eliminations": 0,
+          "input_monomials": 140,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 360,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 2854,
+          "row_xors": 85,
+          "steps": 9079,
+          "substitution_monomials": 121,
+          "substitution_output_terms": 144,
+          "substitution_products": 220,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 48,
+        "consumed_plan_events": 21,
+        "emitted_equations": 54,
+        "equation_monomials": 140,
+        "gate_instructions": 40,
+        "token_membership_checks": 32,
+        "validated_events": 21,
+        "validation_shape_arithmetic_bound": 108
+      },
+      "stress": false,
+      "variables": 48
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "circuit_digest": "5c467f53e26b119bcc32f29414f219485cdc4f1f6f96c175bba483f8fc148197",
+      "equations": 54,
+      "order": "descending",
+      "pins": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "2c5dcc9e37f135f20ed344563fe34604bf0ade5ac691b3b3648974d37e7a0933",
+        "equations": 54,
+        "order": "descending",
+        "preprocessing": {
+          "affine_rank": 48,
+          "free_variables": 0,
+          "passes": 3,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 48,
+        "work": {
+          "affine_backward_tests": 2443,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 2587,
+          "affine_rows": 122,
+          "free_eliminations": 0,
+          "input_monomials": 140,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 359,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 2873,
+          "row_xors": 86,
+          "steps": 9094,
+          "substitution_monomials": 121,
+          "substitution_output_terms": 141,
+          "substitution_products": 219,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 48,
+        "consumed_plan_events": 21,
+        "emitted_equations": 54,
+        "equation_monomials": 140,
+        "gate_instructions": 40,
+        "token_membership_checks": 32,
+        "validated_events": 21,
+        "validation_shape_arithmetic_bound": 108
+      },
+      "stress": false,
+      "variables": 48
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "circuit_digest": "3aa1f4cfba609ff0e02e15688c27395bbfb56cc1973c50894e3be20934b9f531",
+      "equations": 54,
+      "order": "descending",
+      "pins": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 0,
+        "equation_digest": "e07b09a6f4643efd1820dcd898aff5c48dd7f1d860b20a31f599087137d1a702",
+        "equations": 54,
+        "order": "descending",
+        "preprocessing": "inconsistent",
+        "stage": "affine_preprocessing",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 0,
+        "variables": 48,
+        "work": {
+          "affine_backward_tests": 2305,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 2350,
+          "affine_rows": 117,
+          "free_eliminations": 0,
+          "input_monomials": 141,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 365,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 2708,
+          "row_xors": 83,
+          "steps": 8563,
+          "substitution_monomials": 121,
+          "substitution_output_terms": 146,
+          "substitution_products": 224,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 48,
+        "consumed_plan_events": 21,
+        "emitted_equations": 54,
+        "equation_monomials": 141,
+        "gate_instructions": 40,
+        "token_membership_checks": 32,
+        "validated_events": 21,
+        "validation_shape_arithmetic_bound": 108
+      },
+      "stress": false,
+      "variables": 48
+    },
+    {
+      "N": 31,
+      "alpha": 2,
+      "beta": 3,
+      "circuit_digest": "ee96519705bfa76141287af8be1aeefff782391b11f3ea894ee3bb850970e619",
+      "equations": 21,
+      "order": "ascending",
+      "pins": [],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 0,
+        "equation_digest": "848c2d21aa9d08def668ff658d9ea447db2eb2dacaabdf798ea63c6ca3c35629",
+        "equations": 21,
+        "order": "ascending",
+        "preprocessing": "inconsistent",
+        "stage": "affine_preprocessing",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 0,
+        "variables": 17,
+        "work": {
+          "affine_backward_tests": 202,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 236,
+          "affine_rows": 31,
+          "free_eliminations": 0,
+          "input_monomials": 48,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 89,
+          "preprocess_passes": 2,
+          "row_xor_bit_proxy": 201,
+          "row_xors": 16,
+          "steps": 908,
+          "substitution_monomials": 20,
+          "substitution_output_terms": 22,
+          "substitution_products": 41,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 17,
+        "consumed_plan_events": 9,
+        "emitted_equations": 21,
+        "equation_monomials": 48,
+        "gate_instructions": 12,
+        "token_membership_checks": 7,
+        "validated_events": 9,
+        "validation_shape_arithmetic_bound": 72
+      },
+      "stress": false,
+      "variables": 17
+    },
+    {
+      "N": 31,
+      "alpha": 2,
+      "beta": 3,
+      "circuit_digest": "ee96519705bfa76141287af8be1aeefff782391b11f3ea894ee3bb850970e619",
+      "equations": 21,
+      "order": "descending",
+      "pins": [],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 0,
+        "equation_digest": "848c2d21aa9d08def668ff658d9ea447db2eb2dacaabdf798ea63c6ca3c35629",
+        "equations": 21,
+        "order": "descending",
+        "preprocessing": "inconsistent",
+        "stage": "affine_preprocessing",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 0,
+        "variables": 17,
+        "work": {
+          "affine_backward_tests": 202,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 236,
+          "affine_rows": 31,
+          "free_eliminations": 0,
+          "input_monomials": 48,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 89,
+          "preprocess_passes": 2,
+          "row_xor_bit_proxy": 201,
+          "row_xors": 16,
+          "steps": 908,
+          "substitution_monomials": 20,
+          "substitution_output_terms": 22,
+          "substitution_products": 41,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 17,
+        "consumed_plan_events": 9,
+        "emitted_equations": 21,
+        "equation_monomials": 48,
+        "gate_instructions": 12,
+        "token_membership_checks": 7,
+        "validated_events": 9,
+        "validation_shape_arithmetic_bound": 72
+      },
+      "stress": false,
+      "variables": 17
+    },
+    {
+      "N": 49,
+      "alpha": 3,
+      "beta": 3,
+      "circuit_digest": "300fac88ccbbdfcb6dc4582f502846b5e26e3c3763b6b20d5b3f5a349bd7813d",
+      "equations": 31,
+      "order": "ascending",
+      "pins": [],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "fc69f511beac220bcf9ebb9f49890956e4169508ba4b8b90fb048e83af68f1a6",
+        "equations": 31,
+        "order": "ascending",
+        "preprocessing": {
+          "affine_rank": 27,
+          "free_variables": 0,
+          "passes": 3,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 27,
+        "work": {
+          "affine_backward_tests": 796,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 850,
+          "affine_rows": 71,
+          "free_eliminations": 0,
+          "input_monomials": 74,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 172,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 846,
+          "row_xors": 47,
+          "steps": 3075,
+          "substitution_monomials": 52,
+          "substitution_output_terms": 66,
+          "substitution_products": 98,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 27,
+        "consumed_plan_events": 13,
+        "emitted_equations": 31,
+        "equation_monomials": 74,
+        "gate_instructions": 21,
+        "token_membership_checks": 15,
+        "validated_events": 13,
+        "validation_shape_arithmetic_bound": 84
+      },
+      "stress": false,
+      "variables": 27
+    },
+    {
+      "N": 49,
+      "alpha": 3,
+      "beta": 3,
+      "circuit_digest": "be624fd9093ce6e20e904f13726b638da41739c63767af2310b7034b32c60d69",
+      "equations": 32,
+      "order": "ascending",
+      "pins": [
+        [
+          1,
+          0
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 0,
+        "equation_digest": "abbf10cd175c9e838ad111801871b48a9039d764bc913acb0b9bb918981eda4a",
+        "equations": 32,
+        "order": "ascending",
+        "preprocessing": "inconsistent",
+        "stage": "affine_preprocessing",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 0,
+        "variables": 27,
+        "work": {
+          "affine_backward_tests": 838,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 890,
+          "affine_rows": 73,
+          "free_eliminations": 0,
+          "input_monomials": 75,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 151,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 690,
+          "row_xors": 36,
+          "steps": 2934,
+          "substitution_monomials": 50,
+          "substitution_output_terms": 52,
+          "substitution_products": 76,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 27,
+        "consumed_plan_events": 13,
+        "emitted_equations": 32,
+        "equation_monomials": 75,
+        "gate_instructions": 21,
+        "token_membership_checks": 15,
+        "validated_events": 13,
+        "validation_shape_arithmetic_bound": 84
+      },
+      "stress": false,
+      "variables": 27
+    },
+    {
+      "N": 49,
+      "alpha": 3,
+      "beta": 3,
+      "circuit_digest": "f93f05111facf2a4b1f85b115b84e580cad383807274abd4a98f125caec7b5d9",
+      "equations": 32,
+      "order": "ascending",
+      "pins": [
+        [
+          1,
+          1
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "4d286af5a3f56a3eb94fa91c88e857785d6c63bcba038427eb0f974526131915",
+        "equations": 32,
+        "order": "ascending",
+        "preprocessing": {
+          "affine_rank": 27,
+          "free_variables": 0,
+          "passes": 2,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 27,
+        "work": {
+          "affine_backward_tests": 487,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 512,
+          "affine_rows": 45,
+          "free_eliminations": 0,
+          "input_monomials": 76,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 171,
+          "preprocess_passes": 2,
+          "row_xor_bit_proxy": 702,
+          "row_xors": 37,
+          "steps": 2241,
+          "substitution_monomials": 50,
+          "substitution_output_terms": 64,
+          "substitution_products": 95,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 27,
+        "consumed_plan_events": 13,
+        "emitted_equations": 32,
+        "equation_monomials": 76,
+        "gate_instructions": 21,
+        "token_membership_checks": 15,
+        "validated_events": 13,
+        "validation_shape_arithmetic_bound": 84
+      },
+      "stress": false,
+      "variables": 27
+    },
+    {
+      "N": 49,
+      "alpha": 3,
+      "beta": 3,
+      "circuit_digest": "300fac88ccbbdfcb6dc4582f502846b5e26e3c3763b6b20d5b3f5a349bd7813d",
+      "equations": 31,
+      "order": "descending",
+      "pins": [],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "fc69f511beac220bcf9ebb9f49890956e4169508ba4b8b90fb048e83af68f1a6",
+        "equations": 31,
+        "order": "descending",
+        "preprocessing": {
+          "affine_rank": 27,
+          "free_variables": 0,
+          "passes": 3,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 27,
+        "work": {
+          "affine_backward_tests": 796,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 850,
+          "affine_rows": 71,
+          "free_eliminations": 0,
+          "input_monomials": 74,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 172,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 846,
+          "row_xors": 47,
+          "steps": 3075,
+          "substitution_monomials": 52,
+          "substitution_output_terms": 66,
+          "substitution_products": 98,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 27,
+        "consumed_plan_events": 13,
+        "emitted_equations": 31,
+        "equation_monomials": 74,
+        "gate_instructions": 21,
+        "token_membership_checks": 15,
+        "validated_events": 13,
+        "validation_shape_arithmetic_bound": 84
+      },
+      "stress": false,
+      "variables": 27
+    },
+    {
+      "N": 49,
+      "alpha": 3,
+      "beta": 3,
+      "circuit_digest": "be624fd9093ce6e20e904f13726b638da41739c63767af2310b7034b32c60d69",
+      "equations": 32,
+      "order": "descending",
+      "pins": [
+        [
+          1,
+          0
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 0,
+        "equation_digest": "abbf10cd175c9e838ad111801871b48a9039d764bc913acb0b9bb918981eda4a",
+        "equations": 32,
+        "order": "descending",
+        "preprocessing": "inconsistent",
+        "stage": "affine_preprocessing",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 0,
+        "variables": 27,
+        "work": {
+          "affine_backward_tests": 838,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 890,
+          "affine_rows": 73,
+          "free_eliminations": 0,
+          "input_monomials": 75,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 151,
+          "preprocess_passes": 3,
+          "row_xor_bit_proxy": 690,
+          "row_xors": 36,
+          "steps": 2934,
+          "substitution_monomials": 50,
+          "substitution_output_terms": 52,
+          "substitution_products": 76,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 27,
+        "consumed_plan_events": 13,
+        "emitted_equations": 32,
+        "equation_monomials": 75,
+        "gate_instructions": 21,
+        "token_membership_checks": 15,
+        "validated_events": 13,
+        "validation_shape_arithmetic_bound": 84
+      },
+      "stress": false,
+      "variables": 27
+    },
+    {
+      "N": 49,
+      "alpha": 3,
+      "beta": 3,
+      "circuit_digest": "f93f05111facf2a4b1f85b115b84e580cad383807274abd4a98f125caec7b5d9",
+      "equations": 32,
+      "order": "descending",
+      "pins": [
+        [
+          1,
+          1
+        ]
+      ],
+      "result": {
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "count": 1,
+        "equation_digest": "4d286af5a3f56a3eb94fa91c88e857785d6c63bcba038427eb0f974526131915",
+        "equations": 32,
+        "order": "descending",
+        "preprocessing": {
+          "affine_rank": 27,
+          "free_variables": 0,
+          "passes": 2,
+          "quadratic_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "quadratic_equations": 0,
+          "remaining_variables": []
+        },
+        "stage": "scalar_readout",
+        "status": "complete",
+        "trace": [],
+        "value_mod2": 1,
+        "variables": 27,
+        "work": {
+          "affine_backward_tests": 487,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 512,
+          "affine_rows": 45,
+          "free_eliminations": 0,
+          "input_monomials": 76,
+          "max_coefficient_bits": 0,
+          "max_list_terms": 0,
+          "normalizations": 0,
+          "phase_eliminations": 0,
+          "polynomial_term_visits": 171,
+          "preprocess_passes": 2,
+          "row_xor_bit_proxy": 702,
+          "row_xors": 37,
+          "steps": 2241,
+          "substitution_monomials": 50,
+          "substitution_output_terms": 64,
+          "substitution_products": 95,
+          "term_products": 0
+        }
+      },
+      "source_work": {
+        "allocated_variables": 27,
+        "consumed_plan_events": 13,
+        "emitted_equations": 32,
+        "equation_monomials": 76,
+        "gate_instructions": 21,
+        "token_membership_checks": 15,
+        "validated_events": 13,
+        "validation_shape_arithmetic_bound": 84
+      },
+      "stress": false,
+      "variables": 27
+    },
+    {
+      "N": 2491,
+      "alpha": 6,
+      "beta": 6,
+      "circuit_digest": "ec73b35cff0842d89f53347352e35d8b10db81098245ba2e8353c144bc4db266",
+      "equations": 112,
+      "order": "ascending",
+      "pins": [],
+      "result": {
+        "active_variable": 2,
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "equation_digest": "7748a879005d2f616f973a36d4ebf9f3ee7a2126eaf754958817eecc1a47a5c0",
+        "equations": 112,
+        "order": "ascending",
+        "preprocessing": {
+          "affine_rank": 74,
+          "free_variables": 34,
+          "passes": 4,
+          "quadratic_digest": "c1d67d3f26699a29d813b72703cff54c1961ed2ecd0bfd97fbcdbcdfecd4f0f6",
+          "quadratic_equations": 36,
+          "remaining_variables": [
+            1,
+            2,
+            3,
+            4,
+            9,
+            10,
+            20,
+            21,
+            22,
+            27,
+            28,
+            31,
+            32,
+            33,
+            34,
+            37,
+            38,
+            39,
+            40,
+            55,
+            61,
+            63,
+            69,
+            71,
+            73,
+            79,
+            81,
+            83,
+            89,
+            91,
+            93,
+            97,
+            99,
+            103
+          ]
+        },
+        "reason": "steps",
+        "stage": "bucket_join",
+        "status": "resource_limit",
+        "trace": [
+          {
+            "bucket_factors": 9,
+            "bucket_input_terms": 18,
+            "joined_peak": 512,
+            "outgoing_scope": 631663740748644734049715740,
+            "outgoing_variables": 19,
+            "products": 1020,
+            "retained_terms": 508,
+            "variable": 1
+          }
+        ],
+        "variables": 108,
+        "work": {
+          "affine_backward_tests": 8777,
+          "affine_forced_eliminations": 0,
+          "affine_pivot_tests": 8777,
+          "affine_rows": 775,
+          "coefficient_additions": 4162,
+          "coefficient_multiplications": 4091,
+          "coefficient_operand_bit_proxy": 115570,
+          "derivative_terms": 9216,
+          "factor_scope_tests": 64,
+          "free_eliminations": 0,
+          "input_monomials": 322,
+          "max_coefficient_bits": 12,
+          "max_list_terms": 1024,
+          "normalizations": 4163,
+          "phase_eliminations": 512,
+          "polynomial_term_visits": 184616,
+          "preprocess_passes": 4,
+          "row_xor_bit_proxy": 10531,
+          "row_xors": 144,
+          "scope_monomials": 8277,
+          "scope_rows": 504,
+          "steps": 3000475,
+          "substitution_monomials": 67791,
+          "substitution_output_terms": 76209,
+          "substitution_products": 114051,
+          "term_key_bit_proxy": 2374177,
+          "term_key_visits": 4163,
+          "term_products": 3579
+        }
+      },
+      "source_work": {
+        "allocated_variables": 108,
+        "consumed_plan_events": 43,
+        "emitted_equations": 112,
+        "equation_monomials": 322,
+        "gate_instructions": 96,
+        "token_membership_checks": 84,
+        "validated_events": 43,
+        "validation_shape_arithmetic_bound": 156
+      },
+      "stress": true,
+      "variables": 108
+    },
+    {
+      "N": 2491,
+      "alpha": 6,
+      "beta": 6,
+      "circuit_digest": "ec73b35cff0842d89f53347352e35d8b10db81098245ba2e8353c144bc4db266",
+      "equations": 112,
+      "order": "descending",
+      "pins": [],
+      "result": {
+        "active_variable": 79,
+        "caps": {
+          "max_coefficient_bits": 16384,
+          "max_equations": 4096,
+          "max_steps": 3000000,
+          "max_term_products": 20000,
+          "max_terms": 2048,
+          "max_variables": 512
+        },
+        "equation_digest": "7748a879005d2f616f973a36d4ebf9f3ee7a2126eaf754958817eecc1a47a5c0",
+        "equations": 112,
+        "order": "descending",
+        "preprocessing": {
+          "affine_rank": 74,
+          "free_variables": 34,
+          "passes": 4,
+          "quadratic_digest": "c1d67d3f26699a29d813b72703cff54c1961ed2ecd0bfd97fbcdbcdfecd4f0f6",
+          "quadratic_equations": 36,
+          "remaining_variables": [
+            1,
+            2,
+            3,
+            4,
+            9,
+            10,
+            20,
+            21,
+            22,
+            27,
+            28,
+            31,
+            32,
+            33,
+            34,
+            37,
+            38,
+            39,
+            40,
+            55,
+            61,
+            63,
+            69,
+            71,
+            73,
+            79,
+            81,
+            83,
+            89,
+            91,
+            93,
+            97,
+            99,
+            103
+          ]
+        },
+        "reason": "steps",
+        "stage": "private_elimination",
+        "status": "resource_limit",
+        "trace": [
+          {
+            "bucket_factors": 2,
+            "bucket_input_terms": 4,
+            "joined_peak": 4,
+            "outgoing_scope": 792281625142643375935439504400,
+            "outgoing_variables": 4,
+            "products": 4,
+            "retained_terms": 2,
+            "variable": 103
+          },
+          {
+            "bucket_factors": 3,
+            "bucket_input_terms": 6,
+            "joined_peak": 8,
+            "outgoing_scope": 159075295048171366424049092120,
+            "outgoing_variables": 7,
+            "products": 12,
+            "retained_terms": 6,
+            "variable": 99
+          },
+          {
+            "bucket_factors": 2,
+            "bucket_input_terms": 8,
+            "joined_peak": 12,
+            "outgoing_scope": 12998370412496493985952433688,
+            "outgoing_variables": 8,
+            "products": 12,
+            "retained_terms": 10,
+            "variable": 97
+          },
+          {
+            "bucket_factors": 3,
+            "bucket_input_terms": 14,
+            "joined_peak": 40,
+            "outgoing_scope": 3094850098213452353695122972,
+            "outgoing_variables": 10,
+            "products": 44,
+            "retained_terms": 30,
+            "variable": 93
+          },
+          {
+            "bucket_factors": 2,
+            "bucket_input_terms": 32,
+            "joined_peak": 60,
+            "outgoing_scope": 621992334191728376833639964,
+            "outgoing_variables": 11,
+            "products": 60,
+            "retained_terms": 50,
+            "variable": 91
+          },
+          {
+            "bucket_factors": 2,
+            "bucket_input_terms": 52,
+            "joined_peak": 100,
+            "outgoing_scope": 12693721105955272781727262,
+            "outgoing_variables": 12,
+            "products": 100,
+            "retained_terms": 78,
+            "variable": 89
+          },
+          {
+            "bucket_factors": 3,
+            "bucket_input_terms": 82,
+            "joined_peak": 312,
+            "outgoing_scope": 3022314549038523120354846,
+            "outgoing_variables": 14,
+            "products": 316,
+            "retained_terms": 234,
+            "variable": 83
+          },
+          {
+            "bucket_factors": 2,
+            "bucket_input_terms": 236,
+            "joined_peak": 468,
+            "outgoing_scope": 607414388861058299201054,
+            "outgoing_variables": 15,
+            "products": 468,
+            "retained_terms": 426,
+            "variable": 81
+          }
+        ],
+        "variables": 108,
+        "work": {
+          "affine_backward_tests": 9505,
+          "affine_forced_eliminations": 378,
+          "affine_pivot_tests": 9953,
+          "affine_rows": 4360,
+          "coefficient_additions": 3315,
+          "coefficient_multiplications": 3220,
+          "coefficient_operand_bit_proxy": 71602,
+          "derivative_terms": 23734,
+          "elimination_affine_rows": 604,
+          "factor_scope_tests": 274,
+          "free_eliminations": 0,
+          "input_monomials": 322,
+          "max_coefficient_bits": 9,
+          "max_list_terms": 852,
+          "normalizations": 3669,
+          "phase_eliminations": 1352,
+          "polynomial_term_visits": 160801,
+          "preprocess_passes": 4,
+          "row_xor_bit_proxy": 10531,
+          "row_xors": 144,
+          "scope_monomials": 11468,
+          "scope_rows": 784,
+          "steps": 3000001,
+          "substitution_monomials": 60681,
+          "substitution_output_terms": 64095,
+          "substitution_products": 106226,
+          "term_key_bit_proxy": 2447796,
+          "term_key_visits": 3315,
+          "term_products": 1868
+        }
+      },
+      "source_work": {
+        "allocated_variables": 108,
+        "consumed_plan_events": 43,
+        "emitted_equations": 112,
+        "equation_monomials": 322,
+        "gate_instructions": 96,
+        "token_membership_checks": 84,
+        "validated_events": 43,
+        "validation_shape_arithmetic_bound": 156
+      },
+      "stress": true,
+      "variables": 108
+    }
+  ],
+  "schema": "quadratic-phase-compiler-runs-v1",
+  "summary": {
+    "completed": 44,
+    "factor_readouts": 10,
+    "peak_terms": 1024,
+    "resource_exits": 2,
+    "runs": 46,
+    "steps": 6268960,
+    "term_products": 5455
+  }
+}

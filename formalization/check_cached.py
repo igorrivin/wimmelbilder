@@ -81,6 +81,8 @@ MODULES = (
     'PinRankGrowth',
     'PrefixParityIsolation',
     'QuadraticPhaseElimination',
+    'QuadraticPhaseStep',
+    'RankTwoAffineSplit',
 )
 
 

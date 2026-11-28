@@ -311,7 +311,16 @@ checks Boolean sign multiplication, exact one- and two-variable phase
 sums, and even/odd convolution identities. General quadratic elimination,
 phase-list compilation and their complexity bounds are ordinary proofs
 or explicitly open acquisition targets.
-The library now has 70 theorem-bearing modules
+[QuadraticPhaseStep](Wimmelbilder/QuadraticPhaseStep.lean) checks exact
+one-variable affine-phase summation and substitution under a supplied
+pin, including arbitrary integer-valued functions. Affine pivot
+acquisition, the compiler implementation and coefficient bounds are
+ordinary proofs or numerical checks.
+[RankTwoAffineSplit](Wimmelbilder/RankTwoAffineSplit.lean) checks the
+exact two-branch natural-number indicator decomposition of uv+l=0,
+its zero-set equivalence and disjointness over ZMod 2. Polar rank and
+the extraction of affine u,v,l are not formalized by that module.
+The library now has 72 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -331,7 +340,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 70 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 72 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

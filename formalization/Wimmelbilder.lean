@@ -68,3 +68,5 @@ import Wimmelbilder.SharedPushforward
 import Wimmelbilder.PinRankGrowth
 import Wimmelbilder.PrefixParityIsolation
 import Wimmelbilder.QuadraticPhaseElimination
+import Wimmelbilder.QuadraticPhaseStep
+import Wimmelbilder.RankTwoAffineSplit

@@ -54,6 +54,8 @@ Section 55 reduces factor recovery to unmodified prefix parity queries.
 Section 56 controls one- and two-bit restrictions under structural
 syndrome elimination. Section 57 extends the message class to affine
 supports with quadratic phases, retaining the cost of their sums.
+Sections 58–59 give a scalar compiler, bound its coefficient precision,
+and convert the original rank-two quadratics into disjoint affine pieces.
 
 ## 2. Geometric differences and support saturation
 
@@ -3524,3 +3526,107 @@ compilation and their cost implications are ordinary proofs. A uniform
 arithmetic bound on the processed phase lists, or a polynomial
 mean-cost/success ratio for a public randomized compiler, remains the
 construction target.
+
+## 58. A scalar phase compiler and an unconditional precision bound
+
+The quadratic-phase class admits an exact one-variable implementation.
+For a term $w[Ax=b](-1)^{q(x)}$, let $z$ be the variable to sum.
+If any support equation contains $z$, solve it as $z=l(y)$ and
+substitute into the remaining support and quadratic. For each surviving
+$y$, the removed variable has one compatible value, so no factor two
+appears. The criterion concerns the whole support column of $z$,
+whether or not $z$ is a pivot in the current canonical basis.
+
+If no support equation contains $z$, write $q=zL(y)+R(y)$.
+Then
+$$
+ \sum_z w[Ay=b](-1)^{zL(y)+R(y)}
+       =2w[Ay=b][L(y)=0](-1)^{R(y)}.                    \tag{58.1}
+$$
+Append the affine equation $L=0$ and normalize. The result is zero or
+one phase term. [QuadraticPhaseStep](../formalization/Wimmelbilder/QuadraticPhaseStep.lean)
+checks the scalar identity and exact pinned substitution. Canonical
+support acquisition and the compiler invariant are ordinary proofs.
+
+A factor-consuming bucket schedule joins every active factor containing
+the selected variable before applying this step. Matching canonical
+affine supports and restricted quadratic phases can be merged by adding
+their coefficients. Every original variable is summed once, including
+a variable that disappears from the expression before its scheduled
+step. That missing dependence still contributes a factor two.
+Affine preprocessing has a different multiplicity: a substituted pivot
+has one extension and contributes no factor two.
+
+There is an unconditional coefficient bound for the Boolean source
+of Section 57. For a message that has consumed $t$ quadratic
+half-weight expansions and eliminated $e$ variables,
+$$
+ \text{every denominator divides }2^t,\qquad
+                      \sum_\nu |w_\nu|\le2^e.           \tag{58.2}
+$$
+Initially each quadratic contributes absolute mass
+$1/2+1/2=1$, and each affine factor contributes one. Product formation
+multiplies the mass bounds and denominator bounds. Summing one bit
+multiplies a surviving term's coefficient by at most two. Canonical
+sign changes preserve mass, while merging and deleting terms cannot
+increase it. Disjoint factor provenance and once-only summation prove
+(58.2) by induction.
+
+Writing a coefficient over denominator $2^t$, its numerator has
+magnitude at most $2^{t+e}$. Therefore $I+V+1$ magnitude bits suffice
+when the source has $I$ quadratic constraints and $V$ variables.
+This removes coefficient precision as a separate unresolved assumption
+for this particular exact compiler. It leaves the number of processed
+phase terms and products uncontrolled.
+
+With canonicalization by dense binary linear algebra, one term operation
+has polynomial cost, conservatively $O(V^3)$ binary scalar operations
+plus coefficient and indexing work. A direct polynomial-expansion
+implementation must charge its actual substitution products instead.
+A resource exit during a list join supplies no approximate count or
+parity. A polynomial global bound still requires controlling every
+processed product, including those later canceled or merged.
+
+## 59. Two disjoint affine source pieces
+
+The local equations of a direct Boolean multiplier have a stronger
+property than arbitrary quadratics. Each AND or majority equation has
+polar rank at most two, and affine substitution cannot increase it.
+This applies to each original equation separately; arbitrary linear
+combinations of distinct quadratic equations need not retain that rank.
+
+For a nonaffine quadratic of polar rank two, choose a cross term and
+write
+$$
+ q=x_i x_j+x_i a(z)+x_j b(z)+r(z).
+$$
+Set $u=x_i+b(z)$, $v=x_j+a(z)$ and
+$\ell=r(z)+a(z)b(z)$. Then $q=uv+\ell$.
+The invertible change $(x_i,x_j,z)\mapsto(u,v,z)$ exhibits a
+nonsingular two-dimensional polar block. Rank two forces the remaining
+polar form to vanish, so $\ell$ is affine after Boolean reduction.
+Computing this identity and checking that $\ell$ has no quadratic terms
+gives an explicit polynomial-cost certificate.
+
+The exact indicator decomposition is
+$$
+             [q=0]=[u=0,\ell=0]+[u=1,v+\ell=0].         \tag{59.1}
+$$
+Its branches are disjoint. [RankTwoAffineSplit](../formalization/Wimmelbilder/RankTwoAffineSplit.lean)
+checks (59.1), the zero-set equivalence and disjointness over
+$\mathbb F_2$; the polar argument and extraction remain ordinary proofs.
+
+This representation uses two affine-support terms of positive weight
+one. Products intersect supports; summation projects them with their
+exact affine fiber multiplicities. Projected pieces may overlap, so
+coefficients must be added rather than replacing the list by an
+unweighted union. For a message with $e$ summed variables, each
+nonempty positive term has coefficient at most $2^e$: at any point
+of its support its contribution is bounded by the total number of
+compatible completions.
+
+The source conversion avoids quadratic phase normalization and signed
+fractions. It does not imply fewer terms: signed phases can cancel
+where positive affine pieces cannot. Controlling actual list growth
+under joins and preserving the required factor-bit responses remain
+the arithmetic construction problem.
