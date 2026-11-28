@@ -170,3 +170,4 @@ import Wimmelbilder.GraphCutPromiseReadout
 import Wimmelbilder.ComponentFixedAlignment
 import Wimmelbilder.ComponentBucketReadout
 import Wimmelbilder.OneHotPrefixReadout
+import Wimmelbilder.IntervalFilterAmalgamation

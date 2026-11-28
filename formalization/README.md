@@ -989,7 +989,14 @@ coordinates. The actual noninjective linear-map preimage identity is
 also checked; arithmetic instantiation and dimensions are ordinary.
 See [the scope note](../notes/onehot-prefix-readout-formalization.md).
 
-The library now has 172 theorem-bearing modules
+[IntervalFilterAmalgamation](Wimmelbilder/IntervalFilterAmalgamation.lean)
+proves that actual Boolean filter conjunction preserves a commonly
+retained point and has adjacent boundaries contained in the union of
+the input boundaries, with the additive cardinality bound. Compact
+endpoint sweeps, costs and probability laws remain ordinary; see
+[the scope note](../notes/interval-filter-amalgamation-formalization.md).
+
+The library now has 173 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

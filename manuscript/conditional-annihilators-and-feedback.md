@@ -11245,6 +11245,13 @@ preserves the actual smaller prime. This bounds the candidate-filter
 representation; the tensors and proofs used to acquire each filter
 still require their own work bounds.
 
+`IntervalFilterAmalgamation.lean` proves the actual Boolean conjunction's
+support intersection, preservation of a commonly retained point, adjacent
+boundary inclusion and additive boundary bound. The finite domain in
+these statements describes the masks mathematically; the compact
+endpoint sweep does not enumerate that domain. Its acquisition and
+runtime remain ordinary.
+
 Consider nested sound candidate sets $C_t$, with $M_t=|C_t|\ge1$,
 and stop at $\tau=\inf\{t:M_t\le B(n)\}$ for a public $B(n)\ge1$.
 Assume valid updates continue until that threshold and, at every reached
@@ -11285,5 +11292,55 @@ $O(B(n)\,\mathrm{poly}(n))$ divisor enumeration. This is polynomial
 when those costs, $B(n)$ and $\delta^{-1}$ are polynomial. The
 arithmetic contraction law and the stated cut/acquisition interface
 are hypotheses; no such general refinement policy is proved here.
-These expectation and stopping-time arguments are ordinary corollaries
-of the checked one-hot readout, not Lean runtime or probability theorems.
+These expectation and stopping-time arguments use the checked finite
+mask and one-hot algebra; they are not Lean runtime or probability
+theorems.
+
+## 163. A public central-rank refinement rule
+
+There is a specific sampler for the preceding contraction target. Retain
+the sound candidate odd set $C=\{d_1<\cdots<d_M\}$ and its safe source
+partition, including all earlier cuts and exclusions. For $M>B(n)\ge3$,
+draw an integer rank uniformly from
+
+$$
+             \lceil M/3\rceil\le j\le\lfloor2M/3\rfloor
+$$
+
+and insert the physical cut $c=d_j+1$. Exact interval unranking acquires
+this cut without knowing the smaller prime. The two candidate sides
+have masses $j$ and $M-j$, both between $M/3$ and $2M/3$.
+
+Splitting a safe source interval at $c$ introduces at most three retained
+boundaries: $c$ and the two cofactor cuts
+$\lceil N/(c-1)\rceil$, $\lfloor N/c\rfloor+1$. Hence after $t$
+attempts the full geometry has $E_t,q_t=O(n+t)$. Empty odd masks and
+cofactor windows retain their labels and cuts. Old count equations pass
+to the refinement through their certified zero-cell differences.
+
+Acquire the new complete valued relation family, apply the one-hot
+readout, and intersect with the old exclusions. Test the query
+$w_i=[A_i\subseteq[c,S]]$ as a weighted sum of the safe rectangles
+$D_i$. Its value is $[p\ge c]$. No equivalence with one broad modular
+rectangle is needed. On the event $R_t$ that this query is semantically
+determined, every surviving candidate lies on one side, so
+$M_{t+1}\le2M_t/3$. On other outcomes retain only sound exclusions;
+mass never increases.
+
+Consequently the actual-history hypothesis
+
+$$
+ \Pr(R_t\mid\mathcal H_t)\ge\rho(n)>0
+ \quad\Longrightarrow\quad
+ \mathbb E[M_{t+1}\mid\mathcal H_t]
+       \le(1-\rho(n)/3)M_t
+$$
+
+gives the conditional expected rebuild bound
+$\widetilde O((n/\rho(n))^7)$ from the preceding section. Guarded
+sampling and acquisition failures belong to this probability and its
+paid work. Inserted cuts persist even after unsuccessful acquisitions;
+resampling an existing cut is permitted and must be covered by the
+same hypothesis. The rank sampler and the implication from readout to
+mass reduction are exact. The arithmetic lower bound on $\rho(n)$ is
+the next theorem required of this particular proposed policy.

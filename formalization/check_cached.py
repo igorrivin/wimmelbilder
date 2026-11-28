@@ -183,6 +183,7 @@ MODULES = (
     'ComponentFixedAlignment',
     'ComponentBucketReadout',
     'OneHotPrefixReadout',
+    'IntervalFilterAmalgamation',
 )
 
 

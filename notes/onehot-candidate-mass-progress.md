@@ -309,6 +309,12 @@ does not automatically bound every feature space, scale graph or proof
 object used to acquire them; those objects still need their own work
 bounds.
 
+[IntervalFilterAmalgamation](interval-filter-amalgamation-formalization.md)
+now checks the actual Boolean conjunction, retained-point preservation,
+adjacent-boundary inclusion and additive cardinality bound. Its finite
+domain defines the masks and boundaries mathematically; compact interval
+sweeps and their costs remain ordinary algorithms.
+
 There is a stronger tail conclusion under a multiplicative mass law.
 Suppose that for every reached history with $M_t>B(n)$,
 

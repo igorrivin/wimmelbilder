@@ -181,6 +181,20 @@ or the more general paid-mass law. A split alone preserves mass; only
 sound exclusions count as gain. The present first-prefix engine does
 not yet implement this nested random policy.
 
+The [central-rank policy](central-candidate-cut-policy.md) supplies a
+specific next sampler. Choose a rank in the middle third of the actual
+candidate integers and insert the cut immediately after that candidate.
+At most one source and two cofactor boundaries are new. Read its
+weighted safe-obligation query after complete acquisition and one-hot
+intersection with retained exclusions. A determined answer removes at
+least one third of the old candidate mass. Thus a reached-history
+readable-event probability $\rho(n)$ gives $\delta=\rho(n)/3$ and
+conditional expected $\widetilde O((n/\rho)^7)$ rebuild work. The next
+implementation would generalize the current first-prefix geometry to
+retained cuts; the next arithmetic theorem must bound this actual
+readability probability, or establish the weaker direct mass law.
+An unchanged completed menu supplies neither probability by reseeding.
+
 The [retirement-size moment](sparse-retirement-moment.md) further bounds
 actual sparse visits by $2r+\frac12\sum_j k_j\log_2 k_j$, where the
 retired groups partition the original vertices. Small retired groups
