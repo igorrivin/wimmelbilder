@@ -145,6 +145,9 @@ MODULES = (
     'QuadraticSpanPooling',
     'FixedWidthPrefix',
     'MaximalIdealBilinearCompletion',
+    'ScaleSumTransfer',
+    'PersistentTensorCells',
+    'SharedProbePrefixCoupling',
 )
 
 

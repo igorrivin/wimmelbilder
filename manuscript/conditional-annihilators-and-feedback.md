@@ -8422,3 +8422,181 @@ available; the new schedule makes it applicable to every queried child
 at input-width precision. It introduces no repeated tightening loop and
 supplies no unproved count evaluation. Its least useful radius and compact
 root-certificate acquisition remain the quantities to bound.
+
+## 127. Compact subgroup sums and their acquired zero rows
+
+Write $M=2^k$, $P=M/2$, with $k\ge3$. On odd indices let
+$$
+ f(2u+1)=[L\le(au+b)\bmod p<U],\qquad p\mid P,
+$$
+where $a$ is a unit modulo $p$. These predicates have the full top
+domain. For $2\le h<k$, set $d=2^{h-1}$ and
+$$
+ H_h=\{1+2^ht\pmod M:0\le t<2^{k-h}\},\qquad
+ \mathcal N_hf=\sum_{s\in H_h}T_sf,\quad T_sf(x)=f(s^{-1}x).
+$$
+The sum is in $\mathbb F_2$. Although the subgroup may be exponentially
+large, its norm of a supplied predicate is one compact predicate.
+
+Indeed, its orbit at $2u+1$ consists exactly of indices $u+dt\pmod P$.
+If $p<P$, each visited residue modulo $p$ occurs the even number
+$P/\max(p,d)$ of times, so $\mathcal N_hf=0$. If $p=P$, write
+$U-L=qd+r$, $0\le r<d$. Counting the interval in residue classes gives
+$$
+ \mathcal N_hf(2u+1)=
+ \begin{cases}
+ [(au+b-L)\bmod d<r],&q\equiv0\pmod2,\\
+ [(au+b-L-r)\bmod d<d-r],&q\equiv1\pmod2.
+ \end{cases}
+$$
+Empty and full masks include the case $r=0$. For canonical $k$-bit
+descriptors this takes $O(k)$ bit work, using division by powers of two.
+All these norms of $R$ supplied masks therefore have $O(Rk)$ descriptors
+and require $O(Rk^2)$ bit work and storage. Their subsequent evaluation
+and row reduction are separate charges.
+
+The principal-unit group gives, with $m=2^{k-2}$,
+$$
+ H_h=\langle5^{2^{h-2}}\rangle,\qquad
+ \mathcal N_h=(1+T_5)^{m-2^{h-2}}.
+$$
+The first equality follows from $\nu_2(5^{2^j}-1)=j+2$; the second is
+the geometric-sum identity in characteristic two. In particular,
+$\mathcal N_h\mathcal N_j=0$ for every pair of nontrivial norms:
+the exponents sum to at least $m$, and $(1+T_5)^m=0$.
+
+The actual inverse kernel satisfies
+$$
+ K_N(\mathcal N_hf,g)=K_N(f,\mathcal N_hg).
+$$
+The finite single-scale change of variables and its sum over an arbitrary
+finite scale family are Lean-checked in `ScaleSumTransfer`; no subgroup
+invariance is supplied as a premise there. Consequently the rows
+$$
+ f\otimes\mathcal N_hg+\mathcal N_hf\otimes g,
+ \qquad (\mathcal N_hf)\otimes(\mathcal N_jg)
+$$
+have known kernel value zero. There are at most $R^2(k-2)$ balance rows
+and $R^2(k-2)^2$ double-norm rows. Their construction retains the common
+target modulus and all output coefficients.
+
+There is also an exact smaller-modulus interpretation. If
+$\bar f(r)=\sum_{x\equiv r\pmod{2^h}}f(x)$ and similarly for $g$,
+then grouping the inverse-kernel sum by its first residue gives
+$$
+ K_{2^k}(N;f,\mathcal N_hg)=K_{2^h}(N;\bar f,\bar g).
+$$
+Both fiber parities remain present. This identity supplies a smaller
+kernel, whose evaluation cost is still charged. For peeled masks retain
+$\mathcal N_hP(f)=\mathcal N_hf+\epsilon(f)\mathbf1_{H_h}$; the
+subgroup indicator is itself the compact predicate $[u\bmod d=0]$.
+
+These norms acquire some long combinations of translates directly and
+give a polynomial new menu of exact relations. Their effect on useful
+radius or the acquired target defect requires a further theorem.
+Repeated nontrivial norm application alone is zero. A correlated
+two-leg subgroup sum also retains its shared index; it is not replaced
+by the product of two independently summed norms.
+
+## 128. Persistent tensor coordinates and one probe along the ideal prefix path
+
+An expected-size theorem need not bound every individual seed or every
+possible prefix. Sharing also changes which size is charged. Let $B_t$
+be nested sets of retained basis labels and $E_t$ nested sets of retained
+row labels, with $d_t=|B_t|$ and $e_t=|E_t|$. The coefficient addresses
+are the actual finite sets
+$$
+                         C_t=E_t\times B_t\times B_t.
+$$
+New addresses split disjointly into old rows at new tensor coordinates
+and new rows at all current coordinates. Consequently
+$$
+ |C_{t+1}\setminus C_t|
+ =e_t(d_{t+1}^2-d_t^2)+(e_{t+1}-e_t)d_{t+1}^2,
+$$
+and
+$$
+ \sum_{t<h}|C_{t+1}\setminus C_t|=e_hd_h^2-e_0d_0^2.
+$$
+The finite-set split, cardinality and telescope are Lean-checked in
+`PersistentTensorCells`. Append-only functional basis choices permit
+old coordinates to extend by zero, with stable tensor-pair labels.
+This counts distinct coefficient positions, not all writes or all
+Gaussian work. Every attempted row reduction and every query remains
+charged. For example, $U$ dense reductions at final dimension $d^2$
+with provenance width $H$ and output width $q$ have the separate coarse
+bound $\widetilde O(Ud^2(d^2+H+q))$. Feature acquisition, root calls,
+coordinate construction and any change of basis are additional work.
+
+Persistent coordinates can also use one random evaluation point under
+a precise semantic condition. Fix $N$ and every random choice other
+than that point. Define the ideal run by exact functional dependencies,
+exact row relations and correct prefix answers. Its decisions, including
+canonical basis choices, must be independent of field encodings. Consider
+only the descriptors encountered on this ideal run up to its declared
+size guard. Their polynomial span $V$ is then fixed before sampling,
+even though the actual algorithm discovers descriptors lazily.
+
+Suppose $\dim_{\mathbb F_2}V=d$ and every polynomial has degree
+less than $2^k$ in the common top-domain encoding. For uniform
+$z\in\mathbb F_{2^D}$, the root bound and a union over the nonzero
+members of $V$ give
+$$
+ \Pr[\text{evaluation at }z\text{ is not injective on }V]
+ \le\frac{(2^d-1)(2^k-1)}{2^D}<2^{d+k-D}.
+$$
+Thus a public rank budget $b\ge d$ permits $D\ge b+k+\lambda$
+and error at most $2^{-\lambda}$. Descriptor count and acquisition
+cost are still separately bounded; sampled rank is not a certificate
+of the true rank bound. Using the descriptor count in place of $b$
+is always a valid conservative alternative.
+
+On the injectivity event, induction along the ideal trajectory shows
+that the sampled and exact computations choose the same labels,
+dependencies, coordinates, row consequences and next prefixes. A first
+disagreement would require an incorrect answer at an earlier shared
+state. The deterministic oracle-run induction and its first-disagreement
+form are Lean-checked in `SharedProbePrefixCoupling`. Its option-valued
+version permits absorbing aborts: point-dependent work guards may stop
+the trial, but may not select a different continuing path. The polynomial
+root bound and its application to functional coordinates are ordinary
+proofs. Tensor coordinates remain binary coordinates in $V\otimes V$;
+multiplying two field evaluations is not substituted for this tensor.
+
+No union over unvisited prefixes is needed. The same reasoning does not
+apply to choices driven by raw field values or to a point-dependent
+rerouting policy. The common field and its dimension are fixed before
+the point is drawn. A fixed-seed generator does not supply the stated
+uniform-field probability law merely by producing a field element.
+
+For the expected-work composition, let $G$ be ideal verified completion
+over the non-probe randomness, with $\Pr(G)=s>0$. Let $S$ be a size
+ledger paying for the distinct retained objects and all attempted uses,
+source encodings and required readout. Suppose
+$$
+                      \mathbb E[S\mid G]\le P(n).
+$$
+The success-weighted cap theorem gives
+$\Pr(G\cap\{S\le B\})\ge s/2$ for $B\ge2P(n)$. Assume the
+public size guard preserves those paths and bounds their ideal union,
+and that the complete ideal work has conditional mean at most $A(n,B)$
+over the fresh point, uniformly on those paths. This mean includes the
+shared mask evaluations and every remaining operation. A work guard at
+$4A(n,B)$ loses at most one quarter of the points on any such path.
+With fingerprint error at most one quarter, a union bound retains at
+least half of its points; no independence between singular evaluation
+cost and fingerprint error is needed.
+
+If every actual guarded attempt costs at most $Q(n,B)$, including
+failed acquisition and final divisor verification, its completion
+probability is at least $s/4$. Independent complete retries therefore
+satisfy
+$$
+                     \mathbb E[C_N]\le\frac{4Q(n,B)}s.
+$$
+Polynomial $P,Q$ and inverse-polynomial $s$ suffice. This uses a first
+moment of the successful joint size, rather than a product of marginal
+means or a bound on every seed. The exact storage telescope and semantic
+coupling make persistent sharing available for such an argument; the
+arithmetic law for the acquired prefix families is still the theorem
+to establish.

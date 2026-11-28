@@ -132,3 +132,6 @@ import Wimmelbilder.KnownRowTransport
 import Wimmelbilder.QuadraticSpanPooling
 import Wimmelbilder.FixedWidthPrefix
 import Wimmelbilder.MaximalIdealBilinearCompletion
+import Wimmelbilder.ScaleSumTransfer
+import Wimmelbilder.PersistentTensorCells
+import Wimmelbilder.SharedProbePrefixCoupling

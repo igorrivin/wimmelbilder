@@ -381,6 +381,17 @@ should first complete its declared independent controls; an extension
 using the new schedule, peeling and point row needs its own explicit
 menu and cost comparison.
 
+The [principal-subgroup norms](principal-subgroup-mask-norms.md) now
+provide a concrete extra source family: sums over exponentially many
+translates compile to one modular interval predicate. All principal
+norms of $R$ original masks cost $O(Rk^2)$ bit work. One-leg transfer
+supplies polynomially many balance and double-norm zero rows, with its
+actual finite-kernel identity Lean-checked. These rows should be compared
+with the existing menu in a common basis. The next mathematical question
+is whether they shorten corrected prefix certificates or improve a
+useful-radius law. Repeating these norms alone gives zero, so the next
+extension must retain their interaction with the original masks.
+
 The following structural checkpoint is a decomposition/progress theorem:
 do the reached prefix expressions admit enough such aligned pieces while
 the complete retained representation has polynomial expected visited
@@ -397,6 +408,21 @@ successful paths and has polynomial work on every outcome. The finite
 weighted implication is now Lean-checked. Failed ideal seeds may have
 unbounded profiles; actual failed attempts still pay their guarded work.
 No conditioning oracle is part of this construction.
+
+The [persistent tensor ledger](persistent-prefix-tensor-cost.md) and
+[one-probe path coupling](shared-probe-prefix-coupling.md) make this
+sharing more concrete. Stable basis labels allow old coordinates to
+extend by zero; distinct coefficient positions telescope to the final
+joint row/basis size. Fixing non-probe randomness and following the ideal
+semantic path permits one uniform point to serve all its lazy feature
+acquisitions, with an error bound using that union's binary rank. The
+path induction and actual finite address telescope are Lean-checked.
+The next implementation must preserve those labels and abort on guard
+failure, rather than choose a different point-dependent continuation.
+The next arithmetic theorem must bound successful joint acquisition and
+readout, including dependent and failed proposals. Averaging individual
+prefix sizes separately can charge the same retained objects repeatedly;
+the proposed bound instead follows this shared visited ledger directly.
 
 The [uniform-scale count](uniform-scale-root-blocks.md) now separates
 another candidate policy. A scaled root block captures a fixed solution

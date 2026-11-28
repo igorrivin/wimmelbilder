@@ -225,3 +225,34 @@ polynomial acquisition, but no random update policy or uniform
 multiplicative-drift law for its terminal inverse obligations has yet
 been established. Its local overlap identity is one possible ingredient
 for such a law, not a proof of it.
+
+## 6. One retained tensor basis across the visited path
+
+The [persistent coefficient ledger](persistent-prefix-tensor-cost.md)
+now gives an exact sharing identity. For nested basis labels $B_t$ and
+row labels $E_t$, put $d_t=|B_t|$, $e_t=|E_t|$. Then
+$$
+ \sum_{t<h}|(E_{t+1}\times B_{t+1}^2)\setminus(E_t\times B_t^2)|
+                         =e_hd_h^2-e_0d_0^2.
+$$
+Its finite-set proof is Lean-checked in `PersistentTensorCells`.
+This charges distinct coefficient positions once; reductions and
+repeated writes remain occurrences in the work ledger. In particular,
+averaging requires the joint endpoint quantity, not
+$\mathbb E[e_h](\mathbb E[d_h])^2$.
+
+A [single-point coupling](shared-probe-prefix-coupling.md) can preserve
+this basis through adaptive prefixes. Fix every non-probe random choice
+and define the exact semantic path. Its visited feature union is fixed
+independently of the point, even if acquired lazily. Uniform evaluation
+is injective on its binary polynomial span except with probability less
+than $2^{d+k-D}$, for span rank $d$ and degree bound $2^k$. On that event
+the sampled path follows the exact path by induction. No unvisited
+prefix family enters the bound. Point-dependent resource guards may
+abort; they may not reroute a continuing trial under this argument.
+
+Thus the successful-size first moment can concern one actual shared
+state, all failed proposals and its visited updates. It still needs a
+proved arithmetic bound. The first moment plus caps is the precise
+sense in which large exceptional profiles may average out; neither
+every profile nor the uncapped higher cost moment must be polynomial.

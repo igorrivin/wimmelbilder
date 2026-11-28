@@ -728,7 +728,29 @@ dyadic ideals, exterior-generator nonvanishing, root-row identification
 and compact acquisition remain ordinary; see
 [the scope note](../notes/maximal-ideal-bilinear-formalization.md).
 
-The library now has 134 theorem-bearing modules
+[ScaleSumTransfer](Wimmelbilder/ScaleSumTransfer.lean) derives actual
+one-leg inverse-kernel transfer and sums it over any supplied finite scale
+set, including finite weighted combinations. A separately proved zero
+second-operand sum gives a zero contraction. The compact principal-subgroup
+norm compiler, its cancellation and cost bounds remain ordinary; see
+[the scope note](../notes/scale-sum-transfer-formalization.md).
+
+[PersistentTensorCells](Wimmelbilder/PersistentTensorCells.lean) proves
+the actual finite coefficient-cell split and allocation telescope for
+nested retained row and basis labels. Its cost corollary preserves a
+separate sum of all nonallocation work. Functional basis acquisition,
+Gaussian rewrites and expected profile bounds remain separate; see
+[the scope note](../notes/persistent-tensor-cells-formalization.md).
+
+[SharedProbePrefixCoupling](Wimmelbilder/SharedProbePrefixCoupling.lean)
+defines actual deterministic oracle runs and proves agreement from replies
+on the exact trajectory, a first preceding query discrepancy for any state
+disagreement, and exact completed states for an absorbing-abort run.
+Polynomial fingerprint bounds, semantic-policy compliance and charged
+expected work remain ordinary; see
+[the scope and coupling note](../notes/shared-probe-prefix-coupling.md).
+
+The library now has 137 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
