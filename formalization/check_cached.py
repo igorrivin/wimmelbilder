@@ -126,6 +126,7 @@ MODULES = (
     'TripleOriginOverlap',
     'TripleOriginCharge',
     'LiftOrbitReadout',
+    'UniformScaleHit',
 )
 
 

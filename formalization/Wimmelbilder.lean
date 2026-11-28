@@ -113,3 +113,4 @@ import Wimmelbilder.PartialMaskFusion
 import Wimmelbilder.TripleOriginOverlap
 import Wimmelbilder.TripleOriginCharge
 import Wimmelbilder.LiftOrbitReadout
+import Wimmelbilder.UniformScaleHit

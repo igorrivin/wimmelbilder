@@ -6660,3 +6660,53 @@ finite equation system. Its implementation and a uniform success or
 progress law on the reached arithmetic prefixes remain separate tasks.
 Additional relations, including scaled-mask root identities, can change
 the parameterization and require their own analysis.
+
+## 106. Exact capture probability for a uniform scaled root block
+
+Let $G$ be a finite commutative group, let $N\in G$, and let $A,B$
+be subsets. Put
+$$
+ S=\{(a,b)\in A\times B:ab=N\},\qquad C=|S|,
+ \qquad D_c=A\cap c^{-1}B.
+$$
+The rectangle $R_c=D_c\times cD_c$ lies in $A\times B$. For a fixed
+solution edge $(a,b)\in S$, membership in $R_c$ is equivalent to
+$$
+                    ca\in B,\qquad c^{-1}b\in A.
+$$
+The map $c\mapsto(c^{-1}b,ca)$ is a bijection between these eligible
+scales and $S$, with inverse $(x,y)\mapsto ya^{-1}$. Its transformed
+pair has product $ab=N$, and cancellation verifies both inverse laws.
+Thus every fixed solution edge has exactly $C$ eligible scales.
+
+Writing $X_c=|S\cap R_c|$, double counting gives
+$$
+ \sum_{c\in G}X_c=C^2,
+ \qquad
+ \mathbb E_{c\text{ uniform in }G}[X_c]=\frac{C^2}{|G|}.
+$$
+No independence between edges is needed. The explicit equivalences,
+cardinalities and corresponding rational ratios are Lean-checked in
+`UniformScaleHit`. The expectation is an enclosed-edge count, not a
+nonempty-block or odd-parity probability for arbitrary $C$.
+
+The block's parity is read by the scaled involution:
+$$
+ |S\cap R_c|\bmod2
+       =\#\{a\in D_c:a^2=c^{-1}N\}\bmod2.
+$$
+That specialization is also Lean-checked. It supplies the parity of
+the entire subrectangle without enumerating its individual edges.
+For odd units modulo $2^m$, the required roots number at most four
+when $m\ge3$ and are acquired by bit lifting. For interval masks,
+membership in $D_c$ can be tested at those roots using $a\in A$ and
+$ca\in B$. Representing or contracting the remaining expression
+after subtraction is a separate cost.
+
+If $C=1$, precisely one scale contains the unique edge, namely
+$c=ba^{-1}$. Uniform sampling therefore has hit probability $1/|G|$;
+independent repetitions take $|G|$ draws in expectation. For odd units
+modulo $2^m$, this is $2^{m-1}$. This exact calculation concerns the
+uniform-scale construction. Targeted scale acquisition, shared relations
+acting on other retained queries, and other evaluators have different
+success events and require their own expected-work analysis.

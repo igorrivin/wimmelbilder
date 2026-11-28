@@ -557,7 +557,17 @@ fiber; additional equations can restrict it. The target and registered
 umbrella passed with standard axioms only. Arithmetic grid acquisition
 and global elimination bounds are separate ordinary proofs.
 
-The library now has 115 theorem-bearing modules
+[UniformScaleHit](Wimmelbilder/UniformScaleHit.lean) checks an explicit
+bijection between eligible scales for one product pair and all solutions
+in a supplied rectangle. It proves $C$ eligible scales per edge and
+$C^2$ total edge/scale incidences, with their finite rational mass
+identities. It also connects eligibility to actual scaled-mask membership
+and the checked masked root parity. The expectation interpretation and
+independent-retry cost are ordinary consequences; no sampling algorithm
+or efficient mask subtraction is formalized. Its target and registered
+umbrella passed with standard axioms only.
+
+The library now has 116 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -577,7 +587,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 115 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 116 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

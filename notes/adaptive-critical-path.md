@@ -184,6 +184,15 @@ add. Negation closure and scaled-mask roots are a concrete extension,
 but the baseline completeness theorem must not be silently applied after
 changing its equation menu.
 
+The [uniform-scale count](uniform-scale-root-blocks.md) now separates
+another candidate policy. A scaled root block captures a fixed solution
+edge with probability $C/|G|$, where $C$ is the rectangle's solution
+count. For a one-edge prefix it has exactly one useful scale. The
+bijection and root-parity identity are Lean-checked. Consequently a new
+uniform-scale pool alone does not supply the desired rate on that family;
+a targeted scale source or a shared relation must be justified by a
+different success/progress calculation.
+
 The [source-geometry theorem](translated-source-phase-geometry.md) now
 distinguishes the sampling operations. A single origin has disjoint native
 phase supports; width-preserving clipping and subdivision cannot create
