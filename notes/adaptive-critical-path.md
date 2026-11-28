@@ -274,8 +274,8 @@ bands. The [exact generating-function recurrence](modular-mask-generating-functi
 evaluates one compact modular-affine interval mask in polynomial work,
 including singular field points. Its actual weighted-floor identity is
 Lean-checked. Explicit binary fields and fixed-family identity bounds are
-proved. The next implementation checkpoint is the exact evaluator with
-independent finite-sum checks and declared wide arithmetic controls.
+proved. The exact evaluator and its independent small finite-sum checks
+are now complete; its declared wide arithmetic controls are running.
 This changes acquisition cost; arithmetic prefix readability still needs
 its own theorem.
 
@@ -286,8 +286,8 @@ descriptors acquire the binary coordinates for every diagonal/polar root
 row. Their tensor products use $d^2$ coordinates, without an interval-cell
 partition. The two-index recovery algebra is Lean-checked; exact mask
 evaluation, random basis acquisition and total bit bounds are ordinary
-proofs. Implementing and checking the mask evaluator is the next concrete
-step toward this representation.
+proofs. The exact mask evaluator is implemented. The next concrete step
+is independent checking of the partial-feature tensor readout.
 
 The [orbit and progress criterion](shared-mask-progress-criterion.md)
 then gives a useful route distinction. Four scales $1,3,5,7$ already span
@@ -320,7 +320,8 @@ the semiprime-promise count $Q_{\rm initial}=1$; this known total does
 not supply the left-child answer. A fixed two-pivot scale box and a
 predeclared uniform-pivot control vary actual source relations. Shared
 fingerprint randomness is separate and cannot improve the ideal span by
-itself. Source implementation, independent small controls and a fresh
+itself. The core source is now implemented and statically reviewed;
+independent checker implementation, fixed small controls and a fresh
 executable declaration still precede any run of this plan.
 
 There is now a proved [expected evaluation improvement](compact-mask-expected-evaluation.md)
@@ -331,6 +332,27 @@ arithmetic cost is $O(k^2D^2+D^3)$ per descriptor. Sharing the point across
 the family needs no independence assumption for this cost sum. The exact
 div/mod bound is Lean-checked. This lowers acquisition cost without
 assuming that the acquired equations determine an arithmetic prefix.
+
+The [bounded-radius shared pool](bounded-radius-shared-root-pool.md) now
+removes the need to guess which original feature pair is useful. All
+two-pivot menus at radius $L$ have exactly the same joint span as one
+root construction on the full shifted feature family. Its catalogue has
+$O(R(L+1)^3)$ entries. Known rows also transport under reciprocal scales
+with unchanged values; the actual finite-sum identity is Lean-checked.
+This permits explicitly added product exclusions or promise rows while
+preserving their original terms and constants.
+
+The next radius theorem may be probabilistic: a polynomial conditional
+mean of $L_*+1$ on useful acquired families, with inverse-polynomial useful
+probability, suffices after truncation and restart. No high radius moment
+is required by that capped procedure. Acquisition, abandonment and all
+readout work must still fit its polynomial whole-attempt bound; the law
+must include acquisition failures. Here $L_*$ is the analytical least
+useful radius: the algorithm builds directly at the public cutoff and
+does not need to compute $L_*$. An optional singleton guarantees eventual
+readability for every acquired family, while leaving the mean-radius
+bound unresolved. The first two-pivot experiment remains
+a fixed smaller comparison, separate from this all-pairs extension.
 
 The following structural checkpoint is a decomposition/progress theorem:
 do the reached prefix expressions admit enough such aligned pieces while

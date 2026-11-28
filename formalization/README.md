@@ -693,7 +693,16 @@ The target and registered umbrella passed on the first check, with only
 The ordinary expectation theorem is recorded in
 [compact-mask-expected-evaluation.md](../notes/compact-mask-expected-evaluation.md).
 
-The library now has 130 theorem-bearing modules
+[KnownRowTransport](Wimmelbilder/KnownRowTransport.lean) proves an actual
+finite inverse-kernel sum is unchanged by reciprocal unit transport,
+using the bijection rather than assuming row invariance. It includes
+separable semiring weights, every term of finite row combinations and
+external additive corrections. Acquisition of a useful row or its compact
+descriptors and bit costs remain ordinary. Its target and registered
+umbrella passed on the first check; the five axiom reports contain only
+standard axioms. See [the scope note](../notes/known-row-transport-formalization.md).
+
+The library now has 131 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

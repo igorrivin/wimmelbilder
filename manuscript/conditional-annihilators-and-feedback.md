@@ -8088,3 +8088,133 @@ families it holds conditional on the prior history when a fresh point is
 drawn after the family is fixed. The remaining global theorem must still
 control the acquired families and useful target-span progress along the
 actual factor-prefix path.
+
+## 124. Pooling every pivot pair at a bounded radius
+
+Let $U=(\mathbb Z/2^k\mathbb Z)^\times$, let $f_1,\ldots,f_R$
+be supplied compact binary masks, and set
+$$
+ T_sf(x)=f(s^{-1}x),\qquad
+ S_L=\{3^i5^j7^h\bmod2^k:|i|,|j|,|h|\le L\},\qquad
+ C=\{1,3,5,7\}\bmod2^k.
+$$
+Duplicates are removed with charged work. For $A\subseteq\{1,\ldots,R\}$,
+write
+$$
+ W_{L,A}=\langle1,T_sf_i:s\in S_L,\ i\in A\rangle_{\mathbb F_2},
+ \qquad W_L=W_{L,\{1,\ldots,R\}}.
+$$
+Define the root-row span
+$$
+ \mathcal R_C(W)=\langle f\otimes T_cf:f\in W,\ c\in C\rangle.
+$$
+Then the exact pooling identity is
+$$
+                 \mathcal R_C(W_L)
+                   =\sum_{|A|\le2}\mathcal R_C(W_{L,A}).
+$$
+Indeed, expanding $f\otimes T_cf$ over a generator list gives diagonal
+rows $g\otimes T_cg$ and polar rows
+$g\otimes T_ch+h\otimes T_cg$. Each uses at most two original feature
+indices, even when several shifts of one feature occur. Constants use
+none. Conversely, every smaller generator space lies in $W_L$.
+The empty subset covers the constant-only case.
+
+The identity preserves the known values: a diagonal row has inverse-kernel
+value $\sum_{x^2=c^{-1}N}g(x)$ in $\mathbb F_2$, and a polar row has
+value zero. One shared span therefore contains every individual
+two-pivot readout, and can combine equations from different pairs.
+There is no inverse probability of selecting a useful pair in this
+construction.
+
+Since $CS_L\subseteq S_{L+1}$, one catalogue suffices, with
+$$
+ K\le1+R(2L+3)^3,\qquad
+ g\le1+R(2L+1)^3,\qquad
+ J\le |C|g(g+1)/2.
+$$
+Section 123 supplies expected shared mask-evaluation work
+$O(K(k^2D^2+D^3))$ at a field dimension meeting both its mean-cost
+condition and the fixed-family fingerprint condition. The following
+binary feature and tensor elimination, including source provenance,
+is polynomial in these supplied sizes. For example, with $B$ source
+equations, $q$ outputs, feature dimension $d\le K$ and $T$ scalar
+term/output incidences, the conservative bound is
+$$
+ O\bigl((B+q)(d^2+1)(d^2+B+q)+T(d^2+1)\bigr),
+$$
+besides feature acquisition and index costs. Root acquisition, all
+descriptor transformations, serialization and validation remain charged.
+This is polynomial in the numerical radius $L$; it does not assert a
+bound polynomial in $\log L$.
+
+Known equations admit another shared operation. For every unit $a$, put
+$\rho_a=T_a\otimes T_{a^{-1}}$. The substitution
+$(x,y)\mapsto(a^{-1}x,ay)$ preserves $xy=N$, so
+$$
+                         K_N(\rho_a Q)=K_N(Q).
+$$
+The actual finite-sum change of variables, weighted row combinations and
+external corrections are Lean-checked in `KnownRowTransport`.
+Every term and right-hand-side correction of a supplied equation is
+retained. Translating an original equation by $a\in S_L$ uses the same
+catalogue, because $S_L$ is inverse closed. If the original equation
+already uses radius $L_0$, the resulting radius bound is $L+L_0$.
+Literal product exclusions and semiprime-promise totals are possible
+additional sources; their arithmetic premises must be established before
+transport. They are separate from the root-only pooling identity.
+
+A conditional first moment of useful radius is sufficient with a cutoff.
+For a fixed input, let a publicly acquired family and radius have useful
+event $G$, defined from its exact functional equations before the field
+point is sampled. Suppose a supplied computable bound satisfies
+$$
+ \Pr(G)=\rho>0,\qquad \mathbb E[L+1\mid G]\le A,\qquad A\ge1.
+$$
+If acquisition is capped, these quantities refer to its capped law,
+with acquisition failures outside $G$. At $B=\lceil2A\rceil$,
+$$
+ \Pr\bigl(G\cap\{L+1\le B\}\bigr)\ge\rho/2.
+$$
+A fresh fingerprint with conditional failure probability at most $\zeta$
+for every accepted family retains correct readout probability at least
+$\rho(1-\zeta)/2$. No independence of radius and usefulness is required.
+Assume the whole capped attempt has work at most $Q(n,B)$ and preserves
+these useful short paths, including acquisition and stopping costs.
+For a complete factor trial, with all required readouts included in $G$,
+total fingerprint error allocated across them and final divisor
+verification, fresh restarts then cost in expectation at most
+$$
+                         \frac{2Q(n,B)}{\rho(1-\zeta)}.
+$$
+For an isolated prefix, correctness of a sampled answer is not itself a
+recognizable stopping event. The full trial and its final verification
+are part of this expected-factorization conclusion.
+
+Thus a polynomial conditional mean radius, an inverse-polynomial useful
+probability and polynomial whole capped acquisition would suffice.
+An uncapped algorithm can require a higher radius moment because its cost
+is a higher-degree polynomial. Truncation removes that stronger moment
+requirement. The arithmetic task is now to construct such a radius law,
+or to prove paid target-quotient progress along the actual prefix path.
+
+The radius need not be supplied by the sampler. For an acquired family
+$F$, define $L_*(F)$ analytically as the least radius whose exact nested
+equation span reads the target block, with value infinity on acquisition
+failure or if no radius suffices. If $G=\{L_*<\infty\}$ and
+$\mathbb E[L_*+1\mid G]\le A$, construct the radius
+$\lceil2A\rceil-1$ pool directly. Nesting and the same Markov argument
+give useful probability at least $\rho/2$. Neither $L_*$ nor $G$ is
+an oracle supplied to the algorithm. Changing the sampled family can
+change $L_*$; changing only its fingerprint cannot change this exact
+functional quantity.
+
+One optional augmentation proves eventual readability: include the
+singleton mask $\delta_1$. Its translates are $T_s\delta_1=\delta_s$.
+Once $S_L$ contains the unit group, they span the full function space,
+and the cyclic root theorem applies. Thus every valid completed family
+has finite $L_*$; if bounded acquisition always completes validly,
+$\rho=1$. Acquisition failures still remain outside $G$ otherwise.
+This supplies no small mean-radius bound: full orbit acquisition can
+be exponential. The target remains a small useful radius for the
+requested prefixes, without requiring full orbit closure.

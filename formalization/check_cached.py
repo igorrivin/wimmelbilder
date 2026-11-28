@@ -141,6 +141,7 @@ MODULES = (
     'CyclicRootReadout',
     'OrbitBasisRootReadout',
     'MaskDenominatorContinuant',
+    'KnownRowTransport',
 )
 
 
