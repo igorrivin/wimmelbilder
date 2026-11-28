@@ -1,0 +1,99 @@
+{
+  "all_passed": true,
+  "analytic_value_calls": 0,
+  "audit": {
+    "input_decode_bytes": 1471369,
+    "input_float_conversion": 4,
+    "input_hash_bytes": 1209744,
+    "input_integer_conversion": 107293,
+    "input_json_scan_bytes": 1479341,
+    "live_bits": 154177216,
+    "peak_bits": 154177216,
+    "reference_operations": 4267751,
+    "reserved_bits_total": 154177216,
+    "selected_bit_work": 21411500040
+  },
+  "checks": [
+    {
+      "bytes": 2574,
+      "kind": "finite_float_and_8192_bit_integer_roundtrip",
+      "sha256": "09b0075a178934c51a58806fe38de3ad67d7dbcb1eb496c62afd7bb9bdc80677"
+    },
+    {
+      "bytes": 136,
+      "kind": "failure_replacement_roundtrip",
+      "sha256": "4952bde407e2536d7775cf4fa73734c0b18aa2b7eb499f013bac20442878eec3"
+    },
+    {
+      "case": "NaN",
+      "kind": "input_rejection"
+    },
+    {
+      "case": "positive_infinity",
+      "kind": "input_rejection"
+    },
+    {
+      "case": "negative_infinity",
+      "kind": "input_rejection"
+    },
+    {
+      "case": "overflow_float",
+      "kind": "input_rejection"
+    },
+    {
+      "case": "decimal_token_too_long",
+      "kind": "input_rejection",
+      "reason": "max_input_integer_digits"
+    },
+    {
+      "case": "integer_bits_too_large",
+      "kind": "input_rejection",
+      "reason": "max_input_integer_bits"
+    }
+  ],
+  "field_arithmetic_calls": 0,
+  "field_construction_calls": 0,
+  "inherited": {
+    "artifact": {
+      "bytes": 56087,
+      "decoded_bytes": 317712,
+      "decoded_sha256": "aadb99536f85c16edcd9f01fa0a6029204401cbe0cad78d1f7cd6924b2feb67e",
+      "path": "code/results/compact-mask-evaluator-large-artifacts/failure-0000.json.gz",
+      "sha256": "1e9dd93f8a1c483a55696e2c450652c957d8f5e567e0912771b6161544873264"
+    },
+    "declaration": {
+      "bytes": 1124579,
+      "path": "code/results/compact-mask-evaluator-declaration.json",
+      "sha256": "b64bd3bcebd7f9cd9daf8cb23cc6dd373c28d236f955958a0474b9fca93d3e18"
+    },
+    "failure": {
+      "bytes": 29078,
+      "path": "code/results/compact-mask-evaluator-large-artifacts/failure-0000.json",
+      "sha256": "5f4eeb8ac775e6729b51d6e3e62c6deb1a740bebc7f8c8bc05feb1bb4df17b2e"
+    }
+  },
+  "loaded_inputs": 3,
+  "packaging": {
+    "json_float_conversion_bit_work": 16384,
+    "json_integer_conversion_bit_work": 134217950,
+    "json_measured_bytes": 2708,
+    "json_objects": 34,
+    "json_serialization_bit_work": 43328,
+    "json_string_byte_bound": 1718,
+    "json_traversal_bit_work": 17728,
+    "max_json_container_scratch_bits": 1792,
+    "max_json_depth": 3,
+    "metadata_completed_bytes": 2710,
+    "metadata_emission_attempt_bytes": 2710,
+    "metadata_emitted_bytes": 2710
+  },
+  "producer_calls": 0,
+  "schema": "compact-mask-output-audit-metadata-smoke-v1",
+  "scope": "Preparation only: immutable input decoding and temporary metadata round trips; no mathematical output audit. Temporary files removed. This record serialization and import/source binding preparation are outside its ledgers.",
+  "seconds_before_record_serialization": 0.12835520808584988,
+  "source": {
+    "bytes": 14872,
+    "path": "code/check_compact_mask_outputs.py",
+    "sha256": "d7b878c99ab08ac37c22110e885367645f92c41ed74ba43a07258cc791ca0ea6"
+  }
+}
