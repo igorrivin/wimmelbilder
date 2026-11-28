@@ -1,0 +1,30 @@
+{
+  "counts": {
+    "complete_contract_plans": 448,
+    "complete_contracts": 592,
+    "contract_resource_controls": 4,
+    "finite_sampler_laws": 8,
+    "finite_sampler_streams": 293,
+    "forced_sampler_caps": 1,
+    "gap_regressions": 1,
+    "literal_boundary_values": 2048,
+    "local_crossing_laws": 1056,
+    "plan_step_cap_prefixes": 926,
+    "random_plans": 208
+  },
+  "earlier_disclosed_smokes": {
+    "identity_contracts": 1,
+    "six_leaf_plans": 1
+  },
+  "schema": "random-balanced-development-v1",
+  "scope": "Producer development controls on synthetic sources and exact finite plans; not independent audit or public factor calls.",
+  "sources": {
+    "balanced_carry_tree.py": "a715a67e495996fb7cea51f6fbc339cd08a5c6ec4cc7d1292455a825bed7422e",
+    "carry_state_parity_compiler.py": "2e1db829a2ed86c3ef2740fa74e85babacd7141c7dc6004943a08bd65dff2013",
+    "check_random_balanced_development.py": "a6299d3a9d1579ff873029a83f53969b806fd3f7f61075b770952dad0d79f0bb",
+    "common_hull_xor.py": "45818e679b6d72c1701b671320c64a6868f7dacd5ad83344a2259bc1cf5d56e4",
+    "quadratic_phase_compiler.py": "01ed9169657257fd295778e8310527b63ee2e5a25fc29e4bba8773fd9b074d12",
+    "random_balanced_carry_tree.py": "d28e51b26ff3b9f972e9263c47c08daa8365424732a063ac2d30cdcb652a1c66"
+  },
+  "status": "pass"
+}

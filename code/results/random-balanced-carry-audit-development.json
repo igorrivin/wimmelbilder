@@ -1,0 +1,183 @@
+{
+  "accounting_note": "Direct helper counts exclude nested helper calls inside planners and contractions. The sampler totals include one uncapped charge-reference call per executed sampler suite. Ordinary contraction calls include resource exits and exclude malformed calls. Public driver calls contain the six branch contractions already included, not additional implicit calls.",
+  "arithmetic_audit_failures": 0,
+  "audit_note": {
+    "bytes": 11763,
+    "path": "notes/random-balanced-carry-audit.md",
+    "sha256": "605c61d97f588594b1f92021972c020186353a29c53ffd2dd67be6aeccfd6d24"
+  },
+  "cached_local_suite_reruns": 0,
+  "direct_primitive_totals": {
+    "build_plan_calls": 4362,
+    "local_statistics_calls": 11260,
+    "sample_cut_calls": 1580
+  },
+  "discarded_public_replays": 0,
+  "executions": [
+    {
+      "direct_controls": {
+        "build_plan_calls": 17,
+        "local_statistics_calls": 0,
+        "sample_cut_calls": 790
+      },
+      "evidence": "Preserved precheck JSON from inline invocation of the then-in-progress audit module. Producer source already at the final frozen hash. The final checker adds further controls without attributing its later source hash to this earlier invocation.",
+      "ideal_laws": {
+        "cut_ranges": 255,
+        "exact_finite_laws": 256,
+        "global_sampler_cap_bounds": 257,
+        "global_span_gap_regressions": 1
+      },
+      "integrated_checks": {
+        "actual_interface_incidence_bounds": 8,
+        "chart_assignments": 80,
+        "complete_random_plans": 32,
+        "completed_nodes_checked": 32,
+        "contract_calls": 16,
+        "cut_records_checked": 76,
+        "exact_local_expectations": 76,
+        "exact_profile_ratios": 8,
+        "hull_certificates": 4,
+        "hull_nested_half": 4,
+        "interface_bounds_checked": 8,
+        "node_literal_assignments": 256,
+        "node_literal_boundary_values": 176,
+        "nonzero_join_profile_bounds": 8,
+        "outside_image_assignments": 0,
+        "ownership_plans": 16,
+        "pin_checks": 176,
+        "planner_calls": 16,
+        "private_owners": 16,
+        "private_projections_checked": 16,
+        "profile_ratios_above_one": 0,
+        "random_bits_checked": 67,
+        "random_proposals_checked": 40,
+        "random_rejections_checked": 15,
+        "raw_pairs_reduced_independently": 16,
+        "realized_crossing_counts": 76,
+        "transported_certificates": 16,
+        "witness_image_assignments": 64
+      },
+      "name": "predeclaration_clearance",
+      "ordinary_call_ledger": {
+        "malformed_contract_calls": 0,
+        "moment_readouts": 0,
+        "ordinary_contract_calls": 16,
+        "public_factor_driver_calls": 0,
+        "source_builds": 0
+      },
+      "sampler_controls": {
+        "finite_sampler_sequences": 769,
+        "forced_planner_sampler_caps": 1,
+        "sampler_step_cap_prefixes": 20
+      },
+      "status": "passed"
+    },
+    {
+      "direct_controls": {
+        "build_plan_calls": 4345,
+        "local_statistics_calls": 11260,
+        "sample_cut_calls": 790
+      },
+      "evidence": "SHA-bound local result; cached unchanged during final public replay.",
+      "name": "final_local_suite",
+      "ordinary_call_ledger": {
+        "malformed_contract_calls": 10,
+        "moment_readouts": 0,
+        "ordinary_contract_calls": 1593,
+        "public_factor_driver_calls": 0,
+        "source_builds": 6
+      },
+      "other_cap_contracts": 5,
+      "reference_contracts": 1,
+      "small_system_contracts": 800,
+      "status": "passed",
+      "step_cap_contracts": 787
+    },
+    {
+      "direct_controls": {
+        "build_plan_calls": 0,
+        "local_statistics_calls": 0,
+        "sample_cut_calls": 0
+      },
+      "evidence": "The inherited binding helper requires an absolute path. ValueError occurred when binding code/results/random-balanced-carry-local-audit.json, before any public replay or new local control. No source changed; invocation corrected to an absolute path.",
+      "name": "relative_cached_path_invocation",
+      "ordinary_call_ledger": {
+        "malformed_contract_calls": 0,
+        "moment_readouts": 0,
+        "ordinary_contract_calls": 0,
+        "public_factor_driver_calls": 0,
+        "source_builds": 0
+      },
+      "status": "argument_binding_rejected_before_replay"
+    },
+    {
+      "branch_independent_contract_replays": 6,
+      "branch_independent_moment_replays": 6,
+      "branch_public_contracts": 6,
+      "branch_public_moments": 6,
+      "direct_controls": {
+        "build_plan_calls": 0,
+        "local_statistics_calls": 0,
+        "sample_cut_calls": 0
+      },
+      "evidence": "Final self-contained result with local-record SHA binding.",
+      "name": "final_public_replay",
+      "ordinary_call_ledger": {
+        "malformed_contract_calls": 0,
+        "moment_readouts": 29,
+        "ordinary_contract_calls": 172,
+        "public_factor_driver_calls": 4,
+        "source_builds": 172
+      },
+      "public_driver_inputs": [
+        51,
+        15,
+        49,
+        8589934593
+      ],
+      "public_record_contract_replays": 160,
+      "public_record_moment_replays": 17,
+      "status": "passed"
+    }
+  ],
+  "final_auditor": {
+    "bytes": 58958,
+    "path": "code/check_random_balanced_carry_tree.py",
+    "sha256": "9435dab12a781bb0ed63156263cf12432432573587614001ee876fdbeba18dbc"
+  },
+  "final_result": {
+    "bytes": 3961885,
+    "path": "code/results/random-balanced-carry-audit.json",
+    "sha256": "de7ec1795c7e303122c78989949737d56686d57fd61287a179f5f0e85ff08286"
+  },
+  "local_result": {
+    "bytes": 3507451,
+    "path": "code/results/random-balanced-carry-local-audit.json",
+    "sha256": "8f7ef66156b71228044d4c3b2f8cac1144226c4b6132710020c8a0789cc9368e"
+  },
+  "operational_invocations_rejected_before_arithmetic": 1,
+  "precheck_result": {
+    "bytes": 6554,
+    "path": "code/results/random-balanced-carry-precheck.json",
+    "sha256": "b756cd90063eac45a1a389d0efa2b260cb1c42b2956ec8a212139e3ffdaea43c"
+  },
+  "producer": {
+    "bytes": 26037,
+    "path": "code/random_balanced_carry_tree.py",
+    "sha256": "d28e51b26ff3b9f972e9263c47c08daa8365424732a063ac2d30cdcb652a1c66"
+  },
+  "schema": "random-balanced-carry-audit-development-v1",
+  "scope": "Additional independent auditor work only. Producer controls and the declared 160-trial experiment are separate.",
+  "scope_limits": [
+    "Four fixed seeds are reproducibility controls, not ideal-IID samples.",
+    "Previous midpoint/public experiments were read and bound, not rerun.",
+    "No large-domain source, incidence, comparator, or factor experiment was rerun by this auditor."
+  ],
+  "totals": {
+    "malformed_contract_calls": 10,
+    "moment_readouts": 29,
+    "ordinary_contract_calls": 1781,
+    "public_factor_driver_calls": 4,
+    "source_builds": 178
+  }
+}

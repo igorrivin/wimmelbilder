@@ -1,0 +1,296 @@
+{
+  "all_passed": true,
+  "checks": {
+    "actual_interface_incidence_bounds": 8,
+    "chart_assignments": 80,
+    "complete_random_plans": 32,
+    "completed_nodes_checked": 32,
+    "contract_calls": 16,
+    "cut_records_checked": 76,
+    "exact_local_expectations": 76,
+    "exact_profile_ratios": 8,
+    "hull_certificates": 4,
+    "hull_nested_half": 4,
+    "interface_bounds_checked": 8,
+    "node_literal_assignments": 256,
+    "node_literal_boundary_values": 176,
+    "nonzero_join_profile_bounds": 8,
+    "outside_image_assignments": 0,
+    "ownership_plans": 16,
+    "pin_checks": 176,
+    "planner_calls": 16,
+    "private_owners": 16,
+    "private_projections_checked": 16,
+    "profile_ratios_above_one": 0,
+    "random_bits_checked": 67,
+    "random_proposals_checked": 40,
+    "random_rejections_checked": 15,
+    "raw_pairs_reduced_independently": 16,
+    "realized_crossing_counts": 76,
+    "transported_certificates": 16,
+    "witness_image_assignments": 64
+  },
+  "ideal_law_controls": {
+    "cut_ranges": 255,
+    "exact_finite_laws": 256,
+    "global_sampler_cap_bounds": 257,
+    "global_span_gap_regressions": 1
+  },
+  "sampler_controls": {
+    "finite_laws": [
+      {
+        "J": 1,
+        "K": 1,
+        "bits": 0,
+        "caps": 0,
+        "per_outcome": 1,
+        "sequences": 1
+      },
+      {
+        "J": 2,
+        "K": 1,
+        "bits": 0,
+        "caps": 0,
+        "per_outcome": 1,
+        "sequences": 1
+      },
+      {
+        "J": 3,
+        "K": 1,
+        "bits": 0,
+        "caps": 0,
+        "per_outcome": 1,
+        "sequences": 1
+      },
+      {
+        "J": 1,
+        "K": 2,
+        "bits": 1,
+        "caps": 0,
+        "per_outcome": 1,
+        "sequences": 2
+      },
+      {
+        "J": 2,
+        "K": 2,
+        "bits": 1,
+        "caps": 0,
+        "per_outcome": 2,
+        "sequences": 4
+      },
+      {
+        "J": 3,
+        "K": 2,
+        "bits": 1,
+        "caps": 0,
+        "per_outcome": 4,
+        "sequences": 8
+      },
+      {
+        "J": 1,
+        "K": 3,
+        "bits": 2,
+        "caps": 1,
+        "per_outcome": 1,
+        "sequences": 4
+      },
+      {
+        "J": 2,
+        "K": 3,
+        "bits": 2,
+        "caps": 1,
+        "per_outcome": 5,
+        "sequences": 16
+      },
+      {
+        "J": 3,
+        "K": 3,
+        "bits": 2,
+        "caps": 1,
+        "per_outcome": 21,
+        "sequences": 64
+      },
+      {
+        "J": 1,
+        "K": 4,
+        "bits": 2,
+        "caps": 0,
+        "per_outcome": 1,
+        "sequences": 4
+      },
+      {
+        "J": 2,
+        "K": 4,
+        "bits": 2,
+        "caps": 0,
+        "per_outcome": 4,
+        "sequences": 16
+      },
+      {
+        "J": 3,
+        "K": 4,
+        "bits": 2,
+        "caps": 0,
+        "per_outcome": 16,
+        "sequences": 64
+      },
+      {
+        "J": 1,
+        "K": 5,
+        "bits": 3,
+        "caps": 3,
+        "per_outcome": 1,
+        "sequences": 8
+      },
+      {
+        "J": 2,
+        "K": 5,
+        "bits": 3,
+        "caps": 9,
+        "per_outcome": 11,
+        "sequences": 64
+      },
+      {
+        "J": 3,
+        "K": 5,
+        "bits": 3,
+        "caps": 27,
+        "per_outcome": 97,
+        "sequences": 512
+      }
+    ],
+    "forced_cap_ledger": {
+      "accepted_random_cuts": 0,
+      "actual_proposals": 5,
+      "actual_random_bits": 10,
+      "bit_rule": "(K-1).bit_length(); rejection of values >= K",
+      "cuts": [
+        {
+          "accepted_cut": null,
+          "bits": 2,
+          "choices": 3,
+          "crossing_denominator": 3,
+          "crossing_numerator": 3,
+          "hi": 6,
+          "id": 0,
+          "lo": 0,
+          "local_occurrences": [
+            {
+              "count": 6,
+              "crossing_cut_count": 3,
+              "first": 0,
+              "last": 5,
+              "protected": true,
+              "variable": 0
+            }
+          ],
+          "local_statistics_complete": true,
+          "lower": 2,
+          "node_id": 0,
+          "pending_attempt": null,
+          "private_crossing_numerator": 0,
+          "proposal_limit": 5,
+          "proposals": [
+            {
+              "accepted": false,
+              "attempt": 1,
+              "bits": 2,
+              "value": 3
+            },
+            {
+              "accepted": false,
+              "attempt": 2,
+              "bits": 2,
+              "value": 3
+            },
+            {
+              "accepted": false,
+              "attempt": 3,
+              "bits": 2,
+              "value": 3
+            },
+            {
+              "accepted": false,
+              "attempt": 4,
+              "bits": 2,
+              "value": 3
+            },
+            {
+              "accepted": false,
+              "attempt": 5,
+              "bits": 2,
+              "value": 3
+            }
+          ],
+          "protected_crossing_numerator": 3,
+          "relative_lower": 2,
+          "relative_upper": 4,
+          "status": "proposal_limit",
+          "upper": 4
+        }
+      ],
+      "draw_method": "getrandbits",
+      "forced_cuts": 0,
+      "leaf_count": 6,
+      "prng": "injected_helper_test_source",
+      "proposal_limit": 5,
+      "reason": "random_cut_proposals",
+      "rejections": 5,
+      "seed": 0,
+      "status": "resource_limit"
+    },
+    "forced_cap_plan": {
+      "active_node": 0,
+      "complete": false,
+      "empty_identity_root": false,
+      "leaf_count": 6,
+      "live_scope": 1,
+      "nodes": [
+        {
+          "children": [],
+          "complete": false,
+          "cut_id": 0,
+          "hi": 6,
+          "id": 0,
+          "lo": 0,
+          "private": [],
+          "stage": "sampling",
+          "union_scope": 0
+        }
+      ],
+      "occurrences": [
+        {
+          "first": 0,
+          "last": 5,
+          "owner": null,
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "protected": true,
+          "variable": 0
+        }
+      ],
+      "protected_scope": 1,
+      "reason": "random_cut_proposals",
+      "root": 0,
+      "stage": "sampling",
+      "status": "resource_limit"
+    },
+    "summary": {
+      "finite_sampler_sequences": 769,
+      "forced_planner_sampler_caps": 1,
+      "sampler_step_cap_prefixes": 20
+    }
+  },
+  "schema": "random-balanced-carry-precheck-v1",
+  "source_binding": {
+    "bytes": 26037,
+    "path": "code/random_balanced_carry_tree.py",
+    "sha256": "d28e51b26ff3b9f972e9263c47c08daa8365424732a063ac2d30cdcb652a1c66"
+  }
+}

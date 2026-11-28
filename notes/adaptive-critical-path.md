@@ -8,6 +8,50 @@ This roadmap concerns distinct odd semiprimes, on each fixed public
 input $N$ of bit length $n$. Length classes and presentations must be
 constructed or sampled publicly, with their costs included.
 
+## Current tensor branch
+
+The next branch has two complementary proof obligations. The public
+middle-third schedule supplies an exact conditional cut law. Its fixed
+seed controls retain random-bit proposals, local incidence acquisition,
+all contractions and every resource stop. A polynomial expected-size
+bound must concern the actual representation before each fresh cut and
+recursive contraction; the cut-count identity alone does not supply it.
+
+A second branch now has an exact closure rather than only small isolated
+messages. [Comparator-chain amalgamation](comparator-chain-amalgamation.md)
+uses the label law $H_aH_b=H_{(a+b+1)\bmod 2^k}$ and a two-state borrow
+tensor. Repeated joins in this typed family take $O(k)$ bit work each,
+including construction. Large affine profile therefore need not trigger
+a representation cap.
+
+The [carry embedding analysis](comparator-carry-embedding.md) identifies
+the actual row family: guarded modular permutations with the same
+retained multiplicand. Their exact natural-count series label is
+$(r,v),(s,w)\mapsto(r+s,v+2^r w)$. Range guards follow from the full
+initial state, and every outside incidence remains retained. The full
+endpoint still asks for the sum over unknown multiplicands.
+
+The immediate arithmetic target is consequently a tractable family of
+these modular transitions together with range/prefix masks, or a public
+certificate for comparator-type cofactors that consumes all incident
+constraints. If those blocks leave only logarithmically many
+simultaneously coupled two-state chains, explicit tensor contraction is
+polynomial. If that number is random, its **exponential cost**, rather
+than its mean alone, must be bounded or combined with capped-trial
+success. If public acquisition fails to expose such blocks, enlarge the
+closed family or change the schedule and charge that acquisition.
+A sharper capped alternative is a bound on the **expected maximum**
+number $R_{\max}$ of simultaneous binary state indices over the complete
+execution. If $\mathbb E[R_{\max}]\le c\log_2 n$, cap at
+$\lceil2c\log_2 n\rceil$: Markov gives at least one-half completion
+probability, and explicit state-table work is polynomial under that cap.
+This requires polynomially many nodes, width detection before expansion,
+and the full exact readout; it does not require a bound on the uncapped
+expectation of $2^{R_{\max}}$. Individual node means do not imply the
+maximum bound.
+
+These are changes to the route, not a forecast of the missing theorem.
+
 ## What is already available
 
 - Public multiplication circuits and carry descriptions preserve their

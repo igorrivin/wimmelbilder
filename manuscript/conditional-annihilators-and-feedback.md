@@ -66,7 +66,10 @@ private-contraction laws, and deterministic or conditional-mean profile
 recurrences sufficient for polynomial expected factor work.
 Sections 77–79 implement legal balanced ownership, give compact carry-prefix
 tensors beyond the profile bound, and state the weaker conditional mean-size
-route with charged truncation and restart work.
+route with charged truncation and restart work. Sections 80–82 prove
+closed comparator-chain and series-parallel families, bound internal-pin
+tensor stacks, and identify the distinct guarded modular-permutation
+family of actual carry blocks.
 
 ## 2. Geometric differences and support saturation
 
@@ -4756,7 +4759,7 @@ balanced tree consumes the original factors, retaining every variable
 still mentioned outside the consumed block. Suppose its source profiles
 are bounded, and its actual charged reductions satisfy
 $$
-                     \Phi_{\mathrm{out}}le
+                     \Phi_{\mathrm{out}}\le
                               C(\Phi_A+\Phi_B)
 $$
 at every internal node, with an input-independent constant $C\ge1$.
@@ -4976,7 +4979,11 @@ It requires uniform recursive bounds at every reached subproblem state
 and the same charged-work assumptions. Child leaf counts add to the
 parent count, so a bounded-height induction can then control expectations.
 An exact random-cut crossing law gives expected incidence sharing; it
-does not by itself establish this representation-size inequality.
+does not by itself establish this representation-size inequality. The
+integer cut bounds, exact crossing cardinalities and finite weighted
+double-count identity are checked in
+[RandomBalancedCut](../formalization/Wimmelbilder/RandomBalancedCut.lean);
+the adaptive probability and acquisition arguments remain ordinary.
 
 A concrete public cut law preserves the fixed source order. For an
 interval of length $q\ge2$, choose uniformly among integer cut positions
@@ -4994,3 +5001,204 @@ these probabilities gives expected incidence sharing without independence.
 Actual child-message scopes can shrink after cancellation. The formula
 therefore provides a geometric input to a future size analysis, not the
 conditional mean-size theorem itself.
+
+
+
+There is also a useful sufficient mean-width criterion for a richer
+representation. Suppose a complete public construction has polynomially
+many nodes. Let $R_{\max}$ be the maximum number of simultaneous binary
+state indices in its ideal execution. Assume a node's proposed state
+count is detected before expanding its table, and capped acquisition
+cost is polynomial in $n$ and $2^B$ when every allowed state count is at
+most $B$. If, for each fixed input,
+$$
+                  \mathbb E[R_{\max}]\le c\log_2 n,
+$$
+then a cap at $B=\lceil2c\log_2 n\rceil$ is exceeded with probability
+at most one half by Markov's inequality. The capped attempt therefore
+has polynomial work and at least one-half exact-completion probability.
+When completion includes the full factor network and its verified
+readout, fresh restarts have polynomial expected work. This argument
+requires a bound on the maximum over the execution; separate means at
+individual nodes do not supply it automatically. Nor does it assert
+that the uncapped expectation of $2^{R_{\max}}$ is polynomial. Detecting
+the width before expensive expansion is part of the acquisition premise.
+
+## 80. Comparator-chain closure by a two-state tensor
+
+Word-length cost bounds in Sections 80–81 assume $k\ge1$. The width-zero
+case has a single word and constant descriptor work per supplied node;
+replacing $k$ by $k+1$ includes it uniformly.
+
+The prefix family of Section 78 has an exact closure under repeated
+word contraction. Work over F2, put $Q=2^k$, and define matrices on
+$0,\ldots,Q-1$ by
+$$
+ H_a(u,w)=[u\le w][(w-u)\mathbin{\&}a=0],\qquad 0\le a<Q.
+$$
+The bitwise mask is evaluated only when $w\ge u$. Then
+$$
+                  H_aH_b=H_{(a+b+1)\bmod Q},\qquad H_{Q-1}=I.
+$$
+Here matrix multiplication sums the shared internal word. Its full
+exponential domain need not be enumerated.
+
+For a proof, let $S$ be the forward shift, so $S^Q=0$, and let
+$G=I+S+\cdots+S^{Q-1}$. Thus $G(u,w)=[u\le w]$ and
+$G=(I+S)^{-1}$. Repeated squaring in characteristic two gives
+$(I+S)^Q=I$, hence $G^Q=I$. The bits of $Q-1-a$ complement those of $a$,
+so
+$$
+ G^{a+1}=(I+S)^{Q-1-a}=\prod_{i:a_i=0}(I+S^{2^i}).
+$$
+The exponents contributed by distinct subsets are distinct. The
+coefficient of $S^d$ is therefore one exactly when $d\mathbin{\&}a=0$.
+This proves $G^{a+1}=H_a$, and exponent addition proves closure.
+Equivalently, $\ell$ consecutive comparator constraints have boundary
+$H_{(\ell-1)\bmod Q}$; their integer count at $u\le w$ is
+$\binom{w-u+\ell-1}{\ell-1}$ before reduction modulo two.
+
+The descriptor has a direct two-state tensor realization. Scan bits
+from least significant to most significant with borrow states
+$b_0=b_k=0$. The local relation is
+$$
+             w_i+2b_{i+1}=u_i+b_i+d_i,\qquad a_i d_i=0,
+$$
+where all local variables are bits. For fixed $u_i,w_i,b_i$, the pair
+$(d_i,b_{i+1})$ is unique. Summing internal borrow states gives exactly
+$H_a$: the final borrow enforces $u\le w$, and the mask forbids selected
+nonzero difference bits. There are $k$ constant-size local tensors.
+Adding two labels modulo $2^k$ and acquiring the output descriptor takes
+$O(k)$ bit work. A supplied chain of $\ell$ such blocks therefore has
+$O(k\ell)$ acquisition and joining work, with its two endpoint words
+retained. A supplied binary chain length may instead be reduced modulo
+$2^k$; this does not waive acquisition of separately supplied constraints.
+
+This is an exact family closure, with deterministic cost. In applying
+it to a carry presentation, every summed internal word must have no
+unconsumed incidence outside its block. Recognizing a suitable block
+and controlling residual couplings remain separate from the proved
+join operation. The matrix closure proof is ordinary mathematics;
+it is not asserted to follow from the earlier Lean prefix expansion.
+
+
+## 81. Parallel closure and a bounded number of internal pins
+
+The same comparator-mask family is closed under parallel composition:
+$$
+             H_a(u,w)H_b(u,w)=H_{a\,\mathrm{OR}\,b}(u,w).
+$$
+A nonnegative difference avoids both masks precisely when it avoids
+their bitwise union. The order indicator is idempotent. Combined with
+Section 80, this gives an induction on every supplied two-terminal
+directed series-parallel decomposition: add labels plus one modulo
+$2^k$ at a series node, and take their bitwise union at a parallel node.
+Child private interiors must be disjoint except for the explicitly
+identified terminals. For $I$ supplied edges, label construction has
+$O(kI)$ bit work, plus decomposition-index bookkeeping. The complete
+retained boundary still has a two-state tensor description. No assumption
+about small expanded affine profile is required.
+
+[ComparatorBorrow](../formalization/Wimmelbilder/ComparatorBorrow.lean)
+checks the Boolean subtraction step and uniqueness, the supplied-row
+borrow telescope, and the coordinate mask-union indicator product over
+a semiring. The nilpotent-shift series identity and the resulting
+series-parallel decomposition induction remain ordinary proofs.
+
+A bounded number of internal queries also has a controlled representation
+for a comparator chain. Consider $\ell$ successive $G=H_0$ kernels,
+and unary pins on individual bits of chain words. Remove duplicate pins;
+contradictory pins give zero. If $h$ distinct strictly internal word
+positions are queried, split there into $r=h+1$ segments. Each segment
+of length $d$ has label $(d-1)\bmod2^k$. Give every segment its own
+borrow chain. At each bit column sum the $h$ intermediate word bits,
+using the same bit in its two incident segment tensors and imposing its
+pins locally. The incoming and outgoing borrow vectors have $2^r$
+states each. Finite distributivity proves that this column chain is the
+exact pinned endpoint function.
+
+To acquire one column, enumerate its four endpoint bit pairs, $2^r$
+incoming borrow vectors and $2^{r-1}$ internal-bit assignments. Each
+assignment determines its $r$ outgoing borrow and difference bits.
+Test their masks and pins and add the resulting entry in F2. Thus
+acquisition costs $O(kr4^r)$ Boolean operations and $O(k4^r)$ coefficient
+storage, plus polynomial bit work for indices and binary segment lengths.
+At most two unary pins give $r\le3$ and bond dimension at most eight.
+For fixed endpoints, vector propagation costs $O(k4^r)$ field operations.
+If the endpoints are themselves private, their bits may be summed
+locally as well. Otherwise their original indices remain retained.
+
+All unqueried internal chain words must have no other outside incidence.
+Arbitrary additional factors on those words need their own representation
+and cost. This bounded-pin construction is an ordinary proof; the local
+Lean borrow identities do not by themselves formalize its full finite-sum
+rearrangement or acquisition bound.
+
+
+## 82. The guarded modular-permutation family of actual carry blocks
+
+The same retained parameter may occur in both children of a compact
+join. If a comparator label is a publicly acquired circuit $g(x)$ in a
+shared parameter $x$, the identities of Sections 80–81 hold pointwise at
+that same $x$. Series and parallel joins construct label circuits using
+addition modulo $2^k$ and bitwise union, without independently copying or
+summing $x$. This gives polynomial descriptor acquisition for a supplied
+parameterized decomposition. It does not perform the final sum over $x$.
+
+Actual carry rows have their own exact family. Let $a$ be positive and
+odd, let $\nu\in\{0,1\}$, and impose $0\le C,D<a$. In
+$$
+                      2D+\nu=C+\sigma a,
+$$
+parity forces the unique selector $\sigma=(\nu+C)\bmod2$.
+The resulting $D=(C+\sigma a-\nu)/2$ is an integer in $[0,a)$.
+Conversely, in this range the congruence $2D+\nu\equiv C\pmod a$
+forces $2D+\nu-C$ to be either zero or $a$, hence supplies that selector.
+Thus the row is the modular permutation
+$$
+                         D\equiv2^{-1}(C-\nu)\pmod a.
+$$
+A nonidentity permutation cannot have an upper-triangular matrix in a
+fixed finite ordering: all images being at least their arguments would
+force all to be equal. The comparator-mask kernels are upper triangular.
+Consequently these carry rows generally require a different descriptor;
+the comparator closure does not establish their membership.
+
+The guards $C_j<a$ are sound for the full arithmetic source because
+$C_0=0$. If $C_j<a$ and the selector is a bit, then
+$2C_{j+1}\le C_j+a<2a$, so $C_{j+1}<a$. They cannot be inserted into
+an isolated row lacking that preceding implication. After conjoining
+the globally implied guards, define
+$$
+ B_{r,v}(a;C,D)=[0\le C,D<a][2^rD+v\equiv C\pmod a],
+ \qquad 0\le v<2^r.
+$$
+The public digits of $v$ are ordered least significant first. Each
+incoming state has exactly one outgoing state and one sequence of
+internal states and selectors. In particular
+$$
+ \sum_{0\le E<a}B_{r,v}(a;C,E)B_{s,w}(a;E,D)
+              =B_{r+s,\,v+2^r w}(a;C,D).
+$$
+The second congruence determines a unique $E$; substituting it in the
+first gives the displayed label law. This is a natural-count identity,
+so it also holds in parity without cancellation. The underlying integer
+relation is $2^rD+v=C+ab$ for a unique $0\le b<2^r$.
+
+A public digit block therefore has a compact exact descriptor, with
+$a$ and its endpoint states retained. Direct evaluation at supplied
+$a,C$ takes $O(r\alpha)$ elementary bit work for $\alpha$-bit words.
+Acquisition of the digit block and labels is polynomial as well. The
+private states must have no unconsumed outside incidences; quotient
+leading-bit pins and any queried states require explicit retention or
+reconstruction.
+
+At the full endpoints, $r=\beta$, $C=0$,
+$D=\lfloor N/2^\beta\rfloor$ and $v=N\bmod2^\beta$, the relation
+is $N=ab$. Outgoing range gives $b<2^\beta$; the leading quotient bit,
+first-factor length and proper-factor conditions must also be imposed.
+The required count or moments still sum over the unknown allowed $a$.
+Thus the next useful extension is a tractable acquisition-and-summation
+rule for these transitions with their range and prefix masks. Compact
+pointwise transition evaluation alone does not supply that rule. The
+modular-permutation and guard proofs here are ordinary mathematics.

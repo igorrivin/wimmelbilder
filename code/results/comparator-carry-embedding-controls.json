@@ -1,0 +1,47 @@
+{
+  "counts": {
+    "block_inputs": 960,
+    "concatenated_inputs": 14400,
+    "natural_convolution_entries": 153000,
+    "permutation_rows": 16,
+    "row_inputs": 128,
+    "scope_counterexamples": 2
+  },
+  "declaration": {
+    "all_digits_and_incoming_states": true,
+    "label_lengths": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "odd_a": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15
+    ]
+  },
+  "fixed_examples": {
+    "nontriangular_permutation": [
+      0,
+      2,
+      1
+    ],
+    "unguarded_row": {
+      "a": 3,
+      "digit": 0,
+      "incoming": 3,
+      "outgoing": 3,
+      "selector": 1
+    }
+  },
+  "schema": "comparator-carry-embedding-controls-v1",
+  "scope": "Exact finite symbolic-row and natural block-convolution controls. No unknown factor input, factor search, or arithmetic-circuit count acquisition.",
+  "source_sha256": "470b6bd8171557d3133f658456fa84c2b202fd1470fb5a866fdfe02f3911b35e",
+  "status": "pass"
+}

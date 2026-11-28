@@ -1,6 +1,6 @@
 # A public random law for balanced source cuts
 
-This note specifies a next schedule to test, without changing the frozen [balanced compiler](../code/balanced_carry_tree.py) or reporting a new run. It preserves the acquired source order and randomizes only the cut inside each contiguous interval. The exact incidence expectation is elementary. A bound on the resulting message sizes is a separate arithmetic question.
+This note specifies the public random schedule subsequently implemented in [a separate compiler](random-balanced-carry-implementation.md), leaving the frozen [balanced compiler](../code/balanced_carry_tree.py) unchanged. The declared outcomes are kept in [their own record](random-balanced-carry-factor-runs.md). It preserves the acquired source order and randomizes only the cut inside each contiguous interval. The exact incidence expectation is elementary. A bound on the resulting message sizes is a separate arithmetic question.
 
 ## 1. The cut law and its cost
 
@@ -105,8 +105,8 @@ As in the earlier [capped-trial argument](balanced-carry-tree-path.md), bounded 
 
 The incidence formula does not prove this size recurrence. Even a small expected separator size does not control the expected exponential of that size. Conversely the carry-prefix example shows that a large Φ need not mean expensive exact counting. The useful next statistic is acquired term growth and charged node work under the explicit cut law, alongside the incidence certificate that explains which public wires met there.
 
-## 5. Predetermined next comparison
+## 5. Predetermined comparison and subsequent execution
 
-A future declaration can keep the frozen public input family, both source policies, both source-order orientations, initial preprocessing and all existing contraction caps. Use cut seeds 0,1,2,3, chosen before any outcome, without retrying a failed seed or changing its cap. Declare the exact PRNG/bit-rejection interface and finite proposal budget before launching; bind source hashes as usual. No such experiment is claimed here.
+The pre-execution proposal was to keep the frozen public input family, both source policies, both source-order orientations, initial preprocessing and all existing contraction caps. Use cut seeds 0,1,2,3, chosen before any outcome, without retrying a failed seed or changing its cap. Declare the exact PRNG/bit-rejection interface and finite proposal budget before launching; bind source hashes as usual. That proposal has now been executed under the [frozen declaration](../code/results/random-balanced-carry-factor-declaration.json); all outcomes and independent replay are separate from this theoretical derivation.
 
 Record the chosen cut and admissible range, local occurrence numerator/denominator, child/output T and Φ, raw pair counts, interface ranks, stage-specific work and exact resource status. Compare to the deterministic midpoint policy on the same inputs. Keep sampler failures, source/preprocessing failures and unfinished contraction nodes visible. A completed small sample can identify a useful public schedule or a repeated source of growth; it cannot establish the uniform conditional size law above.

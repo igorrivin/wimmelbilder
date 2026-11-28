@@ -940,3 +940,42 @@ values, degree/profile bounds and support-sampling probabilities. It is
 not a randomized factor experiment. The large ownership checker replays
 the frozen large-plan record; outputting a new audit does not change which
 producer record it checks.
+
+
+The [comparator-chain descriptor](comparator_chain_tensor.py) preserves
+an exact two-state boundary through repeated chain joins. The controls
+compare literal F2 matrix powers and all small pairwise joins, then
+exercise actual 2048- and 4096-bit retained words. These large descriptor
+controls do not factor integers of those sizes.
+
+    python3 code/check_comparator_chain_tensor.py --output code/results/comparator-chain-tensor-controls.local.json
+
+The [series/parallel extension](comparator_network_tensor.py) applies the
+same labels to a supplied decomposition tree. Its independent small
+controls enumerate the entire graph boundary, including all shared
+internal words. The large controls acquire declared 1024-edge graphs;
+they do not recognize arbitrary arithmetic networks.
+
+    python3 code/check_comparator_network_tensor.py --output code/results/comparator-network-tensor-controls.local.json
+
+
+The [random balanced compiler](random_balanced_carry_tree.py) draws
+middle-third interval cuts with a fixed, recorded rejection cap. Full
+local occurrence lists give exact crossing statistics; failed plans and
+unfinished contractions remain in the output. The declared four-seed
+comparison uses all previous input/source/order labels.
+
+    python3 code/run_random_balanced_carry_factor.py --declaration code/results/random-balanced-carry-factor-declaration.json --output code/results/random-balanced-carry-factor-runs.local.json
+    python3 code/check_random_balanced_carry_tree.py --output code/results/random-balanced-carry-audit.local.json
+
+See [the recorded comparison](../notes/random-balanced-carry-factor-runs.md)
+for the complete costs and the distinction between the finite four-seed
+law and an ideal uniform-bit schedule. The audit's work is additional to
+the producer's declared trials.
+
+
+The guarded carry-block controls verify the natural-count modular
+composition law and its range assumptions. Their finite inputs have
+supplied multiplicands; they do not count unknown factors.
+
+    python3 code/check_comparator_carry_embedding.py --output code/results/comparator-carry-embedding-controls.local.json

@@ -418,7 +418,19 @@ accumulator and range bounds, plus the free-low-bit variant.
 arbitrary-length positive first-difference expansion, disjointness,
 parity cast and equivalence with a three-state comparison fold. The
 minimum-profile and affine-escape estimates remain ordinary proofs.
-The library now has 95 theorem-bearing modules
+[RandomBalancedCut](Wimmelbilder/RandomBalancedCut.lean) checks exact
+rounded cut cardinalities, balanced child bounds, local crossing
+cardinalities, the span bound and finite weighted double counting.
+Random-bit acquisition, rejection probabilities and conditional size
+recurrences remain ordinary arguments.
+[ComparatorBorrow](Wimmelbilder/ComparatorBorrow.lean) checks the
+unique binary subtraction step, its supplied-row telescope, the final
+borrow comparison under explicit bounds, and the parallel product for
+supplied Boolean-coordinate masks. The nilpotent-shift series identity,
+series-parallel network induction and bounded-pin stack construction
+remain ordinary proofs. The two new modules and umbrella passed the
+pinned cached checker; this stage did not rebuild all older modules.
+The library now has 97 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -438,7 +450,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 95 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 97 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

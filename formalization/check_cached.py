@@ -106,6 +106,8 @@ MODULES = (
     'BalancedProfileTree',
     'CarryPrefixComparator',
     'ComparatorPrefix',
+    'RandomBalancedCut',
+    'ComparatorBorrow',
 )
 
 

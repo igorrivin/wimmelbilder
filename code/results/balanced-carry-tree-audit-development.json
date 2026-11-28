@@ -1,9 +1,9 @@
 {
   "accounting_note": "Direct primitive counts exclude nested primitive calls performed inside those controls and ordinary contractions. Ordinary call totals include resource exits and exclude the separately listed malformed calls. Independent auditor row algebra and literal evaluations are recorded by their own counters, not counted as producer calls.",
   "audit_note": {
-    "bytes": 9693,
+    "bytes": 9689,
     "path": "notes/balanced-carry-tree-audit.md",
-    "sha256": "a8a736b8f43f42c8360118ce0a444afda12711845fb4cb87a51c91d5def8a5d4"
+    "sha256": "5a8680fb311781dbf2bd631b2aa69a8f920d663a3cee395000398a73a7b2a94c"
   },
   "direct_primitive_totals": {
     "coordinate_traces": 1836,

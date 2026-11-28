@@ -1,0 +1,60 @@
+{
+  "all_passed": true,
+  "deep_decomposition": {
+    "depth": 2500,
+    "mask": 2500,
+    "word_bits": 12,
+    "work": {
+      "label_bit_work_proxy": 60012,
+      "leaves": 2501,
+      "parallel": 0,
+      "series": 2500
+    }
+  },
+  "large": [
+    {
+      "boundary_evaluations": 5,
+      "elapsed_seconds": 0.03491325001232326,
+      "output_local_tables": 2048,
+      "output_mask": 16775855,
+      "output_states": 2,
+      "scope": "Supplied decomposition acquisition and compact joins, not a large graph truth-table enumeration or factorization.",
+      "tensor_sha256": "98a40bd3d603a34e637be9aaeffda544be26ffb9eb60c0611e6c4ecb34cc2b4c",
+      "word_bits": 2048,
+      "work": {
+        "label_bit_work_proxy": 4192256,
+        "leaves": 1024,
+        "parallel": 341,
+        "series": 682
+      }
+    },
+    {
+      "boundary_evaluations": 5,
+      "elapsed_seconds": 0.07138754206243902,
+      "output_local_tables": 4096,
+      "output_mask": 16775855,
+      "output_states": 2,
+      "scope": "Supplied decomposition acquisition and compact joins, not a large graph truth-table enumeration or factorization.",
+      "tensor_sha256": "119afc1cf01c9682a5c1347df18660702eab253d87a9517f0d546cff81f81063",
+      "word_bits": 4096,
+      "work": {
+        "label_bit_work_proxy": 8384512,
+        "leaves": 1024,
+        "parallel": 341,
+        "series": 682
+      }
+    }
+  ],
+  "schema": "comparator-network-tensor-controls-v1",
+  "small": {
+    "assignments": 73359,
+    "boundary_values": 595,
+    "graphs": 28,
+    "parallel_entries": 4369
+  },
+  "sources": {
+    "check_comparator_network_tensor.py": "39eff0583ca6ad82d4c67a4056bacc49cd5b58ed37cbfe4df33a59a785910f46",
+    "comparator_chain_tensor.py": "9e1e503696ca6f1bab3685c6511d35c869685f3c923ac8c06ced4bd9fed55ade",
+    "comparator_network_tensor.py": "ce3663b89f0f49c3bc79f17fc9eefbcca3d943563d49eb17c38a4f57caaa569b"
+  }
+}

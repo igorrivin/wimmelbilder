@@ -90,7 +90,7 @@ assuming an additive recurrence.
 
 All 1,269 completed nodes in the public records are independently checked,
 including 587 internal nodes and 150 published private projections. Their
-17,797 consistent raw products are reconstructed. All 1,271 recorded
+17,797 raw candidate pairs are reconstructed. All 1,271 recorded
 nonparallel merges are verified as equation-space identities: 425 nested
 and 846 intersecting. Source transport is checked for 2,876 acquired
 certificates, using 126,272 witness-image assignments.

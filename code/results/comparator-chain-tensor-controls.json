@@ -1,0 +1,44 @@
+{
+  "all_passed": true,
+  "large": [
+    {
+      "accepted_evaluations": 58,
+      "elapsed_seconds": 1.5818495829589665,
+      "joins": 16,
+      "local_tensor_entries": 32768,
+      "local_tensor_states": 2,
+      "mask_bits": 2048,
+      "retained_word_count": 2,
+      "scalar_evaluations": 196,
+      "scope": "Descriptor and boundary evaluation controls, not full large-domain convolution or factorization.",
+      "transcript_sha256": "e49fb9b75551fa4f4889e2e36659d723bde14fadf477524107aed93c88af6a3a",
+      "word_bits": 2048
+    },
+    {
+      "accepted_evaluations": 58,
+      "elapsed_seconds": 2.831768792006187,
+      "joins": 16,
+      "local_tensor_entries": 65536,
+      "local_tensor_states": 2,
+      "mask_bits": 4096,
+      "retained_word_count": 2,
+      "scalar_evaluations": 196,
+      "scope": "Descriptor and boundary evaluation controls, not full large-domain convolution or factorization.",
+      "transcript_sha256": "a67f922c17b9506a1962999824ede32c6052a92525079a7ed6d1f8b15b1e40fc",
+      "word_bits": 4096
+    }
+  ],
+  "schema": "comparator-chain-tensor-controls-v1",
+  "scope": "Exact compact comparator-chain closure. Generic carry incidences are not discarded or recognized.",
+  "small": {
+    "binomial_parities": 9703,
+    "matrix_joins": 341,
+    "matrix_powers": 67,
+    "tensor_entries": 4681,
+    "widths": 5
+  },
+  "sources": {
+    "check_comparator_chain_tensor.py": "e67ad68abb9065263e8ce709afda2cb066d3eb0ae66c2d0f1cffa4556b874482",
+    "comparator_chain_tensor.py": "9e1e503696ca6f1bab3685c6511d35c869685f3c923ac8c06ced4bd9fed55ade"
+  }
+}
