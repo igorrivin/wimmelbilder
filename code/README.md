@@ -1289,3 +1289,12 @@ the declared transport menu added no diagonal relation on these inputs.
 The bound [implementation note](../notes/global-transport-prefix-implementation.md)
 preserves its earlier static-review checkpoint and eight-bit literal-domain
 limit. Polynomial-width dependency acquisition remains separate.
+
+The [sparse pair-copy compiler](sparse_copy_intersection.py) acquires the
+complete intersection of two scaled disjoint-interval atom spaces using
+integer boundary certificates. It has no domain enumeration or dense
+overlap table. The [implementation contract](../notes/sparse-copy-intersection-implementation.md)
+records its API, atomic resource prefixes and sharper
+$O((n+1)^2(1+r\log(r+2)))$ schoolbook bound. Source and independent
+static review are complete; numerical certificate controls are a separate
+pending checkpoint.

@@ -949,7 +949,14 @@ label dependencies annihilate the supplied Gram form. Two spanning-list
 checks give the finite matrix interface; see
 [the scope note](../notes/labelled-gram-descent-formalization.md).
 
-The library now has 166 theorem-bearing modules
+[PublicPointKernelProjection](Wimmelbilder/PublicPointKernelProjection.lean)
+proves exact removal of a finite set of coordinate lines from the actual
+inverse kernel. Both mixed point stars are read, their overlap is counted
+once, and projected transport rows receive the proved scalar correction.
+The finite-sum proof does not acquire the point set or compact evaluations;
+see [the scope note](../notes/public-point-kernel-projection-formalization.md).
+
+The library now has 167 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

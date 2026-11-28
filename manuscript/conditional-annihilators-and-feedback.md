@@ -10658,3 +10658,161 @@ The graph algorithm, complete pairwise interpretation and amortized
 cost above are ordinary proofs. They provide deterministic acquisition
 of the shared functions needed by the partial Gram test, while its
 effective-base gain and expected total work remain separate targets.
+
+For the default construction without the optional count preflight, the
+schoolbook bound sharpens to
+
+$$
+                 O\bigl((n+1)^2(1+r\log(r+2))\bigr).
+$$
+
+Indeed $r\le P$, so a size-$k$ comparison costs
+$O(k(n+1)^2+k\log(k+1)(n+1))=O(k(n+1)^2)$.
+The preceding doubling charge sums this over all selected groups.
+Four membership probes, heap operations and the two modular inverses
+obey the same bound. This assumes supplied scales have $O(n)$ bits;
+reading and normalizing longer raw inputs is additional work.
+
+## 154. Product fibers and paired overlap certificates
+
+The complete transport quotient has an exact description. Let $G$ be
+a finite commutative group and $V=\mathbb F_2^G$. Define
+
+$$
+ \mu(Q)(z)=\sum_{xy=z}Q(x,y).
+$$
+
+Let $\mathcal R$ be the span of all $Q+(T_a\otimes T_{a^{-1}})Q$.
+Then $\ker\mu=\mathcal R$: each generator has zero convolution, and
+transport by $x^{-1}$ identifies $\delta_x\otimes\delta_y$ with
+$\delta_1\otimes\delta_{xy}$ modulo $\mathcal R$. Reducing every
+point tensor this way proves the reverse inclusion.
+
+The convolution of a symmetric polar is zero, while that of
+$\delta_x\otimes\delta_x$ is $\delta_{x^2}$. Writing
+$G^2=\{x^2:x\in G\}$ therefore gives
+
+$$
+ (V\otimes V)/(\mathcal R+\mathrm{Sym}(V))
+                       \simeq\mathbb F_2^{G\setminus G^2}.
+$$
+
+This describes coefficient relations, not an algorithm for acquiring a
+convolution histogram. The actual value is $\kappa_N(Q)=\mu(Q)(N)$.
+Set $p(Q)=\mu(Q)|_{G\setminus G^2}$ and
+$c_N(Q)=[N\in G^2]\mu(Q)(N)$. With declared valued rows $R_j$ of
+values $\gamma_j$, the full transport and symmetric menu reads $Q$
+exactly when $p(Q)$ lies in the span of the $p(R_j)$. A certificate
+$p(Q)=\sum_j\lambda_jp(R_j)$ gives
+
+$$
+ \kappa_N(Q)=c_N(Q)+
+                 \sum_j\lambda_j\bigl(\gamma_j+c_N(R_j)\bigr).
+$$
+
+The full point space and all scales give an upper envelope of a finite
+selected menu. Rejection in that envelope rejects the smaller menu
+only when both include the same declared valued information. Success
+does not supply a compact histogram or finite-menu certificate.
+
+There is a more direct sufficient certificate accessible to the sparse
+pairwise compiler. For the original atom space $U_0$, acquire
+
+$$
+ D_\beta=\{f\in U_0:T_\beta f\in U_0\},\qquad
+ A_\beta f=T_\beta f.
+$$
+
+The two descriptions of each common component give a basis of this
+domain and its image in $D_{\beta^{-1}}$. For
+$f\in D_\beta$ and $g\in D_{\beta^{-1}}$, the whole tensor
+
+$$
+ f\otimes g+A_\beta f\otimes A_{\beta^{-1}}g
+$$
+
+has value zero and belongs to the original tensor space. Basis pairs
+generate this family with at most
+$\dim D_\beta\dim D_{\beta^{-1}}$ rows. Equivalently, the two
+equalities $T_af=T_bf'$ and $T_{a^{-1}}g=T_{b^{-1}}g'$ give
+$\kappa_N(f,g)=\kappa_N(f',g')$. A dependency on only one leg is
+insufficient. Every row is reduced in the actual target quotient;
+domain dimension alone does not measure useful progress. Allowing all
+base-pair transports is an explicit enrichment if the preceding menu
+contained only source/target pairs.
+
+## 155. Public point reduction and expected shared acquisition
+
+Let $P\subseteq G$ be a publicly chosen finite point set and let
+$E_P=\mathrm{span}\{\delta_a:a\in P\}$. For every supplied compact
+function $g$,
+
+$$
+                 \kappa_N(\delta_a,g)=g(Na^{-1}).
+$$
+
+Thus the entire point-star space $E_P\otimes U+U\otimes E_P$ is
+readable after acquiring the point inverses and the required function
+evaluations. Enlarge $U$ by $E_P$ if necessary. Define
+$\pi_Pf=f\mathbf1_{G\setminus P}$ and
+$Q^\circ=(\pi_P\otimes\pi_P)Q$. The exact correction is
+
+$$
+ \kappa_N(Q)+\kappa_N(Q^\circ)
+   =\sum_{a\in P}Q(a,Na^{-1})
+    +\sum_{b\in P}[Nb^{-1}\notin P]Q(Nb^{-1},b).
+$$
+
+The two sums partition the removed inverse-graph points. In particular,
+points whose two coordinates lie in $P$ occur once. The tensor kernel
+of this projection is precisely the point-star space, so projection
+retains every remaining coefficient obligation with its corrected
+scalar. A formerly zero-valued transport row need not remain zero-valued
+after projection. The same correction makes $\pi_PW$ readable from
+an already acquired readable space $W$.
+
+`PublicPointKernelProjection.lean` proves the actual finite involution
+decomposition, both point-star evaluations, and the corrected value of
+a reciprocal transport difference. No invariance of $P$ under transport
+is assumed. The tensor-kernel identification and arithmetic cost are
+ordinary applications, separate from those checked finite-sum identities.
+
+For $T$ supplied separable terms, computing the correction costs
+$O((T+1)|P|\,\mathrm{poly}(n))$, including point preparation and
+compact membership arithmetic. An implicit expansion cannot be charged
+as though its terms had already been acquired. Against the full point
+space, even one point star would read all product fibers; the finite
+algorithm supplies only its actually represented functions. The compact
+representation and acquisition requirements remain essential.
+
+Singleton source atoms give a public choice of $P$. Their values in the
+nonwrapping cofactor-tightened rectangles are also direct divisibility
+tests with the prescribed cofactor membership. Apply this baseline on
+every input before attributing any further value to transport. Useful
+gain means a new relation in the remaining diagonal target quotient.
+
+The sharper sparse bound gives a concrete expected-work ledger. For a
+fixed input $N$, let $\mathcal D_N$ index distinct completed template
+acquisitions, keyed by the atom partition version and relative scale.
+Let $r_v$ be their atom counts, and put
+
+$$
+ L_N=\sum_{v\in\mathcal D_N}\bigl(1+r_v\log_2(r_v+2)\bigr).
+$$
+
+If $A_N$ charges all other work, including failures, repeated
+acquisition, cache requests, ratios, lifted rows, Gram elimination and
+readout, then
+
+$$
+ \mathbb E[C_N]\le\mathbb E[A_N]+O\bigl((n+1)^2\mathbb E[L_N]\bigr).
+$$
+
+No independence between selected templates, their sizes or usefulness
+is required. On the actual prefix partition $r_v=O(n)$, this component
+is $O(n^3\log(n+2)\mathbb E[M_N])$, where
+$M_N=|\mathcal D_N|$. These are whole-path counts, so no further
+query multiplier is inserted. Rare large acquisitions are allowed by
+the expectation, and the successful-path cap theorem allows a moment
+bound only on verified completion paths. The arithmetic selection law
+must still establish the required total cost and completion probability.

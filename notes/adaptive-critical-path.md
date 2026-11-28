@@ -100,11 +100,34 @@ The pairwise stage now has a [sparse exact construction](sparse-copy-component-a
 Integer boundary differences either close a component or locate a crossing
 edge. Smallest-active processing needs at most $2r$ comparisons and
 $O(r\log r)$ charged atom visits, giving
-$O(r\log^2(r+2)\,\mathrm{poly}(n+1))$ acquisition per relative scale.
+$O((n+1)^2(1+r\log(r+2)))$ schoolbook acquisition per relative scale
+for the default path without count preflight and with $O(n)$-bit raw scales.
 The complete pairwise graph need not be expanded. Relative-scale templates
 can be shared for a fixed partition; their lifting and the later Gram
-constraints still enter the cost. This deterministic compiler is the next
-wide-width implementation target after the finite whole-menu control.
+constraints still enter the cost. The [pure core](sparse-copy-intersection-implementation.md)
+is implemented; independent certificate replay at small and actual
+2048/4096-bit widths is the next numerical checkpoint.
+
+The [paired-overlap and point quotient](transport-convolution-and-point-quotient.md)
+specifies the next gain test. Two compatible copy equalities acquire a
+base-to-base zero row. First remove a fixed public point baseline, including
+singleton source atoms, retaining the exact scalar correction on every
+whole row. Then measure what the readable block and transported rows add
+to the remaining target quotient. In particular, projection can change a
+zero-valued transport row's right-hand side. The full-convolution envelope
+supplies a separate rejection diagnostic only after every declared valued
+baseline row is included; literal full-space histograms are not a wide
+acquisition algorithm.
+
+This gives the averaging question a concrete primitive bound. With
+$L_N=\sum_{v\in\mathcal D_N}(1+r_v\log_2(r_v+2))$ over distinct
+completed relative-scale templates, expected work is at most
+$\mathbb E[A_N]+O((n+1)^2\mathbb E[L_N])$. All unsuccessful and
+repeated acquisition, requests, lifted rows, Gram work and readout enter
+$A_N$. Small successful-path means can be used with the existing caps
+and restart theorem; no independence of size and useful gain is assumed.
+Proving those means and useful success for the actual prefix policy is
+the remaining probabilistic step.
 
 The [base-five refinement](base-five-quarter-prefix.md) supplies another
 readable block: two compact-mask calls per descriptor, physical half and

@@ -177,6 +177,7 @@ MODULES = (
     'FiniteSupportAtomReduction',
     'OutsideKernelAmalgamation',
     'LabelledGramDescent',
+    'PublicPointKernelProjection',
 )
 
 
