@@ -225,6 +225,7 @@ MODULES = (
     'ProgressionPrefixBlocks',
     'ProgressionCofactorChildren',
     'NormalizedProgressionSelector',
+    'BinaryCovarianceTail',
 )
 
 

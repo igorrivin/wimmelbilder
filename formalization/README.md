@@ -1301,7 +1301,16 @@ is assumed. The factorial specialization, Newton/binomial identity,
 matrix recurrence, CRT readout and acquisition costs remain ordinary;
 see [the scope](../notes/normalized-progression-selector-formalization.md).
 
-The library now has 214 theorem-bearing modules
+[BinaryCovarianceTail](Wimmelbilder/BinaryCovarianceTail.lean)
+checks the actual retained square, its shared boundary factor and the
+same-child paired-prefix telescope over a commutative ring. It also
+checks the finite progression-coefficient split and reconstruction
+over a field, without dividing by the boundary coefficient. Identifying
+the multiplied square with the parent binomial series, the endpoint's
+closed formula, CRT and acquisition costs remain ordinary; see
+[the scope](../notes/binary-covariance-tail-formalization.md).
+
+The library now has 215 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

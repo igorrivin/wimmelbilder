@@ -19,6 +19,12 @@ matrix recurrence; proving polynomial acquisition remains the next
 arithmetic task. The earlier cofactor descent and its checked finite
 selection and child-transfer identities remain an alternative.
 
+The shared square now retains its correction as one boundary factor
+times a correlated prefix sum. This finite contraction and its actual
+coefficient splitting are Lean-checked. Prefix reuse acquires the
+correction in linear work in its numerical cutoff; a polynomial bound
+in the input bit length still requires a faster acquisition.
+
 A binomial boundary formulation now reduces factoring to a public list
 of $O(n)$ scalar coefficient queries modulo $N$. Pascal cancellation
 contracts an entire alternating prefix to

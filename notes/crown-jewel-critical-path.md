@@ -135,6 +135,24 @@ ratio or its useful sign/factor readout more cheaply. Constant
 matrix dimension, geometric Newton coefficients, and a short
 recurrence do not themselves establish that cost bound.
 
+The [shared-tail identity](dyadic-selector-shared-tail.md) now retains
+the cross terms under the actual binary covariance:
+
+$$
+ S_{2m}(a)=(-1)^bS_m((a+b)/2)^2
+       +2f_m((a+b)/2)T_{m,b}((a+b)/2),
+ \qquad f_m(y)=2^mQ_m(y)/m!.
+$$
+
+Every beyond-child contribution has the same boundary factor.
+The correction is acquired in $O(m)$ ring operations by sharing
+prefix sums; one combination for a common child parameter reduces
+to an endpoint product. The other still contains a prefix contraction.
+On the correct bit the boundary factor vanishes in the dividing
+component, but computing it already factors $N$. This identity
+specifies what a further shared contraction must handle; it does
+not yet provide a polynomial acquisition bound or choose the bit.
+
 The precise missing theorem is an almost-surely correct public job
 with conditional mean charged bit work $T(n)=C_0n^{k_0}$ on every
 reached separating rectangle. This includes initialization,

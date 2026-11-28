@@ -15248,3 +15248,111 @@ remain capped, giving deterministic polynomial factoring. In either
 case, the missing theorem is the actual
 selector acquisition bound. The normalized interpolation formula and
 the shorter chain prove the reduction, not a polynomial $T(n)$.
+
+
+## 218. The shared square retains one boundary factor
+
+The covariance between a parent and a binary child permits an exact
+contraction of the terms beyond the child prefix. Let $2m<p$, $m\ge1$,
+choose $b\in\{0,1\}$, and put $y=(a+b)/2$. Write
+
+$$
+ f_k(y)=\frac{2^kQ_k(y)}{k!},\qquad
+ U(z)=\sum_{i<m}f_i(y)z^i,
+ \qquad v_j(y)=\frac{2^jQ_j(y+m)}{Q_j(m+1)},\qquad
+ V(z)=\sum_{j<m}v_j(y)z^j.
+$$
+
+All integer denominators here are units modulo $N$. Splitting the
+actual products at $m$ gives
+
+$$
+                      f_{m+j}(y)=f_m(y)v_j(y),
+                      \qquad 0\le j<m.
+$$
+
+This identity does not divide by $f_m(y)$, which may vanish in one
+prime component. Thus, through degree $2m-1$, the child series is
+$U(z)+f_m(y)z^mV(z)$. Its square has three contributions:
+$U^2$, $2f_mz^mUV$ and $f_m^2z^{2m}V^2$.
+The last starts beyond the retained prefix. Multiplication by
+$(1-2z)^b$ leaves the entire first contribution within that prefix,
+since its degree is at most $2m-1$.
+
+Let $\Pi_r(P)=\sum_{k<r}[z^k]P$. The exact resulting identity is
+
+$$
+ S_{2m}(a)=(-1)^bS_m(y)^2+2f_m(y)T_{m,b}(y),
+ \qquad T_{m,b}(y)=\Pi_m\bigl((1-2z)^bU(z)V(z)\bigr).
+$$
+
+The first term is obtained by evaluating the whole retained first
+contribution at $z=1$. In the second term the shift $z^m$ lowers
+the retained cutoff from $2m$ to $m$. These finite polynomial
+identities retain the cross terms; they do not replace the correlated
+prefix by a product of marginal prefix sums.
+
+BinaryCovarianceTail.lean checks this finite multiplied-square
+contraction over a commutative ring, together with the actual
+progression-coefficient split and reconstruction over a field.
+It also checks the paired-prefix telescope below. The parent-series
+covariance, its intended unit-denominator range, the closed endpoint
+formula, CRT conclusions and acquisition bounds remain ordinary proofs.
+
+The correction has a linear-work baseline. Generate the $m$ values
+of each sequence using
+
+$$
+ f_{i+1}(y)=\frac{2(y+i)}{i+1}f_i(y),\qquad
+ v_{j+1}(y)=\frac{2(y+m+j)}{m+1+j}v_j(y).
+$$
+
+Form prefix sums $V_r=\sum_{j<r}v_j$, with $V_0=0$. Then
+
+$$
+ T_{m,0}=\sum_{i<m}f_i(y)V_{m-i},\qquad
+ T_{m,1}=T_{m,0}-2\sum_{i<m-1}f_i(y)V_{m-1-i}.
+$$
+
+This acquires both corrections in $O(m)$ ring operations and
+$O(m)$ stored residues, after the same order of sequence work.
+Every division is by a known integer below $2m<p$. Their inverses
+are acquired together from factorial prefixes, one checked inverse
+of $(2m-1)!$ and a backward pass, all in $O(m)$ ring operations
+plus that inversion. No inverse of the boundary factor is used.
+Sharing removes a quadratic enumeration of index
+pairs, but this bound is still polynomial in the numerical cutoff.
+
+One combination of the corrections closes at an endpoint. For the
+same child parameter $y$ and the same $U,V$,
+
+$$
+ T_{m,0}(y)+T_{m,1}(y)=2[z^{m-1}]U(z)V(z)
+ =\frac{2\cdot4^{m-1}}{\binom{2m-1}{m}}
+     f_{m-1}(y+1/2).
+$$
+
+The first equality is telescoping of consecutive coefficient prefixes.
+For the second, compare the coefficient at $2m-1$ in the square
+and use the rising-product duplication identity. The cancellation
+of the symbolic factor $f_m(Y)$ is made in the polynomial ring
+over the rationals before specializing $Y=y$. All remaining
+denominators have prime factors below $p$, so the resulting identity
+reduces modulo $N$ even when $f_m(y)$ is a zero divisor.
+These two corrections correspond to the parents $2y$ and $2y-1$;
+they are not the two different children of one fixed parent.
+Their difference retains the prefix
+$2\Pi_{m-1}(UV)$, so the endpoint equality alone does not acquire
+both corrections.
+
+If $b$ is the correct bit on a separating parent, $f_m(y)$ has a
+proper gcd with $N$: its numerator is the actual selected child
+product and its factorial denominator is a unit. The correction
+therefore vanishes in the dividing prime component. This explains
+why the parent sign can be read from the child there, but it gives
+no permission to discard the correction modulo $N$, or to select
+the bit before it is known. Acquiring the boundary factor itself
+would already finish the factorization. The next shared acquisition
+must either evaluate the required contraction with a proved
+polynomial whole-chain mean or obtain a verified factor before
+that evaluation completes.
