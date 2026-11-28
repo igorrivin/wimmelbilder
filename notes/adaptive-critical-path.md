@@ -10,6 +10,19 @@ constructed or sampled publicly, with their costs included.
 
 ## Current tensor branch
 
+Expected profile control now has an exact
+[rank-deficit histogram target](rank-deficit-profile-tail.md).
+Across the actual visited prefix family, let $M_d$ count retained terms
+whose rank deficit is at least $d$, and let $J$ count charged occurrences.
+Then $S=J+M_0+\sum_{d=1}^D2^{d-1}M_d$.
+At polynomial finite $D$, the critical tail
+$2^d\mathbb EM_d\le B(n)$ gives
+$\mathbb ES\le\mathbb E[J+M_0]+DB(n)/2$.
+The existing caps therefore allow rare large profiles without asking every
+seed to be small. The next arithmetic checkpoint is this count-weighted
+tail under legal projection and cancellation; changing only an invertible
+coordinate chart preserves the ranks of the same list.
+
 The current progress gate is now broader than a readable median bit.
 [Robust relation-code hulls](robust-fiber-hull-template-descent.md) split the
 source into four safe pieces and accept any local relation space whose every
@@ -40,6 +53,16 @@ obstruction but do not prove useful alignment or robust hull progress.
 The next decision is whether their complete joint relations produce a
 nonempty robust endpoint pool, or admit another actual query-zero repair.
 A single witnessed incidence is insufficient evidence of progress.
+
+The [complete one-overlay certificate](one-overlay-complete-domain-repair.md)
+now tests more than that incidence. Connecting every nonsmall vertex within
+each forced overlap block reduces the whole two-scale menu, modulo known
+small-atom stars, to one packet. An actual outside triangle can absorb that
+packet while preserving every original local relation. This is conditional
+on exact atom counts, witnessed connectivity and the named baseline.
+A [bounded control plan](one-overlay-connectivity-controls-plan.md) fixes
+public small and wide cases; source/API implementation and review remain
+before execution. Sampling failure is inconclusive, not target progress.
 
 
 The current expected-work target allows rare expensive representations.

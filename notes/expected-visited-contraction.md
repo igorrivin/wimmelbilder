@@ -256,3 +256,12 @@ state, all failed proposals and its visited updates. It still needs a
 proved arithmetic bound. The first moment plus caps is the precise
 sense in which large exceptional profiles may average out; neither
 every profile nor the uncapped higher cost moment must be polynomial.
+
+The [rank-deficit histogram](rank-deficit-profile-tail.md) gives a concrete
+first-moment target. Across visited occurrences, count all terms of deficit
+at least $d$ by $M_d$. The exact identity
+$S=J+M_0+\sum_{d=1}^D2^{d-1}M_d$ implies
+$\mathbb ES\le\mathbb E[J+M_0]+DB/2$ from
+$2^d\mathbb EM_d\le B$. Since $D$ is bounded by the polynomial variable
+count, even the critical decay exponent one suffices. The counts include
+visitation and term multiplicities, with no independence assumption.

@@ -202,6 +202,7 @@ MODULES = (
     'FiniteBinaryDualHitting',
     'RobustFourPieceDescent',
     'InverseMatchingRepair',
+    'RankDeficitProfileTail',
 )
 
 

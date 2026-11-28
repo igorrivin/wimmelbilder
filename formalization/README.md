@@ -1127,7 +1127,17 @@ tests, are checked. Arithmetic orbit placement and the complete obstruction
 application remain ordinary; see
 [the scope note](../notes/inverse-matching-repair-formalization.md).
 
-The library now has 191 theorem-bearing modules
+[RankDeficitProfileTail](Wimmelbilder/RankDeficitProfileTail.lean)
+derives the exact rank-deficit histogram of the supplied affine list and
+its finite weighted form. The critical tail $2^d\mathbb E A_d\le B$ gives
+$2\mathbb E\Phi\le2\mathbb ET+DB$. Seed-dependent visited occurrence sets
+give the same identity and bound for a whole prefix family, including its
+node count. These statements permit correlated ranks and visits; acquiring
+the arithmetic tail law and coupling an implemented work cap remain
+separate. The [scope note](../notes/rank-deficit-profile-tail-formalization.md)
+records all eight checked statements.
+
+The library now has 192 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
