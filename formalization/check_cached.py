@@ -127,6 +127,10 @@ MODULES = (
     'TripleOriginCharge',
     'LiftOrbitReadout',
     'UniformScaleHit',
+    'NegationOrbitKernel',
+    'OddMaskAlignment',
+    'IntegerMixedDifference',
+    'NegativeCollisionCover',
 )
 
 

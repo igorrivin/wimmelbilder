@@ -6710,3 +6710,270 @@ modulo $2^m$, this is $2^{m-1}$. This exact calculation concerns the
 uniform-scale construction. Targeted scale acquisition, shared relations
 acting on other retained queries, and other evaluators have different
 success events and require their own expected-work analysis.
+
+## 107. Negation supplies additional root equations
+
+The finite menu of Section 105 can be enlarged without expanding the
+residue domain. Close the common endpoint grids under negation as well
+as the half-turn. On the odd-index circle, the new endpoint map is
+$e\mapsto P-e$, where $P=M/2$. Each endpoint has at most four images
+under these two operations, so the same polynomial grid bound holds.
+
+For lower-half cells put $\tau A=H-A$, with $M=2H$. Actual solution
+pairs give
+$$
+ K_M(n;A,B)=K_M(n;-A,-B)=K_M(n;\tau A,\tau B).
+$$
+The first equality and its generalization to simultaneous multiplication
+by a supplied $\kappa^2=1$ are Lean-checked in NegationOrbitKernel.
+For a pair $P=\{A,B\}$ and its reflection $P'$, the new rows are
+$a_P+a_{P'}=0$ and $L_P+L_{P'}=0$. They can identify free variables
+or impose equations on lower-width expressions. The latter rows cannot
+be discarded merely because the baseline parameters were independent.
+
+When $B=\tau A$, the involution $\kappa=H-1$ gives
+$$
+ a_P=\#\{a\in A:a^2=H-N\bmod M\}\bmod2,\qquad
+ b_P=\#\{a\in A:a^2=-N\bmod M\}\bmod2.
+$$
+At most four roots are tested in each mask. These identities determine
+a parameter left free by the baseline menu at every width $k\ge4$.
+Indeed, take the four physical quarter cells, with lower representatives
+$A=(0,M/4)\cap\{\text{odd}\}$ and
+$B=(M/4,M/2)\cap\{\text{odd}\}$. Their product-span width is
+$M^2/8-M\ge M$, so neither phase is excluded. The lower grids have no
+free pair. Their projected opposite-diagonal count is zero, since roots
+come in pairs in each half. Thus the baseline has $a_P=b_P=z$ with
+one free bit.
+
+An odd target has roots modulo $2^k$ exactly when it is one modulo eight.
+Its four roots have one representative in each physical quarter:
+the half-domain representatives $r,H-r$ lie on opposite sides of the
+quarter boundary. Both $H-N$ and $-N$ are one modulo eight precisely
+when $N$ is seven modulo eight. Therefore the new equations give
+$$
+                         a_P=b_P=[N\equiv7\pmod8].
+$$
+This is a strict extension of the baseline span for an entire family.
+
+For arbitrary acquired grids, substitute the baseline parameterization
+$x=c+Fz$ into every added equation $Cx=d$. The enlarged system is
+$(CF)z=d+Cc$, including all lower-width feedback. An output $t+gz$
+is determined exactly when $g$ lies in the row span of $CF$.
+For $G$ total cells, there are $O(G)$ variables and extra rows.
+After charged acquisition, dense elimination uses $O(G^3+qG^2)$
+binary operations for $q$ outputs and polynomial storage. This
+characterizes the enlarged finite menu; the arithmetic interpretation
+does not assert that all inverse queries belong to its span.
+
+## 108. Decoding scales from intervals and products
+
+Let $M=2^k$, $P=M/2$, and write odd residues as $2j+1$.
+A unit scale $c$ acts on indices by
+$j\mapsto cj+(c-1)/2\bmod P$.
+If cyclic intervals $A,B$ of common length $L$, with
+$2\le L\le P-2$, satisfy $cA=B$, then
+$$
+                              c\equiv\pm1\pmod P.
+$$
+Indeed, $|A\cap(A+1)|=L-1$ implies $|B\cap(B+c)|=L-1$.
+Replace both intervals by complements if necessary to obtain length
+$\ell\le P/2$. For a shift $s$ the overlap is
+$\max(0,\ell-s)+\max(0,\ell-(P-s))$.
+Its value $\ell-1$ forces $\min(s,P-s)=1$.
+Hence only the four physical scales $1,-1,1+P,P-1$ need testing.
+Singletons and co-singletons instead determine their unique scale by
+one modular inverse; empty/full cases are direct.
+
+For finite masks in a commutative group, exact alignment $cA=B$ implies
+$$
+                    \frac{\prod B}{\prod A}=c^L,\qquad L=|A|.
+$$
+If a common exponent is $P$ and $Le=1+tP$, then necessarily
+$$
+                          c=\left(\frac{\prod B}{\prod A}\right)^e.
+$$
+Finite product covariance, decoding, uniqueness and the requirement
+to verify this candidate's exact image are Lean-checked in
+OddMaskAlignment. For odd $L$ in the units modulo $2^k$ one may take
+$P=2^{k-1}$ and invert $L$ modulo $P$.
+
+Products over succinct interval unions also admit polynomial
+acquisition. Separate physical residues $4u+1$ and $4u+3$, writing
+the latter as $-(1+4(-u-1))$. On $1+4\mathbb Z_2$, use the truncated
+logarithm and exponential modulo $2^k$. The logarithm uses terms
+$$
+             \frac{(-1)^{i+1}4^i}{i}\sum_u u^i,\qquad 1\le i<k.
+$$
+Their valuations are at least $2i-v_2(i)$; higher terms vanish.
+Power sums follow from
+$$
+ (j+1)S_j(a)=a^{j+1}
+                -\sum_{i<j}\binom{j+1}{i}S_i(a).
+$$
+Compute $S_j$ to precision
+$k+v_2(k!)-v_2((j+1)!)$. Before division by $j+1$, this retains
+every necessary power of two; only its odd part is inverted.
+The exponential similarly starts with
+$k+v_2((k-1)!)$ bits of precision and drops $v_2(i)$ at its
+$i$th division. All working integers have $O(k)$ bits.
+The usual inverse logarithm/exponential identities on
+$4\mathbb Z_2$ and $1+4\mathbb Z_2$ justify the truncations.
+For $r$ interval pieces, a conservative schoolbook bound is
+$O((r+1)k^4)$ bit work and $O(k^2+rk)$ working bits.
+These acquisition and precision arguments are ordinary proofs.
+The next section supplies a faster alignment procedure that also
+handles even cardinalities and does not require these products.
+
+## 109. All exact alignments from one sparse boundary
+
+Let $A,B$ be canonical interval unions on the odd-index circle
+$\mathbb Z/P\mathbb Z$, $P=2^{k-1}$. Write
+$c=2u+1$, so multiplication by $c$ acts as
+$f_u(j)=(2u+1)j+u$. Equal cardinalities are necessary.
+In the integer group ring $\mathbb Z[X]/(X^P-1)$ put
+$$
+ D_A=(1-X)A(X),\qquad D_B=(1-X)B(X),
+$$
+using the indicator polynomials only for the proof. An interval
+$[l,h)$ contributes $X^l-X^h$; the algorithm stores boundaries,
+not all mask points. Define the sparse polynomial
+$$
+ F_u=(1-X^{2u+1})D_B-X^u(1-X)D_A(X^{2u+1}).
+$$
+Then, under equal cardinality,
+$$
+                              cA=B\quad\Longleftrightarrow\quad F_u=0.
+$$
+For sufficiency let $D=B(X)-X^uA(X^{2u+1})$.
+The displayed expression is $(1-X)(1-X^{2u+1})D$.
+Both shifts are transitive permutations, since $2u+1$ is odd.
+Vanishing mixed difference first makes a first difference constant;
+its coefficient sum is zero, so its integer constant is zero.
+The remaining difference then makes $D$ constant, and
+$\sum D=|B|-|A|=0$ forces $D=0$.
+The finite integer kernel with explicitly supplied transitivity is
+Lean-checked in IntegerMixedDifference. Cyclic instantiation and
+sparse acquisition are ordinary arguments. Integer coefficients are
+essential: zero-sum constants need not vanish in characteristic two.
+
+For a boundary term $e_qX^q$ of $D_B$, the two terms of $F_u$ have
+weights $e_q,-e_q$ and exponents $q,2u+q+1$. A boundary term
+$d_pX^p$ of $D_A$ contributes weights $-d_p,d_p$ at
+$(2p+1)u+p$ and $(2p+1)u+p+1$. There are at most
+$4(r_A+r_B)$ terms, all with affine exponents in $u$.
+
+Suppose both masks are proper and nonempty. Choose one positive
+canonical boundary $X^b$ of $D_B$. If $F_u=0$, this positive term
+must meet a negative term at the same exponent. Distinct constant
+boundaries of $D_B$ cannot meet it. The remaining possibilities are:
+
+* a negative shifted $D_B$ term, giving
+  $2u+q+1=b\bmod P$; there are $r_B$ such terms and at most two
+  solutions per term;
+* a negative transformed $D_A$ term, giving an equation with odd
+  coefficient $2p+1$; there are $2r_A$ such terms and exactly one
+  solution per term.
+
+Consequently at most $2(r_A+r_B)$ raw candidates contain every
+alignment. Acquire them by linear congruences, remove duplicates,
+and test each candidate by grouping equal exponents in $F_u$ and
+summing their integer weights. The exact kernel criterion makes
+this test both necessary and sufficient. The case $P=2$ still has
+at most two solutions to a slope-two equation; for $P=1$ there
+are no proper nonempty masks. Equal empty or full masks admit every
+unit, represented by one residue class. Unequal cardinalities
+admit none.
+
+The positive-anchor collision, coverage by supplied candidate sets and
+their union-size bound are Lean-checked in NegativeCollisionCover.
+The particular modular root bounds and the complete acquisition
+algorithm above remain ordinary proofs.
+
+Each candidate uses $O(k)$-bit arithmetic and a sort of
+$O(r_A+r_B)$ terms. For canonical masks,
+$\log(r_A+r_B+2)=O(k+1)$. Thus all exact alignments are acquired in
+$$
+ O\bigl((r_A+r_B+1)^2(k+1)^2\bigr)\text{ bit work},
+ \qquad O\bigl((r_A+r_B+1)(k+1)\bigr)\text{ working bits}.
+$$
+Noncanonical input reading and normalization are charged separately;
+an expanded verification transcript also pays its written size.
+The acquired list supplies exact counting, ranking and unranking.
+Uniform selection from it requires no inverse-density search in the
+ambient group.
+
+The accepted scales have an even smaller intrinsic profile. If
+$c_0A=B$, every alignment lies in $c_0H$, where $H$ stabilizes $A$.
+For $k\ge2$, put $J=H\cap(1+4\mathbb Z)$ modulo $2^k$.
+If $J$ is nontrivial, choose $g\in J$ minimizing
+$s=v_2(g-1)$. Repeated squaring gives
+$v_2(g^{2^t}-1)=s+t$, so its powers exhaust all units congruent
+to one modulo $2^s$. Minimality forces $J$ to equal that subgroup.
+If $J$ is trivial take $s=k$. Reduction modulo four shows that $H$
+is one or two cosets of $J$. Thus the alignment set is one or two
+equal-depth odd residue classes.
+
+Writing $R=|J|=2^{k-s}$, invariance under $J$ makes the mask's
+odd-index word repeat with period $2^{s-1}$, exactly $R$ times.
+A proper nonempty periodic word has at least $R$ cyclic runs.
+Since the commutative unit group gives $A$ and $B$ the same
+stabilizer, their numbers of cyclic runs both bound $R$. Hence
+$$
+                      \#\{c:cA=B\}\le2\min(r_A,r_B).
+$$
+Empty/full masks are excluded from this last bound; their complete
+scale set already has a one-class description. These subgroup and
+run-count arguments are ordinary proofs and are not needed for the
+candidate acquisition algorithm.
+
+Every acquired alignment evaluates its entire inverse rectangle by
+$$
+ K_M(N;A,cA)=\#\{a\in A:a^2=c^{-1}N\bmod M\}\bmod2.
+$$
+Roots and mask membership have polynomial cost. This establishes a
+polynomial evaluator for alignable interval-union rectangles, with
+alignment itself acquired. Arbitrary rectangles may have no such scale.
+Their decomposition into useful matched pieces, and the retained
+remainder, are the next mathematical objects to control.
+
+## 110. Expected visited size for the new primitive
+
+The deterministic acquisition bound does not require every seed of a
+larger contraction to have a small representation. Fix $N$ and consider
+an exact, almost-surely terminating construction. Let
+$$
+ S_N=\sum_{v\text{ actually acquired}}(1+r_v),
+$$
+where $r_v$ measures all supplied interval pieces for the charged
+operation; repeated work has separate occurrences. Include source
+construction, changed decompositions and terminal readout in this
+accounting, with polynomial bounded-input algorithms for each.
+Suppose $\mathbb E[S_N]\le P(n)$ for a supplied polynomial $P\ge1$,
+and all word widths are polynomial in $n$.
+
+Cap the accumulated size at $B=\lceil2P(n)\rceil$. Markov's
+inequality retains at least half the exact executions. Before an
+overflow, every supplied representation has size at most $B$.
+The alignment primitive of Section 109 takes polynomial work in
+$n,B$, including acquisition and verification. The same must hold
+for every other primitive and for completing or detecting an overflow
+operation. At most $B+1$ charged operations occur in one trial.
+Thus a full capped trial costs a polynomial $Q(n,B)$, and independent
+restarts have expected work at most $2Q(n,B)$.
+
+This uses a first moment of total visited size, without substituting
+$\mathbb E[r_v]$ into a quadratic cost formula. The cap bounds the
+actual sizes before the costly operations. The finite cap and retry
+algebra is already Lean-checked in VisitedProfileCap; the arithmetic
+mean bound and exact execution coupling are supplied hypotheses.
+If the ideal construction succeeds with probability $s_N$ rather
+than almost surely, the retained success mass is at least
+$s_N-P(n)/B$, and an acquired inverse-polynomial lower bound for
+$s_N$ gives the corresponding cap and restart theorem.
+
+The unresolved structural statement is therefore precise: construct
+the needed factor-prefix decomposition and complete readout with a
+polynomial first moment of the charged visited representation size,
+or prove a suitable conditional progress law. Rare large intermediate
+profiles are compatible with this target.

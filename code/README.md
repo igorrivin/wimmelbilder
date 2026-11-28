@@ -1031,3 +1031,23 @@ python3 code/check_post_grid_product_pass.py large --declaration code/results/po
 The large phase retains every certificate and writes several gigabytes
 before compression. Declaration and result paths must be new; do not
 overwrite the committed experiment.
+
+The [lift-orbit readout](lift_orbit_readout.py) compiles the specified
+common-grid equations into constants and remaining actual inverse queries.
+The [independent checker](check_lift_orbit_readout.py) compares small
+instances with full equation matrices and replays large sparse
+certificates. Caller roots and original constants are included before
+reporting complete-query values. Acquisition can complete while requested
+queries remain unresolved.
+
+Its [controls note](../notes/lift-orbit-readout-controls.md) retains the
+fixed declaration, both completed phases, all capped outcomes and their
+costs. In a disposable checkout with this stage's destinations absent:
+
+    python3 code/check_lift_orbit_readout.py small --execute
+    python3 code/check_lift_orbit_readout.py large --execute
+
+The large command requires the matching small result and bound prior
+archives. It does not regenerate those inputs. Preserve the committed
+results; a changed implementation requires a new declaration and output
+paths.

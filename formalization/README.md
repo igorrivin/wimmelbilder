@@ -567,7 +567,39 @@ independent-retry cost are ordinary consequences; no sampling algorithm
 or efficient mask subtraction is formalized. Its target and registered
 umbrella passed with standard axioms only.
 
-The library now has 116 theorem-bearing modules
+[NegationOrbitKernel](Wimmelbilder/NegationOrbitKernel.lean) checks the
+actual product-solution equivalence under simultaneous scaling by a
+supplied involution, its cardinality/parity covariance and the paired-mask
+root formula. The quarter-mask classification and enlarged grid span test
+have separate ordinary proofs. Its target and registered umbrella passed
+with standard axioms only.
+
+[OddMaskAlignment](Wimmelbilder/OddMaskAlignment.lean) checks finite-mask
+product covariance, inverse-power decoding from a supplied exponent
+certificate, uniqueness of an aligning scale and the exact candidate
+verification criterion. Succinct modular-product acquisition and its
+precision/runtime bounds remain ordinary proofs. The inverse-power
+theorem uses no axioms; the other four reports use standard axioms only.
+The target and registered umbrella passed.
+
+[IntegerMixedDifference](Wimmelbilder/IntegerMixedDifference.lean) checks
+the integer kernel underlying sparse-boundary alignment: for two supplied
+transitive permutations of a finite nonempty set, an invariant first
+difference forces the original function to be constant; zero sum then
+forces it to vanish. The hypotheses explicitly supply transitivity.
+Cyclic arithmetic, sparse term acquisition and collision partitioning
+have separate ordinary proofs. Its target and registered umbrella passed
+with standard axioms only.
+
+[NegativeCollisionCover](Wimmelbilder/NegativeCollisionCover.lean) checks
+that a positive term in a zero integer coefficient class has a negative
+term at the same exponent. Supplied covers of those collisions therefore
+cover all exact-cancellation parameters, with the union cardinality
+bounded by the sum of the supplied bounds. Modular slope arithmetic,
+canonical boundaries and algorithm costs remain ordinary proofs.
+Its target and registered umbrella passed with standard axioms only.
+
+The library now has 120 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

@@ -173,16 +173,42 @@ substitution determines precisely which output coefficients cancel,
 using polynomial acquisition and $O(G+J)$ rectangle updates instead of
 a dense general matrix. The local two-lift algebra is Lean-checked.
 
-**The next implementation checkpoint is this certifying sparse compiler.**
-It should retain unresolved actual inverse queries and separate output
-vectors, return checked constants when their free coefficients vanish,
-and otherwise provide a reconstructible formal witness. Small controls
-can compare the exact span test with independently acquired matrices;
-the bounded large controls should reuse frozen expressions. A surviving
-witness identifies the arithmetic relation that the next extension must
-add. Negation closure and scaled-mask roots are a concrete extension,
-but the baseline completeness theorem must not be silently applied after
-changing its equation menu.
+**The certifying sparse compiler is now implemented and independently
+replayed.** It retains unresolved actual inverse queries and separate
+output vectors, returns checked constants when their free coefficients
+vanish, and otherwise supplies formal witnesses. The
+[controls](lift-orbit-readout-controls.md) compare small outputs with
+independently assembled full matrices and retain every large resource
+exit. Acquisition success and complete factor-prefix readout remain
+separate outcomes.
+
+The [negation extension](negation-orbit-extension.md) now has an ordinary
+complete span-test construction and a strict gain at every width:
+reflected-root equations determine a baseline-free quarter-mask bit.
+New equations must retain lower-width feedback. Projecting them through
+the baseline parameterization and performing binary elimination gives
+polynomial acquisition in the supplied grid size. A sparse implementation
+and its effect on the remaining factor-prefix expressions are next.
+
+**Exact scale acquisition has advanced beyond sampling.**
+For [arbitrary interval unions](boundary-collision-alignment.md), sparse
+integer boundary differences characterize every exact alignment.
+The stronger [one-anchor acquisition](boundary-anchor-alignment.md)
+reduces the search to at most $2(r_A+r_B)$ scales: one nonzero boundary
+must collide with a negative term, whose slope is two or odd.
+Checking their exact integer cancellations acquires the whole matching
+set in quadratic bit work in the interval count and word width.
+This covers even-cardinality masks and an empty matching set.
+The next bounded checkpoint is an implementation with independent small
+exhaustive checks and fixed large-width controls.
+
+The following structural checkpoint is a decomposition/progress theorem:
+do the reached prefix expressions admit enough such aligned pieces while
+the complete retained representation has polynomial expected visited
+size? Exact alignment can be absent. Every remainder and root readout
+must stay in the expression; matching one piece does not discard the
+rest. The existing cap-and-restart theorem permits rare large profiles
+without requiring every seed or unused prefix to be small.
 
 The [uniform-scale count](uniform-scale-root-blocks.md) now separates
 another candidate policy. A scaled root block captures a fixed solution
