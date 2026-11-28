@@ -266,7 +266,17 @@ equivalence for the divided Frobenius defect, representative independence,
 addition and Boolean-term certificates, and the full-adder identities.
 Polynomial support construction, degree growth, and a mixed-precision
 inference algorithm are not formalized.
-The library now has 61 theorem-bearing modules
+[ValuationPacket](Wimmelbilder/ValuationPacket.lean) checks that a supplied
+divided-defect sequence gives an exact finite parity packet for a power
+of two, including every initial subpacket. It does not assert cheap
+construction of the polynomial sequence.
+[ArithmeticCubicWitness](Wimmelbilder/ArithmeticCubicWitness.lean) checks
+two cubic product normal forms, their quadratic combination and vanishing
+consequence in a commutative algebra over `ZMod 2`. It also checks the
+exact disjoint affine decomposition of the cubic's zero set over `ZMod 2`.
+Acquisition of this row from the arithmetic source is certified separately
+by Python row identities, not by this Lean module.
+The library now has 63 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -286,7 +296,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 61 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 63 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

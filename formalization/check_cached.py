@@ -72,6 +72,8 @@ MODULES = (
     'BoundaryProjection',
     'NilpotentFlatness',
     'ValuationFrobenius',
+    'ValuationPacket',
+    'ArithmeticCubicWitness',
 )
 
 

@@ -1,0 +1,2039 @@
+{
+  "all_passed": true,
+  "auditor_sha256": "cadc46434ea0ca5d0cf8318bca2f0ff0dc2aee19de90a99c2b33fd36f7ff1869",
+  "diagnostic_fixture": {
+    "certified_primes": 12,
+    "complete_trial_divisor_checks": 125,
+    "declared_trials": 16,
+    "diagnostic_certificates_never_passed_to_inference": true,
+    "independently_reconstructed_recipe_inputs": 8
+  },
+  "helper_source_hashes": {
+    "degree_flat_completion.py": "9dce4b6bfbbca787bc6e224d537aaf8ab5c5cc0e15205f1deea347dc5eb5bb5a"
+  },
+  "independent_dependencies": {
+    "check_early_quadratic_family.py": "34957b210200458aaa5decc46940e3adc69583521141ee2add10e16dbceab503",
+    "check_geometric_quadratic_family.py": "21cf3c1e3df3e9fa11f7ff7bfc4c0effc27b1090d13a1d2f1202c900d3cf1c98",
+    "check_quadratic_saturation.py": "e3f89424d6b6e117504b61d6f821d6af8f174127732687ae035d62f394fde7ed"
+  },
+  "inherited_archive_binding": {
+    "artifact": "geometric-quadratic-family-checks.json.gz",
+    "artifact_bytes": 7016000,
+    "artifact_sha256": "b507eb608cde775b37f06089aaf925f328cb434e9c8447274ddab63c6bf6b0f4",
+    "committed_manifest_checked": true,
+    "compressed_cap_bytes": 67108864,
+    "encoding": "gzip",
+    "manifest_sha256": "15983349b42830f6d96d6a6e7f840b946a607f67afae57ba8927cf4f9a864e54",
+    "packaging_source_sha256": "d513c9b942617f82c4b85cb5a71bfa277006c5623ddfd95554782b75f1407874",
+    "uncompressed_bytes": 68532782,
+    "uncompressed_cap_bytes": 134217728,
+    "uncompressed_sha256": "2498daefd8bb9cb35b7f62b2324c84c65658c5064c7418b9140547292aa42356"
+  },
+  "inherited_independent_audit_sha256": "a0f2c02689a28e5c7cfe079dfc5d2e6f12f704b982da86814f3a9a8133f20f4c",
+  "no_current_producer_imports": true,
+  "producer_result_binding": {
+    "artifact_bytes": 1454991,
+    "artifact_sha256": "ebbf4ae0b7165f0071473530404506698c4370ec549125c242701a493764ad31",
+    "decoded_bytes": 1454991,
+    "decoded_sha256": "ebbf4ae0b7165f0071473530404506698c4370ec549125c242701a493764ad31",
+    "filename": "higher-boundary-completion-checks.json"
+  },
+  "producer_source_sha256": "6f5fdc032f15a48d62df556bd3b223997d938af1b24bf4ebc553fc530c82c422",
+  "schema": "higher-boundary-completion-audit-v1",
+  "scope": "Final source DAGs and new certificates replayed independently; complete earlier chart acquisition is bound through the frozen independent geometric audit. Literal boundary enumeration occurs only in this bounded auditor, never the public spectral readout.",
+  "small_checks": {
+    "bounded_reader_controls": 4,
+    "degree_controls": [
+      {
+        "closure": {
+          "certified_rows": 2,
+          "completed_fixed_point": true,
+          "degree": 3,
+          "elimination_edges": 0,
+          "independent_repeated_ranks": [
+            1,
+            2,
+            2
+          ],
+          "polynomials": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "retained_low_rank": 2,
+          "status": "complete",
+          "terminal_product_checks": 6,
+          "variables": 3
+        },
+        "completion": {
+          "checked_defects": 39,
+          "completion_claimed": true,
+          "degree": 3,
+          "exact_final_quotient_dimension": 6,
+          "independent_repeated_ranks": [
+            2,
+            2
+          ],
+          "initial_defects_checked_in_one_low_step": 39,
+          "invariant_closure_leastness_checked": true,
+          "invariant_rank": 0,
+          "literal_points": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7
+          ],
+          "normal_form_section_checked": true,
+          "operator_row_lifts_checked": true,
+          "quotient_dimension": 6,
+          "status": "complete",
+          "variables": 3
+        },
+        "name": "absent_cubic_with_lower_reducible_component",
+        "spectral": {
+          "auditor_literal_points_only": true,
+          "candidate_coverage_verified": true,
+          "checked_coordinate_splits": 3,
+          "checked_joint_components": 6,
+          "points": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7
+          ],
+          "producer_spectral_method_checked": true,
+          "status": "complete"
+        }
+      },
+      {
+        "closure": {
+          "certified_rows": 2,
+          "completed_fixed_point": true,
+          "degree": 3,
+          "elimination_edges": 0,
+          "independent_repeated_ranks": [
+            1,
+            2,
+            2
+          ],
+          "polynomials": [
+            [
+              3
+            ],
+            [
+              7
+            ]
+          ],
+          "retained_low_rank": 2,
+          "status": "complete",
+          "terminal_product_checks": 6,
+          "variables": 3
+        },
+        "completion": {
+          "checked_defects": 39,
+          "completion_claimed": true,
+          "degree": 3,
+          "exact_final_quotient_dimension": 6,
+          "independent_repeated_ranks": [
+            2,
+            2
+          ],
+          "initial_defects_checked_in_one_low_step": 39,
+          "invariant_closure_leastness_checked": true,
+          "invariant_rank": 0,
+          "literal_points": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "normal_form_section_checked": true,
+          "operator_row_lifts_checked": true,
+          "quotient_dimension": 6,
+          "status": "complete",
+          "variables": 3
+        },
+        "name": "pending_quadratic_inserted_before_projection",
+        "spectral": {
+          "auditor_literal_points_only": true,
+          "candidate_coverage_verified": true,
+          "checked_coordinate_splits": 3,
+          "checked_joint_components": 6,
+          "points": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "producer_spectral_method_checked": true,
+          "status": "complete"
+        }
+      },
+      {
+        "closure": {
+          "certified_rows": 2,
+          "completed_fixed_point": true,
+          "degree": 3,
+          "elimination_edges": 0,
+          "independent_repeated_ranks": [
+            2,
+            2
+          ],
+          "polynomials": [
+            [
+              3
+            ],
+            [
+              7
+            ]
+          ],
+          "retained_low_rank": 2,
+          "status": "complete",
+          "terminal_product_checks": 6,
+          "variables": 3
+        },
+        "completion": {
+          "checked_defects": 39,
+          "completion_claimed": true,
+          "degree": 3,
+          "exact_final_quotient_dimension": 6,
+          "independent_repeated_ranks": [
+            2,
+            2
+          ],
+          "initial_defects_checked_in_one_low_step": 39,
+          "invariant_closure_leastness_checked": true,
+          "invariant_rank": 0,
+          "literal_points": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "normal_form_section_checked": true,
+          "operator_row_lifts_checked": true,
+          "quotient_dimension": 6,
+          "status": "complete",
+          "variables": 3
+        },
+        "name": "retained_cubic_is_not_discarded",
+        "spectral": {
+          "auditor_literal_points_only": true,
+          "candidate_coverage_verified": true,
+          "checked_coordinate_splits": 3,
+          "checked_joint_components": 6,
+          "points": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "producer_spectral_method_checked": true,
+          "status": "complete"
+        }
+      },
+      {
+        "closure": {
+          "certified_rows": 4,
+          "completed_fixed_point": true,
+          "degree": 3,
+          "elimination_edges": 0,
+          "independent_repeated_ranks": [
+            1,
+            4,
+            4
+          ],
+          "polynomials": [
+            [
+              2,
+              4,
+              3
+            ],
+            [
+              5
+            ],
+            [
+              2,
+              3,
+              6
+            ],
+            [
+              4,
+              6,
+              7
+            ]
+          ],
+          "retained_low_rank": 4,
+          "status": "complete",
+          "terminal_product_checks": 12,
+          "variables": 3
+        },
+        "completion": {
+          "checked_defects": 33,
+          "completion_claimed": true,
+          "degree": 3,
+          "exact_final_quotient_dimension": 4,
+          "independent_repeated_ranks": [
+            4,
+            4
+          ],
+          "initial_defects_checked_in_one_low_step": 33,
+          "invariant_closure_leastness_checked": true,
+          "invariant_rank": 0,
+          "literal_points": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "normal_form_section_checked": true,
+          "operator_row_lifts_checked": true,
+          "quotient_dimension": 4,
+          "status": "complete",
+          "variables": 3
+        },
+        "name": "AND_affine_substitution",
+        "spectral": {
+          "auditor_literal_points_only": true,
+          "candidate_coverage_verified": true,
+          "checked_coordinate_splits": 3,
+          "checked_joint_components": 4,
+          "points": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "producer_spectral_method_checked": true,
+          "status": "complete"
+        }
+      },
+      {
+        "closure": {
+          "certified_rows": 3,
+          "completed_fixed_point": true,
+          "degree": 3,
+          "elimination_edges": 0,
+          "independent_repeated_ranks": [
+            3,
+            3
+          ],
+          "polynomials": [
+            [
+              0,
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "retained_low_rank": 3,
+          "status": "complete",
+          "terminal_product_checks": 6,
+          "variables": 2
+        },
+        "completion": {
+          "checked_defects": 9,
+          "completion_claimed": true,
+          "degree": 3,
+          "exact_final_quotient_dimension": 1,
+          "independent_repeated_ranks": [
+            3,
+            3
+          ],
+          "initial_defects_checked_in_one_low_step": 9,
+          "invariant_closure_leastness_checked": true,
+          "invariant_rank": 0,
+          "literal_points": [
+            1
+          ],
+          "normal_form_section_checked": true,
+          "operator_row_lifts_checked": true,
+          "quotient_dimension": 1,
+          "status": "complete",
+          "variables": 2
+        },
+        "name": "constant_observations",
+        "spectral": {
+          "auditor_literal_points_only": true,
+          "candidate_coverage_verified": true,
+          "checked_coordinate_splits": 2,
+          "checked_joint_components": 1,
+          "points": [
+            1
+          ],
+          "producer_spectral_method_checked": true,
+          "status": "complete"
+        }
+      },
+      {
+        "closure": {
+          "certified_rows": 2,
+          "completed_fixed_point": true,
+          "degree": 3,
+          "elimination_edges": 0,
+          "independent_repeated_ranks": [
+            1,
+            1
+          ],
+          "polynomials": [
+            [
+              7
+            ]
+          ],
+          "retained_low_rank": 1,
+          "status": "complete",
+          "terminal_product_checks": 4,
+          "variables": 4
+        },
+        "completion": {
+          "completion_claimed": false,
+          "flatness_defect": 3,
+          "status": "not_flat"
+        },
+        "name": "four_variable_cubic_nonflat",
+        "spectral": null
+      }
+    ],
+    "projection_controls": [
+      {
+        "absent_coordinates_preserved": true,
+        "appended_absent_cubics": 1,
+        "boundary_columns": 8,
+        "boundary_variables": 3,
+        "checked_normal_forms": 8,
+        "exact_kernel_rank": 1,
+        "extended_ambient_columns": 8,
+        "full_pivot_reduction_checked": true,
+        "image_rank": 7,
+        "kernel_source_witnesses": 1,
+        "name": "absent_cubic_with_lower_reducible_component",
+        "original_ambient_columns": 7,
+        "source_basis_rank": 1
+      },
+      {
+        "absent_coordinates_preserved": true,
+        "appended_absent_cubics": 1,
+        "boundary_columns": 8,
+        "boundary_variables": 3,
+        "checked_normal_forms": 8,
+        "exact_kernel_rank": 1,
+        "extended_ambient_columns": 8,
+        "full_pivot_reduction_checked": true,
+        "image_rank": 7,
+        "kernel_source_witnesses": 1,
+        "name": "pending_quadratic_inserted_before_projection",
+        "original_ambient_columns": 7,
+        "source_basis_rank": 1
+      },
+      {
+        "absent_coordinates_preserved": true,
+        "appended_absent_cubics": 0,
+        "boundary_columns": 8,
+        "boundary_variables": 3,
+        "checked_normal_forms": 8,
+        "exact_kernel_rank": 2,
+        "extended_ambient_columns": 8,
+        "full_pivot_reduction_checked": true,
+        "image_rank": 6,
+        "kernel_source_witnesses": 2,
+        "name": "retained_cubic_is_not_discarded",
+        "original_ambient_columns": 8,
+        "source_basis_rank": 2
+      },
+      {
+        "absent_coordinates_preserved": true,
+        "appended_absent_cubics": 1,
+        "boundary_columns": 8,
+        "boundary_variables": 3,
+        "checked_normal_forms": 8,
+        "exact_kernel_rank": 1,
+        "extended_ambient_columns": 8,
+        "full_pivot_reduction_checked": true,
+        "image_rank": 7,
+        "kernel_source_witnesses": 1,
+        "name": "AND_affine_substitution",
+        "original_ambient_columns": 7,
+        "source_basis_rank": 1
+      },
+      {
+        "absent_coordinates_preserved": true,
+        "appended_absent_cubics": 0,
+        "boundary_columns": 4,
+        "boundary_variables": 2,
+        "checked_normal_forms": 4,
+        "exact_kernel_rank": 3,
+        "extended_ambient_columns": 1,
+        "full_pivot_reduction_checked": true,
+        "image_rank": 1,
+        "kernel_source_witnesses": 3,
+        "name": "constant_observations",
+        "original_ambient_columns": 1,
+        "source_basis_rank": 0
+      }
+    ],
+    "projection_resource_controls": 10,
+    "resource_scope": "Saved bounded cap exits and counters; no producer imports or arbitrary-budget completeness claim."
+  },
+  "source_proofs": [
+    {
+      "artifact_bytes": 4131409,
+      "artifact_sha256": "0b181e026c6f2465dce207c9e011f7942a23037ff80efe2d5d52929e66f4d8a0",
+      "decoded_bytes": 58583305,
+      "decoded_sha256": "4d2fd6129cac8b1032cf1e9f9c93075e2c5a1c2da8ef8d7aca8715728e1f6612",
+      "filename": "trial-11-N32881-tree-0-phase-01.json.gz"
+    },
+    {
+      "artifact_bytes": 2506531,
+      "artifact_sha256": "8bb410f2dc78a7fa61224a1a15d9731eff3f912b2764c9bc2cba07f9ecf3c05a",
+      "decoded_bytes": 16688417,
+      "decoded_sha256": "7204f8e020b3f08458a4354e4ca7aaeb30730c230d72478860b33459b7817a9d",
+      "filename": "trial-13-N67591-tree-0-phase-00.json.gz"
+    },
+    {
+      "artifact_bytes": 8119119,
+      "artifact_sha256": "964f70d9652c6035507f7480f3feab9fc71d49802c8dc3f641543de80ef7fcf4",
+      "decoded_bytes": 90748089,
+      "decoded_sha256": "e2ef4c8005add298f90ae0e563014402c4da3039b0225ec90ecd26185721eb74",
+      "filename": "trial-14-N130813-tree-lifo-phase-02.json.gz"
+    },
+    {
+      "artifact_bytes": 5121250,
+      "artifact_sha256": "b811dd12967579d615a74a713769319f17b6aa43dfa6b5bc4ef89ea95047013a",
+      "decoded_bytes": 83050121,
+      "decoded_sha256": "e2759ebb9ba5f4223df864b2a62935c30cf96f3225957eb9021bb20e5d2c92f1",
+      "filename": "trial-15-N130813-tree-0-phase-01.json.gz"
+    }
+  ],
+  "summary": {
+    "absent_cubic_columns": 4,
+    "boundary_closure_rows": 609,
+    "candidate_checks": 0,
+    "exact_kernel_rows": 252,
+    "factors": 0,
+    "inconclusive": 4,
+    "quotient_normal_forms": 483,
+    "source_edges": 6951143,
+    "source_rows": 98856,
+    "trials": 4
+  },
+  "trials": [
+    {
+      "N": 32881,
+      "candidate_verification": null,
+      "closure": {
+        "certified_rows": 123,
+        "completed_fixed_point": true,
+        "degree": 3,
+        "elimination_edges": 3,
+        "independent_repeated_ranks": [
+          52,
+          55,
+          58,
+          58
+        ],
+        "polynomials": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            128
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            32,
+            33
+          ],
+          [
+            64,
+            65
+          ],
+          [
+            0,
+            129
+          ],
+          [
+            2,
+            130
+          ],
+          [
+            4,
+            132
+          ],
+          [
+            8,
+            136
+          ],
+          [
+            16,
+            144
+          ],
+          [
+            32,
+            160
+          ],
+          [
+            64,
+            192
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            6,
+            10,
+            12,
+            18,
+            20,
+            14
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            20,
+            21
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            34,
+            35
+          ],
+          [
+            36,
+            37
+          ],
+          [
+            40,
+            41
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            66,
+            67
+          ],
+          [
+            68,
+            69
+          ],
+          [
+            72,
+            73
+          ],
+          [
+            80,
+            81
+          ],
+          [
+            96,
+            97
+          ],
+          [
+            2,
+            131
+          ],
+          [
+            4,
+            133
+          ],
+          [
+            6,
+            134
+          ],
+          [
+            8,
+            137
+          ],
+          [
+            10,
+            138
+          ],
+          [
+            12,
+            140
+          ],
+          [
+            16,
+            145
+          ],
+          [
+            18,
+            146
+          ],
+          [
+            20,
+            148
+          ],
+          [
+            24,
+            152
+          ],
+          [
+            32,
+            161
+          ],
+          [
+            34,
+            162
+          ],
+          [
+            36,
+            164
+          ],
+          [
+            40,
+            168
+          ],
+          [
+            48,
+            176
+          ],
+          [
+            64,
+            193
+          ],
+          [
+            66,
+            194
+          ],
+          [
+            68,
+            196
+          ],
+          [
+            72,
+            200
+          ],
+          [
+            80,
+            208
+          ],
+          [
+            96,
+            224
+          ],
+          [
+            6,
+            10,
+            18,
+            22
+          ],
+          [
+            10,
+            12,
+            18,
+            20
+          ],
+          [
+            10,
+            12,
+            26,
+            28
+          ],
+          [
+            12,
+            18,
+            20,
+            14,
+            22,
+            26
+          ],
+          [
+            42,
+            44,
+            50,
+            52
+          ],
+          [
+            74,
+            76,
+            82,
+            84
+          ]
+        ],
+        "retained_low_rank": 58,
+        "status": "complete",
+        "terminal_product_checks": 464,
+        "variables": 8
+      },
+      "completion": {
+        "completion_claimed": false,
+        "flatness_defect": 14,
+        "status": "not_flat"
+      },
+      "exact_boundary_diagnostics": {
+        "closed_new_degree_at_most_two_rank": 1,
+        "closed_nonalias_rank": 7,
+        "eligible_cubic_consequence": {
+          "absent_from_old_full_cubic_source_preimage": true,
+          "cubic": [
+            3,
+            5,
+            6,
+            7,
+            9,
+            10
+          ],
+          "exact_boolean_product_verified": true,
+          "multiplier": [
+            1,
+            2
+          ],
+          "notation": "masks encode x=first-factor bit1, y=bit2, z=bit3, w=bit4",
+          "present_in_completed_boundary_L3": true,
+          "quadratic": [
+            5,
+            6,
+            9,
+            10
+          ],
+          "source_remainder_bits": 16,
+          "source_remainder_sha256": "1d1f00ae8f4e11f8d273a7e6843226b465bcea1c796be12c84bb9168beeb11e7"
+        },
+        "endpoint_pin_alias_rank": 51,
+        "endpoint_reduced_polynomials": [
+          [
+            3,
+            5,
+            6,
+            7,
+            9,
+            10
+          ]
+        ],
+        "exact_boundary_zero_count": 40,
+        "exact_closed_zero_count": 40,
+        "free_operand_bits": 6,
+        "genuine_projected_relation_rank": 1,
+        "initial_affine_candidate_count": 64,
+        "literal_assignment_checks": 576,
+        "projected_new_degree_at_most_two_rank": 0,
+        "raw_substitution_rank": 42,
+        "scope": "Auditor-only complete finite enumeration after public inference; neither candidate acquisition nor a factoring claim."
+      },
+      "inherited_cap_preserved": true,
+      "inherited_costs_retained": true,
+      "projection": {
+        "absent_coordinates_preserved": true,
+        "appended_absent_cubics": 0,
+        "boundary_columns": 93,
+        "boundary_variables": 8,
+        "checked_normal_forms": 93,
+        "exact_kernel_rank": 52,
+        "extended_ambient_columns": 37131,
+        "full_pivot_reduction_checked": true,
+        "image_rank": 41,
+        "kernel_source_witnesses": 52,
+        "original_ambient_columns": 37131,
+        "source_basis_rank": 22860
+      },
+      "reason": "nonflat_or_completion_cap",
+      "selected_source_chart": "final frozen phase source chart",
+      "source": {
+        "certified_reduction_edges": 1482675,
+        "certified_rows": 22860,
+        "coefficient_payload_bits": 361813823,
+        "original_columns": 37131,
+        "source_hash_bytes": 45236743,
+        "source_origin_term_visits": 1066970
+      },
+      "source_phase": 1,
+      "source_trial": 11,
+      "source_work": {
+        "appended_coordinates": 0,
+        "bit_work": 69081567392,
+        "boundary_columns": 93,
+        "coefficient_xors": 2553477,
+        "decoded_bytes": 58583305,
+        "gzip_bytes": 4131409,
+        "hash_bytes": 45236743,
+        "peak_logical_bits": 2015848648,
+        "pending_inputs": 0,
+        "pivot_tests": 3143,
+        "proof_edges": 1482675,
+        "source_insertions": 22860,
+        "source_rows_reconstructed": 22860,
+        "term_visits": 1067403,
+        "witness_xors": 2814
+      },
+      "spectral": null,
+      "status": "inconclusive",
+      "tree_seed": 0
+    },
+    {
+      "N": 67591,
+      "candidate_verification": null,
+      "closure": {
+        "certified_rows": 157,
+        "completed_fixed_point": true,
+        "degree": 3,
+        "elimination_edges": 0,
+        "independent_repeated_ranks": [
+          66,
+          66
+        ],
+        "polynomials": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            256
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            32,
+            33
+          ],
+          [
+            64,
+            65
+          ],
+          [
+            128,
+            129
+          ],
+          [
+            0,
+            257
+          ],
+          [
+            2,
+            258
+          ],
+          [
+            4,
+            260
+          ],
+          [
+            8,
+            264
+          ],
+          [
+            16,
+            272
+          ],
+          [
+            32,
+            288
+          ],
+          [
+            64,
+            320
+          ],
+          [
+            128,
+            384
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            20,
+            21
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            34,
+            35
+          ],
+          [
+            36,
+            37
+          ],
+          [
+            40,
+            41
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            66,
+            67
+          ],
+          [
+            68,
+            69
+          ],
+          [
+            72,
+            73
+          ],
+          [
+            80,
+            81
+          ],
+          [
+            96,
+            97
+          ],
+          [
+            130,
+            131
+          ],
+          [
+            132,
+            133
+          ],
+          [
+            136,
+            137
+          ],
+          [
+            144,
+            145
+          ],
+          [
+            160,
+            161
+          ],
+          [
+            192,
+            193
+          ],
+          [
+            2,
+            259
+          ],
+          [
+            4,
+            261
+          ],
+          [
+            6,
+            262
+          ],
+          [
+            8,
+            265
+          ],
+          [
+            10,
+            266
+          ],
+          [
+            12,
+            268
+          ],
+          [
+            16,
+            273
+          ],
+          [
+            18,
+            274
+          ],
+          [
+            20,
+            276
+          ],
+          [
+            24,
+            280
+          ],
+          [
+            32,
+            289
+          ],
+          [
+            34,
+            290
+          ],
+          [
+            36,
+            292
+          ],
+          [
+            40,
+            296
+          ],
+          [
+            48,
+            304
+          ],
+          [
+            64,
+            321
+          ],
+          [
+            66,
+            322
+          ],
+          [
+            68,
+            324
+          ],
+          [
+            72,
+            328
+          ],
+          [
+            80,
+            336
+          ],
+          [
+            96,
+            352
+          ],
+          [
+            128,
+            385
+          ],
+          [
+            130,
+            386
+          ],
+          [
+            132,
+            388
+          ],
+          [
+            136,
+            392
+          ],
+          [
+            144,
+            400
+          ],
+          [
+            160,
+            416
+          ],
+          [
+            192,
+            448
+          ]
+        ],
+        "retained_low_rank": 66,
+        "status": "complete",
+        "terminal_product_checks": 594,
+        "variables": 9
+      },
+      "completion": {
+        "completion_claimed": false,
+        "flatness_defect": 35,
+        "status": "not_flat"
+      },
+      "exact_boundary_diagnostics": {
+        "closed_new_degree_at_most_two_rank": 0,
+        "closed_nonalias_rank": 0,
+        "endpoint_pin_alias_rank": 66,
+        "endpoint_reduced_polynomials": [],
+        "exact_boundary_zero_count": 128,
+        "exact_closed_zero_count": 128,
+        "free_operand_bits": 7,
+        "genuine_projected_relation_rank": 0,
+        "initial_affine_candidate_count": 128,
+        "literal_assignment_checks": 1152,
+        "projected_new_degree_at_most_two_rank": 0,
+        "raw_substitution_rank": 64,
+        "scope": "Auditor-only complete finite enumeration after public inference; neither candidate acquisition nor a factoring claim."
+      },
+      "inherited_cap_preserved": true,
+      "inherited_costs_retained": true,
+      "projection": {
+        "absent_coordinates_preserved": true,
+        "appended_absent_cubics": 4,
+        "boundary_columns": 130,
+        "boundary_variables": 9,
+        "checked_normal_forms": 130,
+        "exact_kernel_rank": 66,
+        "extended_ambient_columns": 100004,
+        "full_pivot_reduction_checked": true,
+        "image_rank": 64,
+        "kernel_source_witnesses": 66,
+        "original_ambient_columns": 100000,
+        "source_basis_rank": 9865
+      },
+      "reason": "nonflat_or_completion_cap",
+      "selected_source_chart": "final frozen phase source chart",
+      "source": {
+        "certified_reduction_edges": 1435,
+        "certified_rows": 9865,
+        "coefficient_payload_bits": 380048280,
+        "original_columns": 100000,
+        "source_hash_bytes": 47510326,
+        "source_origin_term_visits": 186032
+      },
+      "source_phase": 0,
+      "source_trial": 13,
+      "source_work": {
+        "appended_coordinates": 4,
+        "bit_work": 15335866081,
+        "boundary_columns": 130,
+        "coefficient_xors": 188369,
+        "decoded_bytes": 16688417,
+        "gzip_bytes": 2506531,
+        "hash_bytes": 47510326,
+        "peak_logical_bits": 1222311110,
+        "pending_inputs": 0,
+        "pivot_tests": 428,
+        "proof_edges": 1435,
+        "source_insertions": 9865,
+        "source_rows_reconstructed": 9865,
+        "term_visits": 186627,
+        "witness_xors": 312
+      },
+      "spectral": null,
+      "status": "inconclusive",
+      "tree_seed": 0
+    },
+    {
+      "N": 130813,
+      "candidate_verification": null,
+      "closure": {
+        "certified_rows": 172,
+        "completed_fixed_point": true,
+        "degree": 3,
+        "elimination_edges": 3,
+        "independent_repeated_ranks": [
+          68,
+          69,
+          69
+        ],
+        "polynomials": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            256
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            32,
+            33
+          ],
+          [
+            64,
+            65
+          ],
+          [
+            128,
+            129
+          ],
+          [
+            0,
+            257
+          ],
+          [
+            2,
+            258
+          ],
+          [
+            4,
+            260
+          ],
+          [
+            8,
+            264
+          ],
+          [
+            16,
+            272
+          ],
+          [
+            32,
+            288
+          ],
+          [
+            64,
+            320
+          ],
+          [
+            128,
+            384
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            20,
+            21
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            34,
+            35
+          ],
+          [
+            36,
+            37
+          ],
+          [
+            40,
+            41
+          ],
+          [
+            16,
+            10,
+            18,
+            20,
+            24,
+            36,
+            48,
+            28,
+            38,
+            42
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            66,
+            67
+          ],
+          [
+            68,
+            69
+          ],
+          [
+            72,
+            73
+          ],
+          [
+            80,
+            81
+          ],
+          [
+            96,
+            97
+          ],
+          [
+            130,
+            131
+          ],
+          [
+            132,
+            133
+          ],
+          [
+            136,
+            137
+          ],
+          [
+            144,
+            145
+          ],
+          [
+            160,
+            161
+          ],
+          [
+            192,
+            193
+          ],
+          [
+            128,
+            132,
+            136,
+            144,
+            192,
+            140,
+            148,
+            152,
+            196,
+            200
+          ],
+          [
+            2,
+            259
+          ],
+          [
+            4,
+            261
+          ],
+          [
+            6,
+            262
+          ],
+          [
+            8,
+            265
+          ],
+          [
+            10,
+            266
+          ],
+          [
+            12,
+            268
+          ],
+          [
+            16,
+            273
+          ],
+          [
+            18,
+            274
+          ],
+          [
+            20,
+            276
+          ],
+          [
+            24,
+            280
+          ],
+          [
+            32,
+            289
+          ],
+          [
+            34,
+            290
+          ],
+          [
+            36,
+            292
+          ],
+          [
+            40,
+            296
+          ],
+          [
+            48,
+            304
+          ],
+          [
+            64,
+            321
+          ],
+          [
+            66,
+            322
+          ],
+          [
+            68,
+            324
+          ],
+          [
+            72,
+            328
+          ],
+          [
+            80,
+            336
+          ],
+          [
+            96,
+            352
+          ],
+          [
+            128,
+            385
+          ],
+          [
+            130,
+            386
+          ],
+          [
+            132,
+            388
+          ],
+          [
+            136,
+            392
+          ],
+          [
+            144,
+            400
+          ],
+          [
+            160,
+            416
+          ],
+          [
+            192,
+            448
+          ],
+          [
+            10,
+            36,
+            14,
+            22,
+            26,
+            38,
+            42,
+            44,
+            52,
+            56
+          ]
+        ],
+        "retained_low_rank": 69,
+        "status": "complete",
+        "terminal_product_checks": 621,
+        "variables": 9
+      },
+      "completion": {
+        "completion_claimed": false,
+        "flatness_defect": 32,
+        "status": "not_flat"
+      },
+      "exact_boundary_diagnostics": {
+        "closed_new_degree_at_most_two_rank": 0,
+        "closed_nonalias_rank": 3,
+        "endpoint_pin_alias_rank": 66,
+        "endpoint_reduced_polynomials": [
+          [
+            5,
+            8,
+            9,
+            10,
+            12,
+            14,
+            18,
+            19,
+            21,
+            24
+          ],
+          [
+            64,
+            66,
+            68,
+            70,
+            72,
+            74,
+            76,
+            96,
+            98,
+            100
+          ]
+        ],
+        "exact_boundary_zero_count": 84,
+        "exact_closed_zero_count": 84,
+        "free_operand_bits": 7,
+        "genuine_projected_relation_rank": 2,
+        "initial_affine_candidate_count": 128,
+        "literal_assignment_checks": 1152,
+        "projected_new_degree_at_most_two_rank": 0,
+        "raw_substitution_rank": 64,
+        "scope": "Auditor-only complete finite enumeration after public inference; neither candidate acquisition nor a factoring claim."
+      },
+      "inherited_cap_preserved": true,
+      "inherited_costs_retained": true,
+      "projection": {
+        "absent_coordinates_preserved": true,
+        "appended_absent_cubics": 0,
+        "boundary_columns": 130,
+        "boundary_variables": 9,
+        "checked_normal_forms": 130,
+        "exact_kernel_rank": 68,
+        "extended_ambient_columns": 62606,
+        "full_pivot_reduction_checked": true,
+        "image_rank": 62,
+        "kernel_source_witnesses": 68,
+        "original_ambient_columns": 62606,
+        "source_basis_rank": 27682
+      },
+      "reason": "nonflat_or_completion_cap",
+      "selected_source_chart": "final frozen phase source chart",
+      "source": {
+        "certified_reduction_edges": 5362591,
+        "certified_rows": 27682,
+        "coefficient_payload_bits": 748327233,
+        "original_columns": 62606,
+        "source_hash_bytes": 93553004,
+        "source_origin_term_visits": 3726553
+      },
+      "source_phase": 2,
+      "source_trial": 14,
+      "source_work": {
+        "appended_coordinates": 0,
+        "bit_work": 429618927080,
+        "boundary_columns": 130,
+        "coefficient_xors": 9104666,
+        "decoded_bytes": 90748089,
+        "gzip_bytes": 8119119,
+        "hash_bytes": 93553004,
+        "peak_logical_bits": 2787803464,
+        "pending_inputs": 0,
+        "pivot_tests": 14012,
+        "proof_edges": 5362591,
+        "source_insertions": 27682,
+        "source_rows_reconstructed": 27682,
+        "term_visits": 3727168,
+        "witness_xors": 13289
+      },
+      "spectral": null,
+      "status": "inconclusive",
+      "tree_seed": null
+    },
+    {
+      "N": 130813,
+      "candidate_verification": null,
+      "closure": {
+        "certified_rows": 157,
+        "completed_fixed_point": true,
+        "degree": 3,
+        "elimination_edges": 0,
+        "independent_repeated_ranks": [
+          66,
+          66
+        ],
+        "polynomials": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            256
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            32,
+            33
+          ],
+          [
+            64,
+            65
+          ],
+          [
+            128,
+            129
+          ],
+          [
+            0,
+            257
+          ],
+          [
+            2,
+            258
+          ],
+          [
+            4,
+            260
+          ],
+          [
+            8,
+            264
+          ],
+          [
+            16,
+            272
+          ],
+          [
+            32,
+            288
+          ],
+          [
+            64,
+            320
+          ],
+          [
+            128,
+            384
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            20,
+            21
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            34,
+            35
+          ],
+          [
+            36,
+            37
+          ],
+          [
+            40,
+            41
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            66,
+            67
+          ],
+          [
+            68,
+            69
+          ],
+          [
+            72,
+            73
+          ],
+          [
+            80,
+            81
+          ],
+          [
+            96,
+            97
+          ],
+          [
+            130,
+            131
+          ],
+          [
+            132,
+            133
+          ],
+          [
+            136,
+            137
+          ],
+          [
+            144,
+            145
+          ],
+          [
+            160,
+            161
+          ],
+          [
+            192,
+            193
+          ],
+          [
+            2,
+            259
+          ],
+          [
+            4,
+            261
+          ],
+          [
+            6,
+            262
+          ],
+          [
+            8,
+            265
+          ],
+          [
+            10,
+            266
+          ],
+          [
+            12,
+            268
+          ],
+          [
+            16,
+            273
+          ],
+          [
+            18,
+            274
+          ],
+          [
+            20,
+            276
+          ],
+          [
+            24,
+            280
+          ],
+          [
+            32,
+            289
+          ],
+          [
+            34,
+            290
+          ],
+          [
+            36,
+            292
+          ],
+          [
+            40,
+            296
+          ],
+          [
+            48,
+            304
+          ],
+          [
+            64,
+            321
+          ],
+          [
+            66,
+            322
+          ],
+          [
+            68,
+            324
+          ],
+          [
+            72,
+            328
+          ],
+          [
+            80,
+            336
+          ],
+          [
+            96,
+            352
+          ],
+          [
+            128,
+            385
+          ],
+          [
+            130,
+            386
+          ],
+          [
+            132,
+            388
+          ],
+          [
+            136,
+            392
+          ],
+          [
+            144,
+            400
+          ],
+          [
+            160,
+            416
+          ],
+          [
+            192,
+            448
+          ]
+        ],
+        "retained_low_rank": 66,
+        "status": "complete",
+        "terminal_product_checks": 594,
+        "variables": 9
+      },
+      "completion": {
+        "completion_claimed": false,
+        "flatness_defect": 35,
+        "status": "not_flat"
+      },
+      "exact_boundary_diagnostics": {
+        "closed_new_degree_at_most_two_rank": 0,
+        "closed_nonalias_rank": 0,
+        "endpoint_pin_alias_rank": 66,
+        "endpoint_reduced_polynomials": [],
+        "exact_boundary_zero_count": 128,
+        "exact_closed_zero_count": 128,
+        "free_operand_bits": 7,
+        "genuine_projected_relation_rank": 0,
+        "initial_affine_candidate_count": 128,
+        "literal_assignment_checks": 1152,
+        "projected_new_degree_at_most_two_rank": 0,
+        "raw_substitution_rank": 64,
+        "scope": "Auditor-only complete finite enumeration after public inference; neither candidate acquisition nor a factoring claim."
+      },
+      "inherited_cap_preserved": true,
+      "inherited_costs_retained": true,
+      "projection": {
+        "absent_coordinates_preserved": true,
+        "appended_absent_cubics": 0,
+        "boundary_columns": 130,
+        "boundary_variables": 9,
+        "checked_normal_forms": 130,
+        "exact_kernel_rank": 66,
+        "extended_ambient_columns": 87799,
+        "full_pivot_reduction_checked": true,
+        "image_rank": 64,
+        "kernel_source_witnesses": 66,
+        "original_ambient_columns": 87799,
+        "source_basis_rank": 38449
+      },
+      "reason": "nonflat_or_completion_cap",
+      "selected_source_chart": "final frozen phase source chart",
+      "source": {
+        "certified_reduction_edges": 104442,
+        "certified_rows": 38449,
+        "coefficient_payload_bits": 1463622141,
+        "original_columns": 87799,
+        "source_hash_bytes": 182969556,
+        "source_origin_term_visits": 555799
+      },
+      "source_phase": 1,
+      "source_trial": 15,
+      "source_work": {
+        "appended_coordinates": 0,
+        "bit_work": 41381315037,
+        "boundary_columns": 130,
+        "coefficient_xors": 662182,
+        "decoded_bytes": 83050121,
+        "gzip_bytes": 5121250,
+        "hash_bytes": 182969556,
+        "peak_logical_bits": 2802842383,
+        "pending_inputs": 0,
+        "pivot_tests": 1235,
+        "proof_edges": 104442,
+        "source_insertions": 38449,
+        "source_rows_reconstructed": 38449,
+        "term_visits": 556394,
+        "witness_xors": 1001
+      },
+      "spectral": null,
+      "status": "inconclusive",
+      "tree_seed": 0
+    }
+  ]
+}

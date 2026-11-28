@@ -23,7 +23,7 @@ discussion.
 | A length-$d$ successful control path gives probability at least $B^{-d}$ | Checked conditional finite-control theorem | General short-path reachability or a large good-start set |
 | Fixed large recipes have very small success probability on two inputs | Exact order-size bounds, plus actual runs | A lower bound against other algorithms or sources |
 | Affine-parity local tables admit exact modulo-four contraction | A public Gaussian evaluator, checked expansion and affine-fiber parity | A polynomial-size rewriting of the multiplication-prefix count into this class |
-| A supplied flat quadratic space admits exact completion | A quotient-operator construction with $\widetilde O(V^6)$ coefficient-bit cost after input-basis acquisition | A theorem that public arithmetic inference acquires flatness at sufficient frequency |
+| A supplied flat space at fixed Boolean degree $D$ admits exact completion | A quotient-operator construction with $\widetilde O(V^{3D})$ coefficient-bit cost after input-basis acquisition; quadratic case $D=2$ | A theorem that public arithmetic inference acquires sufficient flatness at its actual cost |
 
 The current counting route has sharper intermediate bounds. Parity with
 at most two unary pins suffices for the promised two-solution network.
@@ -125,6 +125,33 @@ acquisition premise, but proves no uniform arithmetic flatness law.
 Logarithmic first-factor projection rank, or polynomial expected
 cost divided by checked-factor success, remains a weaker sufficient target.
 
+The [fixed-degree theorem](degree-flat-completion.md) now extends this
+repair to $R\subseteq F_D$ satisfying $F_D=R+F_{D-1}$, for any fixed
+$D\ge1$. A section into $F_{D-1}$ gives coordinate operators; closing
+alias, idempotence and commutator defects produces exactly the least
+$L_D$ saturation. The resulting Boolean zero set has at most
+$C_{D-1}(V)$ points and can be read by linear algebra. After basis
+acquisition, its conservative dense bound is
+$\widetilde O(V^{3D})$. This is polynomial for fixed $D$, not for
+uncontrolled growing degree. The independent bounded checks contain
+236 cases, including two nonflat spaces, 217 nontrivial repairs and
+sixteen separate resource exits. Numerical degree-four dimension controls
+at 1,024 and 2,048 observed bits allocate no huge matrices.
+
+A [new continuation](higher-boundary-completion.md)
+uses the entire retained cubic source from the four remaining geometric
+caps, rather than only their quadratic boundary preimages. All four
+smaller degree-three boundary queues complete. None becomes flat or
+returns a new factor; the flatness defects are 14, 35, 32 and 35.
+Two source spaces supply genuinely cubic boundary information, but
+that additional finite information is insufficient for the declared
+readout. The [independent replay](higher-boundary-completion-audit.md)
+checks all four source DAGs, exact preimages and completed boundary
+spaces. Its diagnostic zero counts are 40, 128, 84 and 128. The previous
+ambient cap statuses remain unchanged.
+This strengthens the available acquisition interface without establishing
+a uniform useful-input frequency.
+
 The smaller carry-column presentation uses coefficients modulo $2^b$.
 Its possible module closure has at most $b\dim F_2$ strict enlargements,
 but torsion changes direct counting:
@@ -145,6 +172,36 @@ classes. Valuation-aware content division at reduced precision is a
 sound additional operation outside that containment. Its construction
 and useful arithmetic rate remain open; this is no general obstruction
 to higher-precision inference or factoring.
+
+A concrete precision-preserving operation is now checked in
+[ValuationFrobenius](../formalization/Wimmelbilder/ValuationFrobenius.lean).
+For integer Boolean $q$, put $F(q)=(q^2-q)/2$. Then
+$2^{k+1}\mid q$ exactly when $q$ is even and $2^k\mid F(q)$.
+The [recursive parity packet](valuation-frobenius.md), now also checked
+in [ValuationPacket](../formalization/Wimmelbilder/ValuationPacket.lean),
+therefore retains the original arithmetic precision, and its full-adder instance recovers
+the direct quadratic carry equation lost by plain modulo-two reduction.
+This is an additional inference operation, not restoration of divided
+rows at their former precision.
+
+There is an explicit cost separation. A $T$-term expansion emits at
+most $T(T+1)/2$ terms and doubles degree at most. An $e$-step integer
+circuit instead has $O(e)$ new gates and value bit lengths bounded by
+$O(2^e(B+1))$ from an initial $B$-bit value. When $e=O(\log n)$,
+point evaluation is polynomial; expanded closure or counting does not
+follow. The [actual selected-column streams](valuation-column-stream.md)
+on the existing 2048/4096-bit inputs produce center ANFs of 524,802 and
+2,098,178 distinct terms, in about 1.203 and 4.837 seconds including
+hashing and outer diagnostic evaluation. They demonstrate construction
+at those sizes, with explicit logical-payload bounds, not factor recovery
+or a measured success probability.
+
+The main unresolved theorem remains quantitative and arithmetic: a
+public construction must acquire useful projected candidates, flatness,
+or a verified relation with a polynomial expected cost/success ratio on
+every promised fixed input. Neither small certificates, polynomial
+fixed-degree termination, exact precision conversion, nor these finite
+successful representation builds supplies that theorem by itself.
 
 ## 1. The source-to-annihilator bridge is conditional but concrete
 

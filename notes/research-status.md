@@ -23,6 +23,16 @@ affine cover or a flat quotient to obtain checked divisor candidates.
 Boundary flatness can hold at large affine rank; it is incomparable with
 the small-affine-rank condition, not a claim of uniform arithmetic progress.
 
+The [full cubic-source continuation](higher-boundary-completion.md) now
+acquires genuinely new boundary equations in two of the four remaining
+geometric states. All four degree-three boundary queues complete, with
+flatness defects 14, 35, 32 and 35 and no additional factor. One acquired
+cubic has an explicit new quadratic consequence obtainable by eligible
+cubic multiplication. The [independent audit](higher-boundary-completion-audit.md)
+distinguishes these completed boundary computations from the old capped
+global queues. This gives a specific next inference step, without a
+general progress-rate conclusion.
+
 [Divided Frobenius](valuation-frobenius.md) provides another exact
 inference route: $2^{k+1}\mid q$ iff $2\mid q$ and
 $2^k\mid(q^2-q)/2$. Its pointwise certificates are Lean-checked and

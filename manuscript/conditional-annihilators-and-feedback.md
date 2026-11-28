@@ -3006,6 +3006,31 @@ flatness or mean-cost/success theorem. The exact Boolean completion and
 costs here are ordinary proofs; the existing Lean operator-descent and
 worklist modules check their abstract component statements.
 
+A concrete algebraic pattern explains one way a cubic can supply a new
+quadratic without fourth-degree columns. In a commutative
+$\mathbb F_2$-algebra, set
+$$
+ g=xy+xz+yz+xw+yw+xyz.
+$$
+Under $x^2=x$ and $y^2=y$, direct expansion gives
+$$
+ xg=xy+xz+xw+xyw,\qquad yg=xy+yz+yw+xyw,
+ \qquad (x+y)g=(x+y)(z+w).
+$$
+Thus both multiplications stay cubic and their sum is quadratic.
+Over $\mathbb F_2$, the zero set also has the exact disjoint affine
+decomposition
+$$
+ \{g=0\}=
+ \{x=y=0\}\ \sqcup\ \{x=y=z=1\}\ \sqcup\
+ \{x+y=1,\ z+w=0\}.
+$$
+The identities, vanishing implication and this decomposition are checked
+in [ArithmeticCubicWitness](../formalization/Wimmelbilder/ArithmeticCubicWitness.lean).
+Intersecting many such unions may produce many affine pieces; a useful
+shared representation still requires a cost bound. This local identity
+does not itself prove a general progress rate for eligible cubic inference.
+
 ## 50. Divided Frobenius and exact recursive precision
 
 There is a sound inference beyond the plain coefficient reduction in
@@ -3066,3 +3091,14 @@ addition and Boolean-term certificates, and the full-adder identities.
 The polynomial support construction and complexity statements above
 are ordinary proofs. No general acquisition probability follows from
 these identities alone.
+
+[ValuationPacket](../formalization/Wimmelbilder/ValuationPacket.lean)
+also checks the finite iteration: a supplied sequence with
+$2q_{j+1}=q_j(q_j-1)$ satisfies
+$$
+ 2^e\mid q_s\quad\Longleftrightarrow\quad
+       \forall j<e,\ 2\mid q_{s+j}.
+$$
+Every initial subpacket certifies its corresponding precision. This
+statement makes no assumption that expanded polynomial coefficients or
+their consequence spaces can be cheaply constructed.

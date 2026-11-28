@@ -69,6 +69,8 @@ The current results are **conditional reductions, tractable contraction classes 
 - [A bounded continuation using only boundary variables](notes/boundary-quadratic-probe.md)
 - [Geometric refreshes retaining every quadratic](notes/geometric-quadratic-family.md)
 - [Independent audit of refreshes and cumulative costs](notes/geometric-quadratic-family-audit.md)
+- [Cubic boundary relations from the full retained source](notes/higher-boundary-completion.md)
+- [Independent cubic-boundary replay and exact residual zero sets](notes/higher-boundary-completion-audit.md)
 - [Complexity results to discuss with Blake](notes/complexity-for-blake.md)
 - [Selection-safe relation completion](notes/sprint-relations.md) and [accepted-relation batches](notes/sprint-sources.md)
 - [Working manuscript](manuscript/conditional-annihilators-and-feedback.md)

@@ -10,6 +10,9 @@ precision or a factoring acquisition law.
 
 The pointwise identities and divisibility certificates are checked in
 [ValuationFrobenius.lean](../formalization/Wimmelbilder/ValuationFrobenius.lean).
+[ValuationPacket.lean](../formalization/Wimmelbilder/ValuationPacket.lean)
+checks the exact finite packet equivalence and every initial subpacket,
+given a sequence with the divided-defect certificates.
 The polynomial compiler, degree bounds and the proposed use in inference
 remain ordinary mathematics. No new Python inference backend or numerical
 factor experiment is introduced here.
@@ -86,8 +89,9 @@ Consequently, set \(q_0=q\), \(q_{j+1}=\mathcal F(q_j)\). The packet
 \[
                 q_j(x)=0\pmod2\quad(0\le j<e)                    \tag{6}
 \]
-is equivalent to the original congruence modulo \(2^e\). This follows
-by iterating (5), not by assuming the packet coordinates are independent.
+is equivalent to the original congruence modulo \(2^e\).
+`valuation_packet_iff` checks this iteration of (5), without assuming the
+packet coordinates are independent.
 Beyond the first steps, the individual \(q_j\bmod2\) need not be the
 literal \(j\)-th bit of the original integer; the joint zero condition
 is the assertion being used.

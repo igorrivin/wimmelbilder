@@ -32,8 +32,10 @@ from the other sufficient premise: any sound flat space containing the
 original equations can be completed and read out in polynomial work.
 Acquiring flatness remains open and is stronger than the primary target
 of logarithmic projected rank or a polynomial trial cost/success ratio.
-The [boundary-only version](boundary-quadratic-projection.md) is another
-sufficient condition: it can have large affine rank but only polynomially
+The [fixed-degree extension](degree-flat-completion.md) now completes
+a supplied flat space at every fixed Boolean degree, with all degree
+dependence explicit. The [boundary-only version](boundary-quadratic-projection.md)
+is another sufficient condition: it can have large affine rank but only polynomially
 many quadratic candidates. It is incomparable with small initial affine
 rank, and does not require candidates to extend to internal wires.
 
@@ -1061,6 +1063,55 @@ frequency. The new acquisition target is sound flatness, not sound
 flatness plus prior saturation; logarithmic factor-projection rank remains
 the weaker sufficient target.
 
+### Fixed-degree flatness and the richer boundary source
+
+The [degree extension](degree-flat-completion.md) makes the sufficient
+algebraic condition precise beyond quadratics. For fixed $D\ge1$, set
+$C_D(V)=\sum_{j\le D}\binom Vj$ and
+$L_D(R)=(R+\sum_i x_iR)\cap F_D$. If $F_D=R+F_{D-1}$, quotient
+representatives of degree at most $D-1$ suffice. Closing their alias,
+idempotence and commutator defects gives exactly the least $L_D$
+closure and all Boolean zeros, at most $C_{D-1}(V)$. After acquiring the
+input basis, a conservative dense coefficient-bit bound is
+$\widetilde O(V^{3D})$. The exponent depends on $D$; an unbounded
+increase in degree is not a polynomial-time conclusion.
+
+The bounded helper and independent checker retain all 236 cases,
+including 234 flat spaces and two nonflat ones, with 217 nontrivial
+repairs and sixteen resource exits. These checks validate the stated
+finite implementation behavior; the general completion proof remains
+ordinary mathematics built on the checked abstract descent lemmas.
+The large dimension controls allocate no matrix: at 1,024 and 2,048
+observed bits, degree-four spaces already have 45,723,987,201 and
+732,293,847,553 columns.
+
+The new [four-case continuation](higher-boundary-completion.md)
+uses the full retained cubic ambient space from the four remaining
+geometric caps. It acquires a degree-three boundary preimage, retaining
+missing ambient coordinates and charging any pending original inputs.
+This differs from merely raising the closure degree of the old quadratic
+boundary equations, which cannot remove any of their Boolean zeros.
+Removing the fixed endpoint pins identifies these boundary systems
+with 6, 7, 7 and 7 free middle bits; the saved queues use the original
+8- or 9-bit boundary coordinates. All four boundary $L_3$ queues
+complete, but none is flat or yields a new factor. Their flatness defects are 14, 35, 32 and 35. The full source adds
+one genuinely cubic relation in source case 11 and two in case 14;
+their residual relation ranks grow from 1 to 7 and from 2 to 3 under
+$L_3$. Cases 13 and 15 acquire none. The original ambient caps remain
+caps; completion of these smaller boundary queues does not reclassify
+them. The [independent replay](higher-boundary-completion-audit.md) verifies
+98,856 source rows, 252 exact kernel rows and 609 boundary-closure rows.
+Its bounded diagnostic zero counts are 40, 128, 84 and 128; those
+assignments do not supply public readout. These are certificates and
+finite comparisons, not a probability estimate.
+
+The next arithmetic target is not another fixed-degree termination
+bound. It is a uniform useful-rank or flatness-acquisition statement for
+a public input/presentation law, at the total acquisition and readout
+cost. A positive result may use direct checked candidates without
+answering every pinned parity query, and may use a polynomial
+mean-cost/success ratio rather than bounded work on every random run.
+
 ### Boundary quadratic relations give a separate candidate route
 
 For observed affine factor bits $f_i(x)$, substitute $y_i\mapsto f_i(x)$
@@ -1135,6 +1186,40 @@ with coefficient content $2^a$ gives a valid congruence at the reduced
 precision, whose primitive modulo-two part may add information. Acquiring
 and using that information at a useful cost remains an open construction,
 not a generic obstruction to higher-precision reasoning or factoring.
+
+The [divided-Frobenius construction](valuation-frobenius.md) is now a
+specific operation outside plain module reduction. For an integer Boolean
+polynomial $q$, $F(q)=(q^2-q)/2$ has integer coefficients after Boolean
+reduction and
+\[
+ 2^{k+1}\mid q\quad\Longleftrightarrow\quad
+ 2\mid q\ \text{ and }\ 2^k\mid F(q).
+\]
+The recursive parity packet recovers the original precision exactly;
+it is not an assertion that its later parities are the literal binary
+digits. [ValuationPacket](../formalization/Wimmelbilder/ValuationPacket.lean)
+checks the finite packet and every prefix; ValuationFrobenius checks
+the one-step equivalence, reduced-precision representative independence,
+content division and the direct-adder identities. For a
+$T$-term input, one explicit expansion emits at most $T(T+1)/2$ terms
+and at most doubles degree. A succinct sequence of $e$ integer defects
+uses $O(e)$ arithmetic gates, but its values can have
+$O(2^e(B+1))$ bits from a $B$-bit input. Polynomial point evaluation for
+$e=O(\log n)$ does not make expanded consequence closure polynomial.
+
+The [declared actual-size experiment](valuation-column-stream.md) has
+now streamed the first defect for columns $0,\alpha-1,L-1$ on both
+existing 2048- and 4096-bit inputs. The center streams emit respectively
+524,802 and 2,098,178 distinct raw ANF terms, predominantly quartic,
+in about 1.203 and 4.837 measured seconds including hashing and two
+outer diagnostic evaluations. All six streams together take about
+6.764 seconds including separately charged diagnostic construction.
+Their counts have a source-structure uniqueness proof, not an assumed
+large-table deduplication. No factor search, contraction, closure or
+useful progress rate was measured. The remaining question is whether
+retaining this precision gives useful arithmetic constraints with
+controlled degree, representation and expected inference work.
+
 An exact ordinary elimination removes all carries using short quadratic
 residue windows and interval tests, leaving just the operand bits.
 The [window counter](carry-window-counter.md) now implements exact Boolean
@@ -1231,11 +1316,21 @@ all of them.
    sufficient structural premises. Flatness no longer needs prior
    saturation: exact quotient repair is proved and its bounded prototype
    is checked. The open question is how often public arithmetic inference
-   acquires full flatness, boundary flatness, or logarithmic projected
-   rank at its actual cost. Boundary flatness and small initial affine
+   acquires full flatness, fixed-degree boundary flatness, or logarithmic
+   projected rank at its actual cost. The full-cubic-source continuation
+   completes all four smaller boundary queues but produces no new factor;
+   its finite outcomes do not settle this quantitative target. Boundary flatness and small initial affine
    rank are incomparable sufficient conditions; their public kernel and
-   readout costs must both be charged. The stronger eligible-cubic rule is still an
-   unimplemented alternative, supported only by a generic strict example.
+   readout costs must both be charged. The stronger eligible-cubic rule
+   remains an unimplemented global alternative. There is now an actual
+   arithmetic boundary witness in source case 11: for
+   $g=xy+xz+yz+xw+yw+xyz$, Boolean reduction gives
+   $(x+y)g=(x+y)(z+w)$. Each of $xg$ and $yg$ has degree at most three,
+   so their sum acquires this quadratic without a degree-four boundary
+   space. In this saved chart the observed forms are constants or distinct
+   ambient coordinates, so these particular products are eligible in the
+   ambient space too. This is an explicit local derivation, not a run of
+   the stronger global engine or an acquisition-rate theorem.
    A polynomial stopping bound for the present algorithm is proved; a
    general useful-rank bound is not. Reseeding the same deterministic
    saturated space cannot add information. Genuine presentation changes,

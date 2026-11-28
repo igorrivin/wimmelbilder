@@ -618,3 +618,32 @@ python3 code/valuation_column_stream.py checks --output code/results/valuation-c
 python3 code/valuation_column_stream.py declare --output code/results/valuation-column-declaration.local.json
 python3 -u code/valuation_column_stream.py large --declaration code/results/valuation-column-declaration.local.json --output code/results/valuation-column-large.local.json
 ```
+
+## Cubic projection from the full retained source
+
+[higher_boundary_completion.py](higher_boundary_completion.py) reconstructs
+the entire retained cubic space from each of four declared geometric caps,
+uniformly adds any pending initial quadratics, and acquires the exact
+degree-three preimage on the first-factor bits. Missing cubic coordinates
+remain explicit residual coordinates. Every image and kernel vector has
+a source witness. Degree-three boundary closure, flat repair and readout
+use separate declared ledgers.
+
+All four new boundary closures complete but remain nonflat, with no new
+factor. Two source spaces give genuinely new cubic boundary information;
+one yields a new quadratic after eligible multiplication. The
+[producer note](../notes/higher-boundary-completion.md) records the exact
+relations, changed spectral candidate bound and cumulative costs.
+
+[check_higher_boundary_completion.py](check_higher_boundary_completion.py)
+independently reconstructs the four source DAGs, exact kernels and
+completed boundary spaces. Its
+[audit](../notes/higher-boundary-completion-audit.md) includes literal
+boundary zeros only as bounded diagnostics, never as public readout.
+The old global cap statuses remain unchanged.
+
+```sh
+python3 code/higher_boundary_completion.py --small-only
+python3 code/higher_boundary_completion.py --output code/results/higher-boundary-completion-replay.local.json
+python3 code/check_higher_boundary_completion.py --output code/results/higher-boundary-completion-audit-replay.local.json
+```
