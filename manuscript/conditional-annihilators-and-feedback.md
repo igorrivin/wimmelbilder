@@ -12345,3 +12345,257 @@ A fresh fixed-size overlay can retain certified interval candidate filters
 while discarding its global rows, with the associated transport paid. The
 remaining arithmetic target is useful original-query progress relative
 to the complete cost of this actual policy.
+
+
+## 180. Joint wrapped repairs preserve the valued query image
+
+The single-packet repair extends to shared masks, but requires a joint
+certificate. Let $Z$ be the named baseline homogeneous space, $Q$ the map
+of all original query signatures, and $R$ the simultaneous packet map.
+If a linear map $J$ satisfies
+
+$$
+ J(Z)\subseteq Z,\qquad QJ|_Z=0,\qquad RJ|_Z=R|_Z,
+$$
+
+then $z-Jz\in Z\cap\ker R$ and $Q(z-Jz)=Qz$. Consequently
+
+$$
+ Q(Z\cap\ker R)=Q(Z).
+$$
+
+For a common actual assignment $x_0$, the same correction applied to
+$x-x_0$ preserves the full valued query image after imposing $Rx=Rx_0$.
+SharedPacketLinearRepair.lean proves these identities, constructs
+$Jz=\sum_ez_ec_e$ from actual finite columns, and derives simultaneous
+matching from genuine optional hub triangles. The columns may also be
+sums of several triangles when their joint properties are supplied.
+
+Here is a sufficient arithmetic construction. Suppose all original masks
+lie in $[1,D_0]$. Let shared masks $W_j$ be unions of common interval atoms
+$I_\lambda\subseteq[1,T]$, each of real width greater than $4A$. Let
+$\mathcal D$ be a finite divisibility antichain of odd integers at least
+three, with $A=\max\mathcal D$, and assume
+
+$$
+ K>AT,\qquad K/A>D_0,\qquad K\ge8A.
+$$
+
+Refine at the preimages of every common-atom endpoint, including zero-mask
+atoms, starting from the original query endpoints and the singleton one.
+The last wrapped pieces
+
+$$
+ F_{d,\lambda}=\{x\text{ odd}:dx-(d-1)K\in I_\lambda\}
+$$
+
+are nonsingleton private cells outside all original masks. Their rational
+wrap offsets differ from every other denominator's offset: equality would
+force one denominator to divide another. The separation is at least
+$K/(de)$, exceeding the possible low-interval displacement under $K>AT$.
+An outside final cell supplies a nonsingleton hub. All these cells lie
+above $K/2$, so their mutual product-range spans exceed $K$ and the named
+range-zero test leaves the required triangle edges unknown.
+
+Writing $w_\lambda$ for the joint shared-mask membership vector, the
+triangle through $F_{d,\lambda},F_{e,\mu}$ and the hub has packet signature
+
+$$
+ \bigl(w_{\lambda,j}w_{\mu,j},\quad
+ w_{\lambda,j}w_{\mu,\ell}+w_{\lambda,\ell}w_{\mu,j}\bigr)
+$$
+
+for the supplied diagonal and same-scale polar family at this pair, and
+zero signature at every other denominator pair. Its original-query
+signature vanishes. For an arbitrary unknown edge, sum at most two such
+triangles per pair, one for each orientation. These actual columns give
+$RJ=R$, $QJ=0$ and $J(Z)\subseteq Z$. Thus all supplied shared-mask
+packets together leave the original valued query image unchanged under
+these hypotheses. The modular placement and column expansion are ordinary
+arguments; the finite correction and one endpoint-product bound are checked.
+
+This conclusion concerns this specified packet family and baseline.
+Additional scale-component rows, divisibility collisions, narrow common
+atoms or unrelated high cuts require new analysis. A useful template must
+be tested against the joint repair space, rather than separate ambient rank
+gains.
+
+## 181. Compile readable endpoint seeds instead of paying their rarity
+
+Fix the number $e$ of base interval cells and the number $k$ of modular
+predicates. Initially also fix the number $m$ of declared scales. Affine
+coefficients and scales are normalized public $O(n)$-bit constants during
+the endpoint search. Only
+
+$$
+ y=(L_1,U_1,\ldots,L_k,U_k),\qquad 0\le L_j\le U_j\le P,
+$$
+
+varies. There are at most $E_*=e2^k$ potential atom labels. Use symmetry,
+root diagonals, margins, the valid current count-one promise, previously
+certified fixed local relations, inherited base range zeros, and the complete
+component diagonal/polar family for each declared scale. Omit newly inferred
+seed-dependent singleton stars and refined product-range zeros. The original
+safe query is a target row, never an assumed equation.
+
+The structural event GOOD means that this target coefficient belongs to
+the declared known-row span. It is determined by the finite flags
+
+$$
+ A_\alpha(y)\ne\varnothing,
+ \qquad \beta A_\alpha(y)\cap A_\gamma(y)\ne\varnothing.
+$$
+
+There are at most $E_*+mE_*^2$ flags. Each positive flag is a union of a
+fixed number of projections of bounded rational polytopes. For an atom,
+include the $2k$ seed coordinates, an odd index $u$, and $k$ canonical
+quotients. The inequalities
+
+$$
+ Pz_j+\ell_j(y)\le a_ju+b_j\le Pz_j+r_j(y)-1
+$$
+
+are linear in all variables, since $a_j,b_j$ are fixed. With explicit
+bounds on indices and quotients, total dimension is at most $3k+1$.
+For an overlap, compose the right predicates with the fixed affine map
+of the odd scale, reduce its coefficients modulo $P$, and use at most
+$2k+1$ quotients. Total dimension is at most $4k+2$.
+
+The fixed-dimensional projection theorem gives the generating function of
+each projected seed **set**, without witness multiplicities. Form unions
+of projected branches, then complements relative to the finite seed domain.
+Branch projections can overlap, so summing their counts is insufficient.
+For each flag pattern the actual graphs, components and coefficient rows
+are fixed; a finite binary span calculation decides GOOD. The fixed number
+of flags permits Boolean compilation of its entire seed set. These steps
+use the projection, specialization and fixed-number Boolean operations of
+[Barvinok--Woods, Theorems 1.7, 2.6, 3.6 and Corollary 3.7](https://www2.oberlin.edu/faculty/kwoods/research/gf-jams.pdf).
+No projection of an arbitrary complemented generating function is used.
+
+The result counts the good endpoints exactly in polynomial time at fixed
+$e,k,m$. If the count is positive, lexicographic unranking finds a seed
+with $O(kn)$ prefix-count queries. Each query intersects the original
+compiled function with one fresh prefix box, preventing denominator-index
+growth across bisections. Uniform rank selection also gives an exact uniform
+good seed with fewer than two bounded binary draws in expectation. Neither
+method incurs the inverse density of good endpoints. After selection,
+Section 179 acquires the actual row values and a certified target expression.
+A structural rank decision alone is not the valued readout.
+
+There is also a polynomial existence/search theorem for a growing explicit
+scale list. Put $D=E_*^2$. At each endpoint seed, at most $D$ original
+labelled rows span the entire added space, and their supplying scales number
+at most $D$. BoundedScaleSpanWitness.lean proves this by actual coordinate
+elimination over a field, then takes the selected labels' scale image. It
+preserves every target and an arbitrary baseline. The partition and each
+scale's row family are unchanged upon restricting the list.
+
+Enumerate the $O((m+1)^D)$ scale subsets of size at most $D$, including the
+empty subset, and run the fixed-size endpoint compiler for each. Some seed
+works for the full menu if and only if one subset test has positive count.
+Thus existence and finding a seed are polynomial in binary input size and
+$m$ for fixed $e,k$. This does not construct the union generating function
+of growingly many subsets, nor count or sample uniformly from that union.
+
+The endpoint algorithm is an ordinary consequence of the cited counting
+theorems and the checked finite span result. Its exponent can be large and
+its implementation remains separate. Allowing the multipliers to vary as
+seed coordinates introduces products of variables, outside this encoding.
+Most importantly, a good endpoint pool need not be nonempty. The remaining
+arithmetic question concerns useful template existence on reached states;
+endpoint rarity within a successful fixed template has been removed.
+
+
+## 182. Constant geometry through certified median descent
+
+The fixed-template theorem can be iterated without making its base-cell
+parameter grow. In a true dyadic factor class $[L,\min(2L-1,S)]$, retain
+only a certified interval $C=[\ell,r]$ containing $p$. Its endpoint ratio
+satisfies $r<2\ell$. With $K=2^n>N$, the reciprocal-window rectangle
+
+$$
+ C\times[\lceil N/r\rceil,\lfloor N/\ell\rfloor]
+$$
+
+contains only products between zero and $2N<N+K$. Congruence to $N$
+modulo $K$ is therefore equivalent to exact multiplication. Since
+$2\le\ell\le r\le S$, the count is exactly $[p\in C]$.
+The actual quotient-bound and modular-uniqueness statements are already
+checked in FixedWidthPrefix.lean.
+
+Split the odd points of $C$ into median children $C_-,C_+$ and give each
+its own reciprocal window. The same product bound holds for both. Their
+counts add to the parent's: the omitted reciprocal-window strips have
+products strictly below or above $N$ within the parent's no-wrap range.
+Consequently their original safe tensors obey the derived count-one promise.
+A readable upper-child value selects the unique child containing $p$,
+reducing its odd mass $M$ to at most $\lceil M/2\rceil$.
+ConstantGeometryDescent.lean proves the actual child modular-predicate
+partition, disjoint finite counts and resulting parity identity. It also
+constructs the physical odd-rank median cut and derives
+$2^t(M_t-1)\le M_0-1$, hence termination within $n$ accepted steps when
+$M_0\le2^n$. The coefficient-row provenance and the semiprime interpretation
+of the unique accepted child remain ordinary applications.
+
+The two source intervals need at most three cuts and the two reciprocal
+windows at most four. Including the domain ends and the forced singleton
+one gives at most ten cuts, hence nine base cells. Use a fixed number $k$
+of overlays, so every trial has at most $9\,2^k$ atoms. On acceptance,
+retain the selected interval and its certified promise, then discard the
+global overlay rows. At most $n$ accepted cuts reach a singleton. The
+proof chain has at most $n$ links; acquiring, storing and checking it remain
+paid work. This policy preserves its certified factor interval, not every
+previous global relation.
+
+Suppose a public template sampler has, at each actual active true-class
+history $\mathcal H$, the law
+
+$$
+ \Pr\{\text{the template has a nonempty GOOD endpoint pool}
+                      \mid\mathcal H\}\ge\eta(n)>0.
+$$
+
+Assume the full trial, including failed compilations, selected valued
+readout, sampler and certificate maintenance, costs at most $B(n)$ on
+every outcome, including false classes. GOOD must complete within this
+bound; if a resource guard can prevent completion, its loss belongs in
+the success probability. Section 181 then finds a readable seed whenever
+the selected legal template has one. The hypothesis is about template
+nonemptiness, with no endpoint-density factor.
+
+Let $\tau$ count trials until a true class yields a verified singleton.
+Conditioning on reached histories, the expected number of accepted steps
+before a finite horizon $t$ is at least $\eta\,\mathbb E\min(t,\tau)$.
+Pathwise there are at most $n$ such steps. Monotone convergence gives
+
+$$
+                    \mathbb E\tau\le n/\eta.
+$$
+
+Failures retain the current certified interval, so this argument does not
+require consecutive successes or multiply $n$ success probabilities.
+
+Construct the $J=O(n)$ nonempty odd dyadic classes and pad the list with
+dummy failures to power-of-two length $\Lambda<2J$. A fixed-length bit draw
+selects a slot uniformly. A true-class pass capped at $H\ge2n/\eta$
+trials completes with probability at least $1/2$ by Markov's inequality.
+Only a verified proper divisor is returned; false classes, dummy slots,
+contradictions and exhausted passes are paid failures. Each slot pass thus
+has success at least $1/(2\Lambda)$ and cost $O(HB)$. Repetition gives
+
+$$
+                  \mathbb E[\text{total work}]
+                  =O\!\left(\frac{\Lambda nB(n)}{\eta(n)}\right),
+$$
+
+with preparation and terminal verification absorbed or added explicitly.
+If $\eta$ is unknown, use caps $H_j=2^jn$ and $4\Lambda$ fresh slot passes
+per stage. Above the first sufficient cap, stage failure is at most
+$e^{-2}$, while stage work doubles. The tail sums because $2e^{-2}<1$,
+giving the same expected order. Indexing and any retained output must obey
+the declared cost bound; extra implementation overhead is charged separately.
+
+Thus polynomial trial cost and an inverse-polynomial reached-history
+useful-template rate would give expected polynomial factorization with
+constant geometric dimension. This is a conditional theorem. The arithmetic
+coverage law for this precise interval-only policy remains to be proved.

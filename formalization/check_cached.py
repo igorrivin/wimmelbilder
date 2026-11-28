@@ -196,6 +196,9 @@ MODULES = (
     'ConditionalPotentialCost',
     'HarmonicMassPotential',
     'FixedOverlayQuotientCount',
+    'SharedPacketLinearRepair',
+    'BoundedScaleSpanWitness',
+    'ConstantGeometryDescent',
 )
 
 

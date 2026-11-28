@@ -36,6 +36,41 @@ readout for any paid polynomial-size list of declared scales. This is an
 ordinary construction, not the implemented interval engine or an all-scale
 catalogue. It changes acquisition without supplying the required gain law.
 
+The next search can now avoid rejection by endpoint rarity.
+[Endpoint-seed compilation](fixed-template-endpoint-seed-compilation.md)
+constructs the entire structurally readable seed set for fixed base geometry,
+overlay count and public multipliers/scales. Projection and fixed-number
+Boolean operations give polynomial counting and seed selection. A checked
+bounded-support theorem extends existence/search to a polynomial-size
+explicit scale list: at most $D=(e2^k)^2$ supplying scales suffice at a
+successful seed, so enumerate subsets of that bounded size. The growing-list
+extension does not assert a full-union count. This moves the arithmetic
+checkpoint from endpoint density to nonemptiness of affordable templates.
+New seed-dependent point stars and refined product zeros are omitted from
+this particular compiler; the original target is never a known equation.
+
+[Constant-geometry median descent](constant-geometry-template-descent.md)
+now specifies a policy that keeps this compiler's dimension fixed. Retain
+only the certified child interval after a readable median cut, paying the
+proof chain and discarding old global rows. Each trial has at most nine base
+cells. At most $n$ accepted cuts suffice; a conditional useful-template rate
+$\eta$ gives at most $n/\eta$ true-class trials in expectation. Capped class
+passes and verified outputs give $O(\Lambda nB/\eta)$ expected total cost,
+where $B$ pays every trial and $\Lambda=O(n)$ padded class slots. Doubling
+caps remove the need to know $\eta$. The next arithmetic checkpoint is a
+public template family with this reached-history nonemptiness law. It must
+be proved for this policy, which does not retain all old relations; a law
+for a different persistent-partition policy cannot be substituted.
+
+The [joint wrapped-repair theorem](shared-mask-wrapped-repair.md) gives a
+corresponding negative test for specified templates. Broad shared atoms and
+private last wraps of a denominator antichain produce one simultaneous
+zero-query repair for all supplied diagonals and polars. Its actual finite
+column construction and valued query-image equality are Lean-checked.
+The full component menu remains outside that obstruction. A proposed source
+must be assessed with its whole joint target signature, not one packet at a
+time.
+
 The [nine/seven packet calculation](nine-seven-baseline-dual-separation.md)
 shows why the next search must test joint query progress. One supplied
 diagonal breaks a paired low-cell triangle dual, but a wrapped triangle

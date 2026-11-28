@@ -183,3 +183,6 @@ import Wimmelbilder.HypothesisRefutationReadout
 import Wimmelbilder.ConditionalPotentialCost
 import Wimmelbilder.HarmonicMassPotential
 import Wimmelbilder.FixedOverlayQuotientCount
+import Wimmelbilder.SharedPacketLinearRepair
+import Wimmelbilder.BoundedScaleSpanWitness
+import Wimmelbilder.ConstantGeometryDescent

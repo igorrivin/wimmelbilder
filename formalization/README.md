@@ -1076,7 +1076,32 @@ realized base-cell/predicate labels by $e2^k$. The fixed-dimensional counting
 algorithm and declared-scale acquisition are ordinary; see
 [the scope note](../notes/fixed-overlay-quotient-count-formalization.md).
 
-The library now has 185 theorem-bearing modules
+[SharedPacketLinearRepair](Wimmelbilder/SharedPacketLinearRepair.lean)
+constructs a finite column repair that matches every supplied packet jointly,
+then proves equality of the original homogeneous and valued affine query
+images. Actual optional hub triangles supply one column construction; an
+endpoint-product inequality supports their arithmetic placement. The latter
+placement and multi-triangle application remain ordinary; see
+[the scope note](../notes/shared-packet-linear-repair-formalization.md).
+
+[BoundedScaleSpanWitness](Wimmelbilder/BoundedScaleSpanWitness.lean)
+uses coordinate elimination to select at most $d$ original labelled rows in
+$d$ coordinates, then takes their supplying-scale image. These scales
+preserve the entire added span, an arbitrary baseline and target readability.
+The ordinary endpoint-seed compiler can consequently search a growing
+declared scale list through bounded subsets; see
+[the scope note](../notes/bounded-scale-span-witness-formalization.md).
+
+[ConstantGeometryDescent](Wimmelbilder/ConstantGeometryDescent.lean)
+derives the disjoint partition of actual safe modular rectangles into
+children with their own reciprocal windows, then their count and parity
+identities. Exact odd-index median masses give
+$2^t(M_t-1)\le M_0-1$ and a singleton within $n$ accepted steps when
+$M_0\le2^n$. It reuses the checked no-wrap arithmetic. Template acquisition,
+the nine-cell geometric bound and expected costs remain ordinary; see
+[the scope note](../notes/constant-geometry-descent-formalization.md).
+
+The library now has 188 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
