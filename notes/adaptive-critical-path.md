@@ -10,6 +10,20 @@ constructed or sampled publicly, with their costs included.
 
 ## Current tensor branch
 
+The current expected-work target allows rare expensive representations.
+[Conditional paid progress](cost-weighted-prefix-progress.md) gives
+$\mathbb E[\text{acquisition work}]\le A(n)n\log2+B_N$ from the
+actual-history law $\mu_t\le A(n)\Delta_t+b_t$, with a bounded total
+expected allowance $B_N$. The finite history partition, telescope and
+stopped-count deductions are Lean-checked. The actual rational harmonic
+potential also gives a checked finite $A(n)n+B_N$ bound from integer
+candidate masses. One can weaken a uniform ratio
+bound further to a progress-weighted occupation integral, while explicitly
+paying zero-drift work. This concerns the joint reached process, including
+retained profiles and failures; separate mean profile and initial-progress
+estimates do not suffice. The remaining arithmetic task is to acquire
+relations satisfying one of these laws.
+
 Two conditional bounds now separate large accepted gains from persistent
 small gains. The accepted-trial bound is
 $\widetilde O(n^6/\rho)$ **without a movement-moment hypothesis**.
@@ -78,15 +92,30 @@ outside cell is another possible change, requiring its own construction
 and preserved-query proof before drawing any gain conclusion.
 
 The [auxiliary refinement and length-class construction](auxiliary-full-partition-refinement.md)
-now supplies that ordinary preserved-query proof. Its next concrete
-implementation target uses a publicly supplied dyadic source-length class:
+now supplies that ordinary preserved-query proof and an implemented core
+using a publicly supplied dyadic source-length class:
 under an explicit factor-in-class promise, one central query has constant
 initial cell count even at actual 2048/4096-bit widths. For class mass at
 least seven, the baseline provably makes no central-cut progress, giving
 a clean test for additional alignment information. A general algorithm
 must pay for selecting among $O(n)$ classes, cap false-class attempts,
-and return only verified proper divisors. This interface requires a new
-implementation and declared controls; no wide gain has yet been measured.
+and return only verified proper divisors. Its thirty fixed small controls
+have passed; the six declared actual-width acquisitions are running.
+Their observations belong in the working controls note.
+
+A [verified class refutation](class-refutation-and-conditional-filters.md)
+can certify original parity zero if its count-one class row is the sole
+unverified premise. The finite affine deduction and unique-event bridge
+are Lean-checked; a producer proof-DAG interpreter remains to be integrated.
+Sound conditional filters can be pooled across all classes without assuming
+all their count-one hypotheses are true.
+
+The [explicit median three-preimage packet span](median-three-packet-obstruction.md)
+has a support obstruction: its new preimage legs miss the original query
+vertices, leaving the paired hub dual intact. This does not bound the
+complete refined alignment menu. The next targeted packet should put both
+common-preimage legs in the query geometry and test the original local
+relation space, rather than counting new rows alone.
 
 The next expected-work checkpoint now has a more economical
 [accepted-trial policy](accepted-mass-trials.md): retain a proposed cut

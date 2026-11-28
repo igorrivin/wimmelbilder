@@ -1054,7 +1054,22 @@ unique-event bridge permits an empty-class interpretation without assuming
 the inverse kernel is one-hot; see
 [the scope note](../notes/hypothesis-refutation-readout-formalization.md).
 
-The library now has 182 theorem-bearing modules
+[ConditionalPotentialCost](Wimmelbilder/ConditionalPotentialCost.lean)
+derives total paid cost by summing actual finite history fibers and
+telescoping their potential differences. Stopped costs pay for the actual
+active-stage count and its finite tail; see
+[the scope note](../notes/conditional-potential-cost-formalization.md).
+Arithmetic progress laws and infinite-horizon expectations remain ordinary
+application obligations.
+
+[HarmonicMassPotential](Wimmelbilder/HarmonicMassPotential.lean)
+constructs the rational potential $H_M-1$ for positive integer candidate
+mass. Its decrease dominates fractional mass loss and its initial value
+is at most $n$ for $M\le2^n$. The finite conditional mass-loss law then
+gives paid cost at most $A(n)n$ plus explicit overhead; see
+[the scope note](../notes/harmonic-mass-potential-formalization.md).
+
+The library now has 184 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

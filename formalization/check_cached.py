@@ -193,6 +193,8 @@ MODULES = (
     'CappedMeanDrift',
     'DyadicClassVerifiedReadout',
     'HypothesisRefutationReadout',
+    'ConditionalPotentialCost',
+    'HarmonicMassPotential',
 )
 
 

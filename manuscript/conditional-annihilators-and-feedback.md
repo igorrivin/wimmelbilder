@@ -12115,3 +12115,101 @@ are not bounded by this support argument. Common-preimage packets with
 different small multipliers can instead place both low preimage pieces in
 the query masks; proving that their acquired rows remove candidate mass
 remains a separate requirement.
+
+## 177. Expected work weighted by actual prefix progress
+
+Fix the input and let $\mathcal H_t$ be the complete reached history.
+Stop at a verified factor or a sound candidate set small enough for
+separately charged divisor tests. Freeze the potential after this stopping
+time $\tau$ and set subsequent costs to zero. Let $C_t\ge0$ include all
+incremental acquisition, transport, failed trials and maintenance, and let
+$V_t\ge0$ be adapted. Write
+
+$$
+ \mu_t=\mathbb E[C_t\mid\mathcal H_t],\qquad
+ d_t=V_t-\mathbb E[V_{t+1}\mid\mathcal H_t].
+$$
+
+Suppose $A(n)\ge0$, finite-horizon integrability holds and, on reached histories,
+$\mu_t\le A(n)d_t+b_t$, where $b_t\ge0$ is history-measurable and
+$\mathbb E\sum_t b_t\le B_N$. Summing conditional expectations gives
+
+$$
+ \mathbb E\sum_{t<T}C_t+A(n)\mathbb E V_T
+ \le A(n)\mathbb E V_0+\mathbb E\sum_{t<T}b_t.
+$$
+
+Nonnegativity and monotone convergence therefore imply
+
+$$
+ \mathbb E\sum_{t<\tau}C_t\le A(n)\mathbb E V_0+B_N.
+$$
+
+If every active stage costs at least one, this also bounds $\mathbb E\tau$
+and proves almost-sure stopping. The allowance is a whole-execution budget;
+a fixed allowance per attempt cannot be summed without controlling the
+number of attempts. One may take $b_t=(\mu_t-A(n)d_t)_+$ and seek a
+bound on its total expected sum. This permits rare histories with poor
+cost-to-progress ratios, as well as paid stages with no immediate progress.
+
+For nested sound filters containing the smaller factor, take $V_t=\log M_t$,
+where $1\le M_{t+1}\le M_t\le2^n$. Then
+
+$$
+ d_t\ge\Delta_t
+ :=\mathbb E\!\left[1-M_{t+1}/M_t\mid\mathcal H_t\right].
+$$
+
+Hence the joint conditional law $\mu_t\le A(n)\Delta_t+b_t$ yields
+expected acquisition work at most $A(n)n\log2+B_N$. It requires neither
+uniformly small profiles nor a fixed fractional gain at each successful
+stage. The full nonlinear acquisition envelope must be averaged, including
+its correlations with the reached state and retained representation.
+
+There is a still weaker exact formulation when $V_t$ is pathwise
+nonincreasing. On $d_t>0$ put $R_t=\mu_t/d_t$ and define the measure
+on reached histories by
+
+$$
+ \nu(D)=\mathbb E\sum_{t<\tau}d_t[(t,\mathcal H_t)\in D].
+$$
+
+Its mass is at most $\mathbb E V_0$, and
+
+$$
+ \mathbb E\sum_{t<\tau}C_t
+ =\mathbb E\sum_{t<\tau}\mu_t[d_t=0]+\int R\,d\nu.
+$$
+
+Thus even an unbounded ratio is admissible when its progress-weighted
+integral and the zero-progress work are polynomially bounded. This is an
+identity for the actual stopped execution, not a bound supplied by small
+marginal mean profiles.
+
+ConditionalPotentialCost.lean derives the finite rational core from actual
+history fibers, including the terminal-potential telescope and stopped
+active-count and tail bounds. Conditional expectations, logarithms,
+infinite-horizon limits and the arithmetic cost-to-progress law remain
+ordinary application obligations. Establishing that law for acquired
+valued relations is the next substantive requirement.
+
+A rational potential makes the mass step finite and directly checkable.
+Define
+
+$$
+ H_M=\sum_{k=1}^{M}\frac1k,\qquad V(M)=H_M-1.
+$$
+
+For $1\le m\le M\le2^n$, each term of the removed tail is at least
+$1/M$, while $H_{2m}-H_m\le1$. Iterated doubling therefore gives
+
+$$
+ V(M)-V(m)\ge\frac{M-m}{M},\qquad 0\le V(M)\le n.
+$$
+
+HarmonicMassPotential.lean proves these inequalities for the actual finite
+rational sum, then derives the finite history-weighted cost bound directly
+from positive nested integer masses and their fractional-loss premise.
+For normalized path weights this bound is $A(n)n$ plus expected overhead.
+The last step to mass one is included, with $V(1)=0$. This is a potential
+for analysis; the algorithm does not enumerate or evaluate its harmonic sum.
