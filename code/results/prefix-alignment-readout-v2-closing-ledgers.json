@@ -1,0 +1,150 @@
+{
+  "declaration": {
+    "closing_packaging": {
+      "bit_work": 3884913536,
+      "emission_attempt_bytes": 29537,
+      "emitted_bytes": 29537,
+      "hash_bytes": 1060901,
+      "json_objects": 4408,
+      "measured_bytes": 59072,
+      "recipe_acquisition_bit_work": 1000000000,
+      "recipe_reserved_bits": 64000000
+    },
+    "exit_code": 0,
+    "loading_work": {
+      "bit_work": 925275328,
+      "input_bytes": 555307,
+      "input_integer_conversion": 15459,
+      "live_bits": 41624320,
+      "metadata_integer_conversion": 810,
+      "metadata_record_bytes": 29537,
+      "operations": 601117,
+      "peak_bits": 41624320,
+      "reference_storage": 4
+    },
+    "output": {
+      "bytes": 29537,
+      "path": "code/results/prefix-alignment-readout-v2-declaration.json",
+      "sha256": "a594be32b15204d1ca348a89d8eff6444bbf224bad918dc0def1936b0d1b9b34"
+    }
+  },
+  "large": {
+    "closing_loading": {
+      "bit_work": 929653760,
+      "input_bytes": 613129,
+      "input_float_conversion": 38,
+      "input_integer_conversion": 17404,
+      "live_bits": 43434560,
+      "operations": 630575,
+      "peak_bits": 43434560,
+      "reference_storage": 4
+    },
+    "closing_packaging": {
+      "bit_work": 15062913621440,
+      "compression_input_bytes": 26266503,
+      "emission_attempt_bytes": 26275666,
+      "emitted_bytes": 26275666,
+      "hash_bytes": 10794772,
+      "json_objects": 70465,
+      "measured_bytes": 26274703,
+      "recipe_acquisition_bit_work": 1000000000,
+      "recipe_reserved_bits": 64000000
+    },
+    "closing_shard_work": {
+      "bit_work": 435859628,
+      "live_bits": 0,
+      "operations": 152594,
+      "peak_bits": 12845056,
+      "reference_storage": 2,
+      "shard_child_paths": 86,
+      "shard_dictionary_keys": 92,
+      "shard_integer_width": 52740,
+      "shard_preflight_nodes": 71158,
+      "shard_slice_setup": 28516
+    },
+    "exit_code": 0,
+    "output": {
+      "bytes": 3515,
+      "path": "code/results/prefix-alignment-readout-v2-large.json",
+      "sha256": "203bd580b2219f80abbe77c0d186c6917df491519b322a7b6a4ddc4638f39316"
+    }
+  },
+  "preparation": {
+    "closing_packaging": {
+      "bit_work": 4418348256,
+      "compression_input_bytes": 196539,
+      "emission_attempt_bytes": 198967,
+      "emitted_bytes": 198967,
+      "hash_bytes": 288024,
+      "json_objects": 16898,
+      "measured_bytes": 199003
+    },
+    "exit_code": 0,
+    "metadata_audit": {
+      "bit_work": 677399941,
+      "live_bits": 235132416,
+      "metadata_float_conversion": 1,
+      "metadata_integer_conversion": 5327,
+      "metadata_record_bytes": 196437,
+      "operations": 227901,
+      "peak_bits": 235132416,
+      "reference_storage": 3137,
+      "shard_child_paths": 5,
+      "shard_dictionary_keys": 6,
+      "shard_integer_width": 7177,
+      "shard_preflight_nodes": 12692,
+      "shard_slice_setup": 3119
+    },
+    "output": {
+      "bytes": 2428,
+      "path": "code/results/prefix-alignment-readout-v2-preparation.json",
+      "sha256": "2f3c362a9bdc6cb48219f21e15d60cf2e683819b54bd0e9381d87f95e17d89eb"
+    }
+  },
+  "producer_calls": {
+    "large": 2,
+    "small": 37
+  },
+  "provenance": "Final closing JSON from four once-only V2 CLI commands; final loading/shard counters also match saved phase summaries.",
+  "schema": "prefix-alignment-readout-closing-ledgers-v2",
+  "small": {
+    "closing_loading": {
+      "bit_work": 923849152,
+      "input_bytes": 582416,
+      "input_integer_conversion": 16234,
+      "live_bits": 40420352,
+      "operations": 598653,
+      "peak_bits": 40420352,
+      "reference_storage": 3
+    },
+    "closing_packaging": {
+      "bit_work": 10427490752,
+      "compression_input_bytes": 19960148,
+      "emission_attempt_bytes": 20199125,
+      "emitted_bytes": 20199125,
+      "hash_bytes": 2358272,
+      "json_objects": 2680784,
+      "measured_bytes": 20196623,
+      "recipe_acquisition_bit_work": 1000000000,
+      "recipe_reserved_bits": 64000000
+    },
+    "closing_shard_work": {
+      "bit_work": 1124554735,
+      "live_bits": 0,
+      "operations": 2744472,
+      "peak_bits": 12845056,
+      "reference_storage": 37,
+      "shard_child_paths": 2101,
+      "shard_dictionary_keys": 767,
+      "shard_integer_width": 1149217,
+      "shard_preflight_nodes": 1583268,
+      "shard_slice_setup": 9082
+    },
+    "exit_code": 0,
+    "output": {
+      "bytes": 30713,
+      "path": "code/results/prefix-alignment-readout-v2-small.json",
+      "sha256": "377352c93f26661f7af030eb58d2c66ea7c575cfe998543a431a5c212fad1508"
+    }
+  }
+}

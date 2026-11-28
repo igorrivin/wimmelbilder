@@ -158,14 +158,22 @@ Lean-checked. New partition cuts or additional readable families can
 give further information; resampling a completed all-scale alignment
 menu cannot.
 
-The integrated prefix solver is under independent review. Its test must
-compare original baseline, public-point baseline, and complete alignment
-using both linear relations and surviving one-hot cells. Record the
-total odd-integer mass of those cells as well as their number. If the
-prefix remains ambiguous, its full-menu dual and candidate geometry
-identify what a further readable family must change. A useful fixed-$N$
-law may control contraction and paid work in expectation; it need not
-bound every seed's cost.
+The integrated prefix solver has passed its
+[39 prescribed controls](prefix-alignment-readout-controls.md). All twelve
+complete small menus have identical original, point and full-alignment
+local relation/value spaces, one unresolved direction and two surviving
+cells. Their full-menu duals are checked against every odd scale by the
+independent oracle. Candidate mass is 4, 5 or 6. Eleven cases have no
+moved nonsingleton cells at any catalogue scale; the twelfth has one
+such scale but its dual still survives. These are fixed-partition
+observations, not a test of the proposed random refinement law.
+
+The actual 2048/4096-bit inputs have 3,073/6,145 full cells and
+9,443,329/37,761,025 dense tensor coordinates. Both geometry checks
+completed and stopped at the prescribed zero-variable cap before rows
+or graph acquisition. No wide alignment or prefix answer is inferred.
+The next acquisition test changes the partition or readable family,
+retaining the existing certificates and all paid work.
 
 The [candidate-mass corollary](onehot-candidate-mass-progress.md) now
 makes that alternative explicit. Filters on different interval partitions

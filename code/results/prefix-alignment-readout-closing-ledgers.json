@@ -1,0 +1,94 @@
+{
+  "arithmetic_reference_calls": 0,
+  "declaration": {
+    "closing_packaging": {
+      "bit_work": 2488481152,
+      "emission_attempt_bytes": 27819,
+      "emitted_bytes": 27819,
+      "hash_bytes": 892241,
+      "json_objects": 2138,
+      "measured_bytes": 27818,
+      "recipe_acquisition_bit_work": 1000000000,
+      "recipe_reserved_bits": 64000000
+    },
+    "exit_code": 0,
+    "loading_work": {
+      "bit_work": 796041792,
+      "input_bytes": 555298,
+      "input_integer_conversion": 15459,
+      "live_bits": 38684800,
+      "operations": 570760,
+      "peak_bits": 38684800,
+      "reference_storage": 3
+    },
+    "output": {
+      "bytes": 27819,
+      "path": "code/results/prefix-alignment-readout-declaration.json",
+      "sha256": "68414858b391c3ce47ae2af407d2062ee3919349274edde852269c69c18ca81b"
+    }
+  },
+  "large": {
+    "executed": false,
+    "reason": "Small phase failed before arithmetic; large gate remained closed."
+  },
+  "preparation": {
+    "closing_packaging": {
+      "bit_work": 4418166016,
+      "compression_input_bytes": 196539,
+      "emission_attempt_bytes": 198958,
+      "emitted_bytes": 198958,
+      "hash_bytes": 286607,
+      "json_objects": 16898,
+      "measured_bytes": 198994
+    },
+    "exit_code": 0,
+    "metadata_audit": {
+      "bit_work": 677399941,
+      "live_bits": 235132416,
+      "metadata_float_conversion": 1,
+      "metadata_integer_conversion": 5327,
+      "metadata_record_bytes": 196437,
+      "operations": 227901,
+      "peak_bits": 235132416,
+      "reference_storage": 3137,
+      "shard_child_paths": 5,
+      "shard_dictionary_keys": 6,
+      "shard_integer_width": 7177,
+      "shard_preflight_nodes": 12692,
+      "shard_slice_setup": 3119
+    },
+    "output": {
+      "bytes": 2419,
+      "path": "code/results/prefix-alignment-readout-preparation.json",
+      "sha256": "1b4d45cb83f3484717ea2fb7494196200f6a1516afe05ddd17e30f4a2853fde1"
+    }
+  },
+  "producer_calls": 0,
+  "provenance": "Closing JSON emitted by the three once-only CLI invocations; no arithmetic call entered.",
+  "schema": "prefix-alignment-readout-closing-ledgers-v1",
+  "small": {
+    "attempt_packaging": {
+      "bit_work": 1108481920,
+      "hash_bytes": 847515,
+      "recipe_acquisition_bit_work": 1000000000,
+      "recipe_reserved_bits": 64000000
+    },
+    "exit_code": 1,
+    "failure_archive_packaging": {},
+    "failure_capsule_packaging": {
+      "bit_work": 654880,
+      "emission_attempt_bytes": 949,
+      "emitted_bytes": 949,
+      "hash_bytes": 949,
+      "json_objects": 87,
+      "measured_bytes": 948
+    },
+    "failure_shard_work": {},
+    "output": {
+      "bytes": 949,
+      "path": "code/results/prefix-alignment-readout-small-failure.json",
+      "sha256": "d16020c319290a03fde377652d10b4beec97c5af962a2a4ffe03b35a1b6f9b39"
+    },
+    "stage": "declaration"
+  }
+}

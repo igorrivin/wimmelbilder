@@ -1303,3 +1303,16 @@ checks every overlap by floor counts and replays every sparse event.
 These are complete two-copy intersections; no factor-prefix gain is
 claimed. The bound implementation contract retains its earlier
 source-review checkpoint.
+
+The [complete prefix alignment solver](prefix_alignment_readout.py)
+uses shared component bins and exact duals to acquire every local valued
+relation supplied by its full alignment menu. It reports both linear
+readout and one-hot candidate semantics, with original scalar corrections.
+The [independent controls](../notes/prefix-alignment-readout-controls.md)
+passed all 37 small outcomes and both declared wide geometry caps.
+All twelve completed small first-prefix menus retained an unresolved
+target; the actual 2048/4096-bit geometry checks stopped before tensor
+allocation and supply no prefix answer. The version 2 checker preserves
+the original zero-call metadata failure and uses a checked declaration
+round trip. Its [fixed protocol](../notes/actual-prefix-alignment-checker-v2-plan.md)
+records fresh destinations, all caps and the unchanged arithmetic inputs.
