@@ -307,3 +307,41 @@ variance alone still leaves the subexponential sample acquisition.
 The next acceptance test therefore concerns their joint price, or
 a cheaper construction with a proved fixed-input progress law.
 An unbiased identity or a short sampled description is insufficient.
+
+## 9. The acquired arithmetic middle and the next bounded join
+
+The [native-character compiler](native-arithmetic-gate-compiler.md)
+now acquires the actual bilinear and inverse-transform middle block
+in polynomial bit work. A complete-ring bilinear character sum is
+zero or a known integer amplitude times one known phase, found by
+gcds and linear transforms. Summing the internal inverse-transform
+frequencies substitutes their unique allowed values; there is no
+internal-frequency enumeration. Input-digit and carry spectra also
+have paid polynomial-precision constructors.
+
+This removes a real statistical cost: exact inverse-transform
+elimination divides the independent-edge sampler's second moment
+by $M^{A^2}$. But its remaining variance is still at least
+$M^{2A^2}-16$ for valid semiprime prefix queries. Thus inexpensive
+independent-frequency samples do not close the expected-time proof.
+That calculation does not bound a different, correlated sampler.
+
+The next concrete acquisition target is the bounded-digit join
+
+$$
+ \sum_{P_i\in I_i,\ Q_j<B}
+ \chi_M\left(\sum_{i,j<L}\gamma_{i+j}P_iQ_j\right).
+$$
+
+Here $I_i$ are the actual prefix intervals and the coefficient matrix
+is Hankel. One complete bounded-input family is acquired: geometric
+frequencies $\gamma_j=tB^j$ reduce the entry to a count of multiples
+in one interval, evaluated by two floor divisions. Averaging just
+that family retains only $PQ=N\pmod M$, so it does not replace
+the full carry constraints. The acquired Gauss-sum formula applies to full residue
+ranges; it cannot replace these digit bounds. The next proof must
+either acquire the bounded join with controlled total work or retain
+its correlations in a sampler with a proved cost-to-progress bound.
+Applying the native compiler inside a chirped crossing also needs
+a closure proof for the additional coupled phases. Local gate
+formulas alone do not provide that closure.

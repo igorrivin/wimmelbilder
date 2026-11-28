@@ -28,6 +28,10 @@ extension would have to reduce.
 Section 221 constructs an unbiased translated-crossing estimator,
 prices one complete sample and derives the exact variance still
 to be controlled on the multiplication queries.
+Section 222 acquires the arithmetic middle block in native characters,
+removes an exact second-moment factor and closes one geometric-frequency
+family of the bounded input join. The general carry-constrained
+contraction remains to be acquired.
 
 One route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
@@ -15790,3 +15794,225 @@ leave the displayed subexponential sample cost to improve for
 the polynomial endpoint. The next theorem must control the joint
 cost and squared Fourier coefficients of the actual multiplication
 queries, or acquire their useful scalar by another construction.
+
+
+## 222. Native characters acquire the arithmetic middle block
+
+The arithmetic gates have a useful basis that differs from the binary
+characters used in the translated crossing. The inverse-transform gate
+is an invertible linear map over an odd-order residue ring. Pinning
+some of its outputs leaves an odd number of settings. Every sum of
+a binary sign over such a fiber is therefore odd and nonzero.
+This statement concerns an isolated gate fiber, not its later joins.
+Native additive characters instead give exact linear cancellation.
+
+Use the source parameters
+
+$$
+ A=2^{s+1},\qquad L=2^{2s+1},\qquad m=4L,\qquad
+ M=2^m+1,\qquad R=\mathbb Z/M\mathbb Z.
+$$
+
+Here $A^2=2L$, and at the source's input-size choice $L^2=\Theta(n)$.
+The modulus $M$ is auxiliary and is not assumed prime. Let
+$\chi(t)=\exp(2\pi i t/M)$. The elementary bilinear sum is
+
+$$
+ S(c,a,b)=\sum_{x,y\in R}\chi(cxy+ax+by).
+$$
+
+For canonical integer representatives put $g=\gcd(c,M)$. Summing
+over $x$ first leaves the actual congruence fiber:
+
+$$
+ S(c,a,b)=M\sum_{y:\,cy=-a}\chi(by).
+$$
+
+There are no solutions if $g\nmid a$. Otherwise acquire $y_0$ by
+solving $(c/g)y_0=-a/g\pmod{M/g}$ with extended gcd. All solutions
+are $y_0+(M/g)j$, $0\le j<g$. Their characters cancel unless
+$g\mid b$. Consequently
+
+$$
+ S(c,a,b)=
+ \begin{cases}
+ 0,&g\nmid a\ \text{or}\ g\nmid b,\\
+ Mg\,\chi(by_0),&g\mid a\ \text{and}\ g\mid b.
+ \end{cases}
+$$
+
+When $c=0$, the only surviving case is $a=b=0$, with value $M^2$;
+set $y_0=0$ directly. The algorithm does not require a factorization
+of $M$ or an inverse of a nonunit.
+[BilinearCharacterSum.lean](../formalization/Wimmelbilder/BilinearCharacterSum.lean)
+checks the
+finite character cancellations and the reduction to the actual
+affine fiber and kernel, under an explicit faithful-character
+hypothesis. The displayed standard character satisfies that
+hypothesis. Its complex instantiation, gcd parameterization and
+the algorithmic costs below are ordinary proofs.
+The [formal scope](../notes/bilinear-character-sum-formalization.md)
+records this boundary explicitly.
+
+This scalar calculation evaluates the source's whole bilinear gate.
+Put $\omega=16\in R$, $\zeta=\omega^A$, and
+$H_{ir}=\zeta^{ir}$. The source root identity gives
+$\zeta^{A/2}=-1$ and
+$H^{-1}_{ri}=A^{-1}\zeta^{-ri}$. These identities hold over the
+composite ring: $A$ is a power of two and is a unit modulo $M$.
+For a gate with label $k$, put
+
+$$
+ J_{ji}=\omega^{-kj}\zeta^{-ij}.
+$$
+
+Its actual message map is
+$\mathrm{MID}_k(u,v)=J((Hu)\odot(Hv))$.
+At input frequencies $\alpha,\beta$ and output frequency $\gamma$,
+make the bijective changes of variables $x=Hu$, $y=Hv$ and acquire
+
+$$
+ \mu=(H^{-1})^T\alpha,\qquad
+ \nu=(H^{-1})^T\beta,\qquad c=J^T\gamma.
+$$
+
+The gate's character entry factors exactly as
+
+$$
+ \sum_{u,v\in R^A}
+ \chi\bigl(\alpha^Tu+\beta^Tv+\gamma^T\mathrm{MID}_k(u,v)\bigr)
+ =\prod_{i<A}S(c_i,\mu_i,\nu_i).
+$$
+
+If the divisibility tests all pass, its acquired value is
+
+$$
+ \mathcal A\chi(e),\qquad
+ \mathcal A=M^A\prod_{i<A}\gcd(c_i,M),\qquad
+ e=\sum_{i<A}\nu_i y_i\pmod M.
+$$
+
+Otherwise it is zero. The amplitude and phase use $O(A(m+1))$
+bits. Direct transforms, gcds, inverses and amplitude multiplication
+give the conservative bound $O((A+1)^2(m+1)^3)$ bit operations
+per entry, including its output. Thus the original $M^{2A}$-term
+sum has a polynomial acquisition algorithm. This is a requested
+entry, not an expansion of the entire frequency table.
+
+There is also a complete join that preserves this acquired form.
+For an inverse-transform matrix $B$, the corresponding gate entry is
+
+$$
+ \sum_{z\in R^A}\chi(\alpha^Tz+\gamma^TBz)
+ =M^A[\alpha+B^T\gamma=0].
+$$
+
+On an internal edge the two frequency signs are opposite. Summing
+the $A$ internal frequencies therefore substitutes the known vector
+$B^T\gamma$ into the bilinear gate and cancels the edge normalizer
+$M^{-A}$ against $M^A$. Doing this at every inverse-transform gate
+acquires the entire middle block as one amplitude and phase in
+polynomial bit work. It does not enumerate the internal frequencies.
+
+The bounded input and carry gates also have acquired character
+entries. A permitted input digit lies in an explicit dyadic interval,
+so its linear phase sum is a shifted geometric sum. For a carry gate,
+put $B_0=2^L$. Its actual condition is
+
+$$
+ c+\kappa=d+B_0\kappa',\qquad
+ 0\le c\le B_0^4,\qquad0\le\kappa<2B_0^4.
+$$
+
+Splitting $c=B_0u+r$ and $\kappa=B_0v+t$ gives the two cases
+$r+t=d$ and $r+t=d+B_0$, each a product of geometric sums.
+The exceptional endpoint $c=B_0^4$ is added separately. The first
+and last carry pins are retained. Residue edges use characters
+modulo $M$ and carry edges modulo $2B_0^4$, preventing aliasing.
+The [full gate compiler](../notes/native-arithmetic-gate-compiler.md)
+gives the formulas and the bit-error bounds. Zero frequencies are
+tested exactly; all other geometric denominators are bounded away
+from zero by the inverse of a known modulus whose bit length is polynomial.
+Thus every requested gate entry, and one complete independent-edge
+sample at supplied frequencies, can be evaluated to absolute error
+$2^{-b}$ in $\mathrm{poly}(n,b)$ bit work. Generating the exact uniform
+frequencies has polynomial expected bit cost. No dense cyclotomic array
+is assumed.
+
+This cheap sampler has a statistical cost that can be proved, not
+guessed. Write $C_{\rm raw}$ for the all-divisor prefix count before
+subtracting the known trivial divisors. In the independent-edge
+sampler $Y$, its Fourier coefficients count locally allowed settings
+with a specified vector of message discrepancies. These coefficients
+are nonnegative integers. Parseval therefore gives
+
+$$
+ \mathbb E Y=C_{\rm raw},\qquad
+ \mathbb E|Y|^2\ge M^{3D},\qquad D=A^2.
+$$
+
+For every valid prefix, this lower bound follows by choosing one
+allowed setting at every input and carry gate and allowing all
+bilinear and inverse-transform settings to vary freely. It does
+not assume that the prefix has a factor completion.
+
+The exact inverse-transform join removes a measurable part of this
+cost. Given all remaining frequencies, its $D$ internal frequencies
+$\eta$ are uniform and must equal one computed vector $f$. If
+$Y_{\rm joined}$ is the acquired sample after that elimination, then
+
+$$
+ Y=M^D[\eta=f]Y_{\rm joined},\qquad
+ \mathbb E|Y|^2=M^D\mathbb E|Y_{\rm joined}|^2,
+$$
+
+and hence
+
+$$
+ \mathrm{Var}(Y)=M^D\mathrm{Var}(Y_{\rm joined})
+                +(M^D-1)|C_{\rm raw}|^2.
+$$
+
+An exponential second-moment factor has been removed by a
+polynomial-time join. The remaining variance is nevertheless at
+least $M^{2D}-|C_{\rm raw}|^2$. For distinct semiprimes,
+$C_{\rm raw}\le4$; subtracting the trivial-divisor contribution
+does not change variance. Thus this independent-frequency sampler
+does not obtain a polynomial variance bound from the new compiler.
+The real-part estimator also has variance at least
+$(M^{2D}-16)/2$: the nonnegative discrepancy counts give
+$\mathbb E Y^2\ge C_{\rm raw}^2$, and the same argument applies
+after the inverse-transform equalities have been restored.
+This statement concerns its actual moments, not a lower bound on
+other sampling rules or factoring algorithms.
+
+The next unacquired join is now explicit. Joining the bounded input
+digits requires sums of the form
+
+$$
+ \sum_{P_i\in I_i,\ Q_j\in[0,B_0)}
+ \chi\left(\sum_{i,j<L}\gamma_{i+j}P_iQ_j\right),
+$$
+
+with the actual prefix intervals $I_i$. The coefficient matrix is
+Hankel. Complete-ring orthogonality cannot be applied to arbitrary
+bounded ranges. One full family does close: for $s\ge1$, set
+$T=B_0^L=qM+1$ and $\gamma_j=tB_0^j\pmod M$. The encoded first
+input runs through one interval $I=[a,b)$, and the second through
+$[0,T)$. Summing its complete periods gives exactly
+
+$$
+ |I|+(T-1)\left(
+ \left\lfloor\frac{b-1}{D_t}\right\rfloor-
+ \left\lfloor\frac{a-1}{D_t}\right\rfloor\right),
+ \qquad D_t=M/\gcd(t,M).
+$$
+
+Two floor divisions acquire this complete bounded-input entry.
+The divisibility $8\mid L$ gives $T=1\pmod M$; $s=0$ is a
+fixed small case. This family by itself tests only a modular product,
+so it cannot replace the full carry constraints.
+A useful next result must acquire the general needed join, or
+preserve enough of it in a changed sampler to prove the required
+joint work and progress bound. Polynomial entry evaluation alone
+does not finish the contraction.

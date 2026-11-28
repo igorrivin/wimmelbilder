@@ -1336,7 +1336,15 @@ network composition, variance, complete sample acquisition and bit costs
 remain ordinary; see
 [the scope](../notes/translated-crossing-sampler-formalization.md).
 
-The library now has 218 theorem-bearing modules
+[BilinearCharacterSum](Wimmelbilder/BilinearCharacterSum.lean)
+derives finite character cancellation, the actual bilinear congruence
+fiber, kernel and translated-coset sums, and the degenerate coefficient
+case. The source ring may be composite; character faithfulness is
+explicit. Its standard complex instantiation, gcd parameterization,
+arithmetic-gate application and costs remain ordinary; see
+[the scope](../notes/bilinear-character-sum-formalization.md).
+
+The library now has 219 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

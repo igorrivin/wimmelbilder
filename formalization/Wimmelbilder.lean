@@ -216,3 +216,4 @@ import Wimmelbilder.BinaryCovarianceTail
 import Wimmelbilder.SharedTailRecurrence
 import Wimmelbilder.UniformTensorRate
 import Wimmelbilder.TranslatedCrossingSampler
+import Wimmelbilder.BilinearCharacterSum

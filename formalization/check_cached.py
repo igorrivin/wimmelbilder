@@ -229,6 +229,7 @@ MODULES = (
     'SharedTailRecurrence',
     'UniformTensorRate',
     'TranslatedCrossingSampler',
+    'BilinearCharacterSum',
 )
 
 
