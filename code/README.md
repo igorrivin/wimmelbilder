@@ -1168,6 +1168,22 @@ The [root-packet compiler](root_lift_packets.py) evaluates complete or
 interval-clipped scale fibers from one lower modular-interval seed. It
 visits at most four lower roots and never lists the implicit upper scales.
 The [implementation note](../notes/root-lift-packet-implementation.md)
-states the exact interface, bounds and retained cap prefixes. The source
-has passed static review; its separate fixed controls are being prepared.
-It does not alter the earlier feature prototype or its frozen menus.
+states the exact interface, bounds and retained cap prefixes. Its
+[declared controls](../notes/halfturn-root-lift-controls.md) passed 3,874
+regular small calls and nine expected caps, followed by 222 complete
+packets on the saved 2048- and 4096-bit inputs. These are packet root
+values, not factor-prefix readouts.
+
+For reproduction, use a separate copy with the generated
+`results/halfturn-root-lift-*` paths absent, preserving the published
+artifacts and the saved public-input file. From the repository root:
+
+```sh
+python3 code/check_root_lift_packets.py prepare
+python3 code/check_root_lift_packets.py declare
+python3 code/check_root_lift_packets.py small
+python3 code/check_root_lift_packets.py large
+```
+
+The commands refuse to overwrite retained artifacts. Source bindings and
+a matching successful small phase are required before the large phase.
