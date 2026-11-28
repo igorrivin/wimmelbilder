@@ -161,6 +161,8 @@ MODULES = (
     'RepeatedTripleCarry',
     'CanonicalTripleCarry',
     'BoundedFiberCost',
+    'CyclicGateInverse',
+    'MixedCarryBlocks',
 )
 
 

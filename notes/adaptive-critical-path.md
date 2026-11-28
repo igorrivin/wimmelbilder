@@ -10,6 +10,23 @@ constructed or sampled publicly, with their costs included.
 
 ## Current tensor branch
 
+Two further exact reductions sharpen the next contraction target.
+[Two separated correction blocks](two-block-carry-amalgamation.md),
+$E_3^bT_sE_3^a$, use only one intervening quotient and hence a
+three-dimensional affine-band problem for a raw seed. Output-prefix
+clipping adds no dimension. Its index, actual-path and uniqueness
+identities are Lean-checked; extending the implementation to these
+general bands is the next local acquisition step.
+
+The [cyclic inverse](cyclic-gate-inverse-amalgamation.md) also has an
+$O(h)$-node recursive expression despite the large full mixed algebra.
+Its quotient-constant readouts are acquired at polynomial cost when the
+lower width is $O(\log h)$. A general requested coefficient instead
+requires an explicitly identified weighted inverse-square carry sum.
+Keep the implicit input-polynomial evaluation and that contraction
+charged. This is a concrete additional tensor route, not a reason to
+expand the entire operator algebra.
+
 The newest acquired closure concerns the canonical correction alphabet
 $1,3,K-3,K-1$ at one width $K=2^h$. Its actual repeated carry paths
 and reflected lifts are Lean-checked. Every correction-only expression
@@ -37,8 +54,10 @@ specialization. The padded integer bands, explicit corner geometry and
 complete normal description are now Lean-checked. The
 [signed cone construction](single-carry-cone-acquisition.md) gives a
 determinant-decreasing acquisition and exact leaf numerator rule, with
-polynomial total encoding. Supplied-term specialization is implemented;
-integrating actual lattice acquisition gives the next charged local
+polynomial total encoding. Bounded native acquisition and supplied-term
+specialization are implemented; the global generating-function identity
+uses the pinned external algorithm rather than replay of every cone
+split. Extending to the general two-block bands gives the next local
 operation. Repeated carry images still require a shared representation
 whose total acquisition and coefficient work are controlled.
 

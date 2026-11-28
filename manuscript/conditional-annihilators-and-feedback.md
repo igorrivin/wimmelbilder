@@ -9378,3 +9378,164 @@ prefix procedure. For each fixed input, their joint expected
 acquisition and readout work is the quantity to bound. It is not
 necessary to acquire their full operator closure, or to make every
 possible profile small.
+
+## 139. Two correction blocks share one intervening quotient
+
+The fixed-dimensional acquisition extends beyond correction-only words.
+Let $K=2^h$, $h\ge2$, $H=K/2$, and let $s$ be a supplied canonical
+odd unit. Consider
+$$
+                         E_3^bT_sE_3^a f.
+$$
+If either depth is at least $h$, the result is zero. Otherwise put
+$A_0=3^a$, $C_0=3^b$, and
+$$
+ \delta_j=-\frac{(H-1)(3^j-1)}2.
+$$
+Section 137 acquires the source intervals $U_a,U_b$ of the two
+correction blocks. The first block sends index $u$ to
+$A_0u+\delta_a$. Multiplication by $s$ sends an arbitrary odd index
+$v_0$ to $(sv_0+(s-1)/2)\bmod H$. Thus, with
+$\gamma=s\delta_a+(s-1)/2$, the intermediate index is
+$$
+                 v=sA_0u+\gamma-Hq.
+$$
+Requiring $v\in U_b\subseteq[0,H)$ determines the integer quotient
+$q$ uniquely. The last correction gives output index
+$w=C_0v+\delta_b$.
+
+For a raw seed
+$$
+ f(u)=[A\le u<B]\,[L\le\alpha u+\beta\bmod p<U],
+ \qquad 0\le A\le B\le H,\quad0\le L\le U\le p,\quad p>0,
+$$
+the exact support is consequently described by just three interval
+bands in integer variables $(u,t,q)$:
+$$
+ \begin{aligned}
+ u&\in[A,B)\cap U_a,\\
+ \alpha u+\beta-pt&\in[L,U),\\
+ sA_0u+\gamma-Hq&\in U_b.
+ \end{aligned}
+$$
+Every accepted source has a unique pair $(t,q)$. Its generating
+monomial has exponent
+$$
+                  C_0sA_0u-C_0Hq+C_0\gamma+\delta_b.
+$$
+The affine map to these three bands has determinant $pH$. Therefore
+the padded-box, signed-cone and specialization construction applies
+in dimension three, independent of both block lengths. Nonzero blocks
+have $O(h)$-bit parameters; arbitrary supplied raw-mask coefficients
+contribute their own encoded lengths. If $s=3^r\bmod K$ is specified
+by a binary exponent, its modular powering costs
+$O(h^2(1+\log(r+1)))$ schoolbook work, in addition to input reading.
+No translation orbit or carry history is enumerated.
+
+This also preserves an entire output-prefix family. A condition
+$P\le w<Q$ replaces $U_b$ by its intersection with
+$$
+ \left[\left\lceil\frac{P-\delta_b}{C_0}\right\rceil,
+       \left\lceil\frac{Q-\delta_b}{C_0}\right\rceil\right).
+$$
+A final reflection replaces the requested output interval by
+$[H-Q,H-P)$ before this step. For fixed $(h,a,s,\alpha,p)$, the cone
+normals remain unchanged as $b$, the interval endpoints and $\beta$
+vary. One catalogue therefore serves these queries. The output linear
+form and transformed field point can change with $b$; their denominator
+evaluations must still be charged.
+
+The result is an exact two-block amalgamation with polynomial
+acquisition in the modulus bit width $h$ and the other supplied encoding
+lengths, not merely in $\log h$. It does not fix the dimension
+for arbitrarily many separated blocks: further intervening modular
+reductions may introduce further quotients. The relevant expected
+complexity parameter is the number of quotients retained after the
+available exact reductions, together with the costs of the reached
+queries. The present single-carry implementation has a more restricted
+third band; this generalized interface requires a separate extension.
+
+`MixedCarryBlocks` checks the actual odd-index multiplication, its
+composition with both gated paths, the two-quotient equivalence and
+uniqueness, and the final affine output, range and reflection. Support
+endpoint acquisition, output-prefix clipping and the generating-function
+and complexity consequences above remain ordinary arguments.
+
+## 140. A short cyclic inverse expression and its quotient readouts
+
+The large mixed algebra of Section 138 still contains structured
+elements with short exact descriptions. Use the cyclic coordinates
+$Q_h=\langle3\rangle\pmod{\{1,-1\}}$, of size $M_h=2^{h-2}$,
+and write the scale-three gate as
+$$
+ e_h(X)=\sum_{j=0}^{M_h-1}\epsilon_{3,2^h}(3^j\bmod2^h)X^j
+ \quad\text{in }R_h=\mathbb F_2[X]/(X^{M_h}-1).
+$$
+Here $h\ge3$, $e_3=X$, and the singleton quotient at width two has
+$e_2=0$. Define $\Omega_m=\sum_{i=0}^{m-1}X^i$: this is the
+constant-one function on the cyclic group, whereas the scalar ring
+identity is the point mass at its identity element.
+
+The quotient map $\pi:R_h\to R_{h-1}$ sums coefficients in each
+two-element fiber. The actual carry identity
+$$
+ \left\lfloor\frac{3x}{2H}\right\rfloor+
+ \left\lfloor\frac{3(x+H)}{2H}\right\rfloor
+ =\left\lfloor\frac{3x}{H}\right\rfloor+1
+$$
+implies $\pi e_h=\Omega_{M_h/2}+e_{h-1}$. Further quotient maps
+kill the constant-one function, so the same form holds at every lower
+quotient. In particular the final augmentation is one and
+$e_h^{M_h}=1$. Its inverse $g_h$ has the exact Frobenius product
+$$
+ g_h(X)=e_h(X)\prod_{j=1}^{h-3}
+       (\Omega_{M_h/2^j}+e_{h-j})(X^{2^j}).
+$$
+
+For an odd-augmentation element $e$ in an even cyclic group algebra,
+$e\Omega=e^{-1}\Omega=\Omega$ and $\Omega^2=0$. Hence
+$(e+\Omega)^{-1}=e^{-1}+\Omega$. Also the quotient of $e_h$ to
+$Q_3$ is $\Omega_2+e_3=1$ for $h\ge4$. With
+$\Omega_{\mathrm{even}}=\sum_iX^{2i}$, these identities give the
+shorter recurrence
+$$
+ \boxed{g_h(X)=e_h(X)g_{h-1}(X^2)+\Omega_{\mathrm{even}}},
+ \qquad g_3=X.
+$$
+This is an $O(h)$-node arithmetic expression with implicit gate inputs,
+inflation, addition and cyclic multiplication. An individual input
+coefficient $e_h[j]$ is acquired in polynomial work by modular powering.
+Its whole generating polynomial is in cyclic exponent coordinates;
+the physical odd-index compact-mask evaluator does not directly
+evaluate it. The expression size therefore leaves its requested
+coefficient contractions to be priced.
+
+Their exact form is now explicit:
+$$
+ g_h[j]=[j\text{ even}]+\sum_{l\bmod M_h/2}
+                  e_h[j-2l]g_{h-1}[l].
+$$
+At $a=3^j\bmod2^h$ and $x=[3^l]\in Q_{h-1}$, the first factor is
+$\epsilon_{3,2^h}(ax^{-2}\bmod2^h)$. Its value is unchanged by
+either sign or lift of $x$. Thus a top coefficient requires a weighted
+inverse-square carry contraction; the current affine interval
+evaluator does not supply that operation.
+
+There is nevertheless an acquired readout family. For $3\le\ell<h$,
+the quotient ring map sends
+$$
+ \pi_{h-\ell}g_h=\Omega_{M_\ell}+g_\ell.
+$$
+Every readout whose weight depends only on $Q_\ell$ therefore reduces
+to the shared lower inverse. Acquire its $M_\ell$ coefficients and
+invert by the Frobenius product. Even elementary polynomial products
+use $O(\ell M_\ell^2)$ binary coefficient work, with gate acquisition
+and weight evaluation additionally charged. For
+$\ell=O(\log h)$ this gives polynomial total work without acquiring
+the top inverse array. Arbitrary factor-prefix weights need not have
+that quotient dependence.
+
+`CyclicGateInverse` checks the actual natural quotient/parity fold
+and the characteristic-two norm and inverse-lift identities. The
+realization by cyclic quotient and inflation maps, the full inverse
+expression, and these acquisition bounds remain ordinary proofs.

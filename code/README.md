@@ -1210,3 +1210,19 @@ signed unimodular generating-function grammar under explicit byte, term
 and integer limits. All 57 [parser controls](../notes/latte-parser-controls.md)
 passed, including malformed data and resource exits. Parsing supplied
 terms does not certify their global generating-function identity.
+
+The [single-carry lattice runner](latte_single_carry.py) submits the
+actual affine bands to a pinned LattE build, parses its signed terms and
+retains every input, output and resource exit. Its
+[controls](../notes/latte-single-carry-controls.md) passed all 14 small
+requests and 16 independent field-value checks. Two 2048-bit acquisitions
+completed with four verified values; both 4096-bit acquisitions stopped
+when the external emptiness checker aborted. Those failures remain
+unchanged in the archive. The field degree was four; these controls
+evaluate carry generating functions, not factor-prefix answers.
+
+Reproduction uses `prepare`, `declare`, `small` and `large` with
+`python3 code/check_latte_single_carry.py`, fresh destinations and the
+exact declared native installation. See the controls note for environment
+bindings and the distinction between local term checks and the external
+algorithm's full generating-function identity.

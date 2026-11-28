@@ -851,7 +851,20 @@ three-preimage property of the field power maps and its execution-cost
 application are ordinary arguments; see
 [the scope note](../notes/bounded-fiber-cost-formalization.md).
 
-The library now has 150 theorem-bearing modules
+[CyclicGateInverse](Wimmelbilder/CyclicGateInverse.lean) checks the
+actual quotient/parity fold of the scale-three gate and the ring
+identities supporting its recursive inverse. The cyclic realization,
+implicit expression size and quotient readout bounds remain ordinary;
+see [the scope note](../notes/cyclic-gate-inverse-formalization.md).
+
+[MixedCarryBlocks](Wimmelbilder/MixedCarryBlocks.lean) checks actual
+odd-index multiplication between two gated scale-three paths, their
+unique two-quotient encoding and affine output with its range and
+reflection. The three-dimensional generating-function acquisition and
+output-prefix catalogue are ordinary consequences; see
+[the scope note](../notes/mixed-carry-blocks-formalization.md).
+
+The library now has 152 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

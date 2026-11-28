@@ -1,0 +1,34 @@
+diff --git a/code/latte/genFunction/maple.cpp b/code/latte/genFunction/maple.cpp
+index 11a23f5..2307353 100644
+--- a/code/latte/genFunction/maple.cpp
++++ b/code/latte/genFunction/maple.cpp
+@@ -21,6 +21,7 @@
+ */
+ 
+ #include <climits>
++#include <cstdlib>
+ #include "maple.h"
+ 
+ /* ----------------------------------------------------------------- */
+@@ -139,6 +140,10 @@ GeneratingFunctionWritingConeConsumer::GeneratingFunctionWritingConeConsumer(con
+   : genfun_stream(genfun_filename.c_str()),
+     first_term(true)
+ {
++  if (!genfun_stream) {
++    cerr << "Cannot open generating-function output `" << genfun_filename << "'." << endl;
++    std::exit(EXIT_FAILURE);
++  }
+ }
+ 
+ 
+@@ -150,6 +155,10 @@ int GeneratingFunctionWritingConeConsumer::ConsumeCone(listCone *cone)
+     writeTermOfGeneratingFunctionToFile(genfun_stream, cone,
+ 					cone->latticePoints->first.length());
+     genfun_stream << endl;
++    if (!genfun_stream) {
++      cerr << "Failed to write or flush generating-function output." << endl;
++      std::exit(EXIT_FAILURE);
++    }
+     first_term = false;
+   }
+   freeCone(cone);
