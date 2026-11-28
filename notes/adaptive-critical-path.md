@@ -392,6 +392,20 @@ is whether they shorten corrected prefix certificates or improve a
 useful-radius law. Repeating these norms alone gives zero, so the next
 extension must retain their interaction with the original masks.
 
+The [half-turn certificate lift](halfturn-root-certificate-lifting.md)
+now controls one such interaction. A coefficient expression in the lower
+root menu lifts through retained seed preimages; its remainder descends
+into one shared lower kernel space. Adjoining $qE$ before descending
+does not increase the retained dimension: it becomes
+$\dim E-\dim(E\cap qE)$. This removes an exponential branching charge
+from the dimension analysis when no other features are acquired. Gross
+new acquisition has a separate square-potential bound on all mixed
+incidences. The next two construction questions are therefore specific:
+acquire those lower coefficient expressions, and evaluate/transform the
+resulting linear combinations of bounded-source restricted masks within
+the charged representation. A scalar lower answer cannot supply the
+coefficient lift, and new source families remain in the acquisition law.
+
 The following structural checkpoint is a decomposition/progress theorem:
 do the reached prefix expressions admit enough such aligned pieces while
 the complete retained representation has polynomial expected visited

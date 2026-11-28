@@ -148,6 +148,7 @@ MODULES = (
     'ScaleSumTransfer',
     'PersistentTensorCells',
     'SharedProbePrefixCoupling',
+    'KernelDimensionDescent',
 )
 
 

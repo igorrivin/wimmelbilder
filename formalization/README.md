@@ -750,7 +750,15 @@ Polynomial fingerprint bounds, semantic-policy compliance and charged
 expected work remain ordinary; see
 [the scope and coupling note](../notes/shared-probe-prefix-coupling.md).
 
-The library now has 137 theorem-bearing modules
+[KernelDimensionDescent](Wimmelbilder/KernelDimensionDescent.lean) proves
+finite mass and exact square-potential telescopes with newly acquired
+dimensions, a gross-acquisition square bound, and separate mixed-incidence
+and other-work accounting. Closure-only inequalities give retained-dimension
+nonincrease and a per-level incidence bound. Actual kernel dimensions,
+coefficient certificates and evaluation costs remain separate; see
+[the scope note](../notes/kernel-dimension-descent-formalization.md).
+
+The library now has 138 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

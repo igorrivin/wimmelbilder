@@ -8600,3 +8600,110 @@ means or a bound on every seed. The exact storage telescope and semantic
 coupling make persistent sharing available for such an argument; the
 arithmetic law for the acquired prefix families is still the theorem
 to establish.
+
+## 129. Half-turn certificate lifting with controlled shared dimension
+
+Fix $M=2^k$, $H=M/2$, $k\ge3$, and odd $N$. On binary functions
+on the odd residues modulo $M$, let
+$$
+ Jf(x)=f(x+H),\qquad q=1+J,\qquad
+ \bar qf(r)=f(r)+f(r+H).
+$$
+The pullback $\iota$ from modulus $H$ satisfies $q=\iota\bar q$.
+On each two-point orbit, $q^2=0$ and
+$\ker q=\mathrm{im}\,q=\mathrm{im}\,\iota$.
+
+Start with any acquired feature space $E$ of dimension $d$. It need
+not be $q$-invariant. Put $r=\dim qE$, $i=\dim(E\cap qE)$, and
+$E^+=E+qE$. Then
+$$
+ \dim E^+=d+r-i,\qquad q(E^+)=qE,
+ \qquad \dim\ker(q|_{E^+})=d-i.
+$$
+Restriction of a kernel function to the canonical half is injective,
+so the shared lower space
+$$
+ E_{\rm lower}=\mathrm{res}\bigl(\ker(q|_{E^+})\bigr)
+ \quad\text{satisfies}\quad
+ \boxed{\dim E_{\rm lower}=d-\dim(E\cap qE)\le d.}
+$$
+Thus adjoining the next half-turn images can increase the temporary
+space to at most $2d$, but cannot increase its descended dimension.
+This is a dimension statement about an acquired space; constructing its
+functions and reading its targets are separate operations.
+
+Here is the coefficient certificate that permits descent. In a working
+space containing the target operands and the required scale companions,
+suppose the projected tensor has an exact retained expression
+$$
+ (\bar q\otimes\bar q)Q=\sum_t\lambda_t\bar G_t
+$$
+in lower diagonal or polar root generators. Each seed has a retained
+preimage. Lift those seeds and use the same scales to obtain top root
+generators $G_t$. The scale actions commute with $q$, hence
+$$
+ R=Q+\sum_t\lambda_tG_t\in\ker(\bar q\otimes\bar q).
+$$
+Compute every lifted generator's actual top root constant. A lower
+constant cannot be reused, since
+$$
+ r_{H,c,N}(\bar qf)=r_{M,c,N}(f)+r_{M,c,N+H}(f).
+$$
+A lower root has two top lifts whose common square belongs to one of
+these two numerator phases. Thus a lower scalar answer alone cannot
+replace the coefficient certificate.
+
+Let $L=\ker(q|_{E^+})$. Choose preimages $p_1,\ldots,p_r$ of a
+basis of $\bar q(E^+)$, and a basis $\ell_1,\ldots,\ell_h$ of
+the full $L$. The independent projected basis tensors force the
+$p_i\otimes p_j$ coefficients of $R$ to vanish. Therefore
+$R\in L\otimes E^++E^+\otimes L$. Writing
+$\ell_j=\iota\bar\ell_j$, residue grouping gives
+$$
+ K_M(N;p_i,\ell_j)=K_H(N;\bar qp_i,\bar\ell_j),
+ \qquad K_M(N;\ell_i,\ell_j)=0.
+$$
+Symmetry combines both mixed orientations, leaving at most $rh$
+lower bilinear incidences. Since $q(E^+)\subseteq L$, all their
+operands lie in the one shared space $E_{\rm lower}$ of dimension
+$h=d-i$. The full kernel can be larger than $q(E^+)$ and must be
+retained. A separate lower family for each summand is unnecessary.
+
+If no other features are acquired and the needed coefficient
+certificates exist in the supplied menus, at most $k$ descents have
+retained dimensions at most $d_0$, temporary dimensions at most $2d_0$
+and at most $kd_0^2$ newly formed mixed incidences. There may be no
+strict dimension decrease, but the modulus width decreases. This
+controls the representation's algebraic dimension along the whole
+descent, rather than multiplying a branching bound at every level.
+
+Additional acquisition has an explicit accounting law. Let $a_t$
+count all newly independent directions added at stage $t$, including
+reacquired directions, and let $r_t$ be the subsequent half-turn rank.
+Then $d_{t+1}+r_t=d_t+a_t$, and
+$$
+ 2r_td_{t+1}+r_t^2+d_{t+1}^2
+                 =d_t^2+2d_ta_t+a_t^2.
+$$
+Summing telescopes. With $S=d_0+\sum_ta_t$, the prefix bound
+$d_t\le d_0+\sum_{j<t}a_j$ yields
+$$
+             2\sum_t r_td_{t+1}+\sum_t r_t^2+d_T^2\le S^2.
+$$
+Thus gross acquisition controls the new mixed incidences even when
+some stages enlarge the family. The finite dimension/potential
+accounting is Lean-checked in `KernelDimensionDescent`; the
+function-space rank computation and certificate lifting above are
+ordinary proofs. Dependent proposals, repeated reductions, output
+coefficients and function evaluation remain separately charged.
+
+Kernel bases can be retained as linear combinations of restricted
+earlier masks. With no new acquisition, successive canonical
+restrictions compose and their coefficient matrices can be composed
+without expanding an expression tree. The current raw feature API,
+however, does not cover every resulting bounded-source restriction or
+its subsequent scale pullback. Compact evaluation and closure of that
+language, together with acquisition of the projected root certificates,
+are the remaining construction requirements. Their successful joint
+first moment can enter Section 128; the dimension bound alone does not
+supply that probability or work law.
