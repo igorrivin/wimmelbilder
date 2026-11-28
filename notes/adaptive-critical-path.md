@@ -10,6 +10,45 @@ constructed or sampled publicly, with their costs included.
 
 ## Current tensor branch
 
+The current route has two concrete arithmetic branches, with a common
+paid-progress gate:
+
+| Branch | Acquired representation | Next decisive statement | What changes the route |
+|---|---|---|---|
+| Joined carry rows | Exact three-state tensors, or six with the range guard, retaining all factor bits | Bound the actual states or contraction work after rows share their multiplicand, beyond the direct $3^t$ tuple count | A small joined automaton gives a direct family algorithm; otherwise prove a visited-state/profile tail or change the contraction order |
+| Moment-derived alignment | Exact atom moments and all scale lifts up to a supplied component-moment valuation cutoff | Show that the resulting complete valued menus acquire useful original-prefix relations at affordable $(E,h)$ | A low-valuation coverage/progress theorem advances this branch; a surviving joint query dual forces more predicates, a larger paid cutoff or a different row family |
+
+For the second branch, $h$ here denotes the moment-valuation cutoff, not
+the source length class. The [odd-moment catalogue](odd-mass-moment-scale-catalogue.md)
+and [bounded-valuation extension](bounded-valuation-moment-scale-catalogue.md)
+replace scale guessing on a **supplied partition** by deterministic paid
+acquisition. The precise candidate-occurrence bound is
+$L_h=\sum_{t\le h}2^t b_t^2$, with coarse work
+$4^E2^h\mathrm{poly}_k(n,e,E,q)$. Full menus are guaranteed for every
+scale whose overlap graph has a component moment of valuation at most
+$h$. High-valuation or zero-moment domains remain outside that coverage;
+their possible usefulness is not disproved. A
+[single-overlay floor recurrence](one-overlay-floor-moments.md) acquires
+first moments directly in $O(en^3)$ schoolbook work, as an ordinary
+algorithm awaiting implementation.
+
+This is distinct from endpoint-seed compilation. That compiler fixes its
+scale coefficients before varying endpoints; moment-derived scales change
+with those endpoints. Its readable-seed counting theorem cannot be invoked
+for this nonlinear policy without another reduction. One may instead choose
+a public partition, acquire its moment catalogue and test its original
+queries, paying each unsuccessful choice. For fixed $k$, the acquisition is
+polynomial when $E,h=O(\log n)$, but useful readout remains an arithmetic
+question. The whole-path alternative is a joint visited tail for
+$2E+h$, including every attempted prefix, rather than uniformly small
+partitions or a product of separate size/progress means.
+
+Both branches must end in verified prefix information and a cost law on
+each fixed $N$'s actually reached histories. A compact row or a complete
+catalogue alone does not supply that law. The branch-changing measurement
+is useful local relation or candidate-mass progress per fully paid trial,
+with failures and retained shared state included.
+
 The next composition question now has a concrete
 [retained carry-row tensor](retained-carry-row-profile.md).
 The full row has an exact three-state description, or six states with its
@@ -74,9 +113,12 @@ each forced overlap block reduces the whole two-scale menu, modulo known
 small-atom stars, to one packet. An actual outside triangle can absorb that
 packet while preserving every original local relation. This is conditional
 on exact atom counts, witnessed connectivity and the named baseline.
-A [bounded control plan](one-overlay-connectivity-controls-plan.md) fixes
-public small and wide cases; source/API implementation and review remain
-before execution. Sampling failure is inconclusive, not target progress.
+The [fixed controls](one-overlay-connectivity-controls.md) have completed:
+six small known-star certificates were obtained, while all four genuine
+wide searches completed but remained inconclusive on nonsmall connectivity.
+The outside-triangle success branch was not exercised. These outcomes
+validate the specified acquisition and retained-prefix checks; they do not
+give a wide no-gain certificate, useful target progress or a sampling law.
 
 
 The current expected-work target allows rare expensive representations.

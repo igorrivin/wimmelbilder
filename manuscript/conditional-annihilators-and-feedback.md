@@ -13253,3 +13253,116 @@ words. A direct horizontal description may have $3^t$ carry-state tuples
 for $t$ rows. The next closure theorem must control this joined
 representation and its prefix readout. The single-row construction gives
 a concrete compact tensor even where every affine XOR profile is large.
+
+
+## 191. Acquire alignment scales from mask moments
+
+Fix $K=2^n$, $n\ge1$, and a full partition of its odd residues into $E$
+realized atoms. For an atom union $A$, put
+
+$$
+ c(A)=|A|,\qquad s(A)=\sum_{x\in A}x\pmod K.
+$$
+
+An actual alignment $\gamma A=B$ by an odd scale gives $c(A)=c(B)$
+and $\gamma s(A)=s(B)$. If $c(A)$ is odd, then $s(A)$ is odd and
+
+$$
+                         \gamma=s(B)s(A)^{-1}\pmod K.
+$$
+
+This supplies one candidate, followed by an exact image test. For equal
+cardinalities, $|\gamma A\cap B|=|A|$ is equivalent to $\gamma A=B$.
+Moment equality alone is insufficient. If any atom has odd mass,
+toggling it pairs even and odd unions: exactly $2^{E-1}$ unions are odd,
+giving at most $4^{E-1}$ ordered candidate pairs.
+
+The moments have a fixed-dimensional acquisition. In the fixed-$k$
+modular-overlay presentation, physical points are $2u+1$ and an atom
+branch has a unique quotient tuple in dimension $k+1$. Adjoin the integer
+coordinate $0\le v\le2u$. Its $2u+1$ choices over each admitted $u$
+make the dimension-$k+2$ lattice count the actual first physical moment.
+The polytope is bounded, all coefficients have $O(n)$ bits, and its answer
+is below $K^2$. Sum the disjoint branches using the same fixed-dimensional
+counting theorem.
+
+OddMomentScaleCatalogue.lean checks actual finite-mask transport, derives
+the moment's coprimality from odd cardinality, constructs its inverse
+ratio, and proves unique decoding and the candidate-image equivalence.
+It also checks the extra-coordinate finite-set cardinality. Succinct
+count acquisition, catalogue coverage and costs are ordinary consequences.
+
+The construction extends to even masks. Give a nonzero canonical moment
+its valuation $\nu(s)=v_2(s)$, and put $\nu(0)=n$. An odd alignment
+preserves valuation. For common valuation $t<n$, put $M=2^{n-t}$,
+$a=s(A)/2^t$ and $b=s(B)/2^t$. Both $a,b$ are odd. The exact list is
+
+$$
+ \gamma=\gamma_0+jM,\qquad
+ \gamma_0=ba^{-1}\bmod M,\qquad 0\le j<2^t.
+$$
+
+These are exactly the $2^t$ odd moment-compatible residues modulo $K$.
+MomentScaleLifts.lean checks the actual finite lift set, its cardinality,
+bounds and oddness, and equivalence with the scaled congruence, given the
+reduced residue and coprimality. Valuation extraction remains separate.
+Zero moments impose no scale restriction and are excluded from this rule.
+
+For $0\le h<n$, enumerate pairs of unions with the same moment valuation
+$t\le h$, optionally requiring equal cardinality. If $b_t$ counts unions
+of valuation $t$, candidate occurrences satisfy
+
+$$
+ L_h=\sum_{t=0}^h2^t b_t^2\le2^h4^E.
+$$
+
+At each distinct scale acquire its complete overlap graph and valued
+component relations. Let $C_j$ be its left component unions and put
+$\mu(\gamma)=\min_j\nu(s(C_j))$. Every aligned atom union is a union
+of disjoint components. Divisibility of all component moments by $2^r$
+implies divisibility of every union moment, and a minimizing component
+attains the minimum. Thus every scale with $\mu(\gamma)\le h$ is
+acquired. Flagging graphs by this condition gives the exact catalogue of
+that class. Additional acquired scales need not be discarded.
+
+This strictly extends odd-domain coverage. For $n\ge3$, the one-overlay
+predicate $[2u\bmod(K/2)=0]$ gives atoms $A=\{1,1+K/2\}$ and its
+complement. Both have even mass. The nonidentity scale $1+K/2$ preserves
+both, whose moments have valuation one. The odd catalogue is empty,
+whereas cutoff one acquires this scale. This proves coverage, without
+asserting factor-prefix gain on that family.
+
+All original query masks remain atom unions. For fixed $k$, exact graph
+acquisition, root values, baseline and coordinate construction, and
+streaming elimination give total work
+
+$$
+ (2^E+L_h)\,\mathrm{poly}_k(n,e,E,q)
+ \le2\cdot4^E2^h\,\mathrm{poly}_k(n,e,E,q).
+$$
+
+Union preparation is paid even when the candidate list is empty. This
+is polynomial for $E,h=O(\log n)$ and fixed $k$.
+
+Expected work also permits larger values on rare reached trials.
+Suppose the remaining public dimensions have polynomial bounds and trial
+$v$ costs at most $p(n)2^{Z_v}$, with $Z_v=2E_v+h_v\le D(n)$.
+For actual visit indicators $I_v$, including failed trials, set
+$J=\sum_vI_v$ and $H_d=\sum_vI_v[Z_v\ge d]$. Then
+
+$$
+ \sum_v I_v2^{Z_v}=J+\sum_{d=1}^{D}2^{d-1}H_d.
+$$
+
+Consequently $\mathbb EJ\le A(n)$ and $2^d\mathbb EH_d\le B(n)$
+imply expected catalogue work at most $p(n)(A(n)+D(n)B(n)/2)$.
+This is the finite histogram identity, with nonnegative limits for an
+unbounded execution. Correlated visits, cutoffs and atom counts stay inside
+the same expectation. Other work and completion still need their own bounds.
+
+The next arithmetic question is useful original relations at affordable
+component-moment valuations under the actual partition law. Moment-derived
+scales depend on its endpoints; the existing endpoint-seed compiler fixes
+scale coefficients before varying those endpoints. Per-partition
+acquisition is constructive, while the needed progress or joint-cost law
+remains to be proved.

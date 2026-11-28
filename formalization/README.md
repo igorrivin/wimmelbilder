@@ -1151,7 +1151,22 @@ uniqueness, output width, and exact whole-word readout iff. The
 six-state guarded tensor and joined-row cost remain ordinary;
 see [the scope](../notes/three-state-carry-row-formalization.md).
 
-The library now has 194 theorem-bearing modules
+[OddMomentScaleCatalogue](Wimmelbilder/OddMomentScaleCatalogue.lean)
+derives the first-moment transport of actual finite unit masks, constructs
+the moment inverse from odd cardinality, and proves unique alignment
+decoding and its exact candidate-image test. An actual extra-coordinate
+finite set has cardinality equal to the physical first moment.
+Succinct lattice counting, catalogue coverage and costs remain ordinary;
+see [the scope](../notes/odd-moment-scale-catalogue-formalization.md).
+
+[MomentScaleLifts](Wimmelbilder/MomentScaleLifts.lean) constructs the
+exact finite solution list after cancelling a common divisor from a moment
+congruence. Its membership, cardinality and oddness are checked, including
+the dyadic $2^t$ count. Valuation extraction and the acquired catalogue's
+component coverage remain ordinary;
+see [the scope](../notes/moment-scale-lifts-formalization.md).
+
+The library now has 196 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

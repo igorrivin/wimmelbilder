@@ -192,3 +192,5 @@ import Wimmelbilder.InverseMatchingRepair
 import Wimmelbilder.RankDeficitProfileTail
 import Wimmelbilder.RetainedCarryRowAddition
 import Wimmelbilder.ThreeStateCarryRow
+import Wimmelbilder.OddMomentScaleCatalogue
+import Wimmelbilder.MomentScaleLifts

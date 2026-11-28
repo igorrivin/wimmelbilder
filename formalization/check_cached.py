@@ -205,6 +205,8 @@ MODULES = (
     'RankDeficitProfileTail',
     'RetainedCarryRowAddition',
     'ThreeStateCarryRow',
+    'OddMomentScaleCatalogue',
+    'MomentScaleLifts',
 )
 
 
