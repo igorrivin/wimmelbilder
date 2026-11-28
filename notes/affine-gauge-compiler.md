@@ -33,8 +33,10 @@ product gives
 
 \[
 Z=\sum_x\prod_v A_v(x)
- +2\sum_v\sum_x B_v(x)\prod_{u\ne v}A_u(x)\pmod4.                 \tag{1}
+ +2\sum_v\sum_x B_v(x)\prod_{u\ne v}A_u(x)\pmod4.
 \]
+
+Equation (1).
 
 The first sum counts the solutions to one affine Boolean system. If it is
 consistent with nullity \(d\), its contribution is \(2^d\bmod4\).
@@ -71,21 +73,25 @@ L=\begin{pmatrix}1&0\\1&1\end{pmatrix},\quad
 U=L^T.
 \]
 
-The six elements of \(\operatorname{GL}_2(\mathbb F_2)\) partition into
+The six elements of \(\mathrm{GL}_2(\mathbb F_2)\) partition into
 
 \[
 \mathcal C_0=\{I,X\},\qquad
 \mathcal C_L=\{L,XL\},\qquad
-\mathcal C_U=\{U,XU\}.                                      \tag{2}
+\mathcal C_U=\{U,XU\}.
 \]
+
+Equation (2).
 
 For a contracted edge choose a matrix \(M\) on one endpoint and
 \(M^{-T}\) on the other. This preserves the contraction. In particular,
 
 \[
 \mathcal C_0^{-T}=\mathcal C_0,\qquad
-\mathcal C_L^{-T}=\mathcal C_U.                              \tag{3}
+\mathcal C_L^{-T}=\mathcal C_U.
 \]
+
+Equation (3).
 
 The matrices displayed above have determinant \(1\) or \(-1\) as integer
 matrices. They are therefore invertible modulo four. To implement the
@@ -118,8 +124,10 @@ the complete affine-support classifications are
 C&\mathcal C_0&\mathcal C_0&\mathcal C_0\\
 Q&\mathcal C_0&\mathcal C_0&\mathcal C_0\\
 A&\mathcal C_L&\mathcal C_L&\mathcal C_U.
-\end{array}                                                   \tag{4}
+\end{array}
 \]
+
+Equation (4).
 
 Each row denotes a Cartesian product, with exactly eight valid triples.
 Every scalar or unary binary tensor already has affine support after any
@@ -146,14 +154,16 @@ Consequently a basis taking \(C\) to affine support must preserve the
 two coordinate root lines of this pencil at each leg. Over
 \(\mathbb F_2\) these are precisely the permutation matrices \(I,X\).
 For \(Q\), the basis must preserve the unique direction \((1,1)\),
-whose stabilizer in \(\operatorname{GL}_2(\mathbb F_2)\) is again
+whose stabilizer in \(\mathrm{GL}_2(\mathbb F_2)\) is again
 \(\{I,X\}\). This proves the first two rows of (4).
 
 Finally, direct tensor multiplication over \(\mathbb F_2\) gives
 
 \[
-A=(L\otimes L\otimes U)C.                                  \tag{5}
+A=(L\otimes L\otimes U)C.
 \]
+
+Equation (5).
 
 Since \(L^2=U^2=I\), the first row of (4) applied to (5) gives exactly
 its third row.
@@ -168,8 +178,10 @@ Assign the allowed basis set in (4) to each incident leg. On an edge
 whose endpoint sets are \(S,T\), test
 
 \[
-S\cap T^{-T}\ne\varnothing.                                \tag{6}
+S\cap T^{-T}\ne\varnothing.
 \]
+
+Equation (6).
 
 The network admits an affine-parity gauge **if and only if** every edge
 passes (6). Necessity follows from (4). For sufficiency, independently
@@ -212,8 +224,10 @@ bounded general interface.
 Fuse an AND output with a COPY tensor, leaving the four-leg tensor
 
 \[
-F(a,b,z_1,z_2)=[z_1=z_2=ab].                                \tag{7}
+F(a,b,z_1,z_2)=[z_1=z_2=ab].
 \]
+
+Equation (7).
 
 Across the cut \((a,z_1)\mid(b,z_2)\), with rows and columns in
 lexicographic binary order, its matrix is

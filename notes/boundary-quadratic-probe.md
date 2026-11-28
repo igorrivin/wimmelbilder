@@ -27,8 +27,10 @@ then reduces the resulting ambient rows modulo \(R\). A dependency basis
 of those normal-form columns is exactly
 \[
                         R_B=F_2^y\cap\phi^{-1}(R),
-             \qquad \phi(y_i)=f_i(x).                              \tag{1}
+             \qquad \phi(y_i)=f_i(x).
 \]
+
+Equation (1).
 It records both kernel and image ranks and checks their sum against the
 number of columns. Every saved kernel vector is also checked by lifting
 it and reducing its image to zero. Noninjective substitution, constants

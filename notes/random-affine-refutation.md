@@ -19,8 +19,10 @@ Among the \(2^r-1\) nonzero linear functionals on \(U\), exactly
 probability
 
 \[
- \theta_r=\frac{2^{r-1}-1}{2^r-1}\ge\frac13.                 \tag{1}
+ \theta_r=\frac{2^{r-1}-1}{2^r-1}\ge\frac13.
 \]
+
+Equation (1).
 
 The other half contains no genuine factor. It is nevertheless a nonempty
 affine subset of the candidate cover, of dimension \(r-1\); finding its
@@ -32,7 +34,7 @@ class is not a factor-acquisition event.
 The finite cardinality and one-third inequality are **Lean-checked** in
 [AffineCaseSplit](../formalization/Wimmelbilder/AffineCaseSplit.lean).
 The same module checks
-\(\operatorname{aff}_{\mathbb F_2}\{p,q\}=\{p,q\}\), using arbitrary
+\(\mathrm{aff}_{\mathbb F_2}\{p,q\}=\{p,q\}\), using arbitrary
 finite affine combinations, and soundness of combining branch covers
 by their affine hull and intersecting with a previous cover. Merely being
 closed under binary affine combinations would be vacuous over this field;
@@ -67,8 +69,10 @@ An even simpler fixed-cost trial uses one ambient word and treats a
 constant restriction as failure. Its favorable geometric probability is
 
 \[
- (1-2^{-r})\theta_r=\frac12-2^{-r}\ge\frac14.               \tag{2}
+ (1-2^{-r})\theta_r=\frac12-2^{-r}\ge\frac14.
 \]
+
+Equation (2).
 
 Repeated directions are allowed; filtering previously tried directions
 would change this law. The actual large and small seed records use
@@ -109,10 +113,12 @@ enumerate at most two first-factor candidates and verify division and
 the original constraints. Thus sufficient total expected bounds are
 
 \[
- \frac{3\alpha M}{\eta}+\operatorname{poly}(n)
+ \frac{3\alpha M}{\eta}+\mathrm{poly}(n)
  \quad\hbox{or}\quad
- \frac{4\alpha M}{\eta}+\operatorname{poly}(n),              \tag{3}
+ \frac{4\alpha M}{\eta}+\mathrm{poly}(n),
 \]
+
+Equation (3).
 
 respectively, together with charged initial preparation. Stopping at
 rank \(c\log_2n\) instead permits polynomial candidate enumeration.

@@ -13,15 +13,19 @@ The matrix sampler assumes $\beta\ne0$, a public check proving that
 $\chi|_K$ is nonzero. It chooses a binary matrix $A$ subject to
 
 \[
-                         \beta A=\alpha.                  \tag{1}
+                         \beta A=\alpha.
 \]
+
+Equation (1).
 
 The resulting arithmetic generators are
 
 \[
 c_i=a_i\prod_j b_j^{A_{ji}},\qquad d_j=b_j^2,
-\qquad S_A=\langle c_i,d_j\rangle.                          \tag{2}
+\qquad S_A=\langle c_i,d_j\rangle.
 \]
+
+Equation (2).
 
 ## 1. Exact kernel with a linear number of multiplications
 
@@ -39,8 +43,10 @@ choose a pivot $t=g_s$ with $\varepsilon_s=1$ and set
 
 \[
                     \langle h_1,\ldots,h_m\rangle
-                         =K\cap\ker\chi.                 \tag{K}
+                         =K\cap\ker\chi.
 \]
+
+Equation (K).
 
 Every $h_i$ is in the kernel. Conversely, a word
 $g=\prod_i g_i^{n_i}$ in the kernel has $\sum_i n_i\varepsilon_i=2r$
@@ -101,8 +107,10 @@ uniform on them. It does not enumerate the full $2^{k^2}$ family.
 
 \[
                  K^2\subseteq S_A\subseteq K\cap\ker\chi
-                 \quad\text{and}\quad S_A\ne K.            \tag{3}
+                 \quad\text{and}\quad S_A\ne K.
 \]
+
+Equation (3).
 
 **Proof.** The upper containment follows from
 $\chi(c_i)=\alpha_i+\sum_j\beta_jA_{ji}=0$ and $\chi(b_j^2)=0$.
@@ -141,12 +149,14 @@ Consequently
 
 \[
 \Pr(S_A=K^2)=2^{-k},\qquad
-\Pr(S_A=K\cap\ker\chi)=1-2^{-k}.                         \tag{4}
+\Pr(S_A=K\cap\ker\chi)=1-2^{-k}.
 \]
 
-If $\dim V=2$ but $\operatorname{rank}W=1$, then $\lambda$ is nonzero on
-$\operatorname{im}W$. The constraints uniquely determine each output column,
-and the combined span condition $\operatorname{span}(U,W)=V$ makes
+Equation (4).
+
+If $\dim V=2$ but $\mathrm{rank}W=1$, then $\lambda$ is nonzero on
+$\mathrm{im}W$. The constraints uniquely determine each output column,
+and the combined span condition $\mathrm{span}(U,W)=V$ makes
 $S_A=K\cap\ker\chi$ for every allowed $A$. If $\dim V=1$, then
 $S_A=K^2=K\cap\ker\chi$ for every allowed $A$.
 
@@ -170,7 +180,7 @@ The arithmetic bounds are:
 - $2k$ raw gcds and at most $4k$ Jacobi evaluations;
 - exactly $k(k-1)$ random bits for the matrix;
 - $O(k^2/\log(k+1))$ modular multiplications, using the shared tables below;
-- $O(k^2+kn)$ bits of integer payload, where $n=\operatorname{bitlength}N$.
+- $O(k^2+kn)$ bits of integer payload, where $n=\mathrm{bitlength}N$.
 
 Split the $b_j$ into blocks of width at most $h$. For a block of size $r$,
 cache every subset product. The identity and its $r$ singleton products
@@ -205,8 +215,10 @@ With schoolbook modular multiplication and a conservative cubic Euclidean
 bound for gcd/Jacobi operations, a sufficient specialization is
 
 \[
-                 O\!\left(\frac{k^2n^2}{\log(k+1)}+kn^3\right). \tag{5}
+                 O\!\left(\frac{k^2n^2}{\log(k+1)}+kn^3\right).
 \]
+
+Equation (5).
 
 The [compilation note](monomial-compilation-complexity.md) proves a matching
 worst-case and typical $\Omega(k^2/\log k)$ gate bound in a formal

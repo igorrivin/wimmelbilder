@@ -44,8 +44,10 @@ old shared-matrix routine returns a basis of
 \]
 Gaussian union of these bases returns
 \[
-                \sum_{b=1}^B Q^{(b)}=\sum_{\ell\in S}Q_\ell.       \tag{1}
+                \sum_{b=1}^B Q^{(b)}=\sum_{\ell\in S}Q_\ell.
 \]
+
+Equation (1).
 Thus completed batching gives exactly the full unbatched pooled row space,
 not an approximation. This assertion relies on keeping the residual
 generator list, variable coordinates, degree and multiplier budget fixed
@@ -76,8 +78,10 @@ Let \(v\) be the current variable count, \(s=|S|\), and
 \]
 With \(B=\lceil s/8\rceil\), the completed calls generate exactly
 \[
-                             B R_0+2sP                              \tag{2}
+                             B R_0+2sP
 \]
+
+Equation (2).
 matrix rows. The corresponding unbatched call generates \(R_0+2sP\).
 Batching therefore costs \((B-1)R_0\) extra base rows, as well as their
 elimination work. The implementation does not claim to retain the base

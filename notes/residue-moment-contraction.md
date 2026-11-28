@@ -34,8 +34,10 @@ Attach the unary weight \(1+x_j\epsilon_j\) to the existing digit containing bit
 \[
 Z_D=\sum_{s\in S}\prod_j(1+x_j(s)\epsilon_j)
    =|S|+\sum_j a_j\epsilon_j,\qquad
-a_j=\sum_{s\in S}x_j(s)\pmod2. \tag{1}
+a_j=\sum_{s\in S}x_j(s)\pmod2.
 \]
+
+Equation (1).
 
 The implementation packs these \(n+1\) coefficients into one nonnegative
 integer: bit zero is the scalar, and bit \(j+1\) is the coefficient of
@@ -43,8 +45,10 @@ integer: bit zero is the scalar, and bit \(j+1\) is the coefficient of
 \(a\in\mathbb F_2\) and nilpotent vector \(v\), multiplication is
 
 \[
-(a+v)(b+w)=ab+aw+bv. \tag{2}
+(a+v)(b+w)=ab+aw+bv.
 \]
+
+Equation (2).
 
 Choose an index \(i\) for which \(a_i=1\). For the second pass use
 
@@ -59,16 +63,20 @@ Give bit \(i\) the weight \(1+x_i u\), and other bits the weights
 \[
 Z_{E_i}=|S|+a_i u+\sum_{j\ne i}a_j\epsilon_j
        +\sum_{j\ne i}b_{ij}u\epsilon_j,
-\qquad b_{ij}=\sum_{s\in S}x_i(s)x_j(s)\pmod2. \tag{3}
+\qquad b_{ij}=\sum_{s\in S}x_i(s)x_j(s)\pmod2.
 \]
+
+Equation (3).
 
 The diagonal is \(b_{ii}=a_i\). Each \(D_i\) block has dimension \(n\), so the
 packed second coefficient has exactly \(2n\) bits. With low block \(A\) and high
 block \(B\), it represents \(A+uB\), and
 
 \[
-(A+uB)(C+uD)=AC+u(AD+BC). \tag{4}
+(A+uB)(C+uD)=AC+u(AD+BC).
 \]
+
+Equation (4).
 
 This uses three applications of (2), with no quadratic list of mixed
 coefficients. Both multiplication algorithms use \(O(n)\) bit operations;

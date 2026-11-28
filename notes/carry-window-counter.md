@@ -24,15 +24,19 @@ For Boolean operand bits define
 \[
  S_k=\sum_{i+j=k}x_i y_j,
  \qquad R_k=\left[\sum_{j=0}^{b}2^j(N_{k+j}-S_{k+j})\right]_M.
- \tag{1}
+
 \]
+
+Equation (1).
 
 Terms beyond the product length are zero; brackets select the least
 nonnegative residue. The predicates are
 
 \[
- R_0=0,\qquad R_k\le C\quad(1\le k<L).                 \tag{2}
+ R_0=0,\qquad R_k\le C\quad(1\le k<L).
 \]
+
+Equation (2).
 
 The builder also pins the low and high bit of both operands to one and
 accepts at most two additional arbitrary first-factor bit pins. An
@@ -67,8 +71,10 @@ number of partial-product occurrences is
 
 \[
  \sum_{i<\alpha,j<\beta}\bigl(1+\min(i+j,b)\bigr).
- \tag{3}
+
 \]
+
+Equation (3).
 
 There is at most one additional constant per window. This is
 \(O(n^2\log n)\) terms, with coefficient bit length \(O(\log n)\).
@@ -93,8 +99,10 @@ sorted by their complete polynomial tuples, not by a fingerprint.
 For one fixed public variable order, a state is
 
 \[
-       (j,\mathcal P),                                  \tag{4}
+       (j,\mathcal P),
 \]
+
+Equation (4).
 
 where j is the next position and \(\mathcal P\) is the full canonical
 residual conjunction. Including j is essential: two equal predicates
@@ -155,9 +163,11 @@ and each nonterminal state requests at most two children. The exact trie,
 normalization and arithmetic therefore give
 
 \[
-       \operatorname{poly}(n)\,(U+1)
-       \quad\text{bit work and storage}.                 \tag{5}
+       \mathrm{poly}(n)\,(U+1)
+       \quad\text{bit work and storage}.
 \]
+
+Equation (5).
 
 Here index lengths remain polynomial because the full depth-q binary
 tree has fewer than \(2^{q+1}\) nodes. This bound includes key construction
@@ -185,8 +195,10 @@ Assume the low t bits of both operands are fixed, top and low bits have
 their public pins, and
 
 \[
-             2t\le\min(\alpha-2,\beta-2).                \tag{6}
+             2t\le\min(\alpha-2,\beta-2).
 \]
+
+Equation (6).
 
 Consider surviving nonfalse states at this cut. Put
 \(j=\beta-2\), the highest free y bit. For each \(i<t\), the

@@ -6,7 +6,7 @@ Let R be a subspace of a module, and let f_i be linear operators. Write
 \]
 Suppose a second finite family satisfies
 \[
- g_j=a_j\operatorname{id}+\sum_i b_{ji}f_i.
+ g_j=a_j\mathrm{id}+\sum_i b_{ji}f_i.
 \]
 Every g_j(r), for r∈R, belongs to T_f(R). Hence T_g(R)⊆T_f(R).
 If each f_i also has an affine linear expression in the g_j and the

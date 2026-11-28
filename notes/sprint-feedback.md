@@ -13,8 +13,10 @@ $$
 The operation studied here is
 
 $$
-\Psi_E(c)=c\left(\frac{B_E(c)}{A_E(c)}\right)^2. \tag{1}
+\Psi_E(c)=c\left(\frac{B_E(c)}{A_E(c)}\right)^2.
 $$
+
+Equation (1).
 
 This reverses the coefficient ratio and does not remove the endpoints. Both differences matter: (1) is not the archived first-two-coefficient rule for $(1+X)^N-1-X^N$. The full power can nevertheless be obtained from that residual by adding back its two known endpoints when $E=N$.
 
@@ -37,8 +39,10 @@ If $A_E\ne0$, take $x'=xB_E/A_E$. Then $(x')^2=\Psi_E(c)$, and
 $$
 \frac{1+x'}{1-x'}
  =\frac{A_E+B_Ex}{A_E-B_Ex}
- =z^E. \tag{2}
+ =z^E.
 $$
+
+Equation (2).
 
 The hypotheses $1-x\ne0$ and $A_E\ne0$ make every displayed denominator nonzero. The factor $A_E-B_Ex=(1-x)^E$ is nonzero as well. Replacing $x$ by $-x$ replaces $z$ by $z^{-1}$, so the square $c$ identifies inverse pairs. Equation (2) is a semiconjugacy on that quotient, not a mixing assertion.
 
@@ -66,8 +70,10 @@ $$
 \boxed{\quad
 b_\ell(E,t)=
 \frac{\gcd(\ell-1,2E^t)+\gcd(\ell+1,2E^t)-4}{2(\ell-1)}.
-\quad} \tag{3}
+\quad}
 $$
+
+Equation (3).
 
 This is an actual basin calculation: it accounts for repeated source-dependent updates, not fresh resampling. For arbitrary $E,N$, it is a *local zero* law. Simultaneous zeros at both prime factors can have gcd $N$, so (3) must not be presented as a general factor-success probability.
 
@@ -89,8 +95,10 @@ $$
 \boxed{\quad
 \Pr(\text{factor by depth }t\mid c\text{ unit})
  =\frac{p^{\min(t,v)}-1}{q-1}.
-\quad} \tag{4}
+\quad}
 $$
+
+Equation (4).
 
 For $N=5\cdot101$, the rate grows from $4/100$ after one acquisition to $24/100$ after two, then stays there. For $N=13\cdot53$, it is $12/52$ from the first acquisition onward. For $11\cdot17$ and $17\cdot29$, it is zero at every depth. These are predetermined arithmetic controls, not a search for favorable examples or a claim of a new promised factoring class.
 

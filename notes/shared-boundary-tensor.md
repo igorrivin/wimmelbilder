@@ -23,8 +23,10 @@ for the seven middle first-factor bits. The two rows have monomial-mask
 supports
 \[
  A:\ \{5,8,9,10,12,14,18,19,21,24\},\qquad
- B:\ \{64,66,68,70,72,74,76,96,98,100\}.                 \tag{1}
+ B:\ \{64,66,68,70,72,74,76,96,98,100\}.
 \]
+
+Equation (1).
 Mask \(m\) means \(\prod_{i:m_i=1}x_i\), with coefficients in
 \(\mathbb F_2\). The producer derives these rows from the frozen source
 preimage; it does not use fixture factors to select or construct them.
@@ -33,16 +35,18 @@ or tuning.
 
 Their scopes are
 \[
- \operatorname{vars}(A)=\{0,1,2,3,4\},\qquad
- \operatorname{vars}(B)=\{1,2,3,5,6\}.
+ \mathrm{vars}(A)=\{0,1,2,3,4\},\qquad
+ \mathrm{vars}(B)=\{1,2,3,5,6\}.
 \]
 Thus \(s=(x_1,x_2,x_3)\) is the shared separator. The private variable
 pairs are \(a=(x_0,x_4)\) and \(b=(x_5,x_6)\). Define natural-number
 tables
 \[
  T_A(s)=\sum_{a\in\{0,1\}^2}[A(s,a)=0],\qquad
- T_B(s)=\sum_{b\in\{0,1\}^2}[B(s,b)=0].                 \tag{2}
+ T_B(s)=\sum_{b\in\{0,1\}^2}[B(s,b)=0].
 \]
+
+Equation (2).
 Each table requires exactly \(8\cdot4=32\) evaluations of one five-bit
 local polynomial. All private assignments, including multiplicities, are
 retained in the count. The result also saves four-bit local validity masks
@@ -69,16 +73,20 @@ Distributivity therefore gives
 \[
  \begin{aligned}
  C&=\sum_s\sum_a\sum_b [A(s,a)=0][B(s,b)=0]\\
-  &=\sum_s T_A(s)T_B(s)=84.                              \tag{3}
+  &=\sum_s T_A(s)T_B(s)=84.
  \end{aligned}
 \]
+
+Equation (3).
 There is one separator assignment \(s\) in this expression. Replacing
 the two occurrences by independent separator assignments defines a
 different problem on ten variables, whose count is
 \[
  \left(\sum_sT_A(s)\right)\left(\sum_sT_B(s)\right)
- =24\cdot28=672.                                        \tag{4}
+ =24\cdot28=672.
 \]
+
+Equation (4).
 
 Separately, \(A=0\) allows 24 of its 32 local assignments, and \(B=0\)
 allows 28. Lifted to the seven-variable domain, those counts are 96 and

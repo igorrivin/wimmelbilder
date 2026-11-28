@@ -18,8 +18,10 @@ where \(A_v\) is the zero-one indicator of that support and \(B_v\) is a
 zero-one local table. This decomposition uses a four-entry lookup, not
 division by two in a ring. Then
 \[
- Z(T)=Z(A)+2\sum_v\sum_x B_v(x)\prod_{u\ne v}A_u(x)\pmod4.       \tag{1}
+ Z(T)=Z(A)+2\sum_v\sum_x B_v(x)\prod_{u\ne v}A_u(x)\pmod4.
 \]
+
+Equation (1).
 Products with two corrections vanish. Equation (1) is Lean-checked in
 [SquareZeroContraction](../formalization/Wimmelbilder/SquareZeroContraction.lean).
 
@@ -59,15 +61,19 @@ once for every other table. Including the base count and all local pins,
 the insertion bound is
 \[
  R\bigl(1+\lceil\log_2\max(1,V)\rceil\bigr)
-       +\sum_v h_v\lvert\operatorname{supp}B_v\rvert.           \tag{2}
+       +\sum_v h_v\lvert\mathrm{supp}B_v\rvert.
 \]
+
+Equation (2).
 One insertion uses at most \(w\) XORs on \(w+1\) bits. Thus a conservative
 bit bound, apart from input normalization, affine recognition and index
 bookkeeping, is
 \[
  O\!\left((w+1)^2
-   \left[R(1+\log(V+1))+\sum_v h_v2^{h_v}\right]\right).        \tag{3}
+   \left[R(1+\log(V+1))+\sum_v h_v2^{h_v}\right]\right).
 \]
+
+Equation (3).
 Recognition is polynomial in each explicit table size: subtract one
 support point, row-reduce the resulting vectors, and test whether support
 cardinality equals the size of their span. Equation construction is also

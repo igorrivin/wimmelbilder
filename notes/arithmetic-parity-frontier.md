@@ -21,8 +21,10 @@ Let \(N\) be odd of bit length \(n\). A proper factor pair \(de=N\)
 has bit lengths \(\alpha,\beta\ge2\) with
 \[
                          \alpha+\beta\in\{n,n+1\}.
- \tag{1}
+
 \]
+
+Equation (1).
 For each of these \(O(n)\) length pairs, put \(m=\alpha+\beta\).
 For every odd candidate \(d\in[2^{\alpha-1},2^\alpha)\), define
 \[
@@ -33,8 +35,10 @@ Then
  de=N,\quad 2^{\beta-1}\le e<2^\beta
  \quad\Longleftrightarrow\quad
              2^{\beta-1}\le Q_N(d)<2^\beta,\quad e=Q_N(d).
- \tag{2}
+
 \]
+
+Equation (2).
 Indeed, both \(de\) and \(N\) lie strictly between zero and \(2^m\).
 Their congruence modulo \(2^m\) is therefore their equality.
 No final overflow test is missing from (2).
@@ -43,8 +47,10 @@ A prefix of the first factor either excludes a length class or fixes
 some bits in it. Write the remaining candidates as
 \[
  d=a+\sum_{j\in J}2^j x_j,\qquad x_j\in\{0,1\},
- \tag{3}
+
 \]
+
+Equation (3).
 where \(a\) contains the fixed bits, including the low bit one and the
 leading bit one. All positions in \(J\subseteq\{1,\ldots,\alpha-2\}\)
 are zero in \(a\). Thus the length-class contribution to the original
@@ -56,8 +62,10 @@ prefix count is exactly
  \left[N\left(a+\sum_{j\in J}2^j x_j\right)^{-1}\right]_{2^m}
  <2^\beta
  \right].
- \tag{4}
+
 \]
+
+Equation (4).
 All parameters in this formula are public. Summing the length classes
 counts each ordered pair once.
 
@@ -74,8 +82,10 @@ If the next bit of the first factor is \(x\) and the next bit of \(N\)
 is \(\nu_k\), the next bit of the second factor is uniquely
 \[
  y=\nu_k\mathbin\oplus x\mathbin\oplus(c_k\bmod2).
- \tag{5}
+
 \]
+
+Equation (5).
 The exact update is
 \[
  \begin{aligned}
@@ -83,8 +93,10 @@ The exact update is
  c_{k+1}&=
  \frac{c_k+x b_k+y a_k-\nu_k}{2}+2^{k-1}xy.
  \end{aligned}
- \tag{6}
+
 \]
+
+Equation (6).
 The numerator is even by (5). Expanding \(a_{k+1}b_{k+1}\)
 proves (6).
 
@@ -105,8 +117,10 @@ remaining bits of \(N\). In \(\mathbb F_2\),
  e_2&=\nu_2+d_2,\\
  e_3&=\nu_3+d_3+(1+\nu_1+\nu_2)(d_1+d_2).
  \end{aligned}
- \tag{7}
+
 \]
+
+Equation (7).
 These follow by the first three multiplication-column carry equations.
 Thus the first four output bits, counting the fixed bit zero, are affine
 functions of the first factor's bits for every odd \(N\).
@@ -117,13 +131,17 @@ identity
 \[
  Q_N(d)\equiv
  1+10d_1+12d_2+24d_3+16d_4\pmod{32}.
- \tag{8}
+
 \]
+
+Equation (8).
 Despite its arithmetic linearity, its fourth-indexed Boolean bit is
 \[
        e_4=d_4+d_3+d_1d_2+d_1d_3+d_2d_3.
- \tag{9}
+
 \]
+
+Equation (9).
 The nonlinear terms come from carries in the sum in (8).
 For example, \(N=65\) is a distinct semiprime in this congruence
 class. Equations (8)–(9) describe the entire low-bit reciprocal
@@ -136,23 +154,29 @@ For odd \(a,N\), the function in (4) has a unique multilinear
 polynomial representation
 \[
  Q(x)=\sum_{S\subseteq J} c_S\prod_{j\in S}x_j.
- \tag{10}
+
 \]
+
+Equation (10).
 Uniqueness follows from finite-difference inversion on the Boolean
 cube, which is valid over any coefficient ring. Define
 \(w(S)=\sum_{j\in S}j\) and \(d=|S|\). Then
 \[
                  c_S\in 2^{\,w(S)+v_2(d!)}R.
- \tag{11}
+
 \]
+
+Equation (11).
 In particular \(c_S=0\) whenever \(w(S)\ge m\).
 
 To prove this, put \(z=\sum_{j\in J}2^j x_j\). Since \(z\) is even,
 \[
  N(a+z)^{-1}
  =N a^{-1}\sum_{t=0}^{m-1}(-a^{-1}z)^t\pmod{2^m}.
- \tag{12}
+
 \]
+
+Equation (12).
 Reduce \(x_j^r=x_j\) for positive \(r\).
 A term contributing to \(c_S\) has positive multiplicities
 \(r_j\), total \(t=d+h\), and multinomial coefficient
@@ -161,8 +185,10 @@ A term contributing to \(c_S\) has positive multiplicities
 \[
  v_2(t!/\textstyle\prod r_j!)
  \ge v_2(d!)-\sum_j(r_j-1)=v_2(d!)-h.
- \tag{13}
+
 \]
+
+Equation (13).
 Here \(v_2(r!)\le r-1\) for \(r\ge1\), and \(t!\) is a multiple of
 \(d!\). Every contributing term satisfies (11), so does their sum.
 
@@ -172,8 +198,10 @@ For any real \(t>0\),
  \#\{S:w(S)<m\}
  \le e^{tm}\prod_{j\ge1}(1+e^{-tj})
  \le \exp(tm+1/t).
- \tag{14}
+
 \]
+
+Equation (14).
 The last step uses
 \(\log(1+x)\le x\) and
 \(\sum_{j\ge1}e^{-tj}=1/(e^t-1)\le1/t\).
@@ -187,22 +215,26 @@ compare coefficients with the constant \(N\). This gives
  c_\varnothing=Na^{-1},\qquad
  \left(a+\sum_{j\in S}2^j\right)c_S
        =-\sum_{j\in S}2^j c_{S\setminus\{j\}}\quad(S\ne\varnothing).
- \tag{15}
+
 \]
+
+Equation (15).
 Every coefficient on the left is odd and hence invertible modulo
 \(2^m\). Every right-hand subset has smaller weight. Computing only
 the subsets of weight less than \(m\), in increasing cardinality,
 therefore acquires the whole sparse table using polynomial bit work
 per entry. There are no uncomputed neighboring coefficients or
 unknown factor inputs. This gives a construction in
-\(\operatorname{poly}(n)e^{2\sqrt{n+1}}\) bit work for each length class.
+\(\mathrm{poly}(n)e^{2\sqrt{n+1}}\) bit work for each length class.
 
 An independent coefficient formula is
 \[
  c_S=\sum_{T\subseteq S}(-1)^{|S|-|T|}
       N\left(a+\sum_{j\in T}2^j\right)^{-1}\pmod{2^m}.
- \tag{16}
+
 \]
+
+Equation (16).
 All inverses exist and use polynomial bit work in \(m\) and the input
 length. Formula (15) shares these computations instead of evaluating
 each full finite difference separately. Neither coefficient acquisition
@@ -224,14 +256,18 @@ Fix \(1\le t<m\) and pin the first factor modulo \(2^t\), writing
  Q_N(d)\equiv A+2^t Bz\pmod{2^m},\qquad
  A=[Na^{-1}]_{2^m},\quad
  B=[-Na^{-2}]_{2^{m-t}}.
- \tag{17}
+
 \]
+
+Equation (17).
 Writing \(A=A_0+2^t A_1\), the reciprocal interval test is an interval
 test on
 \[
                   [A_1+Bz]_{2^{m-t}}.
- \tag{18}
+
 \]
+
+Equation (18).
 The factor's length and prefix restrict \(z\) to an integer interval.
 Counting an affine residue in another interval uses a constant number
 of floor sums
@@ -253,8 +289,10 @@ For smaller \(t\), the same chart has the explicit polynomial
  Q_N(a+2^t z)\equiv
  \sum_{j=0}^{\lfloor(m-1)/t\rfloor}
        N(-2^t)^j a^{-j-1}z^j\pmod{2^m}.
- \tag{19}
+
 \]
+
+Equation (19).
 The coefficients are cheaply acquired and have a geometric form.
 An exact count-preserving treatment of these particular carry/interval
 constraints for \(t=O(\log n)\), with polynomial total work over the

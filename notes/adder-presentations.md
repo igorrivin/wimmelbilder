@@ -19,13 +19,17 @@ For Boolean inputs \(a,b,c\), the direct equations are
 \[
  s+a+b+c=0,\qquad t+ab+ac+bc=0
        \quad\text{in }\mathbb F_2.
- \tag{1}
+
 \]
+
+Equation (1).
 They uniquely determine \(s,t\), and
 \[
                          a+b+c=s+2t
- \tag{2}
+
 \]
+
+Equation (2).
 as natural numbers. The parity of \(ab+ac+bc\) is the majority bit:
 it is zero for input weight zero or one, and one for weight two or
 three. A half adder similarly uses \(s+a+b=0,\ t+ab=0\).
@@ -38,8 +42,10 @@ multiplier, a closure-completeness theorem, or a sampling rate.
 The expanded full adder instead uses three helper wires:
 \[
  h=a+b,\quad s=h+c,\quad u=ab,\quad v=hc,\quad t=u+v.
- \tag{3}
+
 \]
+
+Equation (3).
 Replacing (3) by (1) preserves each input/output relation and deletes
 three uniquely determined internal wires. This is not an invertible
 affine change of the whole ambient variable space. The previous
@@ -55,8 +61,10 @@ change alone establishes. Denote the expanded equations by
  s+a+b+c&=f_h+f_s,\\
  t+ab+ac+bc&=f_t+f_u+f_v+c f_h.
  \end{aligned}
- \tag{4}
+
 \]
+
+Equation (4).
 Thus the direct equations already have degree-two derivations from
 the expanded presentation. At the initial common-wire presentation,
 each allowed degree-\(D\) multiple of a direct equation is in the
@@ -97,8 +105,10 @@ Thus the ideal sampler is uniform on its ordered plan descriptions,
 whose number is
 \[
                           K=\prod_{\text{operations}}(\ell)_k.
- \tag{5}
+
 \]
+
+Equation (5).
 Different descriptions can represent the same symmetric direct-adder
 equations. Equation (5) does not assert independence of events at
 different arithmetic primes or a useful-plan density.
@@ -117,8 +127,10 @@ variables are exactly
 \[
  V_{\rm expanded}=\alpha+\beta+\alpha\beta+5F+2H,\qquad
  V_{\rm direct}=\alpha+\beta+\alpha\beta+2F+2H.
- \tag{6}
+
 \]
+
+Equation (6).
 The counts \(F,H\) depend only on column populations, not the random
 groups. They are computed before circuit allocation. The construction
 charges shape arithmetic, random words/bits, token reads/list-shift
@@ -143,8 +155,10 @@ variable count in (6).
 Suppose the closure has retained an affine candidate space
 \[
                     z=z_0+T\lambda
- \tag{7}
+
 \]
+
+Equation (7).
 in all original variables, with every genuine solution still present.
 The closure may have completed, stalled, or reached a cap after this
 sound partial simplification. Project (7) onto the first-factor wires:
@@ -156,8 +170,10 @@ image basis \(b_1,\ldots,b_r\). Its distinct possible first factors are
 \[
                   x_0+\sum_{i=1}^r\epsilon_i b_i,
                   \qquad \epsilon_i\in\mathbb F_2.
- \tag{8}
+
 \]
+
+Equation (8).
 There are exactly \(2^r\) of them, regardless of the dimension of
 the kernel of this projection.
 
@@ -176,10 +192,12 @@ that internal linear closure completed. Its projection Gaussian work,
 image XORs, divisions, circuit simulation and original-equation checks
 are charged separately. The cost is
 \[
-             \operatorname{poly}(n,V)+
-                     2^r\operatorname{poly}(n,V),
- \tag{9}
+             \mathrm{poly}(n,V)+
+                     2^r\mathrm{poly}(n,V),
+
 \]
+
+Equation (9).
 and its retained image list uses \(O(2^r\alpha)\) logical bits.
 This is an ordinary multiplication-specific consequence of unique
 partners and unique internal extensions, rather than a generic
@@ -191,8 +209,10 @@ presentation, run a fixed-degree sound closure, and let \(r\) be its
 first-factor projection dimension. A uniform theorem
 \[
                  \mathbb E[2^r]\le n^{O(1)}
- \tag{10}
+
 \]
+
+Equation (10).
 together with polynomial expected construction/closure cost would
 make full projected readout an expected-polynomial exact counter.
 No independence between \(r\), cost and the selected presentation is

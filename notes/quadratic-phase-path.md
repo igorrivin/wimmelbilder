@@ -34,8 +34,10 @@ Let \(e_i,o_i\) count the allowed assignments of pair \((a_i,b_i)\)
 with product respectively zero or one, after any prescribed unary pins.
 The exact number of assignments with total parity \(c\) is
 \[
- Z_c=\frac{\prod_i(e_i+o_i)+(-1)^c\prod_i(e_i-o_i)}2.       \tag{1}
+ Z_c=\frac{\prod_i(e_i+o_i)+(-1)^c\prod_i(e_i-o_i)}2.
 \]
+
+Equation (1).
 To prove it, write \(E,O\) for the even/odd counts accumulated so far.
 Adding a pair replaces them by
 \[
@@ -48,8 +50,10 @@ exact over integers, including for no pairs or contradictory pins.
 
 An unpinned pair has \((e_i,o_i)=(3,1)\). For \(m\ge1\),
 \[
-                     Z_c=2^{2m-1}+(-1)^c2^{m-1}.          \tag{2}
+                     Z_c=2^{2m-1}+(-1)^c2^{m-1}.
 \]
+
+Equation (2).
 A pair with one bit pinned to zero has counts \((2,0)\);
 one bit pinned to one has \((1,1)\); two pins leave either a single
 even or a single odd assignment. Thus (1) handles all required pin choices.
@@ -67,20 +71,26 @@ the columns reuse operand bits.
 
 Write \(\chi(t)=(-1)^t\) for \(t\in\mathbb F_2\). The local kernels are
 \[
- \sum_{u\in\mathbb F_2}\chi(ua)=2[a=0],                    \tag{3}
+ \sum_{u\in\mathbb F_2}\chi(ua)=2[a=0],
 \]
+
+Equation (3).
 \[
  \sum_{u,v\in\mathbb F_2}\chi(uv+ua+vb+c)
-                            =2\chi(c+ab).                \tag{4}
+                            =2\chi(c+ab).
 \]
+
+Equation (4).
 The four possible values of \(a,b\) prove (4), or sum first over \(u\)
 using (3). The Lean module checks (3), (4), and
 \(\chi(a+b)=\chi(a)\chi(b)\).
 
 Consider a message on Boolean variables \(x\) of the form
 \[
-                   w\,[Ax=b]\,\chi(q(x)),                 \tag{5}
+                   w\,[Ax=b]\,\chi(q(x)),
 \]
+
+Equation (5).
 where \(Ax=b\) is an affine system, \(q\) is a Boolean polynomial of
 degree at most two, and \(w\) is a rational number with power-of-two
 denominator. Store the affine system and quadratic coefficients
@@ -133,8 +143,10 @@ parsimonious circuit for the proper ordered factor pairs has equations
 
 Each constraint has the exact integer-valued identity
 \[
-                      [q_j=0]=\frac{1+\chi(q_j)}2.        \tag{6}
+                      [q_j=0]=\frac{1+\chi(q_j)}2.
 \]
+
+Equation (6).
 It is therefore a sum of two terms of form (5). This supplies the
 initial local phase lists in polynomial work. It does not supply a
 polynomial-size list after multiplying all constraints.
@@ -142,8 +154,10 @@ polynomial-size list after multiplying all constraints.
 For example, directly expanding all selectors gives
 \[
  Z=2^{-t}\sum_{\lambda\in\mathbb F_2^t}
-          \sum_x\chi\!\left(\sum_j\lambda_j q_j(x)\right). \tag{7}
+          \sum_x\chi\!\left(\sum_j\lambda_j q_j(x)\right).
 \]
+
+Equation (7).
 For each \(\lambda\), the inner quadratic sum is evaluated by (3)--(4).
 The outer \(2^t\) terms are still exponential. Shared variables occur
 once in the inner sum, so this formulation preserves their correlations.
@@ -201,7 +215,7 @@ arbitrarily many coupled columns.
 
 For a supplied linear-syndrome message
 \(F(y,z)=\bar F(Ay+Bz)\), put
-\(\delta=\dim z-\operatorname{rank}B\). Summing \(z\) produces
+\(\delta=\dim z-\mathrm{rank}B\). Summing \(z\) produces
 an integer multiple of \(2^\delta\). Adding at most \(h\) independent
 affine pins leaves kernel dimension at least \(\delta-h\), so
 \(\delta\ge h+e\) certifies a zero message modulo \(2^e\) without
@@ -252,8 +266,10 @@ Each coefficient has at most \(\alpha+\beta+1\) bits.
 For specified incoming and outgoing carries, the exact two-column count is
 \[
  \sum_c [X^{\,N_k+2c-c_{\rm in}}\,
-         Y^{\,N_{k+1}+2c_{\rm out}-c}]P(X,Y).             \tag{8}
+         Y^{\,N_{k+1}+2c_{\rm out}-c}]P(X,Y).
 \]
+
+Equation (8).
 Only nonnegative \(c\) with the first exponent in \([0,r_0]\) need
 be considered, at most \(r_0+1\) possibilities; out-of-range second
 exponents contribute zero. Thus (8) retains the integer carry equations,

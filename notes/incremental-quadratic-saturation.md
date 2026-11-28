@@ -61,8 +61,10 @@ combination, the largest leading pivot among the chosen rows survives.
 Consequently
 \[
  R=S\cap F_2
-   =\operatorname{span}\{e\in E:\deg e\le2\}.             \tag{1}
+   =\mathrm{span}\{e\in E:\deg e\le2\}.
 \]
+
+Equation (1).
 This identity does not require a reduced echelon basis. It requires a
 consistent degree ordering and no change to a row after it is queued.
 In particular, a later inserted cubic row does not silently turn an old
@@ -131,14 +133,18 @@ and row additions, without expanding the latter certificates.
 Let \(Q\le C_2\) be the number of queued rows. There are exactly \(VQ\)
 requested queue products and at most
 \[
-                         I+VC_2                         \tag{2}
+                         I+VC_2
 \]
+
+Equation (2).
 source-row insertion attempts. Each attempt clears at most \(C_3\)
 pivots; an elementary dense row XOR costs at most \(O(C_3)\) bit work.
 Thus a conservative coefficient-bit bound is
 \[
-             O((I+VC_2)C_3^2).                          \tag{3}
+             O((I+VC_2)C_3^2).
 \]
+
+Equation (3).
 If the input is already compressed to at most \(C_2\) independent rows,
 (3) is \(O(V^9)\). Reading and compressing a larger supplied generator
 list is additional work; its size is not hidden in \(V\).

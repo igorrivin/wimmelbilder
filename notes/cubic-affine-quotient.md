@@ -28,19 +28,25 @@ multipliers.
 
 For this input class,
 \[
- R=M_2=\operatorname{span}\{g\},\qquad
+ R=M_2=\mathrm{span}\{g\},\qquad
  M_3=R+\sum_{i=1}^v z_iR
-     =\operatorname{span}\{g,z_i g\}.                    \tag{1}
+     =\mathrm{span}\{g,z_i g\}.
 \]
+
+Equation (1).
 All products in (1) are Boolean-reduced. Equation (1) is an exact identity,
 not a selected subset of cubic rows. The outputs are
 \[
-                         M_3\cap F_1.                   \tag{2}
+                         M_3\cap F_1.
 \]
+
+Equation (2).
 The same elimination also records the rank and a basis of
 \[
-                         L(R)=M_3\cap F_2.               \tag{3}
+                         L(R)=M_3\cap F_2.
 \]
+
+Equation (3).
 The recorded quadratic certificates are stored but not independently
 expanded in this suite. Affine certificates are always independently
 expanded before an affine row is marked verified.
@@ -77,9 +83,11 @@ columns to 3,682 and 6,284 active columns.
 
 Every source row has a fixed index
 \[
-  \operatorname{index}(g_j,z_i)=j(v+1)+i+1,
-  \qquad \operatorname{index}(g_j,1)=j(v+1),              \tag{4}
+  \mathrm{index}(g_j,z_i)=j(v+1)+i+1,
+  \qquad \mathrm{index}(g_j,1)=j(v+1),
 \]
+
+Equation (4).
 using zero-based generator and variable indices. Elimination carries a
 bit-vector of source-row coefficients beside each polynomial row. A
 reported affine row is checked independently by expanding its selected
@@ -90,16 +98,20 @@ reusing the encoded or reduced matrix rows.
 
 For a nonconstant affine selector \(\ell\), put
 \[
- Q_\ell=(R+\ell F_1)\cap(R+(\ell+1)F_1).                \tag{5}
+ Q_\ell=(R+\ell F_1)\cap(R+(\ell+1)F_1).
 \]
+
+Equation (5).
 These are the common *quadratic* branch rows. The earlier affine-only
 routine takes \(Q_\ell\cap F_1\), then pools those affine spaces across its
 selected directions.
 
 There is an exact description of (5):
 \[
- Q_\ell=R+\{\ell r:r\in R,\ \deg(\ell r)\le2\}.       \tag{6}
+ Q_\ell=R+\{\ell r:r\in R,\ \deg(\ell r)\le2\}.
 \]
+
+Equation (6).
 For the forward inclusion, write
 \(q=r_0+\ell h_0=r_1+(\ell+1)h_1\). Boolean idempotence gives
 \[
@@ -120,8 +132,10 @@ In particular,
 \[
  \sum_\ell(Q_\ell\cap F_1)
  \ \subseteq\ \left(\sum_\ell Q_\ell\right)\cap F_1
- \ \subseteq\ M_3\cap F_1.                             \tag{7}
+ \ \subseteq\ M_3\cap F_1.
 \]
+
+Equation (7).
 The sums may range over any finite family, or every affine selector. The
 first inclusion can lose information when common quadratic rows from
 different selectors are discarded before combining them. The final space

@@ -19,8 +19,10 @@ Boolean coordinate. Put
 \]
 The two branches partition the solutions, hence
 \[
- |S|\equiv |S_{i,0}|+|S_{i,1}|\pmod2.                       \tag{1}
+ |S|\equiv |S_{i,0}|+|S_{i,1}|\pmod2.
 \]
+
+Equation (1).
 In Lean, `boolean_pin_card_partition`, `boolean_pin_parity_partition`
 and `odd_solution_choose_branch` express the exact cardinality, parity
 and odd-branch statements. In particular, once the current count is odd,
@@ -29,8 +31,10 @@ not required for this step.
 
 Suppose now that \(S=\{s,t\}\), with \(s\ne t\). Then
 \[
- |S_{i,1}|\equiv b_i(s)+b_i(t)\pmod2.                       \tag{2}
+ |S_{i,1}|\equiv b_i(s)+b_i(t)\pmod2.
 \]
+
+Equation (2).
 If the observed bit vectors differ, some \(i\) has odd pin count; that
 pin contains exactly one of the two solutions. These are
 `two_point_pin_parity`, `two_point_odd_pin_isolates` and
@@ -41,7 +45,7 @@ choice of observed wires distinguishes the solutions.
 ## 2. Application to proper factor pairs
 
 Fix \(N=pq\) for distinct primes \(p,q\), and
-\(n=\operatorname{bitlength}N\). The proper ordered factor-pair solutions
+\(n=\mathrm{bitlength}N\). The proper ordered factor-pair solutions
 are exactly
 \[
                        (p,q),\qquad(q,p).
@@ -64,8 +68,10 @@ queries every first-factor bit is known. Check directly that
 
 Thus the total query bound is
 \[
-                             Q(n)=2n-1.                    \tag{3}
+                             Q(n)=2n-1.
 \]
+
+Equation (3).
 The prime-divisor classification, circuit construction, query algorithm
 and its bit-cost accounting are ordinary proofs; the finite parity and
 isolation identities above are Lean-checked. The algorithm is public:
@@ -134,13 +140,15 @@ pin query used by the procedure. Take an odd number \(r\ge Q/(2\gamma^2)\) of re
 use majority. If \(X\) is the number correct, then
 \[
  \mathbb E X\ge r/2+r\gamma,\qquad
- \operatorname{Var}X\le r/4,
+ \mathrm{Var}X\le r/4,
  \qquad
- \Pr(X\le r/2)\le\frac1{4r\gamma^2}\le\frac1{2Q}.           \tag{4}
+ \Pr(X\le r/2)\le\frac1{4r\gamma^2}\le\frac1{2Q}.
 \]
+
+Equation (4).
 This elementary variance bound is enough for polynomiality; a sharper
 tail estimate is unnecessary. One attempt has mean cost at most
-\(QrM+\operatorname{poly}(n)\). If \(M\) and \(1/\gamma\) are polynomial
+\(QrM+\mathrm{poly}(n)\). If \(M\) and \(1/\gamma\) are polynomial
 in \(n\), verified restarts give polynomial expected work. This is an
 ordinary conditional argument. No such general parity source has yet
 been constructed, and finite successful controls do not establish its

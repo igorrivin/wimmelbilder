@@ -94,8 +94,10 @@ For any finite map $L:S\to U$, define the exact fiber sum
 For an arbitrary source message $a$ and an invariant partner
 $b(s)=\overline b(Ls)$, distributivity gives
 \[
- \sum_s a(s)b(s)=\sum_z (L_*a)(z)\overline b(z).       \tag{1}
+ \sum_s a(s)b(s)=\sum_z (L_*a)(z)\overline b(z).
 \]
+
+Equation (1).
 There is no division, averaging or uniform-fiber assumption.
 [SharedPushforward.lean](../formalization/Wimmelbilder/SharedPushforward.lean)
 checks this identity over a commutative semiring and its invariant-message
@@ -143,14 +145,16 @@ preserve that frozen experiment rather than silently replacing its cost.
 Suppose messages on $s\in\mathbb F_2^m$ have supplied representations
 $h_j(s)=\overline h_j(L_js)$. Let $L$ be a row-space basis of the stacked
 maps, of rank $r$, and write $L_j=D_jL$. For affine pins $Ps=b$, put
-$\rho=\operatorname{rank}[L;P]$. Every consistent pair $(z,b)$ has exactly
+$\rho=\mathrm{rank}[L;P]$. Every consistent pair $(z,b)$ has exactly
 $2^{m-\rho}$ preimages, so
 \[
  \sum_{s:Ps=b}\prod_j h_j(s)
  =2^{m-\rho}
-   \sum_{z:(z,b)\in\operatorname{im}[L;P]}
-           \prod_j\overline h_j(D_jz).                 \tag{2}
+   \sum_{z:(z,b)\in\mathrm{im}[L;P]}
+           \prod_j\overline h_j(D_jz).
 \]
+
+Equation (2).
 Gaussian elimination supplies the consistency test and multiplicity.
 After descriptor/table acquisition, the arithmetic work is
 $O(2^r J)$ products/additions, plus polynomial linear algebra and index
@@ -170,17 +174,19 @@ representation. Suppose an exact join has produced
  F(y,z)=\overline F(Ay+Bz),
 \]
 where the stacked map $[A\ B]$ has full row rank $r$ and $z$ is a block
-of variables to be summed out. Let $U=\operatorname{im}B$ and choose
+of variables to be summed out. Let $U=\mathrm{im}B$ and choose
 $Q$ with kernel $U$. Then
 \[
  \sum_z F(y,z)
- =2^{\dim z-\operatorname{rank}B}
-    \sum_{u\in U}\overline F(Ay+u).                   \tag{3}
+ =2^{\dim z-\mathrm{rank}B}
+    \sum_{u\in U}\overline F(Ay+u).
 \]
+
+Equation (3).
 The inner sum depends only on $QAy$. A table for it is acquired by one
 pass over the $2^r$ input syndrome states, accumulating each value into
 its coset label $Qw$. Thus elimination costs $O(2^r)$ additions and
-linear/index work, and retains at most $2^{r-\operatorname{rank}B}$
+linear/index work, and retains at most $2^{r-\mathrm{rank}B}$
 entries. Constant factors and free-variable multiplicities are retained.
 
 For a join, take a row basis of all incoming syndrome forms on the
@@ -198,8 +204,10 @@ rank of the *joined* syndrome before elimination, including local factors.
 If source/descriptor acquisition is polynomial, all integers have at most
 polynomially many bits, and
 \[
- \sum_{t=1}^T 2^{r_t}\le\operatorname{poly}(n),          \tag{4}
+ \sum_{t=1}^T 2^{r_t}\le\mathrm{poly}(n),
 \]
+
+Equation (4).
 then the entire exact count has polynomial bit cost, with the prescribed
 multiplication cost for its integer entries. In particular polynomial
 $T$ and $r_t=O(\log n)$ suffice. Small outgoing rank alone is insufficient:

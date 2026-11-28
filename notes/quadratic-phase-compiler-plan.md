@@ -72,8 +72,10 @@ of $z$. Split the squarefree phase as
 where $L$ is affine and $R$ is quadratic. Then
 \[
  \sum_z w[A y=b](-1)^{q(y,z)}
-       =2w[A y=b][L(y)=0](-1)^{R(y)}.                 \tag{1}
+       =2w[A y=b][L(y)=0](-1)^{R(y)}.
 \]
+
+Equation (1).
 Append the affine equation $L=0$, multiply the coefficient by two and
 recanonicalize. A constant $L=1$ gives zero; $L=0$ gives no restriction.
 This covers variables absent from the phase as well: a genuinely free
@@ -164,8 +166,10 @@ These include products later found inconsistent or canceled. If $B$
 bounds coefficient magnitude and denominator precision, a straightforward
 implementation has a bound of the form
 \[
- \widetilde O\bigl((P+E+K)(V^3+M(B)+B)\bigr),           \tag{2}
+ \widetilde O\bigl((P+E+K)(V^3+M(B)+B)\bigr),
 \]
+
+Equation (2).
 with construction, scheduling and saved proof/trace work additional.
 Here $M(B)$ is integer multiplication cost. Deterministic ordered keys
 or fully charged comparisons avoid assuming constant-time hashing.

@@ -17,7 +17,7 @@ probability.
 ## 1. The actual arithmetic input
 
 For odd \(N\) of bit length \(n\), the public interface
-\(\operatorname{solve\_length\_class}(N,\alpha,\beta,D,\ldots)\)
+\(\mathrm{solve\_length\_class}(N,\alpha,\beta,D,\ldots)\)
 uses \(\alpha,\beta\ge2\) and \(\alpha+\beta\in\{n,n+1\}\).
 The first and last bits of both factors are pinned to one. Thus both
 factors have the prescribed lengths, are odd, and are proper whenever
@@ -28,8 +28,10 @@ each multiplication column by half and full adders. A full adder uses
 \[
  h=a\oplus b,\quad s=h\oplus c,\quad
  t=(a\land b)\oplus(h\land c).
- \tag{1}
+
 \]
+
+Equation (1).
 The two carry terms are disjoint; hence \(a+b+c=s+2t\) as integers.
 Each carry is passed to the next column. Every resulting product bit,
 including any overflow position, is pinned to the corresponding bit of
@@ -67,8 +69,10 @@ Polynomials are stored in their unique squarefree, multilinear form.
 For each current nonzero gate equation \(g\), include all rows
 \[
                  x_Sg,\qquad |S|+\deg(g)\le D,
- \tag{2}
+
 \]
+
+Equation (2).
 and reduce products in \(\mathcal B_V\).
 The restriction in (2) is a degree budget *before* multiplying and
 Boolean-reducing that row. It does not additionally include arbitrary
@@ -124,8 +128,10 @@ With \(v\) current free variables, the matrix has
  C=\sum_{j=0}^{\min(D,v)}\binom vj,\qquad
  R=\sum_{\deg(g)\le D}\;
        \sum_{j=0}^{\min(D-\deg(g),v)}\binom vj
- \tag{3}
+
 \]
+
+Equation (3).
 columns and generated rows, including rows that subsequently vanish.
 The original variable labels are retained, so monomial-mask lengths
 are bounded by the original \(V\), not just \(v\).
@@ -173,8 +179,10 @@ Therefore
  \phi\!\left(\sum_g gF_{D-\deg g}\right)
        =\sum_g\phi(g)F_{D-\deg\phi(g)},\qquad
  \phi(F_1)=F_1.
- \tag{4}
+
 \]
+
+Equation (4).
 The full affine intersection and each later affine-restricted system
 correspond under the same change of coordinates.
 

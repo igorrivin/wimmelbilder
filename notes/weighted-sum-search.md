@@ -11,8 +11,10 @@ hybrid has expected bit cost
 
 \[
  \widetilde O\!\left(
-   \min\left\{N^{1/5},\;1+\frac{q-p}{N^{1/4}}\right\}\right).       \tag{1}
+   \min\left\{N^{1/5},\;1+\frac{q-p}{N^{1/4}}\right\}\right).
 \]
+
+Equation (1).
 
 Here $\widetilde O$ suppresses polynomial factors in $\log N$. The bound
 is valid for unbalanced factors as well: the fifth-root fallback controls
@@ -38,8 +40,10 @@ For positive weights $a,b$, let $S_{a,b}=aq+bp$. Then
 
 \[
  aN+b-S_{a,b}=(p-1)(aq-b),\qquad
- \alpha^{aN+b}\equiv\alpha^{S_{a,b}}\pmod p               \tag{2}
+ \alpha^{aN+b}\equiv\alpha^{S_{a,b}}\pmod p
 \]
+
+Equation (2).
 
 for every unit $\alpha\bmod N$. A candidate $S$ is checkable: test whether
 $S^2-4abN$ is a nonnegative square, recover the two integer roots of
@@ -51,8 +55,10 @@ approximation gives some positive weights with $ab\le r$ and
 
 \[
  0\le S_{a,b}-2\sqrt{abN}
-       <\frac{\sqrt N}{4r\sqrt{ab}}.                       \tag{3}
+       <\frac{\sqrt N}{4r\sqrt{ab}}.
 \]
+
+Equation (3).
 
 For completeness, apply the circle-gap argument to
 $\xi=p/q$ and $n=\lfloor\sqrt{qr/p}\rfloor$. It produces
@@ -72,11 +78,13 @@ With $m$ common baby powers $\alpha^i$, $0\le i<m$, use the integer
 origin and giant count
 
 \[
- L_{a,b}=1+\operatorname{isqrt}(4abN-1),\qquad
- J_{a,b}=1+\operatorname{isqrt}
+ L_{a,b}=1+\mathrm{isqrt}(4abN-1),\qquad
+ J_{a,b}=1+\mathrm{isqrt}
  \left(\left\lfloor\frac{N-1}{16r^2m^2ab}\right\rfloor\right).
-                                                               \tag{4}
+
 \]
+
+Equation (4).
 
 The giants are
 $\alpha^{aN+b-L_{a,b}}(\alpha^{-m})^j$ for $0\le j<J_{a,b}$.
@@ -85,8 +93,10 @@ two lists. With $H_r=\sum_{j=1}^r1/j$, the number of giant records is at
 most
 
 \[
- H_r\left(r+\frac{\sqrt N}{2m\sqrt r}\right).               \tag{5}
+ H_r\left(r+\frac{\sqrt N}{2m\sqrt r}\right).
 \]
+
+Equation (5).
 
 The same baby table serves every weight pair. After ensuring local baby
 uniqueness, every globally matched record receives its own quadratic
@@ -127,14 +137,18 @@ the window has been exhausted.
 Put $g=\gcd(p-1,q-1)$ and
 
 \[
- C_m(g)=\sum_{\substack{d\mid g\\1\le d<m}}\varphi(d)^2.    \tag{6}
+ C_m(g)=\sum_{\substack{d\mid g\\1\le d<m}}\varphi(d)^2.
 \]
+
+Equation (6).
 
 The exact probability that one raw proposal is rejected is
 
 \[
-                         R_m=\frac{1+C_m(g)}N.             \tag{7}
+                         R_m=\frac{1+C_m(g)}N.
 \]
+
+Equation (7).
 
 To prove this, a nonzero nonunit source has a proper gcd immediately.
 For a unit, let its two local orders be $d_p,d_q$. If their minimum is
@@ -152,16 +166,20 @@ $\varphi(N)\ge8N/15$. The raw formula (7) is sharper for our purpose:
 \[
  R_m\le\frac1N+
        \frac{(m-1)m(2m-1)}{6N}
-       <\frac1N+\frac{m^3}{3N}.                            \tag{8}
+       <\frac1N+\frac{m^3}{3N}.
 \]
+
+Equation (8).
 
 In particular, let $N\ge32$ and $M=\lfloor N^{1/5}\rfloor$. For every
 $1\le m\le M$,
 
 \[
  R_m<\frac1{32}+\frac1{3\cdot32^{2/5}}
-       =\frac{11}{96}<\frac18.                            \tag{9}
+       =\frac{11}{96}<\frac18.
 \]
+
+Equation (9).
 
 Hence fewer than $8/7$ raw proposals are needed in expectation for a
 factor-or-certified-base outcome. One proposal uses $O(m)$ modular
@@ -180,24 +198,30 @@ identity
 
 \[
                  N+1-S=(p-1)(q-1),\qquad
-                 \alpha^{N+1}=\alpha^S\pmod N.            \tag{10}
+                 \alpha^{N+1}=\alpha^S\pmod N.
 \]
+
+Equation (10).
 
 Set
 
 \[
- L=1+\operatorname{isqrt}(4N-1)=\lceil2\sqrt N\rceil,
+ L=1+\mathrm{isqrt}(4N-1)=\lceil2\sqrt N\rceil,
  \quad m=\lceil\sqrt W\rceil,
- \quad J=\lceil W/m\rceil                                  \tag{11}
+ \quad J=\lceil W/m\rceil
 \]
+
+Equation (11).
 
 for a public positive window length $W$. Obtain a base by Section 2,
 then form
 
 \[
  \beta_i=\alpha^i\quad(0\le i<m),\qquad
- v_j=\alpha^{N+1-L}(\alpha^{-m})^j\quad(0\le j<J).          \tag{12}
+ v_j=\alpha^{N+1-L}(\alpha^{-m})^j\quad(0\le j<J).
 \]
+
+Equation (12).
 
 Sort the baby residues with their indices and test every giant for a
 global match. For a match at $(i,j)$, put $t=i+jm$ and ignore it if
@@ -220,8 +244,10 @@ single precomputed unit stride. Sorting, the guard, gcds, inverses, and
 all candidate checks give expected cost
 
 \[
-                         \widetilde O(1+\sqrt W),          \tag{13}
+                         \widetilde O(1+\sqrt W),
 \]
+
+Equation (13).
 
 provided the bound on $m$ in Section 2 holds. The stored list dimension
 is also $O(1+\sqrt W)$. This is an algorithmic bound with explicit
@@ -233,9 +259,11 @@ If a public gap upper bound $D$ happens to be available, the exact
 guaranteed window is
 
 \[
- L\le S\le U_D=\operatorname{isqrt}(4N+D^2),
- \qquad W_D=\max\{0,U_D-L+1\}.                            \tag{14}
+ L\le S\le U_D=\mathrm{isqrt}(4N+D^2),
+ \qquad W_D=\max\{0,U_D-L+1\}.
 \]
+
+Equation (14).
 
 The adaptive version below does not require such a bound as input.
 
@@ -245,8 +273,10 @@ For $N\ge32$, let $M=\lfloor N^{1/5}\rfloor$ and $C=M^2$. Test the
 window lengths
 
 \[
-                         1,2,4,\ldots,C,                  \tag{15}
+                         1,2,4,\ldots,C,
 \]
+
+Equation (15).
 
 where the last update replaces $2W$ by $\min(2W,C)$, and $C$ is tested
 exactly once. Each stage obtains its base from fresh raw proposals.
@@ -288,8 +318,10 @@ known $\widetilde O(N^{1/5})$ fallback. Finally, for $D=q-p$,
 \[
  0\le Y\le p+q-2\sqrt N
       =\frac{D^2}{p+q+2\sqrt N}
-      \le\frac{D^2}{4\sqrt N}.                            \tag{16}
+      \le\frac{D^2}{4\sqrt N}.
 \]
+
+Equation (16).
 
 When $Y<C$, this bounds $\sqrt{Y+1}$ by
 $1+D/(2N^{1/4})$. When $Y\ge C$, (16) implies

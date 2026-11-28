@@ -33,8 +33,10 @@ $$
 For uniform $x\in\mathbb F_r$, the exact capture probability is
 
 $$
- \frac{\deg\gcd(P_{A,B},X^r-X)}r\le\min(1,D/r).             \tag{1}
+ \frac{\deg\gcd(P_{A,B},X^r-X)}r\le\min(1,D/r).
 $$
+
+Equation (1).
 
 Monicity rules out the identically-zero-polynomial exception at every
 prime. Diagnostic integer representatives can be chosen above $2r$ so
@@ -100,8 +102,10 @@ $$
  \Pr(\mathcal B)
  \le\sum_{r>B,\ r\mid a}\frac1r+
        \sum_{r>B,\ r\mid b}\frac1r
- \le\frac{2n}{B}.                                         \tag{2}
+ \le\frac{2n}{B}.
 $$
+
+Equation (2).
 
 Outside $\mathcal B$, every returned relation contains each required
 large primary power. Multiplication by $(B!)^n$ supplies all remaining
@@ -109,8 +113,10 @@ small primary powers. Therefore
 
 $$
  \Pr\bigl(A\text{ and }a,b\mid M(B!)^n\bigr)
-                         \ge\tau-2n/B.                    \tag{3}
+                         \ge\tau-2n/B.
 $$
+
+Equation (3).
 
 The right side may be negative; the probability is then only bounded
 below by zero. The subtraction in (3) is essential. For $N=145=5\cdot29$,
@@ -126,8 +132,10 @@ check the resulting gcd; on the exceptional event, no unchecked factor
 is returned. Thus this protocol has success at least
 
 $$
-                         \tfrac12(\tau-2n/B).               \tag{4}
+                         \tfrac12(\tau-2n/B).
 $$
+
+Equation (4).
 
 For example $B\ge4n/\tau$ gives at least $\tau/4$. The relation must
 be positive, actually verified and charged for its construction and
@@ -136,7 +144,7 @@ $(u^E)^k=1$ supplies $M=Ek$ for the original fresh uniform $u$.
 It does not require the filtered output or selected element to be
 uniform in its kernel.
 
-For actual $a=p-1,b=q-1$ and $n=\operatorname{bitlength}(pq)$,
+For actual $a=p-1,b=q-1$ and $n=\mathrm{bitlength}(pq)$,
 $(p-1)(q-1)<2^n$ improves the large-prime count from $2n$ to $n$.
 For $B>1$ it further gives $n/(B\log_2B)$ in (2). The simpler
 $2n/B$ bound is retained below to keep the abstract group statement.
@@ -147,8 +155,10 @@ The factorial completion can be replaced by
 
 $$
  C_{n,B}=\prod_{r\le B\atop r\text{ prime}}
-                  r^{\lfloor\log_r(2^n-1)\rfloor}.         \tag{5}
+                  r^{\lfloor\log_r(2^n-1)\rfloor}.
 $$
+
+Equation (5).
 
 This is constructed by enumerating primes only up to public $B$ and
 forming bounded powers, without factoring $N$. It has at most
@@ -157,17 +167,19 @@ integer output/multiplication is charged; a binary-encoded exponential
 cutoff is not a polynomial-cost parameter.
 
 There is also a sharper exact bad-event description. Let
-$\lambda=\operatorname{lcm}(a,b)$ and let $c_r\in\{1,2\}$ count
+$\lambda=\mathrm{lcm}(a,b)$ and let $c_r\in\{1,2\}$ count
 the components attaining the largest $r$-adic valuation in $\lambda$.
 The sample order lacks that full primary part with probability
 $r^{-c_r}$. Different primes have independent primary coordinates, so
 
 $$
- \rho_B=1-\prod_{r>B,\ r\mid\lambda}(1-r^{-c_r})             \tag{6}
+ \rho_B=1-\prod_{r>B,\ r\mid\lambda}(1-r^{-c_r})
 $$
 
+Equation (6).
+
 is the exact obstruction probability for the least relation
-$M=\operatorname{ord}(u)$. Arbitrary verified multiples can only
+$M=\mathrm{ord}(u)$. Arbitrary verified multiples can only
 improve completion. Equation (3) can use $\rho_B$ in place of $2n/B$,
 but the public algorithm need not know these local factors or counts.
 
@@ -180,8 +192,10 @@ returned relation has at most $L$ bits. Choose
 
 $$
  B=\lceil2/\tau\rceil,\qquad
- t=\lceil\log_2(4n)\rceil.                                \tag{7}
+ t=\lceil\log_2(4n)\rceil.
 $$
+
+Equation (7).
 
 Collect $t$ accepted relations and maintain their lcm $R$ using gcds.
 For a missing prime $r>B$, before any new attempt the probability of
@@ -189,8 +203,10 @@ primary deficiency is at most $1/r$. Conditional on this attempt
 being accepted, it is at most
 
 $$
-                \frac{1}{\tau r}\le\frac12.               \tag{8}
+                \frac{1}{\tau r}\le\frac12.
 $$
+
+Equation (8).
 
 This remains true for the first accepted attempt after any waiting
 period: it is a mixture of histories, each satisfying the same bound.
@@ -202,17 +218,21 @@ Iterating (8) and taking a union bound yields
 
 $$
  \Pr\bigl(\lambda\nmid R C_{n,B}\bigr)
-                       \le2n\,2^{-t}\le\tfrac12.           \tag{9}
+                       \le2n\,2^{-t}\le\tfrac12.
 $$
+
+Equation (9).
 
 Fresh unit halving then gives a checked factor with probability at
 least $1/4$ on a distinct odd semiprime. Expected acquisition attempts
 are at most $t/\tau$. The represented exponent has the bound
 
 $$
-          \operatorname{bitlength}(R C_{n,B})
-                          \le tL+n\pi(B)+1.                \tag{10}
+          \mathrm{bitlength}(R C_{n,B})
+                          \le tL+n\pi(B)+1.
 $$
+
+Equation (10).
 
 When $\tau$ is a positive constant and $L=O(n)$, (10) is
 $O(n\log n)$ bits. Applying it and constructing the small-prime

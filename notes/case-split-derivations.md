@@ -24,8 +24,10 @@ For \(1\le j\le k\), take the variables
 with one shared \(b\), and equations in the Boolean quotient ring
 \[
  g_{j,1}=x_j+bz_j=0,\qquad
- g_{j,2}=y_j+b(1+x_j)=0.                                    \tag{1}
+ g_{j,2}=y_j+b(1+x_j)=0.
 \]
+
+Equation (1).
 These are the two acyclic gates
 \(x_j=b\mathbin{\mathrm{AND}}z_j\) and
 \(y_j=b\mathbin{\mathrm{AND}}(\mathrm{NOT}\,x_j)\).
@@ -35,9 +37,11 @@ rule could start.
 
 Every generator in (1) has degree two. Under the frozen convention
 \[
- M_D(F)=\operatorname{span}\{m g:
-           \deg m+\deg g\le D\},                            \tag{2}
+ M_D(F)=\mathrm{span}\{m g:
+           \deg m+\deg g\le D\},
 \]
+
+Equation (2).
 with the budget imposed before Boolean reduction, \(M_2\) is just the span
 of the displayed generators. Their quadratic monomials \(bz_j,bx_j\) are
 all distinct. Thus no nonzero linear combination is affine. The baseline
@@ -52,12 +56,16 @@ Now split \(b\).
 Each branch has exactly \(2^k\) solutions and is an affine space. Combining
 their affine consequences yields
 \[
-                         x_j+y_j+b=0\qquad(1\le j\le k).     \tag{3}
+                         x_j+y_j+b=0\qquad(1\le j\le k).
 \]
+
+Equation (3).
 The identities have explicit degree-three certificates:
 \[
-                  (1+b)g_{j,1}+g_{j,2}=x_j+y_j+b.           \tag{4}
+                  (1+b)g_{j,1}+g_{j,2}=x_j+y_j+b.
 \]
+
+Equation (4).
 Here \(b^2=b\) is the Boolean-ring relation. The multiplier on the first
 original quadratic generator has degree one, so (4) belongs to \(M_3\)
 under the actual pre-reduction budget. No ambiguous reduced-degree shortcut
@@ -83,8 +91,10 @@ An affine form \(\ell(x)\) over \(\mathbb F_2\) satisfies
 \(\ell^2=\ell\) in the Boolean ring. Its branch selectors are
 \[
  e_0=1+\ell,\qquad e_1=\ell,\qquad
- e_0+e_1=1,\qquad e_c(\ell+c)=0.                             \tag{5}
+ e_0+e_1=1,\qquad e_c(\ell+c)=0.
 \]
+
+Equation (5).
 Suppose branch \(c\) has a valid polynomial certificate
 \[
  q_c=\sum_g h_{c,g}g+k_c(\ell+c).
@@ -92,17 +102,21 @@ Suppose branch \(c\) has a valid polynomial certificate
 Then the exact lifting identity is
 \[
  e_0q_0+e_1q_1
-       =\sum_g(e_0h_{0,g}+e_1h_{1,g})g.                      \tag{6}
+       =\sum_g(e_0h_{0,g}+e_1h_{1,g})g.
 \]
+
+Equation (6).
 In particular, if the same affine relation \(q\) is proved on both branches,
 the left side is \(q\).
 
 For nonempty affine covers \(H_0,H_1\), let \(E_c\) be the full vector space
 of affine forms vanishing on \(H_c\), with constants included. Then
 \[
- \operatorname{Ann}(\operatorname{aff}(H_0\cup H_1))
-                         =E_0\cap E_1.                      \tag{7}
+ \mathrm{Ann}(\mathrm{aff}(H_0\cup H_1))
+                         =E_0\cap E_1.
 \]
+
+Equation (7).
 The branch pins belong to \(E_c\). They must be retained: relations
 \(y+z=0\) and \(y+z=1\) in the two branches, together with
 \(\ell=0,1\), can imply \(y+z+\ell=0\).
@@ -127,15 +141,19 @@ that its observed image shrinks.
 The split need not be one coordinate. For example, replace \(b\) in the
 one-pair construction by \(\ell=a+c\):
 \[
- g_1=x+(a+c)z,\qquad g_2=y+(a+c)(1+x).                        \tag{8}
+ g_1=x+(a+c)z,\qquad g_2=y+(a+c)(1+x).
 \]
+
+Equation (8).
 The baseline degree-two affine space is still trivial. Splitting either
 \(a\) alone or \(c\) alone leaves both branch closures with only that pin;
 their merged cover supplies no new affine relation. Splitting \(a+c\)
 instead yields
 \[
- x+y+a+c=0,\qquad (1+a+c)g_1+g_2=x+y+a+c.                    \tag{9}
+ x+y+a+c=0,\qquad (1+a+c)g_1+g_2=x+y+a+c.
 \]
+
+Equation (9).
 This comparison concerns the declared splits \(a,c,a+c\), not every other
 coordinate. In particular, it makes no assertion that another internal bit
 could not provide the same information.
@@ -145,8 +163,10 @@ can have smaller degree than the original \(g\). If a restricted degree-\(D\)
 row uses a multiplier of degree \(D-\deg(g|_{\ell=c})\), then lifting that
 row by (6) uses the original generator with the safe budget
 \[
-            \deg g+\deg h_{c,g}+1.                          \tag{10}
+            \deg g+\deg h_{c,g}+1.
 \]
+
+Equation (10).
 For original quadratics this is at most \(D+3\), or \(D+2\) if the relevant
 nonzero restrictions never become constants. These are safe one-step bounds,
 not an assertion that they are sharp. A solver that repeatedly substitutes
@@ -164,16 +184,20 @@ Let \(R=M_D(F)\), with all monomials of degree at most \(D\) as columns.
 For a fixed affine split \(\ell=c\), use exactly
 \[
  R_c=R+(\ell+c)F_{D-1},\qquad
- E_c=R_c\cap F_1,                                           \tag{11}
+ E_c=R_c\cap F_1,
 \]
+
+Equation (11).
 where \(F_j\) is the Boolean polynomial space of degree at most \(j\).
 The original generators retain their original multiplier budgets.
 There is no extra allowance when restriction would lower their degrees.
 
 For every \(q\in E_0\cap E_1\), identity (6) now proves
 \[
-                         q\in M_{D+1}(F).                  \tag{12}
+                         q\in M_{D+1}(F).
 \]
+
+Equation (12).
 Indeed, each original generator's multiplier in \(R_c\) had total budget
 at most \(D\); multiplication by the affine selector raises that budget
 by at most one. This inherited variant already proves every relation
@@ -193,8 +217,10 @@ Write
 \[
  C=\sum_{j\le D}\binom Vj,\qquad
  P=\sum_{j\le D-1}\binom Vj,\qquad
- R_0=\sum_g\sum_{j\le D-\deg g}\binom Vj.                     \tag{13}
+ R_0=\sum_g\sum_{j\le D-\deg g}\binom Vj.
 \]
+
+Equation (13).
 The implementation builds the \(R_0\)-row base echelon form once. Each
 branch inserts its \(P\) pin-multiple rows. Existing pivot rows are immutable:
 new rows are reduced against them, and only newly created pivots are stored.
@@ -205,8 +231,10 @@ For \(s\) declared splits, this generates
 \[
        R_0+2sP
        \quad\text{rows instead of}\quad
-       2s(R_0+P).                                          \tag{14}
+       2s(R_0+P).
 \]
+
+Equation (14).
 Dense bitset insertion has the conservative bit bound
 \(O((R_0+sP)C^2)\). Affine-space intersections and pooling add
 \(O(s(V+1)^3)\) bit work. Row construction, variable masks, hashes and other
@@ -303,8 +331,10 @@ draws has unresolved mass \(2^{-rT}\), not a completed split.
 
 Exactly
 \[
- \frac{2^{r-1}-1}{2^r-1}\ge\frac13                         \tag{15}
+ \frac{2^{r-1}-1}{2^r-1}\ge\frac13
 \]
+
+Equation (15).
 of accepted directions annihilate the nonzero difference \(p+q\). For
 those directions the two genuine points lie in one half, so the other half
 is empty. This is a dependence-safe geometric statement: it assumes neither

@@ -20,16 +20,20 @@ the original first-factor bits are represented in the current chart by
 explicit affine forms \(f_i(x)\). Substitution \(y_i\mapsto f_i(x)\)
 defines a filtered algebra homomorphism
 \[
-                 \phi:\mathcal B_y\longrightarrow\mathcal B_x.    \tag{1}
+                 \phi:\mathcal B_y\longrightarrow\mathcal B_x.
 \]
+
+Equation (1).
 Every affine Boolean form is idempotent, so (1) respects the Boolean
 relations. Neither injectivity nor surjectivity is assumed. Repeated,
 constant and linearly dependent observed coordinates are permitted.
 
 Given a retained row space \(R\subseteq F_2^x\), define
 \[
-                         R_B=F_2^y\cap\phi^{-1}(R).                \tag{2}
+                         R_B=F_2^y\cap\phi^{-1}(R).
 \]
+
+Equation (2).
 Assume \(R\) vanishes on every genuine original solution represented by
 the current chart. For such a solution \(x\), its observed vector
 \(y=(f_1(x),\ldots,f_\alpha(x))\) vanishes on every row of \(R_B\):
@@ -42,8 +46,10 @@ basis monomial into the affine \(f_i\), Boolean-reduce, and take its exact
 linear normal form modulo a supplied basis of \(R\). Put these normal
 forms into the columns of a matrix \(Q\). Then
 \[
-                             R_B=\ker Q.                           \tag{3}
+                             R_B=\ker Q.
 \]
+
+Equation (3).
 A kernel vector supplies the coefficients of an actual boundary equation.
 Dependencies caused by \(\ker\phi\) are retained automatically; no
 inverse substitution or independence assumption is needed.
@@ -52,8 +58,10 @@ Let \(C_X=1+V+\binom V2\). After the basis of \(R\) is acquired,
 a conservative dense coefficient-bit bound for substitution, normal forms
 and kernel extraction is
 \[
- O(C_BC_X^2+C_XC_B^2+C_B^2),                                       \tag{4}
+ O(C_BC_X^2+C_XC_B^2+C_B^2),
 \]
+
+Equation (4).
 with explicit index costs adding logarithmic factors. The larger of input
 reading and these bounds must still be charged. Initial row acquisition,
 charts, stored coefficients, certificates and output are not free. Formula
@@ -78,16 +86,20 @@ Multiplication by the affine \(f_j\) is a linear combination of identity
 and coordinate multiplication, so
 \[
  \phi\left(T+\sum_j y_jT\right)
-       \subseteq \phi(T)+\sum_i x_i\phi(T).                       \tag{5}
+       \subseteq \phi(T)+\sum_i x_i\phi(T).
 \]
+
+Equation (5).
 For a row in \(L_y(P)\), the image in (5) is also quadratic because
 \(\phi\) preserves degree. Ambient stability places that image in
 \(R_\infty\); inflationarity gives the reverse containment needed for
 \(L_y(P)=P\). Since \(R_B\subseteq P\), leastness proves
 \[
-                   \phi\bigl(\operatorname{sat}_{L_y}(R_B)\bigr)
-                         \subseteq R_\infty.                      \tag{6}
+                   \phi\bigl(\mathrm{sat}_{L_y}(R_B)\bigr)
+                         \subseteq R_\infty.
 \]
+
+Equation (6).
 The same inclusion holds for every low row reached before a boundary
 worklist finishes. It does not require completed boundary saturation.
 
@@ -117,13 +129,17 @@ constraints and sound chart maps.
 
 For \(d=1,2\), the first isomorphism theorem gives
 \[
- F_d^y/(R_B\cap F_d^y)\ \simeq\ (\phi(F_d^y)+R)/R.                 \tag{7}
+ F_d^y/(R_B\cap F_d^y)\ \simeq\ (\phi(F_d^y)+R)/R.
 \]
+
+Equation (7).
 Consequently the public rank equality
 \[
  \dim\bigl((\phi(F_2^y)+R)/R\bigr)
-   =\dim\bigl((\phi(F_1^y)+R)/R\bigr)                              \tag{8}
+   =\dim\bigl((\phi(F_1^y)+R)/R\bigr)
 \]
+
+Equation (8).
 is exactly flatness of \(R_B\). It is not flatness of the full ambient
 space. Noninjectivity of \(\phi\) is already accounted for by the kernel
 in (7).
@@ -138,8 +154,10 @@ splits acquire them using polynomial linear algebra: there are at most
 \(\alpha+1\) nonzero joint components. The zero quotient gives no
 candidates. Thus
 \[
-                         |Z(R_B)|\le\alpha+1.                    \tag{9}
+                         |Z(R_B)|\le\alpha+1.
 \]
+
+Equation (9).
 The normal-form repair costs \(\widetilde O(\alpha^6)\) after the
 boundary input basis has been acquired; (4) is additional work.
 
@@ -160,8 +178,10 @@ No factor input is used in the kernel calculation or the flatness test.
 Boundary flatness does not imply that the **initial affine** candidate
 space has logarithmic rank. For example, take
 \[
-              R_B=\operatorname{span}\{y_i y_j:i<j\}.              \tag{10}
+              R_B=\mathrm{span}\{y_i y_j:i<j\}.
 \]
+
+Equation (10).
 There is no affine equation, so the affine cover has rank \(\alpha\).
 Nevertheless the quotient is flat with basis \(1,y_1,\ldots,y_\alpha\).
 Its exact zeros are \(0,e_1,\ldots,e_\alpha\), giving only

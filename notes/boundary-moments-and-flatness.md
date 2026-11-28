@@ -21,8 +21,10 @@ solution set \(Z\subseteq\mathbb F_2^V\). Suppose
 \[
  G\subseteq R,
  \qquad r(a)=0\quad(r\in R,\ a\in Z),
- \qquad L(R)=R,                                           \tag{1}
+ \qquad L(R)=R,
 \]
+
+Equation (1).
 where \(L(R)=(R+\sum_i x_iR)\cap F_2\).
 The second condition is essential: an arbitrary larger stable space can
 discard genuine solutions. The worklist establishes that condition by
@@ -31,7 +33,7 @@ its local derivation invariant; it does not assume known solutions.
 Let \(f_1,\ldots,f_\alpha\in F_1\) be the observed first-factor bits in
 the current chart, and put
 \[
-                    B=\operatorname{span}\{1,f_1,\ldots,f_\alpha\}.
+                    B=\mathrm{span}\{1,f_1,\ldots,f_\alpha\}.
 \]
 For a proper-factor circuit on a promised distinct semiprime, a
 factor-containing ordered length class has one or two distinct genuine
@@ -45,8 +47,10 @@ Write \(R^\perp\subseteq F_2^*\) for the linear functionals that vanish
 on \(R\). Restriction to \(B\) gives exactly
 \[
  \{\lambda|_B:\lambda\in R^\perp\}
-       =(R\cap B)^\perp\subseteq B^*.                     \tag{2}
+       =(R\cap B)^\perp\subseteq B^*.
 \]
+
+Equation (2).
 One inclusion is immediate. For the reverse, a functional on \(B\)
 vanishing on \(R\cap B\) defines one on the image of \(B\) in \(F_2/R\).
 Extend a basis of that image to a basis of \(F_2/R\), assigning arbitrary
@@ -57,9 +61,11 @@ representation theorem.
 For each distinct genuine boundary point \(a\), let \(e_a\in B^*\) be
 its evaluation functional. Soundness gives
 \[
-          \operatorname{span}\{e_a\}
-              \subseteq\{\lambda|_B:\lambda\in R^\perp\}. \tag{3}
+          \mathrm{span}\{e_a\}
+              \subseteq\{\lambda|_B:\lambda\in R^\perp\}.
 \]
+
+Equation (3).
 With one point, its functional is nonzero because \(e_a(1)=1\).
 With two distinct boundary points, the constant and a differing observed
 coordinate show that their functionals are independent.
@@ -67,18 +73,22 @@ coordinate show that their functionals are independent.
 The exact boundary-completeness target is equality in (3). By (2), this
 is equivalent to
 \[
-        \dim B/(B\cap R)=\#\{\text{genuine boundary points}\}. \tag{4}
+        \dim B/(B\cap R)=\#\{\text{genuine boundary points}\}.
 \]
+
+Equation (4).
 For a nonempty genuine class, \(1\notin R\). Normalized functionals with
 \(\lambda(1)=1\) form an affine space of dimension
 \[
-                  r=\dim B/(B\cap R)-1.                  \tag{5}
+                  r=\dim B/(B\cap R)-1.
 \]
+
+Equation (5).
 Their values on the observed coordinates identify them uniquely, since
 those coordinates and the constant span \(B\). This is exactly the
 acquired first-factor affine image. Therefore (4) gives rank zero for a
 singleton boundary and rank one for two distinct boundaries. In the latter
-case the normalized elements of \(\operatorname{span}\{e_a,e_b\}\) are
+case the normalized elements of \(\mathrm{span}\{e_a,e_b\}\) are
 precisely \(e_a,e_b\).
 
 A general proof of (4) would be stronger than necessary for polynomial
@@ -115,8 +125,10 @@ calling them moments imports no positivity or independence premise.
 
 Suppose, in addition to (1), that
 \[
-       \dim(F_2/R)=\dim(F_1/(R\cap F_1)).                  \tag{6}
+       \dim(F_2/R)=\dim(F_1/(R\cap F_1)).
 \]
+
+Equation (6).
 Let \(U=F_1/(R\cap F_1)\). Its natural map into \(F_2/R\) is injective,
 so (6) makes it an isomorphism. Let \(\nu:F_2\to U\) be the quotient map
 followed by its inverse. On \(F_1\), \(\nu\) is the original affine
@@ -124,8 +136,10 @@ quotient map.
 
 Define an operator on \(U\) for each coordinate by
 \[
-                       T_i\nu(f)=\nu(x_if),\quad f\in F_1. \tag{7}
+                       T_i\nu(f)=\nu(x_if),\quad f\in F_1.
 \]
+
+Equation (7).
 This is well-defined. If two affine representatives differ by
 \(a\in R\cap F_1\), then \(x_ia\) is quadratic and belongs to
 \(L(R)=R\), so it has zero image under \(\nu\).
@@ -144,8 +158,10 @@ Similarly,
 \]
 Its degree is at most two, so it lies in \(R\) and
 \[
-                         T_iT_j=T_jT_i.                  \tag{8}
+                         T_iT_j=T_jT_i.
 \]
+
+Equation (8).
 Thus flatness and saturation yield commuting idempotents, not merely
 unrelated choices of quadratic normal forms.
 
@@ -165,8 +181,10 @@ If \(g\in G\subseteq R\), this is zero. Commutation and cyclicity imply
 For each Boolean assignment \(a\), form the operator
 \[
  E_a=\prod_i
-       \begin{cases}T_i,&a_i=1,\\ I-T_i,&a_i=0.\end{cases} \tag{9}
+       \begin{cases}T_i,&a_i=1,\\ I-T_i,&a_i=0.\end{cases}
 \]
+
+Equation (9).
 The commuting idempotents give pairwise orthogonal projectors with sum
 \(I\). Their images are the joint eigenspaces with eigenvalues \(a_i\).
 For every \(u=f(T)e\),
@@ -184,8 +202,10 @@ It is nonzero since \(\epsilon_a(e)=1\). For an affine representative
 Therefore \(\epsilon_a(E_ae)=1\), and \(E_a\) has nonzero image.
 No genuine solution is omitted. We conclude
 \[
-                             \boxed{\dim U=|Z|}.          \tag{10}
+                             \boxed{\dim U=|Z|}.
 \]
+
+Equation (10).
 If \(U=0\), then \(1\in R\) and soundness forces \(Z=\varnothing\).
 The same equality covers that case. For a nonempty parsimonious proper-factor
 class on a distinct semiprime, \(|Z|\) is one or two, so flatness forces

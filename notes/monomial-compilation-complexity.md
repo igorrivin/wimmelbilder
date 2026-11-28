@@ -29,8 +29,10 @@ product with that input removed. Thus the complete block table requires
 exactly
 
 \[
-                         2^{h_j}-h_j-1                         \tag{1}
+                         2^{h_j}-h_j-1
 \]
+
+Equation (1).
 
 multiplications by this procedure. Increasing binary subset index is one
 valid order: remove a set bit to get a smaller index.
@@ -45,8 +47,10 @@ the next block. Including the $k$ squares, the complete bound is
  T_{\rm block}\le
  \sum_{j=1}^q(2^{h_j}-h_j-1)+kq+k
  =\sum_{j=1}^q2^{h_j}+kq-q
- \le 2kq-q\le 2k\lceil k/h\rceil.                  \tag{2}
+ \le 2kq-q\le 2k\lceil k/h\rceil.
 \]
+
+Equation (2).
 
 Here $2^{h_j}\le2^h\le k$. This is $O(k^2/\log k)$ group
 multiplications for every binary matrix, including matrices selected using
@@ -59,8 +63,10 @@ This is $O(k)$ group registers. For $n$-bit modular residues and an explicit
 binary matrix, the retained integer and matrix payload is
 
 \[
-                              O(kn+k^2)\text{ bits}.             \tag{3}
+                              O(kn+k^2)\text{ bits}.
 \]
+
+Equation (3).
 
 The block construction itself does not require storing all previously
 computed tables or all individual factors used by each output.
@@ -77,8 +83,10 @@ With indexed storage and schoolbook modular multiplication, a safe arithmetic
 and matrix-reading bound is
 
 \[
- O\!\left(k^2+\frac{k^2}{\log k}n^2\right),                     \tag{4}
+ O\!\left(k^2+\frac{k^2}{\log k}n^2\right),
 \]
+
+Equation (4).
 
 apart from constructing the source generators, checking that they are units,
 and reading or writing other protocol records. Table-address and index
@@ -96,8 +104,10 @@ indices**, required to equal
 
 \[
                  c_i=a_i\prod_{j=1}^k b_j^{A_{ji}},
-                          \qquad 1\le i\le k.                   \tag{5}
+                          \qquad 1\le i\le k.
 \]
+
+Equation (5).
 
 The program may be chosen separately and arbitrarily for every matrix $A$.
 In particular, the argument does not require one fixed straight-line program
@@ -124,8 +134,10 @@ $\alpha\in\mathbb F_2^{1\times k}$ before sampling $A$. The family
 
 \[
  \mathcal F_{\beta,\alpha}
-     =\{A\in\mathbb F_2^{k\times k}:\beta A=\alpha\}             \tag{6}
+     =\{A\in\mathbb F_2^{k\times k}:\beta A=\alpha\}
 \]
+
+Equation (6).
 
 has exactly $2^{k(k-1)}$ elements, since each column has one nonzero linear
 constraint. Its uniform sampler uses $k(k-1)$ independent bits and solves
@@ -141,8 +153,10 @@ without changing any output, so the number of distinct representable tuples
 with at most $T$ gates is at most
 
 \[
-                              (2W^2)^T W^k.                    \tag{7}
+                              (2W^2)^T W^k.
 \]
+
+Equation (7).
 
 The gate count includes the construction of any shared subset tables.
 Programs with many redundant descriptions only reduce the number of distinct
@@ -159,8 +173,10 @@ For uniform $A\in\mathcal F_{\beta,\alpha}$,
 
 \[
  \Pr(\text{some program of at most }T_0\text{ gates computes (5)})
- \le 2^{-29k^2/48}\le2^{-k^2/2}.                              \tag{8}
+ \le 2^{-29k^2/48}\le2^{-k^2/2}.
 \]
+
+Equation (8).
 
 Thus all but the displayed fraction require more than $T_0$ gates, even
 when a different optimal program is allowed for each $A$. Together with

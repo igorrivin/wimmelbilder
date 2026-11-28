@@ -6,7 +6,7 @@ The checked 2048- and 4096-bit experiments are finite measurements. All sixteen 
 
 ## The acquired polynomial and rectangular fold
 
-Let $r,s\ge1$, $g=\gcd(r,s)$, and $L=\operatorname{lcm}(r,s)$. For a verified unit $c\pmod N$, the native backend computes
+Let $r,s\ge1$, $g=\gcd(r,s)$, and $L=\mathrm{lcm}(r,s)$. For a verified unit $c\pmod N$, the native backend computes
 
 $$
 f(T)=(1+T)^N-1-T^N\pmod{T^L-c,N}

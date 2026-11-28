@@ -25,8 +25,10 @@ input \(N\). Let \(x_i,y_j\) be the factor bits, and write
 Every \(x_i,y_j,z_{k,t}\) is Boolean. Pin the leading and low bits of
 both factors to one. For each column \(0\le k<L\), impose
 \[
-               S_k+c_k\equiv N_k+2c_{k+1}\pmod M.           \tag{1}
+               S_k+c_k\equiv N_k+2c_{k+1}\pmod M.
 \]
+
+Equation (1).
 These are quadratic polynomials in the Boolean variables, with the
 carry bits appearing linearly.
 
@@ -70,8 +72,10 @@ There are exactly
 Boolean variables and \(L\) quadratic column equations, together with
 the four leading/oddness pins. The coefficient stream has
 \[
- \alpha\beta+2(L-1)b+\operatorname{popcount}(N)                \tag{2}
+ \alpha\beta+2(L-1)b+\mathrm{popcount}(N)
 \]
+
+Equation (2).
 terms: all partial products, two occurrences of each internal carry bit,
 and the nonzero constants. One column has at most \(m+2b+1\) terms.
 All coefficients and variable labels have \(O(\log n)\) bits. Explicit
@@ -101,8 +105,10 @@ ring before counting. Extend \(N_k,S_k\) by zero beyond the last column.
 Define the public quadratic residue functions
 \[
  R_k(x,y)=\left[\sum_{j=0}^{b}2^j(N_{k+j}-S_{k+j})\right]_M.
-                                                                    \tag{3}
+
 \]
+
+Equation (3).
 Backward substitution in (1) gives this formula because \(2^{b+1}=0\)
 in \(\mathbb Z/M\mathbb Z\). Conversely these functions satisfy
 \[
@@ -111,8 +117,10 @@ in \(\mathbb Z/M\mathbb Z\). Conversely these functions satisfy
 \]
 It follows that the factor relation is equivalently
 \[
-                 R_0=0,\qquad R_k\le C\quad(1\le k<L),      \tag{4}
+                 R_0=0,\qquad R_k\le C\quad(1\le k<L),
 \]
+
+Equation (4).
 alongside the input bit pins. The bounds in Section 1 turn these
 congruences back into the exact column equalities. This gives an
 ordinary, exact count-preserving description on just the operand bits.

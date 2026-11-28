@@ -24,9 +24,11 @@ Let \(F_D\) be its squarefree monomial degree filtration. For the supplied
 generators \(g\), retain exactly the pre-reduction multiplier budget
 
 \[
- R=M_D(g)=\operatorname{span}\{m g_j:
-       \deg m\le D-\deg g_j\}\subseteq F_D.                 \tag{1}
+ R=M_D(g)=\mathrm{span}\{m g_j:
+       \deg m\le D-\deg g_j\}\subseteq F_D.
 \]
+
+Equation (1).
 
 Products in (1) are Boolean-reduced. The multiplier budget is determined
 before that reduction. Generators are not replaced by branch restrictions and
@@ -39,8 +41,10 @@ encountering a leading nonpivot coordinate must not stop this scan.
 The resulting map \(\pi:F_D\to F_D\) is linear and satisfies
 
 \[
- \pi^2=\pi,\qquad \ker\pi=R,\qquad f+\pi(f)\in R.        \tag{2}
+ \pi^2=\pi,\qquad \ker\pi=R,\qquad f+\pi(f)\in R.
 \]
+
+Equation (2).
 
 Indeed, each clearing operation is linear, uses a row of \(R\), and cannot
 reintroduce an already visited higher pivot. The output has every base-pivot
@@ -63,8 +67,10 @@ For every squarefree \(m\) of degree at most \(D-1\), precompute
 
 \[
  T_{0,m}=\pi(m),\qquad T_{i,m}=\pi(\ell_i m)\quad(1\le i\le r).
-                                                                    \tag{3}
+
 \]
+
+Equation (3).
 
 The zero selector label and the constant-one template are distinct: label
 zero contributes no \(T_{i,m}\), while a branch constant contributes
@@ -72,8 +78,10 @@ zero contributes no \(T_{i,m}\), while a branch constant contributes
 
 \[
  \pi((\ell_i+\ell_j+c)m)
- =\mathbf1_{i\ne0}T_{i,m}+\mathbf1_{j\ne0}T_{j,m}+cT_{0,m}. \tag{4}
+ =\mathbf1_{i\ne0}T_{i,m}+\mathbf1_{j\ne0}T_{j,m}+cT_{0,m}.
 \]
+
+Equation (4).
 
 Every product in (3) is formed and Boolean-reduced before applying \(\pi\).
 Thus (4) needs at most three cached rows and at most three row XOR operations
@@ -82,8 +90,10 @@ per generated pin row, including XOR into the initially zero accumulator.
 Let \(P_c\) be the span of the rows (4). The exact branch row space is
 
 \[
- R_c=R+(\ell_i+\ell_j+c)F_{D-1}=R\oplus P_c.             \tag{5}
+ R_c=R+(\ell_i+\ell_j+c)F_{D-1}=R\oplus P_c.
 \]
+
+Equation (5).
 
 The equality follows from \(f+\pi(f)\in R\); directness follows because
 \(P_c\) has zero base-pivot coordinates. New residual rows may therefore be
@@ -122,8 +132,10 @@ with binomial terms beyond \(V\) omitted. If \(R_0\) is the number of generated
 base rows and \(s\) the number of requested pairs, the preflight charges
 
 \[
- R_0+(r+1)P+2sP                                             \tag{6}
+ R_0+(r+1)P+2sP
 \]
+
+Equation (6).
 
 row instances. In particular, templates are not free, and (6) is larger than
 the reference's \(R_0+2sP\) row count. The coefficient cache occupies at most
@@ -134,8 +146,10 @@ A conservative elementary coefficient-bit bound, before index and trace
 handling, is polynomial in
 
 \[
- R_0C^2+(r+1)P(V+r_0+1)C+sP(P+3)C+sC^2+(s+1)(V+1)^3.       \tag{7}
+ R_0C^2+(r+1)P(V+r_0+1)C+sP(P+3)C+sC^2+(s+1)(V+1)^3.
 \]
+
+Equation (7).
 
 Here the \(V\) term permits dense affine forms in template construction; the
 \(r_0\) term pays the full normal-form pivot scan. New residual elimination

@@ -16,16 +16,20 @@ draw is allowed. Independence between draws is part of this model.
 defines row and column masses and the exact one-coordinate mismatch
 indicator. For any finite table $w$ over a commutative semiring it proves
 \[
-S+2Q=A+B,                                                  \tag{1}
+S+2Q=A+B,
 \]
+
+Equation (1).
 where $S$ is the weighted sum of ordered mismatching pairs and $A,B,Q$
 are the corresponding unnormalized squared sums. This subtraction-free
 identity applies directly to natural counts. For nonnegative rational
 weights it also proves
 \[
 Q\le A,\qquad Q\le B,\qquad
-\boxed{|A-B|\le S\le A+B.}                               \tag{2}
+\boxed{|A-B|\le S\le A+B.}
 \]
+
+Equation (2).
 The relevant declarations are `pair_mismatch_add_diagonal_squares`,
 `joint_squares_le_row_squares`, `joint_squares_le_column_squares`, and
 `marginal_concentration_absolute_lower`.
@@ -48,8 +52,10 @@ Suppose the two local marginals are uniform on sets of sizes $a,b>0$.
 Then $A=1/a$ and $B=1/b$. Cauchy--Schwarz gives
 \[
 Q\ge\frac1{ab},\qquad
-s\le\frac1a+\frac1b-\frac2{ab}.                         \tag{3}
+s\le\frac1a+\frac1b-\frac2{ab}.
 \]
+
+Equation (3).
 Equality holds exactly for the independent uniform joint distribution.
 Indeed, expanding the nonnegative sum
 $\sum_{x,y}(\pi_{xy}-1/(ab))^2$ gives $Q-1/(ab)$, with equality
@@ -78,8 +84,10 @@ draws. If $s_C$ is success for two independently accepted draws, then
 \]
 Hence
 \[
-\boxed{s_C\le s/\eta^2.}                                \tag{4}
+\boxed{s_C\le s/\eta^2.}
 \]
+
+Equation (4).
 The expected number of base draws per acceptance is $1/\eta$. A
 polynomial-cost rejection scheme requires an appropriate inverse-polynomial
 acceptance bound. Such a predicate alone cannot turn a superpolynomially
@@ -98,8 +106,10 @@ r=\sum_{x,y}\pi_{xy}h(x,y)^2.
 For $Z$, the number of successful pairs in $m$ iid draws,
 \[
 \mathbb EZ=\binom m2s,\qquad
-\mathbb EZ^2=\binom m2s+6\binom m3r+6\binom m4s^2.       \tag{5}
+\mathbb EZ^2=\binom m2s+6\binom m3r+6\binom m4s^2.
 \]
+
+Equation (5).
 These are the identical-edge, overlapping-edge and disjoint-edge counts.
 For $m\ge2$ and $s>0$, Cauchy--Schwarz bounds success from below by
 $(\mathbb EZ)^2/\mathbb EZ^2$.

@@ -19,8 +19,10 @@ coordinate positions not used as pivots. Restriction to these actual
 factor-bit positions is an affine bijection
 
 \[
-                    A\longrightarrow\mathbb F_2^r.        \tag{1}
+                    A\longrightarrow\mathbb F_2^r.
 \]
+
+Equation (1).
 
 They are not arbitrary parameter expressions substituted for factor
 bits. If two true first factors lie in A, their difference has a
@@ -34,8 +36,10 @@ choose j' uniformly in \(\{0,\ldots,r-1\}\), and set
 preimages. Hence the resulting form is uniform among the
 
 \[
-             K_r=r+\binom r2=\binom{r+1}{2}               \tag{2}
+             K_r=r+\binom r2=\binom{r+1}{2}
 \]
+
+Equation (2).
 
 singleton and pair-XOR forms. This is not the law obtained by first
 choosing the two weights with equal probability. Every sampled form
@@ -50,8 +54,10 @@ or two one-difference coordinates. The good count is
 
 \[
  G_{r,t}=(r-t)+\binom{r-t}{2}+\binom t2
-        =\binom{r+1-t}{2}+\binom t2.                       \tag{3}
+        =\binom{r+1-t}{2}+\binom t2.
 \]
+
+Equation (3).
 
 It is the number of same-class pairs after partitioning the r+1
 labels into classes of sizes t and r+1-t. Its sharp minimum is
@@ -59,8 +65,10 @@ labels into classes of sizes t and r+1-t. Its sharp minimum is
 \[
  \min_{1\le t\le r}\frac{G_{r,t}}{K_r}
        =\frac{\lfloor r/2\rfloor}{2\lfloor r/2\rfloor+1}
-       \ge\frac13.                                       \tag{4}
+       \ge\frac13.
 \]
+
+Equation (4).
 
 On that event one of the two affine halves contains neither true
 factor. Both halves of A are nevertheless nonempty affine spaces

@@ -30,14 +30,18 @@ independently from this same joint law. Put
 \]
 The probability that the two samples agree in exactly one coordinate is
 \[
-                         s=A+B-2Q.                         \tag{1}
+                         s=A+B-2Q.
 \]
+
+Equation (1).
 This does not assume independence of the coordinates within a sample.
 
 Since $Q\le A$ and $Q\le B$,
 \[
-                         |A-B|\le s\le A+B.                \tag{2}
+                         |A-B|\le s\le A+B.
 \]
+
+Equation (2).
 For example, the row bound follows by expanding
 $(\sum_y\pi_{xy})^2$ and retaining the diagonal squares.
 The [checked finite-weight identities](../formalization/Wimmelbilder/LocalCollisionMass.lean)
@@ -50,15 +54,17 @@ If the marginals are uniform on fixed sets of sizes $a,b$, then
 $A=1/a$, $B=1/b$, and Cauchy's inequality gives
 \[
  Q\ge\frac1{ab},\qquad
- s\le\frac1a+\frac1b-\frac2{ab}.                            \tag{3}
+ s\le\frac1a+\frac1b-\frac2{ab}.
 \]
+
+Equation (3).
 Equality holds precisely for the independent uniform joint law: equality
 in Cauchy forces every cell to have mass $1/(ab)$. Thus adding a coupling
 while preserving these uniform marginals cannot improve this iid
 pair-mismatch rate.
 
 A useful sufficient target is a public source with
-$|A-B|\ge n^{-C}$, where $n=\operatorname{bitlength}N$ and $C$ is fixed.
+$|A-B|\ge n^{-C}$, where $n=\mathrm{bitlength}N$ and $C$ is fixed.
 Then one pair already has inverse-polynomial mismatch probability.
 This is sufficient, not necessary: a source can have $A=B$ and still
 have positive $s$. A proof must establish the actual law of the public
@@ -69,8 +75,10 @@ probability $\eta>0$ for one source draw, and fix the output map whose
 pair-mismatch event is being tested. For two independent draws from the
 accepted law,
 \[
-                         s_{\rm accepted}\le s/\eta^2.    \tag{3a}
+                         s_{\rm accepted}\le s/\eta^2.
 \]
+
+Equation (3a).
 The numerator is the original pair-success mass restricted to both
 acceptances; its normalizing denominator is $\eta^2$. Thus inverse-polynomial
 acceptance probability cannot turn an exponentially small base mismatch
@@ -91,8 +99,10 @@ An element is a unit exactly when its scalar norm is a unit, and then
 $w^{-1}=\overline w/\nu(w)$. Draw $w=a+bT$ by two independent uniform
 residues. If its norm is a unit, output
 \[
-             z=\frac{w}{\overline w}=\frac{w^2}{\nu(w)}.    \tag{4}
+             z=\frac{w}{\overline w}=\frac{w^2}{\nu(w)}.
 \]
+
+Equation (4).
 Every returned element has norm one.
 [QuadraticNormCoordinates](../formalization/Wimmelbilder/QuadraticNormCoordinates.lean)
 checks norm multiplicativity and the scaled-coordinate identity over any
@@ -112,8 +122,10 @@ $\mathbb F_\ell^\times$ and its image is all of $T_\ell$.
 
 Consequently, uniform algebra units map to an exactly uniform element of
 \[
-                           T_p\times T_q.                 \tag{5}
+                           T_p\times T_q.
 \]
+
+Equation (5).
 All fibers have the same size $(p-1)(q-1)$. CRT independence follows from
 uniform sampling in the product of the two unit groups, not from an
 assumption about subsequent arithmetic selection.
@@ -139,8 +151,10 @@ conditional on a torus element being returned.
 The torus cardinality itself is
 \[
                    |T_p\times T_q|
-                    =N-1+\varepsilon(p-q).                \tag{6}
+                    =N-1+\varepsilon(p-q).
 \]
+
+Equation (6).
 An exact value would reveal $|p-q|$ and then the factors from
 $(p+q)^2=(p-q)^2+4N$. Equation (6) does not compute the cardinality.
 Uniform sampling and compact powering do not supply exact counting.
@@ -154,8 +168,10 @@ For a local norm-one element define its quadratic character by
 There is a useful public source identity:
 \[
                \kappa_\ell(w/\overline w)
-                   =\left(\frac{\nu(w)}{\ell}\right).     \tag{7}
+                   =\left(\frac{\nu(w)}{\ell}\right).
 \]
+
+Equation (7).
 For the split algebra, the left side is the quadratic character of $u/v$,
 which equals that of $uv$. For the field algebra,
 \[
@@ -184,8 +200,10 @@ preimage $w$, not the norm of the returned $z$, which is always one.
 For two independent samples from this conditioned source, equality of
 local torus elements has mismatch probability
 \[
- s_-=\frac1{H_p}+\frac1{H_q}-\frac4{H_pH_q}.                \tag{8}
+ s_-=\frac1{H_p}+\frac1{H_q}-\frac4{H_pH_q}.
 \]
+
+Equation (8).
 Indeed the joint law is uniform on a half-sized subset, so its squared
 mass is $2/(H_pH_q)$. This is smaller than the independent uniform rate
 by $2/(H_pH_q)$. Conditioning created correlation but no local
@@ -229,8 +247,10 @@ The exact tuple-equality pair rates are consequently
       &\text{at least one }h_\ell\text{ is odd},\\[6pt]
  \displaystyle\frac1{h_p}+\frac1{h_q}-\frac4{h_ph_q},
       &\text{both }h_\ell\text{ are even}.
- \end{cases}                                             \tag{9}
+ \end{cases}
 \]
+
+Equation (9).
 The local marginals are uniform in both cases. In particular, this
 character conditioning never improves fixed-power iid tuple mismatch.
 
@@ -243,8 +263,10 @@ testing each coefficient separately, which can find additional factors.
 For $E=N+1$, both local power kernels have the same order
 \[
               g=\gcd(H_p,H_q),\qquad
-              h_p=H_p/g,\quad h_q=H_q/g.                  \tag{10}
+              h_p=H_p/g,\quad h_q=H_q/g.
 \]
+
+Equation (10).
 Indeed $p=H_p+\varepsilon$, $q=H_q-\varepsilon$, so
 \[
           N+1=H_pH_q+\varepsilon(H_q-H_p).
@@ -301,8 +323,10 @@ Second-coordinate equality means $w=z$ or $w=-z^{-1}$. Therefore
  \displaystyle\frac{h-2\,{\bf1}_{4\mid h}}{h^2},&h\text{ even},
  \end{cases}\\
  P_h(O)&=1-P_h(I)-P_h(R)-P_h(S).
- \end{split}                                             \tag{11}
+ \end{split}
 \]
+
+Equation (11).
 The $R$ count removes the fixed points of inversion. For $S$, an odd
 subgroup does not contain $-1$; in an even subgroup the fixed points of
 $z\mapsto-z^{-1}$ solve $z^2=-1$, with two solutions exactly when $4\mid h$.
@@ -317,8 +341,10 @@ coefficient gcds finds a factor exactly when their local patterns differ.
 Its exact success probability is
 \[
                 1-\sum_{t\in\{I,R,S,O\}}P_{h_p}(t)P_{h_q}(t).
-                                                               \tag{12}
+
 \]
+
+Equation (12).
 This covers the $N+1$ filter both with and without negative-character
 conditioning. It includes factors beyond tuple-equality mismatch (9).
 The raw source's earlier factor exits are still separate.
@@ -328,8 +354,10 @@ $P_h(I)+P_h(R)+P_h(S)\le3/h$, differing patterns require at least one
 non-$O$ side, giving the valid bound
 \[
                 \Pr(\text{coefficient-pair factor})
-                    \le \min(1,3/h_p+3/h_q).              \tag{13}
+                    \le \min(1,3/h_p+3/h_q).
 \]
+
+Equation (13).
 For a polynomial iid pool, a union bound over its pairs applies without
 assuming that the pair events are independent. Thus this specified
 coefficient readout still needs an appropriately small residual image
@@ -356,13 +384,17 @@ $a=u/(f+u)$. Conditional on acceptance, its value has the exact law proved
 above; fresh stages give independent accepted values. Hence
 \[
  \Pr(\text{factor in the full attempt})
-       =1-\left(\frac{u}{f+u}\right)^2(1-c),               \tag{13a}
+       =1-\left(\frac{u}{f+u}\right)^2(1-c),
 \]
+
+Equation (13a).
 and
 \[
  \mathbb E[\text{raw proposals}]
-       =\frac{f+2u}{(f+u)^2}\le\frac2{f+u}.               \tag{13b}
+       =\frac{f+2u}{(f+u)^2}\le\frac2{f+u}.
 \]
+
+Equation (13b).
 The second identity sums the first-stage geometric mean $1/(f+u)$ and
 the second-stage mean weighted by the probability $a$ of reaching it.
 
@@ -378,15 +410,17 @@ not counted in $f$.
 
 ## 8. Charged work and the next target
 
-Let $n=\operatorname{bitlength}N$, $e=\operatorname{bitlength}E$.
+Let $n=\mathrm{bitlength}N$, $e=\mathrm{bitlength}E$.
 Represent an algebra element by two residues. A quadratic multiplication
 uses a constant number of modular scalar multiplications. Norm calculation,
 a scalar gcd, Jacobi evaluation, and a scalar inverse suffice for the
 source tests and (4). With costs $\mu(n),g(n),j(n),i(n)$ for those scalar
 operations, one fresh powered sample has expected work
 \[
- O\bigl(e\,\mu(n)+g(n)+j(n)+i(n)+n\bigr).                  \tag{14}
+ O\bigl(e\,\mu(n)+g(n)+j(n)+i(n)+n\bigr).
 \]
+
+Equation (14).
 The constant expected proposal counts above justify the expectation;
 binary powering itself uses $O(e)$ quadratic multiplications.
 Two fresh samples and coefficient gcds have the same asymptotic bound.

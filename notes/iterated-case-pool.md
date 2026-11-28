@@ -20,12 +20,16 @@ Let \(X\in\mathbb F_2^{V_0}\) be the original variable vector and let
 \(F(X)=0\) be the original quadratic system. A state consists of an affine
 chart
 \[
-                         X=c+Hz,\qquad z\in\mathbb F_2^v,   \tag{1}
+                         X=c+Hz,\qquad z\in\mathbb F_2^v,
 \]
+
+Equation (1).
 and distinct original-variable anchors \(a_1,\ldots,a_v\) such that
 \[
-                       (c+Hz)_{a_j}=z_j.                  \tag{2}
+                       (c+Hz)_{a_j}=z_j.
 \]
+
+Equation (2).
 Thus the chart is injective and has an explicit left inverse. All original
 solutions are retained. The residual system is obtained by actually
 substituting (1) into every original equation. Its solutions correspond
@@ -38,8 +42,10 @@ The shared case matrix derives an affine relation
 \]
 that holds on every residual solution. Its global lift is
 \[
-                    \widetilde q(X)=q_0+\sum_j q_jX_{a_j}. \tag{3}
+                    \widetilde q(X)=q_0+\sum_j q_jX_{a_j}.
 \]
+
+Equation (3).
 Equations (1)–(2) give
 \(\widetilde q(c+Hz)=q(z)\), so every original solution satisfies (3).
 No unknown factor or solution vector is used in this lift.
@@ -51,8 +57,10 @@ quadratics and the new local affine rows. If it retains
 \]
 the new original chart is
 \[
-                       X=(c+Hd)+(HK)w.                    \tag{4}
+                       X=(c+Hd)+(HK)w.
 \]
+
+Equation (4).
 The free original-index coordinates retained by Gaussian substitution
 identify a subset of the old anchors as new anchors. This preserves (2).
 
@@ -89,8 +97,10 @@ Two policies were fixed before execution, in the following order:
 
 The sparse policy has
 \[
-                             K=\binom{r+1}{2}               \tag{5}
+                             K=\binom{r+1}{2}
 \]
+
+Equation (5).
 selectors when it is untruncated. In this experiment \(r=4\) before every
 executed sparse round, so all ten selectors are used. No truncation occurs.
 The rule depends only on the current public affine chart. It does not choose
@@ -198,8 +208,10 @@ index \(h\) with \(p_h\ne q_h\). For each \(i\ne h\), prescribe
  \begin{cases}
  x_i=p_i,&p_i=q_i,\\
  x_i+x_h=p_i+p_h,&p_i\ne q_i.
- \end{cases}                                                \tag{6}
+ \end{cases}
 \]
+
+Equation (6).
 These \(r-1\) equations have independent non-anchor leading coordinates.
 Once \(x_h\) is set, every other coordinate is uniquely determined. The two
 choices of \(x_h\) give exactly \(p\) and \(q\). Thus (6) is an affine

@@ -32,8 +32,10 @@ readout. A verified factor stops the run. Otherwise let \(v'\) be the
 number of free parameters after eliminating **all** current affine rows.
 The phase is stopped for a coordinate change exactly when
 \[
-                 8v'\le7v.                                      \tag{1}
+                 8v'\le7v.
 \]
+
+Equation (1).
 The fraction \(7/8\) is fixed for every input and phase. A constant-one
 pivot stops as a contradiction, without an additional readout.
 
@@ -49,8 +51,10 @@ the restart seed is precisely
 \[
  \left\{g(d+Kw):g\text{ is a retained low basis row}\right\}
  \ \cup\
- \left\{g(d+Kw):g\text{ is an unprocessed initial generator}\right\}. \tag{2}
+ \left\{g(d+Kw):g\text{ is an unprocessed initial generator}\right\}.
 \]
+
+Equation (2).
 Every processed initial generator already belongs to the retained low
 span. The proof records its processed prefix length and the exact index
 of each remaining input. Zero images are recorded; the next input list
@@ -119,8 +123,10 @@ the transition constructs its low-column list and source-reference list
 just before the first temporary-storage guard. The declared temporary
 allowance is
 \[
-       4v\bigl(1+v+\tbinom v2\bigr)+8192\text{ bits},              \tag{3}
+       4v\bigl(1+v+\tbinom v2\bigr)+8192\text{ bits},
 \]
+
+Equation (3).
 with harmless `max(1,...)` endpoint conventions. It is at most 4,235,776
 bits for \(v\le128\). The same guard could be moved before those list
 constructions without changing arithmetic or successful counter deltas.

@@ -170,7 +170,7 @@ resource exits:
 |---|---|
 | Public selection | $N$ bit length, operand class, presentation rule, declared seed law, and every cap; no factor-dependent selection |
 | Acquisition and inference work | Inherited acquisition plus newly paid reconstruction, rows, term visits, XOR/bit charges, lookups, certificates and output; logical payload separately from measured physical memory |
-| Algebraic state | Source variables, active columns, independent row ranks, pending inputs/updates/queue, projected rank $r$, tested degree $D$, and flatness defect $\delta_D=\dim(F_D/R)-\dim\operatorname{im}F_{D-1}$ |
+| Algebraic state | Source variables, active columns, independent row ranks, pending inputs/updates/queue, projected rank $r$, tested degree $D$, and flatness defect $\delta_D=\dim(F_D/R)-\dim\mathrm{im}F_{D-1}$ |
 | Tensor state | Actual shared variable labels, separator sizes, retained nonzero/total entries, entry bit lengths, join products/additions, index work and peak live tables; count scalar components and multiplicities |
 | Readout | Candidate contract and cap, number actually checked, original equation/class checks, verified factor or explicit inconclusive result |
 | Completion status | Checked early factor, completed exact closure/contraction, or the precise resource stage; no conditioning away expensive or unsuccessful trials |

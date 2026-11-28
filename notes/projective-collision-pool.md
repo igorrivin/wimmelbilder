@@ -22,8 +22,10 @@ proves the equivalence
  (\forall i,j,\ x_i=x_j\ \Longleftrightarrow\ y_i=y_j)\\
 &\quad\Longleftrightarrow
  \text{there is a bijection of occupied images carrying every }x_i\text{ to }y_i.
-\end{split}                                                   \tag{1}
+\end{split}
 \]
+
+Equation (1).
 It also characterizes (1) by injectivity of both coordinate projections
 from the occupied paired support. The statement requires neither finite
 types nor a sampling law. The counting and complexity consequences below
@@ -45,8 +47,10 @@ For $m$ independent uniform points, let $F_m$ be the probability that no
 pair gives a proper determinant gcd. Write $(a)_d=a(a-1)\cdots(a-d+1)$,
 with $(a)_0=1$ and $(a)_d=0$ for $d>a$. Then
 \[
-\boxed{F_m=I^{-m}\sum_{d=0}^m {m\brace d}(a)_d(b)_d.}       \tag{2}
+\boxed{F_m=I^{-m}\sum_{d=0}^m {m\brace d}(a)_d(b)_d.}
 \]
+
+Equation (2).
 Here ${m\brace d}$ counts partitions of the labeled index set into $d$
 nonempty blocks; ${0\brace0}=1$.
 
@@ -61,8 +65,10 @@ An integer recurrence avoids enumerating partitions. If $C_{m,d}$ counts
 failing lists with $d$ occupied paired points, then
 \[
 C_{0,0}=1,\qquad
-C_{m+1,d}=dC_{m,d}+(a-d+1)(b-d+1)C_{m,d-1}.               \tag{3}
+C_{m+1,d}=dC_{m,d}+(a-d+1)(b-d+1)C_{m,d-1}.
 \]
+
+Equation (3).
 Restrict $0\le d\le\min(m,a,b)$ and take all other entries to be zero.
 A new point either repeats one of the $d$ existing matched pairs, or uses
 one unused label on each side. Equation (3) agrees with (2).
@@ -75,13 +81,17 @@ s=\frac1a+\frac1b-\frac2{ab}.
 \]
 A union bound, valid despite pair dependence, gives
 \[
-1-F_m\le\min\left(1,\binom m2s\right).                  \tag{4}
+1-F_m\le\min\left(1,\binom m2s\right).
 \]
+
+Equation (4).
 There is a useful lower bound with the same sample order:
 \[
 1-F_m\ge\left(1-\frac1b\right)
-              \left(1-\frac{(a)_m}{a^m}\right).           \tag{5}
+              \left(1-\frac{(a)_m}{a^m}\right).
 \]
+
+Equation (5).
 To prove it, condition on the entire $p$-coordinate list. If there is a
 collision, choose its first pair by a fixed index ordering using only
 that list. The two $q$-coordinates of that pair are independent uniform
@@ -99,8 +109,10 @@ $(1-1/b)(1-e^{-1})>1/2$, since $b\ge6$. Conversely $s\le2/a$,
 so any fixed positive target success in (4) needs $m=\Omega(\sqrt a)$.
 Consequently
 \[
-\boxed{m_{\rm constant\ success}=\Theta(\sqrt p).}       \tag{6}
+\boxed{m_{\rm constant\ success}=\Theta(\sqrt p).}
 \]
+
+Equation (6).
 This holds also for unbalanced $p<q$. On balanced inputs it is
 $\Theta(N^{1/4})$. Independent blocks amplify success in
 $O(\sqrt p\log(1/\delta))$ total samples. Unknown $p$ need not be used
@@ -129,8 +141,10 @@ point, and the difference between copies gives gcd $N$ only. Let the
 remaining distinct residues be $z_1,\ldots,z_r$ and form
 \[
 P(X)=\prod_{j=1}^r(X-z_j),\qquad
-P'(z_i)=\prod_{j\ne i}(z_i-z_j).                          \tag{7}
+P'(z_i)=\prod_{j\ne i}(z_i-z_j).
 \]
+
+Equation (7).
 If all $\gcd(P'(z_i),N)=1$, no pair gives a factor. A proper one is already
 a factor. If a derivative value instead has gcd $N$, at least one factor
 in its product is nonunit. Form the scalar product tree for the $r-1$
@@ -160,9 +174,11 @@ growth and $\mathcal M_N(r)/r$ nondecreasing. Product/remainder trees
 then give
 \[
 O\left(\mathcal M_N(r)\log(r+1)+r\,g(n)
-                  +r\,\mu(n)+mn\log(m+1)\right)          \tag{8}
+                  +r\,\mu(n)+mn\log(m+1)\right)
 \]
-bit work, where $n=\operatorname{bitlength}N$ and $g,\mu$ are scalar gcd
+
+Equation (8).
+bit work, where $n=\mathrm{bitlength}N$ and $g,\mu$ are scalar gcd
 and modular multiplication costs. The final term covers deterministic
 sorting. Coefficient trees use $O(rn\log(r+1))$ bits. This is an ordinary
 algorithmic bound; the reference Python implementation uses sequential
@@ -192,8 +208,10 @@ receive distinct unused labels. Therefore
 \[
 \Pr(\text{no chart or pair factor})
  =I^{-m}\sum_{d=0}^m {m+1\brace d+1}(a-1)_d(b-1)_d
- =F_{m+1}.                                                \tag{8a}
+ =F_{m+1}.
 \]
+
+Equation (8a).
 The last equality extracts the initial $ab=I$ from the falling factorials
 in (2). The optimized projective readout thus has success $1-F_{m+1}$
 on $m$ accepted iid points.
@@ -228,8 +246,10 @@ h(x,y)=\alpha_x+\beta_y-2\pi_{xy}.
 Consequently the exact pair success and overlapping-pair success are
 \[
 s=\sum_x\alpha_x^2+\sum_y\beta_y^2-2\sum_{x,y}\pi_{xy}^2,
-\qquad r=\sum_{x,y}\pi_{xy}h(x,y)^2.                       \tag{9}
+\qquad r=\sum_{x,y}\pi_{xy}h(x,y)^2.
 \]
+
+Equation (9).
 The formula for $r$ conditions on the shared point; the other two samples
 are independent after that conditioning. Let $Z$ count successful
 unordered pairs in a pool of $m$ samples. Separating identical,
@@ -238,14 +258,18 @@ overlapping and disjoint edge pairs gives
 \begin{split}
 \mathbb EZ&=\binom m2s,\\
 \mathbb EZ^2&=\binom m2s+6\binom m3r+6\binom m4s^2.
-\end{split}                                                \tag{10}
+\end{split}
 \]
+
+Equation (10).
 For $s>0$ and $m\ge2$, Cauchy--Schwarz yields the explicit bound
 \[
 \Pr(Z>0)\ge
 \frac{\binom m2^2s^2}
- {\binom m2s+6\binom m3r+6\binom m4s^2}.                  \tag{11}
+ {\binom m2s+6\binom m3r+6\binom m4s^2}.
 \]
+
+Equation (11).
 These are finite-sum identities and an ordinary inequality, not yet
 Lean-formalized. They allow dependence between the two local coordinates;
 they require independent draws from the stated joint law. An adaptive

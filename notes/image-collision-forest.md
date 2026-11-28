@@ -39,8 +39,10 @@ Across all $D$ image classes, every prescribed tuple of $m-D$ kernel ratios
 has exactly $|J|^D$ lift assignments out of $|J|^m$. Therefore
 
 $$
-\Pr((H_j)_j=(h_j)_j\mid(Y_i)_i)=|J|^{-(m-D)}.       \tag{1}
+\Pr((H_j)_j=(h_j)_j\mid(Y_i)_i)=|J|^{-(m-D)}.
 $$
+
+Equation (1).
 
 All forest ratios are jointly iid uniform in $J$, conditional on the image
 list, even when they share anchors. The anchors themselves remain additional
@@ -77,8 +79,10 @@ ordinary **halving only** misses on a uniform kernel element is
 
 $$
 \gamma=\frac{4^{\min(\alpha,\beta)}+2}{3\,2^{\alpha+\beta}}
-          \le\frac12.                              \tag{2}
+          \le\frac12.
 $$
+
+Equation (2).
 
 The implementation first verifies $H_j^E=1$, computes its odd-part power,
 and squares to the first identity, with one gcd of the predecessor minus
@@ -98,8 +102,10 @@ Consequently the forest failure and success probabilities on unit samples are
 $$
 F_m=\sum_{d=0}^{\min(m,K)}
        \frac{(K)_dS(m,d)}{K^m}\gamma^{m-d},
-\qquad s_m^{\rm forest}=1-F_m.                    \tag{3}
+\qquad s_m^{\rm forest}=1-F_m.
 $$
+
+Equation (3).
 
 For $m=0$ the empty pool has $F_0=1$. The actual public interface requires
 $m\ge1$. Its diagnostic recurrence also handles the empty case.
@@ -109,16 +115,20 @@ If $\gamma=A/B$ in lowest terms, initialize $W_{0,0}=1$, with unavailable
 entries zero, and use
 
 $$
-W_{j+1,d}=B(K-d+1)W_{j,d-1}+A d W_{j,d}.          \tag{4}
+W_{j+1,d}=B(K-d+1)W_{j,d-1}+A d W_{j,d}.
 $$
+
+Equation (4).
 
 The first term adds a new image and the second reuses an occupied image,
 incurring another failure factor $\gamma$. Every integer is nonnegative and
 
 $$
 F_m=\frac{\sum_d W_{m,d}}{(KB)^m},\qquad
-W_{m,d}=(K)_d S(m,d)A^{m-d}B^d.                   \tag{5}
+W_{m,d}=(K)_d S(m,d)A^{m-d}B^d.
 $$
+
+Equation (5).
 
 The code saves this exact integer recurrence and a separate occupancy-count
 recurrence. It uses no floating point or subtractive cancellation to compute
@@ -130,8 +140,10 @@ The first two nontrivial cases are
 
 $$
 s_2^{\rm forest}=\frac{1-\gamma}{K},\qquad
-s_3^{\rm forest}=\frac{(1-\gamma)(3K-2+\gamma)}{K^2}. \tag{6}
+s_3^{\rm forest}=\frac{(1-\gamma)(3K-2+\gamma)}{K^2}.
 $$
+
+Equation (6).
 
 The single-collision success at $m=3$ is
 $(1-\gamma)(3K-2)/K^2$. The exact forest gain is therefore
@@ -151,8 +163,10 @@ Averaging gives the exact identity
 
 $$
 \mathbb E[\text{ratio readouts}]
-       =\frac{s_m^{\rm forest}}{1-\gamma}\le2.       \tag{7}
+       =\frac{s_m^{\rm forest}}{1-\gamma}\le2.
 $$
+
+Equation (7).
 
 All $m$ images are nevertheless acquired first on the all-unit path.
 A complete miss executes all $m-D$ readouts. Neither fact is hidden by (7).
@@ -167,8 +181,10 @@ forest never loses that first halving success. If
 $c_m=1-(K)_m/K^m$ is the collision probability, then
 
 $$
-(1-\gamma)c_m\le s_m^{\rm forest}\le c_m.          \tag{8}
+(1-\gamma)c_m\le s_m^{\rm forest}\le c_m.
 $$
+
+Equation (8).
 
 For positive $c_m$, the ratio of forest to single-collision success is at
 most $1/(1-\gamma)\le2$. This bounds the gain for this readout; it is not
@@ -186,8 +202,10 @@ $$
 \Pr(\text{factor})=1-w^m+w^m s_m^{\rm forest},
 \quad
 \mathbb E[\text{ratio readouts}]
- =w^m\frac{s_m^{\rm forest}}{1-\gamma}.             \tag{9}
+ =w^m\frac{s_m^{\rm forest}}{1-\gamma}.
 $$
+
+Equation (9).
 
 The raw draw law does not condition on an observed completion event. A
 resource exit is unresolved, not a completed mathematical miss; the formulas
@@ -195,8 +213,8 @@ apply when the announced arithmetic caps permit the whole pool. Fixed seeds
 are reproducibility controls. Independent fair randomness is the theorem's
 premise; uniform range generation has expected polynomial bit work.
 
-Write $n=\operatorname{bitlength}N$ and
-$\ell=\operatorname{bitlength}E$. Worst-case work includes $m$ image powers,
+Write $n=\mathrm{bitlength}N$ and
+$\ell=\mathrm{bitlength}E$. Worst-case work includes $m$ image powers,
 up to $2(m-1)$ ratio/odd-part powers, $(m-1)\ell$ squarings, and at most
 $2m-1$ gcds. Sorting uses at most
 $m\lceil\log_2m\rceil$ comparisons and moves, followed by linear scans.
@@ -208,8 +226,10 @@ gives the following safe expected bit cost, including the full image pool:
 
 $$
 O\!\left(m\ell n^2+mn^3+
- m\log(m)(n+\log m)+\ell n^2+n^3\right).           \tag{10}
+ m\log(m)(n+\log m)+\ell n^2+n^3\right).
 $$
+
+Equation (10).
 
 The worst-case ratio work is also explicitly capped. Stored pool, sort
 buffers, forest, inverse cache and saved readout records require polynomial

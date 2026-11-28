@@ -17,8 +17,10 @@ Let the vertices be units $x_0,\ldots,x_{v-1}$ modulo $N$, with designated
 root $x_0=u$. An oriented edge $(i,j,a,b)$ asserts
 
 $$
-x_i^a=x_j^b\pmod N,\qquad a,b>0.                 \tag{1}
+x_i^a=x_j^b\pmod N,\qquad a,b>0.
 $$
+
+Equation (1).
 
 The reverse traversal swaps $a,b$. Self-loops and parallel edges are allowed.
 All node gcds are checked. Each edge is checked by two modular powers and
@@ -31,8 +33,10 @@ Choose a spanning tree in the root's component. Store **unreduced** positive
 integers $(A_i,B_i)$ satisfying
 
 $$
-u^{A_i}=x_i^{B_i},\qquad (A_0,B_0)=(1,1).        \tag{2}
+u^{A_i}=x_i^{B_i},\qquad (A_0,B_0)=(1,1).
 $$
+
+Equation (2).
 
 Traversing edge $(i,j,a,b)$ sets $A_j=A_i a$, $B_j=B_i b$.
 Indeed, $(u^{A_i})^a=(x_i^{B_i})^a=(x_j^b)^{B_i}$.
@@ -49,14 +53,18 @@ For any verified edge $(i,j,a,b)$ whose endpoints are reachable, (2) gives
 
 $$
 u^{A_i a B_j}=x_i^{B_i a B_j}
-             =x_j^{b B_i B_j}=u^{A_j b B_i}.     \tag{3}
+             =x_j^{b B_i B_j}=u^{A_j b B_i}.
 $$
+
+Equation (3).
 
 If its two displayed exponents differ, then
 
 $$
-M=|A_i a B_j-A_j b B_i|>0,\qquad u^M=1.         \tag{4}
+M=|A_i a B_j-A_j b B_i|>0,\qquad u^M=1.
 $$
+
+Equation (4).
 
 The code checks this final modular identity as well. The certificate describes
 the walk from the root to $i$, across the edge, and backwards from $j$ to the
@@ -86,8 +94,10 @@ Let $g=\gcd(A_i,B_i)>1$ and, in the commutative unit group modulo $N$, set
 
 $$
 h=u^{A_i/g}x_i^{-B_i/g}.
-\qquad h^g=u^{A_i}x_i^{-B_i}=1.                  \tag{5}
+\qquad h^g=u^{A_i}x_i^{-B_i}=1.
 $$
+
+Equation (5).
 
 This identity requires commutation, unlike the tree and join identities.
 The modular unit group supplies it. Computing the inverse is legitimate
@@ -119,8 +129,10 @@ labels $e_i$, $e_0=1$, and every supplied edge is justified by the integer
 identity
 
 $$
-                         e_i a=e_j b.           \tag{6}
+                         e_i a=e_j b.
 $$
+
+Equation (6).
 
 Then $P_i=e_i$ is a consistent potential. No inconsistent cycle can result.
 Moreover $A_i=e_i B_i$ along each rooted tree path, so every normalization
@@ -149,7 +161,7 @@ different ratios are sufficient; acquiring them is the substantive event.
 
 ## 5. Explicit bit cost and caps
 
-Let $n=\operatorname{bitlength}N$, let $e$ be the edge count, and suppose each
+Let $n=\mathrm{bitlength}N$, let $e$ be the edge count, and suppose each
 positive label has at most $L$ bits. Set
 
 $$
@@ -177,8 +189,10 @@ Using schoolbook multiplication/division and a conservative cubic Euclid
 bound, a safe total for verification and extraction is
 
 $$
-O\bigl((eL+vH)n^2+(v+e)n^3+(v+e)H^2+vH^3\bigr). \tag{7}
+O\bigl((eL+vH)n^2+(v+e)n^3+(v+e)H^2+vH^3\bigr).
 $$
+
+Equation (7).
 
 The final term may be omitted when defects are disabled. Stored tree products
 occupy $O(vH)$ bits; parent pointers, explicit graph storage, and defect records

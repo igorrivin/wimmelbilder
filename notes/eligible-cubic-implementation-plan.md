@@ -46,8 +46,10 @@ pivot \(p\) is exactly \(\lambda_p\). Therefore
 \[
  S\cap K_i
  =\left\{\sum_{p\in J_i}\lambda_p b_p:
-             \sum_{p\in J_i}\lambda_p\pi_i(b_p)=0\right\}. \tag{1}
+             \sum_{p\in J_i}\lambda_p\pi_i(b_p)=0\right\}.
 \]
+
+Equation (1).
 The restriction includes forbidden **nonpivot** coordinates as well.
 Discarding them would enlarge the kernel incorrectly.
 [RestrictedPivotKernel](../formalization/Wimmelbilder/RestrictedPivotKernel.lean)
@@ -102,8 +104,10 @@ In particular an old kernel vector \(\lambda\) transports as
 \((\lambda,\lambda v)\). Its polynomial is unchanged:
 \[
  \sum_j\lambda_j b'_j+(\lambda v)r
-        =\sum_j\lambda_j b_j.                            \tag{2}
+        =\sum_j\lambda_j b_j.
 \]
+
+Equation (2).
 There is no reason to re-emit or requeue that old polynomial.
 
 ### Forbidden new pivot
@@ -165,8 +169,10 @@ polynomials vanish on every original solution. Each successful global
 insertion increases rank, at most \(C\) times. Each variable acquires
 at most \(k\) independent eligible polynomials, hence there are at most
 \[
- Q\le Vk=V(V^2-V+2)                                      \tag{3}
+ Q\le Vk=V(V^2-V+2)
 \]
+
+Equation (3).
 product attempts, regardless of dependencies among their outputs.
 
 At termination there must be no unread source, unfinished update,
@@ -220,13 +226,17 @@ Constructing all new eligible polynomials costs \(O(QkC)\), already
 covered. Therefore the conservative total coefficient-bit bound is
 \[
  O\!\left((I+Vk)C^2+CV(kC+k^2)\right)
-              =O(IC^2+V^9).                            \tag{4}
+              =O(IC^2+V^9).
 \]
+
+Equation (4).
 The current global basis, auxiliary coefficient tables and transforms
 use
 \[
- O\!\left(C^2+VkC+Vk^2\right)=O(V^6)                    \tag{5}
+ O\!\left(C^2+VkC+Vk^2\right)=O(V^6)
 \]
+
+Equation (5).
 coefficient bits. Saved eligible vectors can use their compressed
 \(K_i\) coordinates, adding at most \(Vk^2\) bits. Coordinate maps,
 exact deterministic lookup structures, queue indices and provenance add

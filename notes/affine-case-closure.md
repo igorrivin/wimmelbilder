@@ -39,8 +39,10 @@ the retained root equations, the current projected affine equations,
 and the case pin. Its projected covering chart is intersected with
 
 \[
-                  U_c=U\cap\{x:w\cdot x=c\}.              \tag{1}
+                  U_c=U\cap\{x:w\cdot x=c\}.
 \]
+
+Equation (1).
 
 This intersection is mandatory even if the call caps before consuming
 the pin. Missing charts fall back to the full space before this known
@@ -52,15 +54,19 @@ hull of its verified solutions, which is also a sound cover.
 Write the resulting branch covers as \(B_0,B_1\). Then update
 
 \[
-           U' = U\cap\operatorname{Aff}(B_0\cup B_1).      \tag{2}
+           U' = U\cap\mathrm{Aff}(B_0\cup B_1).
 \]
+
+Equation (2).
 
 Every original solution lies in one Boolean case, and its projection
 lies in that case's cover. Therefore
 
 \[
-        \pi(\mathcal S)\subseteq U'\subseteq U.             \tag{3}
+        \pi(\mathcal S)\subseteq U'\subseteq U.
 \]
+
+Equation (3).
 
 If \(U'\) has smaller dimension, its equations are lifted back to the
 original first-factor variables. A new root closure retains both these
@@ -73,8 +79,10 @@ For two nonempty affine covers
 \(a+A\) and \(b+B\), their union hull is
 
 \[
-       a+\operatorname{span}(A\cup B\cup\{a+b\}).          \tag{4}
+       a+\mathrm{span}(A\cup B\cup\{a+b\}).
 \]
+
+Equation (4).
 
 An empty cover contributes nothing to the hull. If both covers are
 empty, the root system is empty. In particular, refuting one side of
@@ -98,8 +106,10 @@ promise. All variables are Boolean and every equation is over
 First consider
 
 \[
-       xa=0,\qquad b+xb=0,\qquad y+ab=0.                  \tag{5}
+       xa=0,\qquad b+xb=0,\qquad y+ab=0.
 \]
+
+Equation (5).
 
 With the stated pre-reduction degree budget, degree two permits only
 constant multipliers on these three quadratic generators. Their
@@ -112,8 +122,10 @@ Both branches are nonempty; their union hull has dimension three.
 The absorption example is
 
 \[
-                  x+bz=0,\qquad y+bx=0.                   \tag{6}
+                  x+bz=0,\qquad y+bx=0.
 \]
+
+Equation (6).
 
 It likewise has no baseline degree-two affine consequence. The case
 b=0 gives x=y=0, while b=1 gives x=z and y=x. Both cases prove x+y=0,

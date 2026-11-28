@@ -32,8 +32,10 @@ images of \(T_i^2-T_i\) and \(T_iT_j-T_jT_i\). Let \(W\) be the
 least subspace containing \(W_0\) and invariant under every \(T_i\).
 Then
 \[
- \boxed{R_\infty=\nu^{-1}(W)=R+s(W).}                 \tag{1}
+ \boxed{R_\infty=\nu^{-1}(W)=R+s(W).}
 \]
+
+Equation (1).
 
 **Proof of the first inclusion.** For \(f=s(u)\), set
 \(a_i=s(T_i u)\) and \(r_i=x_i f-a_i\in R\). In the Boolean ring,
@@ -58,8 +60,10 @@ give, for every \(f\in F_{D-1}\),
 Put \(e=\pi\nu(1)\). Induction on a squarefree monomial's degree now
 gives
 \[
- f(\overline T)e=\pi\nu(f)\qquad(f\in F_D).          \tag{2}
+ f(\overline T)e=\pi\nu(f)\qquad(f\in F_D).
 \]
+
+Equation (2).
 This induction, rather than just the linear monomials, is needed at
 higher degree. Since \(F_{D-1}\) surjects onto \(Q\), \(e\) is cyclic.
 The map \(B\to Q\), \(f\mapsto f(\overline T)e\), therefore has a

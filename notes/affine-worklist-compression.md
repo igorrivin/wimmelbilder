@@ -36,15 +36,17 @@ is necessary: an affine contradiction terminates the class instead.
 
 For \(J_d=\ker\rho\cap F_d\), the eliminated-coordinate monomials give
 \[
- J_d=\operatorname{span}(A F_{d-1})\quad(d\ge1).
+ J_d=\mathrm{span}(A F_{d-1})\quad(d\ge1).
 \]
 Indeed, in the \(y\) coordinates, a kernel monomial contains at least
 one eliminated coordinate, which can be factored off. Stability and
 \(A\subseteq R_\infty\) now imply
 \[
  J_2\subseteq R_\infty,
- \qquad J_3\subseteq T(R_\infty).                         \tag{1}
+ \qquad J_3\subseteq T(R_\infty).
 \]
+
+Equation (1).
 For the second inclusion, every product of an affine relation by a
 quadratic monomial is a variable multiple of a row already in
 \(R_\infty\), or a lower-degree such product.
@@ -53,8 +55,10 @@ The relevant general linear statement is
 \[
  \rho(S\cap H)=\rho(S)\cap\rho(H)
  \quad\text{if }S,H\subseteq D\text{ and }\ker\rho\cap D\subseteq S.
-                                                               \tag{2}
+
 \]
+
+Equation (2).
 To lift an element on the right, choose \(s\in S,h\in H\) with
 \(\rho(s)=\rho(h)\). Then \(s-h\in\ker\rho\cap D\subseteq S\),
 so \(h\in S\cap H\). The other inclusion is immediate.
@@ -68,8 +72,10 @@ Multiplication by the images \(\rho(x_i)\), together with the identity,
 spans the same operators as multiplication by the remaining coordinates
 together with the identity. Hence
 \[
- \rho(T(R))=T'(\rho(R)).                                  \tag{3}
+ \rho(T(R))=T'(\rho(R)).
 \]
+
+Equation (3).
 Apply (2) with \(S=T(R_\infty)\), \(H=F_2\), and \(D=F_3\).
 Using (1) and (3) proves that \(\rho(R_\infty)\) is \(L'\)-stable.
 
@@ -80,10 +86,12 @@ preimage \(K=F_2\cap\rho^{-1}(U)\) is \(L\)-stable. If
 Inflationarity supplies the reverse inclusion. Applying leastness in
 both spaces gives
 \[
- \boxed{\rho(R_\infty)=\operatorname{sat}_{L'}(\rho(R_0))},\qquad
+ \boxed{\rho(R_\infty)=\mathrm{sat}_{L'}(\rho(R_0))},\qquad
  R_\infty=F_2\cap\rho^{-1}
-       \bigl(\operatorname{sat}_{L'}(\rho(R_0))\bigr).      \tag{4}
+       \bigl(\mathrm{sat}_{L'}(\rho(R_0))\bigr).
 \]
+
+Equation (4).
 The second equality uses \(J_2\subseteq R_\infty\). Thus eliminating
 known affine equations neither strengthens nor weakens the completed
 quadratic consequence space, when all acquired quadratics are retained.
@@ -118,8 +126,10 @@ the fixed-chart worklist sums as
 \[
  \sum_i \widetilde O(V_i^9)
        =\widetilde O(V_0^9),\qquad
- \sum_i V_i^9\le\frac{512}{511}V_0^9.                   \tag{5}
+ \sum_i V_i^9\le\frac{512}{511}V_0^9.
 \]
+
+Equation (5).
 Each partial phase costs at most the corresponding full worst-case
 bound. A dimension drop does not refund earlier work. There are at most
 \(1+\lfloor\log_2 V_0\rfloor\) nontrivial phases, unlike a schedule

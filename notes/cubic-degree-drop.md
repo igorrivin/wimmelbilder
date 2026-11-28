@@ -17,14 +17,18 @@ or factoring rate is supplied for this stronger rule.
 Work in the squarefree Boolean algebra and let \(F_d\) be its degree
 filtration. Fix coordinate \(x_i\). Define
 \[
- K_i=F_2+\operatorname{span}\{x_ix_jx_k:j,k\ne i,\ j<k\}
-       \subseteq F_3.                                      \tag{1}
+ K_i=F_2+\mathrm{span}\{x_ix_jx_k:j,k\ne i,\ j<k\}
+       \subseteq F_3.
 \]
+
+Equation (1).
 For every \(f\in F_3\),
 \[
                  x_if\in F_3\quad\Longleftrightarrow\quad f\in K_i.
-                                                               \tag{2}
+
 \]
+
+Equation (2).
 Indeed, a cubic monomial containing \(i\) stays cubic after multiplication
 by \(x_i\). A cubic monomial not containing \(i\) gives a quartic with
 support \(T\cup\{i\}\). Different such cubic supports \(T\) give different
@@ -41,8 +45,10 @@ miss eligible combinations.
 
 The stronger operator is
 \[
-             P(S)=S+\sum_i x_i(S\cap K_i)\subseteq F_3.     \tag{3}
+             P(S)=S+\sum_i x_i(S\cap K_i)\subseteq F_3.
 \]
+
+Equation (3).
 It is monotone, inflationary and sound on the same original solution set.
 It differs from both \(L(R)\) and an unrestricted rule allowing products
 with degree-four intermediates. The words "degree-three inference" must
@@ -53,8 +59,10 @@ specify which of these multiplication rules is intended.
 Let
 \[
  g=y+z+w+yz+xw+yw+zw,
- \qquad R=\langle g\rangle.                               \tag{4}
+ \qquad R=\langle g\rangle.
 \]
+
+Equation (4).
 The squarefree products are
 \[
 \begin{aligned}
@@ -62,8 +70,10 @@ The squarefree products are
  yg&=y+xyw+yzw,\\
  zg&=z+xzw+yzw,\\
  wg&=w+xw+yzw.
-\end{aligned}                                            \tag{5}
+\end{aligned}
 \]
+
+Equation (5).
 Their cubic coefficient rows, in column order \(xyz,xyw,xzw,yzw\), are
 \[
  \begin{pmatrix}
@@ -71,26 +81,34 @@ Their cubic coefficient rows, in column order \(xyz,xyw,xzw,yzw\), are
  0&1&0&1\\
  0&0&1&1\\
  0&0&0&1
- \end{pmatrix}.                                          \tag{6}
+ \end{pmatrix}.
 \]
+
+Equation (6).
 This matrix has zero kernel. In particular no nonzero combination of the
 four products cancels every cubic coefficient. Consequently
 \[
  (R+xR+yR+zR+wR)\cap F_2=R,
- \qquad L(R)=R.                                          \tag{7}
+ \qquad L(R)=R.
 \]
+
+Equation (7).
 The earlier low-row worklist is already at its fixed point.
 
 Nevertheless the cubic row
 \[
- r=(x+y+z)g=y+z+xy+xz+xyz                                 \tag{8}
+ r=(x+y+z)g=y+z+xy+xz+xyz
 \]
+
+Equation (8).
 belongs to its persistent cubic space. Its only cubic monomial contains
 \(x\), so it is eligible under (2). Boolean multiplication gives
 \[
  xr=xyz,
- \qquad r+xr=y+z+xy+xz=(1+x)(y+z)=:q.                    \tag{9}
+ \qquad r+xr=y+z+xy+xz=(1+x)(y+z)=:q.
 \]
+
+Equation (9).
 Thus (3) acquires a new quadratic. It is not a constant multiple of
 \(g\): at \((x,y,z,w)=(0,0,0,1)\), \(g=1,q=0\), forcing that constant
 to zero, while at \((0,1,0,0)\), \(q=1\). Soundness follows either by
@@ -136,14 +154,18 @@ For \(V\ge1\),
 \]
 Hence there are at most
 \[
- V\left(C_2+\binom{V-1}{2}\right)=O(V^3)                 \tag{10}
+ V\left(C_2+\binom{V-1}{2}\right)=O(V^3)
 \]
+
+Equation (10).
 queued products, and at most \(VC_3\) auxiliary row insertions. Elementary
 dense elimination therefore gives a conservative bound
 \[
  O\!\left(\left[I+V(C_2+\tbinom{V-1}{2})+VC_3\right]C_3^2\right)
-                                                               \tag{11}
+
 \]
+
+Equation (11).
 coefficient-bit work for \(I\) supplied source rows. After initial basis
 compression this is \(O(V^{10})\), with monomial construction and index
 work adding logarithmic or smaller polynomial overhead. The \(V\)

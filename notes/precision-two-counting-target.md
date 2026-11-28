@@ -18,15 +18,19 @@ Let \(N=pq\), where \(p<q\) are distinct odd primes, and let
  C_N(z)=
  \#\{(d,e):2\le d,e<N,\ de=N,\quad
               \text{the \(n\)-bit encoding of \(d\) begins with \(z\)}\}.
- \tag{1}
+
 \]
+
+Equation (1).
 Factors are ordered: the only eligible pairs are \((p,q)\) and
 \((q,p)\). Consequently \(C_N(z)\in\{0,1,2\}\), including the empty
 prefix, and
 \[
  C_N(z)=0\quad\Longleftrightarrow\quad C_N(z)\equiv0\pmod4.
- \tag{2}
+
 \]
+
+Equation (2).
 Starting from the empty prefix, query the extension by zero. Keep it
 when its count is nonzero, and otherwise keep the extension by one.
 The maintained prefix has a completion, so after at most \(n\) queries
@@ -84,14 +88,18 @@ satisfies
  V'\le
  \left(\frac{11}{12}+\frac1G+\frac1K\right)V+2G^4,
  \qquad G=3K^8.
- \tag{3}
+
 \]
+
+Equation (3).
 Compatible heights obey \(K_{j+1}=9K_j^{16}\). The uniform engine
 enumerates all selector paths, with one-level cardinality
 \[
  \left(\left\lceil\frac{\lambda}{3}\right\rceil+1\right)^{G^4}.
- \tag{4}
+
 \]
+
+Equation (4).
 These are explicit definitions in
 [EngineGroup](https://github.com/IsaacRudich/SubexponentialDeterministicFactoring/blob/c91cc3f4947caca8977e81a5d14244f73b5ae2b1/FactoringAux/EngineGroup.lean),
 [EngineRate](https://github.com/IsaacRudich/SubexponentialDeterministicFactoring/blob/c91cc3f4947caca8977e81a5d14244f73b5ae2b1/FactoringAux/EngineRate.lean),
@@ -111,8 +119,10 @@ The primary October 25 source states a Boolean-network contraction
 algorithm with cost
 \[
  (s+\mathcal L)^{O(1)}2^{O(s/\sqrt{\log s})}.
- \tag{5}
+
 \]
+
+Equation (5).
 Here \(s\) controls the wire count, \(\mathcal L\) is description length,
 and the hypotheses also bound degrees, entry-evaluation cost, and
 precision. The
@@ -132,8 +142,10 @@ has
  P_{\rm child}=P+8hD+8M(a+1),\qquad
  h=\lceil3M/u\rceil,\qquad
  \log \#\text{mode tuples}=O\!\left(\sqrt{MP_{\rm child}/D}\right).
- \tag{6}
+
 \]
+
+Equation (6).
 Tapered Hermite recovery gives \(P_{\rm child}=O(MD/u)\).
 At depth \(j\), \(M=O(s8^{-j})\) and
 \(u=\Theta((\log s)2^{-j})\); the mode costs sum to the exponent in (5).
@@ -174,8 +186,10 @@ nonnegative integer size \(M\), and requested precision \(j\in\{1,2\}\);
 precision one requests its reduction modulo two. Assume fixed constants
 \[
  0<\rho<1,\quad B\ge1,\quad A,D\ge0,\quad M_0\ge1
- \tag{7}
+
 \]
+
+Equation (7).
 independent of \(N\), the prefix, and recursion depth. Require:
 
 1. Initial size and descriptor length are polynomial in \(n\).
@@ -212,13 +226,17 @@ polynomial-time factoring algorithm on the distinct-semiprime promise.
  T_2(M)&\le B\,T_2(\rho M)
        +O((M+1)^D T_1(\rho M)+(M+1)^A).
 \end{aligned}
-\tag{8}
+
 \]
+
+Equation (8).
 Choose any fixed
 \[
  c>\max\!\left(A,\frac{\log B}{\log(1/\rho)}\right).
- \tag{9}
+
 \]
+
+Equation (9).
 The first recurrence gives \(T_1(M)=O((M+1)^c)\).
 The second then gives \(T_2(M)=O((M+1)^{c+D})\), by induction and
 \(B\rho^{c+D}<1\), with the finitely many base sizes absorbed in the

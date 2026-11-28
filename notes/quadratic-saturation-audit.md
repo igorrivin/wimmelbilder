@@ -115,8 +115,10 @@ is surjective: the constant polynomial one has evaluation \((1,1)\), and
 any coordinate on which \(a,b\) differ supplies an independent vector.
 Thus \(\dim\ker E=C_2-2\), and
 \[
-                         R=\ker E.                       \tag{1}
+                         R=\ker E.
 \]
+
+Equation (1).
 Every variable multiple of a row of \(R\) still vanishes at the two points.
 Taking linear combinations and intersecting with \(F_2\) therefore gives
 \(L(R)\subseteq\ker E=R\), proving \(L(R)=R\).

@@ -20,7 +20,7 @@ No factors or group orders are supplied to the public algorithm.
 
 Let $\phi:G\to H$ be a homomorphism of finite groups, with kernel $J$ and
 image size $K$. Let $X_1,\ldots,X_m$ be independent uniform elements of $G$,
-and write $Y_i=\phi(X_i)$. Each $Y_i$ is independent uniform on $\operatorname{im}\phi$.
+and write $Y_i=\phi(X_i)$. Each $Y_i$ is independent uniform on $\mathrm{im}\phi$.
 Conditional on the complete image tuple $y=(y_1,\ldots,y_m)$, the $X_i$ remain
 independent, each uniform in its specified fiber.
 
@@ -36,8 +36,10 @@ $$
 There are $|J|$ such pairs out of $|J|^2$. Consequently
 
 $$
-\Pr(X_iX_j^{-1}=h\mid Y=y,\text{selector coins})=\frac1{|J|}. \tag{1}
+\Pr(X_iX_j^{-1}=h\mid Y=y,\text{selector coins})=\frac1{|J|}.
 $$
+
+Equation (1).
 
 The unselected coordinates multiply numerator and denominator by the same
 factor. Thus the selected ratio is uniform in $J$ conditional on every image
@@ -74,8 +76,10 @@ falling factorial $(K)_m=K(K-1)\cdots(K-m+1)$, interpreted as zero when $m>K$,
 the acquisition probability is
 
 $$
-c_m=1-\frac{(K)_m}{K^m}.                          \tag{2}
+c_m=1-\frac{(K)_m}{K^m}.
 $$
+
+Equation (2).
 
 Now let $N=pq$ for distinct odd primes and use the homomorphism
 $\phi(x)=x^E$ on $(\mathbb Z/N\mathbb Z)^\times$, for a positive **even** $E$.
@@ -90,8 +94,10 @@ with $o_p,o_q$ odd. Then $\alpha,\beta\ge1$, and
 
 $$
 |J|=g_pg_q,\qquad
-K=\frac{(p-1)(q-1)}{g_pg_q}.                       \tag{3}
+K=\frac{(p-1)(q-1)}{g_pg_q}.
 $$
+
+Equation (3).
 
 These are diagnostic quantities; the public pool does not compute them.
 By (1), its selected ratio $h$ is uniform in the product of the two local
@@ -115,8 +121,10 @@ $$
 Thus the **exact unit-pool factor probability** is
 
 $$
-s_m=(1-\gamma_E)c_m\ge\tfrac12c_m.                \tag{4}
+s_m=(1-\gamma_E)c_m\ge\tfrac12c_m.
 $$
+
+Equation (4).
 
 An additional preliminary ratio gcd can increase this probability, but would
 change its exact expression. The saved $N=77,E=10$ control includes an
@@ -150,8 +158,10 @@ are iid uniform units. Since all nonunit draws in this range have a proper
 gcd, the exact factor probability of this full-pool protocol is
 
 $$
-                         1-w^m+w^m s_m.          \tag{5}
+                         1-w^m+w^m s_m.
 $$
+
+Equation (5).
 
 The virtual-list argument is valid even though the code stops at its first
 raw factor. On the all-unit path all $m$ images are paid. This is not the
@@ -168,7 +178,7 @@ deterministic bound on the number of random proposals.
 
 ## 4. Explicit work, storage, and promise scope
 
-Write $n=\operatorname{bitlength}N$ and $\ell=\operatorname{bitlength}E$.
+Write $n=\mathrm{bitlength}N$ and $\ell=\mathrm{bitlength}E$.
 The full pool needs at most $m$ image powers and $m$ raw gcds. The extractor
 uses a bottom-up mergesort on keys **(image, index)**. It performs at most
 $m\lceil\log_2m\rceil$ comparisons and moves, followed by at most $m-1$
@@ -188,8 +198,10 @@ expected bit cost per attempt is
 
 $$
 O\!\left(m\ell n^2+mn^3+
- m\log(m)(n+\log m)+\ell n^2+n^3\right).           \tag{6}
+ m\log(m)(n+\log m)+\ell n^2+n^3\right).
 $$
+
+Equation (6).
 
 Live arithmetic and pool storage are polynomial in $m,n,\ell$; no numerical
 expansion of $E$ occurs. Exponent construction is an additional charged cost.

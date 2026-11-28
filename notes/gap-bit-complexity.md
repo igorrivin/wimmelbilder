@@ -1,7 +1,7 @@
 # Gap size, sum uncertainty and the actual search exponent
 
 Let $N=pq$ with distinct odd primes $p<q$, and put
-$b=\operatorname{bitlength}N$, $D=q-p$ and $S=p+q$.
+$b=\mathrm{bitlength}N$, $D=q-p$ and $S=p+q$.
 A gap of $g$ bits means $D<2^g$. This is different from an interval
 containing $2^g$ possible values of $S$ or $p$.
 
@@ -13,8 +13,10 @@ Set $L=\lceil2\sqrt N\rceil$ and $Y=S-L\ge0$. Then
  S^2-4N=D^2,\qquad
  0\le Y\le S-2\sqrt N
        =\frac{D^2}{S+2\sqrt N}
-       \le\frac{D^2}{4\sqrt N}.                         \tag{1}
+       \le\frac{D^2}{4\sqrt N}.
 \]
+
+Equation (1).
 
 If $b=2048$ and $D<2^{500}$, the final fraction is less than
 $2^{1000}/2^{1025.5}<1$. Since $Y$ is an integer, $Y=0$.
@@ -27,8 +29,10 @@ There is a useful exact integer version, with no floating-point roots:
 
 \[
  (S-L)(S+L)=D^2-(L^2-4N),\qquad
- 0\le Y\le\left\lfloor\frac{D^2}{2L}\right\rfloor.       \tag{2}
+ 0\le Y\le\left\lfloor\frac{D^2}{2L}\right\rfloor.
 \]
+
+Equation (2).
 
 Here $S\ge L>0$ and $L^2\ge4N$. The first identity and the integer
 bound are checked in [GapCost.lean](../formalization/Wimmelbilder/GapCost.lean).
@@ -48,8 +52,10 @@ Its short-window cost is
 
 \[
  \widetilde O(1+D/N^{1/4})
- \subseteq\widetilde O\!\left(2^{\max(0,g-b/4)}\right).   \tag{3}
+ \subseteq\widetilde O\!\left(2^{\max(0,g-b/4)}\right).
 \]
+
+Equation (3).
 
 The inclusion suppresses a fixed factor from
 $2^{b-1}\le N<2^b$. Tildes suppress polynomial factors in $b$.
@@ -58,8 +64,10 @@ the upper bound
 
 \[
  \widetilde O\!\left(
-  2^{\min\{b/5,\,\max(0,g-b/4)\}}\right).                \tag{4}
+  2^{\min\{b/5,\,\max(0,g-b/4)\}}\right).
 \]
+
+Equation (4).
 
 These are proved upper bounds for this specified construction. They are
 not lower bounds on factoring, or claims that every run attains this
@@ -124,8 +132,10 @@ $D\ll\sqrt N$, so (1) gives
 
 \[
  Y\approx\delta^2/4,\qquad
- m=\lceil\sqrt{Y+1}\rceil\approx\delta/2.                \tag{5}
+ m=\lceil\sqrt{Y+1}\rceil\approx\delta/2.
 \]
+
+Equation (5).
 
 The approximations in (5) explain the scale; the integer bounds and
 reported table sizes above are exact. The four cases are:
@@ -168,8 +178,10 @@ The Fermat candidate counts are integer calculations, not new search runs.
 The general weighted method seeks $a/b\approx p/q$, so that $aq$ and
 $bp$ are close even when $p$ and $q$ are not. Its certificate is
 \[
- (aq+bp)^2-4abN=(aq-bp)^2.                                \tag{6}
+ (aq+bp)^2-4abN=(aq-bp)^2.
 \]
+
+Equation (6).
 An accurately approximating ratio gives a short interval around
 $2\sqrt{abN}$. The factors are unknown, so the algorithm must generate
 and search a public family of weights. The existing coverage proof and
@@ -183,8 +195,10 @@ be composite, so $abN$ is not generally another semiprime input to the
 same promised algorithm. For a retained unit $\alpha$,
 \[
  \alpha^{a+bN}\equiv\alpha^{ap+bq}\pmod p,\qquad
- \alpha^{aN+b}\equiv\alpha^{ap+bq}\pmod q.                \tag{7}
+ \alpha^{aN+b}\equiv\alpha^{ap+bq}\pmod q.
 \]
+
+Equation (7).
 The candidate readout tests the discriminant in (6), both assignments
 of its two roots to $ap,bq$, divisibility by the known weights, and the
 final product $pq=N$. In general (7) gives local matches, which require
@@ -196,8 +210,10 @@ The existing public family has $ab\le r$. After the small-divisor
 prelude establishes $p\ge\sqrt{N/r}$, some pair in that family obeys
 \[
  0\le ap+bq-2\sqrt{abN}
-       <\frac{\sqrt N}{4r\sqrt{ab}}.                      \tag{8}
+       <\frac{\sqrt N}{4r\sqrt{ab}}.
 \]
+
+Equation (8).
 Sharing $m$ babies across the complete family gives the principal
 charged dimensions
 \[

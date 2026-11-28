@@ -5,8 +5,10 @@ and contracts an actual shared-digit network for
 
 \[
 x\in I_x,\qquad y\in I_y,\qquad
-xy\equiv N\pmod{m_j}\quad(1\le j\le s).                     \tag{1}
+xy\equiv N\pmod{m_j}\quad(1\le j\le s).
 \]
+
+Equation (1).
 
 All modular predicates use the same digits of \(x\) and \(y\). The
 auxiliary state paths are deterministic, so there is no unknown
@@ -32,8 +34,10 @@ For each modulus and each operand, introduce states
 
 \[
 [r_0=0],\qquad
-[r_{t+1}=B r_t+d_t\pmod{m_j}].                              \tag{2}
+[r_{t+1}=B r_t+d_t\pmod{m_j}].
 \]
+
+Equation (2).
 
 The digit variable \(d_t\) has one identity in the factor graph, shared
 by every modular track. There is no separately sampled copy for each
@@ -52,8 +56,10 @@ the final range state needs no additional acceptance multiplicity.
 Finally, each modulus has the two-state-input predicate
 
 \[
-[r_{x,h_x}r_{y,h_y}=N\pmod{m_j}].                           \tag{3}
+[r_{x,h_x}r_{y,h_y}=N\pmod{m_j}].
 \]
+
+Equation (3).
 
 Every factor in this construction has arity at most three. The
 implementation uses a factor graph with shared variable identifiers, so
@@ -125,7 +131,7 @@ x_i=1,\qquad x_j=1
 
 is the isolated factor's bit \(j\). The remaining queries do not need
 growing prefixes and can be evaluated independently. At most
-\(2\operatorname{bitlength}(N)-1\) calls suffice, provided each requested
+\(2\mathrm{bitlength}(N)-1\) calls suffice, provided each requested
 parity is completed exactly.
 
 The code reuses
@@ -167,8 +173,10 @@ scope and \(d_u\) are the actual variable-domain sizes, it records
 
 \[
 J_v=\prod_{u\in U}d_u,\qquad
-O_v=\prod_{u\in U\setminus\{v\}}d_u.                       \tag{4}
+O_v=\prod_{u\in U\setminus\{v\}}d_u.
 \]
+
+Equation (4).
 
 These are respectively the streamed assignment count and allocated output
 size. Caps are checked against both, their cumulative work, and the live
@@ -192,9 +200,11 @@ example, a direct bound for a completed step is
 
 \[
 O\!\left(J_v\left[t_v+
-\sum_{f\ni v}|\operatorname{scope}(f)|
-\operatorname{poly}(1+\log J_v)\right]\right),                \tag{5}
+\sum_{f\ni v}|\mathrm{scope}(f)|
+\mathrm{poly}(1+\log J_v)\right]\right),
 \]
+
+Equation (5).
 
 where \(t_v\) is the number of incident factors. The saved shapes make
 this additional accounting explicit. An unfinished cap returns
@@ -220,8 +230,10 @@ F=(s+1)H+3s+2
 variables and factors. Its explicit dense local tables contain
 
 \[
-(D+1)\sum_jm_j^2+2\sum_jm_j+16D+8                           \tag{6}
+(D+1)\sum_jm_j^2+2\sum_jm_j+16D+8
 \]
+
+Equation (6).
 
 coefficient entries. The accumulator/range transitions have at most
 \(D(\sum_jm_j+4)\) nonzero entries. These formulas show a polynomial-size

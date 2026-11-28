@@ -29,8 +29,10 @@ if present. Fix any ordering of its finite support. Since \(m^2=m\),
 \[
  \mathcal F(q):=\frac{q^2-q}{2}
    =\sum_m\binom{a_m}{2}m
-      +\sum_{m<n}a_ma_n mn.                                      \tag{1}
+      +\sum_{m<n}a_ma_n mn.
 \]
+
+Equation (1).
 Every displayed coefficient is an integer, including for negative
 \(a_m\); this is an exact coefficient identity in the Boolean quotient.
 The products \(mn\) are Boolean-reduced by taking the union of their
@@ -43,8 +45,10 @@ recursively using
 \[
  \mathcal F(a+b)=\mathcal F(a)+\mathcal F(b)+ab,
  \qquad
- \mathcal F(am)=\binom a2 m\quad(m^2=m).                           \tag{2}
+ \mathcal F(am)=\binom a2 m\quad(m^2=m).
 \]
+
+Equation (2).
 `valuation_frobenius_add` and `valuation_frobenius_boolean_term` check
 these pointwise integer certificate identities. Existence of the
 coefficient halves in (1) uses the elementary fact that consecutive
@@ -54,8 +58,10 @@ integers have even product.
 
 If \(q(x)=0\pmod{2^e}\), \(e\ge1\), then
 \[
-                 \mathcal F(q)(x)=0\pmod{2^{e-1}}.                 \tag{3}
+                 \mathcal F(q)(x)=0\pmod{2^{e-1}}.
 \]
+
+Equation (3).
 Indeed \(q=2^e t\) gives
 \(\mathcal F(q)=2^{e-1}t(q-1)\). This is integer divisibility, not
 cancellation of a nonunit at unchanged residue precision.
@@ -64,8 +70,10 @@ The operation is well-defined at the reduced precision. If
 \(q'=q+2^e h\), then
 \[
  \mathcal F(q')-\mathcal F(q)
-            =2^{e-1}h\bigl(q'+q-1\bigr),                         \tag{4}
+            =2^{e-1}h\bigl(q'+q-1\bigr),
 \]
+
+Equation (4).
 so its value is independent modulo \(2^{e-1}\) of the chosen integer
 coefficient lifts. The same formula holds as an integer polynomial
 identity. `valuation_frobenius_sound` and
@@ -76,8 +84,10 @@ There is also an exact converse with the first parity bit retained:
 \[
  \boxed{q=0\pmod{2^e}\ \Longleftrightarrow\
        q=0\pmod2\ \text{ and }\
-       \mathcal F(q)=0\pmod{2^{e-1}}.}                            \tag{5}
+       \mathcal F(q)=0\pmod{2^{e-1}}.}
 \]
+
+Equation (5).
 For the reverse implication, write \(q=2t\). Then
 \(\mathcal F(q)=t(2t-1)\), whose odd factor cannot provide a missing
 power of two. Thus \(2^{e-1}\mid t\). This cancellation is proved from
@@ -87,8 +97,10 @@ modulo one on its right, so the base is exactly ordinary parity.
 
 Consequently, set \(q_0=q\), \(q_{j+1}=\mathcal F(q_j)\). The packet
 \[
-                q_j(x)=0\pmod2\quad(0\le j<e)                    \tag{6}
+                q_j(x)=0\pmod2\quad(0\le j<e)
 \]
+
+Equation (6).
 is equivalent to the original congruence modulo \(2^e\).
 `valuation_packet_iff` checks this iteration of (5), without assuming the
 packet coordinates are independent.
@@ -99,8 +111,10 @@ is the assertion being used.
 The module also checks ordinary content cancellation:
 \[
  q=2^a h,\quad 2^{a+k}\mid q\quad\Longrightarrow\quad2^k\mid h.
-                                                                    \tag{7}
+
 \]
+
+Equation (7).
 A primitive divided row can therefore expose a constraint erased by direct
 coefficient reduction, as in \(2x=0\pmod4\Rightarrow x=0\pmod2\).
 It belongs to the correctly reduced precision. Keeping it as an equation
@@ -111,8 +125,10 @@ at the original precision requires additional justification.
 For Boolean \(x,y,z\), take \(q=x+y+2z\) modulo four. Direct reduction
 sees only \(x+y=0\). Equation (1) gives the additional constraint
 \[
-                     \mathcal F(q)=xy+z\pmod2.                    \tag{8}
+                     \mathcal F(q)=xy+z\pmod2.
 \]
+
+Equation (8).
 Together they say \(x=y=z\), exactly the two solutions of the original
 congruence. The assignment \((0,0,1)\) satisfies direct reduction but
 violates (8). This is a concrete strict gain over that reduced equation.
@@ -126,12 +142,16 @@ For a full adder, use Boolean inputs and outputs \(a,b,c,s,t\) and
 \]
 Its parity row is \(P=s+a+b+c\). Direct coefficient expansion gives
 \[
- \mathcal F(q)=s+t+ab+ac+bc+s(a+b+c)\pmod2.                       \tag{9}
+ \mathcal F(q)=s+t+ab+ac+bc+s(a+b+c)\pmod2.
 \]
+
+Equation (9).
 In the Boolean quotient,
 \[
-                    \mathcal F(q)+sP=t+ab+ac+bc.                  \tag{10}
+                    \mathcal F(q)+sP=t+ab+ac+bc.
 \]
+
+Equation (10).
 Thus the parity equation and divided defect are precisely equivalent to
 \[
                     s+a+b+c=0,\qquad t+ab+ac+bc=0,
@@ -181,8 +201,10 @@ Boolean \(z_i\), the \(j\)-th bit of \(\sum_i z_i\) has the unique
 algebraic normal form
 \[
                  e_{2^j}(z_1,\ldots,z_m)
-                   =\sum_{|S|=2^j}\prod_{i\in S}z_i.              \tag{11}
+                   =\sum_{|S|=2^j}\prod_{i\in S}z_i.
 \]
+
+Equation (11).
 To prove this, the coefficient of \(t^{2^j}\) in
 \(\prod_i(1+z_it)\) is the displayed symmetric polynomial. On an
 assignment with \(s\) ones, that product is \((1+t)^s\). Over

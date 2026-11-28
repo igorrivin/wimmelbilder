@@ -212,7 +212,7 @@ An [accepted-relation batch](../notes/sprint-sources.md) reduces the necessary s
 Suppose one uniform public procedure, with polynomial initialization and retained state, receives a fresh uniform unit $u$ modulo $N$ on each attempt. It takes at most $P(n)$ bit operations and returns failure or an integer $M$. Accept only outputs satisfying
 
 $$
-M>0,\qquad \operatorname{bitlength}M\le L,\qquad u^M=1\pmod N.
+M>0,\qquad \mathrm{bitlength}M\le L,\qquad u^M=1\pmod N.
 $$
 
 Assume that, conditional on every preceding history, verified acceptance has probability at least a supplied rational $\rho>0$. If, for fixed constants $c,k,d$,
@@ -306,7 +306,7 @@ $$
 0<P\le a^{1+2+\cdots+r}\le a^{r^2}.
 $$
 
-The integer certificate therefore has $O(r^2\log a)$ bits and can be constructed with polynomial work in the explicit dimension and exponent bit lengths. For general $N$, the same argument first gives the relation modulo $\operatorname{rad}(N)$; the elementary prime-power lift gives $u^{NP}=1\pmod N$.
+The integer certificate therefore has $O(r^2\log a)$ bits and can be constructed with polynomial work in the explicit dimension and exponent bit lengths. For general $N$, the same argument first gives the relation modulo $\mathrm{rad}(N)$; the elementary prime-power lift gives $u^{NP}=1\pmod N$.
 
 `PowerPermutationCertificate` checks the cycle identities, positive product, divisibility, and size bound. The spectral matching and prime-power lift are ordinary proofs. The [matrix note](../notes/acquisition-interface.md) supplies division-safe characteristic-polynomial computation and the remaining costs.
 
@@ -350,7 +350,7 @@ If every node is merely $x_i=u^{e_i}$ for known positive integers $e_i$, with $e
 Suppose $p<q<2p$ are distinct odd primes. For a fresh uniform unit $u$ modulo $N=pq$, set
 
 $$
-z=u^N,\qquad w=\operatorname{rep}_N(z+z^{-1}),\qquad A=w+2.
+z=u^N,\qquad w=\mathrm{rep}_N(z+z^{-1}),\qquad A=w+2.
 $$
 
 Probe $\gcd(u^{A-1}-1,N)$ and $\gcd(u^{A+1}-1,N)$. A proper gcd gives a factor; gcd $N$ gives a positive relation for the original $u$. Including the initial gcd from a uniform raw sample in $1,\ldots,N-1$, the probability of any useful exit is at most
@@ -366,7 +366,7 @@ $$
 =u^{-a}(u^{a-b}-1)(u^{a+b}-1)
 $$
 
-links the two scalar probes to the trace of $\operatorname{diag}(u,u^{-1})$. `TracePowerSelector` proves the identity and its field-level zero criterion.
+links the two scalar probes to the trace of $\mathrm{diag}(u,u^{-1})$. `TracePowerSelector` proves the identity and its field-level zero criterion.
 
 Fix the $p$-component $x$ of order $d\mid p-1$. The corresponding trace is fixed, while the opposite trace is $y^p+y^{-p}$. Since $p\nmid q-1$, powering by $p$ permutes $\mathbb F_q^\times$, and the reciprocal trace has fibers of size at most two. The canonical global trace values have the form $w_p+pj$, $0\le j<q$. Each of the congruences $d\mid w+1$ and $d\mid w+3$ selects at most $\lceil q/d\rceil$ such indices. Hence the conditional $p$-hit probability is at most $4\lceil q/d\rceil/(q-1)$.
 
@@ -415,7 +415,7 @@ $$
 
 If $m(m-1)\ge2K$, then $s_m\ge(1-\gamma_E)(1-e^{-1})>1/4$. A proved public bound $K\le U$ permits $m=\lceil\sqrt{2U}\rceil+1$. For raw uniform draws from $1,\ldots,N-1$, retaining their initial gcds changes the exact law to $1-w^m+w^m s_m$, where $w=(p-1)(q-1)/(N-1)$. This follows by conditioning a virtual complete raw list on all entries being units, even if execution stops early on a factor.
 
-The full-pool algorithm uses $m$ powers and gcds, an image-only merge sort with $O(m\log m)$ comparisons, one inverse, and one verified halving readout. With $\ell=\operatorname{bitlength}E$, a safe expected bit cost is
+The full-pool algorithm uses $m$ powers and gcds, an image-only merge sort with $O(m\log m)$ comparisons, one inverse, and one verified halving readout. With $\ell=\mathrm{bitlength}E$, a safe expected bit cost is
 
 $$
 O\!\left(m\ell n^2+mn^3+m\log(m)(n+\log m)+\ell n^2+n^3\right).
@@ -553,7 +553,7 @@ The remaining arithmetic assertion is a success bound for a specified constructi
 
 For commuting units $a_i,b_j$, let $K=\langle a_i,b_j\rangle$ and map
 $\mathbb Z^{2k}$ onto $K$ by these generators. For a prime $\ell$ and
-$A\in\operatorname{Mat}_k(\mathbb F_\ell)$, lift the graph to
+$A\in\mathrm{Mat}_k(\mathbb F_\ell)$, lift the graph to
 
 $$
 L_A=\{(x,y):y-Ax\in\ell\mathbb Z^k\}.
@@ -576,7 +576,7 @@ Let $V=K/K^\ell$, and let $U,W$ record the classes of the two generator
 lists. With $\pi:K\to V$, the exact image description is
 
 $$
-S_A=\pi^{-1}\!\left(\operatorname{im}(U+WA)\right).
+S_A=\pi^{-1}\!\left(\mathrm{im}(U+WA)\right).
 $$
 
 For a semiprime unit group, $|K/K^\ell|=|K[\ell]|\le\ell^2$, so
@@ -587,12 +587,12 @@ quotient; the torsion count proves the bound without assuming that embedding.
 Every binary image retains the entire odd-order part of $K$.
 
 The image law can be counted exactly. Fix $U,W$ before a fresh uniform
-matrix $A$, write $H=\operatorname{im}W$, $w=\dim H$, $d=\dim V$,
+matrix $A$, write $H=\mathrm{im}W$, $w=\dim H$, $d=\dim V$,
 $m=d-w$, and $n_0=k-m$. A subspace $T$ has positive probability only if
 $T+H=V$. For $t=\dim(T\cap H)\le n_0$,
 
 $$
-\Pr(\operatorname{im}(U+WA)=T)
+\Pr(\mathrm{im}(U+WA)=T)
 =\frac{\prod_{i=0}^{t-1}(\ell^{n_0}-\ell^i)}
        {\ell^{wn_0+m(w-t)}}.
 $$
@@ -745,11 +745,11 @@ gcd encountered may instead be retained as a factor.
 
 For such $z$, put $t=a+zc$ and $b'=b+zd$. Direct multiplication gives
 $$
-T=U(-z)L(c/t)\operatorname{diag}(t,t^{-1})U(b'/t),
+T=U(-z)L(c/t)\mathrm{diag}(t,t^{-1})U(b'/t),
 $$
 and
 $$
-\operatorname{diag}(t,t^{-1})
+\mathrm{diag}(t,t^{-1})
    =U(t-1)L(1)U(t^{-1}-1)L(-t).
 $$
 These are the seven claimed unipotent factors. The unit inverse and all
@@ -769,7 +769,7 @@ representations of a selected subgroup, or the distribution induced by
 a particular word sampler.
 
 When $p,q\ge5$, the stronger perfectness statement is also elementary.
-For $D=\operatorname{diag}(2,1/2)$, with
+For $D=\mathrm{diag}(2,1/2)$, with
 $[g,h]=ghg^{-1}h^{-1}$,
 $$
 [D,U(x)]=U(3x),\qquad [D,L(x)]=L(-3x/4).
@@ -1178,7 +1178,7 @@ This stronger readout is included for $E=N+1$, before or after negative
 character conditioning. It still requires an appropriately small local
 image, or a changed source law, for a general inverse-polynomial bound.
 
-With $e=\operatorname{bitlength}E$, one fresh powered sample has expected
+With $e=\mathrm{bitlength}E$, one fresh powered sample has expected
 cost $O(e\mu(n)+g(n)+j(n)+i(n)+n)$, including scalar multiplication,
 gcd, Jacobi and inversion. A conservative specialization is
 $O(en^2+n^3)$. Randomized acquisition of a unit $D$ of Jacobi symbol
@@ -1295,7 +1295,7 @@ improved general exponent. See the [complete derivation](../notes/weighted-sum-s
 
 ### Bit-length specialization
 
-If $b=\operatorname{bitlength}N$ and $D<2^g$, the short-window bound
+If $b=\mathrm{bitlength}N$ and $D<2^g$, the short-window bound
 is $\widetilde O(2^{\max(0,g-b/4)})$ and the hybrid bound is
 $\widetilde O(2^{\min\{b/5,\max(0,g-b/4)\}})$.
 Thus the displayed guarantee is polynomial when the excess $g-b/4$
@@ -1439,7 +1439,7 @@ system. If there are $V$ tensors and $R$ affine rows, the total number of
 row insertions, including the base and pins, is at most
 $$
  R\bigl(1+\lceil\log_2\max(1,V)\rceil\bigr)
-       +\sum_v h_v\lvert\operatorname{supp}B_v\rvert,
+       +\sum_v h_v\lvert\mathrm{supp}B_v\rvert,
 $$
 where $h_v$ is the local arity. A triangular insertion takes at most $w$
 XORs of $w+1$ bits. Affine recognition and equation construction are
@@ -1503,7 +1503,7 @@ $$
 $$
 Every diagonal coefficient is odd and therefore invertible. The retained
 subsets are downward closed, so size-ordered evaluation has total bit
-cost $\operatorname{poly}(n)e^{2\sqrt{n+1}}$. These are ordinary proofs;
+cost $\mathrm{poly}(n)e^{2\sqrt{n+1}}$. These are ordinary proofs;
 the construction does not use the factors of $N$.
 
 This bound concerns acquisition of an arithmetic polynomial. It does
@@ -1625,7 +1625,7 @@ and mean cost at most $M$, uniformly over the allowed queries. An odd
 number $r\ge Q/(2\gamma^2)$ of repetitions has majority error at most
 $1/(4r\gamma^2)\le1/(2Q)$ by the variance bound for the number of
 correct answers. The mean attempt cost is at most
-$QrM+\operatorname{poly}(n)$. Polynomial $M$ and inverse-polynomial
+$QrM+\mathrm{poly}(n)$. Polynomial $M$ and inverse-polynomial
 $\gamma$ thus suffice for polynomial expected factorization. These are
 ordinary conditional probability arguments, not guarantees established
 for the current contraction constructions.
@@ -1701,7 +1701,7 @@ all genuine circuit assignments and let $\pi$ retain just the first-factor
 bits. Its image $\pi(A)$ is affine; write its dimension as $r$. A basis
 for the image is obtained by Gaussian elimination on the projected
 coordinate vectors, so its distinct elements can be enumerated in
-$\operatorname{poly}(n)2^r$ bit work for a polynomial-size presentation.
+$\mathrm{poly}(n)2^r$ bit work for a polynomial-size presentation.
 
 For each candidate integer $d$, test divisibility and the public factor
 bounds. If $d\mid N$, its partner is forced to be $N/d$. Check the
@@ -1783,7 +1783,7 @@ The generic weighted carry telescope and the elementary carry bound are
 the complete compiler and binary product specialization are ordinary proofs.
 
 This description has $L+(L-1)b=O(n\log n)$ Boolean variables and
-$\alpha\beta+2(L-1)b+\operatorname{popcount}(N)$ nonzero quadratic terms.
+$\alpha\beta+2(L-1)b+\mathrm{popcount}(N)$ nonzero quadratic terms.
 It is acquired publicly by streaming one column at a time. Each coefficient
 and variable index has $O(\log n)$ bits. The arithmetic modulus preserves
 integer column constraints; reducing those constraints modulo two does
@@ -1893,7 +1893,7 @@ constant-time hashing. Every key has polynomial length in $n$: restriction
 does not increase degree or introduce more than $O(n^2)$ distinct monomials
 per window, and there are $O(n)$ windows with $O(\log n)$-bit coefficients.
 If $S_N$ is the number of distinct visited states, this evaluator has
-$\operatorname{poly}(n)(1+S_N)$ bit work. Consequently a public randomized
+$\mathrm{poly}(n)(1+S_N)$ bit work. Consequently a public randomized
 order or presentation with polynomial $\mathbb E[S_N]$ would suffice for
 polynomial expected counting, provided acquisition has polynomial expected
 cost. This is a target, not a bound established for arbitrary orders.
@@ -1970,7 +1970,7 @@ Run a sound consequence procedure on each case. Intersect its projected
 cover with the known half $A\cap\{\ell=c\}$, even if the procedure stops
 before using the case pin. Call the resulting covers $B_0,B_1$. Then
 $$
- A'=A\cap\operatorname{Aff}_{\mathbb F_2}(B_0\cup B_1)
+ A'=A\cap\mathrm{Aff}_{\mathbb F_2}(B_0\cup B_1)
  \quad\text{satisfies}\quad
  \pi(\mathcal S)\subseteq A'\subseteq A.
 $$
@@ -1979,7 +1979,7 @@ A resource exit alone cannot supply an empty cover. Only a sound
 contradiction or complete verification of an empty candidate set does so.
 
 For nonempty covers $B_0=a+U$, $B_1=b+W$, their hull is
-$a+\operatorname{span}(U\cup W\cup\{a+b\})$. Gaussian elimination
+$a+\mathrm{span}(U\cup W\cup\{a+b\})$. Gaussian elimination
 computes it and its intersection with $A$. New projected equations can
 be inserted into the original system; all original quadratics and all
 previously acquired global affine equations remain in force. Case-local
@@ -1990,7 +1990,7 @@ Boolean partition and branch-cover/hull/intersection soundness are
 [AffineCaseSplit](../formalization/Wimmelbilder/AffineCaseSplit.lean).
 That module also proves
 $$
- \operatorname{Aff}_{\mathbb F_2}\{p,q\}=\{p,q\}
+ \mathrm{Aff}_{\mathbb F_2}\{p,q\}=\{p,q\}
 $$
 using the definition by arbitrary finite affine combinations. Thus the
 exact affine hull of the two first-factor vectors would suffice for
@@ -2066,8 +2066,8 @@ work until a rank decrease by $M/\rho$, without cost-success independence.
 There are at most $\alpha$ decreases before rank is at most one. Therefore
 the respective sufficient expected bounds, including final checking, are
 $$
- \frac{3\alpha M}{\eta}+\operatorname{poly}(n),\qquad
- \frac{4\alpha M}{\eta}+\operatorname{poly}(n),
+ \frac{3\alpha M}{\eta}+\mathrm{poly}(n),\qquad
+ \frac{4\alpha M}{\eta}+\mathrm{poly}(n),
 $$
 plus charged initial preparation. Stopping instead at rank $O(\log n)$
 also permits polynomial candidate enumeration. A one-solution length
@@ -2310,8 +2310,8 @@ of $\pi(f)$ vanish.
 
 For any finite family of extension rows $u_a$,
 $$
- R+\operatorname{span}\{u_a\}
-   =R+\operatorname{span}\{\pi(u_a)\}.
+ R+\mathrm{span}\{u_a\}
+   =R+\mathrm{span}\{\pi(u_a)\}.
 $$
 Indeed $u_a-\pi(u_a)\in R$, and idempotence gives
 $\pi(\pi(u_a))=\pi(u_a)$. Intersecting either side with the affine-column
@@ -2611,7 +2611,7 @@ a filtered algebra surjection $\rho:\mathcal B\to\mathcal B'$ with
 a filtered section. In particular $\rho(F_d)=F_d'$. The degree-$d$
 kernel piece is
 $$
- J_d:=\ker\rho\cap F_d=\operatorname{span}(A F_{d-1}).
+ J_d:=\ker\rho\cap F_d=\mathrm{span}(A F_{d-1}).
 $$
 In eliminated coordinates this follows by factoring one eliminated
 variable from each kernel monomial. Stability therefore gives
@@ -2636,9 +2636,9 @@ $S=T(R_\infty)$, $H=F_2$, $D=F_3$ shows that
 $\rho(R_\infty)$ is $L'$-stable. Conversely, the low preimage of an
 $L'$-stable space is $L$-stable. Leastness in both spaces yields
 $$
- \rho(R_\infty)=\operatorname{sat}_{L'}(\rho(R_0)),\qquad
+ \rho(R_\infty)=\mathrm{sat}_{L'}(\rho(R_0)),\qquad
  R_\infty=F_2\cap\rho^{-1}
-       \bigl(\operatorname{sat}_{L'}(\rho(R_0))\bigr).
+       \bigl(\mathrm{sat}_{L'}(\rho(R_0))\bigr).
 $$
 If the affine equations were acquired later, use the entire acquired
 quadratic space as $R_0$. Its saturation is unchanged. This retention
@@ -2665,7 +2665,7 @@ compression construction, not a useful-rank theorem.
 Let $G\subseteq F_2$ be the original equations, with Boolean solution
 set $Z$. Suppose $R\subseteq F_2$ contains $G$, is sound on every point
 of $Z$, and satisfies $L(R)=R$. Let
-$B=\operatorname{span}\{1,f_1,\ldots,f_\alpha\}$ for the observed
+$B=\mathrm{span}\{1,f_1,\ldots,f_\alpha\}$ for the observed
 factor-bit affine forms. Linear extension from a subspace of $F_2/R$
 gives
 $$
@@ -2684,8 +2684,10 @@ polynomial candidate enumeration.
 
 There is a stronger sufficient criterion with a direct algebraic proof:
 $$
- \dim(F_2/R)=\dim(F_1/(R\cap F_1)).                         \tag{*}
+ \dim(F_2/R)=\dim(F_1/(R\cap F_1)).
 $$
+
+Equation (\*).
 Set $U=F_1/(R\cap F_1)$. Its natural injection into $F_2/R$ is then an
 isomorphism; write $\nu:F_2\to U$ for the resulting normal-form map.
 Define $T_i\nu(f)=\nu(x_if)$ for affine $f$. This is well-defined because
@@ -2787,7 +2789,7 @@ $$
 $$
 
 The alias defects are essential. In three variables,
-$R=\operatorname{span}\{x,y,xy+z,xz,yz\}$ is flat with quotient basis
+$R=\mathrm{span}\{x,y,xy+z,xz,yz\}$ is flat with quotient basis
 $1,z$. Its natural operators already satisfy $T_x=T_y=0$ and
 $T_z(1)=T_z(z)=z$, hence commute and are idempotent. Nevertheless the
 alias defect $\nu(yx)=\nu(z)$ must be removed to recover the sole
@@ -2918,8 +2920,10 @@ above is an ordinary argument.
 A useful candidate criterion is boundary flatness:
 $$
  \dim\frac{\phi(F_2(y))+R}{R}
-       =\dim\frac{\phi(F_1(y))+R}{R}.                      \tag{*}
+       =\dim\frac{\phi(F_1(y))+R}{R}.
 $$
+
+Equation (\*).
 The quotient isomorphism for a linear map identifies (*) with flatness
 of $R_B$. Section 46 then completes $R_B$ and acquires its Boolean zero
 set by joint eigenspace splitting. That set contains every genuine
@@ -2954,8 +2958,10 @@ vectors $\nu(x_i a)$ for $a\in A$, and all images of the idempotence
 and commutator defects. Then
 $$
                   R_\infty=R+s(W),\qquad
-                  |Z(R)|=\dim(U/W)\le C_{D-1}(V).       \tag{49.1}
+                  |Z(R)|=\dim(U/W)\le C_{D-1}(V).
 $$
+
+Equation (49.1).
 
 For completeness, the degree-sensitive parts of the proof are as
 follows. With $f=s(u)$, $a_i=s(T_i u)$ and $r_i=x_i f-a_i\in R$,
@@ -3053,13 +3059,17 @@ This has integer coefficients after Boolean reduction. Indeed, if
 $q=\sum_m a_m m$ in distinct squarefree monomials, then
 $$
  \mathcal F(q)=\sum_m\binom{a_m}{2}m+
-                    \sum_{m<r}a_ma_r\,mr.                \tag{50.1}
+                    \sum_{m<r}a_ma_r\,mr.
 $$
+
+Equation (50.1).
 At each Boolean assignment, for every $k\ge0$,
 $$
  2^{k+1}\mid q\quad\Longleftrightarrow\quad
-      2\mid q\ \text{ and }\ 2^k\mid\mathcal F(q).       \tag{50.2}
+      2\mid q\ \text{ and }\ 2^k\mid\mathcal F(q).
 $$
+
+Equation (50.2).
 The forward direction follows from $2\mathcal F(q)=q(q-1)$.
 For the reverse direction write $q=2t$. Then
 $\mathcal F(q)=t(2t-1)$, and the odd factor cannot contribute a
@@ -3133,8 +3143,10 @@ Consequently, with $J_i$ the allowed pivots,
 $$
  S\cap K_i=
  \left\{\sum_{p\in J_i}\lambda_p b_p:
-       \sum_{p\in J_i}\lambda_p\pi_i(b_p)=0\right\}.       \tag{51.1}
+       \sum_{p\in J_i}\lambda_p\pi_i(b_p)=0\right\}.
 $$
+
+Equation (51.1).
 There are at most $k$ such rows for each $i$. Remaining forbidden
 nonpivot coordinates still impose equations. Full reduced pivot columns
 are essential; distinct leading pivots alone do not imply (51.1).
@@ -3181,8 +3193,10 @@ $$
        (I+Vk)C^2+CV(kC+k^2)\right)
        =\widetilde O(IC^2+V^9),\\
  \text{stored bits}&=\widetilde O(IC+V^6).
- \end{aligned}                                             \tag{51.2}
+ \end{aligned}
 $$
+
+Equation (51.2).
 The storage bound includes current global and auxiliary coefficient
 rows, coefficient transformations, queued eligible polynomials, and
 an immutable operation DAG with versioned row references. It does not
@@ -3209,8 +3223,10 @@ commutative semiring,
 $$
  \sum_{s,a,b}f(s,a)g(s,b)
    =\sum_s\left(\sum_a f(s,a)\right)
-           \left(\sum_b g(s,b)\right).                  \tag{52.1}
+           \left(\sum_b g(s,b)\right).
 $$
+
+Equation (52.1).
 This follows by finite distributivity. With zero/one predicates and
 $K=\mathbb N$, it counts their joint satisfying assignments. Reducing
 in $\mathbb F_2$ gives their joint parity. The separator assignment is
@@ -3266,8 +3282,10 @@ $$
 Finite distributivity gives
 $$
  M_J=\sum_s\left(\prod_{i\in J\cap S}s_i\right)
-                  A_{J\cap A}(s)B_{J\cap B}(s).          \tag{53.1}
+                  A_{J\cap A}(s)B_{J\cap B}(s).
 $$
+
+Equation (53.1).
 In particular cross-private second moments use two conditional first
 moments at the same separator. Products of independently summed moments
 would not express (53.1).
@@ -3301,8 +3319,10 @@ $$
 $$
 Finite distributivity gives
 $$
- \sum_s a(s)\overline b(Ls)=\sum_u(L_*a)(u)\overline b(u). \tag{54.1}
+ \sum_s a(s)\overline b(Ls)=\sum_u(L_*a)(u)\overline b(u).
 $$
+
+Equation (54.1).
 If $a=\overline a\circ L$, its pushforward is the fiber cardinality
 times $\overline a(u)$. A restriction on $s$ replaces that cardinality
 by the number of retained fiber points, which may be zero or unequal
@@ -3314,13 +3334,15 @@ states and maps.
 Linear syndromes give a constructive family of such representations.
 Suppose $h_j(s)=\overline h_j(L_js)$ for $s\in\mathbb F_2^m$.
 Take a row-space basis $L$ of the stacked maps, of rank $r$, and write
-$L_j=D_jL$. For affine pins $Ps=b$, put $\rho=\operatorname{rank}[L;P]$.
+$L_j=D_jL$. For affine pins $Ps=b$, put $\rho=\mathrm{rank}[L;P]$.
 Every consistent pair $(z,b)$ has $2^{m-\rho}$ preimages, hence
 $$
  \sum_{s:Ps=b}\prod_j h_j(s)
- =2^{m-\rho}\sum_{z:(z,b)\in\operatorname{im}[L;P]}
-                     \prod_j\overline h_j(D_jz).          \tag{54.2}
+ =2^{m-\rho}\sum_{z:(z,b)\in\mathrm{im}[L;P]}
+                     \prod_j\overline h_j(D_jz).
 $$
+
+Equation (54.2).
 Gaussian elimination determines consistency and multiplicity. After
 descriptor and local-table acquisition, the displayed join uses
 $O(2^r J)$ coefficient operations for $J$ messages, plus linear algebra
@@ -3328,16 +3350,18 @@ and index handling. It is the stacked rank that controls this bound.
 
 The representation is also closed under exact elimination. Suppose a
 joined factor is $F(y,z)=\overline F(Ay+Bz)$, with $[A\ B]$ of full
-row rank $r$. For $U=\operatorname{im}B$,
+row rank $r$. For $U=\mathrm{im}B$,
 $$
  \sum_z F(y,z)
-   =2^{\dim z-\operatorname{rank}B}
-                \sum_{u\in U}\overline F(Ay+u).           \tag{54.3}
+   =2^{\dim z-\mathrm{rank}B}
+                \sum_{u\in U}\overline F(Ay+u).
 $$
+
+Equation (54.3).
 Choose $Q$ with kernel $U$. The inner sum depends only on $QAy$.
 Its table can be built in one pass over the $2^r$ input labels,
 accumulating each coefficient at its coset label $Qw$. It retains at
-most $2^{r-\operatorname{rank}B}$ entries. Multiplicities and coefficient
+most $2^{r-\mathrm{rank}B}$ entries. Multiplicities and coefficient
 bit lengths remain charged.
 
 Consider an exact variable-elimination schedule with polynomial
@@ -3348,9 +3372,11 @@ Let $r_t$ be the joined syndrome rank immediately before each elimination,
 including every factor being joined. If coefficient bit lengths are
 polynomially bounded and
 $$
-                         \sum_t2^{r_t}\le\operatorname{poly}(n),
-                                                               \tag{54.4}
+                         \sum_t2^{r_t}\le\mathrm{poly}(n),
+
 $$
+
+Equation (54.4).
 then this construction has polynomial total bit cost, including its
 Gaussian and index operations under polynomial-size explicit descriptors.
 Small outgoing rank alone does not suffice: producing it may require
@@ -3390,8 +3416,10 @@ selects the child containing the unique factor. The total query count is
 $$
  j+k_j\le k_1+1
    =\lfloor\log_2(\lfloor\sqrt N\rfloor+1)\rfloor+1
-   \le\lfloor n/2\rfloor+1.                              \tag{55.1}
+   \le\lfloor n/2\rfloor+1.
 $$
+
+Equation (55.1).
 Only ordinary prefix queries are used; no interval predicate is added
 to the oracle. Integer square root, prefix construction and final
 division take polynomial additional bit work.
@@ -3400,7 +3428,7 @@ Conversely, factoring supplies every prefix count by testing the two
 factor encodings. Thus on the stated promise, uniform deterministic
 polynomial-time prefix parity, prefix counting modulo four, and
 factoring are equivalent. If a supplied exact parity evaluator costs
-$T(n)$ per query, (55.1) gives total cost $Q_NT(n)+\operatorname{poly}(n)$.
+$T(n)$ per query, (55.1) gives total cost $Q_N\cdot T(n)+\mathrm{poly}(n)$.
 This is a reduction, not a construction of that evaluator.
 
 [PrefixParityIsolation](../formalization/Wimmelbilder/PrefixParityIsolation.lean)
@@ -3458,8 +3486,10 @@ count allowed assignments of the $i$th pair with product zero or one,
 then
 $$
  \#\{q=c\}
-   =\frac{\prod_i(e_i+o_i)+(-1)^c\prod_i(e_i-o_i)}2.       \tag{57.1}
+   =\frac{\prod_i(e_i+o_i)+(-1)^c\prod_i(e_i-o_i)}2.
 $$
+
+Equation (57.1).
 Indeed, adjoining one pair changes the accumulated counts by
 $(E,O)\mapsto(Ee_i+Oo_i,Eo_i+Oe_i)$. Their sum and difference multiply
 separately. Unary pins merely change the local pair counts.
@@ -3469,8 +3499,10 @@ other columns remain separate constraints.
 
 A more general closed term is
 $$
-                         w[Ax=b](-1)^{q(x)},             \tag{57.2}
+                         w[Ax=b](-1)^{q(x)},
 $$
+
+Equation (57.2).
 where $A$ is binary, $q$ has Boolean degree at most two, and $w$ is
 a rational number with power-of-two denominator. Products intersect
 affine supports and add phases; pins add affine equations.
@@ -3481,8 +3513,10 @@ variables and substitute their affine parametrization. Quadratic
 elimination then uses the exact kernels
 $$
  \sum_{u\in\mathbb F_2}(-1)^{ua}=2[a=0],\qquad
- \sum_{u,v\in\mathbb F_2}(-1)^{uv+ua+vb+c}=2(-1)^{c+ab}. \tag{57.3}
+ \sum_{u,v\in\mathbb F_2}(-1)^{uv+ua+vb+c}=2(-1)^{c+ab}.
 $$
+
+Equation (57.3).
 An internal cross term removes a pair and adds the product of its
 affine couplings to the remaining quadratic. An uncoupled internal
 variable imposes an affine condition. The result is zero or one term
@@ -3497,8 +3531,10 @@ affine gates, fixed outputs and proper-factor comparisons, these give
 a polynomial-size parsimonious quadratic system for the original
 factor problem. Each equation has the identity
 $$
-                      [q_j=0]=(1+(-1)^{q_j})/2.          \tag{57.4}
+                      [q_j=0]=(1+(-1)^{q_j})/2.
 $$
+
+Equation (57.4).
 Thus all initial local factors are sums of two terms (57.2).
 Expanding every equation immediately would still give $2^t$ selectors
 for $t$ equations. Efficient single-term elimination does not remove
@@ -3541,8 +3577,10 @@ If no support equation contains $z$, write $q=zL(y)+R(y)$.
 Then
 $$
  \sum_z w[Ay=b](-1)^{zL(y)+R(y)}
-       =2w[Ay=b][L(y)=0](-1)^{R(y)}.                    \tag{58.1}
+       =2w[Ay=b][L(y)=0](-1)^{R(y)}.
 $$
+
+Equation (58.1).
 Append the affine equation $L=0$ and normalize. The result is zero or
 one phase term. [QuadraticPhaseStep](../formalization/Wimmelbilder/QuadraticPhaseStep.lean)
 checks the scalar identity and exact pinned substitution. Canonical
@@ -3562,8 +3600,10 @@ of Section 57. For a message that has consumed $t$ quadratic
 half-weight expansions and eliminated $e$ variables,
 $$
  \text{every denominator divides }2^t,\qquad
-                      \sum_\nu |w_\nu|\le2^e.           \tag{58.2}
+                      \sum_\nu |w_\nu|\le2^e.
 $$
+
+Equation (58.2).
 Initially each quadratic contributes absolute mass
 $1/2+1/2=1$, and each affine factor contributes one. Product formation
 multiplies the mass bounds and denominator bounds. Summing one bit
@@ -3610,8 +3650,10 @@ gives an explicit polynomial-cost certificate.
 
 The exact indicator decomposition is
 $$
-             [q=0]=[u=0,\ell=0]+[u=1,v+\ell=0].         \tag{59.1}
+             [q=0]=[u=0,\ell=0]+[u=1,v+\ell=0].
 $$
+
+Equation (59.1).
 Its branches are disjoint. [RankTwoAffineSplit](../formalization/Wimmelbilder/RankTwoAffineSplit.lean)
 checks (59.1), the zero-set equivalence and disjointness over
 $\mathbb F_2$; the polar argument and extraction remain ordinary proofs.

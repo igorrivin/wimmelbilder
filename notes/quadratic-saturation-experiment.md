@@ -23,8 +23,10 @@ Work in the Boolean algebra
 with its degree filtration \(F_0\subseteq F_1\subseteq F_2\subseteq F_3\).
 For a subspace \(R\subseteq F_2\), define
 \[
-             L(R)=\left(R+\sum_{i=1}^v z_iR\right)\cap F_2.       \tag{1}
+             L(R)=\left(R+\sum_{i=1}^v z_iR\right)\cap F_2.
 \]
+
+Equation (1).
 The operator is monotone and inflationary. Its least fixed point containing
 an initial subspace exists and is reached by repeated applications, with at
 most \(\dim F_2\) strict rank increases. No completeness claim about the
@@ -106,8 +108,10 @@ At most \(C_2\) low rows can ever enter the queue, and at most \(C_3\)
 independent rows can enter the persistent basis. For \(g\) supplied
 nonzero generators there are at most
 \[
-                             g+vC_2                              \tag{2}
+                             g+vC_2
 \]
+
+Equation (2).
 source insertions. This bound includes every variable multiple, not just
 successful pivots. A simple dense implementation consequently has
 polynomial cost; for example, the elimination and bitset-certificate work

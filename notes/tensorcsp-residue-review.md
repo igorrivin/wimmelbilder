@@ -49,8 +49,10 @@ the \(j\)-th arithmetic congruence.
 **Shared conjunction.** The required count is
 
 \[
-C=\sum_{\omega\in\Omega}\prod_j P_j(\omega).                 \tag{1}
+C=\sum_{\omega\in\Omega}\prod_j P_j(\omega).
 \]
+
+Equation (1).
 
 All modular predicates must receive the same factor bits or block digits.
 COPY constraints enforce this identification.
@@ -60,8 +62,10 @@ assignment space gives instead
 
 \[
 \prod_j\left(\sum_{\omega_j\in\Omega}P_j(\omega_j)\right).
-                                                                    \tag{2}
+
 \]
+
+Equation (2).
 
 It counts tuples of possibly different witnesses. Already on one Boolean
 variable, the predicates \([x=0]\) and \([x=1]\) have individual counts
@@ -110,8 +114,10 @@ of candidate integers \((x,y)\),
 \[
 \bigwedge_j xy\equiv N\pmod{m_j}
 \quad\Longleftrightarrow\quad
-xy\equiv N\pmod M,\qquad M=\prod_jm_j.                       \tag{3}
+xy\equiv N\pmod M,\qquad M=\prod_jm_j.
 \]
+
+Equation (3).
 
 If every candidate satisfies \(|xy-N|<M\), (3) is equivalent to
 \(xy=N\). For example, a sufficient bound for
@@ -151,8 +157,10 @@ those gcds is public and a proper gcd is already a factor. On the unit
 residues, define
 
 \[
-P_M(x,y)=[xy=N\pmod M].                                     \tag{4}
+P_M(x,y)=[xy=N\pmod M].
 \]
+
+Equation (4).
 
 For every unit \(x\), exactly one unit \(y\) is allowed:
 \(y=Nx^{-1}\bmod M\). Thus \(P_M\) is a permutation matrix of order
@@ -162,8 +170,10 @@ permutation, of the local matrices \(P_{m_j}\). Their ranks multiply.
 For distinct odd prime moduli,
 
 \[
-\varphi(M)=\prod_{\ell\mid M}(\ell-1)\ge\sqrt M.             \tag{5}
+\varphi(M)=\prod_{\ell\mid M}(\ell-1)\ge\sqrt M.
 \]
+
+Equation (5).
 
 Consequently a factorization of this full matrix through one ordinary
 bond over a field needs at least \(\varphi(M)\) bond states. The same
@@ -199,8 +209,10 @@ modulus, a most-significant-digit accumulator has the deterministic
 transition
 
 \[
-r_{j,t+1}=B r_{j,t}+d_t\pmod{m_j}.                          \tag{6}
+r_{j,t+1}=B r_{j,t}+d_t\pmod{m_j}.
 \]
+
+Equation (6).
 
 All tracks use the same block digit \(d_t\). One transition has
 \(B m_j\) nonzero entries, rather than the \(B m_j^2\) entries of its
@@ -236,11 +248,13 @@ base-\(B\) operands, a schoolbook column has
 
 \[
 c_t+\sum_{i+j=t}a_i b_j=n_t+B c_{t+1},
-\qquad 0\le c_t\le h(B-1).                                \tag{7}
+\qquad 0\le c_t\le h(B-1).
 \]
 
+Equation (7).
+
 The bound follows inductively from at most \(h\) products of size
-\((B-1)^2\). Thus \(B=\operatorname{poly}(n)\) keeps individual carry
+\((B-1)^2\). Thus \(B=\mathrm{poly}(n)\) keeps individual carry
 alphabets polynomial. Small modular constraints can encode each bounded
 column equation exactly. The unresolved part is the repeated use of old
 operand digits in different columns; the carry bound alone does not

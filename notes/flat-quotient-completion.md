@@ -20,15 +20,19 @@ and complexity analysis here are ordinary proofs.
 Work in the Boolean polynomial ring over \(\mathbb F_2\). Let
 \(R\subseteq F_2\), let \(A=R\cap F_1\), and suppose
 \[
- \dim(F_2/R)=\dim(F_1/A)=d\le V+1.                         \tag{1}
+ \dim(F_2/R)=\dim(F_1/A)=d\le V+1.
 \]
+
+Equation (1).
 The natural injection identifies these two quotients. Write
 \(\nu:F_2\to U=F_2/R\), and choose a linear section
 \(s:U\to F_1\) with \(\nu s=I\). No condition \(s\nu(1)=1\) is
 needed. Define linear operators
 \[
-                      T_i u=\nu(x_i s(u)).                \tag{2}
+                      T_i u=\nu(x_i s(u)).
 \]
+
+Equation (2).
 They are well-defined because the section is chosen, but they need not
 yet describe multiplication independent of the affine representative.
 Nor need they commute or be idempotent.
@@ -36,8 +40,10 @@ Nor need they commute or be idempotent.
 Let \(W_0\) be the span in \(U\) of
 \[
  \nu(x_i a)\ (a\in A),\qquad
- (T_i^2-T_i)u,\qquad (T_iT_j-T_jT_i)u.                    \tag{3}
+ (T_i^2-T_i)u,\qquad (T_iT_j-T_jT_i)u.
 \]
+
+Equation (3).
 Bases of \(A\) and \(U\) suffice in this list. Let \(W\) be the least
 subspace containing \(W_0\) and invariant under every \(T_i\). A linear
 worklist queues each independent vector once and inserts all its images;
@@ -67,8 +73,10 @@ The space \(\nu(R_\infty)\) is \(T_i\)-invariant. Indeed, for
 in \(R_\infty\). Multiplication by \(x_i\) keeps this particular
 product quadratic, and stability places it in \(R_\infty\). Therefore
 \[
-                           W\subseteq\nu(R_\infty).       \tag{4}
+                           W\subseteq\nu(R_\infty).
 \]
+
+Equation (4).
 
 ## 3. Killing the defects gives an exact Boolean representation
 
@@ -76,23 +84,29 @@ Let \(Q=U/W\), with quotient map \(\pi\). Invariance descends the
 operators to \(\overline T_i\) on \(Q\). Equations (3) imply
 \[
  \overline T_i^2=\overline T_i,\qquad
- \overline T_i\overline T_j=\overline T_j\overline T_i.     \tag{5}
+ \overline T_i\overline T_j=\overline T_j\overline T_i.
 \]
+
+Equation (5).
 These are the abstract implications checked by
 `flat_quotient_idempotent` and `flat_quotient_commutes`.
 
 For every affine \(f\), the difference \(s\nu(f)-f\) lies in \(A\).
 The alias defects therefore give
 \[
- \overline T_i\pi\nu(f)=\pi\nu(x_if).                     \tag{6}
+ \overline T_i\pi\nu(f)=\pi\nu(x_if).
 \]
+
+Equation (6).
 In particular, if \(e=\pi\nu(1)\), then
 \(\overline T_i e=\pi\nu(x_i)\), including when the chosen section
 does not fix the literal constant. Applying (6) to \(x_j\) shows
 \[
                      f(\overline T)e=\pi\nu(f)
-                          \quad(f\in F_2).               \tag{7}
+                          \quad(f\in F_2).
 \]
+
+Equation (7).
 By (5), \(f\mapsto f(\overline T)e\) extends to the whole Boolean
 ring. Its kernel is invariant under multiplication by every coordinate.
 Thus its low kernel
@@ -104,8 +118,10 @@ is \(L\)-stable. It contains \(R\), so leastness gives
 \(\ker\nu=R\subseteq R_\infty\), gives \(R^*\subseteq R_\infty\).
 Hence
 \[
-                     \boxed{R+s(W)=R_\infty}.            \tag{8}
+                     \boxed{R+s(W)=R_\infty}.
 \]
+
+Equation (8).
 No supplied solution points or arithmetic factors enter this construction.
 Choice of section can change the operators and intermediate work but not
 the completed subspace in (8).
@@ -113,7 +129,7 @@ the completed subspace in (8).
 Alias defects cannot be omitted merely because the chosen operators
 already commute and are idempotent. For example, take
 \[
- R=\operatorname{span}\{x,y,xy+z,xz,yz\}
+ R=\mathrm{span}\{x,y,xy+z,xz,yz\}
 \]
 in three variables. It is flat with affine quotient basis \(1,z\).
 The natural section gives \(T_x=T_y=0\) and
@@ -128,8 +144,10 @@ The final space remains flat, because it is obtained by adding affine
 relations to \(R\). It is now stable as well. The
 [flatness theorem](boundary-moments-and-flatness.md) therefore applies:
 \[
-                         \dim Q=|Z(R)|.                  \tag{9}
+                         \dim Q=|Z(R)|.
 \]
+
+Equation (9).
 Here \(Z(R)\) is the Boolean zero set of the supplied equations. If
 \(R\) contains the original arithmetic equations and is sound on all
 their solutions, this is exactly their solution set. Joint eigenspace

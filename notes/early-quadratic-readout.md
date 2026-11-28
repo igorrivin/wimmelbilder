@@ -33,9 +33,11 @@ queued low row, commute with this full-space interpretation. Thus every
 stored row and every insertion is the same mathematical operation in
 \(F_3\). The active image of the low intersection is exactly
 \[
- \operatorname{image}(S\cap F_2^{\rm active})
-       =\operatorname{image}(S)\cap F_2.                   \tag{1}
+ \mathrm{image}(S\cap F_2^{\rm active})
+       =\mathrm{image}(S)\cap F_2.
 \]
+
+Equation (1).
 All low columns were installed initially, and no high column is identified
 with a low one. The generic linear-map identity in (1) is checked as
 `active_columns_low_intersection`, under its explicit inverse-image
@@ -64,8 +66,10 @@ is still at most \(C_2\), independent of the active cubic count. With
 \(I\) supplied rows, there are at most \(I+VC_2\) source insertions.
 Elementary coefficient elimination consequently costs at most
 \[
-                  O((I+VC_2)A_{\max}^2).                 \tag{2}
+                  O((I+VC_2)A_{\max}^2).
 \]
+
+Equation (2).
 This is a coefficient-bit bound. Product construction, support discovery,
 column maps, row/proof metadata, hashes and output writing are additional
 charged work. An implementation must use an explicit lookup model rather

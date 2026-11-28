@@ -5,7 +5,7 @@ random run may be expensive. The expectation includes generating
 weights, preparing tables, reading collisions, verifying outputs and
 all failed attempts.
 
-Fix a promised semiprime $N$ and put $n=\operatorname{bitlength}N$.
+Fix a promised semiprime $N$ and put $n=\mathrm{bitlength}N$.
 For one fresh trial, let $C\ge0$ be its bit cost, $A$ the event that it
 returns a checked factor, $\mu_N=\mathbb E[C]$, and
 $s_N=\Pr(A)>0$. A failed or truncated trial is not a false answer.
@@ -15,8 +15,10 @@ $s_N=\Pr(A)>0$. A failed or truncated trial is not a false answer.
 For independent copies $(C_i,A_i)$, stop at the first successful trial.
 Then
 \[
- \boxed{\mathbb E[T_N]=\mu_N/s_N.}                         \tag{1}
+ \boxed{\mathbb E[T_N]=\mu_N/s_N.}
 \]
+
+Equation (1).
 The contribution of trial $i$ is
 $C_i\mathbf1_{A_1^c\cap\cdots\cap A_{i-1}^c}$. Nonnegative summation
 and independence of the fresh trial from the past give
@@ -43,7 +45,7 @@ The usual uniform expected-time claim is
 \[
  \forall N\text{ in the promise},\qquad
  \mathbb E_{\text{algorithm's random choices}}[T_N]
-      \le P(\operatorname{bitlength}N)
+      \le P(\mathrm{bitlength}N)
 \]
 for one algorithm and one fixed polynomial $P$. Rare expensive random
 runs for each fixed input are allowed. An event of probability
@@ -69,8 +71,10 @@ $s_{N,B}=\Pr(A\text{ and }C\le B)$. Without any independence between
 cost and success,
 \[
  s_{N,B}\ge s_N-\Pr(C>B)
-          \ge s_N-\mu_N/B\ge\rho/2.                      \tag{2}
+          \ge s_N-\mu_N/B\ge\rho/2.
 \]
+
+Equation (2).
 The cap may remove successful expensive trials; (2) already charges
 that loss. Independent capped retries retain polynomial expected work
 when $M$ and $1/\rho$ are polynomial. In the abstract charged-cost

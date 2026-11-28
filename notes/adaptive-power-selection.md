@@ -10,20 +10,24 @@ Given an odd $N\ge3$, sample $u$ uniformly from $1,\ldots,N-1$. Retain a proper 
 
 $$
 z=u^N\pmod N,\qquad
-w=\operatorname{rep}_N(z+z^{-1})\in\{0,\ldots,N-1\},
-\qquad A=w+2. \tag{1}
+w=\mathrm{rep}_N(z+z^{-1})\in\{0,\ldots,N-1\},
+\qquad A=w+2.
 $$
 
-Here $\operatorname{rep}_N$ means the least nonnegative representative. This is an actual integer choice of exponent, with $2\le A\le N+1$; it is not a formal field element used as an exponent.
+Equation (1).
 
-The corresponding small matrix is $T=\operatorname{diag}(u,u^{-1})$. Thus $w$ is the canonical representative of $\operatorname{Tr}(T^N)$, and $u$ is a verified root of $\chi_T$. Taking $(a,b)=(A,1)$ makes the power-spectrum gate genuinely sample-dependent.
+Here $\mathrm{rep}_N$ means the least nonnegative representative. This is an actual integer choice of exponent, with $2\le A\le N+1$; it is not a formal field element used as an exponent.
+
+The corresponding small matrix is $T=\mathrm{diag}(u,u^{-1})$. Thus $w$ is the canonical representative of $\mathrm{Tr}(T^N)$, and $u$ is a verified root of $\chi_T$. Taking $(a,b)=(A,1)$ makes the power-spectrum gate genuinely sample-dependent.
 
 For a unit $u$ and integers $a\ge b$, the reciprocal trace satisfies the identity
 
 $$
 \bigl(u^a+u^{-a}\bigr)-\bigl(u^b+u^{-b}\bigr)
- =u^{-a}\bigl(u^{a-b}-1\bigr)\bigl(u^{a+b}-1\bigr). \tag{2}
+ =u^{-a}\bigl(u^{a-b}-1\bigr)\bigl(u^{a+b}-1\bigr).
 $$
+
+Equation (2).
 
 Since all these matrices have determinant 1, equality of their characteristic polynomials is exactly equality of their traces. Equation (2) turns the matrix gate into a two-channel scalar test.
 
@@ -52,17 +56,21 @@ There are two modular powers with $O(\log N)$-bit exponents, one modular inverse
 Assume now $N=pq$ with distinct odd primes
 
 $$
-p<q<2p. \tag{3}
+p<q<2p.
 $$
 
-Conditional on $u$ being a unit, write its independent CRT components as $x\in\mathbb F_p^\times$ and $y\in\mathbb F_q^\times$. Let $d=\operatorname{ord}_p(x)$.
+Equation (3).
+
+Conditional on $u$ being a unit, write its independent CRT components as $x\in\mathbb F_p^\times$ and $y\in\mathbb F_q^\times$. Let $d=\mathrm{ord}_p(x)$.
 
 The two local trace values in (1) are
 
 $$
 w\equiv x^q+x^{-q}\pmod p,
-\qquad w\equiv y^p+y^{-p}\pmod q. \tag{4}
+\qquad w\equiv y^p+y^{-p}\pmod q.
 $$
+
+Equation (4).
 
 Because $q>p$, the exponent $q$ is coprime to $p-1$. The balanced range also makes $p$ coprime to $q-1$: the only possible positive multiple of the odd prime $p$ strictly below $2p$ is $p$, whereas $q-1$ is even and cannot equal it. Thus both local power maps are permutations of their unit groups.
 
@@ -71,8 +79,10 @@ The map $v\mapsto v+v^{-1}$ has at most two preimages over a field, because its 
 Let $w_p\in\{0,\ldots,p-1\}$ be the now-fixed $p$-component of the trace. Its canonical global representatives are exactly
 
 $$
-w=w_p+p j,\qquad 0\le j<q. \tag{5}
+w=w_p+p j,\qquad 0\le j<q.
 $$
+
+Equation (5).
 
 Each of these $q$ integers has a distinct residue modulo $q$. Hence each value of the integer index $j$ has at most two source preimages $y$. This is the step that handles the canonical CRT carry; replacing $A$ by an independent exponent would not be justified.
 
@@ -86,8 +96,10 @@ Since $d\mid p-1$, the step $p$ is invertible modulo $d$. Each of these two cong
 
 $$
 \Pr(\text{a $p$-component hit}\mid x)
- \le \frac{4\lceil q/d\rceil}{q-1}. \tag{6}
+ \le \frac{4\lceil q/d\rceil}{q-1}.
 $$
+
+Equation (6).
 
 The right side may exceed 1 on small orders; it remains a valid upper bound. Duplicate congruences when $d\le2$ only reduce the count.
 
@@ -103,14 +115,18 @@ A cyclic group of order $h$ has $\varphi(d)$ elements of order $d$. Averaging (6
 
 $$
 B_p:=\Pr(\text{a $p$-component hit}\mid u\text{ unit})
- \le \frac{4qS(p-1)}{(p-1)(q-1)}+\frac4{q-1}. \tag{7}
+ \le \frac{4qS(p-1)}{(p-1)(q-1)}+\frac4{q-1}.
 $$
+
+Equation (7).
 
 The same argument with the primes exchanged gives
 
 $$
-B_q\le \frac{4pS(q-1)}{(p-1)(q-1)}+\frac4{p-1}. \tag{8}
+B_q\le \frac{4pS(q-1)}{(p-1)(q-1)}+\frac4{p-1}.
 $$
+
+Equation (8).
 
 Although (3) was used to obtain the two-preimage property, it does not enter the CRT interval counting in any other way.
 
@@ -124,8 +140,10 @@ Consequently, since $p\ge3$ and $q\ge5$,
 
 $$
 B_p+B_q
- \le \frac{22}{\sqrt{p-1}}+\frac8{p-1}. \tag{9}
+ \le \frac{22}{\sqrt{p-1}}+\frac8{p-1}.
 $$
+
+Equation (9).
 
 Indeed, $q/(q-1)\le5/4$, $p/(p-1)\le3/2$, and $q-1>p-1$.
 
@@ -141,16 +159,20 @@ $$
 \boxed{\quad
 \Pr(\text{proper factor or positive scalar relation in one attempt})
  \le \min\left(1,\frac{32}{\sqrt{p-1}}\right).
-\quad} \tag{10}
+\quad}
 $$
+
+Equation (10).
 
 The matrix gate alone is a subset of this event. Thus the bound still holds after replacing the gate by its stronger two-gcd implementation.
 
 For an $n$-bit input, (3) implies $N<2p^2$ and $N\ge2^{n-1}$. Since $p-1\ge p/2$,
 
 $$
-\frac{32}{\sqrt{p-1}}<2^{6-n/4}. \tag{11}
+\frac{32}{\sqrt{p-1}}<2^{6-n/4}.
 $$
+
+Equation (11).
 
 For 2048- and 4096-bit balanced inputs, these analytical bounds are respectively $2^{-506}$ and $2^{-1018}$. No numerical experiment at those sizes was performed for this selector. If independent fresh attempts consist only of this rule, their expected number until a useful output is at least the reciprocal of the upper bound, or infinite if the success probability is zero. This conclusion concerns this specified rule, not the general acquisition target.
 
@@ -160,8 +182,10 @@ The proof isolates a condition that can be checked for another candidate. Suppos
 
 $$
 \Pr(\text{that component event}\mid x)
- \le \frac{hD_q\lceil q/d\rceil}{q-1}. \tag{12}
+ \le \frac{hD_q\lceil q/d\rceil}{q-1}.
 $$
+
+Equation (12).
 
 Here $h=2$ and $D_q=2$. The corresponding averaged bound is
 

@@ -40,7 +40,7 @@ coordinates altogether.
 
 For each image the checker verifies
 \[
- \phi(m)=\operatorname{NF}_S(\phi(m))+\sum_j w_j S_j.
+ \phi(m)=\mathrm{NF}_S(\phi(m))+\sum_j w_j S_j.
 \]
 It independently computes the linear dependencies of the normal-form
 columns. The saved 252 kernel vectors have independent domain witnesses,

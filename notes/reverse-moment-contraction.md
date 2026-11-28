@@ -26,8 +26,10 @@ The circuit computes the polynomial
 \[
  F(t_0,\ldots,t_{n-1})
  =\sum_{s\in S}\prod_{i:x_i(s)=1}(1+t_i)
- \quad\text{in }\mathbb F_2[t_0,\ldots,t_{n-1}].                 \tag{1}
+ \quad\text{in }\mathbb F_2[t_0,\ldots,t_{n-1}].
 \]
+
+Equation (1).
 
 The unique accumulator and interval-state extension of each digit assignment
 is the same one used by the
@@ -62,8 +64,10 @@ At zero,
 
 \[
  F(0)=|S|\pmod2,\qquad
- \partial_i F(0)=a_i=\sum_{s\in S}x_i(s)\pmod2.                \tag{2}
+ \partial_i F(0)=a_i=\sum_{s\in S}x_i(s)\pmod2.
 \]
+
+Equation (2).
 
 One ordinary forward sweep evaluates every node in \(\mathbb F_2\). Set the
 adjoint of the output to one and all others to zero. In reverse topological
@@ -75,8 +79,10 @@ v=a+b:&\overline a\mathrel{+}=\overline v,&
        \overline b\mathrel{+}=\overline v,\\
 v=ab:&\overline a\mathrel{+}=\overline v\,b,&
        \overline b\mathrel{+}=\overline v\,a.
-\end{array}                                                 \tag{3}
+\end{array}
 \]
+
+Equation (3).
 
 Both contributions are applied even when the two children are the same wire.
 Addition in (3) is XOR. The input adjoints give every \(a_i\) simultaneously.
@@ -86,22 +92,28 @@ evaluation over the dual-number ring
 
 \[
  Q=\mathbb F_2[u]/(u^2),
- \qquad t_i=u,\quad t_j=0\ (j\ne i).                          \tag{4}
+ \qquad t_i=u,\quad t_j=0\ (j\ne i).
 \]
+
+Equation (4).
 
 A dual coefficient \(c_0+c_1u\) occupies two bits, and multiplication is
 
 \[
  (a_0+a_1u)(b_0+b_1u)
- =a_0b_0+(a_0b_1+a_1b_0)u.                                  \tag{5}
+ =a_0b_0+(a_0b_1+a_1b_0)u.
 \]
+
+Equation (5).
 
 The \(j\)-th input adjoint is exactly
 
 \[
  \partial_jF(ue_i)
- =a_j+u\,\partial_i\partial_jF(0).                            \tag{6}
+ =a_j+u\,\partial_i\partial_jF(0).
 \]
+
+Equation (6).
 
 For \(j\ne i\), the coefficient of \(u\) is
 \(b_{ij}=\sum_s x_i(s)x_j(s)\). The formal Hessian diagonal is zero; the
@@ -130,8 +142,10 @@ uses exactly
 
 \[
  3W_\times\text{ coefficient multiplications},\qquad
- 3W_+ +2W_\times\text{ coefficient additions}.                 \tag{7}
+ 3W_+ +2W_\times\text{ coefficient additions}.
 \]
+
+Equation (7).
 
 There are also \(O(G+n)\) initialization and output-bit operations. Each
 coefficient has at most two bits. Thus both evaluations together add
@@ -211,8 +225,10 @@ For the complete \(N=15\) network, the polynomial is
 
 \[
  F=(1+t_0)(1+t_1)+(1+t_0)(1+t_2)
-  =t_1+t_2+t_0t_1+t_0t_2.                                   \tag{8}
+  =t_1+t_2+t_0t_1+t_0t_2.
 \]
+
+Equation (8).
 
 The first gradient is \((0,1,1,0)\). Selecting \(i=1\), the dual gradient is
 \((u,1,1,0)\), so its mixed moment row, with the corrected diagonal, is

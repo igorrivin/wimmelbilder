@@ -4,7 +4,7 @@ On the distinct odd-semiprime promise, the counting route now has a
 precise conditional bound: a uniform
 evaluator of proper-factor **prefix parity**, costing $T(n)$ bit
 operations per query, would recover a factor in at most
-$Q_N T(n)+\operatorname{poly}(n)$ bit operations, with
+$Q_N\cdot T(n)+\mathrm{poly}(n)$ bit operations, with
 $Q_N\le\lfloor n/2\rfloor+1$. The reduction is proved and has bounded
 replays. The required general evaluator has not been acquired.
 
@@ -16,7 +16,11 @@ no novelty claim.
 
 ## Current complexity table
 
-Here $n=\operatorname{bitlength}N$, $V$ is the number of Boolean
+Here $Q_N$ is the query count, and $T(n)$ is the full bit cost per query,
+including acquisition. Thus $Q_N\cdot T(n)$ means query count multiplied
+by the cost of each query.
+
+Here $n=\mathrm{bitlength}N$, $V$ is the number of Boolean
 variables in the acquired presentation, and $h\le n$ is the number of
 observed factor bits queried. Write
 $C_D(V)=\sum_{j=0}^{\min(D,V)}\binom Vj$, and let $I$ count supplied
@@ -31,7 +35,7 @@ index/logarithmic factors, not acquisition or an exponential table.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
-| Proper-factor prefix-parity reduction | $Q_N=\lfloor\log_2(\operatorname{isqrt}N+1)\rfloor+1\le\lfloor n/2\rfloor+1$ queries; total $Q_NT(n)+\operatorname{poly}(n)$ **bit work** | Requires one uniform exact evaluator for every promised $N$ and queried prefix, including acquisition costs. The reduction is available; this evaluator is not. |
+| Proper-factor prefix-parity reduction | $Q_N=\lfloor\log_2(\mathrm{isqrt}N+1)\rfloor+1\le\lfloor n/2\rfloor+1$ queries; total $Q_N\cdot T(n)+\mathrm{poly}(n)$ **bit work** | Requires one uniform exact evaluator for every promised $N$ and queried prefix, including acquisition costs. The reduction is available; this evaluator is not. |
 | One bilinear column $\sum_{i=1}^m a_i b_i=c$, with fixed unary pins | $O(m)$ recurrence updates by bounded local counts; $O(m)$-bit accumulators; conservative $O(m^2)$ **bit work** | Exact even/odd convolution counts this one constraint; the unpinned column has pointwise linear-syndrome rank $2m$. Other columns and outgoing-carry constraints are not included. |
 | Affine-supported quadratic-phase sums | Polynomial single-term operations; a join processes all $R_1R_2$ products. For the Boolean factor-consuming source, coefficient magnitude/denominator precision is bounded by $I+V+1$ bits | Exact capped compiler and independent replay are now available. The precision bound is an ordinary proof; polynomial total processed terms and required pinned responses remain the arithmetic target. |
 | Rank-two quadratic source as affine pieces | Two disjoint affine terms per nonaffine source equation; polynomial certified conversion; each surviving positive coefficient needs at most $e+1$ bits after summing $e$ variables | Indicator identity Lean-checked; extraction and multiplicity proof ordinary. The alternative compiler comparison remains to be implemented; fewer terms are not guaranteed. |
@@ -85,7 +89,7 @@ quadratic equation and all projected multiplicities. Its comparison
 remains a next experiment, not an established speedup.
 
 The [prefix-parity proof](prefix-parity-reduction.md) uses public dyadic
-blocks covering $[0,\operatorname{isqrt}N]$ to isolate the smaller factor,
+blocks covering $[0,\mathrm{isqrt}N]$ to isolate the smaller factor,
 then descends through count-one prefixes. Its full algorithm and query
 bound are ordinary proofs; [PrefixParityIsolation](../formalization/Wimmelbilder/PrefixParityIsolation.lean)
 checks the finite disjoint-block and singleton-branch cores. The bounded
@@ -339,8 +343,10 @@ $$
 also divides $S$, then
 
 $$
-                              a\mid ES^n.                  \tag{1}
+                              a\mid ES^n.
 $$
+
+Equation (1).
 
 The reason saturation is cheap to **describe** is that no prime exponent
 in a positive integer below $2^n$ exceeds $n$. The formal statement
@@ -350,7 +356,7 @@ $x^{ES^n}=1$ under these hypotheses. Exactness of $a$ as an order
 and commutativity are unnecessary.
 
 For units modulo the prime powers dividing an odd $N$, the relevant
-orders are below $N<2^n$, where $n=\operatorname{bitlength}N$.
+orders are below $N<2^n$, where $n=\mathrm{bitlength}N$.
 The bridge is therefore directly applicable to an exponent-based
 procedure. It also exposes the unresolved input: **how does a public,
 polynomial-cost source cover enough of the unknown residual support?**
@@ -362,8 +368,10 @@ with either $W_t=0$ or $W_t\ge1$. If an actual public update obeys
 
 $$
  \mathbb E[W_{t+1}\mid\text{all old history}]
-                    \le(1-\varepsilon)W_t,                 \tag{2}
+                    \le(1-\varepsilon)W_t,
 $$
+
+Equation (2).
 
 then $\Pr(W_t>0)\le n e^{-\varepsilon t}$, and the expected
 absorption time is $O((\log n+1)/\varepsilon)$. This permits many
@@ -417,8 +425,10 @@ The differences of the geometric table $1,b,\ldots,b^m$ have prime
 support exactly equal to the support of
 
 $$
-                     b\prod_{k=1}^{m}(b^k-1).               \tag{3}
+                     b\prod_{k=1}^{m}(b^k-1).
 $$
+
+Equation (3).
 
 This replaces a quadratic list of differences by a linear list of
 explicit values. A power chain uses $m$ multiplications; repeated-gcd
@@ -434,7 +444,7 @@ $m$, $\log b$ and the other input bit bounds. Merely encoding an
 exponential $m$ in binary does not make its table polynomial work.
 
 For a target prime $r\nmid b$, (3) captures $r$ exactly when
-$\operatorname{ord}_r(b)\le m$. Several bases or translated bases
+$\mathrm{ord}_r(b)\le m$. Several bases or translated bases
 $b^k-1$ give additional, explicitly testable order promises. There are
 strict small examples of improvement at comparable source-construction
 work, and also complete small residue laws with losses against other
@@ -456,7 +466,7 @@ $$
 give $x_j=u^{F_j}$. The identity is checked for general monoids and
 modular arithmetic in
 [StreamPowers.lean](../formalization/Wimmelbilder/StreamPowers.lean).
-With $E=N-1$, $j=n$, and $s=\operatorname{bitlength}S$,
+With $E=N-1$, $j=n$, and $s=\mathrm{bitlength}S$,
 the final exponent has $O(n(1+s))$ bits. A stream avoids storing it in
 the normal path, while still performing $n$ powers with an $s$-bit
 exponent. Binary powering therefore charges $O(n(1+s))$ modular
@@ -485,8 +495,10 @@ successful path of length at most $d$ is available from a state, then
 fresh uniform admissible actions reach success with probability at least
 
 $$
-                                  B^{-d}.                  \tag{4}
+                                  B^{-d}.
 $$
+
+Equation (4).
 
 [ControlProbability.lean](../formalization/Wimmelbilder/ControlProbability.lean)
 checks this conditional theorem; reachability is an explicit premise.
@@ -510,8 +522,10 @@ An important complexity threshold is
 
 $$
                 d\log B=O(\log n),\qquad
-                \alpha\ge n^{-O(1)}.                       \tag{5}
+                \alpha\ge n^{-O(1)}.
 $$
+
+Equation (5).
 
 Polynomially bounded $B$ and polynomially bounded $d$, by themselves,
 do **not** make $B^{-d}$ inverse-polynomial. Constant depth with
@@ -677,7 +691,7 @@ $$
 
 Only subsets with $\sum_{j\in S}j<m$ need be retained, and the diagonal
 coefficient is always odd. This constructs the coefficient table in
-$\operatorname{poly}(n)e^{2\sqrt{n+1}}$ bit work, with no hidden factors
+$\mathrm{poly}(n)e^{2\sqrt{n+1}}$ bit work, with no hidden factors
 or coefficient oracle. It is a subexponential representation algorithm,
 not a subexponential or polynomial algorithm for the associated interval
 count: the upper-bit tests still contain carries. The proposed

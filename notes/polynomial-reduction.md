@@ -16,7 +16,7 @@ claim an unconditional polynomial-time factor algorithm.
 ## 1. Input, promise and acquisition interface
 
 First consider a promised input $N=pq$ for distinct odd primes $p,q$,
-and put $n=\operatorname{bitlength}N\ge4$. Neither prime is given to
+and put $n=\mathrm{bitlength}N\ge4$. Neither prime is given to
 the algorithm. Even and square semiprimes can be handled first by
 division by two and an exact integer square-root test; these take
 polynomial bit work.
@@ -32,7 +32,7 @@ initialization and state size is harmless. Each attempt:
 1. takes at most $P(n)$ bit operations, including its state update;
 2. returns failure or a claimed integer $M$;
 3. is accepted only after checking $M>0$,
-   $\operatorname{bitlength}M\le L$, and $u^M\equiv1\pmod N$.
+   $\mathrm{bitlength}M\le L$, and $u^M\equiv1\pmod N$.
 
 Oversized, zero, negative or invalid outputs are rejected. The output
 length check can stop after $L+1$ bits. The theorem assumes that the
@@ -48,8 +48,10 @@ by removing failed runs or resource aborts from the sample space.
 For the complexity conclusion, assume fixed constants $c,k,d$ such that
 
 $$
- L\le n^c,\qquad P(n)=O(n^k),\qquad \rho\ge n^{-d}.         \tag{1}
+ L\le n^c,\qquad P(n)=O(n^k),\qquad \rho\ge n^{-d}.
 $$
+
+Equation (1).
 
 The supplied rational must also have polynomial encoding length. A
 particularly simple choice is the known bound $\rho=n^{-d}$, whose
@@ -70,14 +72,16 @@ Set
 
 $$
  B=\left\lceil\frac2\rho\right\rceil,\qquad
- t=\lceil\log_2(4n)\rceil,\qquad C=(B!)^n.                  \tag{2}
+ t=\lceil\log_2(4n)\rceil,\qquad C=(B!)^n.
 $$
+
+Equation (2).
 
 Construct $C$ using ordinary integer arithmetic; no factorization of
 $N$ or of any returned relation is required. One block is:
 
 1. Start $R=1$. Obtain $t$ verified accepted relations from fresh units.
-   After each acceptance, set $R\leftarrow\operatorname{lcm}(R,M)$,
+   After each acceptance, set $R\leftarrow\mathrm{lcm}(R,M)$,
    computing the lcm by a gcd and exact division.
 2. Form the positive exponent $K=RC$.
 3. Draw a fresh independent uniform unit $v$. Compute
@@ -117,8 +121,10 @@ $r^{v_r(a)}$. It follows that, at every old history,
 $$
  \Pr\bigl(r^{v_r(a)}\nmid M\mid\text{this attempt accepted}\bigr)
  \le\frac{1/r}{\Pr(\text{acceptance}\mid\text{history})}
- \le\frac1{\rho r}.                                      \tag{3}
+ \le\frac1{\rho r}.
 $$
+
+Equation (3).
 
 No independence between acceptance and deficiency is used. The same
 argument applies to the coordinate of size $b$.
@@ -130,8 +136,10 @@ preceding history,
 $$
  \Pr(\text{accepted and deficient}\mid\text{history})
  \le \frac1{\rho r}
-            \Pr(\text{accepted}\mid\text{history}).        \tag{4}
+            \Pr(\text{accepted}\mid\text{history}).
 $$
+
+Equation (4).
 
 Weight (4) by the probability of reaching that attempt and sum. An
 acceptance eventually occurs almost surely, since the probability of
@@ -148,16 +156,20 @@ $a,b<2^n$. Hence
 
 $$
  \Pr(\text{some required large primary component is absent})
-                    \le2n\,2^{-t}\le\tfrac12.              \tag{5}
+                    \le2n\,2^{-t}\le\tfrac12.
 $$
+
+Equation (5).
 
 Every prime $r\le B$ dividing $a$ or $b$ has valuation less than or
 equal to $n$. The public factor $(B!)^n$ supplies at least that
 valuation. Thus, with probability at least $1/2$,
 
 $$
-                       a\mid K\quad\hbox{and}\quad b\mid K.\tag{6}
+                       a\mid K\quad\hbox{and}\quad b\mid K.
 $$
+
+Equation (6).
 
 This is a statement about all accepted histories, not a claim that an
 accepted element is uniform inside a kernel. The stronger count
@@ -179,8 +191,10 @@ and analogously at $q$. The two CRT coordinates of the fresh $v$ are
 independent. With $m=\min(\alpha,\beta)$ their equal-depth probability is
 
 $$
- \Pr(T_p=T_q)=\frac{4^m+2}{3\,2^{\alpha+\beta}}\le\tfrac12.\tag{7}
+ \Pr(T_p=T_q)=\frac{4^m+2}{3\,2^{\alpha+\beta}}\le\tfrac12.
 $$
+
+Equation (7).
 
 When the depths differ, the first global square root of one is one at
 some components and minus one at others, so its gcd yields a proper
@@ -194,8 +208,10 @@ factors can only add successes. Therefore
 
 $$
  \Pr(\text{reach block }j)\le(3/4)^{j-1},\qquad
- \mathbb E[\text{blocks}]\le4.                             \tag{8}
+ \mathbb E[\text{blocks}]\le4.
 $$
+
+Equation (8).
 
 The algorithm terminates almost surely and returns only checked proper
 divisors. This is a Las Vegas statement on the promised input class.
@@ -214,8 +230,10 @@ Let $w$ be the encoding length of the supplied rational $\rho$, put
 $b=\lceil\log_2(B+1)\rceil$, and use the deterministic length bound
 
 $$
-                         H=tL+nBb+2.                       \tag{9}
+                         H=tL+nBb+2.
 $$
+
+Equation (9).
 
 The following bounds hold uniformly conditional on the history at the
 start of a block.
@@ -261,8 +279,10 @@ $$
  W=O\left(
  w^2+\frac t\rho\bigl(P(n)+Ln^2+n^3\bigr)
  +t^4L^3+(nBb)^2+H^2+Hn^2+n^3
- \right).                                                 \tag{10}
+ \right).
 $$
+
+Equation (10).
 
 The factorial can be constructed once and reused, but charging it in
 each block is a valid upper bound. The reduction need not store rejected
@@ -275,8 +295,10 @@ most $W$. Hence
 
 $$
  \mathbb E[\text{total bit work}]
- \le W\sum_{j\ge1}\Pr(\text{reach block }j)\le4W.           \tag{11}
+ \le W\sum_{j\ge1}\Pr(\text{reach block }j)\le4W.
 $$
+
+Equation (11).
 
 This is a direct conditional-expectation calculation, not an application
 of Wald's identity that assumes independent costs and successes.
@@ -292,15 +314,19 @@ $$
  O\left(
  (n^{d+k}+n^{d+c+2}+n^{d+3})\log n
  +n^{3c}(\log n)^4+n^{2d+2}(\log n)^2+w^2
- \right).                                                 \tag{12}
+ \right).
 $$
+
+Equation (12).
 
 For $\rho=n^{-d}$, $w=O_d(\log n)$ and one explicit loose monomial
 bound is $O(n^K)$, where
 
 $$
- K=\max\{d+k+1,\ d+c+3,\ d+4,\ 3c+4,\ 2d+4\}.          \tag{13}
+ K=\max\{d+k+1,\ d+c+3,\ d+4,\ 3c+4,\ 2d+4\}.
 $$
+
+Equation (13).
 
 If a supplied rational instead has $w\le n^s$ bits, add $2s$ to the
 set in (13). Constants depend only on the fixed promised exponents and

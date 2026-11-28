@@ -6,7 +6,7 @@ The new constructive statement is stronger than taking a determinant when $u$ is
 
 ## 1. What the norm certificate does give
 
-Let $A$ be a finite free commutative algebra over $R=\mathbb Z/N\mathbb Z$. For a unit $v\in A$, put $u=\operatorname{Norm}_{A/R}(v)\in R^\times$. Suppose $m\ge2$ and an $R$-algebra automorphism $\sigma$ satisfy a **verified** identity
+Let $A$ be a finite free commutative algebra over $R=\mathbb Z/N\mathbb Z$. For a unit $v\in A$, put $u=\mathrm{Norm}_{A/R}(v)\in R^\times$. Suppose $m\ge2$ and an $R$-algebra automorphism $\sigma$ satisfy a **verified** identity
 
 $$
 v^m=\sigma(v).
@@ -15,9 +15,11 @@ $$
 Multiplication by $\sigma(v)$ is conjugate to multiplication by $v$. Taking determinants and using multiplicativity of the norm gives
 
 $$
-u^m=\operatorname{Norm}(v^m)=\operatorname{Norm}(\sigma(v))=u,
-\qquad u^{m-1}=1. \tag{1}
+u^m=\mathrm{Norm}(v^m)=\mathrm{Norm}(\sigma(v))=u,
+\qquad u^{m-1}=1.
 $$
+
+Equation (1).
 
 The same argument applies to a unit matrix $T$ with $T^m=S^{-1}TS$: its determinant has the positive annihilator $m-1$.
 
@@ -26,7 +28,7 @@ This is a sound public certificate interface. For a **fixed** proposed $m$, howe
 The base must also be tracked. A norm generated from an arbitrary random algebra element is not automatically the original uniformly sampled scalar. One can prescribe a norm: for $r\ge1$, in $R[X]/(X^r-c)$,
 
 $$
-\operatorname{Norm}(1+X)=1-(-1)^r c,
+\mathrm{Norm}(1+X)=1-(-1)^r c,
 $$
 
 so setting $c=(-1)^r(1-u)$ gives norm $u$. Required unit guards and construction costs still apply. This changes the parametrization, not the probability bound in the preceding paragraph.
@@ -37,29 +39,37 @@ Let $N\ge2$, let $T$ be an explicitly represented $r\times r$ matrix over $R$, w
 
 $$
 \chi_T(u)=0\pmod N,
-\qquad \chi_{T^a}(Y)=\chi_{T^b}(Y)\pmod N. \tag{2}
+\qquad \chi_{T^a}(Y)=\chi_{T^b}(Y)\pmod N.
 $$
+
+Equation (2).
 
 The first check links the sampled scalar to the matrix. It cannot be omitted. Define the explicitly represented positive integer
 
 $$
-P_{r,a,b}=\prod_{j=1}^{r}(a^j-b^j). \tag{3}
+P_{r,a,b}=\prod_{j=1}^{r}(a^j-b^j).
 $$
+
+Equation (3).
 
 Then
 
 $$
- u^{P_{r,a,b}}=1\pmod{\operatorname{rad}(N)},\qquad
- \boxed{u^{N P_{r,a,b}}=1\pmod N}. \tag{4}
+ u^{P_{r,a,b}}=1\pmod{\mathrm{rad}(N)},\qquad
+ \boxed{u^{N P_{r,a,b}}=1\pmod N}.
 $$
+
+Equation (4).
 
 For squarefree $N$, including a product of two distinct primes, the smaller exponent $P_{r,a,b}$ already suffices. The always-valid public compiler can return $M=NP_{r,a,b}$ and verify the final scalar power without a squarefree certificate or factorization of $N$.
 
 To prove (4), reduce at a prime $\ell\mid N$ and split $\chi_T$ in an algebraic closure. List its roots $\lambda_1,\ldots,\lambda_r$ with multiplicities. The eigenvalues of a matrix power are the corresponding powers of its eigenvalues, including multiplicities: triangularize the matrix and inspect its diagonal. Thus the second identity in (2) provides a permutation $\pi$ satisfying
 
 $$
-\lambda_i^a=\lambda_{\pi(i)}^b. \tag{5}
+\lambda_i^a=\lambda_{\pi(i)}^b.
 $$
+
+Equation (5).
 
 The first identity in (2) puts the nonzero scalar $u\bmod\ell$ among these roots. Its cycle contains no zero root, since $a,b>0$. If that cycle has length $k\le r$, iteration of (5) gives
 
@@ -91,13 +101,13 @@ $$
 
 Thus its bit length is $O(r^2\log a)$, and $NP$ has $O(\log N+r^2\log a)$ bits. Successively form $a^j,b^j$ for $1\le j\le r$ and multiply their positive differences. This constructs the actual integer exponent with polynomial bit work in the explicit dimension $r$, $\log N$ and $\log a$.
 
-In particular, the compiler does **not** form $a^{\operatorname{lcm}(1,\ldots,r)}-b^{\operatorname{lcm}(1,\ldots,r)}$. That single exponent can require exponentially many bits as a function of numerical $r$.
+In particular, the compiler does **not** form $a^{\mathrm{lcm}(1,\ldots,r)}-b^{\mathrm{lcm}(1,\ldots,r)}$. That single exponent can require exponentially many bits as a function of numerical $r$.
 
 The matrix powers in (2) take $O(r^3\log a)$ ring operations with ordinary matrix multiplication. Characteristic polynomials can be computed without assuming arbitrary pivots are units. For example, first test the scalar denominators $1,\ldots,r$ by gcd. A proper gcd is already a factor. On a composite input with a prime divisor at most $r$, ordinary trial division through $r$ finds such a factor; a small prime input is a separate completed case. Otherwise all these denominators are units, and Newton's identities
 
 $$
 c_0=1,\qquad
-k c_k=-\sum_{i=1}^k c_{k-i}\operatorname{Tr}(T^i)
+k c_k=-\sum_{i=1}^k c_{k-i}\mathrm{Tr}(T^i)
 \quad(1\le k\le r)
 $$
 
@@ -110,7 +120,7 @@ A practical bounded implementation must preflight the numerical dimension, expon
 Take the chosen public arithmetic control
 
 $$
-N=91,\qquad u=9,\qquad T=\operatorname{diag}(9,81),\qquad (a,b)=(2,1).
+N=91,\qquad u=9,\qquad T=\mathrm{diag}(9,81),\qquad (a,b)=(2,1).
 $$
 
 All computations below are modulo 91. The characteristic polynomial is
@@ -135,7 +145,7 @@ This displays the complete arithmetic interface: matrix certificate, positive sc
 
 Two further small controls distinguish the hypotheses:
 
-- At $N=77$, $u=4$ and $T=\operatorname{diag}(4,16,25,9)$, squaring cyclically permutes the entries. Here $\chi_T=Y^4+23Y^3+45Y^2+23Y+1$, $P=315$, and $4^{315}=1$. The determinant is 1, so its norm certificate is trivial; the eigenvalue-linked certificate is genuinely about the nontrivial source 4.
+- At $N=77$, $u=4$ and $T=\mathrm{diag}(4,16,25,9)$, squaring cyclically permutes the entries. Here $\chi_T=Y^4+23Y^3+45Y^2+23Y+1$, $P=315$, and $4^{315}=1$. The determinant is 1, so its norm certificate is trivial; the eigenvalue-linked certificate is genuinely about the nontrivial source 4.
 - At $N=25$, $u=6$ and $T=I_2$, the two matrix-power characteristic polynomials agree and $\chi_T(6)=25=0$. But $P=3$ gives $6^3=16\ne1\pmod{25}$, while $6^{25\cdot3}=1$. This checks why the repeated-prime completion in (4) cannot simply be dropped.
 
 Without the source linkage, take $T=I_1$ and an arbitrary sampled unit. The characteristic-polynomial collision always holds, but it says nothing about that unit's order. These controls are reproduced by [power_collision_checks.py](../code/power_collision_checks.py), using literal polynomial multiplication and modular powers; [saved results](../code/results/power-collision-checks.json) retain all outcomes. They are illustrative exact arithmetic, not statistical samples.
@@ -151,15 +161,17 @@ More sharply, fix public $a>b\ge1$ and a dimension cap $R$. A sample-dependent m
 $$
 \Pr(\text{accepted})\le
 \frac{\gcd(P_{R,a,b},p-1)}{p-1}
-\frac{\gcd(P_{R,a,b},q-1)}{q-1}. \tag{6}
+\frac{\gcd(P_{R,a,b},q-1)}{q-1}.
 $$
+
+Equation (6).
 
 This follows just by counting roots in the two cyclic local unit groups and using CRT. It remains true when the matrix and its dimension are chosen adaptively from the current sample; the containment precedes the probability calculation. It is an upper bound for this fixed parameter family, not for arbitrary matrix-based procedures. Proper initial gcd exits lie outside this conditional-unit law. A genuinely different acquisition target must select $a,b$ from the sample or other data beyond a precompiled public polynomial-sized family, or use a different exponent mechanism.
 
 **A consecutive power-orbit matrix.** The simplest construction is
 
 $$
-T=\operatorname{diag}(u,u^a,\ldots,u^{a^{r-1}}),\qquad b=1.
+T=\mathrm{diag}(u,u^a,\ldots,u^{a^{r-1}}),\qquad b=1.
 $$
 
 The characteristic polynomials of $T^a$ and $T$ have all but one linear factor in common. Cancellation of the common monic polynomial over $\mathbb Z/N\mathbb Z$ gives the exact equivalence

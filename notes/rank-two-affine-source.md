@@ -32,8 +32,10 @@ explicit quadratic description.
 
 The exact disjoint decomposition is
 \[
- [q=0]=[u=0,\ell=0]+[u=1,v+\ell=0].                     \tag{1}
+ [q=0]=[u=0,\ell=0]+[u=1,v+\ell=0].
 \]
+
+Equation (1).
 When \(u=0\), the equation is \(\ell=0\); when \(u=1\), it is
 \(v+\ell=0\). The branches are disjoint.
 [RankTwoAffineSplit](../formalization/Wimmelbilder/RankTwoAffineSplit.lean)

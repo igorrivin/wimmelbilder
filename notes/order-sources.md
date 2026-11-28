@@ -55,8 +55,10 @@ $$
 have exactly the combined prime support of
 
 $$
-                  b,\quad b^1-1,\ldots,b^m-1.                \tag{1}
+                  b,\quad b^1-1,\ldots,b^m-1.
 $$
+
+Equation (1).
 
 Indeed $b^j-b^i=b^i(b^{j-i}-1)$; conversely each displayed support
 source occurs in a table difference. The proof is formalized in
@@ -68,17 +70,21 @@ The positive support accumulator starts at $S=1$. For each positive
 source $Z$, it computes
 
 $$
- L=\operatorname{bitlength}Z,\quad
- D=\gcd(Z,S^L\bmod Z),\quad S\leftarrow S(Z/D).               \tag{2}
+ L=\mathrm{bitlength}Z,\quad
+ D=\gcd(Z,S^L\bmod Z),\quad S\leftarrow S(Z/D).
 $$
+
+Equation (2).
 
 Every prime power in $Z$ whose prime is already in $S$ is removed by
 $D$. Thus the update preserves the union of prime supports, without
 factoring the sources. The accumulator divides their product. For (1),
 
 $$
- \log_2 S\le\left(1+\frac{m(m+1)}2\right)\log_2 b.          \tag{3}
+ \log_2 S\le\left(1+\frac{m(m+1)}2\right)\log_2 b.
 $$
+
+Equation (3).
 
 The $O(m)$ claim counts sources, gcds, modular powers and support
 updates. It is not $O(m)$ bit operations: source values have
@@ -96,7 +102,7 @@ ordinary table on every input.
 
 ## Exact streaming and early stopping
 
-Set $n=\operatorname{bitlength}N$, $F_j=(N-1)S^j$, and
+Set $n=\mathrm{bitlength}N$, $F_j=(N-1)S^j$, and
 
 $$
  x_0=u^{N-1}\pmod N,\qquad x_{j+1}=x_j^S\pmod N.
@@ -119,7 +125,7 @@ The completed adaptive stream contains the fixed final-filter success
 event **pointwise**, without conditioning on completed or favorable seeds.
 
 Normally the stream stores $N,u,S$ and one current residue rather than
-the $O(n\operatorname{bitlength}S)$-bit final exponent. It still pays
+the $O(n\mathrm{bitlength}S)$-bit final exponent. It still pays
 $n$ modular powers with an $S$-sized exponent and $n+1$ stream
 gcds. Its modular-arithmetic scale is comparable to one final power with
 that many exponent bits. The optional halving branch materializes its

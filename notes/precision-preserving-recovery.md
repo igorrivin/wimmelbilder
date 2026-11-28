@@ -49,16 +49,20 @@ Let \(L=2^a\), \(a\ge1\), and define
 For real packet slots \(0\le x,y<L\), set
 \[
  W_{xy}(T)=\frac{C(T)}{C'(0)(T-(y-x))}.
- \tag{1}
+
 \]
+
+Equation (1).
 The indicated linear factor cancels, so this is a rational polynomial.
 At the original point, \(W(0)=I\).
 
 The retained localizing centers are the nonzero \(t\in S\) with
 \[
  i=v_2(t)<u,\qquad 1\le u\le a,
- \tag{2}
+
 \]
+
+Equation (2).
 and the input to recovery consists of jets of contractions at
 \(T=t+\alpha Z\). The source's recursive schedule has
 \(a=2\sum_{j\le d}u_j\), in particular \(a\ge2u_d\).
@@ -76,8 +80,10 @@ All coefficientwise divisibilities below are in
 \[
  W_{jj}(t+\alpha Z)\in
        2^{a+1-i}\mathbb Z_{(2)}[Z],
- \tag{3}
+
 \]
+
+Equation (3).
 and its coefficient of \(Z\) has valuation exactly \(a+1-i\).
 Every \(W_{xj}(t+\alpha Z)\) is integral in
 \(\mathbb Z_{(2)}[Z]\).
@@ -88,8 +94,10 @@ other grid points have the same valuation multiset. Thus
 \[
  v_2(C'(t))=v_2(C'(0))
           =v_2((2L-1)!)=2L-a-2.
- \tag{4}
+
 \]
+
+Equation (4).
 If the canceled factor in (1) is the one indexed by \(t\), all
 remaining factors have coefficientwise contents whose valuations sum
 to (4), proving integrality. Otherwise the product retains
@@ -97,13 +105,17 @@ to (4), proving integrality. Otherwise the product retains
 gives valuation at least
 \[
  a+1-v_2(t-q)\ge1.
- \tag{5}
+
 \]
+
+Equation (5).
 For the diagonal, \(q=0\); (5) proves (3). Its linear coefficient is
 \[
  \frac{\alpha C'(t)}{tC'(0)},
- \tag{6}
+
 \]
+
+Equation (6).
 which has exactly the asserted valuation by (4). \(\square\)
 
 Now pin both packet assignments to the same one-hot vector \(e_j\).
@@ -112,14 +124,18 @@ In the contraction notation, use
 \[
  F_j(T)=W_{jj}(T)\prod_{\substack{0\le x<L\\x\ne j}}
                            (1-W_{xj}(T)).
- \tag{7}
+
 \]
+
+Equation (7).
 Its original contraction is \(F_j(0)=1\). By integrality and (3),
 every retained jet satisfies
 \[
  F_j(t+\alpha Z)\equiv0\pmod {2^{a-u+2}}.
- \tag{8}
+
 \]
+
+Equation (8).
 In particular, all its coefficients vanish modulo four.
 
 For comparison, pin \(X=0\) and \(Y=e_j\). This gives the identically
@@ -137,8 +153,10 @@ The first precision at which this jet can reveal the difference is
 therefore
 \[
                          a-u+3\text{ bits}.
- \tag{9}
+
 \]
+
+Equation (9).
 At a root step with \(a=2u\), this is \(u+3\), not a constant as
 the packet parameter grows.
 
@@ -187,16 +205,20 @@ bounded-arity vertex has the exact table
 \[
                          T_v=A_v+2B_v
                  \quad\text{over }\mathbb Z/4\mathbb Z,
- \tag{10}
+
 \]
+
+Equation (10).
 where \(A_v\) is the zero-one indicator of an explicitly supplied
 affine system over \(\mathbb F_2\). Let \(Z_A\) be the contraction of
 all the \(A_v\), and let \(Z_v\) replace just \(A_v\) by \(B_v\).
 Then
 \[
                     Z(T)=Z_A+2\sum_v Z_v\pmod4.
- \tag{11}
+
 \]
+
+Equation (11).
 All products involving two even corrections vanish. This is an identity
 in the actual ring \(\mathbb Z/4\mathbb Z\), not in a substituted
 characteristic-two dual-number algebra.
@@ -214,8 +236,10 @@ variables and maximum arity \(d\), a conservative bound is
 polynomial in the input description plus
 \[
                             O(V\,2^d(w+1)^3)
- \tag{12}
+
 \]
+
+Equation (12).
 bit operations. Constant or logarithmic arity makes this polynomial.
 All original bit variables remain in the linear systems, including any
 that become free after removing a vertex.
@@ -250,17 +274,19 @@ This is a working algebraic route, not a claim that a suitable matching
 representation of the multiplication predicate is available.
 Let \(A\) be a symmetric weighted adjacency matrix on an ordered set of
 \(2m\) vertices, with zero diagonal and entries in \(\mathbb Z/4\mathbb Z\).
-Write \(\operatorname{Haf}(A)\) for the sum of the weights of all perfect
+Write \(\mathrm{Haf}(A)\) for the sum of the weights of all perfect
 matchings. Form the skew-symmetric matrix \(B\) by putting \(B_{ij}=A_{ij}\)
 for \(i<j\). If \(B_{\widehat{i,j,k,l}}\) deletes those four vertices,
 with the inherited order, then
 \[
- \operatorname{Haf}(A)=\operatorname{Pf}(B)
+ \mathrm{Haf}(A)=\mathrm{Pf}(B)
  +2\sum_{i<j<k<l}
-       A_{ik}A_{jl}\operatorname{Pf}(B_{\widehat{i,j,k,l}})
+       A_{ik}A_{jl}\mathrm{Pf}(B_{\widehat{i,j,k,l}})
  \pmod4.
- \tag{13}
+
 \]
+
+Equation (13).
 The Pfaffian of the empty matrix is one.
 
 For a perfect matching \(P\), let \(c(P)\) be its number of crossing

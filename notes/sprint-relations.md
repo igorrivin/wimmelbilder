@@ -15,26 +15,34 @@ and sample a uniform element, represented diagnostically by independent uniform 
 Fix a public integer \(B\ge2\). Call this sample good if
 \[
  r\nmid z\quad(r\mid a,\ r>B),\qquad
- r\nmid w\quad(r\mid b,\ r>B),                         \tag{1}
+ r\nmid w\quad(r\mid b,\ r>B),
 \]
+
+Equation (1).
 where the quantified \(r\) are primes. The coordinates and component orders are used in the proof, not as algorithm inputs.
 
 For a prime \(r\mid a\), exactly \(a/r\) of the \(a\) coordinates are divisible by \(r\). Thus the probability of losing the full \(r\)-primary part of the element order is exactly \(1/r\). There are at most \(n\) distinct prime divisors in each component. A union bound gives
 \[
- \Pr(\text{bad})\le \frac{2n}{B}.                      \tag{2}
+ \Pr(\text{bad})\le \frac{2n}{B}.
 \]
+
+Equation (2).
 The exact diagnostic probability is
 \[
  \Pr(\text{good})=
  \prod_{\substack{r\mid a\\r>B}}\left(1-\frac1r\right)
- \prod_{\substack{r\mid b\\r>B}}\left(1-\frac1r\right), \tag{3}
+ \prod_{\substack{r\mid b\\r>B}}\left(1-\frac1r\right),
 \]
+
+Equation (3).
 because uniform cyclic coordinates have independent residues at distinct prime divisors; the two component coordinates are independent too. Neither product is needed by the public algorithm.
 
 Suppose an acquisition procedure returns a positive integer \(M\), with a checked certificate \(u^M=1\) for its sampled element. In cyclic coordinates this says \(a\mid zM\) and \(b\mid wM\). On the good event, if \(r>B\) divides \(a\), then \(r\nmid z\), so the full prime power \(r^{v_r(a)}\) must divide \(M\). Primes at most \(B\) all divide \(B!\), and their exponents in \(a\) are at most \(n\). Consequently
 \[
-             a,b\mid M(B!)^n.                          \tag{4}
+             a,b\mid M(B!)^n.
 \]
+
+Equation (4).
 The same reasoning applies to **every** positive certified \(M\) for a good sample. No union bound over possible outputs, and no assumption about output entropy, is involved.
 
 The Lean theorem
@@ -46,8 +54,10 @@ proves the componentwise implication
  \forall r\text{ prime},\quad
  r\mid a\ \land\ B<r\Longrightarrow r\nmid z
  \end{gathered}
- \quad\Longrightarrow\quad a\mid M(B!)^n.              \tag{5}
+ \quad\Longrightarrow\quad a\mid M(B!)^n.
 \]
+
+Equation (5).
 It does not assume the desired large-prime-power divisibility: that is derived by coprime cancellation. The same module separately checks the residual-order and prime-power formulations. It leaves (2), (3), and the group-coordinate interpretation as ordinary proofs.
 
 ## 2. Acquisition may select the sample adversarially
@@ -55,11 +65,13 @@ It does not assume the desired large-prime-power divisibility: that is derived b
 Suppose the acquisition procedure succeeds with probability \(\tau\), over the uniform element and any private randomness. Failure, timeout, or an invalid certificate is counted as failure. Its decision may depend on the whole element and any computed history. Nonetheless,
 \[
  \Pr(\text{acquired and good})
- \ge \max\left(0,\tau-\frac{2n}{B}\right).             \tag{6}
+ \ge \max\left(0,\tau-\frac{2n}{B}\right).
 \]
+
+Equation (6).
 This is subtraction of a bad-event bound, **not** the unjustified product \(\tau\Pr(\text{good})\). Selected successful samples need not have the unconditional coordinate distribution.
 
-Now take \(N=pq\) with distinct odd primes, \(a=p-1\), \(b=q-1\), and \(n=\operatorname{bitlength}N\). Given a returned certificate, form
+Now take \(N=pq\) with distinct odd primes, \(a=p-1\), \(b=q-1\), and \(n=\mathrm{bitlength}N\). Given a returned certificate, form
 \[
                              Q=M(B!)^n.
 \]
@@ -79,22 +91,26 @@ The equal-depth probability of the two components is therefore
 \]
 For any positive global annihilator, halving factors exactly when the intrinsic depths differ. Hence the complete acquisition/completion/fresh-readout procedure succeeds with probability at least
 \[
-                 \frac12\max\left(0,\tau-\frac{2n}{B}\right).       \tag{7}
+                 \frac12\max\left(0,\tau-\frac{2n}{B}\right).
 \]
+
+Equation (7).
 
 A fresh uniform **negative-Jacobi** unit improves the constant to \(3/4\). If \(\alpha=\beta\), opposite local characters force different two-depths. If \(\alpha<\beta\), the only equal-depth possibility in the negative coset is \(T_p=T_q=\alpha\), whose conditional mass is
 \(2^{\alpha-\beta-1}\le1/4\). Interchange the components for the other case. Thus (7) becomes
 \[
-                 \frac34\max\left(0,\tau-\frac{2n}{B}\right).       \tag{8}
+                 \frac34\max\left(0,\tau-\frac{2n}{B}\right).
 \]
+
+Equation (8).
 A verified negative-Jacobi anchor maps each fresh uniform unit onto that coset by the two-preimage rule already described in the project. The anchor may be fixed in advance; freshness of the readout input is still required. Raw nonunit proposals yield checked factors rather than being silently discarded.
 
 For example, \(B\ge4n/\tau\) gives success at least \(\tau/4\) in (7), or \(3\tau/8\) in (8). This parameter choice assumes an available lower bound on \(\tau\); an unknown-rate scheduling theorem would be a separate statement.
 
 The original relation is required to be positive. The tautology \(u^0=1\) gives no useful algorithmic certificate. With \(M>0\) and \(B\ge2\), \(Q\) is a positive even integer. Constructing the factorial costs \(B\) elementary integer multiplications, and
 \[
- \operatorname{bitlength}Q
- =O\bigl(\operatorname{bitlength}M+nB\log B\bigr).
+ \mathrm{bitlength}Q
+ =O\bigl(\mathrm{bitlength}M+nB\log B\bigr).
 \]
 Binary modular powering, gcds, and halving therefore have polynomial bit cost when \(B\), the certificate length, and the acquisition cost are polynomial in \(n\). No factorization of the factorial or the output exponent is required.
 
@@ -114,8 +130,10 @@ Here is an exact acquisition law. Enumerate the candidate differences in a fixed
  q_{H,i}=\frac1H
  \sum_{\substack{d\mid H,\ d\mid\Delta_i\\
                   d\nmid\Delta_j\ (j<i)}}\varphi(d).
-                                                               \tag{9}
+
 \]
+
+Equation (9).
 This is the first local-hit mass. The total local acquisition probability is
 \[
  A_H=\frac1H\sum_{\substack{d\mid H\\
@@ -125,8 +143,10 @@ For independent uniform images in \(C_{H_p}\times C_{H_q}\), a scan that **stops
 \[
  \eta=A_{H_p}+A_{H_q}-A_{H_p}A_{H_q},\qquad
  w_i=q_{H_p,i}q_{H_q,i},\qquad
- D=\eta-\sum_iw_i.                                    \tag{10}
+ D=\eta-\sum_iw_i.
 \]
+
+Equation (10).
 Here \(w_i\) is a first-global-hit mass and \(D\) is the immediate proper-factor mass. The product formula for \(w_i\) would be false for an algorithm that ignored earlier one-sided hits and waited merely for its first global equality.
 
 Conditioned on a global first-hit label, each component is uniform on its exact first-hit subset, not generally on the entire annihilator kernel. This is why same-sample readout and independent readout must be distinguished.
@@ -161,13 +181,15 @@ Writing \(\tau=\sum_iw_i\), acquisition followed by independent readout conseque
 \[
  c\sum_i w_i^{3/2}\ge c\tau^{3/2}/\sqrt t,
  \quad\text{and also}\quad
- c\sum_iw_i^2\ge c\tau^2/t,                            \tag{11}
+ c\sum_iw_i^2\ge c\tau^2/t,
 \]
+
+Equation (11).
 with \(c=1/2\) ordinarily, or \(c=3/4\) for the stated negative-Jacobi setup. Immediate proper exits add to these bounds.
 
 The rational weighted-sum and Cauchy steps in (11) are checked in `relation_collision_mass_bound` and `relation_catalog_transfer`. The arithmetic bounds on \(s_i\), and their probability interpretation, are ordinary proofs above. The quantity \(\sum_iw_i^2\) is exactly the probability that two independent acquisitions both succeed and return the same labeled exponent.
 
-An explicitly represented polynomial-size public catalog can be simplified further: compute \(L=\operatorname{lcm}_iM_i\) directly. Its bit length is at most the sum of the catalog exponent lengths. Every successful acquisition lies in \(\ker L\); hence
+An explicitly represented polynomial-size public catalog can be simplified further: compute \(L=\mathrm{lcm}_iM_i\) directly. Its bit length is at most the sum of the catalog exponent lengths. Every successful acquisition lies in \(\ker L\); hence
 \(\tau\le\kappa_p(L)\kappa_q(L)\), and a fresh fixed-\(L\) readout already succeeds with probability at least \(c(2\sqrt\tau-\tau)\). In that setting, relation selection is unnecessary. This is the existing public-lcm mechanism, not a new input class.
 
 Output concentration is relevant when possible exponents form a large implicit family that cannot be compiled within the claimed budget. But the small-prime completion in Sections 1–2 is stronger: it removes the concentration condition entirely. The unresolved task is acquiring positive polynomial-bit certificates with sufficient unconditional probability and paid polynomial work.

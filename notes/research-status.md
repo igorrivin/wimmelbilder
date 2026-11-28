@@ -153,7 +153,7 @@ exclude a different representation or elimination scheme.
 The [arithmetic frontier](arithmetic-parity-frontier.md) makes one elimination
 explicit: a factor's odd reciprocal determines its partner modulo $2^m$,
 where $m\le n+1$. A shared recurrence constructs its multilinear arithmetic
-coefficients in $\operatorname{poly}(n)e^{2\sqrt{n+1}}$ work. The subsequent
+coefficients in $\mathrm{poly}(n)e^{2\sqrt{n+1}}$ work. The subsequent
 carry-sensitive interval count is still unresolved; sparse arithmetic
 coefficients do not make those Boolean tests affine. A stated fixed-degree
 linear-consequence procedure would suffice if its completeness were proved.
@@ -405,7 +405,7 @@ The separate algebraic prototype matches an independent repeated-$L$
 calculation and literal solution counts in 4,405 controls. Nonzero repair
 is needed in 4,262; 189 use a section whose representative of the unit is
 not the literal constant. The added system
-$R=\operatorname{span}\{x,y,xy+z,xz,yz\}$ shows why aliases are essential:
+$R=\mathrm{span}\{x,y,xy+z,xz,yz\}$ shows why aliases are essential:
 its coordinate operators already commute and are idempotent, but the
 alias $\nu(xy)=\nu(z)$ must still be killed. No arithmetic input or
 flatness probability is inferred from these controls. The prototype

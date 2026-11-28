@@ -2,7 +2,7 @@
 
 For the relation-based route, the decisive unresolved statement is an acquisition theorem, not a certificate-size or verification theorem. The repository now proves how sufficiently frequent positive relations for fresh uniform units would yield expected-polynomial factoring. It does not yet construct a source with that frequency on every promised semiprime. The current counting target is weaker than full counting modulo four: deterministic bit isolation reduces factoring to at most $2n-1$ parity queries, each with at most two unary pins on the original proper-factor network. An exact polynomial evaluator is available for supplied affine-parity networks, but constructing a suitable arithmetic representation remains open. A separate direct-search route now enumerates only the affine projection onto the first factor; it need not solve every pinned counting instance.
 
-This note reviews that implication, the exact contributions of the current algebraic constructions, and the next arithmetic statements worth trying to prove. It concerns distinct odd semiprimes $N=pq$, with $n=\operatorname{bitlength}N$. Even and square semiprimes admit separate elementary preludes. No claim about arbitrary-composite recognition follows merely from this promised search problem.
+This note reviews that implication, the exact contributions of the current algebraic constructions, and the next arithmetic statements worth trying to prove. It concerns distinct odd semiprimes $N=pq$, with $n=\mathrm{bitlength}N$. Even and square semiprimes admit separate elementary preludes. No claim about arbitrary-composite recognition follows merely from this promised search problem.
 
 ## Current construction roadmap
 
@@ -115,8 +115,10 @@ The detailed proof and costs are in [polynomial-reduction.md](polynomial-reducti
 
 \[
 B=\lceil2/\rho\rceil,\qquad t=\lceil\log_2(4n)\rceil,
-\qquad K=\operatorname{lcm}(M_1,\ldots,M_t)(B!)^n. \tag{1}
+\qquad K=\mathrm{lcm}(M_1,\ldots,M_t)(B!)^n.
 \]
+
+Equation (1).
 
 Obtain $t$ verified accepted relations, then test $K$ on a new independent uniform unit, retaining a proper endpoint gcd and otherwise using ordinary halving when the endpoint is one.
 
@@ -136,8 +138,10 @@ One safe expected block-cost bound is
 
 \[
 W=O\!\left(w^2+\frac t\rho(P(n)+Ln^2+n^3)
- +t^4L^3+(nBb)^2+H^2+Hn^2+n^3\right). \tag{2}
+ +t^4L^3+(nBb)^2+H^2+Hn^2+n^3\right).
 \]
+
+Equation (2).
 
 The total expectation is at most $4W$: condition on reaching each block before charging its expected cost, then sum the geometric reach probabilities. Cost need not be independent of success. Numerical $B$, factorial construction, lcm growth and exact uniform sampling are included. Polynomial $P,L,1/\rho,w$ therefore suffice.
 
@@ -192,8 +196,10 @@ Suppose all edge exponents belong to a public alphabet $\mathcal A_N$ of $s$ pos
 
 \[
 |\mathcal P_d|\le Q:=\binom{d+s}{s}\le(d+1)^s,
-\qquad P<2^{dL}\quad(P\in\mathcal P_d), \tag{3}
+\qquad P<2^{dL}\quad(P\in\mathcal P_d),
 \]
+
+Equation (3).
 
 where the strict size inequality also holds for the empty product because $dL\ge1$.
 
@@ -201,14 +207,18 @@ Every rooted identity-anchor exponent is in $\mathcal P_d$. Each side of a joine
 
 \[
 C_N=\left(\prod_{P\in\mathcal P_d}P\right)
-\left(\prod_{\substack{P,Q'\in\mathcal P_d\\P<Q'}}(Q'-P)\right) \tag{4}
+\left(\prod_{\substack{P,Q'\in\mathcal P_d\\P<Q'}}(Q'-P)\right)
 \]
+
+Equation (4).
 
 is divisible by **every** positive root certificate returned by either of these branches. There are at most $Q^2$ factors in (4), each at most $2^{dL}$, so
 
 \[
-\operatorname{bitlength}C_N\le dLQ^2+1. \tag{5}
+\mathrm{bitlength}C_N\le dLQ^2+1.
 \]
+
+Equation (5).
 
 For fixed constant $s$ and polynomial $V,L$, enumerating the monomials, forming their differences and constructing the actual product all take polynomial bit work. Duplicate monomials are removed; zero differences are never included. A simple exhaustive enumeration of the $s$-tuples of counts already suffices.
 
@@ -216,8 +226,10 @@ Thus sample-dependent topology and exponentially many possible walks remain insi
 
 \[
 \frac{\gcd(C_N,p-1)}{p-1}\,
-\frac{\gcd(C_N,q-1)}{q-1}. \tag{6}
+\frac{\gcd(C_N,q-1)}{q-1}.
 \]
+
+Equation (6).
 
 This is not a theorem that the rate is small: $C_N$ might itself be a useful public filter. Nor is it an upper bound for node gcds, edge-difference gcds, or normalization-defect **factor** exits. Those channels need separate laws. The containment also does not cover an alphabet chosen from the current sample, or an alphabet whose size grows so that the bound $Q$ is no longer polynomial. The precise containment is relative to the specified total vertex bound; it is not invariance of the certificate under a graph cover.
 
@@ -235,16 +247,20 @@ For the even-power map on units modulo distinct odd $pq$, let $\gamma\le1/2$ be 
 
 \[
 F_m=\mathbb E\,\gamma^{m-D_m}
- =K^{-m}\sum_{d=0}^{\min(m,K)}(K)_d\,{m\brace d}\,\gamma^{m-d}. \tag{7}
+ =K^{-m}\sum_{d=0}^{\min(m,K)}(K)_d\,{m\brace d}\,\gamma^{m-d}.
 \]
+
+Equation (7).
 
 Here \({m\brace d}\) is a Stirling number of the second kind. A direct recurrence, with out-of-range terms zero, is
 
 \[
 A_{0,0}=1,\qquad
 A_{m+1,d}=\frac{K-d+1}{K}A_{m,d-1}
-             +\frac{\gamma d}{K}A_{m,d},\qquad F_m=\sum_d A_{m,d}. \tag{8}
+             +\frac{\gamma d}{K}A_{m,d},\qquad F_m=\sum_d A_{m,d}.
 \]
+
+Equation (8).
 
 New images preserve the number of ratios; repeated images add one independent halving failure. This proves (8) without pretending the ratios are independent of the random number $D_m$.
 
@@ -252,16 +268,20 @@ Put $c_m=\Pr(D_m<m)=1-(K)_m/K^m$. Pointwise in $D_m$,
 
 \[
 (1-\gamma)c_m\le1-F_m\le c_m
- \le\min\!\left(1,\frac{m(m-1)}{2K}\right). \tag{9}
+ \le\min\!\left(1,\frac{m(m-1)}{2K}\right).
 \]
+
+Equation (9).
 
 The lower endpoint is the single-selected-collision method. At fixed $m$, all forest readouts improve its success probability by a factor at most $1/(1-\gamma)\le2$. A polynomial pool cannot have inverse-polynomial unit-channel success when $K$ is superpolynomial. For constant success, $m=\Omega(\sqrt K)$ is necessary in this fixed-homomorphism collision family. A public polynomial upper bound on $K$ remains sufficient.
 
 There is also an exact amplification inequality. Independent blocks satisfy $D_{s+t}\le D_s+D'_t$, hence
 
 \[
-F_{s+t}\le F_sF_t. \tag{10}
+F_{s+t}\le F_sF_t.
 \]
+
+Equation (10).
 
 A block of $O(\sqrt K)$ samples has failure at most $3/4$; partitioning a larger pool into such blocks bounds its failure by $\delta$ using $O(\sqrt K\log(1/\delta))$ samples for $0<\delta\le1/2$. The full forest can reuse anchors across those blocks, but this does not change polynomiality.
 
@@ -270,8 +290,10 @@ The [forest construction](image-collision-forest.md) also has a useful positive 
 \[
 \mathbb E[\text{ratio readouts}]
  =\mathbb E\frac{1-\gamma^{m-D_m}}{1-\gamma}
- =\frac{1-F_m}{1-\gamma}\le2. \tag{11}
+ =\frac{1-F_m}{1-\gamma}\le2.
 \]
+
+Equation (11).
 
 This controls the expected extra readout work, not the acquisition of all $m$ images or the worst-case $m-D_m$ readouts. It follows from joint conditional independence, not just equal marginal ratio laws.
 
@@ -293,7 +315,7 @@ Indeed the unrestricted ratio $xy^{-1}$ is uniform in the whole unit group, so t
 
 ## 6. A concrete compressed-subgroup branch
 
-The [graph-cover note](graph-covers.md) supplies a positive alternative to expanded scalar-edge graphs. Multiplication transport $x_i=u^i z$ closes at step $k$ exactly when $u^k=1$; the exponent has only $\operatorname{bitlength}k$ bits, even if the virtual cycle is exponentially long. Squaring transport instead gives the particular exponent $2^k-1$, whose binary expansion has $k$ bits. Compact index navigation and compact arithmetic transport are different properties, and either must be proved for the representation actually used.
+The [graph-cover note](graph-covers.md) supplies a positive alternative to expanded scalar-edge graphs. Multiplication transport $x_i=u^i z$ closes at step $k$ exactly when $u^k=1$; the exponent has only $\mathrm{bitlength}k$ bits, even if the virtual cycle is exponentially long. Squaring transport instead gives the particular exponent $2^k-1$, whose binary expansion has $k$ bits. Compact index navigation and compact arithmetic transport are different properties, and either must be proved for the representation actually used.
 
 A useful arithmetic interface is an explicit list of commuting units $g_1,\ldots,g_d$ and an integer $d\times e$ matrix $B$ of verified column relations
 \[
@@ -301,15 +323,17 @@ A useful arithmetic interface is an explicit list of commuting units $g_1,\ldots
 \]
 If the original source is $u=g_j$, an integer witness
 \[
-                         Bz=M e_j,\qquad M>0                 \tag{12}
+                         Bz=M e_j,\qquad M>0
 \]
+
+Equation (12).
 gives $u^M=1$. This is not cancellation of group powers. When $B$ is square with nonzero determinant, a signed adjugate column supplies $M=|\det B|$. Singular matrices can also satisfy (12); the unipotent transport $(x,u)\mapsto(xu,u)$ gives a column $k e_2$ and the relation $u^k=1$.
 
 The [checked monomial witness](../formalization/Wimmelbilder/MonomialCertificate.lean) verifies the column-combination implication. For explicit polynomial-size integer data, integer linear algebra also constructs a witness whenever $e_j$ lies in the rational column span. Choose independent columns and an invertible rank-sized row minor, solve by Cramer's rule, and clear its determinant. Entries bounded by $H$ give determinant at most $r!H^r$, so both the witness and exponent have polynomial bit length. Fraction-free elimination computes them without factoring $N$. Acquisition and verification of the column relations are additional work; a compact expression for a huge matrix does not by itself give these explicit bounds.
 
 Reidemeister–Schreier makes subgroup data computable. From a verified degree-$D$ coset action of a group on $m$ generators, it produces at most $Dm$ Schreier candidates and rewrites the supplied relators with cost depending on $D$ and their represented lengths. Shared transversal evaluation avoids repeatedly expanding every word. A free base group has free subgroup rank $1+D(m-1)$, so these abstract covers alone create no torsion relators. For inherited relators and an arithmetic representation restricted from the base group, abelianization gives $S B_H=B_0 C$; a subgroup witness consequently maps to a witness in the base relation lattice. Independently verified subgroup representations or additional modular closure relations are outside that restriction. Neither statement precludes a useful succinct implementation.
 
-There is an explicit compact family to which an arithmetic bridge could be attached. For $k\ge1$ and a binary matrix $A\in\operatorname{Mat}_k(\mathbb F_2)$,
+There is an explicit compact family to which an arithmetic bridge could be attached. For $k\ge1$ and a binary matrix $A\in\mathrm{Mat}_k(\mathbb F_2)$,
 \[
 H_A=\{(x,Ax):x\in\mathbb F_2^k\}\le\mathbb F_2^{2k}.
 \]
@@ -324,23 +348,27 @@ B_N=\{\text{upper-triangular matrices in }G_N\}.
 \]
 For a prime $\ell$, a nonzero first column has $\ell$ determinant-one completions, so $|SL_2(\mathbb F_\ell)|=\ell(\ell^2-1)$. Also $|B_\ell|=\ell(\ell-1)$. CRT therefore gives
 \[
-I_N=[G_N:B_N]=(p+1)(q+1)=N+p+q+1.               \tag{13}
+I_N=[G_N:B_N]=(p+1)(q+1)=N+p+q+1.
 \]
+
+Equation (13).
 An exact value of $I_N$ yields $S=p+q=I_N-N-1$ and then $p,q$ from the integer square root of $S^2-4N$, with polynomial bit work. Conversely the factors compute $I_N$. Equivalently $I_N=2N+2-\varphi(N)$ on this promise.
 
 There is now a constructive image distinction. A public search over $a+zc$, $z=0,1,2$, finds a unit pivot in the first column of any determinant-one matrix: at most one candidate is forbidden in each residue field. Row elimination and a four-unipotent diagonal identity express the matrix as seven elementary unipotents. Since $2$ is a unit, each such unipotent is a square. Thus
 \[
 G_N^2=G_N.
 \]
-Every inherited $H_A$ image under a surjection onto this $G_N$ is the full group. For $p,q\ge5$, commutators with $\operatorname{diag}(2,1/2)$ also prove perfectness. These statements concern inherited normal quotient kernels; they do not cover the nonnormal Borel stabilizer or representations of a selected subgroup that do not extend to the base.
+Every inherited $H_A$ image under a surjection onto this $G_N$ is the full group. For $p,q\ge5$, commutators with $\mathrm{diag}(2,1/2)$ also prove perfectness. These statements concern inherited normal quotient kernels; they do not cover the nonnormal Borel stabilizer or representations of a selected subgroup that do not extend to the base.
 
 A public exact uniform projective sampler is also available. Draw $(a,c)$ uniformly modulo $N$ and accept precisely primitive pairs, $\gcd(a,c,N)=1$. Acceptance is $(1-p^{-2})(1-q^{-2})$, a constant lower bound. Every projective point has the same $\varphi(N)$ primitive representatives, so accepted points are exactly uniform without knowing the factors. Bezout completion, followed by a uniform choice among the $N$ possible second columns, similarly samples $G_N$ exactly.
 
 For such a uniform projective point, the chart gcd has probabilities
 \[
 \Pr\bigl(\gcd(c,N)=1,p,q,N\bigr)
- =\frac{1}{I_N}(N,q,p,1).                       \tag{14}
+ =\frac{1}{I_N}(N,q,p,1).
 \]
+
+Equation (14).
 The proper-factor probability is $(p+q)/I_N$; on balanced inputs, the expected number of independent draws to any chart boundary is $\Theta(\sqrt N)$. This is a law of that specified sampler/readout, not a general lower bound. If initial nonprimitive proper gcds are retained and only the zero pair is redrawn, the entire two-stage factor probability is exactly $(p+q-2)/(N-1)$, the ordinary raw-scalar gcd rate.
 
 The [complete proofs](subgroup-image-critical-path.md) therefore supply compact action and exact uniform sampling, with their actual chart law. Exact coset counting remains a separate operation: full listing has numerical size about $N$. A proved polynomial-cost way of obtaining (13) from the compact representation would solve the promised problem. Neither uniform sampling nor the subgroup's compact description supplies that count. This is an explicit missing count theorem, not a consequence of computability, Reidemeister–Schreier, or subgroup-growth estimates; its equivalence to factoring must remain visible. The SL₂, projective and chart statements in this paragraph are ordinary proofs, separate from the checked abstract image-containment algebra.
@@ -362,14 +390,18 @@ For two independent draws from a fixed normalized joint local law $\pi_{xy}$, de
 \]
 where $\alpha,\beta$ are its marginals. The exact weighted identities give
 \[
-                          |A-B|\le s\le A+B.               \tag{15}
+                          |A-B|\le s\le A+B.
 \]
+
+Equation (15).
 Thus a proved inverse-polynomial gap between local marginal collision masses is a sufficient acquisition target. Coordinate independence within a source sample is not assumed; independence between the two fresh draws is needed for this probability interpretation.
 
 Coupling two unchanged uniform marginals cannot improve the pair rate. If they are uniform on sets of sizes $a,b$, then $Q\ge1/(ab)$, so
 \[
-                     s\le 1/a+1/b-2/(ab),                 \tag{16}
+                     s\le 1/a+1/b-2/(ab),
 \]
+
+Equation (16).
 with equality precisely for the independent uniform joint law. More generally, conditioning each draw on a fixed event of probability $\eta>0$, while keeping the same output map and pair readout, gives $s_{\rm accepted}\le s/\eta^2$. Inverse-polynomial rejection acceptance cannot by itself turn an exponentially small base pair rate into an inverse-polynomial one. Neither statement covers a changed output map, jointly selected pool, or a new adaptively correlated source. Retained raw factor exits are separate.
 
 The [quadratic-torus analysis](torus-local-concentration.md) gives an exact public test of these distinctions. Fix a unit discriminant $D$ of Jacobi symbol $-1$, and put
@@ -395,8 +427,10 @@ if either $h_\ell$ is odd, negative-character selection gives independent unifor
 \[
  \frac1{h_p}+\frac1{h_q}-\frac2{h_ph_q},
  \qquad
- \frac1{h_p}+\frac1{h_q}-\frac4{h_ph_q}.                    \tag{17}
+ \frac1{h_p}+\frac1{h_q}-\frac4{h_ph_q}.
 \]
+
+Equation (17).
 This selection either leaves the rate unchanged or reduces it.
 
 For the classical $E=N+1$ filter,
@@ -419,8 +453,10 @@ The implemented coefficient readout has a stronger exact event than tuple equali
 For independent local images, as at $E=N+1$, testing each coefficient gcd has exact success
 \[
  1-\sum_{t\in\{I,R,S,O\}}P_{h_p}(t)P_{h_q}(t)
-       \le\min(1,3/h_p+3/h_q).                            \tag{18}
+       \le\min(1,3/h_p+3/h_q).
 \]
+
+Equation (18).
 This includes the additional coordinate-factor exits and does not replace them by the weaker tuple event (17). Earlier raw discriminant/norm exits are not included in either formula. A union bound over an iid pool's pairs is valid without declaring the pair events independent.
 
 There is also a complete raw-protocol formula. With unit-proposal probability $U$, the norm-zero refinement makes raw factor mass $f=1-U-N^{-2}$. Write $u=U$ without character rejection and $u=U/2$ with it. Draw until factor or one source acceptance, repeat for a second source if necessary, and then use a conditional pair readout of success $c$. This stated restart protocol has
@@ -431,7 +467,7 @@ There is also a complete raw-protocol formula. With unit-proposal probability $U
 \]
 At $E=N+1$, an output-only readout has the same $c$ in both cases, but the character filter can increase the full raw factor probability by exposing more rejected draws; it also increases proposal work. The image-erasure theorem is not an equality of these complete raw protocols. These identities analyze the specified mathematical restart procedure and do not assert that an unbounded wrapper has been implemented.
 
-With $e=\operatorname{bitlength}E$, the source, power and pair readout take expected $O(e n^2+n^3)$ bit work under elementary arithmetic. Classical $p\pm1$ group structure and the existing [Cayley-feedback analysis](sprint-feedback.md) explain these filters; the new exact sampler/conditioning law is not a new general density theorem. Unknown residual-image sizes remain an arithmetic acquisition question. The source law can be used conditional on old history after fixing $D,E$ and taking fresh prescribed draws; conditioning on a subsequent successful readout requires a new argument.
+With $e=\mathrm{bitlength}E$, the source, power and pair readout take expected $O(e n^2+n^3)$ bit work under elementary arithmetic. Classical $p\pm1$ group structure and the existing [Cayley-feedback analysis](sprint-feedback.md) explain these filters; the new exact sampler/conditioning law is not a new general density theorem. Unknown residual-image sizes remain an arithmetic acquisition question. The source law can be used conditional on old history after fixing $D,E$ and taking fresh prescribed draws; conditioning on a subsequent successful readout requires a new argument.
 
 ## 7. Ranked next proof targets
 
@@ -635,7 +671,7 @@ The diagonal coefficient is odd. The possibly nonzero subsets satisfy
 $\sum_{j\in S}j<m$, a downward-closed family with at most $e^{2\sqrt m}$
 members. Recursive subset generation and the recurrence therefore acquire
 the whole table with polynomial work per member, or
-$\operatorname{poly}(n)e^{2\sqrt{n+1}}$ bit work. The stronger valuation
+$\mathrm{poly}(n)e^{2\sqrt{n+1}}$ bit work. The stronger valuation
 bound in the note can remove further entries. This is an actual public
 coefficient algorithm, not an assumed sparse coefficient oracle.
 
@@ -735,7 +771,7 @@ sound inference rule. For a current first-factor cover $A$ and a linear
 form $\ell$, close the two systems with $\ell(x)=0$ and $1$. Intersect
 each returned cover with its known half even if the call caps, then set
 \[
- A'=A\cap\operatorname{Aff}(B_0\cup B_1).
+ A'=A\cap\mathrm{Aff}(B_0\cup B_1).
 \]
 Every genuine solution remains covered. Retain the original quadratics
 and all global affine equations; only consequences valid across the case
@@ -745,7 +781,7 @@ new common affine equations even when both branches are nonempty.
 
 [AffineCaseSplit](../formalization/Wimmelbilder/AffineCaseSplit.lean)
 checks this covering argument, Boolean gating, and the exact identity
-$\operatorname{Aff}_{\mathbb F_2}\{p,q\}=\{p,q\}$ using arbitrary finite
+$\mathrm{Aff}_{\mathbb F_2}\{p,q\}=\{p,q\}$ using arbitrary finite
 affine combinations. Thus the exact first-factor affine hull would solve
 the two-point promise, but its public acquisition remains the problem.
 For fixed degree, polynomially many calls and hull operations have
@@ -1251,7 +1287,7 @@ The [window counter](carry-window-counter.md) now implements exact Boolean
 restriction, constant-predicate pruning and memoized counts of complete
 canonical residual conjunctions. A deterministic binary trie charges exact
 key storage and lookup. With $U$ distinct visited states, its cost is
-$\operatorname{poly}(n)(1+U)$, including index costs; a suitable expected
+$\mathrm{poly}(n)(1+U)$, including index costs; a suitable expected
 state bound for a public presentation/order would therefore suffice.
 The bounded grid has zero nonterminal cache hits. It demonstrates pruning,
 not shared evaluation of nonconstant suffixes, and remains separate from

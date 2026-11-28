@@ -24,8 +24,10 @@ x_i^2=x_{i+1}\quad(0\le i<k),\qquad x_k=x_0=u.
 Writing $x_i=u^{2^i}$ gives the exact closure condition
 
 \[
-                         u^{2^k-1}=1.                 \tag{1}
+                         u^{2^k-1}=1.
 \]
+
+Equation (1).
 
 Thus a cover can accept nonidentity roots that the base loop rejects. For
 example, modulo $91$, $9^2=81$ and $81^2=9$, so the two-cycle closes and
@@ -39,8 +41,10 @@ More generally, a constant-label cycle with $x_i^a=x_{i+1}^b$, $a>b\ge1$,
 gives
 
 \[
-                         u^{a^k-b^k}=1.                \tag{2}
+                         u^{a^k-b^k}=1.
 \]
+
+Equation (2).
 
 For $b=1$ the labels are constructed directly by repeated powering. For
 general $b$, (2) follows from supplied valid labels and edges; constructing
@@ -52,8 +56,10 @@ modulo distinct primes $pq$ is
 
 \[
  \frac{\gcd(2^k-1,p-1)}{p-1}
- \frac{\gcd(2^k-1,q-1)}{q-1}.                       \tag{3}
+ \frac{\gcd(2^k-1,q-1)}{q-1}.
 \]
+
+Equation (3).
 
 The cover identity supplies this arithmetic condition, not a general lower
 bound for its frequency.
@@ -64,8 +70,10 @@ If every possible lifted cycle has length $1\le k\le R$, the one public
 integer
 
 \[
- P_R(a,b)=\prod_{j=1}^{R}(a^j-b^j)                  \tag{4}
+ P_R(a,b)=\prod_{j=1}^{R}(a^j-b^j)
 \]
+
+Equation (4).
 
 annihilates every root accepted by one of these cycles. For $a\ge2$ it is
 positive and at most $a^{R^2}$, so it has $O(R^2\log a)$ bits and can be
@@ -92,7 +100,7 @@ that their base graph is the whole input.
 ## 3. Two succinct cycles have very different costs
 
 Suppose $k$ is given in binary, possibly with numerical value exponential
-in $n=\operatorname{bitlength}N$.
+in $n=\mathrm{bitlength}N$.
 
 For the squaring cycle, the written integer $2^k-1$ has exactly $k$ bits
 when $k\ge1$. Constructing this particular scalar certificate costs at
@@ -118,10 +126,12 @@ In contrast, multiplication transport has the explicit labels
 For a unit $z$, closure is exactly
 
 \[
-                         x_k=z\iff u^k=1.             \tag{5}
+                         x_k=z\iff u^k=1.
 \]
 
-The positive exponent $k$ has only $\operatorname{bitlength}k$ bits, and
+Equation (5).
+
+The positive exponent $k$ has only $\mathrm{bitlength}k$ bits, and
 binary modular powering verifies (5) in $O(n^2\log(k+1))$ schoolbook work.
 An exponentially large combinatorial cycle can therefore have a succinct,
 efficient scalar readout. This transport involves multiplication by the
@@ -138,16 +148,20 @@ explicit integer matrix $B\in\mathbb Z^{d\times e}$ whose columns satisfy
 
 \[
               \prod_{i=1}^{d}g_i^{B_{i\nu}}=1
-                    \qquad(1\le \nu\le e).             \tag{6}
+                    \qquad(1\le \nu\le e).
 \]
+
+Equation (6).
 
 Negative exponents use verified unit inverses. Suppose the original source
 is the listed generator $u=g_j$. A supplied vector $z\in\mathbb Z^e$ and
 positive integer $M$ with
 
 \[
-                              Bz=M e_j                \tag{7}
+                              Bz=M e_j
 \]
+
+Equation (7).
 
 give a positive scalar certificate $u^M=1$: raise column $\nu$'s relation to
 the power $z_\nu$, multiply, and collect each generator's exponent. This
@@ -156,13 +170,15 @@ an unrelated generator is not a relation for the fresh source.
 
 In the square case $e=d$, an immediately computable sufficient condition is
 $\det B\ne0$. Since
-$B\operatorname{adj}(B)=(\det B)I$, the appropriate signed column of the
+$B\mathrm{adj}(B)=(\det B)I$, the appropriate signed column of the
 adjugate gives (7) with $M=|\det B|$. Every generator is then annihilated.
 With $H=\max(1,\max_{ij}|B_{ij}|)$,
 
 \[
-                       |\det B|\le d!H^d,            \tag{8}
+                       |\det B|\le d!H^d,
 \]
+
+Equation (8).
 
 so the certificate has $O(d\log(d+1)+d\log(H+1))$ bits. Fraction-free
 integer elimination computes the determinant in polynomial bit work; the
@@ -192,8 +208,10 @@ transport on $(x,u)$ send $(x,u)$ to $(xu,u)$. Its column exponent matrix is
 
 \[
  A=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad
- A^k-I=\begin{pmatrix}0&0\\k&0\end{pmatrix}.        \tag{9}
+ A^k-I=\begin{pmatrix}0&0\\k&0\end{pmatrix}.
 \]
+
+Equation (9).
 
 This singular matrix nevertheless has its first column equal to $k e_2$.
 The closure relation for that column is exactly $u^k=1$, recovering (5)
@@ -218,8 +236,10 @@ $\overline{ta}$ denote the chosen representative of $Hta$. The Schreier
 generators are
 
 \[
-                    s_{t,a}=ta\,\overline{ta}^{-1}\in H.        \tag{10}
+                    s_{t,a}=ta\,\overline{ta}^{-1}\in H.
 \]
+
+Equation (10).
 
 Rewriting the conjugates $t r t^{-1}$ of the base relators gives a
 presentation of $H$. There are at most $Dm$ candidate generators. A
@@ -244,8 +264,10 @@ images of the base generators satisfying every base relator, compute the
 transversal images along their shared tree. Then
 
 \[
- \psi(s_{t,a})=\psi(t)\psi(a)\psi(\overline{ta})^{-1}            \tag{11}
+ \psi(s_{t,a})=\psi(t)\psi(a)\psi(\overline{ta})^{-1}
 \]
+
+Equation (11).
 
 uses $O(Dm)$ group operations with cached inverses. There is no need to
 expand and evaluate every transversal word separately. Abelianizing the
@@ -276,8 +298,10 @@ sums of the Schreier words (10), and let $B_H$ be the matrix of rewritten
 relator exponent sums. Free-word rewriting followed by abelianization gives
 
 \[
-                              S B_H=B_0 C,                       \tag{12}
+                              S B_H=B_0 C,
 \]
+
+Equation (12).
 
 where $C$ records which base relator was conjugated. Conjugation contributes
 zero net exponent, so in the initial RS presentation each column of $C$
@@ -285,8 +309,10 @@ just selects that relator. Consequently a subgroup certificate
 $B_H z=Mw$ gives
 
 \[
-                         B_0(Cz)=M(Sw).                         \tag{13}
+                         B_0(Cz)=M(Sw).
 \]
+
+Equation (13).
 
 If the source is already linked to the base word with exponent vector
 $Sw$, its annihilation is therefore also a consequence of the base
@@ -320,8 +346,10 @@ $G=\mathbb F_2^k\oplus\mathbb F_2^k$. For each binary $k\times k$ matrix
 $A$, define
 
 \[
-                      H_A=\{(x,Ax):x\in\mathbb F_2^k\}.         \tag{14}
+                      H_A=\{(x,Ax):x\in\mathbb F_2^k\}.
 \]
+
+Equation (14).
 
 The first-coordinate projection identifies $H_A$ with $\mathbb F_2^k$,
 so it is a subgroup of dimension $k$ and index $2^k$. Two such graphs are
@@ -332,8 +360,10 @@ each sampled uniformly by $k^2$ independent fair bits.
 The quotient is explicitly represented by the syndrome
 
 \[
-                 s_A(x,y)=y-Ax\in\mathbb F_2^k.                  \tag{15}
+                 s_A(x,y)=y-Ax\in\mathbb F_2^k.
 \]
+
+Equation (15).
 
 It is surjective with kernel $H_A$. Membership, coset equality and addition
 to a represented coset take $O(k^2)$ bit work; coset translation by $(x,y)$

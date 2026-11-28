@@ -35,8 +35,10 @@ factor using at most
 \[
  Q_N=\lfloor\log_2(\lfloor\sqrt N\rfloor+1)\rfloor+1
        \le\lfloor n/2\rfloor+1
-                                                        \tag{1}
+
 \]
+
+Equation (1).
 oracle queries, with polynomial additional bit work. No interval
 predicate or comparison circuit is added to the oracle's input.
 
@@ -56,8 +58,10 @@ Expand \(L=2^{k_1}+\cdots+2^{k_t}\), with
 Let \(a_j=\sum_{i<j}2^{k_i}\). Each interval
 
 \[
-                B_j=[a_j,a_j+2^{k_j})                 \tag{2}
+                B_j=[a_j,a_j+2^{k_j})
 \]
+
+Equation (2).
 is aligned to a multiple of its length. It is therefore exactly one
 padded \(n\)-bit prefix block, of prefix length \(n-k_j\). The blocks
 are disjoint and cover \([0,L)\). Each contains zero or one eligible
@@ -96,8 +100,10 @@ parity. The earlier modulo-four nonempty-prefix descent remains valid.
 If a parity query costs at most \(T(n)\), the reduction costs
 
 \[
-                       Q_N T(n)+\operatorname{poly}(n). \tag{3}
+                       Q_N\cdot T(n)+\mathrm{poly}(n).
 \]
+
+Equation (3).
 The same expectation bound holds for an always-correct randomized
 evaluator whose conditional mean query cost is uniformly at most \(T(n)\)
 on every reached query. If correctness is only probabilistic, it needs
@@ -128,8 +134,10 @@ Then the exact identity is
  D=\sum_{y=L}^{U-1}
        \left(\left\lfloor\frac{ay-A}{N}\right\rfloor
              -\left\lfloor\frac{ay-B}{N}\right\rfloor\right).
-                                                        \tag{4}
+
 \]
+
+Equation (4).
 Indeed, write \(ay=tN+r\), \(0\le r<N\). The two quotients are
 
 \[

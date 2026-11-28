@@ -25,28 +25,36 @@ for the degree-at-most-\(d\) submodule. Squarefree monomials give a free
 basis, so coefficient reduction induces a surjection
 \[
  \pi:F_d^A\longrightarrow F_d^{\mathbb F_2},
-                  \qquad\ker\pi=2F_d^A.                          \tag{1}
+                  \qquad\ker\pi=2F_d^A.
 \]
+
+Equation (1).
 For \(R\subseteq F_2^A\), put \(\overline R=\pi(R)\).
 Module flatness means surjectivity of the natural affine quotient map,
 equivalently
 \[
-                         F_2^A=R+F_1^A.                          \tag{2}
+                         F_2^A=R+F_1^A.
 \]
+
+Equation (2).
 There is no field-dimension interpretation implicit in (2).
 
 Reducing (2) gives field flatness
 \[
                F_2^{\mathbb F_2}=\overline R+F_1^{\mathbb F_2}.
-                                                                    \tag{3}
+
 \]
+
+Equation (3).
 Conversely, (3) and (1) give \(F_2^A=R+F_1^A+2F_2^A\). For the
 module \(M=F_2^A/(R+F_1^A)\), this says \(M=2M\). Repeating it
 \(e\) times yields \(M=2^eM=0\), proving (2). Thus
 \[
                  \boxed{\text{module flatness}\iff
-                         \text{reduced field flatness}.}          \tag{4}
+                         \text{reduced field flatness}.}
 \]
+
+Equation (4).
 No freeness of \(M\), quotient section over \(A\), or assumption that
 all pivots are units is needed for this implication.
 The checked theorem `nilpotent_surjective_smul_eq_zero` proves the
@@ -105,14 +113,18 @@ retained rows and coordinate multiples. Reducing that representation
 preserves multiplication and sums, and a quadratic row remains quadratic.
 Therefore
 \[
-                        \pi(L_A(R))\subseteq L_2(\pi R).           \tag{5}
+                        \pi(L_A(R))\subseteq L_2(\pi R).
 \]
+
+Equation (5).
 Equality is not asserted: reduction need not commute with intersection.
 By induction, monotonicity and the field least-fixed-point property,
 \[
-             \pi\bigl(\operatorname{sat}_{L_A}(R_0)\bigr)
-                   \subseteq \operatorname{sat}_{L_2}(\pi R_0).   \tag{6}
+             \pi\bigl(\mathrm{sat}_{L_A}(R_0)\bigr)
+                   \subseteq \mathrm{sat}_{L_2}(\pi R_0).
 \]
+
+Equation (6).
 This also covers sound partial applications of the stated linear module
 rule. It does not cover division of a row by a nonunit, precision changes,
 or domain/range deductions; those are additional inference operations.
@@ -126,8 +138,10 @@ For the [actual compact compiler](carry-column-system.md), let
 \[
  S_k+c_k=N_k+2c_{k+1},\quad
  S_k=\sum_{i+j=k}x_i y_j,\quad
- c_k=\sum_{t=0}^{b-1}2^t z_{k,t},\quad c_0=c_L=0.                  \tag{7}
+ c_k=\sum_{t=0}^{b-1}2^t z_{k,t},\quad c_0=c_L=0.
 \]
+
+Equation (7).
 The operand leading and low bits are pinned to one, and \(N\) is odd.
 Take **any** operand pair satisfying those four pins, without assuming
 its integer product equals \(N\). It extends to a solution of all
@@ -148,8 +162,10 @@ This verifies the complete reduced system, not a truncated prefix.
 Consequently its first-factor projection is the whole pinned cube
 \[
  C=\{x\in\mathbb F_2^\alpha:x_0=x_{\alpha-1}=1\},
-                  \qquad r=\alpha-2.                             \tag{8}
+                  \qquad r=\alpha-2.
 \]
+
+Equation (8).
 By (6), every reduced consequence of plain module saturation still
 vanishes on all these extended assignments.
 
@@ -171,8 +187,10 @@ by their affine equations and their coordinate multiples. Because
 exactly the pin space,
 \[
  \dim(F_2/\overline B_A)
-       -\dim(F_1/(\overline B_A\cap F_1))\ \ge\ \binom r2.         \tag{9}
+       -\dim(F_1/(\overline B_A\cap F_1))\ \ge\ \binom r2.
 \]
+
+Equation (9).
 At the module least fixed point, every quadratic multiple of each pin is
 retained. Their boundary images fill that kernel, so equality holds in
 (9). Equality also holds at any earlier stage where those pin multiples

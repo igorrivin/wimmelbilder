@@ -29,14 +29,18 @@ vanish at every genuine assignment of the original system.
 
 For an affine selector \(\ell\), define the full common row space
 \[
- Q_\ell(R)=(R+\ell F_1)\cap(R+(\ell+1)F_1).                 \tag{1}
+ Q_\ell(R)=(R+\ell F_1)\cap(R+(\ell+1)F_1).
 \]
+
+Equation (1).
 The previous affine-only output is \(Q_\ell(R)\cap F_1\).
 If \(q=r_0+\ell h_0=r_1+(\ell+1)h_1\), then
 \[
  q=(1+\ell)r_0+\ell r_1
-   =r_0+\ell(r_0+r_1).                                    \tag{2}
+   =r_0+\ell(r_0+r_1).
 \]
+
+Equation (2).
 This uses \(\ell^2=\ell\) in the Boolean algebra. At a genuine assignment,
 \(r_0=r_1=0\), so the common row is sound. The evaluated identity is
 checked by `common_case_row_selector` and `common_case_row_lift`; the
@@ -44,14 +48,18 @@ polynomial degree accounting is an ordinary argument.
 
 Define the larger operator
 \[
- \boxed{\quad L(R)=\left(R+\sum_{i=1}^V x_iR\right)\cap F_2.\quad} \tag{3}
+ \boxed{\quad L(R)=\left(R+\sum_{i=1}^V x_iR\right)\cap F_2.\quad}
 \]
+
+Equation (3).
 Every generating row in the parentheses still vanishes at every genuine
 assignment, and has degree at most three. Equation (2), with
 \(\ell=c+\sum_i a_ix_i\), proves
 \[
-       Q_\ell(R)\subseteq L(R)\qquad\text{for every affine }\ell. \tag{4}
+       Q_\ell(R)\subseteq L(R)\qquad\text{for every affine }\ell.
 \]
+
+Equation (4).
 Thus computing (3) is a polynomial-size implicit pool containing the
 quadratic case consequences of all affine directions, including those
 outside the sparse catalogue. No equality with the span of all the
@@ -68,8 +76,10 @@ obtained by simply deleting cubic coefficients from the input rows.
 For original generators \(G\subseteq F_2\), if initially \(R=M_2(G)\)
 under the inherited multiplier convention, then
 \[
- R+\sum_i x_iR=M_3(G),\qquad L(R)=M_3(G)\cap F_2.           \tag{5}
+ R+\sum_i x_iR=M_3(G),\qquad L(R)=M_3(G)\cap F_2.
 \]
+
+Equation (5).
 Every allowed degree-three multiplier is either already allowed at degree
 two or is one variable times such a multiplier; the reverse containment
 is immediate. This first-pass equality assumes the full \(M_2(G)\)
@@ -92,8 +102,10 @@ Nevertheless the quadratic
 \]
 has the two inherited degree-two representations
 \[
- q_x=g+x(y+z)=(x+1)z.                                     \tag{6}
+ q_x=g+x(y+z)=(x+1)z.
 \]
+
+Equation (6).
 It belongs to \(Q_x(\langle g\rangle)\), is sound, and is not a constant
 linear combination of \(g\). Symmetrically \(q_y=z+yz\) is new. Also
 \(q_x=(1+x)g\), illustrating the degree-three certificate whose Boolean
@@ -105,8 +117,10 @@ and the exact local quadratic-completion identity. In fact every
 multilinear quadratic that vanishes on the AND truth table is a combination
 of
 \[
-                        xy+z,\quad xz+z,\quad yz+z.        \tag{7}
+                        xy+z,\quad xz+z,\quad yz+z.
 \]
+
+Equation (7).
 These are output-implies-input relations. The example establishes a strict
 space gain, not that this one gate needs a complicated solver.
 
@@ -128,8 +142,10 @@ Every strict change increases row rank in the fixed \(C_2\)-dimensional
 space. Starting at rank \(d_0\), there are at most
 \[
                  C_2-d_0\text{ strict changes},
- \qquad C_2-d_0+1\text{ calls including the stopping test}. \tag{8}
+ \qquad C_2-d_0+1\text{ calls including the stopping test}.
 \]
+
+Equation (8).
 The elementary rank-sequence implication in (8) is checked as
 `strict_rank_pass_bound`, assuming strict growth and the ambient rank cap.
 It does not formalize the matrix operator.
@@ -149,8 +165,10 @@ ordering columns is additional polynomial-size work. For a conservative
 bound, multiply by \(O(\log(C_3+1))\) for index manipulations. Combining
 with (8) gives
 \[
- O((V+1)C_2^2C_3^2\log(C_3+1))=\widetilde O(V^{11})         \tag{9}
+ O((V+1)C_2^2C_3^2\log(C_3+1))=\widetilde O(V^{11})
 \]
+
+Equation (9).
 bit work on a fixed chart. A streamed echelon basis uses
 \(O(C_3^2)\) row bits, plus the retained \(O(C_2^2)\) quadratic space,
 monomial indices and optional certificate/trace storage. These deliberately
