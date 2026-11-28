@@ -1,0 +1,188 @@
+{
+  "access_order": "increasing_scale",
+  "caps": {
+    "max_anchor_events": 16384,
+    "max_bit_work": 10000000000000,
+    "max_candidates": 32768,
+    "max_input_bits": 16384,
+    "max_input_intervals": 4096,
+    "max_output_leaves": 32768,
+    "max_payload_bits": 268435456,
+    "max_terms": 16384,
+    "max_word_bits": 8192
+  },
+  "checker": {
+    "max_archive_raw_bytes": 256000000,
+    "max_summary_bytes": 128000000
+  },
+  "large": {
+    "floor_bit_work_cap": 10000000000000000,
+    "literal_domain_enumeration": false,
+    "recipes": [
+      "three_odd",
+      "three_even_half",
+      "negative_three_odd",
+      "half_stabilizer",
+      "full",
+      "empty",
+      "complement_negative",
+      "complement_sign_stabilizer",
+      "unequal",
+      "touching_full"
+    ],
+    "word_bits": [
+      2048,
+      4096
+    ]
+  },
+  "policy": "Run each declared case once. Preserve partial outcomes on any failure; no retry. Unexpected regular resource exits are failed controls, not zero answers. Small masks use literal maps; large proper candidates use independently metered floor sums. This is alignment acquisition, not a factor or inverse-rectangle evaluation.",
+  "retries": 0,
+  "schema": "boundary-collision-alignment-declaration-v1",
+  "small": {
+    "access_cap_controls": [
+      [
+        "max_bit_work",
+        0
+      ],
+      [
+        "max_bit_work",
+        100
+      ],
+      [
+        "max_payload_bits",
+        0
+      ],
+      [
+        "max_output_leaves",
+        0
+      ]
+    ],
+    "all_unit_scales": true,
+    "cap_controls": [
+      [
+        "max_word_bits",
+        0
+      ],
+      [
+        "max_word_bits",
+        1
+      ],
+      [
+        "max_input_bits",
+        0
+      ],
+      [
+        "max_input_bits",
+        1
+      ],
+      [
+        "max_input_intervals",
+        0
+      ],
+      [
+        "max_input_intervals",
+        1
+      ],
+      [
+        "max_terms",
+        0
+      ],
+      [
+        "max_terms",
+        1
+      ],
+      [
+        "max_terms",
+        4
+      ],
+      [
+        "max_anchor_events",
+        0
+      ],
+      [
+        "max_anchor_events",
+        1
+      ],
+      [
+        "max_candidates",
+        0
+      ],
+      [
+        "max_candidates",
+        1
+      ],
+      [
+        "max_candidates",
+        4
+      ],
+      [
+        "max_output_leaves",
+        0
+      ],
+      [
+        "max_output_leaves",
+        1
+      ],
+      [
+        "max_payload_bits",
+        0
+      ],
+      [
+        "max_payload_bits",
+        4096
+      ],
+      [
+        "max_payload_bits",
+        16384
+      ],
+      [
+        "max_bit_work",
+        0
+      ],
+      [
+        "max_bit_work",
+        1000
+      ],
+      [
+        "max_bit_work",
+        10000
+      ],
+      [
+        "max_bit_work",
+        100000
+      ]
+    ],
+    "exhaustive_parameter_domains": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "malformed_access_controls": [
+      "negative_depth",
+      "huge_depth",
+      "unsorted_singletons",
+      "duplicate_singletons"
+    ],
+    "max_random_bits": 8,
+    "random_cases": 128,
+    "random_seed": 20261129
+  },
+  "sources": {
+    "code/boundary_collision_alignment.py": {
+      "bytes": 17993,
+      "path": "code/boundary_collision_alignment.py",
+      "sha256": "04c643141f16b31ac8bc7aa8143d19f802b5961e39238c796dac3b857417039f"
+    },
+    "code/carry_interval_counts.py": {
+      "bytes": 9280,
+      "path": "code/carry_interval_counts.py",
+      "sha256": "99b0806afe44835ec6273ffe3b2d1419105adebdd1b84f62a43840e940238835"
+    },
+    "code/check_boundary_collision_alignment.py": {
+      "bytes": 21808,
+      "path": "code/check_boundary_collision_alignment.py",
+      "sha256": "452dc65de2f672d659824a29cfe40a7d8a0a5405010009e9c874a500c5af325b"
+    }
+  }
+}

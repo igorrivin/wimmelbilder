@@ -599,7 +599,15 @@ bounded by the sum of the supplied bounds. Modular slope arithmetic,
 canonical boundaries and algorithm costs remain ordinary proofs.
 Its target and registered umbrella passed with standard axioms only.
 
-The library now has 120 theorem-bearing modules
+[ReflectedSpanBound](Wimmelbilder/ReflectedSpanBound.lean) checks the
+reflected product-span width identity. Supplied exclusion-width bounds
+and even axis diameters force a singleton axis and at most two consecutive
+odd points on the other. The implication from modular exclusion to those
+width bounds, the lower complementary-arc proof and the complete sparse
+negation readout remain ordinary proofs. Its target and registered
+umbrella passed with standard axioms only.
+
+The library now has 121 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

@@ -1051,3 +1051,27 @@ The large command requires the matching small result and bound prior
 archives. It does not regenerate those inputs. Preserve the committed
 results; a changed implementation requires a new declaration and output
 paths.
+
+The [boundary-anchor alignment algorithm](boundary_collision_alignment.py)
+acquires every scale carrying one interval union of odd residues to
+another. Canonical signed boundaries produce a linear-size candidate
+pool, and exact integer cancellation verifies it. Completed results
+support numerical rank/unrank; empty/full masks keep the all-unit pool
+compact.
+
+The [independent controls](check_boundary_collision_alignment.py) use
+literal small maps, generic congruence replay and independently metered
+affine floor sums at large word widths. The
+[recorded outcomes](../notes/boundary-collision-alignment-controls.md)
+include all resource controls and distinguish alignment from factor
+readout. In a disposable checkout with this stage's generated
+destinations absent:
+
+    python3 code/check_boundary_collision_alignment.py declare
+    python3 code/check_boundary_collision_alignment.py small --execute
+    python3 code/check_boundary_collision_alignment.py large --execute
+
+The declaration binds the producer, checker and independent interval
+counter before either numerical phase. The large phase requires the
+matching successful small record. Preserve the committed declaration
+and outcomes when developing a changed algorithm.

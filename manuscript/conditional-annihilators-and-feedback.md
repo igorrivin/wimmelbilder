@@ -6977,3 +6977,108 @@ the needed factor-prefix decomposition and complete readout with a
 polynomial first moment of the charged visited representation size,
 or prove a suitable conditional progress law. Rare large intermediate
 profiles are compatible with this target.
+
+## 111. Sparse elimination of the negation extension
+
+The dense span test of Section 107 can be replaced by an exact sparse
+parameterization of that same augmented menu. The issue is whether
+reflection's forced phases can constrain lower parameters. In this
+interval geometry, the apparent extra lower equations are already
+consequences of the completed lower negation menu.
+
+Let $A,B$ have odd extrema $a_0,a_1,b_0,b_1$ in the lower half
+of $M=2H$. Their product-span widths and those of their reflection are
+$$
+ W=a_1b_1-a_0b_0,\qquad
+ W'=(H-a_0)(H-b_0)-(H-a_1)(H-b_1).
+$$
+Writing $\Delta_A=a_1-a_0$ and $\Delta_B=b_1-b_0$ gives
+$$
+                         W+W'=H(\Delta_A+\Delta_B).
+$$
+A span with odd endpoints and width at least $2H-2$ contains every
+odd residue modulo $2H$. If each reflected rectangle excludes some
+phase, then $W,W'\le2H-4$, and hence
+$H(\Delta_A+\Delta_B)\le4H-8<4H$.
+The diameters are nonnegative and even, so
+$\Delta_A+\Delta_B\le2$. Thus one axis is a singleton and the
+other has at most two consecutive odd points.
+
+The width identity and the small-rectangle conclusion from the supplied
+width bounds and even diameters are Lean-checked in ReflectedSpanBound.
+The modular exclusion premise and the following full-menu argument are
+ordinary proofs.
+
+Suppose now that opposite phases are excluded in the reflected pair.
+When both axes are singletons, their products agree modulo $2H$,
+so the two exclusions imply the lower singleton product is excluded
+modulo $H$. Otherwise, after transposition, write
+$A=\{a\}$ and $B=\{b,b+2\}$.
+The reflected span has the same endpoint residues as $[ab,a(b+2)]$
+in reverse order. Each endpoint lies in both top spans. The opposite
+exclusions therefore imply
+$$
+                    ab,\ a(b+2)\not\equiv N\pmod H.
+$$
+If the lower grid splits the two-point axis, both resulting singleton
+entries are directly product-zero. If it remains a cell, move both
+axes to lower-half representatives modulo $H=2Q$, transporting the
+target phase. The representative spans have lengths $2a_*$ and
+$2(Q-a_*)$ and the same endpoints in reverse order. They are
+complementary cyclic arcs. The transported target is not an endpoint,
+so one span excludes it; lower negation then forces the other entry
+to zero as well. At modulus four the two-point mask splits at the
+required half-turn cut; modulus two is direct. Thus the forced
+equation $L_P=0$ already belongs to the lower augmented menu.
+
+Root-fixed pairs also impose no new lower constraint. If
+$B=H-A$, the two prescribed root parities sum to the roots of
+$a^2=-N\bmod H$ in the projected $A$. For any lower union
+$U=\bigsqcup_i C_i$, simultaneous negation and transposition give
+$$
+                    K_H(N;C_i,-C_j)=K_H(N;C_j,-C_i).
+$$
+Off-diagonal entries cancel in the sum over $i,j$; the diagonals
+are the supplied negative-mask root parities. Hence the lower menu
+already proves the root identity for the whole refined union $U$.
+This verifies the full lower compatibility of the top constants.
+
+Reflection has at most one individually fixed interval cell.
+Consequently a distinct unordered pair is self-reflected exactly
+when $B=H-A$, where roots determine it. For each remaining
+two-member reflection orbit, combine the product-zero flags from
+both members. If neither phase is excluded, introduce one fresh
+independent bit $z$ and set both phase-zero values to $z$, both
+phase-one values to $z+L_P$. If one phase is excluded, it is zero
+and the other equals $L_P$. If both phases are excluded, all four
+values are zero; the preceding argument proves $L_P=0$ below.
+
+Together with the existing diagonal roots and symmetry reconstruction,
+these rules extend every lower formal solution. Rows and columns still
+follow from the lower rows because each target orbit contributes
+$a_P+b_P=L_P$. Conversely, every solution determines its fresh
+bits at the unexcluded two-member reflection orbits. This is a
+bijective parameterization of the entire augmented equation menu,
+with independent fresh bits across widths.
+
+To compile an output, first sum its coefficients over the two
+reflected pairs, obtaining $\alpha,\beta$. The unchanged local
+rewrite
+$$
+                    \alpha a+\beta b
+                        =(\alpha+\beta)z+\beta L_P
+$$
+then sends one rectangular update to the finer lower grid.
+Forced cases use their corresponding zero or root values.
+Thus the $O(G+J)$ update count and $O(G)$ cell visits of
+Section 105 remain valid. Two root towers, for $N$ and $-N$,
+provide all constants, giving the same conservative bit bound
+$$
+ \widetilde O\bigl((G+J+1)(m+q+1)^2+m^4\bigr)
+$$
+plus input reading. A local transcript retains the at-most-two-cell
+exceptional zero argument and the refined-union root cancellation;
+it need not expand a dense dual vector over the original equations.
+An output is determined exactly when its remaining fresh coefficients
+vanish. This is sparse completeness for the stated enlarged menu;
+arbitrary additional scale relations require their own analysis.

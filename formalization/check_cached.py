@@ -131,6 +131,7 @@ MODULES = (
     'OddMaskAlignment',
     'IntegerMixedDifference',
     'NegativeCollisionCover',
+    'ReflectedSpanBound',
 )
 
 

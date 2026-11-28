@@ -182,13 +182,16 @@ independently assembled full matrices and retain every large resource
 exit. Acquisition success and complete factor-prefix readout remain
 separate outcomes.
 
-The [negation extension](negation-orbit-extension.md) now has an ordinary
-complete span-test construction and a strict gain at every width:
-reflected-root equations determine a baseline-free quarter-mask bit.
-New equations must retain lower-width feedback. Projecting them through
-the baseline parameterization and performing binary elimination gives
-polynomial acquisition in the supplied grid size. A sparse implementation
-and its effect on the remaining factor-prefix expressions are next.
+The [negation extension](negation-orbit-extension.md) gives a strict gain
+at every width: reflected-root equations determine a baseline-free
+quarter-mask bit. Its [new sparse classification](negation-orbit-sparse-readout.md)
+now replaces dense elimination. Opposite reflected exclusions force
+very small rectangles; the apparent lower feedback is already implied
+by the completed lower negation menu. Root compatibility holds for
+refined unions. Each unexcluded two-member reflection orbit contributes
+one independent bit, preserving the baseline $O(G+J)$ update count.
+The next implementation checkpoint is this stronger sparse compiler,
+followed by a fixed comparison on the retained factor-prefix expressions.
 
 **Exact scale acquisition has advanced beyond sampling.**
 For [arbitrary interval unions](boundary-collision-alignment.md), sparse
@@ -199,8 +202,11 @@ must collide with a negative term, whose slope is two or odd.
 Checking their exact integer cancellations acquires the whole matching
 set in quadratic bit work in the interval count and word width.
 This covers even-cardinality masks and an empty matching set.
-The next bounded checkpoint is an implementation with independent small
-exhaustive checks and fixed large-width controls.
+The implementation checkpoint is complete: independent exhaustive small
+checks and the fixed large-width controls pass. The
+[controls note](boundary-collision-alignment-controls.md) records the
+declaration, all outcomes and costs. These controls exercise alignment
+acquisition, whose inputs contain no unknown factors.
 
 The following structural checkpoint is a decomposition/progress theorem:
 do the reached prefix expressions admit enough such aligned pieces while

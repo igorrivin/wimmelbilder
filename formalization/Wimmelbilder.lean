@@ -118,3 +118,4 @@ import Wimmelbilder.NegationOrbitKernel
 import Wimmelbilder.OddMaskAlignment
 import Wimmelbilder.IntegerMixedDifference
 import Wimmelbilder.NegativeCollisionCover
+import Wimmelbilder.ReflectedSpanBound
