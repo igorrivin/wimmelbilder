@@ -1334,6 +1334,12 @@ preserves those original safe query labels while refining their full-cell
 coordinates at additional public endpoints. It also accepts an explicitly
 conditional dyadic source class, giving constant initial geometry at large
 input widths. Its [source contract](../notes/auxiliary-prefix-alignment-readout-plan.md)
-and geometry/algebra have passed source review. The independent 30-small,
-six-wide protocol is being completed; no numerical execution of this new
-interface is claimed at this checkpoint.
+and geometry/algebra have passed source review. All 30 prescribed small
+controls passed: eleven complete readouts, one false-class contradiction,
+eight invalid inputs, two constructor rejections and eight retained resource
+exits. The prescribed singleton refinements improve the point baseline on
+N=143; none of the eleven complete cases gains a local relation from alignment
+beyond that baseline. The six genuine-width class calls are still running.
+The [controls record](../notes/auxiliary-prefix-alignment-controls.md) retains
+the completed small-stage artifacts, hashes and closing costs; it makes no
+terminal wide-phase claim.

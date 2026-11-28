@@ -1,0 +1,120 @@
+{
+  "schema": "auxiliary-prefix-cli-closing-v1",
+  "scope": "Literal CLI closing records for the completed preparation, declaration and small phases; the separately running large phase is not included.",
+  "records": {
+    "prepare": {
+      "binding": {
+        "path": "code/results/auxiliary-prefix-alignment-preparation.json",
+        "bytes": 3147,
+        "sha256": "fd3fd7f1e3451e37495c2bed7b855d81bc2b107cad55eeeacdb2e24bda874000"
+      },
+      "closing_packaging": {
+        "json_objects": 16930,
+        "bit_work": 4448285152,
+        "measured_bytes": 199685,
+        "emission_attempt_bytes": 199649,
+        "emitted_bytes": 199649,
+        "compression_input_bytes": 196502,
+        "hash_bytes": 520763
+      },
+      "metadata_audit": {
+        "reference_storage": 3137,
+        "operations": 227875,
+        "bit_work": 677395159,
+        "live_bits": 235127680,
+        "peak_bits": 235127680,
+        "shard_preflight_nodes": 12695,
+        "shard_integer_width": 7181,
+        "shard_dictionary_keys": 6,
+        "shard_child_paths": 5,
+        "shard_slice_setup": 3119,
+        "metadata_record_bytes": 196400,
+        "metadata_integer_conversion": 5331,
+        "metadata_float_conversion": 1
+      }
+    },
+    "declare": {
+      "binding": {
+        "path": "code/results/auxiliary-prefix-alignment-declaration.json",
+        "bytes": 162927,
+        "sha256": "f84fe78a81f6663d9fb932308d3f8d5fd63908a2f68a98c11b02aa7cc15ef3e1"
+      },
+      "closing_packaging": {
+        "recipe_reserved_bits": 64000000,
+        "recipe_acquisition_bit_work": 1000000000000,
+        "bit_work": 1147230015232,
+        "hash_bytes": 1246142,
+        "json_objects": 6584,
+        "measured_bytes": 325852,
+        "emission_attempt_bytes": 162927,
+        "emitted_bytes": 162927
+      },
+      "loading_work": {
+        "reference_storage": 4,
+        "operations": 735674,
+        "bit_work": 7481772800,
+        "live_bits": 50207296,
+        "peak_bits": 50207296,
+        "input_bytes": 556026,
+        "input_integer_conversion": 15463,
+        "metadata_record_bytes": 162927,
+        "metadata_integer_conversion": 1254
+      }
+    },
+    "small": {
+      "binding": {
+        "path": "code/results/auxiliary-prefix-alignment-small.json",
+        "bytes": 57563,
+        "sha256": "446afedfd9f3e7e433fcf5db39a025d9b770b9774cd934168e3860c3dedb5f13"
+      },
+      "closing_metadata_packaging": {
+        "recipe_reserved_bits": 64000000,
+        "recipe_acquisition_bit_work": 1000000000000,
+        "bit_work": 1000338918560,
+        "hash_bytes": 1568744,
+        "json_objects": 35921,
+        "measured_bytes": 339477,
+        "emission_attempt_bytes": 339485,
+        "emitted_bytes": 339485
+      },
+      "closing_case_packaging": {
+        "json_objects": 5752316,
+        "bit_work": 19509065600,
+        "measured_bytes": 43740040,
+        "emission_attempt_bytes": 21887225,
+        "emitted_bytes": 21887225,
+        "compression_input_bytes": 21887225,
+        "hash_bytes": 1236729
+      },
+      "closing_loading": {
+        "reference_storage": 3,
+        "operations": 732487,
+        "bit_work": 7480247488,
+        "live_bits": 48957312,
+        "peak_bits": 48957312,
+        "input_bytes": 715806,
+        "input_integer_conversion": 16678
+      },
+      "closing_policy": {
+        "reference_storage": 1,
+        "operations": 31,
+        "bit_work": 95457408,
+        "live_bits": 64000000,
+        "peak_bits": 64000000,
+        "invocation_entry_prepaid": 30
+      },
+      "closing_shards": {
+        "reference_storage": 30,
+        "operations": 5577534,
+        "bit_work": 1926556361,
+        "live_bits": 0,
+        "peak_bits": 12845056,
+        "shard_preflight_nodes": 3203446,
+        "shard_integer_width": 2326244,
+        "shard_dictionary_keys": 14523,
+        "shard_child_paths": 16502,
+        "shard_slice_setup": 16789
+      }
+    }
+  }
+}
