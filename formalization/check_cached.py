@@ -208,6 +208,9 @@ MODULES = (
     'OddMomentScaleCatalogue',
     'MomentScaleLifts',
     'AnchoredCarryIntervalOrder',
+    'QuadraticLogMoment',
+    'FiniteIntegerDifferenceKernel',
+    'PairedSelectorRefinement',
 )
 
 

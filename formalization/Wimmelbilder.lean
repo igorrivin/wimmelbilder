@@ -195,3 +195,6 @@ import Wimmelbilder.ThreeStateCarryRow
 import Wimmelbilder.OddMomentScaleCatalogue
 import Wimmelbilder.MomentScaleLifts
 import Wimmelbilder.AnchoredCarryIntervalOrder
+import Wimmelbilder.QuadraticLogMoment
+import Wimmelbilder.FiniteIntegerDifferenceKernel
+import Wimmelbilder.PairedSelectorRefinement

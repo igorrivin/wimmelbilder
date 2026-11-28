@@ -1173,7 +1173,28 @@ inverse-residue bijection. Binary-search cost, the full weighted inverse
 rectangle and the specific separator-rank bound are ordinary;
 see [the scope](../notes/anchored-carry-interval-order-formalization.md).
 
-The library now has 197 theorem-bearing modules
+[QuadraticLogMoment](Wimmelbilder/QuadraticLogMoment.lean) checks first and
+square moments of an actual finite mask under an additive character, then
+eliminates the quadratic translation term to obtain a linear scale
+constraint. Dyadic logarithm acquisition and valuation-based decoding are
+ordinary; see [the scope](../notes/quadratic-log-moment-formalization.md).
+
+[FiniteIntegerDifferenceKernel](Wimmelbilder/FiniteIntegerDifferenceKernel.lean)
+checks actual orbit telescoping and the equality of every positive-power
+kernel of an integer finite-permutation difference with its first kernel.
+The sum-of-squares proof depends on integer order. Dyadic product kernels,
+boundary acquisition and the binary valued readout remain ordinary;
+see [the scope](../notes/finite-integer-difference-kernel-formalization.md).
+
+[PairedSelectorRefinement](Wimmelbilder/PairedSelectorRefinement.lean)
+constructs the protected-cell selector patch, derives its complementarity,
+and reconstructs every old-label function by an explicit decoder. Its
+integer indicator and boundary identities are checked, as is the exact
+number of occupied new labels. Physical cut acquisition, kernel values
+and all-scale acquisition costs are ordinary;
+see [the scope](../notes/paired-selector-refinement-formalization.md).
+
+The library now has 200 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

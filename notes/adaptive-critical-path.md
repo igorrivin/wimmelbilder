@@ -8,6 +8,11 @@ This roadmap concerns distinct odd semiprimes, on each fixed public
 input $N$ of bit length $n$. Length classes and presentations must be
 constructed or sampled publicly, with their costs included.
 
+**The current priority is theory only.** Implementation milestones,
+experimental comparisons and control plans retained below are historical
+or deferred until the theoretical proof is complete. They are not the
+current work schedule; no new numerical run is proposed here.
+
 ## Current tensor branch
 
 The current route has two concrete arithmetic branches, with a common
@@ -16,7 +21,7 @@ paid-progress gate:
 | Branch | Acquired representation | Next decisive statement | What changes the route |
 |---|---|---|---|
 | Joined carry rows | Exact three-state tensors, or six with the range guard, retaining all factor bits | Bound the actual states or contraction work after rows share their multiplicand, beyond the direct $3^t$ tuple count | A small joined automaton gives a direct family algorithm; otherwise prove a visited-state/profile tail or change the contraction order |
-| Moment-derived alignment | Exact atom moments and all scale lifts up to a supplied component-moment valuation cutoff | Show that the resulting complete valued menus acquire useful original-prefix relations at affordable $(E,h)$ | A low-valuation coverage/progress theorem advances this branch; a surviving joint query dual forces more predicates, a larger paid cutoff or a different row family |
+| Complete alignment readout | Polynomial complete menus for the patched family, now with a uniform local no-gain theorem; moment/product catalogues for broader partitions | Retain an independent selector on low cells and prove an actual useful local certificate without losing the original queries or hiding its acquisition | Outside phases alone cannot progress in the proved top-class regime. A new low-cell selector changes the coarse geometry; its scale acquisition and query readout must both be established |
 
 For the second branch, $h$ here denotes the moment-valuation cutoff, not
 the source length class. The [odd-moment catalogue](odd-mass-moment-scale-catalogue.md)
@@ -32,7 +37,76 @@ their possible usefulness is not disproved. A
 first moments directly in $O(en^3)$ schoolbook work, as an ordinary
 algorithm awaiting implementation.
 
-This is distinct from endpoint-seed compilation. That compiler fixes its
+[Fixed-overlay products](fixed-overlay-mask-products.md) now remove zero
+first moments as a product-acquisition obstacle. A signed dyadic logarithm
+reduces the product to fixed-dimensional polynomial-weighted counts, and a
+finite exponential recovers it. Root multiplicity is then controlled by
+mask-cardinality valuation. The
+[principal-coset sampler](principal-coset-alignment-sampling.md) can avoid
+listing those roots: its acquired matching-pair mass $Q$, mask mass $c$
+and stabilizer size $s$ give exact success probability $cs/Q$ when an
+alignment exists. Enumerating diagonal mask pairs also spans every polar,
+so the complete all-scale coefficient family is acquired soundly with
+chosen high probability at a paid cost involving $4^E$ and the actual sum
+of ratios $\max(1,Q/(cs))$. That sum can be exponential even when an
+alignment exists; it is the next shared-family cost, not a proved bound.
+
+A complementary [boundary primitive](overlay-boundaries-and-emergent-directions.md)
+gives an exact all-scale catalogue if a small common integer difference
+operator and sparse atom boundaries are acquired. Its periodic kernel is
+retained through an explicit zero-valued binary subspace. A one-overlay
+example proves that every product of unit-direction differences can have
+exponential support, although a new nonunit direction compresses it.
+Thus discovering emergent directions is a real extra theorem, not an
+automatic consequence of a short generating function. Boundary discovery
+and coset sampling may be combined only with all setup and failed work
+charged. Neither acquisition result yet guarantees useful prefix gain.
+
+There is now a concrete positive
+[half-turn boundary family](half-turn-kernel-boundary-catalogue.md).
+Pair the original interval cells after adding half-turn cuts. On pairs
+spanning different old atoms, retain the physical-half selector; within
+one old atom, allow a large-coefficient modular half-selector. This is an
+actual refinement of the entire old partition, with at most $2E$ atoms.
+The operator $(1-X^2)(1+X^{K/2})$ has sparse atom boundaries independent
+of the overlay phase. Its binary kernel span has a fully known pairing
+of rank at most two. The
+[coarse quotient graphs](paired-selector-coarse-alignment.md) sharpen
+the fixed list to at most $8e^2$ candidates, where $e\le E$ is the number
+of paired cells. There is at most one free outside paired cell; its
+phases determine which fixed coarse components split by exact edge-parity
+conditions. The candidates plus the valued kernel family acquire the
+complete all-scale menu in polynomial work. For a fixed-size template
+and fixed slopes, a fixed number of phase variables can therefore use
+the endpoint compiler with a fixed complete scale list.
+
+The [low-return obstruction](patched-half-turn-low-return-obstruction.md)
+now answers that phase question negatively in its stated regime. In the
+top dyadic class with $L\ge16$, the two-child template has $e\le9$.
+With all size-at-most-eight atom stars, every coarse scale other than
+one has all nonsmall vertices in its hub component. The complete fine
+menus reduce to the identity/half-turn menus and the known kernel/star
+baseline. For a median parent interval with at least twenty odd points,
+a paired-triangle dual survives even the refined product-range-zero rows.
+The complete two-label relation space is exactly $\{00,11\}$; both
+one-hot labels and the full parent mass remain for every outside phase.
+Averaging those phases cannot supply progress on these histories.
+The theorem excludes additional prior valued relations and arbitrary
+low-cell refinements.
+
+The minimal selector escape retains the physical-half selector $H$ and
+an independent affine half-selector $G$ on the low cells, rather than
+replacing $H$ there. The resulting at-most-$4e$ atoms preserve all old
+interval queries. The periodic mask $H+G$ splits the quotient cells into
+modular masks, so the interval low-return proof no longer applies.
+This also removes the proved interval-catalogue shortcut: compact
+descriptions alone do not acquire its complete scale family. The next
+proof must exhibit a useful local relation against the surviving duals
+and pay for the needed carry-mask acquisition; merely adding ambient
+rank or changing coordinates is insufficient.
+
+For unrestricted moment-derived families, endpoint-seed compilation
+remains a different interface. That compiler fixes its
 scale coefficients before varying endpoints; moment-derived scales change
 with those endpoints. Its readable-seed counting theorem cannot be invoked
 for this nonlinear policy without another reduction. One may instead choose
@@ -43,9 +117,18 @@ question. The whole-path alternative is a joint visited tail for
 $2E+h$, including every attempted prefix, rather than uniformly small
 partitions or a product of separate size/progress means.
 
+[Point-refinement lifting](point-refinement-moment-lifting.md) settles a
+preservation issue: nested full-partition refinement keeps every old
+alignment row, scalar and original query. Isolating one point per supplied
+scale makes that family odd-moment visible, and a bounded supplying-row
+certificate gives a small existential refinement. The isolated points
+encode the missing scales, so this is not a public acquisition policy.
+Universal low-cutoff coverage would require $2E+h\ge n-1$; the useful
+task is selective coverage and progress, not converting every scale.
+
 Both branches must end in verified prefix information and a cost law on
 each fixed $N$'s actually reached histories. A compact row or a complete
-catalogue alone does not supply that law. The branch-changing measurement
+catalogue alone does not supply that law. The branch-changing criterion
 is useful local relation or candidate-mass progress per fully paid trial,
 with failures and retained shared state included.
 
@@ -982,8 +1065,8 @@ descriptors acquire the binary coordinates for every diagonal/polar root
 row. Their tensor products use $d^2$ coordinates, without an interval-cell
 partition. The two-index recovery algebra is Lean-checked; exact mask
 evaluation, random basis acquisition and total bit bounds are ordinary
-proofs. The exact mask evaluator is implemented. The next concrete step
-is independent checking of the partial-feature tensor readout.
+proofs. The exact mask evaluator is implemented. Independent checking of
+the partial-feature tensor readout is a deferred implementation checkpoint.
 
 The [orbit and progress criterion](shared-mask-progress-criterion.md)
 then gives a useful route distinction. Four scales $1,3,5,7$ already span
@@ -1004,9 +1087,10 @@ dimension at most one, which costs polynomial Gaussian work to test.
 Full closure of an odd-cardinality mask is exponentially large, but a
 common-singleton correction removes odd augmentation with directly known
 query corrections. Neither theorem requires the search to acquire full
-closure. The immediate arithmetic experiment should measure partial
-source-span progress on the original query block, comparing direct
-compact queries with retained decompositions under separate full costs.
+closure. An earlier proposed experiment compared partial source-span
+progress on the original query block using direct compact queries and
+retained decompositions under separate full costs. That comparison is
+deferred under the current proof-only priority.
 
 The [bounded partial-feature plan](partial-feature-search-plan.md) now
 specifies that comparison. Direct original queries need at most seven
@@ -1018,7 +1102,8 @@ predeclared uniform-pivot control vary actual source relations. Shared
 fingerprint randomness is separate and cannot improve the ideal span by
 itself. The core source is now implemented and statically reviewed;
 independent checker implementation, fixed small controls and a fresh
-executable declaration still precede any run of this plan.
+executable declaration would be required for a later run. This remains
+deferred until the theoretical proof is complete.
 
 There is now a proved [expected evaluation improvement](compact-mask-expected-evaluation.md)
 for those compact masks. The Euclidean denominator exponents are bounded
@@ -1047,8 +1132,8 @@ must include acquisition failures. Here $L_*$ is the analytical least
 useful radius: the algorithm builds directly at the public cutoff and
 does not need to compute $L_*$. An optional singleton guarantees eventual
 readability for every acquired family, while leaving the mean-radius
-bound unresolved. The first two-pivot experiment remains
-a fixed smaller comparison, separate from this all-pairs extension.
+bound unresolved. The proposed first two-pivot experiment is a deferred
+smaller comparison, separate from this all-pairs extension.
 
 Two new structural reductions sharpen the next acquisition target. The
 [upper-child schedule](fixed-width-factor-prefix-rows.md) represents
@@ -1424,7 +1509,11 @@ uniform sampling. Existence of one short path alone would not suffice
 for arbitrary earlier choices. Alternatively, bound the complete public
 factor trial's mean cost divided by its verified-factor probability.
 
-## The next dependency branches
+## Theoretical dependencies and deferred engineering
+
+The implemented checkpoints below are retained context. The current
+tasks are the mathematical acquisition, contraction and progress proofs;
+the experimental arrows are not instructions to execute a new phase.
 
 ```mermaid
 flowchart TD
@@ -1484,17 +1573,17 @@ These are alternative sufficient tests, not requirements to satisfy
 simultaneously. Candidate verification is essential: sound boundary
 constraints can have zeros that do not extend to the original circuit.
 
-**Parallel acquisition milestone: finish the stronger inference implementation.** The
+**Deferred implementation milestone: stronger inference.** The
 [eligible-cubic plan](eligible-cubic-implementation-plan.md) maintains
 one shared global reduced basis and exact per-variable restriction
 kernels. It targets
 $P(S)=S+\sum_i x_i(S\cap K_i)$, using cubic columns only. The checked
 primitives do not yet verify its persistent queue, versioned provenance,
-atomic caps or arithmetic driver. The next acceptance test is equality
-with independent small reference closures, including eligible
-combinations that are absent as individual old basis rows. Then run the
-four declared ambient source continuations under the fixed proposed
-budgets, retaining every outcome.
+atomic caps or arithmetic driver. A later acceptance test would require
+equality with independent small reference closures, including eligible
+combinations absent as individual old basis rows. The proposed four
+ambient continuations and their budgets remain deferred until the
+theoretical proof is complete.
 
 The smaller boundary prototype is a validation step: its $P$ closure is
 contained in the already completed boundary $L_3$ closure. It cannot
@@ -1503,7 +1592,7 @@ continuation is the new acquisition test, because it may expose further
 relations before projection. This distinction prevents a successful
 primitive demonstration from being called new arithmetic progress.
 
-## What each outcome tells us to change
+## How recorded outcomes constrain the theory
 
 | Observed outcome | Mathematical implication | Next decision |
 |---|---|---|
@@ -1522,10 +1611,10 @@ capped cost can change. A proof of affine-coordinate invariance for one
 operator must not be transferred to a different rule without checking
 its hypotheses.
 
-## The next-stage ledger
+## Deferred experimental ledger
 
-Every declared trial should retain the following, including misses and
-resource exits:
+If experimental work resumes after the theoretical proof, every declared
+trial must retain the following, including misses and resource exits:
 
 | Ledger | Required entries |
 |---|---|

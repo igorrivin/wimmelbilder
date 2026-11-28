@@ -13574,3 +13574,415 @@ $a_0(b)$ and columns $(z,C_z(b'))$ form the identity matrix $[b=b']$,
 so this cut has rank $2^{t-1}$ over every field. This is a restriction
 on that particular separation; interleaving the retained bits can use a
 different tensor representation.
+
+
+## 195. Acquire scale families by matching pairs
+
+Let $K=2^n$, $n\ge3$, and $H=\{1+Dj\bmod K\}$, where $D$ is a
+power of two with $4\le D\le K$. For equal-cardinality nonempty masks $A,B$ of mass
+$c$ and an odd $r$, put
+
+$$
+ \mathcal Q_r(A,B)=\{(x,y)\in A\times B:y\equiv rx\pmod D\},
+ \qquad Q=|\mathcal Q_r(A,B)|.
+$$
+
+Each matched pair determines one scale $\gamma=yx^{-1}\in rH$.
+Consequently $Q=\sum_{\gamma\in rH}|\gamma A\cap B|$.
+The pair count is polynomially acquired for fixed overlays: in odd
+coordinates its additional constraint is the linear equation
+$2v+1-r(2u+1)=Dz$. Including the unique signed quotient gives dimension
+at most $2k+3$. Exact coordinate counts then unrank pairs by binary search.
+
+The stabilizer $S=\{\eta\in H:\eta A=A\}$ is also acquired. The group
+$H$ is cyclic of order a power of two, so its subgroups form a chain.
+Test the nested powers of its generator $1+D$ against $A$ by exact
+overlap counts; at most $n+1$ tests determine $s=|S|$.
+The aligning scales in $rH$ are either absent or one coset of $S$.
+If present, each contributes exactly $c$ matched pairs. Uniform matched
+pairs followed by exact alignment verification therefore succeed with
+probability exactly $cs/Q$.
+
+Bound each random trial by padding $Q$ to the least power of two
+$B_Q\ge Q$. Draw one rank below $B_Q$ and reject ranks at least $Q$.
+Each genuine pair then has probability $1/B_Q$, and a nonempty alignment
+event has probability at least $cs/(2Q)$. The draw uses at most $2n$
+bits; no unbounded rejection loop enters its cost.
+
+The acquired mask products supply the root equation
+$\gamma^c=P(B)P(A)^{-1}$. Odd $c$ gives one direct candidate. For
+$t=v_2(c)\ge1$, solve for one root $r$ and put
+$D=2^{\max(2,n-t)}$. All roots are the two disjoint principal cosets
+$rH$ and $-rH$. Their representatives and subgroup are computed without
+enumerating their roots.
+
+Only diagonal mask pairs are needed to span the complete all-scale menu.
+If one scale aligns $A$ with $B$ and $C$ with $D'$, it aligns their
+symmetric differences, and
+
+$$
+ 1_{A\mathbin{\triangle}C}\otimes1_{B\mathbin{\triangle}D'}
+ +1_A\otimes1_B+1_C\otimes1_{D'}
+ =1_A\otimes1_{D'}+1_C\otimes1_B.
+$$
+
+Every diagonal may be acquired using any valid scale witness for that
+particular pair: its coefficient and actual kernel value are fixed.
+The identity therefore recovers the original polar, including its zero
+value. Enumerating at most $4^E$ diagonal pairs suffices; no enumeration
+of polar quadruples is required.
+
+For each of the at most $F\le2\cdot4^E$ nontrivial branches with $Q>0$,
+put $R=Q/(cs)$. Choose $b$ with $F2^{-b}\le\delta$ and take
+$b\lceil2\max(1,R)\rceil$ fresh padded trials. Whenever an alignment
+exists, its miss probability is at most $e^{-b}\le2^{-b}$.
+The union bound gives the complete all-scale span with probability at
+least $1-\delta$, in paid work
+
+$$
+ \left(4^E+
+ b\sum_{\text{processed branches}:Q>0}\max(1,R)\right)
+ \mathrm{poly}_k(n,e,E,q).
+$$
+
+Every returned valued row is sound on every seed. A missed row can
+prevent readout, so a failed search is not a certificate that the complete
+menu cannot read the target. The proof includes products, stabilizers,
+counts, unranking, failed tests, roots and elimination. For random reached
+partitions, this entire paid sum stays inside the expectation.
+
+The ratio can be large even on intervals. For the lower half of the odd
+residues and $H=1+4\mathbb Z/K\mathbb Z$, one has
+$c=K/4$, $Q=K^2/32$, and $s=1$, since the unique order-two subgroup
+exchanges the halves. Thus $R=K/8$. The interval-boundary construction
+handles that family cheaply; a general polynomial bound must exploit
+such structure or another representation instead of assuming this
+sampler's ratio is always small.
+
+
+## 196. Sparse boundaries with the integer kernel retained
+
+Put $K=2P$, with $P$ a power of two. Supply $r\ge1$ nonzero directions
+$d_j$ on the odd-index circle and acquire exactly
+
+$$
+ D(X)=\prod_j(1-X^{2d_j}),\qquad
+ S_i(X)=D(X)\sum_{x\in A_i}X^x.
+$$
+
+Let $T$ be the support of $D$ and $S$ the union of all atom-boundary
+supports, of sizes $a,b$. Sparse acquisition and coefficient lengths are
+paid. A short descriptor alone supplies no bound on these supports.
+
+For $g=\max_j\gcd(d_j,P)<P$, the integer kernels of $D$, $D(X^\gamma)$
+and their product are all the functions periodic modulo $g$ in odd-index
+coordinates. Here $\gamma$ is odd. To see this without Fourier analysis,
+write $T_0$ for one-step translation. Each $T_0^g-I$ is a geometric
+multiple of $T_0^{d_j}-I$, so its $r$-th power is a multiple of their
+product. Integer permutation differences have no generalized zero-kernel.
+The converse uses a factor whose gcd is $g$.
+
+FiniteIntegerDifferenceKernel.lean checks the geometric telescope and
+$\ker\Delta^{r+1}=\ker\Delta$. If $d=\Delta f$ is invariant under the
+permutation, reindexing gives
+$\sum_xd(x)^2=\sum_xd(x)(f(sx)-f(x))=0$; integer nonnegativity forces
+$d=0$, and induction removes higher powers. The dyadic gcd/operator
+application is ordinary. The argument does not hold after reduction
+modulo two.
+
+If an aligned union $A\mapsto B=\gamma A$ is not periodic, the identity
+
+$$
+                    D(X)S_A(X^\gamma)=D(X^\gamma)S_B(X)
+$$
+
+has nonzero sides. A surviving coefficient gives
+$t+\gamma s=s'+\gamma t'$ modulo $K$, with $t,t'\in T$ even and
+$s,s'\in S$ odd. Thus at most $a^2b^2$ candidates
+
+$$
+                         \gamma=(s'-t)(s-t')^{-1}\pmod K
+$$
+
+capture every scale with a nonperiodic aligned vector, without enumerating
+atom unions.
+
+Acquire the binary periodic space $W$ by the graph of atom overlaps
+under index translation by $g$. Its components give a basis with $E$
+vertices, without listing residue classes. For $f,h\in W$ the inverse
+pairing is zero: each odd residue modulo $2g$ has the even number $P/g$
+of lifts. Add $W\otimes W$ with that value. Every omitted scale has
+its whole domain and image in $W$, so its menu is covered.
+The candidate menus plus this enrichment equal all scale menus plus the
+same enrichment, in coefficients and values.
+
+For fixed overlay dimension, post-acquisition work is polynomial in
+$n,E,r,a,b$ and coefficient lengths. Small boundary acquisition is still
+required. Nonunit directions can be essential: the one-overlay mask
+$\sum_{j<P/4}X^{2j}$ has two-point boundary under $1-X^2$, but every
+product of unit-direction differences leaves at least $P/4$ nonzero
+integer coefficients. Evaluation at $X=-1$ proves that lower bound.
+
+
+## 197. Quadratic logarithmic moments reduce scale multiplicity
+
+For $K=2^n$, $n\ge3$, put $M=2^{n-2}$ and write
+$x=(-1)^{\epsilon(x)}5^{\chi(x)}$. The exponent character is additive
+modulo $M$. Divide the integer coefficients of the logarithm polynomial
+from section 192 by four, and multiply modulo $M$ by the odd inverse
+$(P_n(1)/4)^{-1}$. This gives a degree-$n$ polynomial for $\chi$ on
+each parity branch. Its square has degree at most $2n$, so weighted
+counting acquires
+
+$$
+ L_1(A)=\sum_{x\in A}\chi(x),\qquad
+ L_2(A)=\sum_{x\in A}\chi(x)^2\pmod M
+$$
+
+in polynomial work for fixed overlays. No even element is inverted in
+a dyadic ring.
+
+For an actual alignment $\gamma A=B$ of nonzero mass $c$, write
+$\delta=\chi(\gamma)$. Translation gives
+$L_1(B)-L_1(A)=c\delta$ and
+$L_2(B)-L_2(A)=2\delta L_1(A)+c\delta^2$. Hence
+
+$$
+                (L_1(A)+L_1(B))\delta=L_2(B)-L_2(A)\pmod M.
+$$
+
+QuadraticLogMoment.lean derives these identities from actual finite
+images and an additive character. Dyadic acquisition and decoding are
+ordinary applications.
+
+If the first congruence is consistent, any solution $\delta_0$ gives
+$L_1(A)+L_1(B)\equiv2L_1(A)+c\delta_0$. Therefore
+
+$$
+ \gcd(M,c,L_1(A)+L_1(B))=\gcd(M,c,2L_1(A))=2^{\tau(A)},
+$$
+
+where $\tau(A)=\min(n-2,v_2(c),1+v_2(L_1(A)))$, with valuation
+of zero modulo $M$ set to $n-2$. Consistent equations have exactly
+$2^{\tau(A)}$ exponent solutions. The separate sign equation gives
+at most two signs; exact overlaps test the resulting scales.
+
+The minimum $\tau$ over nonempty aligned unions is attained by a
+component, since cardinality and $L_1$ add and common divisibility
+cannot decrease under union. The full low-$\tau$ catalogue thus costs
+$(2^E+4^E2^{h+1})\mathrm{poly}_k(n,e,E,q)$.
+
+For a strict comparison, take $n\ge5$, $P=K/2$, and the odd lower half,
+remove $1,9$, and insert $P+3,P+7$. Its mass is $M$, physical moment
+is zero modulo $K$, and character sum is odd. For any public $\rho$,
+the pair $A,\rho A$ has equal products and zero physical moments, so
+those two equations allow every odd scale. The quadratic equation leaves
+two exponent lifts and two signs. This uniform fixed-overlay example
+demonstrates decoding power; $\rho$ is public in its description.
+
+Higher unmixed character moments alone cannot treat every family. The
+unmodified odd lower half meets each negation pair once, so its character
+multiset is the whole group and all such moment sums are scale-invariant.
+Boundary acquisition handles that interval family. Mixed sign-character
+data and useful prefix progress remain distinct questions.
+
+
+## 198. A polynomial refinement preserving the original interval queries
+
+Let $\tau x=x+K/2$ on odd residues modulo $K=2^n$, $n\ge3$, and put
+
+$$
+                         D(X)=(1-X^2)(1+X^{K/2}).
+$$
+
+Its integer kernel consists of functions for which $f+\tau f$ is
+constant. Odd scaling preserves this kernel, which is also the kernel
+of $D(X^\gamma)D(X)$: the latter is
+$2(1-X^{2\gamma})(1-X^2)(f+\tau f)$, and the two unit-direction
+differences have only constants in their integer product kernel.
+
+Among binary masks this kernel contains $0,1$ and the complement
+selectors $F+\tau F=1$, with the sum interpreted over the integers.
+The mask collection need not be a binary linear space. On an acquired
+atom partition, a half-turn overlap graph finds the periodic space $W$
+and, when the graph is bipartite, a selector $F$. The binary span is
+$W+\langle F\rangle$. Its exact inverse pairings are
+
+$$
+ \kappa_N(w,h)=0,\qquad
+ \kappa_N(w,F)=\frac{|\mathrm{supp}(w)|}{2}\bmod2,\qquad
+ \kappa_N(F,F)=0.
+$$
+
+The first two identities pair half-turn points. For the last, the
+zero or four roots of $x^2=N$ form half-turn pairs, and $F$ selects
+zero or two of them. Thus the kernel-span pairing has rank at most
+two and is acquired from counts. If no selector exists, the actual
+binary kernel span consists of constants.
+
+The nonzero mixed-boundary argument from section 196 applies unchanged.
+With $b$ points in the atom-boundary support union, it gives at most
+$16b^2$ scale candidates. Adding the acquired kernel-span square with
+its actual values covers all omitted menus. This retains the kernel
+rather than discarding its mixed information.
+
+Here the needed small boundaries have a constructive family. Start with
+the full interval partition into $E$ original atoms. Close its cuts under
+half-turn; there are at most $2E$ interval pieces, paired as
+$C_i=J_i\cup\tau J_i$, with $J_i$ in the lower half. There are at
+most $E$ such paired cells.
+
+If the two halves belong to different original atoms, protect that cell
+and use the physical-half selector there. Otherwise both halves lie
+in one original atom, and a supplied affine modular half-selector may
+be used there. Each choice is complemented by $\tau$, so the patched
+global $F$ is a complement selector. The new atoms are
+$C_i\cap F$ and $C_i\cap F^c$.
+
+This partition refines the original one: on protected cells it preserves
+the two old halves, while every subset of an unprotected cell lies in
+one old atom. Hence every original function and query is retained.
+Both new atoms are nonempty and
+
+$$
+ (1+\tau)1_{C_i\cap F}
+ =(1+\tau)1_{C_i\cap F^c}=1_{C_i},
+ \qquad
+ D1_{C_i\cap F}=D1_{C_i\cap F^c}=(1-X^2)1_{C_i}.
+$$
+
+The new partition has at most $2E$ atoms and its boundary union at most
+$4E$ points. Thus a list of at most $256E^2$ candidates, independent
+of the selector's slope and phase, covers the complete menu modulo the
+known kernel enrichment.
+
+A quotient graph sharpens the bound to $8E^2$. Reduce the paired cells
+modulo $K/2$ to their interval partition. Each quotient overlap edge has
+one or two labels $F(\gamma x)+F(x)$; these are independent of the chosen
+lift of $x$. The fine overlap graph is its two-sheet lift. Over a
+connected quotient component it splits into two components precisely
+when the edge labels are vertex differences; otherwise it is connected.
+If the whole quotient graph is connected, every fine component mask lies
+in the known kernel span. Only the at most $4E^2$ nonconstant quotient
+alignment scales need be kept, each with its two odd lifts. This argument
+retains mixed polars as well as diagonal rows.
+
+Each new atom has at most two interval pieces, each with at most one
+affine band predicate. Cell-dependent slopes do not create an intersection
+of $E$ predicates. Fixed-dimensional counting therefore acquires all
+counts, overlap graphs, root values and elimination in polynomial work
+in $n,E$ and the coefficient input lengths. There is no smallness
+assumption on the numerical slope.
+
+PairedSelectorRefinement.lean constructs the patch and proves its
+complementarity, explicit old-label reconstruction, simultaneous
+preservation of old functions, the integer boundary identity and the
+actual occupied-label count. Physical cuts, kernel values and the
+complete acquisition bound are ordinary applications.
+
+For a fixed-size original template, fix the slopes and vary a fixed
+number of phase parameters. The complete scale list remains fixed, so
+the endpoint-seed compiler applies to this cell-dependent linear-band
+family. Its readable seed set can still be empty. Establishing useful
+phase choices cannot be inferred from polynomial acquisition. The next
+section proves emptiness for a specified top dyadic family. This
+construction does not assert closure under retaining arbitrarily many
+earlier overlay predicates.
+
+
+## 199. Why outside patches cannot distinguish the two safe children
+
+The preceding construction has at most one unprotected paired cell.
+Indeed, an original interval can meet its half-turn only if it occupies
+more than half the circle; at most one interval has that size. Its
+intersection with its half-turn contains no further old or shifted cut.
+For a low source-and-window template ending at $d<K/2$, all selector
+freedom therefore lies in the paired outside cell. The query cells remain
+unchanged.
+
+Put $Q=K/2\ge8$ and suppose that the quotient partition has $e$ cells,
+all but the final hub inside $[1,d]$. For an integer $c\ge1$, assume
+
+$$
+             d<Q/4,\qquad c\ge e-1,\qquad d^2<2c(Q-2).
+$$
+
+For every odd quotient scale $\beta\ne1$, every cell with more than
+$c$ odd points lies in the component containing the hub vertices.
+Here is the interval argument. A component outside the hub gives aligned
+unions $A\mapsto B$, both inside $[1,d]$. If $A$ contains $c+1$
+consecutive odd points, their images have a constant signed step $2a$,
+where $a\equiv\beta\pmod{Q/2}$ and $2c|a|\le d$. The equal-sized
+image union contains two consecutive points in one cell, giving an
+inverse step $2b$, with $b\equiv\beta^{-1}\pmod{Q/2}$ and
+$2|b|\le d$. Thus
+
+$$
+                   ab\equiv1\pmod{Q/2},\qquad |ab|<Q/2-1.
+$$
+
+It follows that $a=b=1$ or $a=b=-1$. Of the four possible lifts of
+$\pm1$, only $\beta=1$ sends a positive low point back to the low
+region. Applying the same argument to the inverse treats the target
+cells too.
+
+Let $S$ be the span of fine atoms of mass at most $c$, and let
+$V_0=W+\langle F\rangle$ be the known kernel span. The two-sheet
+classification now puts every component leg at every scale other than
+$1$ and $1+Q$ in $V_0+S$. Outside the hub all cells are small. Over
+the hub a split component can be extended to a global complement
+selector by changing only small cells, while an unsplit component is
+periodic. Consequently all its rows lie in
+
+$$
+                V_0\otimes V_0+S\otimes U+U\otimes S.
+$$
+
+The complete all-scale menu is therefore generated by the identity and
+half-turn menus together with the known kernel square and small-atom
+stars. This is an equality of valued relation spans.
+
+For the actual top dyadic class, assume $N=pq$ for distinct odd primes
+$p<q$ and that the retained source interval contains $p$. Let $L$ be
+the largest power of two at
+most $\lfloor\sqrt N\rfloor$, with $L\ge16$, and take a dyadic
+$K>N$. Sources lie in $[L,\lfloor\sqrt N\rfloor]$ and their safe
+windows below $d=\lfloor N/L\rfloor$. Then $d<Q/4$ and $d^2<8Q$.
+The ordinary two-child template has at most nine quotient cells, so
+$c=8$ satisfies the preceding inequalities.
+
+Suppose each child source $A_i$ has at least ten odd points, with safe
+cofactor window $B_i$. Each window then has at least nine odd points.
+Choose a fine bulk atom $O$. The two triangles
+
+$$
+                (A_i,B_i,O,A_i),\qquad
+                (\tau A_i,\tau B_i,\tau O,\tau A_i)
+$$
+
+define a binary symmetric edge functional $z_i$. Each vertex has even
+degree, there are no loops or edges joining half-turn partners, and
+the paired edge matrix commutes with the half-turn permutation.
+These facts make $z_i$ annihilate margins and the complete identity and
+half-turn menus. The two copies cancel on $W\otimes W$; even degrees
+cancel the mixed $W,F$ terms, while symmetry cancels $F\otimes F$.
+All vertices are nonsmall, so small-atom stars are also annihilated.
+
+The used edges survive the actual refined range-zero tests. The low
+source/window product interval straddles $N$. The high-copy edge has
+product span greater than $K$. Either bulk atom has physical span at
+least $Q-d-3$, so every bulk/query edge has product span at least
+$L(Q-d-3)>K$. An interval of that length contains a representative
+of $N$ modulo $K$, whatever outside selector was used.
+
+The original child-query signature of $z_i$ is the $i$-th unit vector.
+Hence $z_1+z_2$ annihilates the parent count-one premise while detecting
+either child. The complete relation space on the two original
+obligations is exactly $\{00,11\}$, with values $0,1$. Both possible
+child labels survive every outside patch, leaving the full parent
+candidate mass. A median split has the required masses once the parent
+contains at least twenty odd points.
+
+This conclusion concerns the stated local premise and baseline.
+Previously acquired relations that distinguish the children, or
+refinements of the low query cells, require a different analysis.
