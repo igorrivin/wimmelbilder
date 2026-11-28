@@ -11525,3 +11525,168 @@ assuming independence. Small movement alone gives no useful-gain law:
 when $u=0$, alignment adds no coefficient information beyond the baseline.
 The movement moment and the useful-acceptance law remain the arithmetic
 targets for this particular construction.
+
+## 167. The outside cell and a protected candidate class
+
+The full partition contains a useful distinguished cell. With $K=2^n$,
+its final odd cell is exactly
+
+$$
+ H=\{x\text{ odd}:\lfloor N/2\rfloor<x<K\},\qquad
+ |H|=K/2-\lfloor(N+1)/4\rfloor.
+$$
+
+It is outside every safe source and cofactor window. Its smallest odd
+point is at most $K/2+1$. Every other nonsingleton full cell has
+smallest odd point at least three, since $\{1\}$ is a retained singleton.
+Its product range with $H$ consequently has width at least
+$3(K/2-2)\ge K-1$ for $K\ge16$. The public range test cannot remove
+this edge. Thus $H$ is adjacent to every other nonsingleton cell in
+the unknown baseline graph.
+
+For $N\le K-3$, the cell $H$ contains more than half the odd units.
+Every unit permutation gives $H\cap\beta H\ne\varnothing$, so its
+left and right component labels agree at every scale. The endpoint
+case $N=K-1$ has exactly half the domain and retains the fixed-hub
+condition as a separate hypothesis.
+
+Let a source label $i$ have a nonsingleton source cell $s_i$ and an
+unknown edge to a nonsingleton cell $t_i$ in its cofactor window.
+The triangle $(s_i,t_i,H)$ has zero vertex incidence, obligation
+signature $\mathbf e_i$, and promise pairing one. If all three
+vertices are fixed by every acquired alignment, every alignment row
+annihilates this triangle. Adding the triangles for labels $i,j$
+then annihilates the whole named menu and has local signature
+$\mathbf e_i+\mathbf e_j$.
+
+It follows that every readable local relation has equal coefficients
+on these protected labels. The one-hot readout retains them all or
+excludes them all. If the true label belongs to a protected subset of
+odd-point mass $m$, the retained mass is at least $m$. If all allowed
+refined labels are protected, the trial has $M'=M$. A useful trial
+must change the relevant witness geometry or acquire a row that does
+not annihilate these paired cycles.
+
+HubTriangleReadout.lean checks majority overlap and component fixation,
+the actual triangle chains and their signatures, and protected-label
+candidate equivalence. The arithmetic interval formulas, range widths,
+witness acquisition and mass application are ordinary. These conditions
+describe this particular menu; they do not assert that all cuts fail
+or give a lower bound for general factorization.
+
+## 168. Shared moments compress the complete valued alignment matrix
+
+A different use of sharing can improve acquisition without a small
+movement hypothesis. After known-entry substitutions, let
+$A\in\mathbb F_2^{L\times d}$ be the augmented matrix of coefficients
+and original corrected values, with $d=r+1=O(E^2)$.
+All component diagonals and polars at $m=O(E^2)$ scales give
+$L=O(E^4)$ rows. Each unknown edge contributes to at most two bins
+per scale. The value column has $O(m(E+1))$ incidences from roots
+and singleton inverse partners. Thus the total sparse size is $O(E^4)$.
+This sparsity is used before any potentially dense forest substitution.
+
+Over a binary extension field $F$ with $|F|\ge2d(d+1)$, draw
+independent uniform $\alpha_j,\delta_j$ for each row and form
+
+$$
+                  C_i=\sum_j\delta_j\alpha_j^i A_j,
+                                   \qquad 0\le i<d.
+$$
+
+These are sound valued equations for every draw. If $A$ has rank $k$,
+choose a nonsingular $k$-minor. In the corresponding determinant of
+the first $k$ compressed rows, Cauchy--Binet gives the coefficient of
+$\prod_{j\in I}\delta_j$ as that nonzero minor times the Vandermonde
+polynomial in $(\alpha_j)_{j\in I}$. Distinct row subsets have
+distinct $\delta$ monomials, so this polynomial is nonzero.
+Its degree is $k(k+1)/2$, giving rank preservation with probability
+at least $3/4$. This preserves the entire augmented row space at once.
+
+For a sparse column with entries $a_j$, its moments are the first
+$d$ coefficients of
+
+$$
+                         \sum_j\frac{a_j\delta_j}{1-\alpha_j t}.
+$$
+
+A balanced rational-function product tree and truncated reciprocal
+series acquire these coefficients in soft-linear time in its support
+size plus $d$. Binary extension degree $O(\log E)$ permits this bit
+bound by Kronecker encoding and fast integer multiplication.
+All columns together cost $\widetilde O(s+d^2)$, with sampling and
+explicit row labels costing $\widetilde O(L)$.
+
+For the original targets $(w_i,c_i)$, compute residuals modulo the
+compressed row space. Requiring
+$\sum_i\lambda_i(w_i,c_i)+b(0,1)$ to have zero residual, and expanding
+field coordinates over $\mathbb F_2$, gives the binary local relation
+family. Values use the same weights as coefficients. On rank-preserving
+draws this is the complete family; every other draw still gives sound
+relations.
+
+For any fixed admissible binary-field matrix exponent $2<\theta<5/2$,
+fast rank decomposition and batched residuals cost
+$O((d+q)^\theta)$ field operations. Such an exponent is supplied by
+the earlier [matrix multiplication bounds](https://arxiv.org/html/2404.16349v2).
+The rank and nullspace reductions are those of
+[Jeannerod, Pernet and Storjohann](https://arxiv.org/abs/1112.5717);
+the bit polynomial arithmetic uses
+[Harvey and van der Hoeven](https://annals.math.princeton.edu/2021/193-2/p04).
+Combining these costs with complete template acquisition gives
+
+$$
+       \widetilde O\!\left(E^3(n+1)^2+E^4+E^{2\theta}\right)
+                         =\widetilde O(n^5)\quad(E,q=O(n)).
+$$
+
+This prospective implementation improves the acquisition bound
+independently of the movement moment. Its rank-preservation and cost
+arguments are ordinary; it has not replaced the frozen numerical engine.
+It improves acquisition of the same information and supplies no new
+useful-gain law.
+
+## 169. Coupling capped compressed passes to the exact policy
+
+Compression can change later accepted states when rank is lost. To use
+a success law proved only for the ideal exact-menu policy, assume a
+supplied inverse-polynomial lower bound $\rho(n)$ at its reached
+active states. Use the canonical cuts and candidate intervals as the
+sampling state, and reset each pass to one prepared sound starting state.
+Handle an initially small candidate mass by direct enumeration.
+
+Let $J_{\max}=O(n)$ bound accepted reductions and cap a pass at
+$A=\lceil4J_{\max}/\rho(n)\rceil$ acquisition trials.
+The ideal policy's mean trial count is at most $J_{\max}/\rho(n)$,
+so it finishes within the cap with probability at least $3/4$.
+Choose a field with
+$|F|\ge2A d_{\max}(d_{\max}+1)$ for a public $d_{\max}=O(n^2)$.
+Its degree is $O(\log n)$ under the supplied inverse-polynomial law.
+Random monic polynomial generation and exact irreducibility tests
+acquire it in polynomial expected work in that degree.
+
+Each compressed acquisition now loses rank with conditional probability
+at most $1/(4A)$. Couple the cut draws to those of the exact policy.
+Until the first rank loss, their canonical states and decisions agree.
+A conditional union bound makes the probability of any such loss at
+most $1/4$. Therefore each real capped pass returns a verified factor
+with probability at least $1/2$.
+
+After a rank loss, no ideal-history success hypothesis is invoked:
+all equations remain sound, accepted mass reductions still bound
+geometry, and the trial-count cap still applies. With all remaining
+overhead bounded in mean by $\widetilde O(n^5)$ per trial, fresh
+capped passes have expected total cost
+
+$$
+              C_{\mathrm{initial}}(N)+
+              \widetilde O(n^6/\rho(n))+
+              O(B(n)\,\mathrm{poly}(n)).
+$$
+
+The cap bounds trial count, not wall-clock time for Las Vegas field
+construction. All such construction and failed-pass work is paid;
+cost and success need not be independent. This removes the need for a
+movement-moment hypothesis or a success law on unintended compressed
+histories. The exact policy's useful-acceptance law remains the
+semiprime-specific arithmetic target.

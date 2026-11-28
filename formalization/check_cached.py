@@ -187,6 +187,7 @@ MODULES = (
     'CentralCandidateCuts',
     'OneHotRefinementTransport',
     'MovementSupportedAlignment',
+    'HubTriangleReadout',
 )
 
 

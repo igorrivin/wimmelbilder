@@ -1014,7 +1014,14 @@ to moved cells, the actual injection bound $|F|\le |U|\,|I|$, and exact
 restriction of dual pairings. Forest projection and costs remain ordinary;
 see [the scope note](../notes/movement-supported-alignment-formalization.md).
 
-The library now has 176 theorem-bearing modules
+[HubTriangleReadout](Wimmelbilder/HubTriangleReadout.lean)
+derives fixation of a majority cell from permutation incidence, constructs
+actual triangle cycles, and proves protected-label indistinguishability
+for the named complete alignment family. Arithmetic interval and range
+conditions remain ordinary; see
+[the scope note](../notes/hub-triangle-readout-formalization.md).
+
+The library now has 177 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

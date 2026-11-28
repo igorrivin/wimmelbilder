@@ -174,3 +174,4 @@ import Wimmelbilder.IntervalFilterAmalgamation
 import Wimmelbilder.CentralCandidateCuts
 import Wimmelbilder.OneHotRefinementTransport
 import Wimmelbilder.MovementSupportedAlignment
+import Wimmelbilder.HubTriangleReadout

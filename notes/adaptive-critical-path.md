@@ -10,6 +10,42 @@ constructed or sampled publicly, with their costs included.
 
 ## Current tensor branch
 
+The lowest current conditional bound in this branch is now
+$\widetilde O(n^6/\rho)$ **without a movement-moment hypothesis**.
+The [sparse moment construction](sparse-moment-alignment-compression.md)
+compresses the complete augmented alignment matrix through shared rational
+moments. Its $O(E^4)$ sparse incidences feed a small matrix in
+$\widetilde O(E^4)$ work; fast linear algebra and complete component
+acquisition give $\widetilde O(n^5)$ per temporary partition with
+$E=O(n)$. Every compressed relation is sound. Full row-space preservation
+has a proved constant probability for each acquired matrix.
+
+The same note's capped-pass coupling makes the remaining arithmetic
+hypothesis concern only the ideal exact policy's reached states.
+With its public inverse-polynomial useful-acceptance lower bound $\rho$, at most
+$O(n/\rho)$ trial slots and sufficiently accurate compression give
+verified-factor pass probability at least $1/2$. Random finite-field
+construction and failed passes remain paid. This is a reviewed ordinary
+algorithmic construction, awaiting its own implementation; it does not
+change the planned retained-cut experiment or any frozen engine.
+
+The useful-gain search now has an actual geometric test:
+[outer-cell triangles](outer-hub-triangle-obstruction.md) certify a
+protected class of labels with identical complete-menu signatures.
+The hub is fixed automatically for $N\le2^n-3$. If all currently
+allowed refined labels have such untouched witnesses, the trial has
+no mass gain. Thus positive movement somewhere in the partition is
+insufficient; a useful construction must break relevant paired duals
+or add a genuinely stronger row family. The theorem is conditional on
+acquired geometry and does not assert that all sampled cuts fail.
+
+The next two tasks can proceed in parallel: complete the planned
+retained-cut replay, which measures the actual useful-rank distribution,
+and formalize the sound valued-moment interface. A separate implementation
+of the fast compression requires its own fixed controls. The unresolved
+general theorem is useful exact-menu acceptance, not correctness of
+random compressed equations.
+
 The next expected-work checkpoint now has a more economical
 [accepted-trial policy](accepted-mass-trials.md): retain a proposed cut
 only after a verified factor or certified $M'\le2M/3$. There are at
