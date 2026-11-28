@@ -917,7 +917,13 @@ the implication from repeated outside evaluation rows to zero supported
 span. Coordinate acquisition and useful-catalogue probability remain
 separate; see [the scope note](../notes/aligned-prefix-kernel.md).
 
-The library now has 160 theorem-bearing modules
+[TranslatedBoundaryPool](Wimmelbilder/TranslatedBoundaryPool.lean)
+checks the actual quotient under a divisible inverse lift, its canonical
+preimage and even translation shift, and the general carry quotient band.
+The common-multiple witness and function-span application remains an
+ordinary proof; see [the scope note](../notes/translated-boundary-pool-formalization.md).
+
+The library now has 161 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

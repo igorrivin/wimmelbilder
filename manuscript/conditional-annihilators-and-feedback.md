@@ -10146,3 +10146,61 @@ equivalence, equal kernel-fiber cardinalities and outside-row
 reproduction implication. Group compilation, rank acquisition, the
 initial interval realization and the expected acquisition law have
 the separate ordinary scopes described above.
+
+## 147. A common multiple controls translated outside repetitions
+
+The preceding obstruction extends to an entire supplied translation
+family. Let $L\ge1$ be an odd common multiple of its positive
+translation magnitudes $d$. Suppose $S\ge32L+8$. For
+$\sigma\in\{0,1\}$ put
+
+$$
+ Z_\sigma=
+ \left[(2L+\sigma)a,
+       \left\lfloor\frac{(2L+\sigma+1)S}{2}\right\rfloor\right].
+$$
+
+Every pool carry has quotient exactly $2L+\sigma$ on this interval.
+The lower bound follows from $ca\ge K$, and the upper bound from
+$cS<2K$. Since $2a\le S+6$, each interval contains at least $8L$
+consecutive integers. They lie outside $[2,S]$ and below $K/5$.
+For an inside odd $x$, choose an outside $y\in Z_{[x\ge a]}$
+with $y\equiv x\pmod{8L}$.
+
+For each $d\mid L$, the same integer $0\le j<d$ makes both
+$x+jK$ and $y+jK$ divisible by $d$. The canonical inverse images are
+$(x+jK)/d$ and $(y+jK)/d$, and their residues modulo eight agree.
+The exact quotient identity is
+
+$$
+ \left\lfloor\frac{c((x+jK)/d)}K\right\rfloor
+       =\left\lfloor\frac{\lfloor cx/K\rfloor+cj}{d}\right\rfloor.
+$$
+
+For the pool scales, replacing $x$ by $y$ adds $2L$ to the numerator
+on the right and hence adds the even integer $2L/d$ to the quotient.
+For the base seeds $c=3,5$, both original quotients are zero, so the
+translated values also agree. All residue guards agree. Negative
+translations follow by reflection of the canonical odd arguments.
+Consequently every inside evaluation row is again reproduced outside
+for the span of all these translated pool, seed and coarse-mask
+features. Its source-supported subspace is zero.
+
+This gives an acquired structural test before a field probe: compute
+the common multiple of the proposed translation magnitudes and check
+the displayed bound. It rules out usefulness of this supported menu
+for all random choices within the specified span. It does not cover
+arbitrary additional endpoints or global valued rows.
+
+To evade this particular repetition argument, translations can have a
+common multiple on the scale of $S$ or larger. Such integers still
+have polynomial bit length. For example, an odd translation adjacent
+to the public $S$ is acquired by integer square root and rounding, so
+this necessary change need not increase the descriptor cost beyond a
+polynomial. No positive localization or expected-gain theorem follows
+merely from violating the sufficient obstruction bound.
+
+`TranslatedBoundaryPool` checks the actual divisible-lift quotient,
+canonical preimage, even shift and general pool band. The simultaneous
+outside witnesses, group realization and full span consequence are
+ordinary applications; an expected acquisition law remains separate.

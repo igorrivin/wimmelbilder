@@ -171,6 +171,7 @@ MODULES = (
     'DiagonalPrefixQuotient',
     'BoundaryCarryPool',
     'AlignedPrefixKernel',
+    'TranslatedBoundaryPool',
 )
 
 

@@ -38,11 +38,15 @@ random subset search. The initial pool has at most thirteen scales for
 $S=\lfloor\sqrt N\rfloor\ge25$. For $S\ge36$, explicit outside
 quotient-two and quotient-three bands reproduce every inside evaluation
 row, so its entire unshifted seed/guard catalogue has zero source
-localization. Repeated sampling within that span cannot help. The next
-bounded proposal adds fixed $T_3$ translates to the source catalogue
-(at most sixty raw descriptors), while global transported rows keep
-their separate full-intersection route. Neither enrichment has a proved
-gain law; the generic clipped-coordinate filter is source-only work.
+localization. Repeated sampling within that span cannot help. The
+[translation-period obstruction](boundary-pool-translation-period.md)
+also rules out the extra-$T_3$ tier for $S\ge96$, and more generally
+all supplied translations with small enough odd common period. The next
+bounded proposal uses a public odd translation near $S$ (still at most
+sixty raw descriptors); global transported rows keep their separate
+full-intersection route. Neither has a proved gain law. The generic
+clipped-coordinate filter has passed static review only; no control has
+been declared or executed for it.
 
 The [base-five refinement](base-five-quarter-prefix.md) supplies another
 readable block: two compact-mask calls per descriptor, physical half and
