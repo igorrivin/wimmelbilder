@@ -227,6 +227,7 @@ MODULES = (
     'NormalizedProgressionSelector',
     'BinaryCovarianceTail',
     'SharedTailRecurrence',
+    'UniformTensorRate',
 )
 
 

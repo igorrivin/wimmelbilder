@@ -1318,7 +1318,16 @@ correction readouts, with explicit nonzero integer denominators. Matrix
 block construction, its square-root work bound, full composition and CRT
 remain ordinary; see [the scope](../notes/shared-tail-recurrence-formalization.md).
 
-The library now has 216 theorem-bearing modules
+[UniformTensorRate](Wimmelbilder/UniformTensorRate.lean)
+checks finite rational estimates for the existing uniform tensor
+algorithm: the product of its variable contraction factors, every
+contiguous segment, the accumulated additive width errors and the
+local table-cost coefficient. The group-count lower bound is explicit.
+Instantiation with the external evaluator, its complete cost envelopes,
+logarithmic asymptotics and finite-alphabet compilation remain ordinary;
+see [the scope](../notes/uniform-tensor-rate-formalization.md).
+
+The library now has 217 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

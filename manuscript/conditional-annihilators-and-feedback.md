@@ -19,6 +19,13 @@ The public stride $N$ reduces the separating sequence to two states;
 their initialization remains to be acquired. Shared factorial blocks
 give a concrete classical cost baseline for this route.
 
+Sections 214–219 give a normalized digit selector, one continuing
+child per state, and initialized shared matrix recurrences. Their
+polynomial acquisition remains the arithmetic target. Section 220
+derives an explicit subexponential rate for the existing uniform
+tensor evaluator and identifies the costs that its polynomial
+extension would have to reduce.
+
 One route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
 A sufficient bounded-attempt interface is polynomial cost and inverse-polynomial success probability. More generally, fresh restarts require a polynomial ratio of mean trial cost to success probability; individual trials may be expensive. Section 24 proves this distinction and a truncation criterion. Efficient arithmetic alone does not establish the success bound.
@@ -15469,3 +15476,138 @@ It also makes the cost accounting explicit: this algorithm retains
 the progression-product coordinate. A different method that acquires
 only a needed correction may avoid that coordinate, but no such
 polynomial expected-work bound has yet been proved.
+
+
+## 220. A quantitative rate for the existing uniform tensor algorithm
+
+The uniform tensor evaluator discussed in the precision-two route
+already gives an unconditional subexponential factoring algorithm.
+Its actual recurrence gives a more explicit rate than the statement
+that its exponent is $o(n)$. This section derives that rate for the
+same algorithm. It does not claim a new factoring construction or
+the best general upper bound.
+
+Use the source's parameters
+
+$$
+ K_0=48,\qquad K_{j+1}=9K_j^{16},\qquad
+ G_j=3K_j^8,\qquad \alpha=11/12.
+$$
+
+At input bit length $n$, the algorithm chooses the largest height
+$\ell$ with $K_\ell^{40}\le n$, apart from a bounded initial range.
+Put $P=K_\ell$ and $H=G_\ell^4$. If $X_j$ is the actual width at
+remaining height $j$, its compression satisfies
+
+$$
+ X_j\le\left(\alpha+\frac2{K_j}\right)X_{j+1}+2G_j^4.
+$$
+
+This is the source's integer inequality N_next after division by
+$12K_j$. The compatible clique dimensions are retained in $X_j$;
+they are not treated as free padding.
+
+Since $K_j\ge48\,2^j$, put $x_j=24/(11K_j)$ and obtain
+
+$$
+ 0\le x_j\le\frac1{22\,2^j},\qquad
+ \sum_j x_j\le\frac1{11}.
+$$
+
+For any finite family of nonnegative $x_j$ whose sum is $s<1$,
+$\prod_j(1+x_j)\le(1-s)^{-1}$. Indeed, the reciprocal factors
+are at least $1-x_j$, and the product of the latter is at least
+$1-s$. Therefore every consecutive segment obeys
+
+$$
+ \prod_{j=d}^{\ell-1}\left(\alpha+\frac2{K_j}\right)
+ \le\frac{11}{10}\alpha^{\ell-d}.
+$$
+
+Each individual contraction factor is at most $23/24<1$.
+Unrolling the recurrence, including its additive terms, consequently
+gives
+
+$$
+ X_d\le\frac{11}{10}\alpha^{\ell-d}X_\ell+2\ell H.
+$$
+
+This decay also controls the intermediate table costs. The level
+ending at height $d$ has exponential cost bounded by
+$14(X_{d+1}+2H)/K_d$ plus its explicitly charged polynomial
+exponent. Its leading term is at most
+
+$$
+ \frac{14}{K_d}\frac{11}{10}\alpha^{\ell-d-1}X_\ell
+ \le\frac7{20}\left(\frac6{11}\right)^d
+       \alpha^\ell X_\ell.
+$$
+
+Thus a late local table does not lose the decay already gained by
+earlier contractions. The bottom enumeration has the same bound
+up to a constant. The source's remaining bounds include the top
+table, every selector path, the modulus and all stored descriptors;
+together they yield an exponent
+
+$$
+ Z(n)=O\left(
+ \alpha^\ell n+\frac nP+P^8n^{3/4}+P^{38}
+ \right).
+$$
+
+Here the top width is $O(n+P^8n^{3/4})$, the accumulated level
+overheads are $O(P^{37})$, and the selector-path and metadata
+exponents are $O(P^{38})$. These are paid parts of the algorithm,
+not assumed unit-cost operations. The complete derivation and
+pinned source interfaces are in the
+[quantitative rate proof](../notes/uniform-tensor-rate.md).
+
+The height definition gives
+
+$$
+ P^{40}\le n<9^{40}P^{640}.
+$$
+
+Hence every displayed remainder is $O(n^{639/640})$. The exact
+parameter growth is
+
+$$
+ \log K_\ell=
+ 16^\ell\left(\log48+\frac{\log9}{15}\right)
+ -\frac{\log9}{15}.
+$$
+
+It follows that $16^\ell$ is within constant factors of $\log n$,
+and therefore
+
+$$
+ \alpha^\ell=\Theta\left((\log n)^{-c}\right),
+ \qquad c=\log_{16}(12/11)>0.
+$$
+
+The fixed finite-alphabet compilation has polynomial overhead in
+$2^{O(Z(n))}$ and in the input length. It preserves the resulting
+deterministic time bound
+
+$$
+ \boxed{2^{O\left(n/(\log n)^c\right)}}.
+$$
+
+This is an ordinary quantitative consequence of the pinned source
+algorithm. [UniformTensorRate.lean](../formalization/Wimmelbilder/UniformTensorRate.lean)
+checks eleven finite estimates within its
+[recorded scope](../notes/uniform-tensor-rate-formalization.md); it does not
+replace the source's entire machine proof or formalize the logarithmic
+asymptotics.
+
+The calculation sharpens the next question. Reducing this geometric
+width upper bound to $O(\log n)$ takes $\Theta(\log n)$ levels;
+the present parameter growth permits only
+$\Theta(\log\log n)$. More levels alone would still leave the local
+table and selector-path costs to control. Nor can a new choice of
+$P$ make all terms in the present displayed upper bound logarithmic:
+the sufficient conditions $n/P=O(\log n)$ and $P^{38}=O(\log n)$
+are incompatible. This is a limitation of that cost certificate,
+not a lower bound on factoring. A polynomial result must improve
+the actual shared acquisition, or acquire the needed scalar without
+executing this full evaluator.

@@ -220,3 +220,52 @@ ordinary proofs. The finite progression/cofactor identities and
 [normalized interpolation core](normalized-progression-selector-formalization.md)
 are Lean-checked within their stated scopes. Neither checked algebra nor the classical
 matrix-block baseline supplies the missing polynomial acquisition.
+
+## 7. What the quantitative tensor route must change
+
+The [existing uniform tensor algorithm](uniform-tensor-rate.md) has
+the explicit unconditional deterministic bound
+
+$$
+ 2^{O(n/(\log n)^c)},\qquad c=\log_{16}(12/11)>0.
+$$
+
+This is a quantitative consequence of its actual recurrence and
+paid machine implementation. Its group parameters obey
+$K_0=48$, $K_{j+1}=9K_j^{16}$; with $P=K_\ell$ and
+$P^{40}\le n<9^{40}P^{640}$, its full exponent is bounded by
+
+$$
+ O\left((11/12)^\ell n+n/P+P^8n^{3/4}+P^{38}\right).
+$$
+
+The contraction product, intermediate tables, selector paths,
+modulus and compilation are all included. The result sharpens an
+existing algorithm's stated rate; it is not a polynomial result or
+a claim of the best available general bound.
+
+For this route to reach the endpoint, a replacement must do both:
+
+1. Reduce the residual contraction to logarithmic exponent. Driving
+   the present geometric width upper bound to $O(\log n)$ takes
+   $\Theta(\log n)$ levels, while its parameter growth supplies only
+   $\Theta(\log\log n)$.
+2. Bound the aggregate acquisition and history evaluation by
+   $2^{O(\log n)}$. More levels, fixed-size gate descriptions or
+   a smaller residual width do not alone pay those operations.
+
+The displayed estimate cannot be made polynomial by tuning $P$:
+making both $n/P$ and $P^{38}$ logarithmic is impossible. This
+rules out that proposed use of the estimate, not an improved
+algorithm or sharper analysis. Fixed-parameter zero padding also
+fails to preserve the source's shrinking width: restoring $K$
+output groups to $G^2$ groups multiplies the dense width metric by
+$G^4/K^2=81K^{30}$. A representation with variable widths would
+need its own bound on the local sums it absorbs.
+
+The direct dyadic scalar remains the narrower target in Sections
+2–6. A successful shared tensor construction can serve that target
+without contracting an arbitrary network. Accept it only after it
+acquires a useful sign or factor on the actual reached family and
+proves the full fixed-input work bound. The next mathematical gain
+must be in that acquisition, not another constant-state description.

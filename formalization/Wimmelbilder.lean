@@ -214,3 +214,4 @@ import Wimmelbilder.ProgressionCofactorChildren
 import Wimmelbilder.NormalizedProgressionSelector
 import Wimmelbilder.BinaryCovarianceTail
 import Wimmelbilder.SharedTailRecurrence
+import Wimmelbilder.UniformTensorRate
