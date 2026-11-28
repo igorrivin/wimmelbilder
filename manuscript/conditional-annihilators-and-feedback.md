@@ -16016,3 +16016,86 @@ A useful next result must acquire the general needed join, or
 preserve enough of it in a changed sampler to prove the required
 joint work and progress bound. Polynomial entry evaluation alone
 does not finish the contraction.
+
+## 223. Combining modular tests while retaining their shared inputs
+
+The acquired geometric family extends to a joint calculation over
+several moduli. Let $I=[a,b)\subseteq[0,T)$ and let every supplied
+$M_j$ divide $T-1$. Put
+
+$$
+ M=\mathrm{lcm}_j M_j,\qquad
+ t=\sum_j t_j(M/M_j)\pmod M.
+$$
+
+Because the same two integers occur in every character,
+
+$$
+ \prod_j\chi_{M_j}(t_jPQ)=\chi_M(tPQ).
+$$
+
+The complete-period formula therefore acquires their joint entry as
+
+$$
+ \sum_{P\in I,Q<T}\prod_j\chi_{M_j}(t_jPQ)
+ =|I|+(T-1)\#\{P\in I:M/\gcd(t,M)\mid P\}.
+$$
+
+This takes polynomial bit work in the supplied list and $\log T$.
+In particular, it preserves the input correlations throughout the
+calculation. The case $M=1$ gives $T|I|$ directly.
+
+Affine changes of each factor separately are also allowed. For
+the phase $\alpha PQ+\beta P+\gamma Q+\delta$ modulo $M$,
+the corresponding entry is
+
+$$
+ \chi_M(\delta)\left(
+ \sum_{P\in I}\chi_M(\beta P)
+ +(T-1)\sum_{\substack{P\in I\\\alpha P=-\gamma\ (\mathrm{mod}\ M)}}
+                   \chi_M(\beta P)\right).
+$$
+
+The congruence is either inconsistent or one arithmetic progression,
+found by gcd and extended gcd. Its intersection with $I$ has explicit
+endpoints, so both sums are geometric. They admit polynomial-cost
+evaluation to any requested absolute precision. The detailed
+[joint construction](../notes/native-arithmetic-gate-compiler.md)
+includes the zero-coefficient cases.
+
+[CompletePeriodCharacterJoin.lean](../formalization/Wimmelbilder/CompletePeriodCharacterJoin.lean)
+checks the actual affine sum over $q$ labelled copies of the residue
+ring and one extra zero. It retains all input labels and weights.
+The interval bijection, modulus composition and bit bounds are ordinary
+proofs; the [formal scope](../notes/complete-period-character-join-formalization.md)
+separates these from the checked finite identities.
+
+There is a sharp distinction between this entry and the count obtained
+after imposing the modular product. Write $T=qM+1$, with $M>1$.
+For each $P$, a complete period contains $\gcd(P,M)$ solutions of
+$PQ=N\pmod M$ if that gcd divides $N$, and none otherwise. The
+one extra point has residue zero. Consequently the count is exactly
+
+$$
+ q\sum_{P\in I}\gcd(P,M)[\gcd(P,M)\mid N]+|I|[M\mid N].
+$$
+
+If $\gcd(N,M)=1$, this becomes
+$q\#\{P\in I:\gcd(P,M)=1\}$, independent of the particular
+unit target $N$. Combining more moduli dividing $T-1$ preserves
+this limitation, because their lcm still divides $T-1$.
+
+Two individually acquired families can nevertheless retain the full
+integer product when joined. For even $T>2$, take $M_-=T-1$ and
+$M_+=T+1$. The first marginal uses a complete period plus one
+point, and the second uses a complete period minus one point.
+Their product modulus is $T^2-1$. Since $PQ\le(T-1)^2<T^2-1$,
+for $0\le N<T^2-1$ the two congruences together are equivalent
+to $PQ=N$.
+
+Their joint character entry is a bounded bilinear sum modulo
+$T^2-1$, over only $T$ values of the second input. Neither marginal
+period formula acquires it. Moreover, an algorithm for each such
+entry would still need to acquire the final target-weighted frequency
+contraction. These are the two remaining operations in this exact
+two-modulus representation.

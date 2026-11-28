@@ -1344,7 +1344,14 @@ explicit. Its standard complex instantiation, gcd parameterization,
 arithmetic-gate application and costs remain ordinary; see
 [the scope](../notes/bilinear-character-sum-formalization.md).
 
-The library now has 219 theorem-bearing modules
+[CompletePeriodCharacterJoin](Wimmelbilder/CompletePeriodCharacterJoin.lean)
+checks the affine bilinear sum over labelled complete residue periods
+and one extra zero, retaining arbitrary finite input labels and weights.
+The physical interval bijection, correlated modulus composition and
+acquisition costs remain ordinary; see
+[the scope](../notes/complete-period-character-join-formalization.md).
+
+The library now has 220 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

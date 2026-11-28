@@ -509,3 +509,140 @@ But exact sums of the resulting phases, and their actual global energy,
 still require a paid construction. The polynomial MID-entry constructor
 above supplies a concrete local operation for that investigation, not
 a complete low-variance contraction.
+
+## 7. Correlated modulus families and their exact scope
+
+The actual labelled-period and weighted affine summations used here
+are checked in
+[CompletePeriodCharacterJoin.lean](../formalization/Wimmelbilder/CompletePeriodCharacterJoin.lean).
+Its [scope note](complete-period-character-join-formalization.md)
+leaves the integer-interval bridge, CRT, congruence acquisition and
+cost analysis below as ordinary proofs.
+
+The geometric-frequency entry remains acquired when several moduli
+share the same input variables. Let $T\ge2$, let
+$I=[a,b)\subseteq[0,T)$, and let the supplied positive moduli
+$M_1,\ldots,M_r$ divide $T-1$. Set
+
+$$
+ M=\mathrm{lcm}(M_1,\ldots,M_r),\qquad
+ t=\sum_{j=1}^r t_j(M/M_j)\pmod M.
+$$
+
+The product of their characters is exactly
+
+$$
+ \prod_{j=1}^r\chi_{M_j}(t_jPQ)=\chi_M(tPQ).
+$$
+
+Consequently the joint entry, with the **same** $P,Q$ in every factor,
+is
+
+$$
+ \sum_{P\in I,\ Q<T}\prod_j\chi_{M_j}(t_jPQ)
+ =|I|+(T-1)\#\{P\in I:D\mid P\},
+ \qquad D=M/\gcd(t,M).
+$$
+
+This is a correlated acquisition, not a product of separately summed
+entries. Its proof is the complete-period calculation of Section 5,
+since $M\mid T-1$. Lcm, phase conversion, gcd and the two interval
+floors have polynomial bit cost in the supplied list and $\log T$.
+In the pairwise-coprime case $M=\prod_jM_j\le T-1$; without
+coprimality it is the lcm, not the product, that measures the combined
+congruence information. The case $M=1$ is trivial and returns $T|I|$.
+
+Public affine offsets also preserve this acquired form. Products of
+characters of separately affine-transformed factors reduce to
+$\chi_M(\alpha PQ+\beta P+\gamma Q+\delta)$, for four acquired
+coefficients modulo $M$. Summing $Q<T$ gives
+
+$$
+ \sum_{P\in I,Q<T}\chi_M(\alpha PQ+\beta P+\gamma Q+\delta)
+ =\chi_M(\delta)\left(
+   \sum_{P\in I}\chi_M(\beta P)
+   +(T-1)\sum_{\substack{P\in I\\\alpha P=-\gamma\ (\mathrm{mod}\ M)}}
+                  \chi_M(\beta P)\right).
+$$
+
+Both sums on the right are acquired geometric sums. For the second,
+put $g=\gcd(\alpha,M)$. It is zero if $g\nmid\gamma$;
+otherwise extended gcd gives one residue $P_0$ modulo $M/g$,
+and intersecting $P_0+(M/g)\mathbb Z$ with $I$ gives the exact
+progression endpoints by integer floors. If $\alpha=0$, test
+$\gamma=0$ separately, without an inverse modulo one. A shift of
+the length-$T$ interval for $Q$ only changes the linear and constant
+coefficients. Thus these offsets need no independent-copy assumption
+and have polynomial acquisition to any specified absolute precision.
+
+There is a precise limitation of the resulting unweighted congruence
+readout. Suppose $M>1$ and write $T=qM+1$. Averaging the joint
+characters against the target phases enforces $PQ=N\pmod M$.
+For each fixed $P$, one complete $Q$ period has
+$g_P=\gcd(P,M)$ solutions if $g_P\mid N$, and none otherwise;
+the final $Q=qM$ contributes $[M\mid N]$. Hence the exact joint
+congruence count is
+
+$$
+ q\sum_{P\in I}g_P[g_P\mid N]+|I|[M\mid N].
+$$
+
+In particular, if $\gcd(N,M)=1$, it equals
+
+$$
+ q\#\{P\in I:\gcd(P,M)=1\},
+$$
+
+independently of which unit $N\pmod M$ is the target. This conclusion
+holds for every prefix interval $I$. It is an exact limitation of this
+unweighted complete-period readout, not an assertion that counting the
+coprime elements of an arbitrary interval has already been acquired.
+Nonunit targets are outside this conclusion; a proper gcd of $N$ and
+$M$ would already give a factor directly. Regrouping the digits while keeping the
+same input range and the condition $M_j\mid T-1$ does not change
+the lcm argument.
+
+There is also an exact way to leave the complete-period class, which
+pinpoints a different joint operation. Let $T>2$ be even and use
+
+$$
+ M_-=T-1,\qquad M_+=T+1.
+$$
+
+Each separate integer-product entry is still acquired. The minus
+modulus uses one complete period plus one point. For the plus modulus,
+one complete period minus its last point gives
+
+$$
+ \sum_{P\in I,Q<T}\chi_{M_+}(tPQ)
+ =M_+\#\{P\in I:M_+/\gcd(t,M_+)\mid P\}
+       -\sum_{P\in I}\chi_{M_+}(-tP).
+$$
+
+These are scalar integer-product probes; no unchanged gate compiler at
+a different auxiliary modulus is being assumed. Since the two moduli
+are coprime, their simultaneous congruences are equivalent to one
+congruence modulo $M_0=T^2-1$. For $0\le P,Q<T$ and
+$0\le N<T^2-1$,
+
+$$
+ PQ=N\pmod {M_-},\quad PQ=N\pmod {M_+}
+ \quad\Longleftrightarrow\quad PQ=N,
+$$
+
+because $PQ\le(T-1)^2<T^2-1$. This pair really can retain the
+full integer-product constraint. However, its correlated entry is
+
+$$
+ \sum_{P\in I,Q<T}\chi_{T^2-1}(\tau PQ),\qquad
+ \tau=(T+1)t_-+(T-1)t_+\pmod {T^2-1}.
+$$
+
+Here the $Q$ interval contains no complete period, and its complement
+in a period has length $T^2-T-1$. Neither individual period formula
+evaluates this joint entry. Even a per-entry algorithm for this bounded
+bilinear sum would still leave the final target-weighted frequency
+contraction to acquire; summing all $(T-1)(T+1)$ frequency pairs is
+not polynomial in $\log T$. Both operations are explicit outstanding
+costs. The two-modulus identity supplies the exact constraint, not an
+unpriced evaluation of it.

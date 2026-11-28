@@ -345,3 +345,106 @@ its correlations in a sampler with a proved cost-to-progress bound.
 Applying the native compiler inside a chirped crossing also needs
 a closure proof for the additional coupled phases. Local gate
 formulas alone do not provide that closure.
+
+## 10. Which remaining theorem would actually close the route?
+
+The endpoint remains unconditional expected-polynomial factoring for
+every fixed semiprime. The native compiler has acquired gate entries
+and the complete middle block; it has not acquired their final
+contraction. The three current routes have different remaining tasks.
+
+**Exact native contraction.** Write $K_I(\gamma)$ for the bounded
+Hankel sum in Section 9. Even a polynomial algorithm for each requested
+$K_I(\gamma)$ would leave its join with the carry tensors, including
+their endpoint pins and coefficient ranges. Summing exponentially many
+output frequencies is not paid by a per-entry bound. A complete result
+must instead acquire the needed carry-weighted contraction, or an exact
+representation whose construction and final join both have polynomial
+total work. It must retain the original interval $I$. The acquired
+geometric-frequency family keeps only a modular product test and cannot
+replace that requirement.
+
+The acquired modular composition gives a smaller next formulation.
+Choose an even power of two $T>N$, with $\log T=O(n)$, and put
+$M_-=T-1$, $M_+=T+1$, $D=T^2-1$. Intersect the requested prefix
+interval with $[0,T)$ and call the result $I$; this retains every
+possible positive divisor of $N$. Each separate character entry
+has a polynomial complete-period constructor. Their joint congruences
+retain the exact integer product for $P,Q<T$. Thus the actual
+all-divisor prefix count is
+
+$$
+ C_N(I)=\frac1D\sum_{\tau\bmod D}\chi_D(-\tau N)K_I(\tau),
+ \qquad
+ K_I(\tau)=\sum_{P\in I,\ Q<T}\chi_D(\tau PQ).
+$$
+
+This replaces the growing-dimensional Hankel expression by one
+bounded two-variable entry and one target Fourier coefficient. It is
+a cleaner arithmetic target for the native route. The two outstanding
+costs are still distinct: acquire $K_I(\tau)$ to controlled absolute
+precision without enumerating $I\times[0,T)$, and acquire its target
+coefficient without enumerating all $D$ frequencies. An exact compact
+representation stable under that last operation, or a useful joint
+sampler with a proved total-work bound, would address both. Separate
+polynomial entry evaluation would address only the first. The
+[correlated modulus calculation](native-arithmetic-gate-compiler.md)
+proves the identities and the individual marginal constructors; it
+establishes neither remaining bound.
+
+**A useful randomized contraction.** The present native independent-edge
+sampler has polynomial acquisition cost but exponentially large variance,
+even after the exact inverse-transform elimination. The translated-crossing
+sampler has a proved subexponential acquisition cost and an unresolved
+energy sum. These are two separate deficits. A changed sampler must
+prove its actual acquisition cost together with a useful fixed-input
+success law; small mean count does not supply either bound. For a native
+chirped construction, first check closure of the actual acquired entries:
+a product of two bilinear `MID` messages generally introduces degree-four
+phases, outside the present complete quadratic compiler. No such closure
+or useful global statistical bound is established.
+
+**The shorter remaining implication is the selector route.** Its public
+initialization, one-child transfer and complete capped scheduling are
+already proved. Only the reached family is required:
+
+$$
+ a=c/D\pmod N,\qquad D=2^{t+1},\qquad c\text{ odd},\quad 1\le c<D,
+ \qquad L=\lfloor B/D\rfloor,
+$$
+
+with the short tail tested before the even rectangle $\ell=2\lfloor L/2\rfloor$.
+On a surviving good chain, $c=p\bmod D$, the unique zero has index
+$i_*<\ell<p$, and the needed output is a verified factor or a residue
+$\delta=(-1)^{i_*}\pmod p$. Exact acquisition of
+$S_\ell(c/D)$ is sufficient. A proved polynomial mean for the entire
+good chain is also sufficient; it need not be decomposed into uniform
+per-call costs. Sections 1–5 then give the endpoint, including all
+off-promise chains and verification. That acquisition theorem is still
+open, not a standing assumption in the desired final theorem.
+
+There is a precise possible bridge from the new native compiler, but it
+does not yet shorten numerical-length iteration. With
+$\chi_N(x)=\exp(2\pi i x/N)$, the acquired complete sum is
+
+$$
+ G_N(c)=\sum_{x,y\bmod N}\chi_N(cxy)=N\gcd(c,N).
+$$
+
+At a separating even rectangle, let $p_*$ be its dividing prime.
+All but the unique zero factor have gcd one, so
+
+$$
+ \frac1N\sum_{i<\ell}(-1)^iG_N(a+i)
+   =(p_*-1)(-1)^{i_*}.
+$$
+
+Thus an acquired exact aggregate would reveal both the bit and the
+factor. The current compiler acquires its individual summands only.
+Exchanging the sums introduces the phase $(a+i)xy$, which is cubic in
+the joint variables and has a bounded index $i$. The quadratic theorem
+does not evaluate it, and direct acquisition still takes $\ell$ terms.
+This identifies the missing transfer rather than asserting one.
+The next advance must change one of these actual acquisition costs or
+prove the required useful sampling law; another compact description
+alone would leave the endpoint unchanged.

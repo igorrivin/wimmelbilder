@@ -230,6 +230,7 @@ MODULES = (
     'UniformTensorRate',
     'TranslatedCrossingSampler',
     'BilinearCharacterSum',
+    'CompletePeriodCharacterJoin',
 )
 
 
