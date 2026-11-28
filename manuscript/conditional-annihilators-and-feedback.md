@@ -10040,3 +10040,109 @@ promise application and conditional expected-time argument are ordinary
 proofs; the count-one branch core was already checked in
 `PrefixParityIsolation`. The remaining arithmetic theorem is a public
 catalogue policy with polynomial $B(n)$ for these actual local targets.
+
+## 146. A boundary-directed source and its shared cancellation test
+
+Let $K=2^n>N$, $S=\lfloor\sqrt N\rfloor$, and let
+$[\ell,r]\subseteq[2,S]$ be the current source interval. If its
+upper child is nonempty on odd arguments, let $a$ be its first odd
+argument. Then $3\le a\le r$, $r+2\le2a$, and $r^2<K$.
+The following interval of odd scales is nonempty:
+
+$$
+ \mathcal C(a,r)=\left\{c\text{ odd}:\;
+ \left\lceil\frac Ka\right\rceil\le c\le
+ \min\left(K-1,\left\lfloor\frac{K-1}{a-2}\right\rfloor,
+                   \left\lfloor\frac{2K-1}{r}\right\rfloor\right)
+ \right\}.
+$$
+
+Indeed its least member is
+$c_0=2\lfloor(K+a-1)/(2a)\rfloor+1$. The inequalities
+$K\le ac_0<K+2a$ and $a^2<K$ give $c_0>a$ and
+$c_0(a-2)<K$. Multiplying the upper product bound by $r$ and using
+$ar<K$, $r+2\le2a$ gives $c_0r<2K$. In particular $c_0<K$.
+Every member of the pool has the exact integer-quotient identity
+
+$$
+            \left\lfloor\frac{cx}{K}\right\rfloor=[x\ge a]
+            \qquad(x\le r,\ x\text{ odd}).
+$$
+
+Thus these public sources agree with the desired source-child pattern
+on the parent. Integer endpoints give the pool cardinality and rank
+map directly. Uniform rank sampling has polynomial expected bit work,
+including rejected ranks; it varies the outside pattern without varying
+the local predicate. The guarded carries enter the readable orbit-prefix
+span through the coherent group descriptors. The two coset guards are
+retained separately.
+
+More generally, suppose acquired binary functions $f_i$ have one common
+nonzero restriction $g$ on a retained set $A$. Let
+$O\lambda=(\sum_i\lambda_i f_i)|_{A^c}$ and
+$s(\lambda)=\sum_i\lambda_i$. Their span contains $g$ extended by
+zero precisely when
+
+$$
+                       O\lambda=0,\qquad s(\lambda)=1
+$$
+
+has a solution. Equivalently, the augmented map $(O,s)$ has rank one
+larger than $O$. A complete outside-kernel basis therefore supplies a
+deterministic witness test: one basis vector must have coefficient sum
+one. If such a vector exists, translation by it interchanges the two
+coefficient-sum fibers in the kernel, so exactly half of its vectors
+are useful. No search through random subsets is needed after acquiring
+that kernel.
+
+The common pattern also shares fingerprint acquisition. If $F_i$ is
+the full-function fingerprint and $G$ that of $g$ extended by zero,
+the outside column is $F_i+G$. For a residue-guarded interval, $G$ is
+an elementary geometric sum acquired once. Sampled kernel conclusions
+require the simultaneous faithfulness event; this identity does not
+make an unfaithful fingerprint exact. All acquisition, elimination and
+rejected proposal work remains charged.
+
+For the initial parent $[2,S]$ this particular source has a complete
+localization obstruction. Here $S+3\le2a\le S+6$. Every pool scale
+has quotient two on
+$[2a,\lfloor3S/2\rfloor]$ and quotient three on $[3a,2S]$.
+For $S\ge36$ both intervals are outside the parent, contain every
+residue class modulo eight, and lie below $K/5$. Thus the scale-three
+and scale-five seed carries are zero there and on the parent. For each
+inside point, an outside point with the same odd residue and common
+carry bit reproduces its entire evaluation row in the initial guarded
+pool, seeds and coarse-mask catalogue. Consequently a combination
+vanishing outside must vanish inside as well:
+
+$$
+                      W\cap\mathrm{Fun}([2,S])=\{0\}.
+$$
+
+This statement covers the whole specified initial pool and its reflected
+guards. Randomizing within that same span cannot remove it. Additional
+translations, different endpoints or outside components of global
+valued rows change the tested space. They remain possible ways to
+acquire the full diagonal target relation.
+
+Expected complexity still concerns the complete reached path. For an
+affine-list representation its node cost depends jointly on term count
+and rank profile; separate averages of those quantities are insufficient.
+The earlier successful-profile cap theorem permits rare large states.
+Suppose the successful size mean is at most $P(n)$ and success has
+probability at least $\sigma(n)>0$. Put $B=\lceil2P(n)\rceil$.
+If every real capped attempt costs at most $Q(n,B)$ and preserves the
+ideal successful runs of size at most $B$, fresh valid retries give
+expected work at most $2Q(n,B)/\sigma(n)$. A compulsory comparator whose
+every affine representation has profile at least $2^k$ cannot have
+that affine mean reduced by reseeding. Retaining its compact prefix
+tensor changes the size being charged. The acquisition target is a
+useful expected-work law for these actual retained representations and
+full tensor certificates.
+
+`BoundaryCarryPool` checks the actual odd-ceiling construction and carry
+quotients. `AlignedPrefixKernel` checks the finite localization
+equivalence, equal kernel-fiber cardinalities and outside-row
+reproduction implication. Group compilation, rank acquisition, the
+initial interval realization and the expected acquisition law have
+the separate ordinary scopes described above.

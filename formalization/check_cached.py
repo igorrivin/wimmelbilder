@@ -169,6 +169,8 @@ MODULES = (
     'CachedPrefixLift',
     'QuarterPrefixCarry',
     'DiagonalPrefixQuotient',
+    'BoundaryCarryPool',
+    'AlignedPrefixKernel',
 )
 
 

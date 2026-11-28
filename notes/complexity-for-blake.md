@@ -17,6 +17,17 @@ $\sum_{x\in\mathcal P_N}\mu_x/s_x$, where $\mathcal P_N$ is the visited
 query set; adaptive shared-state procedures require the
 corresponding conditional or direct total-work bound.
 
+For the affine-list hull routine, that joint quantity includes
+$(T+1)\Phi$, with $\Phi=\sum_i2^{R-r_i}$, $T\le\Phi$ and
+$2^\Delta\le\Phi$. Separate means of term count and rank spread
+do not control it. The [successful-profile cap criterion](aligned-prefix-kernel.md)
+allows a first moment only on successful ideal paths, provided an actual
+whole-attempt work cap preserves the bounded successful paths. A fixed
+comparator requiring profile at least $2^k$ under every affine
+representation cannot average below that bound by reseeding; if reached
+with probability $p_k$, it contributes at least $p_k2^k$. Its compact
+$O(k)$ prefix tensor is a different, potentially cheaper representation.
+
 The new carry-orbit family makes one part of that target concrete.
 [Cached endpoint lifts](cached-orbit-prefix-readout.md) give
 $O(R_Nh^3+P_Nh^2)$ arithmetic for $R_N$ acquired descriptors and $P_N$
@@ -79,6 +90,7 @@ output bits. These symbols are local to that row.
 | Component | Bound | Premise and current scope |
 |---|---|---|
 | [Actual diagonal prefix quotient](diagonal-prefix-quotient.md) | $t\le t_0+q=O(n)$ obligations and total defect injection; active defect at most one between queries and two before the next answer after the first positive upper branch. Conditional expected acquisition $O(nB(n))$ under the paid-gain law | Exact coefficient refinement and finite ledger are Lean-checked; arithmetic partition, ranks and promise consequences are ordinary. All empty-window cuts and outside tensor components survive. Common-support localization can precede Gram costs; global rows require full intersection. The useful acquisition law remains to be proved. |
+| [Boundary-directed carry pool](boundary-directed-carry-pool.md) and [aligned-prefix kernel](aligned-prefix-kernel.md) | Polynomial endpoint count/rank acquisition; a shared outside-kernel basis gives an exact coefficient-sum witness test. The first pool has at most thirteen scales for $S\ge25$ | Actual carry bands and finite localization/reproduction identities are Lean-checked. For $S\ge36$, the entire specified unshifted initial catalogue has zero source localization. A fixed extra-$T_3$ tier of at most sixty raw descriptors and full global-row intersection are next acquisition proposals; no useful-gain probability or numerical test is claimed. |
 | [Base-five quarter and periodic family](base-five-quarter-prefix.md) | Two compact-mask calls per descriptor at $z^2$; $O(Rh^3+Ph^2)$ acquired pair arithmetic. Quarter prefix uses two descriptors plus coarse masks; periodic mixed pairs reduce to lower Gram values | Actual quarter arithmetic and square-sample cost are Lean-checked; group, root, multiscale and runtime realization are ordinary. No base-five numerical implementation yet. Literal sections, arbitrary deeper guards and base-three/base-five mixed pairs are not automatically acquired. |
 | [Readable carry-orbit prefixes](carry-orbit-prefix-contraction.md) and [cached endpoint lifts](cached-orbit-prefix-readout.md) | At most four existing compact-mask requests per translated $F_r$, all at $z^4$; $O(Rh^3+Ph^2)$ arithmetic for $R$ acquired descriptors and $P$ pair readouts. An acquired $t$-feature basis has a fully readable $t\times t$ Gram block | Coherent lifts modulo $2K$ and unreduced pair-endpoint sums retain their phases. Cached descriptor/eager Gram acquisition has passed [small and 2048/4096-bit controls](gate-prefix-controls.md); large field evaluations were outside that protocol. Two coarse masks extend the mathematical family to the physical half-prefix and its multiplicative translates. General threshold acquisition remains open. |
 | [Lazy readable-block contraction](gate-prefix-critical-path.md) | Whole-path mean bound $\mathbb E A+O(h^3\mathbb E R+h^2\mathbb E P)$; mean degrees $a,r,p$ give $\max(a,r+3,p+2)$ when $h\le n$. A readable $t$-dimensional block leaves $d^2-t^2$ residual coordinates | Lazy caching/block integration remains proposed. Correct every source-row RHS by its contracted value; all cache access, field/coordinate work, reductions, provenance, failed acquisitions and verification stay in $A$. Reacquisition is paid again. Correlation is allowed; a useful fixed-$N$ acquisition/progress law is still required. |

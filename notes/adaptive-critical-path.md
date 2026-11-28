@@ -29,6 +29,21 @@ untransported common-support menu, outside-support kernels can reject an
 unhelpful catalogue before Gram acquisition; global rows retain the full
 intersection and cannot be projected onto the local cells.
 
+A [public boundary pool](boundary-directed-carry-pool.md) now acquires
+scales with the exact next-child pattern throughout its parent. For
+candidates with one common pattern, the
+[shared kernel test](aligned-prefix-kernel.md) finds a localized witness
+by testing coefficient sum on an acquired outside kernel; it needs no
+random subset search. The initial pool has at most thirteen scales for
+$S=\lfloor\sqrt N\rfloor\ge25$. For $S\ge36$, explicit outside
+quotient-two and quotient-three bands reproduce every inside evaluation
+row, so its entire unshifted seed/guard catalogue has zero source
+localization. Repeated sampling within that span cannot help. The next
+bounded proposal adds fixed $T_3$ translates to the source catalogue
+(at most sixty raw descriptors), while global transported rows keep
+their separate full-intersection route. Neither enrichment has a proved
+gain law; the generic clipped-coordinate filter is source-only work.
+
 The [base-five refinement](base-five-quarter-prefix.md) supplies another
 readable block: two compact-mask calls per descriptor, physical half and
 quarter prefixes, and exact mixed readout with proper periodic lower
@@ -74,6 +89,16 @@ does not bound pair counts or elimination, and changing a fingerprint
 seed does not improve ideal target readability. Large individual
 profiles are allowed by the existing joint-profile and retry criteria;
 those criteria do not supply the missing arithmetic law.
+
+For an affine-list node, the relevant hull cost contains the joint
+quantity $(T+1)\Phi$, where $\Phi=\sum_i2^{R-r_i}$ controls both
+$T$ and $2^\Delta$. Its expected sum over acquired nodes, rather than
+a product of marginal means, is the direct target. A successful-only
+first moment of total charged size can instead support capped restarts
+when every real capped attempt has bounded work and preserves the
+bounded successful paths. A compulsory comparator's minimum affine
+profile cannot average below its pointwise exponential lower bound;
+retaining its compact prefix tensor changes the charged representation.
 
 In a parallel typed enrichment route,
 [two separated correction blocks](two-block-carry-amalgamation.md),

@@ -903,7 +903,21 @@ ranks, promise-based active cells and expected acquisition costs have
 separate ordinary arguments; see
 [the scope note](../notes/diagonal-prefix-quotient-formalization.md).
 
-The library now has 158 theorem-bearing modules
+[BoundaryCarryPool](Wimmelbilder/BoundaryCarryPool.lean) checks the actual
+odd-ceiling construction, its admissible product bands and exact carry
+quotients on the requested child and two outside intervals. Pool counting,
+group compilation and the full initial-catalogue span consequence are
+ordinary applications; see
+[the derivation](../notes/boundary-directed-carry-pool.md).
+
+[AlignedPrefixKernel](Wimmelbilder/AlignedPrefixKernel.lean) checks the
+actual common-pattern localization criterion, an explicit equivalence
+between the two coefficient-sum fibers of a useful binary kernel, and
+the implication from repeated outside evaluation rows to zero supported
+span. Coordinate acquisition and useful-catalogue probability remain
+separate; see [the scope note](../notes/aligned-prefix-kernel.md).
+
+The library now has 160 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
