@@ -1021,7 +1021,14 @@ for the named complete alignment family. Arithmetic interval and range
 conditions remain ordinary; see
 [the scope note](../notes/hub-triangle-readout-formalization.md).
 
-The library now has 177 theorem-bearing modules
+[SparseMomentAffineReadout](Wimmelbilder/SparseMomentAffineReadout.lean)
+constructs actual same-weight coefficient/value moments, derives span
+inclusion and preservation of every original solution, and proves sound
+binary target readout through an injective field embedding. Probability,
+rank preservation and fast acquisition remain ordinary; see
+[the scope note](../notes/sparse-moment-affine-readout-formalization.md).
+
+The library now has 178 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

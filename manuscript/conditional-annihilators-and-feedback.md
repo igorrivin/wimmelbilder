@@ -11594,8 +11594,13 @@ $$
                                    \qquad 0\le i<d.
 $$
 
-These are sound valued equations for every draw. If $A$ has rank $k$,
-choose a nonsingular $k$-minor. In the corresponding determinant of
+These are sound valued equations for every draw.
+This follows in Lean from SparseMomentAffineReadout:
+it constructs the actual coefficient/value moments, derives span inclusion,
+preserves every original affine solution and gives sound binary target
+readout through the field embedding. For the ordinary completeness proof,
+let $A$ have positive rank $k$ and choose a nonsingular $k$-minor;
+rank zero is immediate. In the corresponding determinant of
 the first $k$ compressed rows, Cauchy--Binet gives the coefficient of
 $\prod_{j\in I}\delta_j$ as that nonzero minor times the Vandermonde
 polynomial in $(\alpha_j)_{j\in I}$. Distinct row subsets have

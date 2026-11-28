@@ -10,6 +10,10 @@ $3/4$, conditional on the actual acquired partition.
 The construction and probability argument below are ordinary proofs,
 independently reviewed but not implemented. No existing frozen source,
 experiment or Lean probability claim is changed.
+The [affine moment formalization](sparse-moment-affine-readout-formalization.md)
+checks same-weight coefficient/value sums, solution preservation, derived
+span inclusion and sound binary readout for every draw. It does not check
+the probability or complexity arguments below.
 
 ## 1. The full row matrix is sparse by columns
 

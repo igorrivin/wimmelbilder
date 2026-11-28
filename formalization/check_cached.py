@@ -188,6 +188,7 @@ MODULES = (
     'OneHotRefinementTransport',
     'MovementSupportedAlignment',
     'HubTriangleReadout',
+    'SparseMomentAffineReadout',
 )
 
 

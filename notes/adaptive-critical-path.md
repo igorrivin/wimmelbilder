@@ -39,10 +39,10 @@ insufficient; a useful construction must break relevant paired duals
 or add a genuinely stronger row family. The theorem is conditional on
 acquired geometry and does not assert that all sampled cuts fail.
 
-The next two tasks can proceed in parallel: complete the planned
-retained-cut replay, which measures the actual useful-rank distribution,
-and formalize the sound valued-moment interface. A separate implementation
-of the fast compression requires its own fixed controls. The unresolved
+The valued-moment interface is now Lean-checked for every draw. The
+declared retained-cut replay measures the actual useful-rank distribution
+using the existing dense engine. A separate implementation of the fast
+compression requires its own fixed controls. The unresolved
 general theorem is useful exact-menu acceptance, not correctness of
 random compressed equations.
 
