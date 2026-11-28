@@ -190,8 +190,11 @@ very small rectangles; the apparent lower feedback is already implied
 by the completed lower negation menu. Root compatibility holds for
 refined unions. Each unexcluded two-member reflection orbit contributes
 one independent bit, preserving the baseline $O(G+J)$ update count.
-The next implementation checkpoint is this stronger sparse compiler,
-followed by a fixed comparison on the retained factor-prefix expressions.
+The stronger sparse compiler is implemented and passes the independent
+small augmented-matrix comparisons. The fixed large comparison uses the
+two retained pre-grid factor-prefix families, with a declared fourfold
+geometric envelope for reflection closure and every original caller
+root and constant included.
 
 **Exact scale acquisition has advanced beyond sampling.**
 For [arbitrary interval unions](boundary-collision-alignment.md), sparse
@@ -208,6 +211,42 @@ checks and the fixed large-width controls pass. The
 declaration, all outcomes and costs. These controls exercise alignment
 acquisition, whose inputs contain no unknown factors.
 
+Two further constructions separate acquisition from stronger equations.
+The [weighted reflection test](whole-mask-low-rank-readout.md) uses one
+shared one-dimensional mask basis to test the symmetrized weight of every
+output. Passing outputs need at most eight root candidates, avoiding the
+Cartesian grid for that upper obligation. This is cheaper acquisition
+of information already in the negation menu; all lower terms stay charged.
+
+The [cell-union alignment closure](cell-union-alignment-closure.md)
+instead enlarges the menu. At most $4E^2$ endpoint-derived scales cover
+every nonconstant alignment among all $2^E$ masks in a supplied
+partition. A bipartite cell graph and its component equations encode
+all aligned unions. The complete finite alignment span therefore has
+polynomial acquisition, with explicit graph, root, row and elimination
+costs. Its next bounded checkpoint is a certifying prototype checked
+against all-unit small references, then declared large modular-width
+partitions. Requested-output span membership is the readout criterion;
+full determination of every cell is a stronger diagnostic.
+
+The [exact random-compression refinement](randomized-sparse-alignment-elimination.md)
+reduces the conservative elimination bound from $O(E^8)$ to expected
+$O(E^6)$ binary operations. Sparse random combinations, followed by a
+complete kernel check, preserve the acquired row space with probability
+greater than $3/4$ per attempt and never accept an incorrect span.
+Graph/root acquisition is shared across attempts. This is an ordinary
+algorithmic proof; the first prototype keeps its deterministic baseline,
+and implementing the randomized refinement is a separate bounded stage.
+
+The [uniform dyadic classification](uniform-dyadic-alignment-collapse.md)
+sharpens that checkpoint. For sufficiently coarse equal dyadic cells,
+the all-scale alignment span already equals the four-symmetry span.
+Uniform partitions test acquisition but cannot show a new row from
+this extension in that range. The prototype therefore also includes
+nonuniform endpoints from the three-band preimage construction, where
+the unique scale three is acquired. Exact span comparisons must still
+establish whether that different alignment adds useful information.
+
 The following structural checkpoint is a decomposition/progress theorem:
 do the reached prefix expressions admit enough such aligned pieces while
 the complete retained representation has polynomial expected visited
@@ -215,6 +254,15 @@ size? Exact alignment can be absent. Every remainder and root readout
 must stay in the expression; matching one piece does not discard the
 rest. The existing cap-and-restart theorem permits rare large profiles
 without requiring every seed or unused prefix to be small.
+
+The [successful-seed refinement](success-weighted-shared-work.md)
+weakens the next probabilistic target further: it suffices to bound
+$\mathbb E[S_N\mid G_N]$ polynomially and to have inverse-polynomial
+$\Pr(G_N)$, provided a public capped attempt preserves the small
+successful paths and has polynomial work on every outcome. The finite
+weighted implication is now Lean-checked. Failed ideal seeds may have
+unbounded profiles; actual failed attempts still pay their guarded work.
+No conditioning oracle is part of this construction.
 
 The [uniform-scale count](uniform-scale-root-blocks.md) now separates
 another candidate policy. A scaled root block captures a fixed solution

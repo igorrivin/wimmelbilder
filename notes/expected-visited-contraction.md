@@ -129,6 +129,13 @@ states the exact finite scope. The arithmetic mean bound,
 acquisition-cost premise, and coupling of an implemented execution
 remain ordinary proof obligations.
 
+The [successful-seed refinement](success-weighted-shared-work.md) needs
+only $\mathbb E[S_N\mid G_N]\le P(n)$, where $G_N$ is verified exact
+completion. Then $B\ge2P(n)$ retains at least half the original success
+mass without any moment bound on failed ideal seeds. Every real attempt
+must still obey its public work guards. Its finite weighted cap and
+supplied-work retry algebra are checked in `SuccessWeightedProfileCap`.
+
 ## 4. The overlap moment retained by a shared cell
 
 For one output coordinate of one acquired grid cell, let

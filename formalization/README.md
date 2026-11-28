@@ -607,7 +607,33 @@ width bounds, the lower complementary-arc proof and the complete sparse
 negation readout remain ordinary proofs. Its target and registered
 umbrella passed with standard axioms only.
 
-The library now has 121 theorem-bearing modules
+[WeightedSymmetricReadout](Wimmelbilder/WeightedSymmetricReadout.lean)
+checks invariant weighted involution cancellation, symmetric binary
+matrix sums reducing to their diagonals, and the actual finite two-sheet
+contraction under a supplied symmetrized-weight invariant and two
+symmetric kernels. The arithmetic quarter-domain realization, modular
+root bounds and shared mask-basis acquisition remain ordinary proofs.
+Its target and registered umbrella passed after two explicit elaboration
+repairs, with no weakened statements and standard axioms only.
+
+[SuccessWeightedProfileCap](Wimmelbilder/SuccessWeightedProfileCap.lean)
+checks truncation using only the successful-seed profile moment. The
+division-free premise $M_+\le Ps$ and cutoff $B\ge2P$ retain at least
+half the success mass. A separate all-outcome work bound and supplied
+finite retry equation yield $2Q/\sigma$. No conditional sampler, execution
+guard or arithmetic success law is formalized. Its target and registered
+umbrella passed on the first attempt with standard axioms only.
+
+[CompressedKernelCertificate](Wimmelbilder/CompressedKernelCertificate.lean)
+checks that output-side linear compression preserves the original kernel,
+and that checking a supplied spanning family for the compressed kernel
+proves exact equality. A failed column is an explicit rejection witness.
+Acquiring the spanning family, finite-dimensional row-space duality,
+random success probability and the elimination cost remain ordinary
+proofs. Its target and registered umbrella passed on the first attempt;
+the printed axioms are `propext` and `Quot.sound` only.
+
+The library now has 124 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -627,7 +653,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 116 modules. Add `--check-quadratic-family-inputs` to the cache
+among its proof modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

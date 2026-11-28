@@ -7082,3 +7082,405 @@ it need not expand a dense dual vector over the original equations.
 An output is determined exactly when its remaining fresh coefficients
 vanish. This is sparse completeness for the stated enlarged menu;
 arbitrary additional scale relations require their own analysis.
+
+## 112. Weighted reflection readout before Cartesian expansion
+
+The preceding symmetry can be recognized on whole masks before acquiring
+the Cartesian grid. Assume $k\ge2$ and split the masks into lower-half pieces
+$A=A_0\sqcup(A_1+H)$ and $B=B_0\sqcup(B_1+H)$, where $M=2H$.
+With $U=A_0\triangle A_1$ and $V=B_0\triangle B_1$, bilinearity and
+the complementary-lift equation give
+$$
+ K_M(N;A,B)=K_M(N;U,V)
+             +K_H(N;A_0,B_1)+K_H(N;A_1,B_0).
+$$
+The two lower terms remain part of the expression. The upper term has
+a useful weighted generalization.
+
+Assume $k\ge3$, let $D$ be the lower-half odd points, and put
+$\tau a=H-a$. For an arbitrary weight
+$Q:D\times D\to\mathbb F_2$, define
+$S(a,b)=Q(a,b)+Q(b,a)$.
+If $S(\tau a,\tau b)=S(a,b)$, then
+$$
+ \sum_{a,b\in D}[ab=N\bmod M]Q(a,b)
+ =
+ \sum_{\substack{a\in D\\a^2=N\bmod M}}Q(a,a)
+ +
+ \sum_{\substack{a\in F\\a^2=H-N\bmod M}}S(a,\tau a),
+$$
+where $F$ is the odd part of $[0,H/2)$.
+
+To prove this, use the disjoint decomposition $D=F\sqcup\tau F$.
+On $F^2$ the two resulting weights are
+$$
+ d(a,b)=Q(a,b)+Q(\tau a,\tau b),\qquad
+ e(a,b)=Q(a,\tau b)+Q(\tau a,b).
+$$
+The hypothesis makes both weights symmetric. Their product kernels
+are respectively $[ab=N]$ and $[a\tau b=N]$, also symmetric.
+Transposition cancels all off-diagonal contributions in characteristic
+two. The first surviving diagonal has $a^2=N$ and combines the
+two reflected root weights. The second has
+$a(H-a)=N$, equivalently $a^2=H-N$, with weight $S(a,\tau a)$.
+This proves the formula. At most eight modular root candidates are
+needed before domain and mask filtering.
+
+Weighted involution cancellation, the symmetric-matrix diagonal sum
+and the finite two-sheet contraction with supplied symmetric kernels
+are Lean-checked in WeightedSymmetricReadout. The arithmetic
+quarter-domain realization, root acquisition and the representation
+bounds below remain ordinary proofs.
+
+For a single rectangle, a particularly small sufficient test is
+stability of the binary mask span $\langle U,V\rangle$ under $\tau$.
+Dependent masks already give zero or an ordinary diagonal root count.
+For independent stable masks the involution on this two-dimensional
+space is the identity, exchange, or one of the two shears. Writing
+$R_t(W)$ for the parity of roots of $w^2=t\bmod M$ in $W$, these
+give respectively
+$$
+ 0,\qquad R_{H-N}(U),\qquad
+ R_N(V)+R_{H-N}(V),\qquad R_N(U)+R_{H-N}(U).
+$$
+For the first shear, $\tau U=U$ and $\tau V=V+U$, so
+$U=V+\tau V$ and the formula follows directly by bilinearity.
+In the identity case simultaneous reflection acts freely on solution
+pairs, giving zero. Four membership columns
+$U,V,\tau U,\tau V$ on their common one-dimensional endpoint atoms
+test all these cases in a linear number of atom visits.
+
+This family includes unequal-cardinality masks: take $V$ to be the
+first physical quarter and $U=V\sqcup\tau V$ the whole lower half.
+For every $k\ge4$,
+$$
+ K_M(N;U,V)=[N\equiv1\pmod8]+[N\equiv7\pmod8].
+$$
+No unit aligns these two whole masks, since their cardinalities differ.
+The joint reflection relation nevertheless reads the count.
+
+For several rectangles, preserve the separate output coordinates:
+$$
+ Q_o(a,b)=\sum_{i=1}^R\alpha_{o,i}1_{U_i}(a)1_{V_i}(b).
+$$
+Acquire the common one-dimensional atoms of all masks and their
+reflections, including gaps. With $E$ atoms, let
+$B\in\mathbb F_2^{E\times d}$ be a full-column-rank basis of these
+$4R$ columns, and retain their coordinates
+$u_i,v_i,\bar u_i,\bar v_i$. For each output form
+$$
+ C_o=\sum_i\alpha_{o,i}
+       (u_iv_i^T+v_iu_i^T+
+        \bar u_i\bar v_i^T+\bar v_i\bar u_i^T).
+$$
+The matrix of $S_o+S_o\circ(\tau,\tau)$ is $BC_oB^T$.
+A left inverse of $B$ proves that it vanishes exactly when $C_o=0$.
+Consequently a zero matrix certifies the whole weighted readout;
+different terms may cancel even when none passes an individual test.
+This construction does not combine distinct requested answers.
+
+A conservative bound is $O(ERd+qRd^2)$ binary field operations,
+where $d\le\min(E,4R)$, plus endpoint, root and index arithmetic.
+The shared basis, coordinates and output matrices use
+$O(Ed+Rd+qd^2+qR+Ek)$ payload bits, with metadata charged separately.
+The root points and their membership evaluations can be shared across
+outputs. This avoids an $E^2$ Cartesian expansion for the certified
+family. It supplies an acquisition shortcut within the negation menu;
+all lower obligations and failed symmetry tests remain charged.
+
+## 113. A polynomial catalogue for every cell-union alignment
+
+Fix a partition of the entire odd-index circle into $E$ nonempty
+interval cells, with $E$ distinct cyclic endpoints modulo
+$P=2^{k-1}$. Include all gaps and split wrapped cells at zero if
+needed. Let $\mathcal W$ consist of all $2^E$ cell unions.
+The exact alignment construction of Section 109 extends to this whole
+family without enumerating its masks.
+
+For any proper nonempty $B=cA$ with $A,B\in\mathcal W$, its positive
+target boundary $b$ is among the supplied endpoints. The anchor
+argument puts $c=2u+1$ among the solutions of
+$$
+ 2u=b-q-1,\qquad
+ (2p+1)u=b-p,\qquad
+ (2p+1)u=b-p-1\pmod P,
+$$
+for supplied endpoints $b,q,p$. Enumerate all such endpoint pairs,
+without choosing masks or signs. The slope-two equations supply at
+most two candidates each and the odd-slope equations one each.
+Thus at most $4E^2$ raw candidates cover every nonconstant alignment.
+The sole-unit case $P=1$ is direct. Empty and full masks supply only
+zero and the known whole-domain permutation-count row, independent
+of scale.
+
+For a fixed candidate $c$, construct a bipartite graph on source and
+target copies of the cells. Its edge $(i,j)$ means
+$cA_i\cap A_j\ne\varnothing$, acquired by an affine modular interval
+count. In odd indices the multiplier is the supplied odd $c$ and
+the offset is $(c-1)/2$; the Euclidean floor-sum counter therefore
+applies. Each vertex has positive degree.
+
+For a connected component $C$, let $U_C$ and $V_C$ be its source
+and target cell unions. Then $cU_C=V_C$. More generally, a pair of
+cell unions is aligned exactly when its source and target selection
+bits agree along every graph edge. These bits are therefore constant
+on connected components. All aligned pairs are precisely
+$$
+ A=\bigsqcup_{C\in J}U_C,\qquad
+ B=\bigsqcup_{C\in J}V_C,
+$$
+for component subsets $J$. The graph encodes all those choices.
+
+Lift the roots of the single target $c^{-1}N\bmod M$ once, and
+locate their source components to acquire every
+$r_C=\#\{a\in U_C:a^2=c^{-1}N\bmod M\}\bmod2$.
+The generating equations for this scale are
+$$
+ K_M(N;U_C,V_C)=r_C,
+$$
+and, for distinct $C,D$,
+$$
+ K_M(N;U_C,V_D)+K_M(N;U_D,V_C)=0.
+$$
+The cross equation follows by applying the root identity to
+$U_C\sqcup U_D$ and adding the two individual identities.
+Equivalently, the product-preserving map
+$(a,b)\mapsto(c^{-1}b,ca)$ exchanges the two cross rectangles.
+
+For an arbitrary component subset, expand its rectangle bilinearly:
+the diagonal terms are the individual root rows and the off-diagonal
+terms are the cross rows. Their sum is the full aligned-union root
+identity. Conversely every generating row is a combination of
+one-component and two-component union identities. Thus the two
+families have exactly the same row span. Candidate coverage and the
+constant-mask row extend this equality over every unit scale.
+
+There are $O(E^2)$ candidate scales and $E^2$ graph edges to test
+for each. The conservative interval-count bound gives
+$O(E^4(k+1)^3)$ graph-acquisition bit work, plus endpoint and index
+bookkeeping; shared root acquisition fits this bound. For each scale,
+every cell-variable occurrence belongs to exactly one generating
+row, indexed by the unordered pair of its source and target
+component labels. Hence there are only $E^2$ raw incidences per
+scale, and $O(E^4)$ over the entire catalogue.
+
+There are at most $E^2$ unknown cell parities and $O(E^4)$ rows.
+Streaming dense elimination has the conservative bound $O(E^8)$
+binary field operations and $O(E^4)$ basis coefficient bits.
+For $q$ supplied dense outputs their span tests add at most
+$O(qE^4)$ field operations. Any retained expanded provenance or
+proof DAG has a separate charged size; basis storage alone does not
+bound it.
+
+This acquires the complete finite menu of whole-mask scale relations
+inside the supplied cell algebra, despite its exponentially many
+masks. Rows, columns, product exclusions and inter-width lifts can
+be retained alongside it. Arithmetic completeness on factor-prefix
+queries, and a bound on the total acquired partitions or their
+expected visited sizes, remain the next quantitative statements.
+
+## 114. Equal dyadic cells need only the four symmetry scales
+
+The complete catalogue has a useful specialization that distinguishes
+acquisition from new information. Let $E=2^s$, $M=2^k$,
+$P=M/2$, $L=P/E$ and $D=2L=M/E$, with
+$k\ge\max(2s,s+2)$. Partition the odd indices into the equal cells
+$[iL,(i+1)L)$. For this family, the entire cell-union alignment
+span of Section 113 is already generated by
+$$
+                              1,\ -1,\ 1+M/2,\ -1+M/2.
+$$
+
+For $s\ge1$, every endpoint is a multiple of the even integer $L$,
+so the slope-two candidate equations have odd right sides and no
+solutions. For endpoints $p=iL$, $b=jL$, reduction modulo $P$
+gives
+$$
+ (2p+1)^{-1}(b-p)=b-p,\qquad
+ (2p+1)^{-1}(b-p-1)=b+p-1.
+$$
+Here $2pb$ and $2p^2$ vanish modulo $P$, and the inverse truncates
+to $1-2p$. The catalogue is therefore exactly
+$c=1+tD$ and $c=-1+tD$, for $t\bmod E$.
+
+Write a physical point in cell $i$ as $a=iD+r$, with odd
+$1\le r<D$. Since $D^2=0\bmod M$, the two target cell labels are
+$$
+                  j=i+tr,\qquad j=-i-1+tr\pmod E.
+$$
+At $t=0$ they give the two perfect matchings. Otherwise let
+$v=v_2(t)<s$ and $h=2^{v+1}$. The condition $D\ge E$ ensures
+that $r$ visits every odd residue modulo $E$. The components are
+the complete bipartite graphs between source labels $i=a\bmod h$
+and target labels $j=a+2^v\bmod h$ in the plus case, or
+$j=-a-1+2^v\bmod h$ in the minus case. Thus there are at most
+$2(s+1)$ distinct graph patterns.
+
+When $v=s-1$, $t=E/2$ and the scale is one of the other two
+displayed symmetries. When $v\le s-2$, each component union is
+invariant under the half-turn $a\mapsto a+M/2$, since its
+cell-label modulus $h$ divides $E/2$. Simultaneous half-turn
+preserves the product and freely pairs every component rectangle.
+All those rectangle parities are therefore zero; root constants
+also vanish by pairing each root with its half-turn.
+
+These are already consequences of the four-scale equations.
+The $c=1$ cross rows give transposition, and the $c=1+M/2$ cross
+rows give
+$x_{i,j+E/2}=x_{j,i+E/2}$. They imply simultaneous half-turn
+covariance, with antipairs covered by transposition and diagonals
+by equal paired root constants. Summing that covariance over each
+invariant component rectangle gives its zero row. Every other
+catalogue row is therefore in the four-scale span, proving the
+claimed equality. For $E=1$ only constant masks occur; for $E=2$
+the catalogue already has only the four displayed scales.
+
+Nonuniform partitions can have additional alignments. For example,
+refine at the endpoints of $B=[0,P/4+1)$ and its three preimage
+bands under $j\mapsto3j+1\bmod P$. The two masks belong to that
+cell algebra and are uniquely aligned by $c=3$ for $k\ge4$.
+Whether its equation adds an independent row to a chosen existing
+menu requires a separate span comparison. The dyadic theorem does
+not apply to those nonuniform endpoints, to arbitrary refinements,
+or to other exact representations.
+
+## 115. Random compression with an exact kernel certificate
+
+The conservative $O(E^8)$ elimination bound in Section 113 can be
+replaced by expected $O(E^6)$ binary operations while preserving the
+complete acquired equation span.
+
+The exact kernel certificate with supplied spanning columns is
+Lean-checked in `CompressedKernelCertificate`. Acquiring those columns,
+row-space duality, the probability calculation and the cost bounds below
+are ordinary proofs.
+
+Include the constants as a final column and write the acquired matrix
+as $A\in\mathbb F_2^{R\times v}$, where $v=E^2+1$.
+The number of rows and nonzero incidences are both $O(E^4)$.
+Choose $t=v+2$, sample an independent uniform binary matrix
+$S\in\mathbb F_2^{t\times R}$, and form $B=SA$.
+Reduce $B$ and obtain a full basis $Z$ of its right kernel.
+Accept exactly when the sparse product $AZ$ vanishes.
+
+We always have $\ker A\subseteq\ker B$. The accepted check
+gives the reverse inclusion because the columns of $Z$ span
+$\ker B$. Equal kernels imply equal row spaces over the finite
+dimensional coordinate space. Thus an accepted result has exactly
+the original affine equations, including their constants. All
+requested output span tests and determined values are preserved.
+
+Let $r$ be the rank of $A$. For each fixed nonzero vector $y$ in
+its image, the entries of $Sy$ are independent uniform bits, so
+$\Pr(Sy=0)=2^{-t}$. A union bound over the $2^r-1$ nonzero
+image vectors gives
+$$
+ \Pr(\ker B\ne\ker A)
+ \le(2^r-1)2^{-t}<\tfrac14.
+$$
+Fresh sketches therefore require fewer than $4/3$ attempts in
+expectation on every fixed matrix. Failed attempts are detected
+by the exact kernel test and yield no claimed completed span.
+
+For each nonzero $A_{ij}$, XOR the $t$-bit column $S_{*,i}$
+into $B_{*,j}$. With $z$ nonzero incidences, forming $B$ costs
+$O(t(R+z))$, including generation of the independent random bits.
+Reduction and kernel acquisition cost $O(v^3)$; the sparse test
+$AZ=0$ costs $O(zv)$. Hence the expected elimination bound is
+$$
+                 O\bigl(v(R+z)+v^3\bigr)=O(E^6).
+$$
+Graph and root acquisition occur only once. Including $q$ output
+span tests, the full bound becomes
+$$
+             O\bigl(E^4(k+1)^3+E^6+qE^4\bigr),
+$$
+with input and index bookkeeping charged as in Section 113.
+Keep the sketch matrix and elimination combinations over its
+$t$ rows as a shared certificate, using $O(vR+v^2)=O(E^6)$
+coefficient/provenance bits. Expanding intermediate combinations
+into original-row coordinates would forfeit the improved work bound.
+
+For an outer attempt making at most $B_0\ge1$ calls, allow
+$\ell=\lceil\log_4(4B_0)\rceil$ sketches per call. The chance
+of any cap is at most $B_0 4^{-\ell}\le1/4$, while every
+attempt now has polynomially bounded work. If fresh inner coins
+do not change the ideal outer path and completed calls return
+canonical row spaces, this bound holds conditional on each ideal
+path. It therefore preserves at least three quarters of any
+specified successful path family, including one of small probability.
+The remaining requirement is an effective arithmetic family of
+partitions with the required expected total size and readout.
+
+## 116. Only successful constructions need a small mean profile
+
+The first-moment criterion in Section 110 can be weakened when an
+ideal construction may fail or diverge. Fix $N$ and let $G$ be
+the event of finite, verified exact completion, with probability
+$s>0$. On that event let $S$ denote the complete visited-size
+ledger. Define it to be zero elsewhere for the following expectation:
+$$
+                         M_+=\mathbb E[\mathbf1_G S].
+$$
+For $B>0$,
+$$
+ \Pr(G\land S\le B)\ge s-M_+/B,
+$$
+because $B\Pr(G\land S>B)\le M_+$. In particular,
+$$
+ \mathbb E[S\mid G]\le P(n),\qquad B\ge2P(n)
+ \quad\Longrightarrow\quad
+ \Pr(G\land S\le B)\ge s/2.
+$$
+There is no size-moment hypothesis on failing seeds. The cutoff
+does not need the extra factor $1/s$ of an unconditional-moment
+bound. The finite rational weighted inequalities, and the separate
+supplied-work retry bound below, are Lean-checked in
+`SuccessWeightedProfileCap`.
+
+For an algorithmic consequence, supply an unconditional public attempt
+that returns verified exact answers or an inconclusive result, preserves
+every successful ideal path with $S\le B$, and costs at most
+$Q(n,B)$ on every outcome. Work and allocation guards must bound
+failed acquisitions as well. Small output descriptors alone do not
+imply that obtaining those descriptors is cheap.
+
+For a computable lower bound $0<\sigma(n)\le s$, fresh attempts
+then have expected total work at most
+$$
+                            2Q(n,B)/\sigma(n).
+$$
+The attempt never tests $G$ in advance and never samples from the
+distribution conditioned on $G$. It uses ordinary seeds, exact
+completion checks and public guards. Within-attempt cost and success
+may be correlated. Polynomial $P,Q,1/\sigma$ therefore suffice,
+even if unsuccessful ideal executions have no finite mean size.
+
+For shared tensors, $S$ may charge each acquired and retained object
+once and every request, update, failed acquisition and readout when
+it occurs. Canonical keys, output coordinates and certificates belong
+to that accounting. Expected acquisition decomposes by discovery:
+$$
+ \mathbb E\sum_{v\in D}A_v
+ =\sum_v\Pr(v\in D)\,\mathbb E[A_v\mid v\in D],
+$$
+with an analogous occurrence sum for uses. For countably many
+nonnegative terms this follows by monotone convergence. Shared objects
+can make the sum smaller than an unfolded expression tree, while
+all actual uses remain charged. Neither uniform sampling of prefixes
+nor independence between discovery and size is required.
+
+For nonlinear processing, bound its actual mean charge or use the
+cap argument. A small mean cell count alone cannot be substituted
+into the sixth-power elimination bound of Section 115. The successful
+visited-size criterion provides an explicit way to use a first moment
+without making that substitution. Its remaining arithmetic premises
+are the successful profile bound and an adequate success probability
+for the actual construction on every fixed input.
+
+The bounded inner sketches of Section 115 fit this interface by their
+conditional coupling. They retain at least three quarters of each
+successful capped ideal path. Combined with the half-mass profile cap,
+this gives success at least $3\sigma(n)/8$ and expected work at most
+$8Q(n,B)/(3\sigma(n))$, when $Q$ includes those bounded sketches
+and all other guarded work. No additional profile moment is needed.

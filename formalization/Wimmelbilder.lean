@@ -119,3 +119,6 @@ import Wimmelbilder.OddMaskAlignment
 import Wimmelbilder.IntegerMixedDifference
 import Wimmelbilder.NegativeCollisionCover
 import Wimmelbilder.ReflectedSpanBound
+import Wimmelbilder.WeightedSymmetricReadout
+import Wimmelbilder.SuccessWeightedProfileCap
+import Wimmelbilder.CompressedKernelCertificate

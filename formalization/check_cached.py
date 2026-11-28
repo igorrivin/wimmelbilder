@@ -132,6 +132,9 @@ MODULES = (
     'IntegerMixedDifference',
     'NegativeCollisionCover',
     'ReflectedSpanBound',
+    'WeightedSymmetricReadout',
+    'SuccessWeightedProfileCap',
+    'CompressedKernelCertificate',
 )
 
 

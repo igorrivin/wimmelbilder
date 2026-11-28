@@ -1,0 +1,413 @@
+{
+  "baseline_declaration": {
+    "bytes": 54015,
+    "path": "code/results/lift-orbit-readout-declaration.json",
+    "sha256": "21e5e6a590667cbd5d3e3f422587131dd938558821f498e227c5eba65659b687"
+  },
+  "baseline_summary": {
+    "bytes": 31217,
+    "path": "code/results/lift-orbit-readout-large-summary.json",
+    "sha256": "fb763223e0849e8a69fa6086773adb504107fc0591cbface2b3127a39fa48d14"
+  },
+  "caps": {
+    "artifact_raw_bytes": 16000000000,
+    "caller_roots": {
+      "max_bit_work": 10000000000000,
+      "max_input_bits": 16384,
+      "max_intervals": 500000,
+      "max_outputs": 4096,
+      "max_payload_bits": 2000000000,
+      "max_root_trials": 200000,
+      "max_terms": 100000,
+      "max_word_bits": 8192
+    },
+    "caller_source_raw_bytes": 1000000000,
+    "controls": [
+      {
+        "key": "max_word_bits",
+        "value": 0
+      },
+      {
+        "key": "max_word_bits",
+        "value": 1
+      },
+      {
+        "key": "max_input_bits",
+        "value": 0
+      },
+      {
+        "key": "max_input_bits",
+        "value": 1
+      },
+      {
+        "key": "max_outputs",
+        "value": 0
+      },
+      {
+        "key": "max_outputs",
+        "value": 1
+      },
+      {
+        "key": "max_input_records",
+        "value": 0
+      },
+      {
+        "key": "max_input_records",
+        "value": 1
+      },
+      {
+        "key": "max_input_intervals",
+        "value": 0
+      },
+      {
+        "key": "max_input_intervals",
+        "value": 1
+      },
+      {
+        "key": "max_cut_candidates",
+        "value": 0
+      },
+      {
+        "key": "max_cut_candidates",
+        "value": 1
+      },
+      {
+        "key": "max_cut_candidates",
+        "value": 16
+      },
+      {
+        "key": "max_cut_candidates",
+        "value": 128
+      },
+      {
+        "key": "max_cells_per_level",
+        "value": 0
+      },
+      {
+        "key": "max_cells_per_level",
+        "value": 1
+      },
+      {
+        "key": "max_cells_per_level",
+        "value": 16
+      },
+      {
+        "key": "max_total_cells",
+        "value": 0
+      },
+      {
+        "key": "max_total_cells",
+        "value": 1
+      },
+      {
+        "key": "max_total_cells",
+        "value": 32
+      },
+      {
+        "key": "max_rectangle_updates",
+        "value": 0
+      },
+      {
+        "key": "max_rectangle_updates",
+        "value": 1
+      },
+      {
+        "key": "max_rectangle_updates",
+        "value": 2
+      },
+      {
+        "key": "max_orbits",
+        "value": 0
+      },
+      {
+        "key": "max_orbits",
+        "value": 1
+      },
+      {
+        "key": "max_orbits",
+        "value": 8
+      },
+      {
+        "key": "max_free_queries",
+        "value": 0
+      },
+      {
+        "key": "max_free_queries",
+        "value": 1
+      },
+      {
+        "key": "max_root_trials",
+        "value": 0
+      },
+      {
+        "key": "max_root_trials",
+        "value": 1
+      },
+      {
+        "key": "max_root_trials",
+        "value": 4
+      },
+      {
+        "key": "max_root_trials",
+        "value": 8
+      },
+      {
+        "key": "max_certificate_bits",
+        "value": 0
+      },
+      {
+        "key": "max_certificate_bits",
+        "value": 32768
+      },
+      {
+        "key": "max_certificate_bits",
+        "value": 65536
+      },
+      {
+        "key": "max_certificate_bits",
+        "value": 262144
+      },
+      {
+        "key": "max_payload_bits",
+        "value": 0
+      },
+      {
+        "key": "max_payload_bits",
+        "value": 32768
+      },
+      {
+        "key": "max_payload_bits",
+        "value": 65536
+      },
+      {
+        "key": "max_payload_bits",
+        "value": 262144
+      },
+      {
+        "key": "max_bit_work",
+        "value": 0
+      },
+      {
+        "key": "max_bit_work",
+        "value": 32768
+      },
+      {
+        "key": "max_bit_work",
+        "value": 100000
+      },
+      {
+        "key": "max_bit_work",
+        "value": 1000000
+      }
+    ],
+    "extraction": {
+      "max_metadata_line_bytes": 16777216,
+      "max_raw_bytes": 8000000000
+    },
+    "failure_capsule_bytes": 4194304,
+    "large": {
+      "max_bit_work": 400000000000000000,
+      "max_cells_per_level": 1048576,
+      "max_certificate_bits": 48000000000,
+      "max_cut_candidates": 16000000,
+      "max_free_queries": 12000000,
+      "max_input_bits": 16384,
+      "max_input_intervals": 500000,
+      "max_input_records": 100000,
+      "max_orbits": 12000000,
+      "max_outputs": 4096,
+      "max_payload_bits": 64000000000,
+      "max_rectangle_updates": 80000000,
+      "max_root_trials": 200000,
+      "max_total_cells": 80000000,
+      "max_word_bits": 8192
+    },
+    "small": {
+      "max_bit_work": 1000000000000,
+      "max_cells_per_level": 65536,
+      "max_certificate_bits": 268435456,
+      "max_cut_candidates": 2000000,
+      "max_free_queries": 300000,
+      "max_input_bits": 16384,
+      "max_input_intervals": 500000,
+      "max_input_records": 100000,
+      "max_orbits": 300000,
+      "max_outputs": 4096,
+      "max_payload_bits": 536870912,
+      "max_rectangle_updates": 2000000,
+      "max_root_trials": 100000,
+      "max_total_cells": 1000000,
+      "max_word_bits": 8192
+    }
+  },
+  "frozen_baseline_hashes": {
+    "check_lift_orbit_readout.py": "8e8af01ec4f79a27b327b109d983f3b6d9bb1fe6d62135ab45018c5e65f23767",
+    "lift_orbit_readout.py": "47fa9473e8e11a176f4a126e44de9f77bb5325d7493f7f81b415b9f0fa1830b6"
+  },
+  "large_pairs": [
+    {
+      "baseline": {
+        "source_summary": {
+          "bytes": 31217,
+          "path": "code/results/lift-orbit-readout-large-summary.json",
+          "sha256": "fb763223e0849e8a69fa6086773adb504107fc0591cbface2b3127a39fa48d14"
+        },
+        "status": "complete",
+        "whole_prefix_determined_mask": 4,
+        "whole_prefix_values_on_determined": 4
+      },
+      "input_bits": 2048,
+      "label": "saved-2048",
+      "output_names": [
+        "factor_initial",
+        "factor_left_half",
+        "quarter_matched",
+        "long_skew"
+      ],
+      "pregrid_binding": {
+        "bytes": 8032469,
+        "packaging_seconds": 2.013092042063363,
+        "path": "code/results/shared-inverse-residuals-saved-2048.json.gz",
+        "sha256": "226bbd0af315d93d70d6f9d484e1c178b5a259cf0d874b59efbd3417f11cd979",
+        "uncompressed_bytes": 46751053,
+        "uncompressed_sha256": "9d57bc11f8039a15fabe7014f1354bbf63d0d21bebe155f48e56f30aed391147"
+      },
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 50117,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 162969,
+            "raw_offset": 0,
+            "raw_sha256": "c7f0ec4ae65ca29a175e1909e8a576ea39e344b05c62e143c8c4a29d3268e6da",
+            "sha256": "2abbad930b58166b6074d87b5c316f0d6c27be10e356ddcdab789dc24a97e643"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-large-archives/saved-2048/return",
+        "encoder_pieces": 29801,
+        "lines": 1,
+        "raw_bytes": 162969,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "c7f0ec4ae65ca29a175e1909e8a576ea39e344b05c62e143c8c4a29d3268e6da",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.02636050002183765
+      }
+    },
+    {
+      "baseline": {
+        "source_summary": {
+          "bytes": 31217,
+          "path": "code/results/lift-orbit-readout-large-summary.json",
+          "sha256": "fb763223e0849e8a69fa6086773adb504107fc0591cbface2b3127a39fa48d14"
+        },
+        "status": "complete",
+        "whole_prefix_determined_mask": 4,
+        "whole_prefix_values_on_determined": 0
+      },
+      "input_bits": 4096,
+      "label": "saved-4096",
+      "output_names": [
+        "factor_initial",
+        "factor_left_half",
+        "quarter_matched",
+        "long_skew"
+      ],
+      "pregrid_binding": {
+        "bytes": 30946391,
+        "packaging_seconds": 8.35483025002759,
+        "path": "code/results/shared-inverse-residuals-saved-4096.json.gz",
+        "sha256": "a71ba7e200e5f0ba64a306e6ede198efc4ea8798acadf4d60f73edbaa8d39627",
+        "uncompressed_bytes": 178765286,
+        "uncompressed_sha256": "9a544ef6b0494a84e337ce3c87ac29b28252e80e46ac9639272b7f79a0a64ad1"
+      },
+      "return_archive": {
+        "chunks": [
+          {
+            "compressed_bytes": 101690,
+            "file": "part-000000.jsonl.gz",
+            "raw_bytes": 333728,
+            "raw_offset": 0,
+            "raw_sha256": "953fec40a3294ab17db1505b25921c2675c3a60a5fca1be12b0119769c23a3b3",
+            "sha256": "6de935d9be45d0b0220905671283ae60e20ea3c62f807507312d869b223e168e"
+          }
+        ],
+        "directory": "code/results/post-grid-product-pass-large-archives/saved-4096/return",
+        "encoder_pieces": 59951,
+        "lines": 1,
+        "raw_bytes": 333728,
+        "raw_chunk_bytes": 33554432,
+        "raw_sha256": "953fec40a3294ab17db1505b25921c2675c3a60a5fca1be12b0119769c23a3b3",
+        "scope": "Checker archival work, separate from producer budgets and counters.",
+        "seconds": 0.055440207943320274
+      }
+    }
+  ],
+  "policy": {
+    "archives": "Frozen32MiB raw-byte chunks; JSON records may cross chunks. Full producer and caller-root results retained unless fixed artifact preflight caps.",
+    "baseline_comparison": "Compare only jointly determined whole-query coordinates against the bound baseline. Empty intersection is explicitly vacuous.",
+    "external_root_evaluation": true,
+    "failure": "Producer/root caps retain their prefixes and continue to the next fixed case. Fatal checker/source/artifact failures retain bounded failure data and stop all remaining cases. No retuning or retry.",
+    "geometric_budget": "A priori fourfold envelope for reflection closure relative to the old large grid/orbit/update/certificate/payload/bit-work limits; signed root trial limit doubled. This is a changed menu with a declared geometric budget, not a same-budget benchmark.",
+    "large_order": [
+      "saved-2048-pregrid",
+      "saved-4096-pregrid"
+    ],
+    "matrix_or_literal_large": false,
+    "retries": 0,
+    "roots": "Each case independently pays source loading, caller-root acquisition, replay and inherited constants. No caller-root work is reused from the baseline or other case.",
+    "source_calls": 0
+  },
+  "schema": "negation-orbit-readout-declaration-v1",
+  "scope": "Exact negation-augmented finite-menu readout. Small original-row matrices and literal inverses are independent oracles; large controls replay certificates and separately acquire caller roots, with no large literal inverses or dense matrix. A completed acquisition may retain unresolved arithmetic queries.",
+  "small": {
+    "feedback_widths": [
+      6,
+      7,
+      8
+    ],
+    "matrix_max_columns": 12000,
+    "max_wall_seconds": 900,
+    "mixed_cases": 64,
+    "mixed_max_bits": 6,
+    "mixed_seed": 202611290121,
+    "quarter_widths": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "self_reflected_widths": [
+      4,
+      5,
+      6
+    ],
+    "single_widths": [
+      1,
+      2,
+      3
+    ]
+  },
+  "sources": {
+    "check_lift_orbit_readout.py": {
+      "bytes": 88735,
+      "path": "code/check_lift_orbit_readout.py",
+      "sha256": "8e8af01ec4f79a27b327b109d983f3b6d9bb1fe6d62135ab45018c5e65f23767"
+    },
+    "check_negation_orbit_readout.py": {
+      "bytes": 46323,
+      "path": "code/check_negation_orbit_readout.py",
+      "sha256": "2a6a369d9ce44caa0eec46617bb34ae72ac86dd74d98b6985a300e1dc28754ca"
+    },
+    "lift_orbit_readout.py": {
+      "bytes": 29845,
+      "path": "code/lift_orbit_readout.py",
+      "sha256": "47fa9473e8e11a176f4a126e44de9f77bb5325d7493f7f81b415b9f0fa1830b6"
+    },
+    "negation_orbit_readout.py": {
+      "bytes": 18254,
+      "path": "code/negation_orbit_readout.py",
+      "sha256": "93ca8b755e4f8375e03a3a103ce4c49cd3885bba1151d71cdd88ce441b36d492"
+    }
+  }
+}

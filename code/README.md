@@ -1075,3 +1075,22 @@ The declaration binds the producer, checker and independent interval
 counter before either numerical phase. The large phase requires the
 matching successful small record. Preserve the committed declaration
 and outcomes when developing a changed algorithm.
+
+The [negation-orbit readout](negation_orbit_readout.py) adds simultaneous
+negation and reflected-root identities to the sparse lift compiler.
+Its [checker](check_negation_orbit_readout.py) compares small cases with
+the original augmented equation matrices and independently replays the
+large certificates. The [controls note](../notes/negation-orbit-readout-controls.md)
+records the declared budgets, retained inverse queries and separately
+charged caller roots. A completed compiler run can leave requested
+factor-prefix outputs unresolved.
+
+In a disposable checkout retaining the bound inputs and declaration,
+with this stage's result destinations absent:
+
+    python3 code/check_negation_orbit_readout.py small --execute
+    python3 code/check_negation_orbit_readout.py large --execute
+
+The large phase requires the matching small result. It uses exactly the
+two saved pregrid families and a geometric budget declared before the
+run. Preserve all source bindings, capped outcomes and existing artifacts.
