@@ -159,3 +159,6 @@ import Wimmelbilder.DiagonalPrefixQuotient
 import Wimmelbilder.BoundaryCarryPool
 import Wimmelbilder.AlignedPrefixKernel
 import Wimmelbilder.TranslatedBoundaryPool
+import Wimmelbilder.DyadicLogBitLift
+import Wimmelbilder.LowSlopePullback
+import Wimmelbilder.FiniteSupportAtomReduction

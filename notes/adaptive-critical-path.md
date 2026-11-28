@@ -42,11 +42,18 @@ localization. Repeated sampling within that span cannot help. The
 [translation-period obstruction](boundary-pool-translation-period.md)
 also rules out the extra-$T_3$ tier for $S\ge96$, and more generally
 all supplied translations with small enough odd common period. The next
-bounded proposal uses a public odd translation near $S$ (still at most
-sixty raw descriptors); global transported rows keep their separate
-full-intersection route. Neither has a proved gain law. The generic
-clipped-coordinate filter has passed static review only; no control has
-been declared or executed for it.
+public tier uses an odd translation near $S$ (at most sixty raw
+descriptors). Its [low-slope reduction](low-slope-source-localization.md)
+now confines every source-supported function to a polynomially acquired
+finite candidate set. For the atom-constant local diagonal menu, direct
+arithmetic on that set supplies every relation this tier could add;
+a large field probe is not needed merely to obtain those relations.
+Useful candidate coverage, a different feature family, or the separate
+full intersection with global transported rows remains the acquisition
+target. The generic clipped filter's [controls](local-gate-support-filter-controls.md)
+completed 151 small and twelve wide outcomes; eight wide matrices
+completed and four capped, all at GF(16) points. These validate the
+implementation, not a wide support rank or actual-prefix gain.
 
 The [base-five refinement](base-five-quarter-prefix.md) supplies another
 readable block: two compact-mask calls per descriptor, physical half and

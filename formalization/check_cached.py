@@ -172,6 +172,9 @@ MODULES = (
     'BoundaryCarryPool',
     'AlignedPrefixKernel',
     'TranslatedBoundaryPool',
+    'DyadicLogBitLift',
+    'LowSlopePullback',
+    'FiniteSupportAtomReduction',
 )
 
 

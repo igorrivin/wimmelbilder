@@ -923,7 +923,21 @@ preimage and even translation shift, and the general carry quotient band.
 The common-multiple witness and function-span application remains an
 ordinary proof; see [the scope note](../notes/translated-boundary-pool-formalization.md).
 
-The library now has 161 theorem-bearing modules
+[DyadicLogBitLift](Wimmelbilder/DyadicLogBitLift.lean) proves the exact
+odd coefficient in $9^{2^j}-1$ and the resulting next-bit toggle for
+any odd current value. The full logarithm loop and its acquisition cost
+are ordinary applications; see
+[the scope note](../notes/dyadic-log-bit-lift-formalization.md).
+
+[LowSlopePullback](Wimmelbilder/LowSlopePullback.lean) checks actual
+carry composition, reflected scales and modular-step exclusion.
+[FiniteSupportAtomReduction](Wimmelbilder/FiniteSupportAtomReduction.lean)
+checks the atom-constant remainder and finite covered-fiber counts.
+The [container theorem](../notes/low-slope-source-localization.md) uses
+these cores with separate ordinary breakpoint acquisition and readout
+arguments; the full compiler and its expected gain are not formalized.
+
+The library now has 164 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

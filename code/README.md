@@ -1268,3 +1268,11 @@ eight GF16 restriction calls completed and four stopped at the declared
 field-operation cap with audited prefixes. These wide calls do not invoke
 the high-degree support filter or claim target gain. The frozen earlier
 gate and compact-mask implementations remain the bound dependencies.
+
+The [initial boundary catalogue](boundary_gate_catalogue.py) is a new,
+unexecuted source. It acquires the public first pool, binary-lifted
+base-three endpoints, derived carry coordinates and the translation near
+$\lfloor\sqrt N\rfloor$, preserving cap prefixes. The
+[implementation note](../notes/boundary-gate-catalogue-implementation.md)
+records its independent static review scope; no support gain or numerical
+control is claimed for this builder.

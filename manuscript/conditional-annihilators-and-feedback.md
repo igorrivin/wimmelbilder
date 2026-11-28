@@ -10204,3 +10204,136 @@ merely from violating the sufficient obstruction bound.
 canonical preimage, even shift and general pool band. The simultaneous
 outside witnesses, group realization and full span consequence are
 ordinary applications; an expected acquisition law remains separate.
+
+## 148. Public endpoint compilation by binary lifting
+
+The boundary scale determines a coherent lift $b=\pm c\pmod{2K}$
+with residue one or three modulo eight. Its required exponent in the
+base-three family can be acquired explicitly. Choose $p\in\{0,1\}$
+from that residue, set $u=b3^{-p}\pmod{2K}$, and acquire
+$k$ with $9^k=u\pmod{2K}$. Then $\lambda=p+2k$ and the prefix
+endpoint is $r=(1-\lambda)\bmod(K/2)$.
+
+For every $j\ge0$ there is an odd integer $v_j$ such that
+
+$$
+ 9^{2^j}=1+2^{j+3}v_j,
+ \qquad v_{j+1}=v_j+2^{j+2}v_j^2.
+$$
+
+Consequently multiplying any odd current value by $9^{2^j}$ preserves
+its lower $j+3$ bits and toggles the next bit. Starting from one,
+choose the bits of $k$ in increasing order until the product equals
+$u$ modulo $2K$. Exactly $h-2$ bit steps suffice for $K=2^h$.
+The inverse of three is also explicit: modulo $2^m$, use
+$(1+q2^m)/3$ with $q=1$ for odd $m$ and $q=2$ for even $m$.
+Verify the completed exponent by direct modular powering.
+
+This uses $O(h)$ bounded-width modular products and $O(h^3)$
+schoolbook bit work per endpoint. The current state and chosen-bit
+prefix suffice for replay; no cyclic-group enumeration or archive of
+all full-width intermediate states is needed. Descriptor acquisition,
+syntactic deduplication and the derived guarded-carry coordinate maps
+remain charged. `DyadicLogBitLift` checks the actual odd-coefficient
+induction and the two next-bit congruences. The complete loop invariant,
+inverse formula, implementation and complexity are ordinary applications.
+
+## 149. The large-translation tier has a finite support container
+
+The proposed translation, $t=S$ when $S$ is odd and $t=S-1$
+otherwise, admits a further exact reduction. Assume $S\ge512$ and
+write $R_t(y)=ty\bmod K$.
+For each initial boundary-pool scale $c$, put $\delta_c=2K-ct$.
+The pool conditions imply
+
+$$
+          0<\delta_c\le K(2a-t)/a<28S,
+          \qquad c<5S.
+$$
+
+The quotient composition identity, reduced modulo two, gives
+
+$$
+ \epsilon_c(R_t y)
+       =1+\epsilon_{\delta_c}(y)+\epsilon_t(y),
+ \qquad
+ \epsilon_3(R_t y)=\epsilon_{3t}(y)+\epsilon_t(y).
+$$
+
+Modulo-eight guards stay modulo-eight guards. Thus the pullback of
+$W_0+T_tW_0$ lies in a guarded carry space with at most
+$m=2q+3\le29$ positive odd slopes, all less than $28S<K/16$.
+Including both base seeds adds only $5$ and $5t$.
+
+The inverse image $A'=R_t^{-1}([2,S])$ has no adjacent points in
+any fixed modulo-eight residue class: the images of $y,y+8$ differ
+by $8t$ or $8t-K$, each too large in absolute value for two points
+of $[2,S]$. In that residue class every carry combination is constant
+between consecutive rational breakpoints $jK/c$. A nonzero combination
+supported in $A'$ can therefore occupy only cells containing a single
+residue-class point. An interior singleton cell has two distinct
+breakpoints less than sixteen apart, belonging to different slopes.
+
+For distinct slopes $c,d$, define
+
+$$
+                    B_{c,d}=\left\lfloor\frac{16cd-1}{K}\right\rfloor.
+$$
+
+Every such close pair satisfies
+$0<|jd-kc|\le B_{c,d}$ with $1\le j<c$, $1\le k<d$.
+Let $g=\gcd(c,d)$. Extended gcd acquires the solutions of
+$jd-kc=e$ as an explicit arithmetic progression. Only nonzero
+multiples $e$ of $g$ in the displayed range are possible; each has
+at most $g$ interior solutions. There are therefore at most
+$2g\lfloor B_{c,d}/g\rfloor\le2B_{c,d}$ close pairs.
+Each contains at most eight odd integers. Adding the first and last
+point of each odd residue class gives a public container $U$ with
+
+$$
+                        |U|\le8+16\sum_{c<d}B_{c,d}.
+$$
+
+Here every $B_{c,d}<12544$. The short determinant ranges and their
+integer solution intervals are acquired without scanning a slope or
+the unit domain. The container construction is polynomial in the bit
+width and the supplied slope/count bounds, with potentially large
+constants. Put $U_A=R_t(U)\cap[2,S]$. Every source-supported
+function in the actual catalogue has support contained in $U_A$;
+the individual point indicators need not themselves belong to it.
+
+This also controls its local tensor information. Suppose the diagonal
+target, the known zero rows and the valued rows are constant on the
+same source/target atom rectangles and supported on $A\times B$.
+In an intersection certificate,
+$T=d(\lambda)-z-p\in W_A\otimes W_B$ is atom-constant and has
+first-coordinate support in $U_A$. A source atom containing any point
+outside $U_A$ forces its whole row in $T$ to vanish. Only atoms
+wholly contained in $U_A$ can remain, and their total number of source
+points is at most $|U_A|$.
+
+All rectangles on these covered source atoms have a direct polynomial
+readout: for each point $x$, acquire $Nx^{-1}\bmod K$ and test its
+target-atom membership. Charge the supplied target partition as well.
+These publicly valued rectangles contain all the local information
+supplied by the readable square. For the semantic diagonal promise
+menu modulo the atom-zero rows, the surviving diagonal values are
+instead obtained by direct tests $x\mid N$ on the covered points.
+No assertion is made that all localized Gram values vanish when none
+of those points divides $N$: other rectangles can contain products
+$N+jK$.
+
+Thus this particular tier's local diagonal information is reproduced
+by direct checks on an acquired polynomial-size candidate set.
+Random choices within the same span cannot add information beyond
+that set. The result leaves global or transported rows outside its
+common-support and atom-constant hypotheses. The remaining acquisition
+problem is effective candidate coverage, a source outside this
+low-slope family, or useful full tensor relations involving those
+global rows. The container enumeration and its complete arithmetic
+application are ordinary proofs, rather than a formalized general
+factorization algorithm. `LowSlopePullback` checks the actual quotient
+composition, reflected-scale identity and modular-spacing exclusion.
+`FiniteSupportAtomReduction` checks the atom-constant remainder
+reduction and exact finite covered-fiber cardinality bounds. The
+breakpoint container and its arithmetic acquisition remain ordinary.
