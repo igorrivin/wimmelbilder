@@ -211,6 +211,7 @@ MODULES = (
     'QuadraticLogMoment',
     'FiniteIntegerDifferenceKernel',
     'PairedSelectorRefinement',
+    'PairedTriangleKernelReadout',
 )
 
 

@@ -1194,7 +1194,15 @@ number of occupied new labels. Physical cut acquisition, kernel values
 and all-scale acquisition costs are ordinary;
 see [the scope](../notes/paired-selector-refinement-formalization.md).
 
-The library now has 200 theorem-bearing modules
+[PairedTriangleKernelReadout](Wimmelbilder/PairedTriangleKernelReadout.lean)
+constructs the actual two-sheet triangle functional and proves that it
+annihilates ordinary, half-turn and periodic-selector rows and their
+entire named span. The original rectangle signature follows from point
+memberships. Low-return rigidity, edge geometry, the all-scale reduction
+and the local no-progress conclusion remain ordinary;
+see [the scope](../notes/paired-triangle-kernel-readout-formalization.md).
+
+The library now has 201 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

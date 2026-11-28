@@ -13986,3 +13986,62 @@ contains at least twenty odd points.
 This conclusion concerns the stated local premise and baseline.
 Previously acquired relations that distinguish the children, or
 refinements of the low query cells, require a different analysis.
+
+PairedTriangleKernelReadout.lean constructs the actual linear functional,
+proves its cancellation on the full named algebraic row span, and
+derives a rectangle's signature from its vertex memberships. The
+interval rigidity, two-sheet graph classification, arithmetic edge
+geometry and complete local-query conclusion above remain ordinary
+proofs.
+
+
+## 200. What separate safe subdivision can prove about cost
+
+Let $N\ge15$ be odd and nonsquare, and put $S=\lfloor\sqrt N\rfloor$.
+Partition a source interval in $[2,S]$ into disjoint integer intervals
+$[l_i,r_i]$, retaining their odd masks $A_i$ and safe odd windows
+
+$$
+ B_i=[\lceil N/r_i\rceil,\lfloor N/l_i\rfloor]\cap\{\text{odd integers}\}.
+$$
+
+Write $m_i=|A_i|$ and $M_0=\sum_i m_i$. For $m_i\ge2$, let $a_i,b_i$
+be the odd source extrema. The reciprocal interval has length
+$N(b_i-a_i)/(a_ib_i)>2(m_i-1)$, so $|B_i|\ge m_i-1$. If $c_i,d_i$
+are its odd extrema, then $c_i>S$ and the product span satisfies
+
+$$
+                 W_i=b_id_i-a_ic_i>2S(m_i-1).
+$$
+
+Suppose each retained dyadic modulus $R_i=2^{w_i}$, with $w_i\ge1$,
+exceeds $W_i$, as
+after the product-span reduction, or still exceeds $N$. The existing
+independent chart bound uses
+
+$$
+              L_i=\min\{2^{\lceil w_i/2\rceil-1},m_i,|B_i|\}.
+$$
+
+Since $m_i-1\le S/2$, either modulus condition makes the integer chart
+cap greater than $m_i-1$, hence at least $m_i$. Thus $L_i\ge m_i-1$.
+A singleton with empty window is assigned $L_i=0$ and still contributes
+one acquired source piece. Omitting empty source masks gives
+
+$$
+                         \sum_i(1+L_i)\ge M_0.
+$$
+
+This holds for every set of cuts, including randomly chosen cuts.
+Consequently this particular sum of independent upper-bound surrogates
+cannot prove polynomial expected work when $M_0$ is exponential in the
+input width. The inequality is not a lower bound on actual execution.
+Shared cancellations, certificates that eliminate whole families and a
+smaller leaf evaluation bound remain possible.
+
+If every nonsingleton also has $W_i<R_i\le R$, then
+$m_i<1+R/(2S)$. The number of nonempty source pieces is therefore at
+least $M_0/(1+R/(2S))$. In a broad top class with $M_0$ of order $S$,
+successive modulus reductions force a corresponding increase in pieces
+until singleton scale. A successful shared contraction must account for
+that increase rather than charging each leaf by the old chart envelope.

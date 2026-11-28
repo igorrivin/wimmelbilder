@@ -105,6 +105,19 @@ proof must exhibit a useful local relation against the surviving duals
 and pay for the needed carry-mask acquisition; merely adding ambient
 rank or changing coordinates is insufficient.
 
+The [safe-subdivision ledger](safe-subdivision-modulus-work.md) rules out
+a separate cost shortcut. For disjoint safe interval leaves with source
+masses $m_i$, the retained-modulus conditions give the old chart
+envelope $L_i\ge m_i-1$, hence
+$\sum_i(1+L_i)\ge M_0$ for every choice of cuts. Random subdivision
+cannot make that particular independent upper-bound surrogate
+polynomial when the original mass is exponential. This is not a lower
+bound on actual execution; it identifies the need for shared
+cancellation or a smaller acquired leaf evaluator. The exact
+[half-turn transfer](half-turn-mask-formalization.md) retains an
+inverse lift-bit weight, so merely moving mixed terms to a smaller
+modulus does not provide that missing contraction.
+
 For unrestricted moment-derived families, endpoint-seed compilation
 remains a different interface. That compiler fixes its
 scale coefficients before varying endpoints; moment-derived scales change

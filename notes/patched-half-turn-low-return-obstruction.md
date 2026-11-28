@@ -4,6 +4,12 @@ The [patched half-turn family](half-turn-kernel-boundary-catalogue.md) has polyn
 
 All arguments are ordinary and symbolic. No numerical calls or new implementation are reported.
 
+The finite paired-triangle functional now has a
+[Lean-checked core](paired-triangle-kernel-readout-formalization.md):
+its named row-span cancellation and actual rectangle signature are
+derived from the constructions. The interval geometry and complete
+all-scale local obstruction below remain ordinary proofs.
+
 ## 1. A short interval cannot return wholly to the low region at a new scale
 
 Let $Q=2^m$, $m\ge3$. Partition the odd residues modulo $Q$ into $e$ nonempty interval cells, one of which is the final hub. All other cells lie in $[1,d]$, and suppose
