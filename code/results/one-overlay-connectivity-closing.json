@@ -1,0 +1,26 @@
+{
+  "schema": "one-overlay-connectivity-closing-v1",
+  "scope": "Literal terminal JSON stdout and process exit status from the single execution of each fixed stage. Capturing and printing stdout are outside the selected driver counters.",
+  "stages": [
+    {
+      "stage": "prepare",
+      "exit_code": 0,
+      "stdout": "{\"binding\": {\"bytes\": 1792, \"path\": \"code/results/one-overlay-connectivity-preparation.json\", \"sha256\": \"f9f0c81a4de184ccabc790c4fc35fae0af44f3ef031ca65c40b3d1ff63d8ed0c\"}, \"closing_io\": {\"bit_work\": 44520310536, \"decoded_input_bytes\": 571914, \"emitted_bytes\": 1792, \"hash_file_bytes\": 673667, \"hash_output_bytes\": 1792, \"input_file_bytes\": 552881, \"integer_conversion\": 15791, \"integer_encoding_bound\": 16272, \"json_encoding_bound\": 193877, \"json_nodes\": 23841, \"live_bits\": 20000000, \"operations\": 2056843, \"output_attempt_bytes\": 1792, \"peak_bits\": 308434168, \"preparation_setup_prepaid\": 1, \"recipe_prepaid\": 1, \"storage_reservation\": 18, \"temporary_output_bytes\": 4996}}\n"
+    },
+    {
+      "stage": "declare",
+      "exit_code": 0,
+      "stdout": "{\"binding\": {\"bytes\": 14208, \"path\": \"code/results/one-overlay-connectivity-declaration.json\", \"sha256\": \"54de74fa0a1f410578c0c668c1b90fab0bef5ab261cdad15cab4fb5e8c44fb6c\"}, \"closing_io\": {\"bit_work\": 42414306104, \"decoded_input_bytes\": 568879, \"emitted_bytes\": 14208, \"hash_file_bytes\": 675460, \"hash_output_bytes\": 14208, \"input_file_bytes\": 554674, \"integer_conversion\": 15728, \"integer_encoding_bound\": 16286, \"json_encoding_bound\": 200006, \"json_nodes\": 23815, \"live_bits\": 17441792, \"operations\": 2083282, \"output_attempt_bytes\": 14208, \"peak_bits\": 305875960, \"recipe_prepaid\": 1, \"storage_reservation\": 17}}\n"
+    },
+    {
+      "stage": "small",
+      "exit_code": 0,
+      "stdout": "{\"binding\": {\"bytes\": 29092, \"path\": \"code/results/one-overlay-connectivity-small.json\", \"sha256\": \"3bc0654d38b67f24604eb46da8ee9318b61a135914e397fd8554bdd0139f70e0\"}, \"closing_audit\": {\"atom_membership\": 426342, \"baseline_coordinate\": 1366, \"bit_work\": 60889379664, \"floor_lattice_step\": 1018, \"floor_state_replay\": 611, \"forest_parent\": 5372, \"geometry_cut\": 144, \"geometry_setup\": 19, \"geometry_window\": 36, \"image_band_setup\": 110, \"inverse_certificate_step\": 113, \"literal_bfs\": 808, \"literal_diagonal_roots\": 34816, \"literal_graph_kernel\": 17408, \"literal_proposal_edge\": 2765, \"live_bits\": 16000000, \"maximum_integer_bits\": 16, \"operations\": 815385, \"parent_range_test\": 114, \"peak_bits\": 19321220, \"producer_ledger_fields\": 627, \"proposal_replay\": 2765, \"reference_integer\": 4115, \"reference_modular_inverse\": 32, \"reference_reservation\": 139, \"reference_seed_hashes\": 16, \"request_square_root\": 20, \"residue_scan\": 78, \"row_reduce\": 300726, \"seed_encoding\": 16, \"seed_expansion\": 16, \"seed_rank\": 14496, \"selected_charge_replay\": 1297}, \"closing_io\": {\"bit_work\": 39877732464, \"decoded_input_bytes\": 1197037, \"emitted_bytes\": 731740, \"float_conversion\": 34, \"hash_file_bytes\": 810455, \"hash_output_bytes\": 731740, \"input_file_bytes\": 1197074, \"integer_conversion\": 60885, \"integer_encoding_bound\": 109476, \"json_encoding_bound\": 4968475, \"json_nodes\": 156399, \"live_bits\": 39798784, \"operations\": 9963507, \"output_attempt_bytes\": 731740, \"peak_bits\": 312232952, \"producer_entry_prepaid\": 34, \"recipe_prepaid\": 1, \"storage_reservation\": 157}}\n"
+    },
+    {
+      "stage": "large",
+      "stdout": "{\"binding\": {\"bytes\": 9681, \"path\": \"code/results/one-overlay-connectivity-large.json\", \"sha256\": \"9b724c50f8d6e81742ee09eea822f6ca4ee851f6bc052292a3a0843a269d6516\"}, \"closing_audit\": {\"atom_membership\": 39064, \"bit_work\": 649212916185218, \"floor_lattice_step\": 102094, \"floor_state_replay\": 51097, \"forest_parent\": 2040, \"geometry_cut\": 32, \"geometry_setup\": 4, \"geometry_window\": 8, \"image_band_setup\": 32, \"inverse_certificate_step\": 92, \"live_bits\": 16000000, \"maximum_integer_bits\": 6143, \"operations\": 1991300, \"peak_bits\": 54521584, \"producer_ledger_fields\": 132, \"proposal_replay\": 1028, \"reference_integer\": 408384, \"reference_modular_inverse\": 8, \"reference_reservation\": 21, \"reference_seed_hashes\": 4, \"request_square_root\": 4, \"residue_scan\": 4, \"seed_encoding\": 4, \"seed_expansion\": 4, \"seed_rank\": 1386960, \"selected_charge_replay\": 284}, \"closing_io\": {\"bit_work\": 5260789277552, \"decoded_input_bytes\": 3929281, \"emitted_bytes\": 2651504, \"float_conversion\": 73, \"hash_file_bytes\": 1542264, \"hash_output_bytes\": 2651504, \"input_file_bytes\": 3929357, \"integer_conversion\": 78594, \"integer_encoding_bound\": 93469, \"json_encoding_bound\": 9448754, \"json_nodes\": 133305, \"live_bits\": 55218176, \"operations\": 24458354, \"output_attempt_bytes\": 2651504, \"peak_bits\": 503522144, \"producer_entry_prepaid\": 4, \"recipe_prepaid\": 1, \"storage_reservation\": 244}}\n",
+      "exit_code": 0
+    }
+  ]
+}

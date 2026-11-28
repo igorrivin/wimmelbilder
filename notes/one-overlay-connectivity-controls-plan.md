@@ -1,13 +1,11 @@
-# Proposed bounded one-overlay certificate controls
+# Bounded one-overlay certificate controls
 
-This is a prospective recipe and resource contract, before source/API design.
-It proposes twelve small cases and four genuine wide cases. It is not an
-executable declaration. The proposed API is
+This fixes thirty-four small cases and four genuine wide cases before any
+producer or independent-reference call. The new producer API is
 `one_overlay_certificate(N, h, seed, proposals_per_cell=16, c=8, caps=None)`.
-A separate source review must fix the API controls,
-independent checker, source bindings and fresh artifact paths before any
-preparation or numerical call. The existing auxiliary-prefix experiment is
-unchanged.
+The driver remains disabled until final independent source/protocol review.
+Root owns the separately gated preparation, declaration, small and large
+stages. The existing auxiliary-prefix experiment is unchanged.
 
 The target is the [one-overlay repair certificate](one-overlay-complete-domain-repair.md):
 complete atom counts, witnessed connectivity of all nonsmall vertices in
@@ -17,7 +15,7 @@ and two-scale menu, not a factor answer or a claim to acquire every star RHS.
 
 ## 1. Fixed inputs and public geometry
 
-Use $c=8$ throughout. The six proposed small pairs $(N,h)$ are
+Use $c=8$ throughout. The six main small pairs $(N,h)$ are
 
 $$
  (899,4),\ (1591,5),\ (2021,5),\ (2491,5),\ (3953,5),\ (4087,5).
@@ -151,9 +149,59 @@ reports a rejection certificate. Missing connectivity, size hypotheses or
 the low-domain parent-range hypotheses gives an exact `inconclusive`
 diagnostic. It is not positive alignment gain.
 
-## 4. Proposed ceilings and retained outcomes
+## 4. Exact input controls, ceilings and retained outcomes
 
-These are pre-run resource ceilings for source/API review, not measured
+After the twelve main small cases, use `(N,h,seed)=(15,1,0)` to check
+`inconclusive/insufficient_source_mass`. Then use the following ten invalid
+controls, each changing only the named argument of the default request
+`(899,4,0,proposals_per_cell=16,c=8,caps=None)`, in this order:
+
+| Label | Changed argument |
+|---|---|
+| N-bool | `N=True` |
+| N-even | `N=900` |
+| class-zero | `h=0` |
+| class-above-root | `h=5` |
+| seed-negative | `seed=-1` |
+| too-many-proposals | `proposals_per_cell=17` |
+| zero-small-threshold | `c=0` |
+| caps-list | `caps=[]` |
+| unknown-cap | `caps={"unknown":1}` |
+| overwide-cap | `caps={"max_operations":1<<64}` |
+
+All ten return `invalid`, including invalid cap constructors. No exception
+is expected from a declared constructor control. Exact integer types are
+required; the API excludes booleans. Valid inputs have odd $N\ge15$,
+$1\le h<n$, $2^h\le\lfloor\sqrt N\rfloor$, unsigned 64-bit seed,
+$0\le\mathrm{proposals\_per\_cell}\le16$, and unsigned 64-bit $c\ge1$.
+The cap dictionary has only known keys and unsigned 64-bit values.
+
+The last eleven small cases change one cap in the same default request:
+
+| Cap | Value | Expected retained stop |
+|---|---:|---|
+| max_input_bits | 9 | Observed input width 10, before `input_words` |
+| max_integer_bits | 43 | Input preflight requires 44 bits |
+| max_base_cells | 0 | Complete base geometry retained |
+| max_atoms | 0 | First exact count retained, entered atom uncommitted |
+| max_payload_bits | 0 | Initial input precharge rejected |
+| max_certificate_bits | 0 | Initial input precharge rejected |
+| max_bit_work | 0 | Initial input precharge rejected |
+| max_inverse_steps | 1 | One completed Newton step, next step entered |
+| max_floor_steps | 1 | One completed floor iteration, next entered |
+| max_edge_proposals | 2 | Forced edge and first sampled edge retained |
+| max_finalizations | 0 | All prescribed proposals retained, no certificate |
+
+Each requires `resource_limit` with exactly the named cap as its reason
+and a checked `{cap,requested,limit}` rejection. Thus the small total is
+$12+1+10+11=34$. The four wide cases remain in width order, then seed order.
+Main small cases allow certified or inconclusive outcomes, except the two
+predeclared no-pair cases. Unexpected default small resource exits are
+fatal. Wide cases allow certified, inconclusive or retained resource exits;
+the next fixed wide case is still attempted after any of those outcomes.
+No case is added, retried, repaired or replaced.
+
+The per-invocation producer ceilings are pre-run limits, not measured
 costs or promised completion times:
 
 | Quantity per invocation | Ceiling |
@@ -165,22 +213,39 @@ costs or promised completion times:
 | Expanded seed bits | 3,000,000 |
 | Exact floor-sum requests | 128 |
 | Total floor-sum Euclidean iterations | 1,100,000 |
+| Total Newton inverse steps | 64 |
+| Finalizations | 1 |
 | Selected charged operations | 10,000,000 |
 | Selected charged bit work | $10^{14}$ |
 | Live logical payload / retained certificate bits | $2\cdot10^8$ / $10^8$ |
 
-Inverse-helper work, seed hashing, all rejected precharges, count calls,
-point maps, lookups, duplicate edges, forest updates and output must be
-included. A count cap preserves its current paid Euclidean state and all
+The source records accepted precharges for input, inverse helpers, seed
+hashing, count calls, point maps, lookups, duplicate edges and forest updates.
+Before retaining an admitted $N$, `input_words` reserves $8(n+256)$ bits
+and charges $64(n+256)$ bit work; the $4(n+1)$ intermediate-width guard
+precedes parity arithmetic. An overwidth input retains only its width.
+`begin` first retains the entered operation and requested precharge, then
+tests operations/work/storage caps. A rejected general precharge is not
+added to the accepted operational totals. A later operation-specific guard
+can reject after that operation's precharge was paid. The independent
+checker replays these distinctions. Every call separately prepays the
+source's diagnostic allowance of $10^6$ selected bits and 262,144 retained
+bits, plus the driver's fixed entry allowance in section 6.
+For every non-constructor outcome, it reconstructs exact selected operation,
+bit-work, retained-certificate and payload-reservation totals from entered
+events, saved widths and the already checked floor-step states. Constructor
+diagnostics are checked separately. Exactness concerns this accounting
+model, not machine instructions, CPU time or resident memory.
+
+A count cap preserves its current paid Euclidean state and all
 previous counts. A point/forest cap preserves the entered proposal and
 acquired point/membership prefix. A resource exit has no completed rejection
-or target-answer field. Cases are not retried, repaired or replaced.
-
-The exact API invalid-input and active-cap fixtures must be added at the
-source-design review, before freezing the checker. They must cover a
-partial count, a post-count edge prefix and a finalization stop, not merely
-zero caps on inactive operations. This draft does not authorize running
-the sixteen main recipes without those reviewed gates.
+certificate or target-answer field. The certificate is present exactly
+when status is `certified_no_local_gain`. Unexpected ordinary exceptions
+return `internal_error` with bounded exception type and acquired state;
+that status is archived and stops the phase. An external `BaseException`
+before producer return can prevent recovery of its internal local state;
+the driver retains the entered-case and phase prefix, and never retries it.
 
 ## 5. Independent checks and publication boundary
 
@@ -201,12 +266,110 @@ the triangle or known-star coefficient certificate directly. No unit-domain
 enumeration, full-overlap graph acquisition, arbitrary root values or
 complete target-value table is claimed for these controls.
 
-Use one cumulative independent audit ledger and separately bounded
-metadata/serialization and emergency-retention ledgers. Reuse immutable
-archive primitives selectively; retain full acquired prefixes and exact
-pending/entered/completed counters. Fresh preparation and declaration must
-bind all sources, fixtures, exact cases, ceilings and destination paths;
-declaration serialization must round-trip exactly before any main phase.
-Root owns sequential execution after those reviews. Numerical observations
-belong in a new controls note, never in the mathematical theorem or in the
-already frozen auxiliary experiment.
+Use one cumulative independent audit ledger. It has 100,000,000 charged
+operations, $10^{19}$ selected bit work, 128,000,000 logical live bits,
+32,768 intermediate bits, 8192 input bits and 3,000,000 seed bits. Literal
+enumeration is restricted to at most 12 input bits; geometry is bounded by
+nine cells and eighteen atoms. A separately reserved 16,000,000-bit arena
+covers persistent checked summaries. Per-case scratch is released only
+after its producer and audit objects are archived; cumulative counters and
+peaks persist. The checker uses a last-ordinate reciprocal floor recurrence,
+distinct from the source's forward Euclidean loop. Replaying that source
+loop checks prefixes and charges, while the distinct recurrence checks its
+mathematical result. No reference failure is accepted as a producer answer.
+
+## 6. Bounded driver, bindings and phase gates
+
+The new driver is `code/run_one_overlay_connectivity.py`; the producer is
+`code/one_overlay_connectivity.py`, and the independent validator is
+`code/check_one_overlay_connectivity.py`. The latter has no executable CLI.
+Preparation binds all three sources, this plan, and the two saved fixture
+files. The fixed fixture SHA-256 values are respectively
+`8272fd5ec84c4cfc96b850a6b55d43dad72ee83e095aa6c2ed571fc9abf52af2`
+and `8fdefd9d360619b40f16f18a0e34d45dafc7cc16e914a7c07dd237daf0d737fc`.
+Metadata checks compare the saved eight checked prime certificates and
+twelve modular-power checks, input values and factor widths; they do not
+repeat any primality, producer or arithmetic-reference calculation.
+
+Preparation verifies fresh destinations, bounded JSON round-trip,
+oversize-record/unsupported-shape/nonfinite/fresh-path rejections, and the
+actual 34/4 metadata design's encode/decode equality. Declaration requires
+successful matching preparation, retains its byte/hash binding, and
+round-trips the actual declaration through the bounded encoder/decoder
+before writing. Every numerical phase rechecks exact declaration equality
+and all current source/plan/fixture bindings. Large additionally requires
+the accepted 34-case small summary, absence of its failure capsule, exact
+case order/status/reasons, and every saved producer/audit binding and header.
+It does not rerun any small arithmetic. Final source bindings are checked
+again before each success summary.
+
+The separately charged driver limits are:
+
+| Quantity per stage | Ceiling or prepayment |
+|---|---:|
+| Metadata / individual producer or audit JSON | 8 MiB / 128 MiB |
+| Persistent emitted JSON per stage | 2 GiB |
+| JSON nodes / nesting depth | 2,000,000 / 64 |
+| JSON integer width / decimal-token digits | 12,288 bits / 4096 digits |
+| Selected IO/conversion operations / bit work | $10^9$ / $10^{17}$ |
+| Logical live IO/conversion storage | $2^{37}$ bits |
+| Recipe construction prepaid work | $10^{10}$ bits |
+| Metadata setup prepaid work / storage | $10^7$ bits / 4,000,000 bits |
+| Each producer entry, including invalid constructors | 1,048,576 bits |
+| Persistent recipe and summary arenas | 16,000,000 bits each |
+| Accepted producer work plus diagnostics per phase | $4\cdot10^{15}$ bits |
+| Emergency acquired-producer JSON / separate bit work | 128 MiB / $10^{17}$ |
+| Final failure capsule / separate bit work | 8 MiB / $10^{15}$ |
+
+The IO ledger charges bounded shape walks, a quadratic
+$64(w+1)^2$ integer-encoding envelope, byte encoding/decoding, quadratic
+decimal-token conversion, loading, hashing and emission. Repeated checks
+are charged again. Read buffers, encoded buffers and decoded object arenas
+are reserved before allocation and remain live until their contents are
+released. The conservative retained-object factor is 512 bits per decoded
+byte; these are logical bounds, not measured Python heap or RSS. Temporary
+metadata round-trip output is separately charged. Producer and reference
+operational work is separate from this ledger; contained primitive charges
+are not added a second time. Closing CLI ledgers include the final summary
+serialization omitted from the summary's own pre-write snapshot. Later
+stdout formatting, transcript capture and external audits are outside the
+selected IO proxy.
+
+The driver writes each full acquired producer object **before** independent
+verification, reloads its bounded saved bytes, checks exact equality, then
+invokes `verify_result(result,request,audit,literal=...)`. Its audit report
+and compact checked outcome are saved afterward. Inconclusive outcomes and
+all declared caps remain outcomes. Unexpected statuses, audit failures,
+global budget exhaustion or packaging failures stop the remaining suffix.
+`pending_including_active`, entered call count, active index and completed
+count distinguish the current attempted case from genuinely unattempted
+cases. The failure capsule retains that prefix, acquired checked diagnostics,
+paid counters and active IO/reference state. If the acquired producer has
+not been successfully archived, a separate emergency ledger first attempts
+one bounded producer write. Failure of that attempt does not consume the
+separate final-capsule allowance. Arbitrary filesystem failure can prevent
+both writes; the closing diagnostic retains their counters and locators.
+No failed phase is accepted merely because a partial or completed-looking
+summary exists beside its failure capsule.
+
+Fresh artifact paths are `code/results/one-overlay-connectivity-` followed
+by `preparation.json`, `declaration.json`, `small.json` or `large.json`.
+Each numerical phase has its own `small-artifacts/` or `large-artifacts/`
+directory, with `case-NNNN-producer.json` and `case-NNNN-audit.json` pairs.
+Failures use `prepare-failure.json`, `declare-failure.json`,
+`small-failure.json` or `large-failure.json`; acquired emergency objects use
+`small-emergency-producer.json` or `large-emergency-producer.json`.
+The driver creates no progress files and owns no closing-transcript path;
+root captures closing stdout separately. Existing destinations are never
+overwritten.
+
+After the exact source/plan seal and root's sequential review, the CLI
+commands are `python3 code/run_one_overlay_connectivity.py prepare`, then
+`declare`, then `small`, then `large` with the same executable prefix.
+Each gate must succeed before the next command. Root reviewed the exact
+producer, checker, driver and plan, then enabled only the driver before
+preparation. Its enabled bytes enter the recorded source bindings. No
+source, plan, case, cap or result may be changed or retried after the first
+stage executes; a revised protocol requires fresh versioned files and paths. Numerical observations belong in a new
+controls note, never in the mathematical theorem or the frozen auxiliary
+experiment.

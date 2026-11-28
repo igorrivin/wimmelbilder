@@ -1346,3 +1346,15 @@ without final readouts. The independent complete reference checked all six
 geometries. The [controls record](../notes/auxiliary-prefix-alignment-controls.md)
 retains every outcome, archive binding and closing cost, with producer,
 reference and packaging work separated.
+
+The [one-overlay certificate producer](one_overlay_connectivity.py) counts
+the actual Boolean atoms and retains a bounded point-edge search for the
+complete selected-scale menu modulo small-atom stars. Its
+[fixed controls](../notes/one-overlay-connectivity-controls.md) passed all
+34 small and four genuine 2048/4096-bit outcomes. Six small calls produced
+known-star no-local-gain certificates; all four wide calls completed their
+prescribed searches but remained inconclusive because nonsmall connectivity
+was not certified. No wide target answer or no-gain conclusion follows.
+The independent checker uses full literal graphs on small inputs and exact
+counts plus explicit-edge/forest replay at wide inputs. All raw outcomes,
+named cap prefixes and separate closing work ledgers are retained.
