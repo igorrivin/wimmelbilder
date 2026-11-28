@@ -12599,3 +12599,154 @@ Thus polynomial trial cost and an inverse-polynomial reached-history
 useful-template rate would give expected polynomial factorization with
 constant geometric dimension. This is a conditional theorem. The arithmetic
 coverage law for this precise interval-only policy remains to be proved.
+
+
+## 183. Compile bounded-atom stars without inverse variables
+
+The endpoint compiler can include more known rows than the initial menu of
+Section 181. Fix a positive constant $c$. For each potential atom
+$A_\alpha(y)$, its size exceeds $c$ exactly when there are ordered witnesses
+
+$$
+ 0\le u_0<u_1<\cdots<u_c<P,\qquad u_i\in A_\alpha(y).
+$$
+
+For each fixed complement-branch choice, include the $2k$ seed coordinates,
+these $c+1$ points and $k$ canonical quotients per point. All constraints
+are linear, with total dimension
+
+$$
+                    2k+(c+1)(k+1).
+$$
+
+Their bounded-polytope projection gives the seed set with at least $c+1$
+points. Take its complement relative to the finite seed universe and
+intersect with the nonempty-atom flag. This compiles the exact flag
+$1\le|A_\alpha(y)|\le c$. As before, projected branches are combined by
+set union, and complements are taken only after projection. The number
+of predicates and branch choices remains fixed when $e,k,c$ are fixed.
+Singletons are the case $c=1$, of total dimension $4k+2$.
+
+Conditioned on this flag, adjoin every coefficient row
+$\mathbf e_\alpha\otimes\mathbf e_\gamma$ to the structural known menu.
+Their right-hand sides need not be decided during endpoint compilation.
+After a seed is selected, enumerate the at most $c$ points of the atom
+using exact clipped counts and unranking. For the physical odd point
+$x=2u+1$, compute $Nx^{-1}\bmod K$ and its target atom. Write
+$X_\alpha=\{2u+1:u\in A_\alpha\}$ for the physical odd atom.
+The actual value of the whole atom-star row is
+
+$$
+ \kappa_N(\mathbf1_{X_\alpha}\otimes\mathbf1_{X_\gamma})
+ =\sum_{x\in X_\alpha}[Nx^{-1}\bmod K\in X_\gamma]\pmod2.
+$$
+
+All inverses exist modulo $2^n$. This is a polynomial acquisition from at
+most $c$ points; no inverse partner or product of seed variables enters
+the structural projection. Every acquired value remains part of the
+readout certificate. Coefficient-span readability is tested with these
+known unit rows; no unknown target value is assumed.
+
+Thus fixed-template counting and selection, and growing-scale existence
+search, extend to bounded-atom stars for any fixed $c$. Their scale-subset
+argument still applies because these extra baseline rows depend on the
+endpoint seed but not on which declared scales are selected. This is an
+ordinary extension of the fixed-dimensional construction. A growing $c$
+would grow the projection dimension, and seed-dependent refined
+product-range zeros still require a different argument.
+
+The supplying-scale exponent can also be reduced by the actual baseline
+quotient. After substituting symmetry, root diagonals, inherited zeros and
+bounded-atom stars, let $\Gamma$ be the simple graph of remaining unordered
+coordinates on $E$ present atoms. Include isolated vertices when counting
+its $c_\Gamma$ components. Margins have incidence rank $E-c_\Gamma$,
+so the remaining cycle dimension is
+
+$$
+ d_\Gamma=|\mathrm{Edges}(\Gamma)|-E+c_\Gamma
+              \le\frac{(E-1)(E-2)}2.
+$$
+
+The promise and prior certified rows can reduce this dimension further;
+subtract one for the promise only when its coefficient is independent.
+Write $d$ for the actual residual dimension. The bounded scale witness
+applied in these quotient coordinates gives at most $d$ supplying scales.
+A spanning forest supplies those coordinates. Enumerating the fixed number
+of baseline flag patterns allows their separate $d$ values, or one may use
+the uniform upper bound $(E_*-1)(E_*-2)/2$. Thus the scale-subset search
+can replace the earlier exponent $E_*^2$ by this smaller bound. The quotient
+and its scalar corrections remain acquired; this ordinary application does
+not add unknown target rows to the baseline.
+
+## 184. Hidden-seed dual hitting implies template coverage
+
+One sufficient arithmetic route to the useful-template law does not require
+finding a good endpoint seed beforehand. Fix a reached true-class interval,
+public overlay coefficients and one endpoint seed $y_*$ whose existence is
+used only in the proof. In its binary coefficient space $V=\mathbb F_2^D$,
+let $B$ be the known baseline, $t$ the requested target and $R_a$ the full
+added row family at odd scale $a$. Define the target witnesses
+
+$$
+ \mathcal Z_t=\{z:\langle b,z\rangle=0\ (b\in B),\quad
+                         \langle t,z\rangle=1\}.
+$$
+
+Suppose a public scale distribution $\mu$ has, at this same seed, the bound
+
+$$
+ \Pr_{a\sim\mu}\{\exists r\in R_a:\langle r,z\rangle=1\}
+                      \ge\varepsilon
+ \qquad(z\in\mathcal Z_t).
+$$
+
+Draw $m$ independent scales. The probability that a fixed witness survives
+all draws is at most $(1-\varepsilon)^m$. Binary duality says the target
+remains unreadable precisely when some target witness survives. Therefore
+
+$$
+ \Pr\{\text{target unreadable at }y_*\}
+ \le |\mathcal Z_t|(1-\varepsilon)^m
+ \le2^D e^{-\varepsilon m}.
+$$
+
+Using the acquired baseline quotient from Section 183 replaces $D$ by its
+residual dimension $d$ in these bounds. Different witnesses need not have
+independent survival events. A list of
+length at least $(D\log2+\log(1/\delta))/\varepsilon$ makes this
+probability at most $\delta$.
+
+FiniteBinaryDualHitting.lean constructs the actual coordinate separator,
+represents it by binary dot coefficients, and proves the scale-hit/readability
+equivalence. It bounds the finite target-witness count and derives weighted
+unreadability at most $2^D\delta$ from individual survival mass at most
+$\delta$. The independent-draw product estimate and its exponential bound
+above remain ordinary applications of this checked finite statement.
+
+There is also a rank argument. Until the target enters the accumulated
+span, choose for analysis a witness annihilating that entire span. The
+next fresh scale hits it with probability at least $\varepsilon$, forcing
+a strict span increase. There are at most $D$ increases, so the expected
+number of draws to readability is at most $D/\varepsilon$. A cap
+$m\ge2D/\varepsilon$ gives success at least one half. The algorithm need
+not know this chosen witness or $y_*$; it samples the public list and then
+runs the endpoint existence compiler. Readability at $y_*$ guarantees that
+the compiler's good pool is nonempty, even if it returns a different seed.
+
+With an inverse-polynomial $\varepsilon$ at every reached state, this
+would supply the constant useful-template probability required by Section
+182 using a polynomial scale list. Acquisition and the compiler's polynomial
+dependence on list length remain in the trial cost. The quantitative
+arithmetic hit law is not established by finite-dimensional saturation.
+
+The single hidden seed is sufficient, not necessary. The actual event is
+
+$$
+ \exists y\ \forall z\in\mathcal Z_t(y)\ \exists i:
+              R_{a_i}\text{ contains a row pairing nontrivially with }z.
+$$
+
+Its probability can be large while each fixed seed succeeds rarely, since
+the successful endpoint may depend on the sampled list. Directly bounding
+this event preserves that additional possibility. The compiler respects
+this quantifier order by choosing endpoints after acquiring the scales.

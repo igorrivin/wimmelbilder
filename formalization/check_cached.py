@@ -199,6 +199,7 @@ MODULES = (
     'SharedPacketLinearRepair',
     'BoundedScaleSpanWitness',
     'ConstantGeometryDescent',
+    'FiniteBinaryDualHitting',
 )
 
 

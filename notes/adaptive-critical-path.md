@@ -46,8 +46,13 @@ explicit scale list: at most $D=(e2^k)^2$ supplying scales suffice at a
 successful seed, so enumerate subsets of that bounded size. The growing-list
 extension does not assert a full-union count. This moves the arithmetic
 checkpoint from endpoint density to nonemptiness of affordable templates.
-New seed-dependent point stars and refined product zeros are omitted from
-this particular compiler; the original target is never a known equation.
+The initial compiler omits seed-dependent point stars and refined product
+zeros; the original target is never a known equation. A subsequent
+[bounded-atom extension](bounded-atom-star-seed-compilation.md) now adds
+all star rows for atoms of any fixed bounded size. Ordered-point witnesses
+compile their size flags through linear projections, while numerical
+inverse partners and all row values are acquired after endpoint selection.
+Refined product-range zeros still require another encoding.
 
 [Constant-geometry median descent](constant-geometry-template-descent.md)
 now specifies a policy that keeps this compiler's dimension fixed. Retain
@@ -61,6 +66,23 @@ caps remove the need to know $\eta$. The next arithmetic checkpoint is a
 public template family with this reached-history nonemptiness law. It must
 be proved for this policy, which does not retain all old relations; a law
 for a different persistent-partition policy cannot be substituted.
+
+A sufficient coverage branch is now
+[hidden-seed dual hitting](scaling-chain-template-coverage.md). At one
+existential endpoint seed per reached interval, suppose every baseline
+witness to target unreadability is hit by a public random scale with
+probability at least $\varepsilon$. A polynomial list then makes that seed
+readable with constant probability: at most $D$ strict rank increases and
+mean waiting at most $D/\varepsilon$ suffice. Alternatively the union bound
+gives failure at most $2^D e^{-\varepsilon m}$. Actual finite duality,
+the witness count and the weighted unreadability cover are now Lean-checked;
+the independent-draw and expected-rank deductions remain ordinary.
+The compiler finds some
+successful seed without knowing this witness beforehand. Establishing the
+arithmetic hit bound is one concrete next theorem. Directly bounding the
+probability that some seed works after sampling is a weaker alternative;
+a different seed may serve each list. Root coverage or finitely many span
+gains alone does not supply either law.
 
 The [joint wrapped-repair theorem](shared-mask-wrapped-repair.md) gives a
 corresponding negative test for specified templates. Broad shared atoms and

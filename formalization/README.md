@@ -1101,7 +1101,16 @@ $M_0\le2^n$. It reuses the checked no-wrap arithmetic. Template acquisition,
 the nine-cell geometric bound and expected costs remain ordinary; see
 [the scope note](../notes/constant-geometry-descent-formalization.md).
 
-The library now has 188 theorem-bearing modules
+[FiniteBinaryDualHitting](Wimmelbilder/FiniteBinaryDualHitting.lean)
+constructs a coordinate separator, represents it by its actual binary dot
+coefficients, and proves target readability exactly when all baseline target
+witnesses are hit by selected scale rows. Its finite weighted unreadability
+bound is $2^d\delta$ from individual survival mass at most $\delta$.
+The independent-draw product law, expected rank progress and arithmetic
+hit-rate premise remain ordinary; see
+[the scope note](../notes/finite-binary-dual-hitting-formalization.md).
+
+The library now has 189 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
