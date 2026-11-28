@@ -1132,3 +1132,13 @@ with this stage's result destinations absent:
 The large phase requires its matching successful small record. Each phase
 uses fresh paths and makes each declared call once, preserving resource
 prefixes without a complete batch answer.
+
+The [compact-feature readout prototype](compact_feature_readout.py) is
+source-only: it shares one binary fingerprint across two partial root
+menus and preserves explicit known-row premises and output combinations.
+No numerical invocation has been made. Its
+[core design](../notes/compact-feature-readout-design.md) and
+[checker plan](../notes/compact-feature-checker-plan.md) separate sampled
+coordinates from actual functional identities; the independent checker
+and driver are still in development. A reviewed declaration is required
+before controls begin.
