@@ -7965,7 +7965,8 @@ $O(d^3)$ binary operations. The root rows number $O(d^2)$; their
 ordinary elimination costs at most $O(d^6)$ coefficient operations,
 with all basis, action, root, target and provenance acquisition added.
 There is a cheaper readout when additional derived root targets are
-allowed. Choose an original compact basis feature $v$ outside $JW$.
+allowed. For nonzero cyclic $W$, choose an original compact basis feature
+$v$ outside $JW$; the zero space has a direct empty readout.
 Its image generates the one-dimensional quotient, hence $v$ generates
 $W$. A queue applying $T_3,T_5$ to accepted independent orbit vectors
 has at most $2d$ proposals and acquires a basis $w_i=T_{a_i}v$ with
@@ -7995,7 +7996,7 @@ elimination restricted to the original four-scale rows.
 
 Acquiring full invariant closure need not be appropriate. In
 $\mathbb F_2[U]$, Frobenius gives
-$\mathbf f^{,e}=\epsilon(f)[1]$, where $e$ is the group exponent
+$\mathbf f^e=\epsilon(f)[1]$, where $e$ is the group exponent
 and $\epsilon(f)=\sum_a f(a)$. An odd-cardinality mask is therefore
 a unit, and its entire orbit spans all $2^{k-1}$ function dimensions.
 This is a full-closure statement; singleton queries themselves are easy.

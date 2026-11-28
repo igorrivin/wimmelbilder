@@ -1113,3 +1113,22 @@ queries; each individual prefix remained unresolved. These are modular
 representation controls, not factorization results. See the
 [controls note](../notes/cell-union-alignment-controls.md) and
 [repair accounting](../notes/cell-union-alignment-checker-repair.md).
+
+The [compact-mask evaluator](compact_mask_evaluator.py) computes exact
+generating values by weighted Euclidean recursion, including singular
+points through truncated series. Its [independent checker](check_compact_mask_evaluator.py)
+completed 129 regular small batches with 15,260 values and checked twenty
+declared cap exits. The two fixed 2048/4096-bit modular batches are pending.
+See the [controls note](../notes/compact-mask-evaluator-controls.md) for
+bindings, separate acquisition/audit costs and the distinction from inverse
+query readout.
+
+In a disposable checkout retaining the frozen declaration and sources,
+with this stage's result destinations absent:
+
+    python3 code/check_compact_mask_evaluator.py small --execute
+    python3 code/check_compact_mask_evaluator.py large --execute
+
+The large phase requires its matching successful small record. Each phase
+uses fresh paths and makes each declared call once, preserving resource
+prefixes without a complete batch answer.
