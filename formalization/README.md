@@ -937,7 +937,13 @@ The [container theorem](../notes/low-slope-source-localization.md) uses
 these cores with separate ordinary breakpoint acquisition and readout
 arguments; the full compiler and its expected gain are not formalized.
 
-The library now has 164 theorem-bearing modules
+[OutsideKernelAmalgamation](Wimmelbilder/OutsideKernelAmalgamation.lean)
+checks matched outside lifts and the exact criterion for pooling to create
+new supported functions. It uses actual submodules and their images;
+the dimension formula and algorithmic gain law remain ordinary applications.
+See [the scope note](../notes/outside-kernel-amalgamation-formalization.md).
+
+The library now has 165 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

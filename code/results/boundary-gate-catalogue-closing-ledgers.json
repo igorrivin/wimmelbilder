@@ -1,0 +1,23 @@
+{
+  "schema": "boundary-gate-catalogue-closing-ledgers-v1",
+  "provenance": "Exact closing ledgers transcribed from the four successful once-only driver command outputs; no arithmetic rerun.",
+  "prepare": {
+    "binding": {"path": "code/results/boundary-gate-catalogue-preparation.json", "bytes": 1691, "sha256": "ddb31a24b1fdcad2510c710f64c8f3286df3981d2f986ff753121b08917381e0"},
+    "closing_work": {"json_objects": 122, "bit_work": 4310851584, "measured_bytes": 4397, "emission_attempt_bytes": 4260, "emitted_bytes": 4260, "compression_input_bytes": 2569, "hash_bytes": 108240}
+  },
+  "declare": {
+    "binding": {"path": "code/results/boundary-gate-catalogue-declaration.json", "bytes": 20520, "sha256": "58acea2d86d75af567de5a39e57b009d4be17f612c3b7342464cb214dcebf61d"},
+    "closing_packaging": {"hash_bytes": 141005, "bit_work": 3725226336, "recipe_acquisition_bit_work": 1000000000, "json_objects": 1533, "measured_bytes": 20519, "emission_attempt_bytes": 20520, "emitted_bytes": 20520},
+    "loading_work": {"live_bits": 1156800, "peak_bits": 1156800, "input_bytes": 1691, "operations": 1711, "bit_work": 135552, "input_integer_conversion": 20}
+  },
+  "small": {
+    "binding": {"path": "code/results/boundary-gate-catalogue-small.json", "bytes": 12445, "sha256": "8c1cbc1c40dbc6f0a0cbb5c92f40be5696d7f5ed4131016d1a6f1e0d1f0a8d30"},
+    "closing_packaging": {"hash_bytes": 175573, "bit_work": 1164588000, "recipe_acquisition_bit_work": 1000000000, "json_objects": 33592, "measured_bytes": 275718, "emission_attempt_bytes": 275767, "emitted_bytes": 275767, "compression_input_bytes": 249539},
+    "closing_loading": {"live_bits": 2361856, "peak_bits": 2361856, "input_bytes": 20520, "operations": 21018, "bit_work": 246618880, "input_integer_conversion": 498}
+  },
+  "wide": {
+    "binding": {"path": "code/results/boundary-gate-catalogue-wide.json", "bytes": 3265, "sha256": "fa501013602e3967b6e9d5def837f91d70f275e181626c900b2a8004429d0022"},
+    "closing_packaging": {"hash_bytes": 290360, "bit_work": 556692937824, "recipe_acquisition_bit_work": 1000000000, "json_objects": 6410, "measured_bytes": 868028, "emission_attempt_bytes": 868033, "emitted_bytes": 868033, "compression_input_bytes": 864768},
+    "closing_loading": {"live_bits": 4206912, "peak_bits": 4206912, "input_bytes": 32965, "operations": 33693, "bit_work": 247929088, "input_integer_conversion": 681, "input_float_conversion": 47}
+  }
+}

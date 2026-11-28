@@ -175,6 +175,7 @@ MODULES = (
     'DyadicLogBitLift',
     'LowSlopePullback',
     'FiniteSupportAtomReduction',
+    'OutsideKernelAmalgamation',
 )
 
 

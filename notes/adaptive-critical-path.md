@@ -55,6 +55,31 @@ completed 151 small and twelve wide outcomes; eight wide matrices
 completed and four capped, all at GF(16) points. These validate the
 implementation, not a wide support rank or actual-prefix gain.
 
+The next shared acquisition step now has an exact
+[outside-image criterion](prefix-amalgamation-joint-progress.md): pool
+feature spaces before localization, because matching outside values can
+produce supported directions missing from every separate kernel. Its
+dimension-free criterion is Lean-checked; useful progress still requires
+the actual diagonal tensor intersection. Separate containers cannot be
+unioned to bound that pooled kernel.
+
+The [global transport compiler](global-transported-prefix-intersection.md)
+also supplies a concrete alternative. Include zero rows $Q+\rho_aQ$ for
+unknown atom rectangles, with public endpoint-exchange scales $a=y/x$.
+First test the complete coefficient intersection at $W=0$, retaining
+symmetric/root rows and all corrected constants; then test enrichment by
+pooled readable features. This separates actual transport gain from
+the cost of gate Gram acquisition. The supplied menu has polynomial size;
+neither checkpoint yet has a proved positive fixed-input gain law.
+
+The public endpoint builder's [finite controls](boundary-gate-catalogue-controls.md)
+now pass all 46 small outcomes and complete all four wide catalogues at
+2048/4096 bits. Their 88 wide derived-map identities are checked globally
+by the independent carry signatures. This closes catalogue acquisition
+for the prescribed recipes; it does not measure pooled support or target
+gain. The executed source, checker, declaration and bound specification
+bytes are frozen at this checkpoint.
+
 The [base-five refinement](base-five-quarter-prefix.md) supplies another
 readable block: two compact-mask calls per descriptor, physical half and
 quarter prefixes, and exact mixed readout with proper periodic lower

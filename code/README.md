@@ -1269,10 +1269,13 @@ field-operation cap with audited prefixes. These wide calls do not invoke
 the high-degree support filter or claim target gain. The frozen earlier
 gate and compact-mask implementations remain the bound dependencies.
 
-The [initial boundary catalogue](boundary_gate_catalogue.py) is a new,
-unexecuted source. It acquires the public first pool, binary-lifted
-base-three endpoints, derived carry coordinates and the translation near
-$\lfloor\sqrt N\rfloor$, preserving cap prefixes. The
+The [initial boundary catalogue](boundary_gate_catalogue.py) acquires the
+public first pool, binary-lifted base-three endpoints, derived carry
+coordinates and the translation near $\lfloor\sqrt N\rfloor$, preserving
+cap prefixes. Its [independent controls](../notes/boundary-gate-catalogue-controls.md)
+passed all 46 prescribed small outcomes and completed all four 2048/4096-bit
+catalogues. The wide checks verify full function identities for 88 derived
+maps, without field or Gram calls. They establish catalogue arithmetic;
+localization and actual prefix gain remain separate tests. The bound
 [implementation note](../notes/boundary-gate-catalogue-implementation.md)
-records its independent static review scope; no support gain or numerical
-control is claimed for this builder.
+preserves the earlier static-review checkpoint.

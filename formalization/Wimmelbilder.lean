@@ -162,3 +162,4 @@ import Wimmelbilder.TranslatedBoundaryPool
 import Wimmelbilder.DyadicLogBitLift
 import Wimmelbilder.LowSlopePullback
 import Wimmelbilder.FiniteSupportAtomReduction
+import Wimmelbilder.OutsideKernelAmalgamation

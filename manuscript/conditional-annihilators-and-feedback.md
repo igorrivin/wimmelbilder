@@ -10337,3 +10337,146 @@ composition, reflected-scale identity and modular-spacing exclusion.
 `FiniteSupportAtomReduction` checks the atom-constant remainder
 reduction and exact finite covered-fiber cardinality bounds. The
 breakpoint container and its arithmetic acquisition remain ordinary.
+
+## 150. Pool before localizing: an exact amalgamation criterion
+
+Let $O$ be restriction outside a required prefix region, and write
+$K(W)=W\cap\ker O$ for the supported part of an acquired feature space.
+For two acquired spaces, pooling always preserves the individually
+supported functions, but can supply more:
+
+$$
+ K(W_1)+K(W_2)\subseteq K(W_1+W_2).
+$$
+
+Every element on the right has form $u-v$, with $u\in W_1$,
+$v\in W_2$ and $Ou=Ov$. This difference belongs to the left side
+exactly when its common outside value belongs to $O(W_1\cap W_2)$.
+Indeed a common preimage $w$ gives
+$u-v=(u-w)+(w-v)$, a sum of old supported vectors. Conversely an
+old supported decomposition recovers such a common preimage. Hence
+
+$$
+ K(W_1+W_2)=K(W_1)+K(W_2)
+ \quad\Longleftrightarrow\quad
+ O(W_1)\cap O(W_2)=O(W_1\cap W_2).
+$$
+
+In finite dimension the same construction induces
+
+$$
+ \frac{K(W_1+W_2)}{K(W_1)+K(W_2)}
+ \simeq
+ \frac{O(W_1)\cap O(W_2)}{O(W_1\cap W_2)}.
+$$
+
+Consequently the number of new independent supported directions is
+
+$$
+ g=\dim\bigl(O(W_1)\cap O(W_2)\bigr)
+       -\dim O(W_1\cap W_2).
+$$
+
+For example, projection onto the first coordinate of $\mathbb F_2^2$
+has zero kernel on each of $\langle(1,0)\rangle$ and
+$\langle(1,1)\rangle$, but their sum contains the supported vector
+$(0,1)$. Thus separately unsuccessful localization tests do not exclude
+a successful pooled test. In particular the union of separate finite
+support containers need not contain the pooled supported space.
+
+With faithfully acquired common coordinates, Gaussian intersection and
+matched preimages acquire these directions in polynomial work in the
+supplied coordinate and catalogue sizes. The exact formula supplies an
+observable statistic for randomized amalgamation. Its expectation uses
+the joint spaces at the actual history; no independence is needed.
+Useful progress still means an increase in the acquired diagonal relation
+space, rather than merely a new supported function. Charging a complete
+attempt against that useful gain retains the earlier conditional
+expected-work target. All coordinate acquisition and failed matches are
+included in the attempt cost.
+
+`OutsideKernelAmalgamation` checks the actual matched-lift statements,
+preservation and equality criterion. The quotient isomorphism, dimension
+formula, arithmetic realization and probability law have the separate
+ordinary scopes just described.
+
+## 151. A finite global transport menu and its exact readout
+
+Write $\kappa(Q)=\sum_{xy=N\bmod K}Q(x,y)$ over the binary field.
+Opposite translations $\rho_a=T_a\otimes T_{a^{-1}}$ preserve this
+functional. They therefore supply zero-valued rows
+
+$$
+                         Q+\rho_aQ
+$$
+
+even when $\kappa(Q)$ is unknown. For every selected unit $a$, include
+these whole differences for the current source/target atom rectangles.
+Together with the original promise and certified zero rows, they also
+supply every transported promise and zero row. No term is cropped back
+to its old support. Another consequence is the value-sharing identity
+$\kappa(T_af,T_bg)=\kappa(f,T_{ab}g)$; this identifies values, while
+the corresponding coefficient differences remain in certificates.
+
+There is a concrete polynomial-size choice of scales. For each odd
+source endpoint $x$ and target endpoint $y$, acquire $a=yx^{-1}\bmod K$
+and its inverse. Then $(ax,a^{-1}y)=(y,x)$: the scale exchanges that
+public corner. There are $m=O(t^2)$ such labels for $O(t)$ atoms.
+This alignment alone makes no assertion about target gain.
+
+Let $U$ span all one-variable legs in the target and known rows, and
+let $W$ be a single fully readable feature space. Acquire $W_U=W\cap U$.
+The tensor basis identity
+
+$$
+ (W\otimes W)\cap(U\otimes U)=W_U\otimes W_U
+$$
+
+trims the readable square without losing a certificate for these rows.
+Choose a basis $u_1,\ldots,u_d$ of $U$ starting with a basis of $W_U$,
+whose dimension is $w$. All symmetric tensors on $U$ are separately
+readable: polar pairs have value zero and
+$r_i=\kappa(u_i,u_i)=\sum_{x^2=N\bmod K}u_i(x)$ uses at most four roots.
+For an actual coefficient matrix $q$, retain
+
+$$
+ v(Q)=(q_{ij}+q_{ji})_{i<j,\ j>w},\qquad
+ c(Q)=\sum_iq_{ii}r_i+
+       \sum_{i<j\le w}(q_{ij}+q_{ji})\kappa(u_i,u_j).
+$$
+
+The diagonal correction uses the basis coefficient diagonal, not the
+physical diagonal values of a nonsymmetric tensor. Mixed coordinates
+$i\le w<j$ remain in $v$. Its kernel is exactly
+$(W_U\otimes W_U)+\mathrm{Sym}(U)$, and its dimension of coordinates is
+$L=\binom d2-\binom w2$.
+
+For known rows $R_j$ of actual values $\gamma_j$, form columns
+$M_j=v(R_j)$ and corrected constants $b_j=\gamma_j+c(R_j)$.
+The target is acquired precisely when
+
+$$
+ \mathrm{rank}[M\mid v(Q)]=\mathrm{rank}M.
+$$
+
+Any solution $M\lambda=v(Q)$ gives
+$\kappa(Q)=c(Q)+\lambda^{\mathsf T}b$. If $D$ contains all $t$
+diagonal target columns, the acquired relation dimension is exactly
+$t-\mathrm{rank}[M\mid D]+\mathrm{rank}M$. This measures local progress;
+growth of the known global rank alone need not answer a prefix.
+
+For the selected scales, $d=O(mt)$ and there are $s=O(mt^2)$ rows
+with $O(mt^2)$ total tensor terms. A conservative finite elimination
+bound is $O((s+q)d^4)$ binary operations for $q$ targets, plus all
+coordinate acquisition, coefficient formation, root evaluation and
+provenance. Dense representations of $W_U$ may still use all original
+readable descriptors; their underlying pair costs remain charged.
+The specialization $W=0$ tests transport relations and symmetric root
+readout without gate Gram entries. It supplies a concrete first test of
+global cancellation, followed by enrichment with pooled readable spaces.
+
+The finite transport and symmetric-readout identities have the earlier
+checked cores. The complete compiler, endpoint catalogue and rank
+application are ordinary constructions. Their polynomial supplied-menu
+size does not yet bound the cost of acquiring a useful menu; the actual
+conditional cost/gain law remains the next arithmetic theorem.
