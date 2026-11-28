@@ -1028,7 +1028,20 @@ binary target readout through an injective field embedding. Probability,
 rank preservation and fast acquisition remain ordinary; see
 [the scope note](../notes/sparse-moment-affine-readout-formalization.md).
 
-The library now has 178 theorem-bearing modules
+[SafeBatchEndpointCuts](Wimmelbilder/SafeBatchEndpointCuts.lean)
+derives exact floor/ceiling endpoint inversions, constructs bounded cut
+witnesses and proves the physical-to-odd-index admissibility test.
+Simultaneous partition construction and useful packet acquisition remain
+ordinary; see [the scope note](../notes/safe-batch-endpoint-cuts-formalization.md).
+
+[CappedMeanDrift](Wimmelbilder/CappedMeanDrift.lean)
+derives finite weighted drift tails, covers actual sampled-oracle failure
+by exact-run failure and query discrepancies, and obtains half-success
+from quarter-tail and quarter-error bounds. Conditional probability,
+arithmetic drift and bit complexity remain ordinary; see
+[the scope note](../notes/capped-mean-drift-formalization.md).
+
+The library now has 180 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

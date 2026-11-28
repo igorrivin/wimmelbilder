@@ -10,8 +10,17 @@ constructed or sampled publicly, with their costs included.
 
 ## Current tensor branch
 
-The lowest current conditional bound in this branch is now
+Two conditional bounds now separate large accepted gains from persistent
+small gains. The accepted-trial bound is
 $\widetilde O(n^6/\rho)$ **without a movement-moment hypothesis**.
+For a policy retaining every cut, mean fractional contraction $\delta$
+instead gives
+$\widetilde O(n^6/\delta^4+(n/\delta)^5+(n/\delta)^{2\theta+1})$,
+at most $\widetilde O((n/\delta)^6)$, for $2<\theta<5/2$.
+Both require an inverse-polynomial arithmetic rate on the respective
+exact policy's reached histories, with remaining overhead charged.
+For persistent refinements the rate need not be known: eight fresh passes
+per doubled cap preserve the same soft expected bound.
 The [sparse moment construction](sparse-moment-alignment-compression.md)
 compresses the complete augmented alignment matrix through shared rational
 moments. Its $O(E^4)$ sparse incidences feed a small matrix in
@@ -40,11 +49,33 @@ or add a genuinely stronger row family. The theorem is conditional on
 acquired geometry and does not assert that all sampled cuts fail.
 
 The valued-moment interface is now Lean-checked for every draw. The
-declared retained-cut replay measures the actual useful-rank distribution
-using the existing dense engine. A separate implementation of the fast
-compression requires its own fixed controls. The unresolved
-general theorem is useful exact-menu acceptance, not correctness of
-random compressed equations.
+[retained-cut replay](retained-prefix-central-rank-controls.md) is complete:
+16 fixed controls and 47 acquisitions, with exhaustive central-rank
+distributions at ten finite histories. All ten have zero readable-cut
+and one-third-reduction probability, yet positive mean fractional
+shrinkage. All local relation tables agree with the baseline.
+This directs the next theorem toward small persistent gains or a
+stronger acquired batch, rather than repeating the same large-gain test.
+These finite histories do not give a uniform drift law. A separate
+implementation of fast compression requires its own fixed controls.
+
+The [baseline progress calculation](baseline-mean-mass-progress.md) now
+settles what its small gains can accomplish: a uniform central cut has
+mean fractional removal at most $7/M$. A family with two growing primes
+needs $\Omega(\sqrt N)$ baseline-only cuts, for every central-rank
+sequence. Complete alignment and further valued rows are outside this
+bound. Thus the useful next search must acquire information beyond
+baseline endpoint exclusions; faster reuse of that baseline alone cannot
+supply the missing inverse-polynomial drift.
+
+The [simultaneous-boundary construction](safe-batch-alignment-endpoints.md)
+gives one precise interface for such a search. Both masks of a supplied
+aligned packet must have admissible boundaries; their cuts can then be
+inserted together, preserving all endpoints. The inverse endpoint tests
+are Lean-checked. Finding a packet that changes local candidate signatures
+is still required. A broader full-partition refinement that splits the
+outside cell is another possible change, requiring its own construction
+and preserved-query proof before drawing any gain conclusion.
 
 The next expected-work checkpoint now has a more economical
 [accepted-trial policy](accepted-mass-trials.md): retain a proposed cut
@@ -78,18 +109,16 @@ The new Lean central-rank theorem guarantees new cuts, not membership in
 $G$. The valued-refinement theorem proves that certified old information
 is preserved, not that enough new information appears.
 
-The parallel implementation checkpoint is a retained-cut acquisition
-primitive plus an independent exhaustive central-rank replay at fixed
-small histories. Source review of the primitive is complete; the new
-checker and its bounded protocol are being prepared. The already saved
-2048/4096-bit geometry controls remain separate from this proposed test.
-If readable cuts are rare but other relations contract mass, analyze
-that larger useful event. If useful gains disappear after rollback,
-retain a bounded pool of otherwise failed refinements and charge its
-joint geometry. If the movement moment is large, use the unconditional
-sixth-degree acquisition bound or improve the edge representation.
-None of those changes permits reusing a probability from a different
-policy.
+The retained-cut primitive and its declared independent replay are now
+complete. The already saved 2048/4096-bit geometry controls remain
+separate; no new wide acquisition occurred in this replay. The next
+arithmetic question is whether mean fractional removal can be bounded
+at every later history, or whether several simultaneously acquired cuts
+produce new useful relations. Persistent cuts have $E_t,q_t=O(n+t)$;
+the killed-mass tail and capped moment coupling pay for this growth.
+An expected constant number of removed integers alone does not supply
+inverse-polynomial fractional progress at exponential candidate mass.
+Changing the policy still requires its own reached-history law.
 
 The acquisition target now has an explicit
 [diagonal prefix quotient](diagonal-prefix-quotient.md). Refining only

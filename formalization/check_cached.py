@@ -189,6 +189,8 @@ MODULES = (
     'MovementSupportedAlignment',
     'HubTriangleReadout',
     'SparseMomentAffineReadout',
+    'SafeBatchEndpointCuts',
+    'CappedMeanDrift',
 )
 
 

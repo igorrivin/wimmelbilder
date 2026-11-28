@@ -320,3 +320,159 @@ This coupling supplies the precise connection to the ideal policy's
 arithmetic hypothesis. The compression success estimate is proved
 for each fixed acquired matrix; useful exact-menu acceptance is still
 the unproved semiprime-specific law.
+
+## 8. Persistent small gains suffice under a mean-mass law
+
+The preceding acceptance event is sufficient but stronger than necessary.
+Consider instead the ideal exact-menu policy that retains every proposed
+cut and all certified old exclusions. Each attempt adds at most a fixed
+constant number of source boundaries. Let $C_t$ be its actual candidate
+integers, $M_t=|C_t|$, and stop at $M_t\le B(n)$, where $B(n)\ge1$ is
+a public polynomial threshold. The true smaller prime stays in $C_t$.
+Assume a supplied public inverse-polynomial $0<\delta(n)<1$ such that
+at every reached active history of this exact policy,
+
+$$
+ \mathbb E[M_{t+1}\mid\mathcal H_t]\le(1-\delta)M_t.
+$$
+
+The expectation includes attempts with no reduction. There is no requirement
+that any single attempt remove one third of the mass, or that the queried
+central cut become readable. A large fraction of small gains can establish
+this premise. It is a statement about fractional mass removal: an expected
+constant number of excluded integers is insufficient when $M_t$ is
+exponential in $n$.
+
+The killed-mass argument in the
+[candidate-mass note](onehot-candidate-mass-progress.md#5-shared-interval-filters-have-additive-endpoint-size)
+gives, for the ideal stopping time $\tau$,
+
+$$
+ \Pr(\tau>t)\le \frac{M_0}{B(n)}e^{-\delta t}.
+$$
+
+Prepare the sound starting state once and set
+
+$$
+ A=\left\lceil\frac{n+2}{\delta}\right\rceil.
+$$
+
+Since $M_0\le2^n$ and $B(n)\ge1$, the ideal probability of not finishing
+within $A$ trials is at most $2^n e^{-n-2}<1/4$. If the starting mass is
+already at most $B(n)$, direct enumeration finishes immediately instead.
+
+Use the same canonical-state coupling as in Section 7, now retaining every
+cut. On every real path, including paths after rank loss, there are at most
+$A$ trial slots and
+
+$$
+ E,q=O(n+A),\qquad d_{\max}=O((n+A)^2).
+$$
+
+Acquire a binary extension field with
+$|F|\ge2A d_{\max}(d_{\max}+1)$. Its degree is
+$O(\log n+\log(1/\delta))$, hence $O(\log n)$ under the stated
+inverse-polynomial premise. The Las Vegas construction from Section 7
+pays for acquisition in expected polynomial work in the degree.
+Each moment compression loses rank with conditional probability at most
+$1/(4A)$. Until that first loss, the canonical exact and compressed histories
+agree; the conditional union bound gives loss probability at most $1/4$.
+Thus each real capped pass reaches a verified factor with probability at
+least $1/2$. After a loss, soundness and the geometric bound still hold;
+no exact-policy drift premise is asserted on the diverged history.
+
+The full acquisition cost per pass is bounded in expectation by
+
+$$
+ \widetilde O\!\left(
+ A\left[(n+A)^3(n+1)^2+(n+A)^4+(n+A)^{2\theta}\right]\right),
+ \qquad 2<\theta<5/2.
+$$
+
+This includes reconstruction and unsuccessful trials. Sampling, retained
+certificates, filter transport and remaining policy work must fit that
+envelope or be added explicitly. As in Section 7, the cap bounds trial count;
+field acquisition and exact rejection sampling have charged expected costs.
+Fresh capped passes therefore give
+
+$$
+ \mathbb E[T_N]\le \mathbb E[C_{\mathrm{initial}}(N)]
+ +\widetilde O\!\left(
+       \frac{n^6}{\delta^4}
+       +\left(\frac n\delta\right)^5
+       +\left(\frac n\delta\right)^{2\theta+1}\right)
+ +O(B(n)\,\mathrm{poly}(n)).
+$$
+
+The middle expression is at most $\widetilde O((n/\delta)^6)$.
+For a supplied $\delta\ge n^{-c}$ its sharper exponent is
+$\max\{6+4c,\,5+5c,\,(2\theta+1)(1+c)\}$, up to soft factors.
+This improves the earlier dense persistent bound
+$\widetilde O((n/\delta)^7)$ and needs no constant-fraction acceptance
+probability. Cost and progress may be correlated; the cap and all-outcome
+acquisition bound pay for that correlation. The remaining arithmetic
+premise is the exact policy's reached-history mean fractional shrinkage.
+It has not been proved for arbitrary semiprimes.
+
+## 9. The algorithm need not know the drift rate
+
+The existence of an inverse-polynomial drift rate is a theorem premise;
+its numerical value need not be an input to the algorithm. Fix the same
+sound starting state and exact cut policy. For stages $j=0,1,\ldots$ put
+
+$$
+ A_j=2^j(n+2).
+$$
+
+Run at most eight fresh capped passes with this cap, each using its own
+moment randomness and a field large enough for rank-loss probability
+at most $1/(4A_j)$ per acquisition. Return only a verified factor.
+If all eight passes are unresolved, advance to the next stage.
+Each pass resets to the prepared state; do not carry a failed pass's
+candidate filter into a different reset law.
+
+Suppose the exact policy satisfies Section 8's drift law for some
+$0<\delta<1$. Put $j_*=\lceil\log_2(1/\delta)\rceil$ for analysis only.
+Then $A_{j_*}\ge(n+2)/\delta$, and each reached pass at every stage
+$j\ge j_*$ succeeds with conditional probability at least $1/2$.
+The probability of reaching stage $j_*+k$ is therefore at most
+$2^{-8k}$, regardless of its cost/success correlation.
+
+Let
+
+$$
+ F(n,A)=A\left[(n+A)^3(n+1)^2+(n+A)^4+(n+A)^{2\theta}\right].
+$$
+
+Assume the same all-outcome conditional expected work envelope as in
+Section 8, including field construction, copying, sampling and readout.
+Its soft factors are fixed powers of $\log(n+A+2)$. For $k\ge0$,
+$F(n,2^k A_{j_*})\le2^{6k}F(n,A_{j_*})$ because $2\theta+1<6$.
+Thus the paid later-stage expectation is bounded by the convergent series
+
+$$
+ \widetilde O(F(n,A_{j_*}))
+       \sum_{k\ge0}2^{-2k}(1+k)^c
+       =\widetilde O(F(n,A_{j_*}))
+$$
+
+for a fixed logarithmic-power constant $c$. Earlier stage costs form a
+geometric sum of the same order, since $F$ contains a leading factor $A$.
+Final enumeration contributes its separately stated polynomial cost;
+there are only $O(1+\log(1/\delta))$ expected reached stages before this
+tail. Expected one-time preparation is added once.
+Since $A_{j_*}<2(n+2)/\delta$, this proves the same soft acquisition
+bound as Section 8 without a supplied $\delta$ or a supplied degree of
+its inverse-polynomial lower bound.
+
+The constant eight is merely a convenient choice larger than the degree
+six envelope. One pass per doubled cap would not justify this argument:
+its survival probability can decay more slowly than the acquired work
+grows. Neither schedule proves the missing arithmetic drift law.
+
+The [CappedMeanDrift scope](capped-mean-drift-formalization.md) records
+the Lean-checked finite core: weighted geometric drift, threshold
+domination, actual exact-path first-discrepancy coverage, and the
+half-success arithmetic. Its oracle queries must retain trial/history
+indices for fresh draws. Conditional probability, the exponential cap,
+all algorithmic costs and the unknown-rate schedule above are ordinary.

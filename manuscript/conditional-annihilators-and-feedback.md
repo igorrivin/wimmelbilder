@@ -11695,3 +11695,219 @@ cost and success need not be independent. This removes the need for a
 movement-moment hypothesis or a success law on unintended compressed
 histories. The exact policy's useful-acceptance law remains the
 semiprime-specific arithmetic target.
+
+## 170. Mean fractional shrinkage permits persistent refinements
+
+An alternative retains every attempted cut and requires only mean progress.
+Let the ideal exact-menu policy maintain nested candidate integer sets
+containing the smaller prime, with masses $M_t$, and stop at the first
+$\tau$ with $M_\tau\le B(n)$ for a public polynomial $B(n)\ge1$.
+Each attempt adds only $O(1)$ source cuts. Assume a supplied public
+inverse-polynomial $0<\delta(n)<1$ such that every reached active history
+of this policy satisfies
+
+$$
+ \mathbb E[M_{t+1}\mid\mathcal H_t]\le(1-\delta)M_t.
+$$
+
+This allows small reductions and attempts with zero gain. It does not
+require a readable central query or a positive probability of removing
+one third of the mass. The rate measures fractional mass removal.
+
+For $X_t=M_t\mathbf1_{\{\tau>t\}}$, conditional expectation gives
+$\mathbb E X_t\le M_0(1-\delta)^t$. Consequently
+
+$$
+ \Pr(\tau>t)\le\frac{M_0}{B(n)}e^{-\delta t}.
+$$
+
+Cap each real pass at $A=\lceil(n+2)/\delta\rceil$ acquisitions.
+Since $M_0\le2^n$, the ideal completion probability by this cap is
+greater than $3/4$. All real paths retain at most $A$ cuts, so their
+geometry satisfies $E,q=O(n+A)$ even after a compression rank loss.
+Choose $d_{\max}=O((n+A)^2)$ and a binary extension field with
+$|F|\ge2A d_{\max}(d_{\max}+1)$. Its degree is $O(\log n)$ under
+the supplied inverse-polynomial law, and its construction has charged
+polynomial expected cost in that degree.
+
+Couple exact and compressed canonical histories until the first rank
+loss. Each acquisition's conditional loss probability is at most
+$1/(4A)$, so the probability of any loss is at most $1/4$.
+Each real capped pass therefore returns a verified factor with
+probability at least $1/2$. Soundness and the geometric cap continue
+to hold after divergence; the ideal drift premise is used only before it.
+
+The shared-moment acquisition envelope and fresh capped passes give
+
+$$
+ \mathbb E[T_N]\le \mathbb E[C_{\mathrm{initial}}(N)]
+ +\widetilde O\!\left(
+     \frac{n^6}{\delta^4}
+     +\left(\frac n\delta\right)^5
+     +\left(\frac n\delta\right)^{2\theta+1}\right)
+ +O(B(n)\,\mathrm{poly}(n)),
+ \qquad 2<\theta<5/2.
+$$
+
+Here all remaining sampling, transport, certificate and policy work must
+fit the displayed acquisition envelope or be added separately. The bound
+follows by multiplying $A$ by
+$\widetilde O((n+A)^3(n+1)^2+(n+A)^4+(n+A)^{2\theta})$;
+cost and progress within a pass need not be independent.
+Its acquisition term is at most $\widetilde O((n/\delta)^6)$.
+Thus controlling mean fractional progress suffices despite growth of
+the retained partition. The argument is an ordinary conditional
+algorithmic theorem using the checked valued-moment soundness; the
+required arithmetic drift law for arbitrary semiprimes remains open.
+
+The algorithm need not know $\delta$. At stage $j$ use
+$A_j=2^j(n+2)$ trial slots and run at most eight fresh capped passes,
+each with its own randomness and rank-loss allowance $1/(4A_j)$ per
+acquisition. For analysis put $j_*=\lceil\log_2(1/\delta)\rceil$.
+Every reached pass from stage $j_*$ onward succeeds with probability
+at least $1/2$, so reaching stage $j_*+k$ has probability at most
+$2^{-8k}$. The acquisition envelope grows by at most $2^{6k}$,
+apart from fixed powers of logarithms. Their product is summable;
+earlier stages form a geometric work sum. Hence the same soft bound
+holds without supplying the rate to the algorithm. Only verified
+factors terminate this schedule. Fresh resets, random field construction,
+failed passes and final enumeration are all included in its expectation.
+
+CappedMeanDrift.lean checks the finite rational-weight core: geometric
+drift and threshold domination give a tail bound; actual deterministic
+oracle runs give first-discrepancy coverage; a quarter-tail plus a
+quarter-error budget gives half-success. Fresh random acquisitions are
+indexed by history or trial number in that run interface. Conditional
+probability, exponential estimates, field acquisition, the adaptive
+schedule and arithmetic drift remain ordinary.
+
+## 171. Admissible simultaneous alignment boundaries
+
+Several cuts may be acquired together while retaining the same safe
+source interface. An internal physical source cut $3\le c\le S$,
+where $S=\lfloor\sqrt N\rfloor$, contributes the boundaries
+
+$$
+ c,\qquad \left\lceil\frac N{c-1}\right\rceil,\qquad
+                 \left\lfloor\frac Nc\right\rfloor+1.
+$$
+
+An odd-index boundary $u$ comes from physical boundary $b=2u$ or $2u+1$.
+Besides the direct choice $c=b$, the exact inverse tests for $b>1$ are
+
+$$
+ \left\lfloor\frac Nc\right\rfloor+1=b
+ \quad\Longleftrightarrow\quad
+ \left\lfloor\frac Nb\right\rfloor+1\le c
+                     \le\left\lfloor\frac N{b-1}\right\rfloor,
+$$
+
+$$
+ \left\lceil\frac N{c-1}\right\rceil=b
+ \quad\Longleftrightarrow\quad
+ \left\lceil\frac Nb\right\rceil+1\le c
+                     \le\left\lceil\frac N{b-1}\right\rceil.
+$$
+
+Intersect these intervals with $[3,S]$; old boundaries need no new
+cut. A set of desired boundaries is realizable exactly when each new
+boundary has such a witness. Insert the union of the witness cuts.
+Simultaneous insertion preserves all associated cofactor endpoints,
+including endpoints not originally requested. Thus $k$ desired boundaries
+require at most $k$ cuts and $O(k(n+1)^2)$ endpoint arithmetic, plus sorting.
+
+SafeBatchEndpointCuts.lean checks the two inverse formulas, bounded
+witness construction and exact physical-to-odd-index conversion.
+Simultaneous endpoint persistence and the partition compiler are ordinary.
+
+For a supplied packet of certified equalities $\beta_j U_j=V_j$,
+test the boundaries of every $U_j$ and $V_j$. If admissible, the
+refined partition represents these masks as cell unions. Its complete
+alignment menu therefore contains their actual root-valued diagonal
+rows and the zero-valued polars between pairs at the same scale.
+Equality certificates and root values must themselves be acquired;
+this construction assumes no alignment oracle and infers no
+mixed-scale polar.
+
+After accepted batches containing $k_t$ new cuts, the geometry is
+$E_t,q_t=O(n+\sum_{j<t}k_j)$. With at most $k$ cuts per acceptance
+and $O(n)$ accepted mass reductions, the shared-moment bound gives
+
+$$
+ \widetilde O\!\left(\frac n\rho
+ \left[(n(k+1))^3(n+1)^2+(n(k+1))^4+
+                         (n(k+1))^{2\theta}\right]\right)
+$$
+
+under the corresponding inverse-polynomial useful-acceptance law and
+paid capped-pass coupling. Packet discovery and validation are included
+or charged separately. Polynomial batch size therefore preserves
+polynomial conditional acquisition without a compaction theorem.
+Finding batches with adequate mean progress remains the arithmetic task.
+
+## 172. A limitation of baseline-only central refinement
+
+For the named safe source/window partition, the point-enriched baseline
+alone has an explicit progress bound. This statement concerns identity-scale
+root diagonals, margins, range zeros, singleton corrections, the annular
+promise and retained exclusions. It excludes complete alignment and any
+additional valued rows.
+
+The safe windows
+$B_i=[\lceil N/r_i\rceil,\lfloor N/\ell_i\rfloor]$ are reverse-disjoint
+and above $S=\lfloor\sqrt N\rfloor$. Thus each nonempty source and
+window is one full cell. If a source contains $m\ge2$ odd points with
+extrema $a<b$, its reciprocal core has length
+
+$$
+ \frac Na-\frac Nb=\frac{N(b-a)}{ab}>2(m-1).
+$$
+
+Its window contains at least $m-1$ odd points. For $m\ge3$, the
+source/window entry is therefore unknown and survives the product-range
+test. The universal outside-cell edges give triangle witnesses showing
+that all such unknown obligation labels are equivalent for the baseline.
+This argument needs the universal edges, including at $N=2^n-1$,
+but not hub fixation under nonidentity scales.
+
+The true source, if nonsingleton, contains $p-2$ or $p+2$ as well as $p$.
+Its window then contains respectively $q+2$ or $q-2$ as well as $q$.
+Hence a completely known positive obligation requires source singleton
+$\{p\}$. In the absence of that discovery, a new source cut can change
+baseline eligibility only for its two children: the other disjoint
+source/window cells remain unchanged. Each removed child has at most two
+odd points, giving $M-M'\le4$.
+
+At most one rank inside the true source cell isolates $p$ with a single
+cut. There are
+$T=\lfloor2M/3\rfloor-\lceil M/3\rceil+1\ge(M-1)/3$
+central ranks. For uniform central-rank refinement from a completely
+acquired active baseline state,
+
+$$
+ \mathbb E[M-M']\le4+\frac{M-1}{T}\le7,\qquad
+ \mathbb E\!\left[1-\frac{M'}M\right]\le\frac7M.
+$$
+
+If no central rank isolates $p$, nonzero removal occurs only within two
+odd ranks of a source-cell endpoint, with at most four eligible ranks
+per candidate cell. With $c$ candidate cells, the sharper bound is
+$\mathbb E[1-M'/M]\le48c/(M(M-1))$.
+
+There is also an infinite growing-prime family giving a bound for every
+central-rank sequence. Choose primes $p\ge5$ and $64p<q<128p$;
+Bertrand's postulate supplies $q$. Then $S\ge8p$. The initial true
+annulus has upper endpoint below $2p$ and is nonsingleton. Its candidate
+ranks are less than $p$, so it is untouched while $M>3p$.
+The initial baseline mass is at least $S/2-4$ and every such update
+removes at most four candidates. For a terminal threshold $B(n)\le S/16$,
+completion therefore needs at least $S/32-1$ cuts. Every polynomial
+threshold satisfies this inequality eventually along the family.
+
+Thus this particular baseline-only policy requires
+$\Omega(\sqrt N)$ cuts even in expectation. This is an ordinary
+arithmetic consequence of the baseline classification, not a bound
+against general factorization or complete alignment. It identifies
+which information the mean-progress construction must improve:
+new valued relations must remove mass beyond these endpoint exclusions,
+or the acquisition policy itself must change.
