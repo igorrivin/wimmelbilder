@@ -200,6 +200,8 @@ MODULES = (
     'BoundedScaleSpanWitness',
     'ConstantGeometryDescent',
     'FiniteBinaryDualHitting',
+    'RobustFourPieceDescent',
+    'InverseMatchingRepair',
 )
 
 

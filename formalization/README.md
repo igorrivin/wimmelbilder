@@ -1110,7 +1110,24 @@ The independent-draw product law, expected rank progress and arithmetic
 hit-rate premise remain ordinary; see
 [the scope note](../notes/finite-binary-dual-hitting-formalization.md).
 
-The library now has 189 theorem-bearing modules
+[RobustFourPieceDescent](Wimmelbilder/RobustFourPieceDescent.lean)
+derives the actual alternating four-label candidate fibers, physical odd-rank
+cuts and their hull masses. It checks the rounded contraction
+$4(M'-3)_+\le3(M-3)_+$ and termination at at most three candidates within
+$3n$ accepted steps. The general robust code-fiber compiler and useful
+template law remain ordinary; see
+[the scope note](../notes/robust-four-piece-descent-formalization.md).
+
+[InverseMatchingRepair](Wimmelbilder/InverseMatchingRepair.lean)
+constructs an actual finite functional from three inverse matchings and
+proves all marginal, same-scale diagonal/polar and ordinary symmetry
+cancellations. The scale need not be involutive. Coarse atom diagonal and
+avoided-star identities, and an original-query signature from actual edge
+tests, are checked. Arithmetic orbit placement and the complete obstruction
+application remain ordinary; see
+[the scope note](../notes/inverse-matching-repair-formalization.md).
+
+The library now has 191 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

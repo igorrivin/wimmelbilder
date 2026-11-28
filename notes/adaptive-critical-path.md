@@ -10,6 +10,38 @@ constructed or sampled publicly, with their costs included.
 
 ## Current tensor branch
 
+The current progress gate is now broader than a readable median bit.
+[Robust relation-code hulls](robust-fiber-hull-template-descent.md) split the
+source into four safe pieces and accept any local relation space whose every
+code fiber has a short interval hull. Full coefficient flags decide this
+robust gate; actual margin/star values are acquired afterward. The alternating
+row gives two fibers, each losing an outer piece. The rounded robust gate
+is exactly the union of four fixed-target readability pools:
+$1000,1100,1010,1110$. Its actual odd-rank cuts,
+rounded bound and at most $3n$ accepted steps are Lean-checked. Keeping one
+hull restores at most 15 base cells each trial. The same conditional
+$O(n^2B/\eta)$ expected bound applies, with a new arithmetic robust-pool law.
+
+A complete arithmetic exclusion now narrows the scale search.
+[Inverse matchings](small-order-scale-overlay-obstruction.md) preserve every
+original label for a low-displacing small-order group, even with arbitrary
+endpoint choices and bounded-atom stars. This covers noninvolutive principal
+unit groups; merely increasing their numerical coefficients is insufficient.
+The finite functional is checked in Lean. Its assumptions include inherited
+base zeros and the current parent promise, so extra verified information can
+change the conclusion.
+
+The next concrete proposal is
+[targeted large-order scales](targeted-large-order-scale-sampling.md).
+Public source/window points with prescribed mod-sixteen classes yield a
+scale with an actual low return, order at least $2^n/8$ and four scaled
+roots, in polynomial bit work. These properties escape the stated group
+obstruction but do not prove useful alignment or robust hull progress.
+The next decision is whether their complete joint relations produce a
+nonempty robust endpoint pool, or admit another actual query-zero repair.
+A single witnessed incidence is insufficient evidence of progress.
+
+
 The current expected-work target allows rare expensive representations.
 [Conditional paid progress](cost-weighted-prefix-progress.md) gives
 $\mathbb E[\text{acquisition work}]\le A(n)n\log2+B_N$ from the
