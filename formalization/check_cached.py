@@ -192,6 +192,7 @@ MODULES = (
     'SafeBatchEndpointCuts',
     'CappedMeanDrift',
     'DyadicClassVerifiedReadout',
+    'HypothesisRefutationReadout',
 )
 
 

@@ -1047,7 +1047,14 @@ verification sound in every class, and derives the finite class/seed success
 and total-cost identities. Only the correct class needs a success premise;
 see [the scope note](../notes/dyadic-class-verified-readout-formalization.md).
 
-The library now has 181 theorem-bearing modules
+[HypothesisRefutationReadout](Wimmelbilder/HypothesisRefutationReadout.lean)
+derives an original query value zero from an actual finite affine refutation
+whose sole unvalidated hypothesis is that query's value one. A separate
+unique-event bridge permits an empty-class interpretation without assuming
+the inverse kernel is one-hot; see
+[the scope note](../notes/hypothesis-refutation-readout-formalization.md).
+
+The library now has 182 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
