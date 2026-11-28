@@ -75,6 +75,12 @@ A conservative implementation with classical arithmetic pays
 $O(mn^2)$ bit work and $O(mn)$ bits of stored residues. This is a
 paid exact baseline, not polynomial work in $n$ when $m$ is large.
 
+The [initialized shared-tail recurrence](initialized-shared-tail-contraction.md)
+now improves this direct baseline to $\widetilde O(\sqrt m)$ ring
+operations. It acquires both corrections by a four-coordinate polynomial
+matrix product, with the original linked coefficients and denominator
+guard retained. The parent's square-root baseline is unchanged.
+
 ## 2. One paired-tail combination closes to a boundary
 
 Keep the **same** child offset $y$ and length $m$. Thus $T_0(y)$

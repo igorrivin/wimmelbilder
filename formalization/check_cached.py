@@ -226,6 +226,7 @@ MODULES = (
     'ProgressionCofactorChildren',
     'NormalizedProgressionSelector',
     'BinaryCovarianceTail',
+    'SharedTailRecurrence',
 )
 
 

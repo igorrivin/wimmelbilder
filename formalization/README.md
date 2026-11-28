@@ -1310,7 +1310,15 @@ the multiplied square with the parent binomial series, the endpoint's
 closed formula, CRT and acquisition costs remain ordinary; see
 [the scope](../notes/binary-covariance-tail-formalization.md).
 
-The library now has 215 theorem-bearing modules
+[SharedTailRecurrence](Wimmelbilder/SharedTailRecurrence.lean)
+derives the retained differential-operator coefficients and recurrence
+from the actual finite progression polynomials over a field. It checks
+the initialized four-coordinate scaled state, its concrete step and both
+correction readouts, with explicit nonzero integer denominators. Matrix
+block construction, its square-root work bound, full composition and CRT
+remain ordinary; see [the scope](../notes/shared-tail-recurrence-formalization.md).
+
+The library now has 216 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

@@ -145,9 +145,12 @@ $$
 $$
 
 Every beyond-child contribution has the same boundary factor.
-The correction is acquired in $O(m)$ ring operations by sharing
-prefix sums; one combination for a common child parameter reduces
-to an endpoint product. The other still contains a prefix contraction.
+An [initialized four-coordinate recurrence](initialized-shared-tail-contraction.md)
+now acquires both corrections in $\widetilde O(\sqrt m)$ ring
+operations by monic matrix blocks. It improves their direct $O(m)$
+prefix-sharing evaluation; the parent already had the square-root
+bound. One combination for a common child parameter reduces to an
+endpoint product. The other still contains a prefix contraction.
 On the correct bit the boundary factor vanishes in the dividing
 component, but computing it already factors $N$. This identity
 specifies what a further shared contraction must handle; it does
@@ -198,6 +201,13 @@ must charge its construction and all intermediate work. A randomized
 shortcut must bound the actual fixed-input success and work law;
 random parity guesses alone do not preserve a chain with polynomial
 success probability.
+
+The parent and shared correction now both have proved constant-size
+initialized recurrences. Their numerical-length matrix products remain
+the cost to reduce. Another finite-state closure alone would not lower
+that cost; the next improvement must bound actual product acquisition,
+share work across the reached dyadic queries, or give a cheaper verified
+sign or factor readout.
 
 The dependency chain is now:
 

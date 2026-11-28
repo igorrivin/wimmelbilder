@@ -15356,3 +15356,116 @@ would already finish the factorization. The next shared acquisition
 must either evaluate the required contraction with a proved
 polynomial whole-chain mean or obtain a verified factor before
 that evaluation completes.
+
+
+## 219. The remaining correction has an initialized block algorithm
+
+The correlated prefix in the preceding section admits a direct
+recurrence. Keep its actual polynomials $U,V$ and put
+$u_k=f_k(y)$ and $h_k=[z^k]UV$. The coefficient ratios give
+
+$$
+ (1-2z)U'-2yU=-m f_m(y)z^{m-1},
+ \qquad
+ z(1-2z)V'+[m-2(m+y)z]V\equiv m\pmod {z^m}.
+$$
+
+The first identity is exact for the finite polynomial $U$; the second
+records all coefficients below $m$ of the finite polynomial $V$.
+The product rule therefore yields
+
+$$
+ z(1-2z)(UV)'+[m-2(m+2y)z]UV\equiv mU\pmod {z^m}.
+$$
+
+The omitted boundary starts at degree $m$. No division by its value
+has occurred. Comparing coefficients gives the initialized recurrence
+
+$$
+ (m+k)h_k-2(m+2y+k-1)h_{k-1}=m u_k,
+ \qquad 0\le k<m,\qquad h_{-1}=0,\quad h_0=1.
+$$
+
+Together with $(k+1)u_{k+1}=2(y+k)u_k$, this evaluates the actual
+linked coefficients without enumerating their index pairs.
+SharedTailRecurrence.lean derives these retained operator coefficients
+and the recurrence from the finite product definitions over a field,
+with the nonzero integer denominators explicit. It also checks the
+initialized scaled state, its step and both readouts below. The full
+matrix composition, block acquisition, bit costs and CRT arguments
+remain ordinary proofs.
+To turn it into a polynomial-matrix product, set
+
+$$
+ E_k=k!(m+1)_k,\qquad F_k=E_ku_k,\qquad H_k=E_kh_k,
+ \qquad P_k=E_k\sum_{j=0}^{k}h_j.
+$$
+
+All four initial values are one. Write
+
+$$
+ A_k=(k+1)(m+k+1),\quad
+ \alpha_k=2(y+k)(m+k+1),\quad
+ \beta_k=2m(y+k),\quad
+ \gamma_k=2(k+m+2y)(k+1).
+$$
+
+The updates are exactly
+
+$$
+ \begin{pmatrix}F_{k+1}\\H_{k+1}\\P_{k+1}\\E_{k+1}\end{pmatrix}
+ =
+ \begin{pmatrix}
+ \alpha_k&0&0&0\\
+ \beta_k&\gamma_k&0&0\\
+ \beta_k&\gamma_k&A_k&0\\
+ 0&0&0&A_k
+ \end{pmatrix}
+ \begin{pmatrix}F_k\\H_k\\P_k\\E_k\end{pmatrix},
+ \qquad 0\le k<m-1.
+$$
+
+The final normalizer $E_{m-1}=(m-1)!(m+1)_{m-1}$ is a unit
+under $2m<p$. The two acquired corrections are
+
+$$
+ T_{m,0}=P_{m-1}/E_{m-1},\qquad
+ T_{m,1}=(2H_{m-1}-P_{m-1})/E_{m-1}.
+$$
+
+For $m=1$ the empty matrix product returns both values as one.
+On other inputs the matrix product still uses only ring operations;
+a proper gcd of its final normalizer gives a verified factor, and
+no inverse is taken if that normalizer is a nonunit.
+
+Every matrix entry has degree at most two in $k$. A block of $b$
+consecutive updates is a matrix polynomial of degree at most $2b$.
+Construct it by polynomial products, evaluate all sixteen entries
+at the block starts using monic remainders, multiply the acquired
+block matrices in their original order and execute the short tail.
+The complete work is $\widetilde O(b+m/b)$ ring operations, plus
+the final checked inversion. At $b$ near $\sqrt m$, this gives
+
+$$
+ \widetilde O(\sqrt m)\text{ ring operations},\qquad
+ \widetilde O(\sqrt m\,n^2)\text{ conservative bit work},\qquad
+ \widetilde O(\sqrt m\,n)\text{ stored bits}.
+$$
+
+Thus the correction's linear-work baseline is improved to a direct
+square-root block algorithm, including all coefficient acquisition.
+The parent selector already had a square-root algorithm, so this
+does not improve its exponent. The full four-coordinate computation
+also acquires the boundary through
+
+$$
+ f_m(y)=\frac{2(y+m-1)F_{m-1}}{mE_{m-1}}.
+$$
+
+Its denominator is a unit on the promise, and on the correct child
+the numerator has a proper gcd with $N$. This supplies a factor exit
+with only a known-unit update after the acquired matrix product.
+It also makes the cost accounting explicit: this algorithm retains
+the progression-product coordinate. A different method that acquires
+only a needed correction may avoid that coordinate, but no such
+polynomial expected-work bound has yet been proved.

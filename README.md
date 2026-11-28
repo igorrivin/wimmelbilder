@@ -21,8 +21,10 @@ selection and child-transfer identities remain an alternative.
 
 The shared square now retains its correction as one boundary factor
 times a correlated prefix sum. This finite contraction and its actual
-coefficient splitting are Lean-checked. Prefix reuse acquires the
-correction in linear work in its numerical cutoff; a polynomial bound
+coefficient splitting are Lean-checked. An initialized four-coordinate
+matrix algorithm now acquires both corrections in square-root work in
+their numerical cutoff, improving their direct linear evaluation.
+The parent selector already had that exponent; a polynomial bound
 in the input bit length still requires a faster acquisition.
 
 A binomial boundary formulation now reduces factoring to a public list
