@@ -1,0 +1,121 @@
+{
+  "checker_binding": {
+    "bytes": 13947,
+    "path": "code/check_carry_interval_counts.py",
+    "sha256": "cd52f678e826f6bea46f42042d2d4de98103130ae450e36daff955166493edeb"
+  },
+  "completed_full_suite_runs": 1,
+  "counting_note": "Top-level producer calls count the external function invoked by a test; nested floor sums and modular powers are not added again. Generic modular routines allow arbitrary positive moduli; carry wrappers alone require odd moduli. Large pool certificates use the independent reference, never the producer floor/count/unrank functions.",
+  "declaration_binding": {
+    "bytes": 48772,
+    "path": "code/results/carry-interval-counts-declaration.json",
+    "sha256": "a27ecbbe2d10e6a7805b094e275a3ce67cd114a2237f40039eb804e3faf5ceb7"
+  },
+  "executions": [
+    {
+      "name": "preliminary_literal_check",
+      "scope": "42,849 signed floor sums and 2,310 full-domain residue-prefix queries.",
+      "source": {
+        "bytes": 9280,
+        "path": "code/carry_interval_counts.py",
+        "sha256": "99b0806afe44835ec6273ffe3b2d1419105adebdd1b84f62a43840e940238835"
+      },
+      "status": "passed",
+      "top_level_producer_calls": 45159
+    },
+    {
+      "correction": "Use the last exact-width Fibonacci number as the generic modulus; use its explicitly recorded odd companion m+1 for carry controls when needed. The core producer source did not change. Input construction itself performed Fibonacci additions; these are not producer count calls.",
+      "name": "large_fixture_preflight",
+      "scope": "The first checker draft assumed an odd Fibonacci number existed at every exact bit width. The 2048-bit fixture assertion failed during input construction, before writing a declaration or evaluating producer queries.",
+      "status": "fixture_assertion_before_declaration",
+      "top_level_producer_calls": 0
+    },
+    {
+      "large_cases": 6,
+      "large_top_level_calls": 64,
+      "malformed_calls": 16,
+      "name": "single_completed_full_checker",
+      "small_controls": {
+        "carry_endpoint_interval_calls": 4064,
+        "carry_labels": 1016,
+        "exhaustive_interval_calls": 237006,
+        "literal_carry_steps": 41088,
+        "literal_carry_trajectories": 8128,
+        "literal_floor_terms": 1281384,
+        "literal_interval_terms": 574398,
+        "literal_progression_terms": 520773,
+        "literal_two_mask_paths": 180160,
+        "malformed_calls": 16,
+        "power_mod_calls": 4096,
+        "signed_floor_sum_calls": 213564,
+        "signed_progression_calls": 4096,
+        "state_mask_calls": 29688
+      },
+      "small_top_level_calls": 492514,
+      "status": "passed",
+      "top_level_producer_calls": 492578
+    },
+    {
+      "checker_binding": {
+        "bytes": 7648,
+        "path": "code/check_large_carry_prefix_pool.py",
+        "sha256": "e3978b358cca1251e29debc47beff3471f97657a4a5d77f554fa0af30a36c3b4"
+      },
+      "independent_reference_floor_calls": 24,
+      "literal_selected_path_rows": 6144,
+      "name": "independent_baseline_pool_certificates",
+      "result_binding": {
+        "bytes": 22200,
+        "path": "code/results/large-carry-prefix-pool-audit.json",
+        "sha256": "0af381e8246615bc1ca1f936511ae497f5f31f5e9d5965adb3faeb44cb3de1fb"
+      },
+      "status": "passed",
+      "top_level_producer_calls": 0
+    },
+    {
+      "checker_binding": {
+        "bytes": 6788,
+        "path": "code/check_large_carry_prefix_quantile.py",
+        "sha256": "1db482fed29946cbb3ee34c4a20a69b71d8706dd870817c3105a15fca9dd2f03"
+      },
+      "independent_reference_floor_calls": 24,
+      "name": "independent_quantile_certificates",
+      "result_binding": {
+        "bytes": 27020,
+        "path": "code/results/large-carry-prefix-quantile-audit.json",
+        "sha256": "b445809e8d2e61038dd4b42eb7beef20045d21d32415a2e09979f00c506cfad0"
+      },
+      "reused_certified_path_rows": 6144,
+      "status": "passed",
+      "top_level_producer_calls": 0
+    }
+  ],
+  "failed_arithmetic_checks": 0,
+  "fixture_preflight_failures": 1,
+  "full_result_binding": {
+    "bytes": 127956,
+    "path": "code/results/carry-interval-counts-controls.json",
+    "sha256": "9c02dc0b8c11ad3c87e8a5635b16797a8409821cc8a50aafc220c2bae387dc4f"
+  },
+  "malformed_calls": 16,
+  "note_binding": {
+    "bytes": 12567,
+    "path": "notes/carry-interval-counts.md",
+    "sha256": "3d27b2e7c4bcbf0a029d8b5935c57a5002dab685069ada206caf64b14ad5e35d"
+  },
+  "pool_or_quantile_producer_replays": 0,
+  "precheck_binding": {
+    "bytes": 974,
+    "path": "code/results/carry-interval-counts-precheck.json",
+    "sha256": "51fc71b37219084429d4d98cc6896ea32f1aca516586a54c79c881651f5dd57e"
+  },
+  "producer_binding": {
+    "bytes": 9280,
+    "path": "code/carry_interval_counts.py",
+    "sha256": "99b0806afe44835ec6273ffe3b2d1419105adebdd1b84f62a43840e940238835"
+  },
+  "producer_core_changes_after_precheck": 0,
+  "schema": "carry-interval-counts-development-v1",
+  "scope": "This agent's new supplied-modulus controls and independent large-pool certificate audits. Parent-owned pool/quantile producer runs and their small controls are separate.",
+  "total_top_level_producer_calls": 537737
+}

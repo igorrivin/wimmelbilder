@@ -979,3 +979,32 @@ composition law and its range assumptions. Their finite inputs have
 supplied multiplicands; they do not count unknown factors.
 
     python3 code/check_comparator_carry_embedding.py --output code/results/comparator-carry-embedding-controls.local.json
+
+
+The [Euclidean interval counter](carry_interval_counts.py) handles
+supplied-modulus affine intervals and up to two carry-state interval
+masks. Its checker uses literal small trajectories and an independent
+complementary floor-sum recurrence at actual 2048/4096-bit moduli.
+
+    python3 code/check_carry_interval_counts.py --declaration code/results/carry-interval-counts-declaration.local.json --output code/results/carry-interval-counts-controls.local.json
+
+The [unknown-multiplicand pool](carry_prefix_pool.py) counts selector
+intervals with free incoming state. Its separately implemented
+[quantile unranker](carry_prefix_quantile.py) uses a proved short index
+interval. Frozen baseline and improved runs use the same public inputs
+and ranks; their full counts, costs and audit scope are in
+[the experiment note](../notes/large-carry-prefix-pool-runs.md).
+
+    python3 code/check_carry_prefix_pool.py --output code/results/carry-prefix-pool-controls.local.json
+    python3 code/check_carry_prefix_quantile.py --output code/results/carry-prefix-quantile-controls.local.json
+    python3 code/run_large_carry_prefix_quantile.py --declaration code/results/large-carry-prefix-quantile-declaration.json --output code/results/large-carry-prefix-quantile-runs.local.json
+    python3 code/check_large_carry_prefix_quantile.py --output code/results/large-carry-prefix-quantile-audit.local.json
+
+The [fixed-selector mask compiler](carry_fixed_prefix_masks.py) instead
+imposes initial carry zero and a supplied low selector prefix. It keeps
+state intervals, state low prefixes and factor bit pins on one acquired
+progression/digit descriptor. Its complete factor endpoint is absent;
+the separate candidate check tests only all saved unrank outputs.
+
+    python3 code/check_carry_fixed_prefix_masks.py --run code/results/carry-fixed-prefix-mask-declaration.json --output code/results/carry-fixed-prefix-mask-checks.local.json
+    python3 code/check_fixed_prefix_candidates.py --output code/results/fixed-prefix-candidate-checks.local.json

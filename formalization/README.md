@@ -430,7 +430,19 @@ supplied Boolean-coordinate masks. The nilpotent-shift series identity,
 series-parallel network induction and bounded-pin stack construction
 remain ordinary proofs. The two new modules and umbrella passed the
 pinned cached checker; this stage did not rebuild all older modules.
-The library now has 97 theorem-bearing modules
+[GuardedPermutationMasks](Wimmelbilder/GuardedPermutationMasks.lean)
+checks finite masked graph contraction, shared parameters, parallel
+restrictions and the affine-unit composition law with its ordered shift.
+[SelectorPrefixIntervals](Wimmelbilder/SelectorPrefixIntervals.lean)
+checks the exact selector interval, endpoint bounds and finite state count.
+[FixedSelectorFiber](Wimmelbilder/FixedSelectorFiber.lean) checks affine
+carry states from a supplied prefix baseline, uniqueness, quotient form
+and the no-wrap product equivalence. Congruence acquisition, Euclidean
+floor summation, digit-mask counting, quantile unranking and the final
+inverse-interval count are not asserted to be formalized by these modules.
+All three new modules and the registered umbrella passed targeted cached
+checks; no full rebuild of the older modules was performed this stage.
+The library now has 100 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -450,7 +462,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 97 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 100 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

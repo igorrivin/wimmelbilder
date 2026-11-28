@@ -1,0 +1,17 @@
+{
+  "all_passed": true,
+  "counts": {
+    "brackets": 28275,
+    "centers": 28275,
+    "pools": 2175,
+    "ranks": 28275,
+    "rounding_bounds": 9570
+  },
+  "schema": "carry-prefix-quantile-controls-v1",
+  "sources": {
+    "carry_interval_counts.py": "99b0806afe44835ec6273ffe3b2d1419105adebdd1b84f62a43840e940238835",
+    "carry_prefix_pool.py": "b6b49eacaf7e1971e39c40bb4cb36bed1a59962fa839959f9dc4264a732ac2a4",
+    "carry_prefix_quantile.py": "6ef22e993373312459943d68b4f41bb48ba93c7892043bcd01444b6d990cc44b",
+    "check_carry_prefix_quantile.py": "69584a4e3cd15efa966bd4cd68cd4d976d45e49274d626a8243f458ac06f17a8"
+  }
+}

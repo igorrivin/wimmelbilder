@@ -70,6 +70,9 @@ route with charged truncation and restart work. Sections 80–82 prove
 closed comparator-chain and series-parallel families, bound internal-pin
 tensor stacks, and identify the distinct guarded modular-permutation
 family of actual carry blocks.
+Sections 83–86 retain masks through those blocks, count exact unknown-
+multiplicand prefix families, bound their unranking work, and identify
+the remaining nonwrapping inverse-interval parity interface.
 
 ## 2. Geometric differences and support saturation
 
@@ -5202,3 +5205,211 @@ Thus the next useful extension is a tractable acquisition-and-summation
 rule for these transitions with their range and prefix masks. Compact
 pointwise transition evaluation alone does not supply that rule. The
 modular-permutation and guard proofs here are ordinary mathematics.
+
+## 83. Masked permutation composition and exact interval counts
+
+Masks can be retained through a block contraction without duplicating
+the shared multiplicand. For a map $f:X\to Y$ and a weight $w:X\to R$
+over a semiring, put $K_{f,w}(x,y)=w(x)[y=f(x)]$. For finite $Y$,
+$$
+ \sum_y K_{f,w}(x,y)K_{g,z}(y,u)
+          =w(x)z(f(x))[u=g(f(x))].
+$$
+There is one possible intermediate state; its mask is evaluated at that
+state. Parallel composition retains the additional condition
+$[f(x)=g(x)]$. These identities also hold pointwise in a common retained
+parameter. They are checked in
+[GuardedPermutationMasks](../formalization/Wimmelbilder/GuardedPermutationMasks.lean).
+The module proves the affine-unit specialization
+$F_{q,v}(C)=q^{-1}(C-v)$ and its ordered composition
+$F_{r,w}\circ F_{q,v}=F_{qr,v+qw}$ over a commutative ring with supplied
+units. Constructing the unit two modulo an odd multiplicand and choosing
+natural representatives remain ordinary arithmetic steps.
+
+For a supplied modulus $a$, some masks have an exact polynomial count.
+For $0\le U\le V\le a$ and any integer $z$,
+$$
+ [U\le z\bmod a<V]
+ =\left\lfloor\frac{z+a-U}{a}\right\rfloor
+  -\left\lfloor\frac{z+a-V}{a}\right\rfloor.
+$$
+Consequently an affine modular map restricted to two intervals is
+counted by two floor sums. Define
+$F(n,m,A,B)=\sum_{0\le i<n}\lfloor(Ai+B)/m\rfloor$ for $m>0$.
+Then
+$$
+ \#\{x\in[L,R):(Ax+B)\bmod a\in[U,V)\}
+ =F(R-L,a,A,AL+B+a-U)-F(R-L,a,A,AL+B+a-V).
+$$
+Arithmetic progressions are included by substituting their affine index.
+Repeated residues retain their multiplicity.
+
+Euclidean division removes the integer parts of $A/m$ and $B/m$,
+contributing $q_A n(n-1)/2+q_B n$. In the remaining range
+$0\le A,B<m$, write $An+B=qm+t$, $0\le t<m$. If $q=0$ the sum is
+zero. Otherwise $A>0$, and counting integer levels gives
+$F(n,m,A,B)=F(q,A,m,t)$. The positive modulus decreases according to
+the Euclidean algorithm. There are $O(\log m)$ such steps; cubic bit
+work in the total binary input length is a conservative classical bound.
+This floor-sum algorithm and its cost are ordinary proofs.
+
+For the carry block, set the multiplier to $2^r\bmod a$ and the offset
+to $v\bmod a$, using $D$ as the summed variable. Any two interval masks
+at arbitrary row positions reduce to their intervening block, because
+its states extend uniquely backward and forward. Two masks at the same
+position intersect directly. This yields exact counting with at most
+two masked positions and free initial state, including a separately
+charged acquisition of the intervening label. It does not assert the
+same complexity after arbitrarily many mask positions or after summing
+the variable modulus $a$.
+
+## 84. Unknown-multiplicand pools and rounded-quadratic unranking
+
+There is nevertheless a genuine parameter sum with fixed modulus.
+Let $M=2^r$, $0\le v<M$, and consider $MD+v=C+ab$ with
+$0\le C,D<a$ and $a$ positive odd. For $0\le L\le U\le M$, define
+$$
+ e_a(j)=\left\lceil\frac{aj-v}{M}\right\rceil
+       =\left\lfloor\frac{aj+M-1-v}{M}\right\rfloor.
+$$
+The selector restriction $L\le b<U$ is exactly
+$e_a(L)\le D<e_a(U)$. Since $e_a(0)=0$, $e_a(M)=a$ and $e_a$ is
+monotone, the exact trajectory count is $e_a(U)-e_a(L)$ without clipping.
+The quotient equivalence, interval equality and finite cardinality are
+checked in
+[SelectorPrefixIntervals](../formalization/Wimmelbilder/SelectorPrefixIntervals.lean).
+
+For an unknown multiplicand progression $a_i=A+di$, $0\le i<s$, with
+positive odd $A$ and positive even $d$, the full pool count is
+$$
+ P(s)=F(s,M,dU,AU+M-1-v)-F(s,M,dL,AL+M-1-v).
+$$
+This takes polynomial bit work even when $s$ and the state count are
+exponential in their representation lengths. The incoming state is
+summed freely; the initial-zero condition is not part of this count.
+With $B$ bounding the numerical width $r$ and all other input bit lengths,
+$O(B^3)$ is a conservative counting bound. Here width $r$, or the
+$r+1$-bit representation of $2^r$, is charged explicitly.
+
+Ordering by multiplicand and then outgoing state gives an exact unranker.
+Find $j$ with $P(j)\le R<P(j+1)$, and set
+$D=e_{a_j}(L)+R-P(j)$. Quotient and remainder of $MD+v$ by $a_j$
+recover $b,C$. Binary search over all $s$ indices gives an $O(B^4)$ bound.
+Uniform ranks therefore give uniform legal trajectories; ideal bit
+rejection draws a rank in fewer than two proposals in expectation.
+No cheap conditioning on $C=0$ is inferred from this fact.
+
+For broad selector windows there is a sharper acquired search bound.
+Assume $w=U-L>0$, $s\ge1$, and put
+$$
+ S(j)=Aj+\frac{dj(j-1)}2,\qquad Q(j)=\frac{wS(j)}M.
+$$
+Each difference of floors differs from $a_iw/M$ by less than one.
+Thus $P(0)=Q(0)=0$ and $|P(j)-Q(j)|<j$ for $j\ge1$. Let $j_0$ be
+the largest $j\le s$ with $Q(j)\le R$, and define
+$$
+                         H=\left\lceil\frac{sM}{wA}\right\rceil.
+$$
+The true unrank index lies between $j_0-H$ and $j_0+H$, clipped to
+$[0,s-1]$. Indeed every increment of $Q$ is at least $wA/M$. Below
+that interval, $P(j+1)\le R$; above it, $P(j)>R$. Both contradict the
+rank inequalities. The endpoint $j_0=s$ only needs the lower exclusion.
+An integer square root acquires $j_0$ from its quadratic inequality.
+The exact search therefore needs
+$O(1+\log\min\{s,2H+1\})$ count queries, with root and index work charged.
+If $w/M$ is bounded below and $s=O(A)$, then $H=O(1)$ and unranking
+has a conservative $O(B^3)$ bit bound. These are ordinary rounding and
+acquisition proofs, not consequences attributed to the Lean interval count.
+
+## 85. Initial state zero with a supplied selector prefix
+
+The initial state can also be imposed exactly in a different family.
+Fix $t\ge1$ and odd $0<v,c<2^t$, with $c$ the supplied first $t$
+selector bits. The permitted positive multiplicands satisfy
+$ac\equiv v\pmod{2^t}$. Set
+$$
+ q=2^t,\qquad a_0=(vc^{-1})\bmod q,\qquad a=a_0+qk,
+ \qquad k\ge0.
+$$
+The residue $a_0$ lies in $[1,q)$. For $j\le t$, write
+$c_j=c\bmod2^j$, $v_j=v\bmod2^j$. The baseline
+$A_j=(a_0c_j-v_j)/2^j$ is a nonnegative integer, and every carry state is
+$$
+                   C_j=A_j+2^{t-j}c_jk.
+$$
+The initial state is zero. The natural identity and uniqueness from a
+supplied baseline are checked in
+[FixedSelectorFiber](../formalization/Wimmelbilder/FixedSelectorFiber.lean).
+Solving the prefix congruence and acquiring the baselines are ordinary
+arithmetic operations.
+
+Every supplied interval mask on a state intersects an interval of $k$.
+For $j\ge1$ the slope has exact two-adic valuation $t-j$, since $c_j$
+is odd. A low-prefix mask $C_j\equiv d\pmod{2^u}$ is therefore either
+a constant check, inconsistent, or one congruence on $k$ modulo
+$2^{u-(t-j)}$. All such powers of two are nested; compatible congruences
+reduce to a single strongest residue. Consequently the full mask
+intersection is either empty or
+$$
+                 k=k_0+2^e z,\qquad z\in[Z_0,Z_1).
+$$
+In this parameterization,
+$a=A_*+2^{t+e}z$ with $0<A_*<2^{t+e}$. There is no carry between the
+fixed low word and $z$. Arbitrary unary factor-bit pins are therefore
+constant checks below position $t+e$ and ordinary digit pins of $z$
+at or above that position.
+
+A binary digit scan counts the allowed $z$ in the interval. Unranking
+adds the count below $Z_0$ to the desired rank and deposits its digits
+into the unpinned positions. This gives distinct multiplicands, each
+with a unique carry trajectory. For declared word width $W$ and $h$
+supplied masks, $O((h+1)W^3)$ schoolbook acquisition work is a
+conservative bound, with $O(W^2)$ for a count/unrank once the normalized
+descriptor is acquired, plus index bookkeeping. No progression elements
+are enumerated.
+
+Concatenating specified selector prefixes refines the same power-of-two
+progression; old states must be reparameterized or recomputed. Parallel
+conditions use the same multiplicand and state identities. Compatible
+prefixes and masks preserve the class. This does not include an
+unrestricted sum over all selector prefixes: their number may be
+exponential. A uniform candidate from a fixed acquired pool of size $Z$
+returns an actual factor with probability $k/Z$ when exactly $k$ words
+pass the original public arithmetic check. No general lower bound on
+that probability is supplied by the mask-count theorem.
+
+## 86. A precise remaining inverse-interval parity interface
+
+Let $M=2^m$, and for odd $a$ write
+$\iota_N(a)=(Na^{-1})\bmod M$ in $[0,M)$. For ordinary intervals $I,J$,
+consider
+$$
+ K(N,M;I,J)=\#\{a\in I:a\text{ odd},\ \iota_N(a)\in J\}.
+$$
+Pointwise inversion is polynomial arithmetic. Counting its interval
+inverse image is a distinct operation from the affine modular interval
+count of Section 83, whose multiplier is fixed throughout its sum.
+
+If $N<M$, $I\subseteq[1,A)$, $J\subseteq[1,B)$ and $AB\le M$, every
+candidate product is below $M$. Thus $ab\equiv N\pmod M$ is equivalent
+to $ab=N$, and $K$ is exactly the factor-pair count in the box. The
+explicit no-wrap implication is checked in `FixedSelectorFiber`; the
+supplied-unit inverse equation is checked in `GuardedPermutationMasks`.
+The interval count itself is not formalized or acquired by those identities.
+
+For the distinct odd-semiprime promise, put $n=\mathrm{bitlength}(N)$,
+$A=2^{\lceil n/2\rceil}$, $B=2^n$, $M=AB$,
+$I_0=[2,\lfloor\sqrt N\rfloor+1)$ and $J=[2,N)$. There is exactly one
+eligible multiplicand in $I_0$, the smaller prime. Binary interval
+parity queries for $K$ recover it in $O(n)$ calls; all query descriptors
+have $O(n)$ bits. A uniform polynomial-cost exact evaluator would
+therefore give polynomial factorization. Uniform conditional polynomial
+expected query cost gives the analogous expected-time reduction.
+Conversely, factoring the promised $N$ evaluates every such nonwrapping
+box by checking its four divisors. This identifies a polynomially
+interreducible target, rather than proving a bound against solving it.
+
+The new pool and fixed-prefix families give exact acquired pieces of
+this interface. The remaining task is to sum coupled, unfixed selector
+prefixes with the initial and final arithmetic restrictions retained,
+or prove an adequate public cost/success or progress law for that sum.

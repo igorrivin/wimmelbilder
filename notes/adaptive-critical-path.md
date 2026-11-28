@@ -31,15 +31,36 @@ $(r,v),(s,w)\mapsto(r+s,v+2^r w)$. Range guards follow from the full
 initial state, and every outside incidence remains retained. The full
 endpoint still asks for the sum over unknown multiplicands.
 
-The immediate arithmetic target is consequently a tractable family of
-these modular transitions together with range/prefix masks, or a public
-certificate for comparator-type cofactors that consumes all incident
-constraints. If those blocks leave only logarithmically many
-simultaneously coupled two-state chains, explicit tensor contraction is
-polynomial. If that number is random, its **exponential cost**, rather
-than its mean alone, must be bounded or combined with capped-trial
-success. If public acquisition fails to expose such blocks, enlarge the
-closed family or change the schedule and charge that acquisition.
+The [new mask constructions](carry-mask-composition.md) now supply
+tractable cases of that target. Two interval masks with supplied modulus
+are counted by Euclidean floor sums. With free incoming state, a selector
+interval admits an exact sum over an unknown multiplicand progression.
+With initial state zero and a supplied selector prefix, every earlier
+carry is affine in one progression parameter; state intervals, low
+prefixes and factor bit pins have polynomial acquisition/count/unranking.
+
+The [rounded-quadratic bound](carry-prefix-pools.md) also reduces the
+unknown-multiplicand pool's unranking cost from a general $O(B^4)$ bound
+to $O(B^3)$ for broad selector windows. It locates the rank in a proved
+short interval before exact count queries. It does not enumerate the
+progression or use a factor-dependent window.
+
+The remaining coupled operation is now
+[inverse-interval parity](inverse-interval-parity-path.md): count odd
+$a$ in a public interval for which $Na^{-1}\bmod2^m$ lies in another
+interval. In nonwrapping boxes this is exactly the original product
+condition. The existing affine modular count has a constant multiplier;
+it does not apply to a variable-dependent inverse. Fixing every selector
+prefix separately likewise leaves an uncontrolled number of fibers.
+
+The next structural target is a shared sum of those acquired fibers with
+both arithmetic endpoints retained. A proved family merge, a public
+inverse-interval counting algorithm, or a conditional expected
+cost/success law would address that target. Counts of the existing
+relaxations and their samplers do not establish it. If an intermediate
+network has only logarithmically many coupled binary states, explicit
+contraction is polynomial, provided its acquisition and node count are
+also controlled.
 A sharper capped alternative is a bound on the **expected maximum**
 number $R_{\max}$ of simultaneous binary state indices over the complete
 execution. If $\mathbb E[R_{\max}]\le c\log_2 n$, cap at

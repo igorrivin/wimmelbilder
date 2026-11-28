@@ -108,6 +108,9 @@ MODULES = (
     'ComparatorPrefix',
     'RandomBalancedCut',
     'ComparatorBorrow',
+    'GuardedPermutationMasks',
+    'SelectorPrefixIntervals',
+    'FixedSelectorFiber',
 )
 
 

@@ -1,0 +1,42 @@
+{
+  "all_passed": true,
+  "evidence": "Direct predeclaration tool invocation; this record preserves its scopes and printed 45,159-call result.",
+  "modular_prefix_intersections": {
+    "calls": 2310,
+    "domain": "[0,modulus)",
+    "modulus_inclusive": [
+      1,
+      9
+    ],
+    "multiplier_and_offset": "0 through modulus-1",
+    "reference": "literal residues",
+    "targets": "[0,t), t=0 through modulus"
+  },
+  "producer_binding": {
+    "bytes": 9280,
+    "path": "code/carry_interval_counts.py",
+    "sha256": "99b0806afe44835ec6273ffe3b2d1419105adebdd1b84f62a43840e940238835"
+  },
+  "schema": "carry-interval-counts-precheck-v1",
+  "signed_floor_sums": {
+    "calls": 42849,
+    "modulus_inclusive": [
+      1,
+      9
+    ],
+    "multiplier_inclusive": [
+      -11,
+      11
+    ],
+    "n_inclusive": [
+      0,
+      8
+    ],
+    "offset_inclusive": [
+      -11,
+      11
+    ],
+    "reference": "literal integer sum"
+  },
+  "top_level_producer_calls": 45159
+}

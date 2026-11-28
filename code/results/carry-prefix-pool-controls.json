@@ -1,0 +1,16 @@
+{
+  "all_passed": true,
+  "counts": {
+    "invalid_calls": 1740,
+    "literal_trajectories": 1035,
+    "pools": 1740,
+    "ranks": 10005
+  },
+  "schema": "carry-prefix-pool-controls-v1",
+  "scope": "Unknown odd multiplicand progression and free incoming state, selector interval. Initial/final factor endpoints are not imposed.",
+  "sources": {
+    "carry_interval_counts.py": "99b0806afe44835ec6273ffe3b2d1419105adebdd1b84f62a43840e940238835",
+    "carry_prefix_pool.py": "b6b49eacaf7e1971e39c40bb4cb36bed1a59962fa839959f9dc4264a732ac2a4",
+    "check_carry_prefix_pool.py": "18514a0054ac984aa636208954acc34148af1961cce084210266c8df733833de"
+  }
+}
