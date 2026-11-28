@@ -1202,7 +1202,36 @@ memberships. Low-return rigidity, edge geometry, the all-scale reduction
 and the local no-progress conclusion remain ordinary;
 see [the scope](../notes/paired-triangle-kernel-readout-formalization.md).
 
-The library now has 201 theorem-bearing modules
+[AnchoredCarryBitCut](Wimmelbilder/AnchoredCarryBitCut.lean) derives the
+hidden selector and the actual crossed endpoint equation at an interleaved
+low/high bit cut. Every crossed guard and both retained word coordinates
+are checked. The resulting identity minor and tensor bond consequence
+remain ordinary; see [the scope](../notes/anchored-carry-bit-cut-formalization.md).
+
+[SemiprimeBinomialThreshold](Wimmelbilder/SemiprimeBinomialThreshold.lean)
+checks actual low binomial coefficient divisibility, the vanishing finite
+jet, and invariance of the public power under small nilpotent perturbations
+in any commutative semiring where $N=0$. First-separator and rank formulas,
+residue products and compressed acquisition remain ordinary;
+see [the scope](../notes/semiprime-binomial-threshold-formalization.md).
+
+[SemiprimeThinBinomialBand](Wimmelbilder/SemiprimeThinBinomialBand.lean)
+derives the actual first coefficient $q$, every zero elsewhere in the thin
+band, the complete delta-function jet and its arbitrary weighted finite
+contraction. It uses Pascal recurrence and prime cancellation, without
+division by a nonunit. Public cutoff selection, retry bounds and scalar
+acquisition remain separate; see
+[the scope](../notes/semiprime-thin-binomial-band-formalization.md).
+
+[BinomialBlockCutoffDensity](Wimmelbilder/BinomialBlockCutoffDensity.lean)
+derives the actual binomial block recurrence, excludes adjacent zero
+blocks, and constructs an injective shift from bad cutoffs to good ones.
+Its finite counts prove the endpoint-or-one-third-density alternative.
+The semiprime identification, public mixture and expected-cost reduction
+remain ordinary; see
+[the scope](../notes/binomial-block-cutoff-density-formalization.md).
+
+The library now has 205 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

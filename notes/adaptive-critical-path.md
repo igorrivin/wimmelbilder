@@ -15,15 +15,70 @@ current work schedule; no new numerical run is proposed here.
 
 ## Current tensor branch
 
-The current route has two concrete arithmetic branches, with a common
-paid-progress gate:
+The current route has three concrete arithmetic branches. The new
+boundary-binomial branch has both a guaranteed separating public cutoff
+list and a constant-success public sampling law. Its remaining target is
+the scalar-acquisition cost, either averaged under that law or controlled
+for a guaranteed-band job in a fair public pool. The other two branches
+still need useful original-prefix progress:
 
 | Branch | Acquired representation | Next decisive statement | What changes the route |
 |---|---|---|---|
-| Joined carry rows | Exact three-state tensors, or six with the range guard, retaining all factor bits | Bound the actual states or contraction work after rows share their multiplicand, beyond the direct $3^t$ tuple count | A small joined automaton gives a direct family algorithm; otherwise prove a visited-state/profile tail or change the contraction order |
+| Boundary binomial contraction | An exact alternating-prefix telescope, a guaranteed $O(n)$ cutoff list and a public random cutoff with success at least $1/4$ | Prove polynomial mean scalar cost under that law, or polynomial mean completion of a guaranteed-band job under fair dovetailing | Useful-cutoff probability is proved. No coefficient array or hidden-cutoff search is needed; a short power circuit alone does not acquire its boundary scalar |
+| Joined carry rows | Exact three-state tensors, or six with the range guard; an exponential identity minor at the joined horizontal cut | Acquire the joint suffix-weighted original-prefix contraction, or avoid this unrestricted retained boundary | A polynomial-state horizontal chain is ruled out for the stated block. Full-suffix preprocessing, different two-dimensional orders and actual visited-state/profile bounds remain separate possibilities |
 | Complete alignment readout | Polynomial complete menus for the patched family, now with a uniform local no-gain theorem; moment/product catalogues for broader partitions | Retain an independent selector on low cells and prove an actual useful local certificate without losing the original queries or hiding its acquisition | Outside phases alone cannot progress in the proved top-class regime. A new low-cell selector changes the coarse geometry; its scale acquisition and query readout must both be established |
 
-For the second branch, $h$ here denotes the moment-valuation cutoff, not
+The [binomial boundary reduction](binomial-boundary-factor-reduction.md)
+now cancels the whole alternating internal prefix exactly:
+$A_N(B)=1-(-1)^B\binom{N-1}{B}\pmod N$.
+For $N=pq$, $p<q$, it equals $q$ whenever
+$p\le B<\min(2p,q)$. The public cutoffs
+$B_j=\min(2^j,\lfloor\sqrt N\rfloor)$ always include one such boundary.
+Thus the remaining problem is a single scalar readout at each of $O(n)$
+public boundaries, not a conjectured rate of useful cuts. There is now
+also a [proved constant-success cutoff law](binomial-public-cutoff-density.md):
+choose $S=\lfloor\sqrt N\rfloor$ with probability $1/4$, otherwise
+choose uniformly from $1,\ldots,S$. The block residue
+$1-(-1)^j\binom{q-1}{j}$, $j=\lfloor B/p\rfloor$, cannot vanish in
+two adjacent blocks. This gives success probability at least $1/4$ for
+every fixed $N$, provided the scalar is acquired exactly.
+
+If $T_N(B)$ is its conditional mean acquisition cost, the remaining
+arithmetic target is the actual weighted mean
+$T_N(S)/4+3\sum_{B=1}^{S}T_N(B)/(4S)$, together with paid sampling,
+preparation and verification. A whole-trial mean $\mu_N$ gives expected
+factoring work at most $4\mu_N$ by fresh retries, even when cost and
+success in the same trial are correlated. Rare expensive cutoffs or
+internal tensor profiles are allowed by this mean; the endpoint's
+quarter mass remains charged. A bounded padded sampler instead gives
+success at least $1/8$. The cutoff theorem does not guarantee the
+correctness or useful-output probability of an approximate or capped
+scalar procedure. The contraction takes place in $\mathbb Z/N\mathbb Z$;
+the earlier characteristic-two cancellation cannot be transplanted to it.
+
+The public list also permits a weaker completion-cost criterion. Fairly
+interleave its $O(n)$ resumable computations, with bit-level scheduling,
+state access and verification paid. One proof-selected guaranteed-band
+job completing in $T$ charged slices yields a verified factor within
+$O(nT+\mathrm{poly}(n))$ pool work, regardless of whether other jobs
+finish. Finite $\mathbb E T$ gives the corresponding expected bound
+without independence between job costs. Any machine-simulation overhead
+belongs in $T$. This makes a uniform scalar algorithm with a polynomial
+bound only on the separating-band promise sufficient; the scheduler
+does not know that promise's successful index. It also avoids requiring
+polynomial cost at the endpoint $S$ or across the whole random-cutoff
+mean. Optional shared state does not remove its acquisition charges.
+
+The next algebraic object is the
+[linked-index squaring query](binomial-shared-query-interface.md),
+$\sum_{i+j=B}F_e(i)F_e(j)$ for $F_e(k)=\binom ek\pmod N$.
+Its addition tensor has two carry states, but both coefficient queries
+must remain attached with their actual restrictions. Seek a
+binomial-specific update that acquires a value or verified factor and
+controls this full shared state through the powering path. Vandermonde
+closes the symbolic descriptor; it does not yet evaluate the scalar.
+
+For the alignment branch, $h$ here denotes the moment-valuation cutoff, not
 the source length class. The [odd-moment catalogue](odd-mass-moment-scale-catalogue.md)
 and [bounded-valuation extension](bounded-valuation-moment-scale-catalogue.md)
 replace scale guessing on a **supplied partition** by deterministic paid
@@ -139,11 +194,14 @@ encode the missing scales, so this is not a public acquisition policy.
 Universal low-cutoff coverage would require $2E+h\ge n-1$; the useful
 task is selective coverage and progress, not converting every scale.
 
-Both branches must end in verified prefix information and a cost law on
-each fixed $N$'s actually reached histories. A compact row or a complete
-catalogue alone does not supply that law. The branch-changing criterion
-is useful local relation or candidate-mass progress per fully paid trial,
-with failures and retained shared state included.
+All three branches must end in verified information and a cost law on
+each fixed $N$'s actually reached histories. A compact row, power circuit
+or complete catalogue alone does not supply that law. For carry and
+alignment readout, the branch-changing criterion is useful local relation
+or candidate-mass progress per fully paid trial. For the binomial route,
+the separating cutoff is guaranteed and the missing bound concerns its
+scalar acquisition. Failures and retained shared state are charged in
+each case.
 
 The next composition question now has a concrete
 [retained carry-row tensor](retained-carry-row-profile.md).
@@ -154,10 +212,19 @@ The same full row requires affine profile at least $2^{m-3}$; the guarded
 row requires at least $3\cdot2^{m-5}$. These representation-specific bounds
 do not prove that a preprocessed factoring tree visits that boundary.
 They do show why compact state tensors should remain available through
-amalgamation. The next arithmetic checkpoint is the joined state space
-for rows sharing the multiplicand; the direct tuple bound is $3^t$ for
-$t$ rows. The anchored two-row boundary already has an exact three-state
-multiplier descriptor, with a checked digit telescope.
+amalgamation. The joined state space now has a concrete
+[horizontal-cut obstruction](joined-carry-horizontal-cut.md). For an
+anchored block with $t$ selector bits and $m\ge2t+1$, crossing actual
+low/high assignments gives a $2^{t-1}$ identity minor even when the
+multiplicand and endpoint bits are interleaved. Every crossed assignment
+retains its guard. Thus constant states per row do not remain polynomial
+in a matrix-product chain representing this entire joined block.
+The bound does not say the direct $3^t$ tuple construction is optimal.
+It also does not apply to a complete network after joining its suffix,
+other legal preprocessing, or a genuinely different two-dimensional
+contraction order. The remaining task is the shared weighted inverse
+rectangle with its suffix, rather than another compression of that
+unrestricted horizontal message.
 
 Expected profile control now has an exact
 [rank-deficit histogram target](rank-deficit-profile-tail.md).

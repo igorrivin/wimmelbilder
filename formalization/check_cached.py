@@ -212,6 +212,10 @@ MODULES = (
     'FiniteIntegerDifferenceKernel',
     'PairedSelectorRefinement',
     'PairedTriangleKernelReadout',
+    'AnchoredCarryBitCut',
+    'SemiprimeBinomialThreshold',
+    'SemiprimeThinBinomialBand',
+    'BinomialBlockCutoffDensity',
 )
 
 

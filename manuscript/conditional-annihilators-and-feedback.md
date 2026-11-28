@@ -8,6 +8,14 @@ Thanksgiving, 2026
 
 Let `N = pq`, where `p` and `q` are distinct odd primes, and let `n = bitlength(N)`. We consider public computations using `N` and auxiliary parameters, without being given either factor.
 
+Sections 202–204 give a binomial contraction route. A public cutoff law
+produces a factor with probability at least $1/4$ when its one boundary
+coefficient is evaluated exactly. The remaining premise is a polynomial
+mean cost for that evaluation. A second reduction fairly interleaves
+logarithmically many cutoffs and requires fast completion only in a
+guaranteed separating band. These scalar targets permit shared tensor
+evaluation without constructing the full coefficient array.
+
 One route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
 A sufficient bounded-attempt interface is polynomial cost and inverse-polynomial success probability. More generally, fresh restarts require a polynomial ratio of mean trial cost to success probability; individual trials may be expensive. Section 24 proves this distinction and a truncation criterion. Efficient arithmetic alone does not establish the success bound.
@@ -14045,3 +14053,287 @@ least $M_0/(1+R/(2S))$. In a broad top class with $M_0$ of order $S$,
 successive modulus reductions force a corresponding increase in pieces
 until singleton scale. A successful shared contraction must account for
 that increase rather than charging each leaf by the old chart envelope.
+
+
+## 201. A rank bound at the interleaved carry cut
+
+The anchored $t$-row tensor has retained indicator
+
+$$
+             \mathcal A(a,C)=[\exists b<2^t:2^tC+v=ab],
+$$
+
+where $v$ is the odd public low word, $a$ is odd and leading-one of
+width $m$, and $0\le C<a$. The selector and its guarded trajectory
+are unique. Suppose $m\ge2t+1$, and put $q=2^t$, $j=m-t-1$, and
+$z=2^j$. For odd $b<q$, set
+
+$$
+        a_0(b)=vb^{-1}\bmod q,\qquad d_b=(a_0(b)b-v)/q.
+$$
+
+Then $0<a_0(b)<q$ and $0\le d_b<b<q\le z$. At the cut after the
+lowest $j$ bits of both retained words, take rows
+$(a\bmod z,C\bmod z)=(a_0(b),d_b)$ and columns
+$(\lfloor a/z\rfloor,\lfloor C/z\rfloor)=(q,b')$.
+Every crossed assignment is the actual pair
+
+$$
+                        a=qz+a_0(b),\qquad C=zb'+d_b.
+$$
+
+Its leading bit and guard are valid even off the diagonal:
+$C<z(b'+1)\le zq<a$. A hidden selector satisfying the anchored
+equation must equal $b$, by reduction modulo $q$. The remaining equality
+then forces $b'=b$, since $qd_b+v=a_0(b)b$ and $qz>0$.
+
+Thus the actual interleaved flattening contains an identity submatrix
+of size $q/2=2^{t-1}$. Its rank over every field, and the bond dimension
+of any exact horizontal tensor chain at this cut, are at least that
+large. The earlier $3^t$ count refers only to row carry-state tuples:
+intermediate word links also cross the horizontal separator. It is not
+an upper bound on the complete separator.
+
+AnchoredCarryBitCut.lean checks selector recovery, the crossed endpoint
+equivalence, every guard and the actual quotient/remainder coordinates.
+The identity-minor and rank argument are ordinary. A full factor
+contraction may use suffix constraints before reaching this boundary,
+or avoid this horizontal cut altogether; neither possibility is excluded.
+
+
+## 202. Nilpotent power tests and their separating degree
+
+Let $N=pq$ for distinct odd primes $p<q$. In characteristic $p$,
+
+$$
+                (1+T)^N-1=(1+T^p)^q-1=qT^p+\cdots,
+$$
+
+whereas in characteristic $q$ its first nonzero term is $pT^q$.
+For $1\le k<p$, both primes divide $\binom Nk$. Directly, the
+identity $N\binom{N-1}{k-1}=k\binom Nk$ and prime cancellation
+give each divisibility. Therefore the entire degree-below-$d$ jet
+vanishes modulo $N$ whenever $d\le p$.
+
+The same argument applies at every point of a nilpotent extension.
+In any commutative semiring where $N=0$, if $z^d=0$ and $d\le p$,
+the actual binomial expansion gives
+
+$$
+                              (x+z)^N=x^N.
+$$
+
+Every positive index below $d$ has zero coefficient, and every higher
+index has a zero power of $z$. SemiprimeBinomialThreshold.lean checks
+the coefficient divisibilities, the whole finite jet and this
+perturbation identity, without a field assumption.
+
+Multiplication by a polynomial of order $r$ on
+$\mathbb F_\ell[T]/(T^d)$ has rank $\max(d-r,0)$: its unit factor
+is invertible and its remaining factor is a shift by $r$. Applied here,
+the two ranks are $\max(d-p,0)$ and $\max(d-q,0)$, so they first
+differ when $d>p$. The complete residue product
+$\prod_{x=0}^{N-1}(1+xT)-1$ similarly has first degrees $p-1$ and
+$q-1$, since its reduction modulo $p$ is $(1-T^{p-1})^q-1$.
+These exact rank and residue-product statements remain ordinary.
+
+An exponential separating degree is not an execution-time lower bound.
+The binomial power already has an $O(\log N)$-gate squaring circuit.
+A compressed readout of its first nonzero coefficient index would return
+$p$ itself. The next question is whether a needed scalar contraction can
+be acquired without constructing the full coefficient tensor. Cyclic
+quotients, where high degrees wrap, are outside the nilpotent argument.
+
+
+## 203. Contracting a binomial prefix to one boundary
+
+For $N=pq$ with distinct odd primes $p<q$, define
+
+$$
+              A_N(B)=\sum_{k=1}^{B}(-1)^{k-1}\binom Nk\pmod N.
+$$
+
+Pascal's identity cancels every interior term and leaves
+
+$$
+                   A_N(B)=1-(-1)^B\binom{N-1}{B}\pmod N.
+$$
+
+This is an actual scalar contraction of the prefix. It requires one
+boundary coefficient, rather than its full coefficient list.
+
+For $0<k<\min(2p,q)$ and $k\ne p$, neither prime divides $k$;
+prime cancellation in $k\binom Nk=N\binom{N-1}{k-1}$ gives
+$\binom Nk=0\pmod N$. At $k=p$,
+
+$$
+                 \binom Np=q\binom{N-1}{p-1}=q\pmod N.
+$$
+
+For the last congruence, Pascal recurrence and the vanishing of the
+positive coefficients below $p$ give
+$\binom{N-1}{k}=(-1)^k\pmod p$ for $k<p$. The exponent $p-1$
+is even. Thus the second factor is one modulo $p$, and multiplying by
+$q$ gives the claimed residue modulo $pq$.
+
+Consequently, whenever $p\le B<\min(2p,q)$, the entire prefix tensor
+is exactly $q\delta_p$. Its alternating contraction is $q$ because
+$p$ is odd. SemiprimeThinBinomialBand.lean derives this actual delta
+identity and its arbitrary weighted finite contraction. Its tensor bond
+is one, but the support position and scalar are not supplied to the
+algorithm.
+
+Compute the public integer $S=\lfloor\sqrt N\rfloor$. The list
+$B_j=\min(2^j,S)$, stopped when the power first reaches $S$, has
+$O(n)$ entries. The first power reaching $p$ is less than $2p$;
+clipping it to $S$, where $p\le S<q$, therefore gives a cutoff in
+the separating band. Evaluating the boundary coefficients at these
+public cutoffs and taking $\gcd(A_N(B_j),N)$ must produce a proper
+factor. Every cutoff is below $q$, so an exact nonzero scalar always
+has gcd $q$ with $N$. Scalar zero need not be monotone beyond the
+thin band; the argument uses the list, not binary search on that scalar.
+
+The full coefficient tensor has a different size. At the binary cut
+$k=r+2^s h$, its rank modulo $q$ is exactly
+
+$$
+                      \min\{p,2^s,\lfloor N/2^s\rfloor+1\}.
+$$
+
+Its support modulo $q$ is $k=qj$, $1\le j\le p$, with nonzero
+weights $\binom pj$. If $2^s<q$, the columns are distinct and the
+occupied rows number $\min(p,2^s)$. If $2^s>q$, the rows are distinct
+and the occupied columns run from zero to $\lfloor N/2^s\rfloor$.
+These disjoint supports prove the rank formula. The public cut nearest
+below $\sqrt N$ has rank greater than $p/2$. This bounds a full tensor
+representation at that cut; it does not bound the scalar contraction
+of the rank-one separating prefix.
+
+The remaining acquisition target is
+
+$$
+ C_N(B)=e_B^{\mathsf T}(I+J_B)^{N-1}e_0\pmod N,
+ \qquad J_Be_i=e_{i+1},\quad J_Be_B=0.
+$$
+
+The explicit shift has dimension $B+1$. Its short power circuit does
+not supply a small contracted state space. To state the sharing task
+directly, put $F_e(k)=\binom ek\pmod N$, zero outside its coefficient
+range. The exact updates are
+
+$$
+ F_{2e}(k)=\sum_{i+j=k}F_e(i)F_e(j),\qquad
+ F_{2e+1}(k)=F_{2e}(k)+F_{2e}(k-1).
+$$
+
+The addition constraint has a two-state carry tensor when the bits of
+$i$ and $j$ are processed together. Its attached coefficient queries
+still have different linked indices. Sharing their exponent descriptor
+does not identify those indices or evaluate their joint contraction.
+Vandermonde names the answer as $F_{2e}(k)$ but leaves that same
+coefficient to be acquired.
+
+In particular, division by
+$B!$ modulo $N$ fails in the separating band, and the earlier
+characteristic-two cancellation identities do not apply in
+$\mathbb Z/N\mathbb Z$. A polynomial bound for this boundary
+acquisition, including shared state and failed attempts, would complete
+the reduction.
+
+
+## 204. A public cutoff law with constant success
+
+The boundary contraction also admits a single-query randomized
+reduction. Keep $N=pq$, with distinct odd primes $p<q$, and
+$S=\lfloor\sqrt N\rfloor$. For $0\le B\le S$, every term in
+$A_N(B)$ is divisible by $q$. A cutoff therefore returns a proper gcd
+exactly when $A_N(B)$ is nonzero modulo $p$.
+
+Write $B=pj+r$, where $0\le r<p$. In characteristic $p$,
+
+$$
+ (1+T)^{pq-1}=(1+T^p)^{q-1}(1+T)^{p-1}.
+$$
+
+Since $\binom{p-1}{r}=(-1)^r\pmod p$ and $p$ is odd,
+
+$$
+ A_N(B)=a_j\pmod p,\qquad
+ a_j=1-v_j,\qquad v_j=(-1)^j\binom{q-1}{j}\pmod p.
+$$
+
+The binomial recurrence gives
+
+$$
+                 (j+1)v_{j+1}=(j+1-q)v_j\pmod p.
+$$
+
+If two consecutive $a_j$ vanished, both corresponding $v_j$ would
+equal one, forcing $q=0\pmod p$. Thus zero blocks cannot be adjacent.
+This argument divides by no index and remains valid when $p\mid j+1$.
+The first two values are $a_0=0$ and $a_1=q\ne0$.
+
+Call a cutoff good when its scalar has a proper gcd, and let $G$ be the
+number of good cutoffs in $\{1,\ldots,S\}$. Every bad cutoff
+$B\ge p$ maps injectively to the good cutoff $B-p$. The image is
+positive: the block with index one is good, so a bad cutoff cannot lie
+there. The first $p-1$ positive cutoffs are bad. Consequently
+
+$$
+                          S\le p-1+2G.
+$$
+
+If $S\ge2p$, the entire good block $[p,2p-1]$ is present, so
+$G\ge p$ and $S\le3G-1$. At least one third of the public prefix
+is then good. If $S<2p$, its endpoint lies in the separating band,
+and $A_N(S)=q\pmod N$.
+
+Choose $B=S$ with probability $1/4$ and otherwise choose uniformly
+from $\{1,\ldots,S\}$. The endpoint branch succeeds in the short
+case; the uniform branch succeeds with probability at least
+$(3/4)(1/3)$ in the other case. An exact scalar therefore gives a
+verified proper factor with probability at least $1/4$ for every fixed
+$N$. Exact uniform sampling uses rejection from an enclosing binary
+interval, with fewer than two draws on average. Its bit work, as well
+as the square root, gcd and verification, is polynomial in $n$.
+
+Let $T_N(B)$ denote the conditional mean work of an exact scalar
+evaluation, including its preparation and internal retries. If a fresh
+whole trial has mean work $\mu_N$, then
+
+$$
+ \mu_N\le\mathrm{poly}(n)
+       +\frac14T_N(S)
+       +\frac{3}{4S}\sum_{B=1}^{S}T_N(B),
+ \qquad
+ \mathbb E[\text{total factoring work}]\le4\mu_N.
+$$
+
+To justify the last inequality, the cost of each fresh trial is
+independent of earlier trials' outcomes. Its own cost and success may
+be correlated. Summing the nonnegative costs over the events that their
+trials are reached gives $\mu_N\sum_{i\ge0}(1-s_N)^i=\mu_N/s_N$,
+where $s_N\ge1/4$. Rare expensive cutoffs are permitted in this mean;
+the endpoint's quarter mass must still be paid. An evaluator that can
+abort or return an incorrect scalar needs a separate joint bound on
+its actual useful-output probability and work.
+
+There is another sufficient cost condition. Interleave the $O(n)$
+dyadic-cutoff jobs of the preceding section fairly, charging resumable
+bit operations, scheduling and state access. One fixed guaranteed-band
+job with mean completion cost $\mathbb E T$ then gives total mean
+work $O(n\mathbb E T+\mathrm{poly}(n))$, even if other jobs never
+finish. Each job may submit only a bounded canonical residue, with
+output validation inside its charged slices, before a proper-gcd
+check. This pathwise scheduling bound needs no independence between
+job costs. It suffices to make a uniform scalar procedure fast on the
+separating band; the scheduler need not know which listed cutoff lies
+in that band.
+
+BinomialBlockCutoffDensity.lean checks the actual block recurrence,
+initial values, absence of adjacent zeros, shifted-cutoff injection
+and finite density bounds. The Frobenius identification, public mixture,
+gcd conclusion and expected-work reductions above are ordinary proofs.
+The remaining theorem is a polynomial acquisition bound for the scalar:
+either the displayed mixture mean, or one guaranteed-band job in the
+fair schedule.

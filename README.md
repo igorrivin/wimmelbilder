@@ -6,6 +6,23 @@ The aim is a public algorithm that recovers the factors of $N=pq$ in polynomial 
 
 ## The construction
 
+A binomial boundary formulation now reduces factoring to a public list
+of $O(n)$ scalar coefficient queries modulo $N$. Pascal cancellation
+contracts an entire alternating prefix to
+$1-(-1)^B\binom{N-1}{B}$. One listed boundary is guaranteed to return
+the larger factor. On its separating prefix, the actual coefficient
+tensor is $q\delta_p$; this identity and its weighted contraction are
+Lean-checked. Acquiring the boundary scalar from the short power circuit
+with polynomial expected work is the current tensor target. A public
+mixture of cutoffs now gives a verified factor with probability at least
+$1/4$ under exact scalar acquisition, so fresh retries cost at most four
+times the mean charged trial work. Its binomial block recurrence and
+finite density count are Lean-checked. The useful-cutoff probability is
+proved; the required mean contraction bound remains open. Alternatively,
+fairly interleaving the $O(n)$ public cutoff jobs suffices if just one
+guaranteed-band job has polynomial mean completion cost, even when the
+others never finish. Scheduling and verification remain charged.
+
 The counting route uses quadratic gate systems and a sparse cubic carry-state system. Each local source constraint has a constant-size affine-piece representation; the quadratic route also supports phase representations. Products, elimination, global affine substitution and certified affine XOR compression preserve the required counts or parities. One- and two-bit parity moments recover a factor; the protected-boundary compiler acquires one message and shares it across the moment readout.
 
 We have proved polynomial bounds for individual algebraic operations and for coefficient precision. For the phase compiler, coefficient numerators need at most $I+V+1$ magnitude bits and denominators divide $2^I$, for $I$ source constraints and $V$ variables. The repository also develops fixed-degree closure and flat-completion algorithms, structured order sources, and conditional expected-time reductions from verified relations.
@@ -30,7 +47,7 @@ For a specified nested interval family, three public origins reduce every residu
 
 Complete and interval-clipped root packets now have an exact compiler: exponentially many lifted scales are evaluated through at most four lower roots. Whole scale transports collapse to one endpoint, and inverse-lift correction pairs have exact reuse rules; their sheet and gated-pullback identities are Lean-checked. A single fixed-scale carry correction has a polynomial acquisition route through a three-dimensional lattice generating function, with bounded native acquisition and exact finite-field specialization implemented. Repeated corrections require a shared coefficient table and a total-work bound. A Lean-checked finite averaging criterion allows occasional dimension increases when their acquisition credits are outweighed in expectation by charged descent.
 
-An exact three-state carry tensor now preserves the whole multiplicand and both endpoint words; one comparator gives six states with range guards. Its actual transition and whole-word readout are Lean-checked. The same retained row requires an exponential affine XOR profile. The next composition question concerns how these compact states combine across rows sharing the multiplicand.
+An exact three-state carry tensor preserves the whole multiplicand and both endpoint words; one comparator gives six states with range guards. Its actual transition and whole-word readout are Lean-checked. The same retained row requires an exponential affine XOR profile. For an anchored block of $t$ rows, the interleaved low/high bit cut now has an identity minor of size $2^{t-1}$; its crossed arithmetic is Lean-checked. A polynomial contraction must therefore use suffix constraints earlier, change the retained boundary, or use another contraction order.
 
 First moments now give a constructive scale catalogue for fixed modular overlays. A moment of dyadic valuation $t$ leaves exactly $2^t$ candidates, with the finite decoding and lift arithmetic checked in Lean. With $E$ atoms and cutoff $h$, complete acquisition costs at most $4^E2^h$ times a polynomial for a fixed number of overlays. The next theorem must connect these acquired relations to useful prefix progress at polynomial expected cost.
 

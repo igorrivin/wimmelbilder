@@ -199,3 +199,7 @@ import Wimmelbilder.QuadraticLogMoment
 import Wimmelbilder.FiniteIntegerDifferenceKernel
 import Wimmelbilder.PairedSelectorRefinement
 import Wimmelbilder.PairedTriangleKernelReadout
+import Wimmelbilder.AnchoredCarryBitCut
+import Wimmelbilder.SemiprimeBinomialThreshold
+import Wimmelbilder.SemiprimeThinBinomialBand
+import Wimmelbilder.BinomialBlockCutoffDensity
