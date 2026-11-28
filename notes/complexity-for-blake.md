@@ -13,8 +13,21 @@ bound. For each fixed $N$, polynomial expected **total joint work** along
 the actually visited prefixes suffices, with shared acquisition, failures
 and verification included. Rare expensive seeds are allowed. Under fixed
 query reset laws the query contribution is
-$\sum_{x\in P_N}\mu_x/s_x$; adaptive shared-state procedures require the
+$\sum_{x\in\mathcal P_N}\mu_x/s_x$, where $\mathcal P_N$ is the visited
+query set; adaptive shared-state procedures require the
 corresponding conditional or direct total-work bound.
+
+The new carry-orbit family makes one part of that target concrete:
+its visited descriptor pairs have exact $O(h^3)$ readouts, so $P_N$
+paid pair acquisitions cost $O(h^3P_N)$ at a fixed modulus width $h$.
+Their expectation is linear even under shared adaptive use. Feature and
+coordinate acquisition, repeated elimination and unsuccessful attempts
+still require their actual joint work bounds. No useful fixed-$N$
+catalogue-selection law is established by this pairwise result.
+Writing $A_N$ for all remaining paid work, bounds
+$\mathbb E[A_N]=O(n^a)$ and $\mathbb E[P_N]=O(n^b)$ would give
+$\mathbb E[C_N]=O(n^{\max(a,b+3)})$ for $h\le n$. These are whole-path
+counts; a further query-count multiplier would count the queries twice.
 
 The same distinction applies to the other routes: constructing a useful
 arithmetic representation or source is separate from applying it.
@@ -56,6 +69,8 @@ output bits. These symbols are local to that row.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
+| [Readable carry-orbit prefixes](carry-orbit-prefix-contraction.md) | Each translated $F_r$ uses at most four existing compact-mask requests at $z^4$; every pair has a deterministic $O(h^3)$ root readout after endpoint input acquisition. An acquired $t$-feature basis has a fully readable $t\times t$ Gram block | Coherent lifts modulo $2K$ are retained. The finite parity-prefix contraction has a checked core; the physical compiler and root application are ordinary proofs. Adding two residue-modulo-four masks includes the physical half-prefix and all its multiplicative translates. General thresholds and target decompositions remain to be acquired. |
+| [Lazy readable-block contraction](gate-prefix-critical-path.md) | $O(h^3P)$ arithmetic for $P$ actually acquired descriptor pairs, plus cache and coefficient work. In a $d$-dimensional common space, contracting a readable $t$-dimensional block leaves $d^2-t^2$ coordinates for valued-row elimination | Correct each source-row RHS by its contracted block value. Shared prefixes reuse completed pair values; discarded-cache reacquisitions and failures are paid again. $\mathbb E P$ directly controls this component, while coordinate/reduction/provenance costs need their actual joint law. No polynomial fixed-$N$ useful-catalogue or progress bound is asserted. |
 | [Two correction blocks with one intervening multiplication](two-block-carry-amalgamation.md) | $E_3^bT_sE_3^a$ has a three-dimensional affine-band encoding, independent of the two block lengths. Output-prefix restrictions preserve that dimension; fixed $(h,a,s,\alpha,p)$ share one cone catalogue | Actual index multiplication, both gated paths, unique quotient witnesses and final output are Lean-checked. Ordinary polynomial acquisition is in modulus width $h$ and the other encoded inputs. Further separated blocks may add quotients. The generic three-band interface extends the current runner; denominator evaluations can vary between queries. |
 | [Shared cyclic inverse](cyclic-gate-inverse-amalgamation.md) | $g_h=e_hg_{h-1}(X^2)+\Omega_{\mathrm{even}}$ gives an $O(h)$-node implicit inverse expression. Quotient-constant readouts at width $\ell=O(\log h)$ have polynomial acquisition and evaluation | Actual carry fold and inverse ring identities are Lean-checked; cyclic realization and costs are ordinary. Whole cyclic-coordinate gate polynomials are implicit inputs. General coefficient evaluation is a weighted inverse-square contraction whose cost remains open. |
 | [Repeated canonical carry corrections](repeated-triple-carry.md) | A binary-depth $E_3^m$ has one affine descriptor acquired in $O(h^2\log(h+1))$ bit work plus depth-input reading; an $L$-node correction-only DAG compiles in $O(Lh^2)$ binary coefficient work. For $R$ supplied seeds, at most $2hR$ transformed masks contain the closure | Actual scale-three modular paths, sharp nilpotence and complementary canonical carry identities are Lean-checked. The normalizer is implemented. Compact raw-mask fingerprints use the existing Euclidean evaluator; transformed random points increase its expected cost by at most factor three. Seed acquisition, basis computation and readout remain charged. |

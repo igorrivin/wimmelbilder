@@ -9539,3 +9539,190 @@ that quotient dependence.
 and the characteristic-two norm and inverse-lift identities. The
 realization by cyclic quotient and inflation maps, the full inverse
 expression, and these acquisition bounds remain ordinary proofs.
+
+## 141. A carry-prefix family with acquired pair contractions
+
+Fix $K=2^h$, $h\ge3$, and put $M=K/4$. The subgroup
+$G=\langle3\rangle$ consists of the unit residues one and three modulo
+eight and has order $M$. With $T_af(x)=f(a^{-1}x\bmod K)$, define
+over $\mathbb F_2$
+$$
+ e=\mathbf1_G\epsilon_3,\qquad
+ F_r=\sum_{j=0}^{r-1}T_3^je.
+$$
+The guard is part of the definition. The reflection-invariant gate on
+all units would give a different kernel family. The odd augmentation
+of $e$ gives $F_M=\mathbf1_G$ and $F_{r+2M}=F_r$. Thus an endpoint
+word can be read and reduced modulo $2M$ before further arithmetic.
+
+The carry cocycle, retaining its lift modulo $2K$, gives
+$$
+ F_r=\mathbf1_G(\epsilon_3+\epsilon_b),
+ \qquad b=3^{1-r}\bmod2K.
+$$
+For a supplied unit $a$ and $d=a^{-1}\bmod2K$, it also gives
+$$
+                  T_aF_r=\mathbf1_{aG}
+                            (\epsilon_{3d}+\epsilon_{bd}).
+$$
+The two copies of the carry of $d$ cancel. Each carry scale is reduced
+modulo $2K$; its possible $K$-phase contributes a constant on the
+guarded coset. These are exact point-membership formulas using
+polynomial-bit modular powers.
+
+Each translated feature also has an acquired physical-index generating
+function. On either coset write $x=8v+j$, with its two permitted
+residues $j\bmod8$ and $0\le v<M/2$. For a canonical odd scale $c$,
+$$
+ \epsilon_c(8v+j)
+   =[M/2\le(cv+\lfloor cj/8\rfloor)\bmod M<M],\qquad
+ \frac{x-1}{2}=4v+\frac{j-1}{2}.
+$$
+Consequently each guarded carry uses two raw compact-mask queries at
+$z^4$, with prefactors $z^{(j-1)/2}$. A translated $F_r$ uses at most
+four such queries and an elementary geometric guard term. The map
+$z\mapsto z^4$ is bijective on a finite field of characteristic two,
+including zero. For any fixed finite family of cost functions,
+$$
+ \sum_z\sum_i C_i(z^4)=\sum_i\sum_z C_i(z).
+$$
+Thus these shared transformed evaluations have exactly the same summed
+mean costs; no independence between their points is required. Adaptive
+choice of the family still requires the earlier sampling or coupling
+premises.
+
+There is a direct exact contraction of every pair, without a field
+fingerprint. For any sequence $w$ in characteristic two, put
+$$
+ H_w(n)=\sum_{q<\lfloor n/2\rfloor}w(2q+(n\bmod2)).
+$$
+The adjacent-prefix identity
+$H_w(n)+H_w(n+1)=\sum_{i<n}w(i)$ proves, by induction,
+$$
+ \sum_{i<r}\sum_{j<s}w(i+j)=H_w(r)+H_w(s)+H_w(r+s).
+$$
+Apply this to $w(t)=K_N(e,T_{c3^t}e)$. Transport and the involution
+identity give
+$$
+ w(2q+\eta)=
+       \sum_{x^2=(c3^\eta)^{-1}N\bmod K}(T_3^qe)(x).
+$$
+Hence, writing
+$$
+ R_d(N,c)=\sum_{x^2=(c3^{d\bmod2})^{-1}N\bmod K}
+                      F_{\lfloor d/2\rfloor}(x),
+$$
+we obtain
+$$
+ \boxed{K_N(T_aF_r,T_bF_s)
+       =R_r(N,ab)+R_s(N,ab)+R_{r+s}(N,ab).}
+$$
+Only two root sets occur, for scales $ab$ and $3ab$, each with at
+most four roots. Each selected-prefix value uses the point formula
+above. After input reading and endpoint reduction, a conservative
+schoolbook bound is $O(h^3)$ per descriptor pair. Orbit lengths are
+not enumerated.
+
+`OrbitPrefixContraction` proves the actual finite rectangular identity
+and its geometric-power specialization. `GuardedCarryMask` proves the
+quotient, mask and odd-index arithmetic, as well as the finite-field
+fourth-power bijection and shared cost identity. The carry-cocycle and
+root realization of this family, its full generating function and its
+bit-cost bound are ordinary consequences, rather than claims about
+the scope of those Lean modules.
+
+## 142. Physical half-prefixes and expected readable-block acquisition
+
+The family has a concrete physical prefix. For odd $0<x<K$, put
+$\Theta(x)=[x<K/2]$ and $C_j(x)=[x\equiv j\pmod4]$, $j=1,3$.
+Direct quotient arithmetic gives
+$$
+                       \Theta=\epsilon_{1+K/2}+C_1.
+$$
+For $h\ge4$, induction by squaring shows
+$3^{M/2}\equiv1+K/2\pmod{2K}$. With $s=K/2+3$, the coherent carry
+formula and reflection therefore give
+$$
+                  \Theta=T_sF_{M/2}+T_{-s}F_{M/2}+C_1.
+$$
+For $h=3$, instead $\Theta=F_2$. The first quotient identity is
+checked in `GuardedCarryMask`; the orbit realization is an ordinary
+proof.
+
+The added coarse masks have inexpensive pair values. For $h\ge4$,
+the sums of $F_r$ on residues one and three modulo four are
+$\lceil r/2\rceil\bmod2$ and $\lfloor r/2\rfloor\bmod2$,
+respectively, by the gate's quotient to the two-element orbit.
+For $h=3$ the two values are exchanged. A mixed pair
+$K_N(T_bF_r,C_a)$ selects the component
+$Nb^{-1}a^{-1}\bmod4$. Every coarse/coarse pair vanishes: an
+admissible residue class contains $K/4$ points, an even number.
+Thus the translated $F_r$ and the two coarse masks form a family with
+an acquired polynomial pair readout, containing $\Theta$ and all its
+multiplicative translates.
+
+Choose a basis $w_1,\ldots,w_t$ of a supplied readable catalogue
+from the descriptors themselves, and extend it to a basis of the
+acquired ambient function space $V$. Let $W$ be its span. The Gram
+entries $G_{ij}=K_N(w_i,w_j)$ read the whole block $W\otimes W$.
+For a tensor $Q$, separate its first $t\times t$ coordinate block
+$Q_{WW}$ from $Q_\perp$. For each other correctly valued source row
+$K_N(R_i)=\gamma_i$, retain
+$$
+ R_{i,\perp}=R_i-(R_i)_{WW},\qquad
+ \gamma_{i,\perp}=\gamma_i+K_N((R_i)_{WW}).
+$$
+Then
+$$
+ Q\in W\otimes W+\mathrm{span}\{R_i\}
+ \quad\Longleftrightarrow\quad
+ Q_\perp\in\mathrm{span}\{R_{i,\perp}\}.
+$$
+If $Q_\perp=\sum_i\mu_iR_{i,\perp}$, its value is
+$K_N(Q)=K_N(Q_{WW})+\sum_i\mu_i\gamma_{i,\perp}$.
+Thus the readable block is removed with its actual scalar contribution,
+and reduction uses the remaining $\dim(V)^2-t^2$ coordinates.
+
+A lazy construction needs only the $P$ distinct Gram entries actually
+requested along the visited prefix path. With stable retained entries,
+its total pair-readout arithmetic is $O(h^3P)$. Let $A$ charge all
+other acquisition, input reading, failed proposals, representation
+updates, residual elimination, provenance, coefficient incidences and
+verification. Pointwise,
+$$
+                      C_N\le A_N+c h^3P_N
+$$
+for a fixed implementation constant $c$, so for each fixed input,
+$$
+                 \mathbb E[C_N]\le
+                      \mathbb E[A_N]+c h^3\mathbb E[P_N].
+$$
+No independence of acquisition, prefixes or pair requests is assumed.
+The expectation is over the construction's actual randomness for this
+$N$. A pair that is discarded and later recomputed must be paid again;
+either retain it or charge that recomputation in $A_N$.
+
+There are two equivalent ways to target the pair moment. If $U(\omega)$
+is the set of retained pair keys used by a run, then
+$$
+ \mathbb E[P_N]
+    =\sum_e\Pr(e\in U)
+    =\sum_{j\ge0}\Pr(P_N>j).
+$$
+`LazyGramExpectation` proves these identities for finite weighted
+sample spaces and catalogues, together with the displayed work-bound
+implication. The weights may be correlated with all reached decisions.
+The usual nonnegative countable versions follow by monotone convergence;
+that measure-theoretic extension is not part of the finite module.
+Neither identity requires an algorithm to enumerate unused pair keys.
+
+This permits rare large profiles. Alternatively, the successful-profile
+cap criterion applies to a joint encoding-size variable: polynomial
+conditional mean on a sufficiently probable successful set, a polynomial
+all-outcome capped implementation, and the stated faithful-probe law
+suffice for polynomial expected restart work. Marginal mean dimensions
+alone are not the criterion. The arithmetic target is now a public
+catalogue law that acquires the actual visited prefix tensors in the
+readable block modulo correctly valued rows, with one of these expected
+work bounds. Arbitrary physical thresholds need not belong to the
+half-prefix family already proved here.

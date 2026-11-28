@@ -10,8 +10,39 @@ constructed or sampled publicly, with their costs included.
 
 ## Current tensor branch
 
-Two further exact reductions sharpen the next contraction target.
-[Two separated correction blocks](two-block-carry-amalgamation.md),
+The immediate acquired readout family is now
+[translated carry-orbit prefixes](carry-orbit-prefix-contraction.md).
+Each descriptor has a constant number of existing compact-mask
+fingerprints at the common Frobenius point $z^4$. Every pair has an exact
+polynomial-cost root readout, so a supplied finite feature space $W$
+has a fully readable $W\otimes W$. Two coarse residue masks extend the
+family to the actual physical half-prefix and all its multiplicative
+translates. Arbitrary physical thresholds still need an acquired
+representation; the current source adapter is not a completed factor
+prefix evaluator.
+
+The [gate-prefix critical path](gate-prefix-critical-path.md) contracts
+this entire coordinate block and adjusts each known row's right-hand
+side before reducing the remaining coefficients. It preserves all target
+outputs, annular promise terms and product-zero rows. A lazy shared Gram
+cache pays $O(h^3P)$ arithmetic for the $P$ distinct descriptor pairs
+actually acquired, plus cache and coefficient work. Reuse across visited
+prefixes can therefore lower the actual total ledger; no independence
+between prefixes or pairs is needed to average this linear contribution.
+Coordinate construction, repeated elimination, unsuccessful proposals and
+verification still require their joint work bounds.
+
+The next arithmetic target is a public catalogue-acquisition law for
+the actual fixed-$N$ upper-child queries: it must make their retained
+coefficient tensors readable, or prove paid target-specific progress,
+with polynomial expected total work. A small mean catalogue size alone
+does not bound pair counts or elimination, and changing a fingerprint
+seed does not improve ideal target readability. Large individual
+profiles are allowed by the existing joint-profile and retry criteria;
+those criteria do not supply the missing arithmetic law.
+
+In a parallel typed enrichment route,
+[two separated correction blocks](two-block-carry-amalgamation.md),
 $E_3^bT_sE_3^a$, use only one intervening quotient and hence a
 three-dimensional affine-band problem for a raw seed. Output-prefix
 clipping adds no dimension. Its index, actual-path and uniqueness
@@ -24,10 +55,12 @@ Its quotient-constant readouts are acquired at polynomial cost when the
 lower width is $O(\log h)$. A general requested coefficient instead
 requires an explicitly identified weighted inverse-square carry sum.
 Keep the implicit input-polynomial evaluation and that contraction
-charged. This is a concrete additional tensor route, not a reason to
-expand the entire operator algebra.
+charged. The gate-prefix family bypasses that general coefficient
+extraction by direct root contraction. The inverse remains a possible
+tool for acquiring target decompositions; neither its short circuit nor
+the new family licenses expansion of the entire operator algebra.
 
-The newest acquired closure concerns the canonical correction alphabet
+Another acquired closure concerns the canonical correction alphabet
 $1,3,K-3,K-1$ at one width $K=2^h$. Its actual repeated carry paths
 and reflected lifts are Lean-checked. Every correction-only expression
 has form $A(E_3)+SB(E_3)$ with degrees below $h$, so an $L$-node DAG

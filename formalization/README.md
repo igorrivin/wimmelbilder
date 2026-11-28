@@ -864,7 +864,27 @@ reflection. The three-dimensional generating-function acquisition and
 output-prefix catalogue are ordinary consequences; see
 [the scope note](../notes/mixed-carry-blocks-formalization.md).
 
-The library now has 152 theorem-bearing modules
+[OrbitPrefixContraction](Wimmelbilder/OrbitPrefixContraction.lean) checks
+the finite rectangular convolution identity as three parity-selected
+prefixes, including the universal geometric-power specialization.
+The carry-orbit and dyadic-root realization remains ordinary; see
+[the scope note](../notes/orbit-prefix-contraction-formalization.md).
+
+[GuardedCarryMask](Wimmelbilder/GuardedCarryMask.lean) checks the actual
+quotient/mask and odd-index formulas for the two-residue compiler, the
+physical half-prefix carry identity, and exact preservation of finite
+shared cost sums by the fourth-power field bijection. Full compiler
+and running-time statements remain ordinary; see
+[the scope note](../notes/guarded-carry-mask-formalization.md).
+
+[LazyGramExpectation](Wimmelbilder/LazyGramExpectation.lean) checks exact
+finite weighted identities for distinct used keys and count tails, and
+the work bound from their first moment. All other costs remain in a
+separate supplied ledger. Arithmetic success laws and infinite-execution
+expectations are not constructed by this module; see
+[the scope note](../notes/lazy-gram-expectation-formalization.md).
+
+The library now has 155 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

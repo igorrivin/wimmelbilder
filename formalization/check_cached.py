@@ -163,6 +163,9 @@ MODULES = (
     'BoundedFiberCost',
     'CyclicGateInverse',
     'MixedCarryBlocks',
+    'OrbitPrefixContraction',
+    'GuardedCarryMask',
+    'LazyGramExpectation',
 )
 
 

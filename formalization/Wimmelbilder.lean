@@ -150,3 +150,6 @@ import Wimmelbilder.CanonicalTripleCarry
 import Wimmelbilder.BoundedFiberCost
 import Wimmelbilder.CyclicGateInverse
 import Wimmelbilder.MixedCarryBlocks
+import Wimmelbilder.OrbitPrefixContraction
+import Wimmelbilder.GuardedCarryMask
+import Wimmelbilder.LazyGramExpectation
