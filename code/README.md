@@ -1251,3 +1251,18 @@ Reproduction uses `prepare`, `declare`, `small` and `large` with
 exact declared native installation. See the controls note for environment
 bindings and the distinction between local term checks and the external
 algorithm's full generating-function identity.
+
+The new [clipped gate evaluator](clipped_gate_prefix.py) and
+[local support filter](local_gate_support_filter.py) are **source-only**.
+They evaluate exact physical interval restrictions and form one stacked
+binary coordinate map for the full functions and their two outside
+restrictions. Kernel quotients retain original coefficient provenance;
+their interpretation as actual support spaces requires the stated joint
+faithfulness event. No Gram entries or target values are acquired.
+
+The [API and resource plan](../notes/local-gate-support-filter-plan.md)
+records caps, partial-result retention and the sampling contract. These
+sources have syntax and independent static reviews; no arithmetic
+experiment has been executed. An independent checker and finite
+declaration are required before their first controls. The frozen earlier
+gate and compact-mask implementations remain the bound dependencies.
