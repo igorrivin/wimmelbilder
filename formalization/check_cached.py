@@ -186,6 +186,7 @@ MODULES = (
     'IntervalFilterAmalgamation',
     'CentralCandidateCuts',
     'OneHotRefinementTransport',
+    'MovementSupportedAlignment',
 )
 
 

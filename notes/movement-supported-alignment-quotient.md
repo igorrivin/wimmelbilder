@@ -7,6 +7,10 @@ prefix relation family. The construction below is an ordinary algorithmic
 deduction from that checked support statement and the
 [forest readout identities](graph-cut-promise-readout-formalization.md).
 It is not implemented by the frozen dense-coordinate prefix engine.
+The [whole-family movement formalization](movement-supported-alignment-formalization.md)
+also checks support after point projection, the incident-edge bound
+$r\le uE$, and the exact restricted pairing. Forest elimination and the
+runtime arguments below remain ordinary.
 
 ## 1. The support parameter is acquired, not guessed
 

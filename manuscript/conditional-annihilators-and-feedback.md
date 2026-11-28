@@ -11460,6 +11460,10 @@ component catalogue. Let $U$ be the union of nonsingleton cells whose
 left and right component labels differ at some scale, and set $u=|U|$.
 Every new alignment row is supported on the unknown edges $F$ incident
 to $U$. Their number satisfies $r=|F|\le uE$.
+MovementSupportedAlignment.lean derives this support for the entire
+supplied alignment span after point projection, proves the incident-edge
+count by an explicit injection, and checks exact restricted dual pairing.
+Acquiring the complete catalogue remains an arithmetic obligation.
 
 Let $R$ be the remaining edges. A spanning forest of $R$ eliminates its
 tree variables, retaining a balance equation for each $R$ component.

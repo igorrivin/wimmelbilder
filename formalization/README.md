@@ -1008,7 +1008,13 @@ linear combinations transporting both old coefficients and original
 values into the new family. The arithmetic menu embedding is ordinary;
 see [the scope note](../notes/onehot-refinement-transport-formalization.md).
 
-The library now has 175 theorem-bearing modules
+[MovementSupportedAlignment](Wimmelbilder/MovementSupportedAlignment.lean)
+proves support of the entire supplied alignment span on edges incident
+to moved cells, the actual injection bound $|F|\le |U|\,|I|$, and exact
+restriction of dual pairings. Forest projection and costs remain ordinary;
+see [the scope note](../notes/movement-supported-alignment-formalization.md).
+
+The library now has 176 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
