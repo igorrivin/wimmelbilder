@@ -1262,7 +1262,15 @@ argument. Quotient-algebra powers, the factor readout and minimal
 recurrence order remain ordinary; see
 [the scope](../notes/cyclic-trace-normalization-formalization.md).
 
-The library now has 209 theorem-bearing modules
+[SparseJetEvaluation](Wimmelbilder/SparseJetEvaluation.lean)
+checks the actual retained binomial sum at any scalar, its proper gcd
+at every unit on the thin-band promise, and its vanishing at nilpotent
+scalars on that promise. Evaluation at
+minus one distinguishes this sum from the untruncated power circuit.
+These seven statements specify the required readout; they do not
+acquire it. See [the scope](../notes/sparse-jet-evaluation-formalization.md).
+
+The library now has 210 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

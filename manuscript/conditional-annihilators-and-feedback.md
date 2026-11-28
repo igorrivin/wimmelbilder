@@ -14678,3 +14678,102 @@ This is worse than the factorial-block baseline. The remaining
 possibility is a direct contraction for the requested index or window;
 constructing a small fixed linear recurrence for all powers cannot
 provide that improvement in this model.
+
+
+## 210. One retained unit evaluation suffices
+
+Keep the promise $p\le B<\min(2p,q)$ and write
+
+$$
+ F(T)=(1+T)^N-1,\qquad
+ L_{B,a}(F)=\sum_{k=0}^{B}[T^k]F(T)\,a^k.
+$$
+
+The thin-band identity gives $L_{B,a}(F)=qa^p$ modulo $N$.
+For every unit $a$, its integer representative therefore has gcd
+exactly $q$ with $N$. In particular,
+
+$$
+                    L_{B,-1}(F)=-q,\qquad F(-1)=-1.
+$$
+
+SparseJetEvaluation.lean checks these actual finite-sum and gcd
+identities. Thus an acquired retained evaluation at one public unit
+is sufficient; finding the exceptional exponent is unnecessary.
+The required contraction can remain scalar throughout.
+
+The cutoff is part of that contraction. A scalar substitution that
+descends through $R[T]/(T^{B+1})$, for $R=\mathbb Z/N\mathbb Z$,
+would require $a^{B+1}=0$. Distinctness of the primes then forces
+$a=0$, as also checked in Lean. The unit evaluation of the retained
+representative is instead a linear functional. It must be transported
+through multiplication with its linked coefficient indices intact.
+
+The construction target is consequently a public procedure acquiring
+$L_{B,-1}(F)$ or a verified proper divisor, with polynomial mean
+completion cost on the thin-band promise. Section 204's fair public
+cutoff pool then gives the unconditional factoring conclusion once
+that cost theorem is proved. This is an outstanding proof obligation,
+not a standing assumption allowed in the final theorem. Small local
+carry tensors specify the contraction; their complete acquisition and
+elimination cost is the remaining arithmetic question.
+
+
+## 211. A factor-producing child in the halving identity
+
+Write $N=2e+1$ and define
+
+$$
+ K_e^{rs}(b)=\sum_{u+v=b}\binom e{2u+r}\binom e{2v+s},
+ \qquad r,s\in\{0,1\},
+$$
+
+with value zero for $b<0$. Splitting an unsigned square into parity
+sectors and using $(1+T)^e(1-T)^e=(1-T^2)^e$ gives
+
+$$
+ \binom{N-1}{2b}=(-1)^b\binom eb+2K_e^{11}(b-1),
+ \qquad
+ \binom{N-1}{2b+1}=2K_e^{01}(b).
+$$
+
+These identities retain the two child indices separately. Their
+signed part contracts exactly, while the other term is a genuine
+restricted boundary query.
+
+For factoring, an even thin-band cutoff permits an earlier exit.
+Suppose $p\le2b<\min(2p,q)$. Then
+
+$$
+ \boxed{\qquad \gcd\left(\binom{(N-1)/2}{b},N\right)=p.\qquad}
+$$
+
+Indeed $b<p$, so $b!$ is a unit modulo $N$. Also
+$e\bmod p=(p-1)/2$ and $e\bmod q=(q-1)/2$.
+In the numerator $\prod_{j=0}^{b-1}(e-j)$, exactly one factor
+vanishes modulo $p$, since $b\ge(p+1)/2$. None vanishes modulo
+$q$, since $b\le(q-1)/2$. The numerator, and hence the binomial
+coefficient, has gcd exactly $p$ with $N$. Acquiring this child
+therefore removes the need to acquire the residual $K_e^{11}$.
+
+The promise has a public even cutoff pool. Let $S=\lfloor\sqrt N\rfloor$
+and let $S_{\rm ev}$ be the least even integer at least $S$.
+Since $q$ is odd, $S_{\rm ev}\le q-1$. The list
+$\min(2^j,S_{\rm ev})$, beginning at $j=1$ and stopping at
+$S_{\rm ev}$, contains a cutoff in the required band: clip the
+first power of two at least $p$. Its size is $O(n)$, so the same
+paid fair schedule applies.
+
+This changes the readout but does not yet improve its asymptotic
+acquisition cost. In fact
+
+$$
+ 2^b\prod_{j=0}^{b-1}(e-j)
+       =(-1)^b\prod_{j=0}^{b-1}(2j+1)\pmod N.
+$$
+
+Thus the numerator is an odd factorial product up to a unit, and
+its gcd equals that of $(2b)!$ on this band. The classical block
+method still costs $\widetilde O(\sqrt b\,n+\mathrm{poly}(n))$.
+The ordinary identities in this section isolate a useful early
+factor exit; they do not provide a polynomial-cost recursive update.

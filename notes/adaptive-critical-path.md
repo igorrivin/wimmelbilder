@@ -13,9 +13,16 @@ experimental comparisons and control plans retained below are historical
 or deferred until the theoretical proof is complete. They are not the
 current work schedule; no new numerical run is proposed here.
 
+The [complete critical path](crown-jewel-critical-path.md) now fixes the
+endpoint: an unconditional classical polynomial expected-time algorithm
+for every semiprime. Every acquisition and progress statement used in
+that endpoint must be proved. The active proof search is the binomial
+scalar contraction; the other branches below are retained mathematical
+alternatives.
+
 ## Current tensor branch
 
-The current route has three concrete arithmetic branches. The new
+The recorded route has three concrete arithmetic branches. The new
 boundary-binomial branch has both a guaranteed separating public cutoff
 list and a constant-success public sampling law. Its remaining target is
 the scalar-acquisition cost, either averaged under that law or controlled
@@ -109,6 +116,20 @@ These tests have not improved the factorial-block acquisition bound.
 The decisive target remains a public construction of the requested
 singular-section numerator or a verified proper factor, with the
 mixture mean or fair-schedule completion cost proved polynomial.
+
+The [retained unit evaluation](truncated-binomial-sparse-oracle.md)
+sharpens the readout: on the separating band, one value of the actual
+truncated polynomial at any public unit already gives $q$ by a gcd. Its correctness is checked
+in SparseJetEvaluation.lean. The
+[signed halving identities](binomial-signed-query-halving.md) also
+isolate the exact residual contractions. For an even separating cutoff
+$B=2b$, the smaller coefficient $\binom{(N-1)/2}{b}$ already has
+gcd $p$, so a factor-producing child permits an immediate exit without
+acquiring the residual. A public even cutoff pool covers that case.
+This is a readout simplification; the child acquisition still requires
+a complexity proof. The next representation must specify its public
+updates, acquired entries and full cost ledger before any proposed
+rank or progress estimate is counted toward the final theorem.
 
 The public list also permits a weaker completion-cost criterion. Fairly
 interleave its $O(n)$ resumable computations, with bit-level scheduling,

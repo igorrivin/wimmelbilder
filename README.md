@@ -2,7 +2,7 @@
 
 Exact algebraic methods for semiprime factorization, developed through mathematical proofs, Lean formalization and reproducible computation.
 
-The aim is a public algorithm that recovers the factors of $N=pq$ in polynomial expected bit work, measured in $n=\lceil\log_2 N\rceil$.
+The aim is an unconditional classical algorithm that recovers the factors of every semiprime $N=pq$ in polynomial expected bit work, measured in $n=\lceil\log_2 N\rceil$. A deterministic polynomial bound would also meet the aim; no unproved acquisition or progress assumption may remain in the final theorem.
 
 ## The construction
 
@@ -69,7 +69,7 @@ At a fixed width, canonical scale-three corrections reduce to two polynomials of
 
 The actual prefix queries now have an explicit diagonal quotient. Each reached cut adds at most one unresolved direction; after a positive upper branch, at most two remain before the next answer. The next probability theorem must bound the paid cost of acquiring a useful relation in this state. A base-five extension also supplies exact quarter-prefix and periodic multiscale readouts.
 
-The [manuscript](manuscript/conditional-annihilators-and-feedback.md) contains the mathematical development. The [adaptive roadmap](notes/adaptive-critical-path.md) identifies the next proof steps, and the [complexity table](notes/complexity-for-blake.md) separates established bounds from their remaining hypotheses.
+The [manuscript](manuscript/conditional-annihilators-and-feedback.md) contains the mathematical development. The [critical path](notes/crown-jewel-critical-path.md) specifies the full route to the unconditional theorem and the remaining construction, and the [complexity table](notes/complexity-for-blake.md) separates established bounds from their remaining hypotheses.
 
 ## Repository
 

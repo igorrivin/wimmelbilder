@@ -220,6 +220,7 @@ MODULES = (
     'BinomialCartierNumerator',
     'SemiprimeSingularStride',
     'CyclicTraceNormalization',
+    'SparseJetEvaluation',
 )
 
 
