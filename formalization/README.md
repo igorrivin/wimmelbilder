@@ -406,7 +406,19 @@ uniform rank-drop invariance, surviving-subset monotonicity and tensor
 join bound from supplied rank/intersection hypotheses. Gaussian rank
 acquisition, pair-recompression monotonicity and the sampling laws remain
 ordinary mathematical arguments.
-The library now has 92 theorem-bearing modules
+[BalancedProfileTree](Wimmelbilder/BalancedProfileTree.lean) checks a
+supplied binary-tree recurrence bounded by a constant times the sum of
+children, including bounds on every subtree and uniform leaf/height
+premises. The annotations can be term counts or profiles. Acquisition,
+random conditional means and arithmetic recurrence premises are separate.
+[CarryPrefixComparator](Wimmelbilder/CarryPrefixComparator.lean) checks
+the exact fixed-digit carry/comparator equivalence, its unique private
+accumulator and range bounds, plus the free-low-bit variant.
+[ComparatorPrefix](Wimmelbilder/ComparatorPrefix.lean) checks the
+arbitrary-length positive first-difference expansion, disjointness,
+parity cast and equivalence with a three-state comparison fold. The
+minimum-profile and affine-escape estimates remain ordinary proofs.
+The library now has 95 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -426,7 +438,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 92 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 95 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

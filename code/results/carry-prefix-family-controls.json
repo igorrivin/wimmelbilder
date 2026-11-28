@@ -1,0 +1,204 @@
+{
+  "all_passed": true,
+  "fixed_digit_carry_points": 714,
+  "fixed_digit_carry_widths": 6,
+  "records": [
+    {
+      "affine_forms_checked": 1,
+      "boolean_degree": 0,
+      "k": 0,
+      "min_nonzero_affine_escape": [
+        1,
+        1
+      ],
+      "phi": 1,
+      "ranks": [
+        0
+      ],
+      "support_size": 1,
+      "terms": 1,
+      "variables": 0,
+      "with_tie_bit": false
+    },
+    {
+      "affine_forms_checked": 3,
+      "boolean_degree": 1,
+      "k": 0,
+      "min_nonzero_affine_escape": [
+        1,
+        1
+      ],
+      "phi": 1,
+      "ranks": [
+        1
+      ],
+      "support_size": 1,
+      "terms": 1,
+      "variables": 1,
+      "with_tie_bit": true
+    },
+    {
+      "affine_forms_checked": 7,
+      "boolean_degree": 2,
+      "k": 1,
+      "min_nonzero_affine_escape": [
+        1,
+        3
+      ],
+      "phi": 3,
+      "ranks": [
+        2,
+        1
+      ],
+      "support_size": 3,
+      "terms": 2,
+      "variables": 2,
+      "with_tie_bit": false
+    },
+    {
+      "affine_forms_checked": 15,
+      "boolean_degree": 2,
+      "k": 1,
+      "min_nonzero_affine_escape": [
+        1,
+        4
+      ],
+      "phi": 2,
+      "ranks": [
+        2,
+        2
+      ],
+      "support_size": 4,
+      "terms": 2,
+      "variables": 3,
+      "with_tie_bit": true
+    },
+    {
+      "affine_forms_checked": 31,
+      "boolean_degree": 3,
+      "k": 2,
+      "min_nonzero_affine_escape": [
+        3,
+        10
+      ],
+      "phi": 5,
+      "ranks": [
+        2,
+        3,
+        2
+      ],
+      "support_size": 10,
+      "terms": 3,
+      "variables": 4,
+      "with_tie_bit": false
+    },
+    {
+      "affine_forms_checked": 63,
+      "boolean_degree": 3,
+      "k": 2,
+      "min_nonzero_affine_escape": [
+        1,
+        4
+      ],
+      "phi": 4,
+      "ranks": [
+        2,
+        3,
+        3
+      ],
+      "support_size": 16,
+      "terms": 3,
+      "variables": 5,
+      "with_tie_bit": true
+    },
+    {
+      "affine_forms_checked": 127,
+      "boolean_degree": 4,
+      "k": 3,
+      "min_nonzero_affine_escape": [
+        5,
+        18
+      ],
+      "phi": 9,
+      "ranks": [
+        2,
+        3,
+        4,
+        3
+      ],
+      "support_size": 36,
+      "terms": 4,
+      "variables": 6,
+      "with_tie_bit": false
+    },
+    {
+      "affine_forms_checked": 255,
+      "boolean_degree": 4,
+      "k": 3,
+      "min_nonzero_affine_escape": [
+        1,
+        4
+      ],
+      "phi": 8,
+      "ranks": [
+        2,
+        3,
+        4,
+        4
+      ],
+      "support_size": 64,
+      "terms": 4,
+      "variables": 7,
+      "with_tie_bit": true
+    },
+    {
+      "affine_forms_checked": 511,
+      "boolean_degree": 5,
+      "k": 4,
+      "min_nonzero_affine_escape": [
+        9,
+        34
+      ],
+      "phi": 17,
+      "ranks": [
+        2,
+        3,
+        4,
+        5,
+        4
+      ],
+      "support_size": 136,
+      "terms": 5,
+      "variables": 8,
+      "with_tie_bit": false
+    },
+    {
+      "affine_forms_checked": 1023,
+      "boolean_degree": 5,
+      "k": 4,
+      "min_nonzero_affine_escape": [
+        1,
+        4
+      ],
+      "phi": 16,
+      "ranks": [
+        2,
+        3,
+        4,
+        5,
+        5
+      ],
+      "support_size": 256,
+      "terms": 5,
+      "variables": 9,
+      "with_tie_bit": true
+    }
+  ],
+  "schema": "carry-prefix-family-controls-v1",
+  "scope": "Finite exact prefix/three-state identities, degree/profile values and uniform-support affine-escape probabilities. An isolated carry marginal is checked; no full-factor-chain contraction or randomized factor rate.",
+  "sources": {
+    "check_affine_rank_spread.py": "cc0235118bc23a42e0e82df1aa04084e9eb90afc3929df8b92947df4d27ca7c3",
+    "check_carry_prefix_families.py": "011cd33cdf0024641e3219a24e406dd0e027cc4819b4edab2ba462cffffd651c",
+    "check_parallel_coset_compiler.py": "53817b9356bd023e0b301c733c2d268b017a60d0c3f8d35341cd201c1b547d3f"
+  }
+}

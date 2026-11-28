@@ -1,0 +1,30 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "all_owner_counts_equal": true,
+      "full_ownership_hash_equal": true,
+      "input_bits": 2048,
+      "reference_ancestor_steps": 22020100,
+      "reference_incidence_visits": 7330822,
+      "variables": 1048576,
+      "wall_seconds": 9.646645291009918
+    },
+    {
+      "all_owner_counts_equal": true,
+      "full_ownership_hash_equal": true,
+      "input_bits": 4096,
+      "reference_ancestor_steps": 96468996,
+      "reference_incidence_visits": 29341702,
+      "variables": 4194304,
+      "wall_seconds": 36.50272791692987
+    }
+  ],
+  "declaration_sha256": "b4450e3e19adaeffddf466263bb33d5457ca961a448cf408c586b42d6b3917a8",
+  "result_sha256": "7074f178bc9f5f3654fcf5edaf6d3443a21f82d024bc7d671c7f1e72c5c0e392",
+  "schema": "large-carry-incidence-audit-v1",
+  "scope": "Full independent raw neighbor-incidence reconstruction and ancestor-path ownership replay. No normalized source, contraction, profile or factor readout.",
+  "sources": {
+    "check_large_carry_incidence.py": "bb786e4ec94be4e986986d90388198fbd6777ad1a8b698b984237b05bdc1de00"
+  }
+}

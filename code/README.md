@@ -914,3 +914,29 @@ private projections and joins, plus the exact weighted-sampling bounds.
 The [signature comparison](../notes/signature-hull-factor-runs.md) retains
 its measured regression; the [tensor route](../notes/tensor-amalgamation-route.md)
 sets out the resulting structural proof target.
+
+The [balanced tree](balanced_carry_tree.py) fixes its chart after global
+preprocessing, acquires incidences from actual normalized leaf scopes,
+and assigns each private variable once at its first/last-occurrence
+ancestor. It records both term counts and profiles without a profile cap.
+The declared order now means original source-index order, not private
+elimination order. The [comparison](../notes/balanced-carry-factor-runs.md)
+records that policy change and all costs.
+
+    python3 code/run_balanced_carry_factor.py --declaration code/results/balanced-carry-factor-declaration.json --output code/results/balanced-carry-factor-runs.local.json
+    python3 code/check_balanced_carry_tree.py --output code/results/balanced-carry-tree-audit.local.json
+
+The [raw incidence planner](carry_incidence_plan.py) is a separate sparse
+acquisition primitive with exact first/last formulas. Its large runs
+acquire schedules only; they do not acquire normalized factor messages.
+
+    python3 code/check_carry_incidence_plan.py --output code/results/carry-incidence-plan-audit.local.json
+    python3 code/run_large_carry_incidence.py --declaration code/results/large-carry-incidence-declaration.json --output code/results/large-carry-incidence-runs.local.json
+    python3 code/check_large_carry_incidence.py --output code/results/large-carry-incidence-audit.local.json
+    python3 code/check_carry_prefix_families.py --output code/results/carry-prefix-family-controls.local.json
+
+The last checker verifies finite exact comparator partitions, tensor
+values, degree/profile bounds and support-sampling probabilities. It is
+not a randomized factor experiment. The large ownership checker replays
+the frozen large-plan record; outputting a new audit does not change which
+producer record it checks.

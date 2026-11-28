@@ -64,6 +64,9 @@ bound randomized support-hull sampling by equation-rank spread.
 Section 76 gives the normalized support volume, its tensor join and
 private-contraction laws, and deterministic or conditional-mean profile
 recurrences sufficient for polynomial expected factor work.
+Sections 77–79 implement legal balanced ownership, give compact carry-prefix
+tensors beyond the profile bound, and state the weaker conditional mean-size
+route with charged truncation and restart work.
 
 ## 2. Geometric differences and support saturation
 
@@ -4792,3 +4795,202 @@ restarts have polynomial expected total work. With multiple public length
 classes, include all their nodes in $m$. This argument requires the
 stated per-node acquisition/work bound; a mean bound on profiles alone
 does not justify an unbounded search for a favorable representation.
+
+## 77. Public balanced contraction and exact variable ownership
+
+A concrete implementation now acquires the tree in Section 76. It first
+performs the existing global affine preprocessing and transports each
+source witness. The resulting coordinate chart is fixed throughout the
+tree. Original factor bits retain their affine reconstructions; live
+factor coordinates remain protected. Residual source factors are ordered
+by their chosen original source index, and contiguous intervals split at
+their midpoint.
+
+Incidence is acquired from the full scopes of the normalized affine
+pieces, including variables whose witness dependence cancels in the
+represented polynomial. For each private variable, its first and last
+leaf occurrences determine their lowest common ancestor. Assign that
+variable to this node. Every occurrence lies in its interval, and no
+child contains them all, so the variable is summed exactly once after
+all its incident factors have been consumed. Variables absent from all
+leaf scopes are still in the domain ledger: absent private bits belong
+to the root, whereas absent protected bits remain in the boundary.
+An empty source list represents the identity on that supplied domain.
+
+Each internal node multiplies its child messages, then sums its assigned
+private bits and applies exact affine XOR compression. The finite-sum
+identity is valid because all outside factors are independent of those
+private coordinates. An identically zero subtree makes the whole product
+zero and permits an early return. A resource stop supplies no completed
+boundary. The root's exact factor-boundary message supports the existing
+shared moment readout. Node profiles, term counts, interface ranks and
+both successful and incomplete work are charged; no small-profile premise
+is assumed by the implementation.
+
+For the raw witnessed carry source there is also an explicit incidence
+formula. Number its scalar constraints by $j\alpha+i$, followed by the
+three fixed pins. A factor bit $a_t$ first occurs at $\max(0,t-1)$;
+its last carry occurrence is $(\beta-1)\alpha+t$, extended by its fixed
+pin when applicable. A state bit $C_{j,t}$ first occurs at
+$(j-1)\alpha+t$. Its last current-word occurrence is $j\alpha+t$ for
+$t>0$, and $j\alpha+\alpha-1$ for $t=0$ because the selector is shared
+throughout the word. The final low state bit also occurs in the leading
+multiplier pin. These formulas permit polynomial-cost raw scheduling
+without materializing all source equations. They describe the raw
+witness representation; preprocessing and normalization can change its
+incidences, so the implemented normalized tree acquires them afresh.
+
+[BalancedProfileTree](../formalization/Wimmelbilder/BalancedProfileTree.lean)
+checks the supplied additive recurrence on an arbitrary annotated binary
+tree, its bound on every subtree, and its uniform leaf/height consequence.
+The annotation may be a term count or a profile. The arithmetic recurrence
+and variable-ownership acquisition are separate ordinary arguments.
+
+## 78. Compact carry-prefix families beyond the profile bound
+
+The profile is a sufficient size-and-sampling certificate, not a
+necessary condition for efficient representation. A concrete carry
+marginal separates these notions.
+
+For a word of width $m\ge3$, let $k=m-2$ and $Q=2^k$. Write an odd
+leading-one multiplicand as $a=2Q+2u+1$. In the fixed-digit carry branch
+$\nu=1$, $\sigma=1$, restrict $D<2Q$. Nonnegative $C$ in
+$$
+                           2D+1=C+a
+$$
+forces $D\ge Q$. Write $D=Q+v$, where $0\le u,v<Q$. The relation becomes
+$$
+                      v\ge u,\qquad C=2(v-u).
+$$
+The private accumulator is unique and satisfies $0\le C<2Q<a$.
+This exact equivalence, uniqueness and range are checked in
+[CarryPrefixComparator](../formalization/Wimmelbilder/CarryPrefixComparator.lean).
+Summing $C$ therefore gives the comparator indicator $[v\ge u]$.
+This is an exact local marginal. In a full carry chain, $C$ may also
+occur in a preceding constraint; that coupling must be consumed before
+this marginal can replace the block.
+
+The comparator has a disjoint affine prefix partition. One term fixes
+the first differing position to $u_j=0,v_j=1$ and requires equality at
+all more significant positions; the last term is full equality. There
+are $k+1$ pieces. Their ranks are $2,3,\ldots,k+1$, together with $k$
+for equality. Hence this explicit list has $\Phi=2^k+1$.
+
+That exponential profile is unavoidable for every affine XOR list
+representing this function. Its support has
+$2^{k-1}(2^k+1)$ points, and its Boolean degree is $k+1$. The first-
+difference expansion proves the degree upper bound. For the lower bound,
+the least-significant differing-bit term contributes a degree-$k+1$
+monomial involving both low bits which no other term contains. Any affine
+XOR list must therefore have maximum rank at least $k+1$ and total support
+mass at least the function's support size. The identity
+$\Phi=2^{R-2k}S$ gives
+$$
+                        \Phi\ge2^k+1.
+$$
+Nevertheless the comparator has a constant-width tensor description.
+Scanning the bit pairs from most significant to least significant needs
+only the states less, equal and greater. Each retained operand word
+has exactly one internal state path. The $O(k)$ local tensors therefore
+encode the complete function without expanding its shared prefixes.
+The arbitrary-length positive prefix expansion, disjointness, parity
+cast and three-state fold identity are checked in
+[ComparatorPrefix](../formalization/Wimmelbilder/ComparatorPrefix.lean).
+Retained operand bits remain shared with the rest of the network.
+
+Uniform sampling from this disjoint support is also polynomial. Suffix
+counts or prefix-piece weights permit exact unranking in $O(k^2)$ bit
+work conservatively. There is no cancellation rejection. Moreover, for
+any affine form $\ell$ which is nonzero somewhere on the support,
+$$
+ \Pr(\ell(u,v)=1\mid v\ge u)\ge
+          \frac{2^k+2}{4(2^k+1)}\ge\frac14.
+$$
+The first bound is attained by a suitable top-bit form. For a proof,
+partition by the top bit pair into the greater cube and the two diagonal
+smaller comparators. If $\ell$ is constant on the greater cube, that
+cube or a full diagonal cell supplies the bound. Otherwise it takes
+value one on half the cube, and induction supplies contributions from
+both diagonal cells. The one-bit case starts the induction. An affine
+form separating an incomplete sampled hull from another support point
+then gives the same constant hull-escape bound.
+
+The free-low-bit family
+$[v>u]+[v=u,t=1]$ similarly has $k+1$ disjoint prefix pieces, minimum
+profile $2^k$ and hull-escape probability at least one quarter. Thus
+small acquired prefix structure can provide efficient exact contraction
+and sampling even when minimum affine profile is exponential. Which
+such structures survive the actual shared carry joins is a separate
+closure question.
+
+## 79. Expected representation size and charged restart work
+
+Expected complexity concerns the public seed law at each fixed input.
+For a complete attempt with cost $C_N(s)$ and seed probability $\pi(s)$,
+$$
+                         \mu_N=\sum_s\pi(s)C_N(s).
+$$
+A large conditional cost can contribute little if its branch probability
+is correspondingly small. For a branch event $E$, its exact contribution
+is $\Pr(E)\mathbb E[C_N\mid E]$. This is compatible with adaptive
+procedures; their conditional laws and all acquisition work must remain
+specified. A deterministic high profile does not itself imply high work,
+as Section 78 demonstrates.
+
+The sufficient recurrence in Section 76 can therefore use acquired term
+count directly. Suppose an exact public node algorithm has polynomial
+work in its supplied child-list sizes and $V$, and satisfies
+$$
+ \mathbb E[T_{\mathrm{out}}\mid\text{full old history}]
+                         \le C(T_A+T_B)
+$$
+with bounded leaf sizes, constant $C$ and a logarithmic-height tree.
+Then every node has a polynomial expectation bound $U$. For a forest of
+at most $m$ nodes, stop a trial after a completed node whose count exceeds
+$B=\lceil2mU\rceil$. A union of Markov bounds in the ideal execution
+shows that all counts stay within $B$ with probability at least one half.
+Until a stop, children have at most $B$ terms, so the charged explicit
+join and normalization have polynomial work. This avoids assuming
+independence between node sizes or an unjustified bound on their higher
+moments. Include all public length classes in the forest.
+
+When exact completion supplies a verified factor, independent fresh
+attempts have polynomial expected total work, using the established
+$\mu_N/s_N$ restart identity. The conditional mean-size recurrence still
+needs proof for a chosen public randomized construction. Deterministic
+orders and completed-node statistics from capped runs are not estimates
+of its unobserved seed law or tail. An alternative representation may
+use a different size annotation, provided its actual acquisition and
+node-work bounds are supplied. This keeps the objective polynomial
+expected work without requiring small $\Phi$ in every representation.
+
+The time of conditioning matters. If a merge is deterministic once its
+children are acquired, conditioning on those children leaves no averaging
+of that merge. For randomness in a preceding cut and its recursive child
+contractions, an appropriate target instead conditions before the cut:
+$$
+ \mathbb E[T_S\mid\mathcal H_S]
+       \le C\,\mathbb E[T_L+T_R\mid\mathcal H_S].
+$$
+It requires uniform recursive bounds at every reached subproblem state
+and the same charged-work assumptions. Child leaf counts add to the
+parent count, so a bounded-height induction can then control expectations.
+An exact random-cut crossing law gives expected incidence sharing; it
+does not by itself establish this representation-size inequality.
+
+A concrete public cut law preserves the fixed source order. For an
+interval of length $q\ge2$, choose uniformly among integer cut positions
+from $\lceil q/3\rceil$ through $\lfloor2q/3\rfloor$, relative to its
+start. Both children have length at most $\lfloor2q/3\rfloor$, so the
+height is logarithmic. Freeze the acquired leaf incidences before drawing
+cuts. If $f,\ell$ are a variable's first and last occurrences inside
+this interval, its exact conditional crossing probability is
+$$
+       \frac{|\{c\in\mathcal C:f<c\le\ell\}|}{|\mathcal C|}.
+$$
+A variable with no local occurrence contributes zero; clipping global
+endpoints is not a substitute for finding local occurrences. Summing
+these probabilities gives expected incidence sharing without independence.
+Actual child-message scopes can shrink after cancellation. The formula
+therefore provides a geometric input to a future size analysis, not the
+conditional mean-size theorem itself.

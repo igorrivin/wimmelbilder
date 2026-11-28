@@ -90,3 +90,6 @@ import Wimmelbilder.HyperplaneSignature
 import Wimmelbilder.HyperplaneSignatureCoverage
 import Wimmelbilder.CommonSupportExtraction
 import Wimmelbilder.AffineProfilePotential
+import Wimmelbilder.BalancedProfileTree
+import Wimmelbilder.CarryPrefixComparator
+import Wimmelbilder.ComparatorPrefix

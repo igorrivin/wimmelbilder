@@ -1,0 +1,17 @@
+{
+  "all_passed": true,
+  "counts": {
+    "rows_enumerated": 5117,
+    "source_cases": 167,
+    "source_steps": 169469,
+    "variables": 4616
+  },
+  "schema": "carry-incidence-plan-audit-v1",
+  "scope": "Complete independent raw-source enumeration through alpha=8,beta=9; no large contraction or factor experiment.",
+  "sources": {
+    "carry_incidence_plan.py": "4f9325903a8e610a0bcdbc2ac9c48db460c2aa69f46001796a5796d94cbb00db",
+    "carry_state_source.py": "33650313fc28762ef49048523b95bc10b682cbf7a3bcd16536e4ad65a177fd68",
+    "check_carry_incidence_plan.py": "65331b07e0bb270fba8f17df7511603e4194f2858bef83485792b9ab895185fc",
+    "quadratic_phase_compiler.py": "01ed9169657257fd295778e8310527b63ee2e5a25fc29e4bba8773fd9b074d12"
+  }
+}

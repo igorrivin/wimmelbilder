@@ -162,9 +162,34 @@ recurrence Φ_out≤C(Φ_A+Φ_B), for constant C and bounded source profiles,
 would have polynomial profiles and total work. A conditional mean
 recurrence also gives polynomial expected work through an explicit profile
 cap, a union of Markov bounds and fresh restarts, provided each bounded-input
-node is publicly acquired with polynomial work. The next structural test
-is to acquire legal block interface traces and affine selector bundles,
-then measure this profile recurrence, including overlap acquisition.
+node is publicly acquired with polynomial work. The [balanced carry tree](balanced-carry-tree-path.md) is now implemented:
+it acquires normalized leaf incidences, assigns private coordinates to
+their first/last-occurrence ancestor, and records complete interface and
+size information. The [fixed comparison](balanced-carry-factor-runs.md)
+retains every declared cap and completed-node ratio. An explicit raw
+incidence planner has also been measured and independently replayed at
+the saved large input sizes; it does not replace normalized planning.
+
+The [carry-prefix analysis](carry-prefix-amalgamation.md) refines the
+invariant. A genuine isolated addition marginal has a polynomial disjoint
+prefix representation and exact polynomial sampler, despite exponential
+minimum affine profile. Its prefix sharing is a three-state tensor with
+unique internal paths. Thus small profile is one sufficient regime,
+not a necessary complexity condition.
+
+The next structural target may use conditional mean term count, or the
+size of an acquired shared representation, directly. The same annotated
+tree bound and Markov cap/restart argument apply when actual node work
+is polynomial in supplied sizes. Randomized legal block schedules must
+have an explicit public seed law; the current deterministic orders do
+not estimate that expectation. Preserve the prefix/selector identities
+and every outside incidence when constructing such schedules, then
+record complete trial work and success as well as local size changes.
+The [random balanced-cut law](random-balanced-cut-path.md) now fixes one
+such public distribution: middle-third integer cuts and local occurrence
+extrema give exact conditional crossing probabilities. It preserves source
+order and logarithmic height. That law concerns incidence; proving the
+corresponding expected message-size or work law remains the next step.
 A short factored description is useful only with a charged contraction
 and readout, retaining the same shared selectors and constraints.
 
@@ -198,7 +223,7 @@ flowchart TD
     T --> M["Implemented global affine refresh"]
     M --> B["Implemented protected boundary and shared moments"]
     B --> C["Implemented exact partner indexing"]
-    C --> H["Next: affine cores and shared tensor interfaces"]
+    C --> H["Implemented balanced tree; exact shared prefixes"]
     H --> S["Bound total acquired work or expected trial cost"]
     P --> E["Parallel branch: eligible-cubic inference"]
     E --> R["Test projected rank and boundary flatness"]

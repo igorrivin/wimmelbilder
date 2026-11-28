@@ -103,6 +103,9 @@ MODULES = (
     'HyperplaneSignatureCoverage',
     'CommonSupportExtraction',
     'AffineProfilePotential',
+    'BalancedProfileTree',
+    'CarryPrefixComparator',
+    'ComparatorPrefix',
 )
 
 

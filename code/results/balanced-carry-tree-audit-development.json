@@ -1,0 +1,136 @@
+{
+  "accounting_note": "Direct primitive counts exclude nested primitive calls performed inside those controls and ordinary contractions. Ordinary call totals include resource exits and exclude the separately listed malformed calls. Independent auditor row algebra and literal evaluations are recorded by their own counters, not counted as producer calls.",
+  "audit_note": {
+    "bytes": 9693,
+    "path": "notes/balanced-carry-tree-audit.md",
+    "sha256": "a8a736b8f43f42c8360118ce0a444afda12711845fb4cb87a51c91d5def8a5d4"
+  },
+  "direct_primitive_totals": {
+    "coordinate_traces": 1836,
+    "exhaustive_plans": 39628,
+    "gapped_domain_plans": 256,
+    "interface_bounds": 1024,
+    "profile_calls": 1026
+  },
+  "executions": [
+    {
+      "direct_primitive_controls": {
+        "coordinate_traces": 918,
+        "exhaustive_plans": 19814,
+        "gapped_domain_plans": 128,
+        "interface_bounds": 512,
+        "profile_calls": 513
+      },
+      "evidence": "Direct development invocation and recorded tool output; no separate preliminary result file. Final local-suite record reproduces the same scopes and counts.",
+      "independent_reference_controls": {
+        "coalescence_lists": 320,
+        "coalescence_literal_points": 1984,
+        "empty_join_profiles": 15,
+        "nonempty_join_profiles": 305,
+        "projection_lists": 256,
+        "projection_literal_points": 1920
+      },
+      "name": "preliminary_local_controls",
+      "ordinary_call_ledger": {
+        "malformed_contract_calls": 7,
+        "moment_readouts": 0,
+        "ordinary_contract_calls": 1721,
+        "public_factor_driver_calls": 0,
+        "source_builds": 126
+      },
+      "other_cap_contracts": 5,
+      "reference_full_contracts": 1,
+      "small_system_contracts": 1076,
+      "status": "passed",
+      "step_cap_contracts": 639
+    },
+    {
+      "branch_public_contracts": 6,
+      "branch_public_driver_inputs": [
+        51,
+        15,
+        49,
+        8589934593
+      ],
+      "branch_public_moment_readouts": 6,
+      "branch_replay_contracts": 6,
+      "branch_replay_moment_readouts": 6,
+      "declared_trial_replay_contracts": 40,
+      "declared_trial_replay_moment_readouts": 5,
+      "direct_primitive_controls": {
+        "coordinate_traces": 918,
+        "exhaustive_plans": 19814,
+        "gapped_domain_plans": 128,
+        "interface_bounds": 512,
+        "profile_calls": 513
+      },
+      "evidence": "Final SHA-bound audit result.",
+      "independent_reference_controls": {
+        "coalescence_lists": 320,
+        "coalescence_literal_points": 1984,
+        "empty_join_profiles": 15,
+        "nonempty_join_profiles": 305,
+        "projection_lists": 256,
+        "projection_literal_points": 1920
+      },
+      "name": "final_self_contained_audit",
+      "ordinary_call_ledger": {
+        "malformed_contract_calls": 7,
+        "moment_readouts": 17,
+        "ordinary_contract_calls": 1773,
+        "public_factor_driver_calls": 4,
+        "source_builds": 178
+      },
+      "other_cap_contracts": 5,
+      "reference_full_contracts": 1,
+      "small_system_contracts": 1076,
+      "status": "passed",
+      "step_cap_contracts": 639
+    }
+  ],
+  "failed_audit_executions": 0,
+  "final_auditor": {
+    "bytes": 48084,
+    "path": "code/check_balanced_carry_tree.py",
+    "sha256": "1475e1c6ab4f3b789fd9806b2cde641f7f398424458d5ff86252c8a4bec37bb8"
+  },
+  "final_result": {
+    "bytes": 718948,
+    "path": "code/results/balanced-carry-tree-audit.json",
+    "sha256": "6863ea33ead5e3911785ed52535f42306531e0232779b89ea8cdea75686d0bbe"
+  },
+  "independent_reference_totals": {
+    "coalescence_lists": 640,
+    "coalescence_literal_points": 3968,
+    "empty_join_profiles": 30,
+    "nonempty_join_profiles": 610,
+    "projection_lists": 512,
+    "projection_literal_points": 3840
+  },
+  "preexecution_api_correction": {
+    "audit_or_public_experiment_restarts": 0,
+    "correction": "Producer added the import/re-export before declaration and before independent audit execution; arithmetic unchanged.",
+    "final_source_sha256": "a715a67e495996fb7cea51f6fbc339cd08a5c6ec4cc7d1292455a825bed7422e",
+    "initial_source_sha256": "5cc2fe825892fa9e8a0084b3d87d08007abb96720490263cef67f14e300b18b8",
+    "issue": "Read-only inspection found the missing DEFAULT_CAPS import/re-export required by the public driver."
+  },
+  "producer": {
+    "bytes": 22373,
+    "path": "code/balanced_carry_tree.py",
+    "sha256": "a715a67e495996fb7cea51f6fbc339cd08a5c6ec4cc7d1292455a825bed7422e"
+  },
+  "schema": "balanced-carry-tree-audit-development-v1",
+  "scope": "Additional auditor work only. Producer self-controls and the declared forty-trial producer experiment are separate. No previous producer experiment was rerun.",
+  "scope_limits": [
+    "No large source or incidence traversal was repeated by this auditor.",
+    "No old forty-trial arithmetic experiment was rerun.",
+    "These finite controls establish their stated correctness scope, not a general polynomial complexity or probability bound."
+  ],
+  "totals": {
+    "malformed_contract_calls": 14,
+    "moment_readouts": 17,
+    "ordinary_contract_calls": 3494,
+    "public_factor_driver_calls": 4,
+    "source_builds": 304
+  }
+}
