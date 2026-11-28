@@ -27,8 +27,9 @@ side before reducing the remaining coefficients. It preserves all target
 outputs, annular promise terms and product-zero rows.
 [Cached endpoint lifts](cached-orbit-prefix-readout.md) sharpen the
 arithmetic to $O(Rh^3+Ph^2)$ for $R$ acquired descriptors and $P$ requested
-pairs. The source draft implements cached lifts with eager pair readout;
-it has passed static review but has no numerical controls yet. A lazy
+pairs. The implementation uses cached lifts with eager pair readout;
+its [declared controls](gate-prefix-controls.md) have passed at small and
+2048/4096-bit widths. A lazy
 persistent pair cache remains a proposed integration. Reuse across visited
 prefixes gives the direct expected-work target
 $\mathbb E[A_N]+O(h^3\mathbb E[R_N]+h^2\mathbb E[P_N])$, without

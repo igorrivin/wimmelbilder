@@ -51,9 +51,9 @@ The whole $W\otimes W$ is now readable. The
 one half-prefix lift per descriptor, then uses only quadratic-width
 arithmetic per pair. For $R$ acquired descriptors and $P$ requested
 entries the bound is $O(Rh^3+Ph^2)$, plus endpoint reading, cache access
-and coefficient work. The current source draft uses cached lifts with
-eager pair evaluation; its controls and a lazy persistent cache remain
-separate next steps. First moments of the two actual visited counts
+and coefficient work. The current source uses cached lifts with eager
+pair evaluation and has passed its [declared controls](gate-prefix-controls.md).
+A lazy persistent cache remains a separate integration. First moments of the two actual visited counts
 bound this arithmetic directly, without independence. A mean catalogue
 size alone does not bound the mean pair count. This is stronger than
 merely installing diagonal and polar equations for a restricted menu,

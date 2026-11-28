@@ -1205,6 +1205,31 @@ python3 code/check_ternary_carry_normalizer.py small
 python3 code/check_ternary_carry_normalizer.py large
 ```
 
+The [carry-prefix module](gate_prefix.py) acquires translated actual masks
+`T_a F_r`, checks point membership, compiles four raw modular masks and
+evaluates their generating values. Its `gram_matrix` API directly acquires
+exact inverse-kernel entries from cached coherent prefix lifts and two
+root sets per pair. The [controls](../notes/gate-prefix-controls.md) passed
+all 1,431 declared small outcomes and all 508 wide calls. Small controls
+include 1,280 GF(16) feature values; four complete 18-by-18 Gram matrices
+were checked at actual 2048/4096-bit odd numerators. There were no large
+GF calls or factorization attempts. An outside target tensor still needs
+an acquired representation in this family.
+
+The [implementation note](../notes/gate-prefix-implementation.md) lists
+the five public APIs and the retained resource-prefix contract. For
+reproduction in a disposable checkout with fresh generated destinations:
+
+```sh
+python3 code/check_gate_prefix.py prepare
+python3 code/check_gate_prefix.py declare
+python3 code/check_gate_prefix.py small --execute
+python3 code/check_gate_prefix.py large --execute
+```
+
+The large phase requires the source-bound successful small result and
+archive. Preserve the published `results/gate-prefix-*` files.
+
 The [LattE term parser](latte_unimodular_parser.py) accepts the specified
 signed unimodular generating-function grammar under explicit byte, term
 and integer limits. All 57 [parser controls](../notes/latte-parser-controls.md)

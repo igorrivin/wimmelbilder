@@ -1,0 +1,58 @@
+{
+  "schema": "gate-prefix-terminal-ledgers-v1",
+  "provenance": "Transcribed from the successful terminal outputs of the four declared commands; no producer or reference call was repeated.",
+  "prepare": {
+    "artifact_sha256": "1d78bdb2c8dc9b2f94580b6fac0fc29c4c78cf88e63dc6ce1dee003f0e316245",
+    "closing_work": {
+      "json_objects": 128,
+      "bit_work": 4315967264,
+      "measured_bytes": 4468,
+      "emission_attempt_bytes": 4331,
+      "emitted_bytes": 4331,
+      "compression_input_bytes": 2546,
+      "hash_bytes": 148009
+    }
+  },
+  "declare": {
+    "artifact_sha256": "37225c073ff3ca94ccca8cf6d89112358d70ba3da8ab2b8411383935f8809285",
+    "closing_work": {
+      "hash_bytes": 2020737,
+      "bit_work": 633155056448,
+      "json_objects": 108220,
+      "measured_bytes": 1858012,
+      "emission_attempt_bytes": 1858013,
+      "emitted_bytes": 1858013
+    },
+    "loading_work": {
+      "peak_payload_bits": 1162816,
+      "input_bytes": 1785,
+      "operations": 1806,
+      "bit_work": 143168,
+      "input_integer_conversion": 21
+    }
+  },
+  "small": {
+    "artifact_sha256": "55baee5f03541488ba07203a7d531c6302a7108612c87be03851d3169701c4f7",
+    "closing_packaging": {
+      "hash_bytes": 5873986,
+      "bit_work": 8470347136,
+      "json_objects": 2166157,
+      "measured_bytes": 16923782,
+      "emission_attempt_bytes": 16925258,
+      "emitted_bytes": 16925258,
+      "compression_input_bytes": 13608038
+    }
+  },
+  "large": {
+    "artifact_sha256": "82194d8f289bf91c1b2614cc46074a5e280979a2607c8150855191b08f1e689c",
+    "closing_packaging": {
+      "hash_bytes": 4805071,
+      "bit_work": 23473150084096,
+      "json_objects": 372318,
+      "measured_bytes": 35332347,
+      "emission_attempt_bytes": 35332871,
+      "emitted_bytes": 35332871,
+      "compression_input_bytes": 34839430
+    }
+  }
+}
