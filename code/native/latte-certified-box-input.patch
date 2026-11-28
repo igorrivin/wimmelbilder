@@ -1,0 +1,139 @@
+--- a/code/latte/ReadPolyhedron.h
++++ b/code/latte/ReadPolyhedron.h
+@@ -53,6 +53,7 @@
+ public:
+   // Data for input of cones
+   bool input_homog_cone, input_vertex_cones, input_dualized, have_subcones, input_listcone_format;
++  bool input_certified_box_cones;
+   string subcones_filename;
+ public:
+   // How to compute vertex cones.
+@@ -95,6 +96,7 @@
+   void matrixToVerticesOrCones(listVector * theMatrix, int numOfVars, Polyhedron *& Poly, BarvinokParameters *&params);
+   Polyhedron *read_polyhedron_from_homog_cone_input(BarvinokParameters *params);
+   Polyhedron *read_polyhedron_from_vertex_cone_input(BarvinokParameters *params);
++  Polyhedron *read_polyhedron_from_certified_box_cones(BarvinokParameters *params);
+   Polyhedron *read_polyhedron_hairy(BarvinokParameters *params);
+   Polyhedron *PolyhedronFromHrepMatrix(dd_MatrixPtr M, BarvinokParameters *params);
+   void polyhedronRedundancyCheck(RedundancyCheckType redunType, dd_MatrixPtr &M);
+--- a/code/latte/ReadPolyhedron.cpp
++++ b/code/latte/ReadPolyhedron.cpp
+@@ -71,6 +71,7 @@
+ 
+ 	input_homog_cone = false;
+ 	input_vertex_cones = false;
++	input_certified_box_cones = false;
+ 	input_dualized = false;
+ 	have_subcones = false;
+ 	input_listcone_format = false;
+@@ -214,6 +215,10 @@
+ 		input_dualized = true;
+ 		input_listcone_format = true;
+ 		strcpy(dualApproach, "yes");
++	} else if (strncmp(arg, "--input-certified-box-cones=", 28) == 0) {
++		filename = arg + 28;
++		expect_filename = false;
++		input_certified_box_cones = true;
+ 	} else if (strncmp(arg, "--input-vertex-cones=", 21) == 0) {
+ 		filename = arg + 21;
+ 		expect_filename = false;
+@@ -418,7 +423,9 @@
+ 		THROW_LATTE(LattException::ue_FileNameMissing, 0);
+ 	}
+ 
+-	if (input_homog_cone)
++	if (input_certified_box_cones)
++		return read_polyhedron_from_certified_box_cones(params);
++	else if (input_homog_cone)
+ 		return read_polyhedron_from_homog_cone_input(params);
+ 	else if (input_vertex_cones)
+ 		return read_polyhedron_from_vertex_cone_input(params);
+@@ -570,6 +577,88 @@
+ 	Poly->homogenized = false;
+ 	Poly->dualized = input_dualized;
+ 	return Poly;
++}
++
++
++/* Strict fixed-eight input for independently certified affine boxes.
++   This validates the complete local cone representation; the caller's
++   exact affine-box certificate licenses their global Brion sum. */
++Polyhedron *
++ReadPolyhedronData::read_polyhedron_from_certified_box_cones(BarvinokParameters *params) {
++  if (input_homog_cone || input_vertex_cones || have_subcones
++      || cddstyle[0] == 'y' || Vrepresentation[0] == 'y'
++      || dualApproach[0] == 'y' || interior[0] == 'y'
++      || dilation_const != 1 || nonneg[0] == 'y')
++    THROW_LATTE(LattException::ue_BadCommandLineOption, 0);
++  ifstream in(filename.c_str());
++  if (!in) THROW_LATTE(LattException::fe_Open, 0);
++  auto expect = [&](const char *wanted) {
++    string token;
++    if (!(in >> token) || token != wanted)
++      THROW_LATTE(LattException::fe_Parse, 0);
++  };
++  auto integer = [&]() -> ZZ {
++    string token;
++    if (!(in >> token) || token.empty() || token.size() > 20000)
++      THROW_LATTE(LattException::fe_Parse, 0);
++    size_t first = token[0] == '-' ? 1 : 0;
++    if (first == token.size()
++        || (token[first] == '0' && token.size()-first > 1)
++        || token == "-0")
++      THROW_LATTE(LattException::fe_Parse, 0);
++    for (size_t j=first; j<token.size(); ++j)
++      if (token[j] < '0' || token[j] > '9')
++        THROW_LATTE(LattException::fe_Parse, 0);
++    return to_ZZ(token.c_str());
++  };
++  expect("LATTICE_AFFINE_BOX_CONES_V1");
++  expect("8"); expect("3");
++  listCone *head = NULL;
++  listCone **tail = &head;
++  for (int k=0; k<8; ++k) {
++    expect("CONE");
++    if (integer() != 1) THROW_LATTE(LattException::fe_Parse, 0);
++    vec_ZZ nums, dens;
++    nums.SetLength(3); dens.SetLength(3);
++    for (int j=0; j<3; ++j) {
++      nums[j] = integer(); dens[j] = integer();
++      if (dens[j] <= 0 || GCD(nums[j], dens[j]) != 1)
++        THROW_LATTE(LattException::fe_Parse, 0);
++    }
++    mat_ZZ rays;
++    rays.SetDims(3, 3);
++    for (int i=0; i<3; ++i) {
++      ZZ g;
++      for (int j=0; j<3; ++j) {
++        rays[i][j] = integer();
++        g = GCD(g, rays[i][j]);
++      }
++      if (g != 1) THROW_LATTE(LattException::fe_Parse, 0);
++    }
++    if (IsZero(determinant(rays)))
++      THROW_LATTE(LattException::fe_Parse, 0);
++    listCone *cone = createListCone();
++    cone->coefficient = 1;
++    cone->vertex = new Vertex(new rationalVector(nums, dens));
++    listVector **ray_tail = &cone->rays;
++    for (int i=0; i<3; ++i) {
++      *ray_tail = new listVector(rays[i]);
++      ray_tail = &(*ray_tail)->rest;
++    }
++    *tail = cone;
++    tail = &cone->rest;
++  }
++  expect("END");
++  in >> ws;
++  if (in.peek() != char_traits<char>::eof() || in.bad())
++    THROW_LATTE(LattException::fe_Parse, 0);
++  Polyhedron *poly = new Polyhedron;
++  poly->cones = head;
++  poly->numOfVars = 3;
++  poly->homogenized = false;
++  poly->dualized = false;
++  cerr << "Certified affine-box vertex input complete: 8 cones, dimension 3." << endl;
++  return poly;
+ }
+ 
+ static dd_MatrixPtr ReadCddStyleMatrix(const string &filename) {
