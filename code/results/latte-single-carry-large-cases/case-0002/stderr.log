@@ -1,0 +1,8 @@
+This is LattE integrale 1.7.6
+Available from http://www.math.ucdavis.edu/~latte/
+
+Invocation: /Users/sasha/rumor/round13_sources/latte-checked-writer-local/bin/count --dual '--maxdet=1' --multivariate-generating-function carry.in 
+Checking whether the input polytope is empty or not...size = 6 x 4
+Number Type = rational
+sh: line 1: 64522 Abort trap: 6           /opt/homebrew/bin/scdd_gmp Check_emp.lp > Check_emp.out
+Command `/opt/homebrew/bin/scdd_gmp Check_emp.lp > Check_emp.out' returned with exit status 34304.
