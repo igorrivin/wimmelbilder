@@ -1137,7 +1137,21 @@ the arithmetic tail law and coupling an implemented work cap remain
 separate. The [scope note](../notes/rank-deficit-profile-tail-formalization.md)
 records all eight checked statements.
 
-The library now has 192 theorem-bearing modules
+[RetainedCarryRowAddition](Wimmelbilder/RetainedCarryRowAddition.lean)
+checks the actual addition cofactor of a full retained carry row, its
+width/state bounds, and its three-versus-one finite solution counts and
+odd parity. It also checks the multiplication-by-three digit recurrence
+and telescope for the anchored two-row descriptor. The degree, support
+and affine-profile lower bounds are ordinary deductions;
+see [the scope](../notes/retained-carry-row-addition-formalization.md).
+
+[ThreeStateCarryRow](Wimmelbilder/ThreeStateCarryRow.lean) constructs the
+actual three-state full-row transition and proves local and finite-path
+uniqueness, output width, and exact whole-word readout iff. The
+six-state guarded tensor and joined-row cost remain ordinary;
+see [the scope](../notes/three-state-carry-row-formalization.md).
+
+The library now has 194 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

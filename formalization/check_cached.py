@@ -203,6 +203,8 @@ MODULES = (
     'RobustFourPieceDescent',
     'InverseMatchingRepair',
     'RankDeficitProfileTail',
+    'RetainedCarryRowAddition',
+    'ThreeStateCarryRow',
 )
 
 

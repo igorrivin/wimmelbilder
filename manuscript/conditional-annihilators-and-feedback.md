@@ -13168,3 +13168,88 @@ coordinate changes preserve the ranks of the same list. Private parity
 projection, cancellation and a different exact representation can change
 the histogram; their full acquisition costs must satisfy the stated work
 premise.
+
+
+## 190. A retained carry row separates affine profiles from tensor states
+
+Consider the actual complete carry row
+
+$$
+ F_{m,\nu}(a,C,D)=[2D+\nu=C+\sigma a],
+ \qquad \sigma=\nu\mathbin\oplus(C\bmod2),
+$$
+
+where $m\ge3$, $\nu$ is a public bit, $a$ is an odd leading-one $m$-bit
+word, and both endpoint states are retained. Every allowed $(a,C)$ has
+one allowed $D$, so the support on $3m-2$ free bits is $2^{2m-2}$.
+The guarded version requires $C,D<a$. Its support is
+$\sum_a a=3\cdot2^{2m-4}$, since for fixed $a$ the carry map permutes
+$[0,a)$.
+
+Put $k=m-2$ and restrict affinely to
+
+$$
+ a=2^{m-1}+2u+1,\quad C=2v+1-\nu,\quad
+ D=z+2^k(1-h)+2^{k+1}h,
+$$
+
+with $u,v,z<2^k$ and $h$ a bit. The two high output bits are $(1+h,h)$
+in binary coordinates. Both row functions pull back to
+$z+2^kh=u+v+(1-\nu)$, including the guarded state conditions.
+The squarefree coefficient of $z_0\prod_{i<k}u_iv_i$ is one: setting the
+other output bits and $h$ to zero leaves $u+v+c=z_0$, with three
+solutions for $c=0$ and one for $c=1$. Both original functions therefore
+have degree at least $2m-3$.
+
+Any exact affine XOR list for a nonzero function on $V$ bits has maximum
+rank at least its degree, and its tagged support mass covers its support.
+Thus $\Phi\ge|\mathrm{supp}f|2^{\deg f-V}$, giving
+
+$$
+ \Phi(F_{m,\nu})\ge2^{m-3},\qquad
+ \Phi(F_{m,\nu}^{\mathrm{guarded}})\ge3\cdot2^{m-5}.
+$$
+
+The latter is integral for $m\ge5$. Visiting such a guarded boundary with
+probability $\pi_m$ contributes at least $\pi_m3\cdot2^{m-5}$ to expected
+profile. This constrains that representation at that boundary; it does not
+show that a preprocessed factoring tree visits the unrestricted row.
+
+The same row has an exact tensor description with just three horizontal
+states, $(\sigma,c)=(0,0),(1,0),(1,1)$. Initialize
+$\sigma=\nu\mathbin\oplus C_0$ and $c_1=(C_0+\sigma-\nu)/2$.
+For each later bit enforce
+
+$$
+                    C_i+\sigma a_i+c_i=D_{i-1}+2c_{i+1},
+$$
+
+preserving $\sigma$, and finish with $D_{m-1}=c_m$. Every satisfying
+retained assignment has exactly one internal path. Hence $O(m)$
+constant-sized local tensors represent the full row over either natural
+counts or parity.
+
+The guard uses at most six states: adjoin the single subtraction-borrow
+bit for $C-a$ and accept final borrow one. The row equation and $C<a$
+already imply $D<a$. All multiplicand bits remain retained, permitting
+arbitrary factor-prefix pins.
+
+RetainedCarryRowAddition.lean checks the actual addition cofactor, its
+width and guard bounds, and the finite three-versus-one solution sets and
+parity. Its degree interpretation, support counts and profile lower bounds
+are ordinary. ThreeStateCarryRow.lean checks the actual three-state
+functions, local and finite-path uniqueness, output width, transition
+telescope and exact whole-word carry equation iff. The tensor-sum
+interpretation, combined six-state guard and costs remain ordinary.
+
+The anchored two-row boundary is also compact. With
+$r=N\bmod4$, $a=a_0+4t$ and $b=ra_0^{-1}\bmod4\in\{1,3\}$,
+the output is $C_2=bt+(a_0b-r)/4$. Its two residue branches are $t$,
+$3t$ or $3t+2$. The multiplication-by-three digit transition has three
+states; its actual recurrence and telescope are also checked.
+
+Many rows still share the multiplicand and whole intermediate state
+words. A direct horizontal description may have $3^t$ carry-state tuples
+for $t$ rows. The next closure theorem must control this joined
+representation and its prefix readout. The single-row construction gives
+a concrete compact tensor even where every affine XOR profile is large.

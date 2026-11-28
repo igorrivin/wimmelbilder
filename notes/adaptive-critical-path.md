@@ -10,6 +10,20 @@ constructed or sampled publicly, with their costs included.
 
 ## Current tensor branch
 
+The next composition question now has a concrete
+[retained carry-row tensor](retained-carry-row-profile.md).
+The full row has an exact three-state description, or six states with its
+range guard, preserving every factor bit and both endpoints. Its actual
+three-state functions, unique paths and whole-word readout are Lean-checked.
+The same full row requires affine profile at least $2^{m-3}$; the guarded
+row requires at least $3\cdot2^{m-5}$. These representation-specific bounds
+do not prove that a preprocessed factoring tree visits that boundary.
+They do show why compact state tensors should remain available through
+amalgamation. The next arithmetic checkpoint is the joined state space
+for rows sharing the multiplicand; the direct tuple bound is $3^t$ for
+$t$ rows. The anchored two-row boundary already has an exact three-state
+multiplier descriptor, with a checked digit telescope.
+
 Expected profile control now has an exact
 [rank-deficit histogram target](rank-deficit-profile-tail.md).
 Across the actual visited prefix family, let $M_d$ count retained terms
