@@ -62,7 +62,7 @@ partial-product gates require a linear-size common rank before arithmetic
 simplification, so simply varying those global cuts does not provide the
 needed logarithmic certificate.
 
-The current next operation is to merge equal-weight parallel affine
+One completed operation merges equal-weight parallel affine
 cosets into their affine union. This is now implemented, with exact
 weighted identities checked in Lean. The fixed scaling comparison
 finishes 13 of 60 queries under its cap, versus 11 for identical-support
@@ -81,12 +81,36 @@ selectors, the block does not yet satisfy the certificate. A bounded
 number of valid splits or a stronger exact representation would be needed.
 The [parallel-coset analysis](parallel-coset-path.md) sets out this branch.
 
+The current arithmetic step is more specific. The
+[selector-fiber construction](selector-fiber-path.md) replaces a full
+multiplication presentation by public carry states satisfying
+$2C_{j+1}+N_j=C_j+b_j a$. Oddness forces $b_j=N_j+C_{j,0}$, and the
+switched-adder identity removes internal carries without branching.
+The result has $\alpha\beta$ variables and the same number of sparse
+cubic equations; telescoping and unique state extensions prove parsimony.
+The next concrete implementation is this source builder plus its
+four-piece affine interface: split each residual at the shared affine
+selector, then use its two explicit rank-two product witnesses. Transport
+the selector and witness through preprocessing. The current compiler
+does not yet accept these cubic sources directly.
+
+Parity-only affine contraction and complete adaptive factor readout are
+now implemented and independently checked. A public factor-swap proof
+omits the unpinned balanced-class query; it does not answer any pinned
+query. The new source should be compared using complete readout work,
+including all query acquisition and retained caps. If eliminating wires
+only transfers growth into cubic supports, seek a block representation
+or a proved useful bounded-degree closure, preserving the full residual
+constraints. The main quantitative target remains polynomial acquired
+and processed representations, or a fixed-input expected cost/success
+bound for an explicitly randomized construction.
+
 ## The next dependency branches
 
 ```mermaid
 flowchart TD
-    P["Public arithmetic constraints; charge acquisition"] --> T["Current priority: shared separator tables"]
-    T --> M["Reuse tables for moments and pinned queries"]
+    P["Public arithmetic constraints; charge acquisition"] --> T["Current priority: cubic carry-state source"]
+    T --> M["Exact parity contraction and pinned queries"]
     M --> S["Bound retained states, joins and readout cost"]
     P --> E["Parallel branch: eligible-cubic inference"]
     E --> R["Test projected rank and boundary flatness"]

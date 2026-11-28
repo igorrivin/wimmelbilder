@@ -86,6 +86,11 @@ MODULES = (
     'RankTwoOrientations',
     'ParallelCosetMerge',
     'AffineBundleCount',
+    'AffineParityStep',
+    'QuadraticParitySource',
+    'SwitchedAdderStep',
+    'CarryStateTelescope',
+    'FactorSwapParity',
 )
 
 

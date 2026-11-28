@@ -810,3 +810,26 @@ The [audit note](../notes/parallel-coset-audit.md) records literal local
 checks, arithmetic replay, the planning-cap correction and the separate
 descriptor cap increase. Neither failed attempt is removed from the
 working record.
+
+The [affine parity compiler](affine_parity_compiler.py) stores F2
+coefficients, cancels duplicate supports and reports parity only. Its
+two declared source identities are disjoint and overlapping affine
+representations; overlaps cancel. The adaptive public readout constructs
+length classes from N, obtains every needed parity query and verifies
+the returned divisor. A separate symmetry variant omits the unpinned
+equal-length query after proving its parity zero on nonsquare N.
+
+    python3 code/run_affine_parity_factor.py --declaration code/results/affine-parity-factor-declaration.json --output code/results/affine-parity-factor-runs.local.json
+    python3 code/run_symmetric_affine_parity_factor.py --declaration code/results/symmetric-affine-parity-factor-declaration.json --output code/results/symmetric-affine-parity-factor-runs.local.json
+    python3 code/check_affine_parity_compiler.py --output code/results/affine-parity-audit.local.json
+    python3 code/check_symmetric_affine_parity_factor.py --output code/results/symmetric-affine-parity-audit.local.json
+
+The [parity audit](../notes/affine-parity-audit.md) checks local XOR
+identities, source conversions, caps, and the independently reconstructed
+adaptive trials. Counting-step proxies are reported separately from
+source-building and planning work. The
+[symmetry audit](../notes/symmetric-affine-parity-audit.md) separately
+checks the omitted query certificate and every resulting adaptive query.
+The cubic carry-state source remains
+a proved construction to implement; these drivers use the frozen direct
+quadratic presentation.

@@ -335,7 +335,22 @@ equal-weight count of fibers of a supplied additive map, with kernel
 multiplicity and a supplied exact quotient test. It includes arbitrary
 target pullbacks. Rank-nullity, quotient acquisition and compiler cost
 are ordinary mathematical steps, not claims of this module.
-The library now has 75 theorem-bearing modules
+[AffineParityStep](Wimmelbilder/AffineParityStep.lean) checks reduction of
+finite weighted sums/products to F2, duplicate cancellation, forced
+substitution, free-bit cancellation and the parallel-merge parity identity.
+All variable-dependent factors and pins must be included before summation.
+[QuadraticParitySource](Wimmelbilder/QuadraticParitySource.lean) checks
+the overlapping two-affine-piece identity in F2, not an integer partition.
+[SwitchedAdderStep](Wimmelbilder/SwitchedAdderStep.lean) checks one
+switched full-adder bit after substituting its sum equation.
+[CarryStateTelescope](Wimmelbilder/CarryStateTelescope.lean) checks the
+natural-number weighted recurrence and its endpoint product certificate.
+Bits, unique states and the complete cubic source are ordinary proofs.
+[FactorSwapParity](Wimmelbilder/FactorSwapParity.lean) checks evenness of
+a finite symmetric factor-pair predicate on a nonsquare input. It needs
+no supplied factors. This certifies the unpinned equal-length scalar
+query only; pinned queries and intermediate messages remain separate.
+The library now has 80 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -355,7 +370,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 75 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 80 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

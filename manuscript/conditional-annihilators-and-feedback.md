@@ -3826,3 +3826,179 @@ this dependence, but a carry or output used by an unconsumed constraint
 cannot be summed separately. The next block lemma must eliminate these
 selector--boundary products within a valid joint projection, or bound
 the number of pieces required to retain them.
+
+## 63. Cancellative affine parity and a public readout shortcut
+
+For parity queries, the integral affine representation can be reduced
+to $\mathbb F_2$ throughout every product and finite sum. Identical
+supports cancel. A private bit absent from an entire term contributes
+zero; a bit forced by an affine row contributes its unique substitution.
+These operations require every incident factor and requested pin to
+have been consumed before summing that bit.
+[AffineParityStep](../formalization/Wimmelbilder/AffineParityStep.lean)
+checks these local identities and finite sum/product reduction.
+This reduction starts from integral indicators; the half coefficients
+of the earlier signed-phase representation cannot be reduced modulo two.
+
+There is also a different two-piece source:
+$$
+                  [uv+\ell=0]=[\ell=0]+[u=1,v=1]
+                  \quad\hbox{in }\mathbb F_2.
+$$
+Indeed the two sides are $1+uv+\ell$ and $(1+\ell)+uv$.
+Overlaps cancel rather than increase an integer multiplicity.
+[QuadraticParitySource](../formalization/Wimmelbilder/QuadraticParitySource.lean)
+checks this equality. The positive-cover lower bound in Section 61
+does not apply to these cancellative representations. It also does not
+follow that this source is uniformly smaller along an elimination order.
+
+The public length-class selection can be made explicit. Let
+$n=\mathrm{bitlength}N$ and $h=\lceil n/2\rceil$. List all
+$2\le\alpha\le\beta$ with $\alpha+\beta\in\{n,n+1\}$, in increasing
+gap $\beta-\alpha$. Their gaps are exactly $0,\ldots,n-3$, each once.
+The balanced class comes first. On the distinct odd-semiprime promise,
+an unequal class has zero or one ordered factor assignment; its total
+parity therefore decides emptiness. A nonempty unequal class is read
+using its first-factor unary moments. A balanced nonempty class has
+two assignments and is read by an odd unary anchor and two-pin moments.
+
+Without any symmetry shortcut, balanced success with first odd interior
+bit $k$ takes $Q=h+k-2\le2h-4$ queries. If the true factor lengths are
+$a<b$, the empty balanced class takes $h-1$ queries, the subsequent
+class totals take $b-a$, and the final unary readout takes $a-2$.
+Thus $Q=h+b-3\le h+n-4$. These are distinct query keys, with at most
+two pins per query. Source acquisition remains part of each query cost.
+
+One query can be removed by a public proof. After checking that $N$ is
+not a square, swapping the two coordinates is a fixed-point-free
+involution of the unpinned equal-length factor class. Its parity is
+therefore zero, even without a semiprime promise.
+[FactorSwapParity](../formalization/Wimmelbilder/FactorSwapParity.lean)
+checks this finite statement. The optimized bounds become
+$h+k-3$ and $h+b-4$, respectively. This is a known scalar query value;
+it does not make a pointwise message zero, and it cannot be reused as
+the answer to a pinned query. With full per-query bit cost $T(n)$,
+the readout costs $O(nT(n))$ plus polynomial public planning and integer
+verification. A polynomial arithmetic evaluator $T$ is still required.
+
+## 64. Selector-dependent fibers and switched addition
+
+An acquired consumed block may have form $[C(x)\sigma=t(x)]$, with
+retained bits $x$ and $d$ private selector bits $\sigma$. Its exact
+pointwise sum is zero if inconsistent and otherwise
+$2^{d-\mathrm{rank}C(x)}$. Its parity is one exactly when the selector
+solution is unique. This follows from the affine-fiber results; it
+does not require enumerating selectors at a fixed $x$.
+
+For a square $d\times d$ binary matrix, the parity simplifies further:
+$$
+                   \sum_\sigma[C(x)\sigma=t(x)]=\det C(x)
+                   \quad\hbox{in }\mathbb F_2.
+$$
+Invertibility gives one solution for every right-hand side; singularity
+gives zero or an even number. Rectangular systems retain a consistency
+test. If the matrix entries have Boolean degree at most $H$, its
+determinant has degree at most $Hd$. Summing it over $r>Hd$ free boundary
+bits therefore gives zero: a Boolean parity sum selects the coefficient
+of the monomial containing every free bit. With a further boundary
+factor of degree at most $D$, the sufficient condition is $Hd+D<r$.
+These require acquired degree bounds and a valid complete block; they
+do not evaluate the unrestricted boundary sum in general.
+
+For $m\ge1$ and an actual switched addition $S+2^m c_m=A+\sigma a+c_0$, the bit
+equations are
+$$
+ S_i=A_i+\sigma a_i+c_i,\qquad
+ c_{i+1}=A_i\sigma a_i+(A_i+\sigma a_i)c_i.
+$$
+The sum equation forces $c_i=S_i+A_i+\sigma a_i$. Boolean substitution
+reduces the carry to
+$$
+              c_{i+1}=A_i(1+S_i)+\sigma a_i(1+A_i+S_i).
+$$
+[SwitchedAdderStep](../formalization/Wimmelbilder/SwitchedAdderStep.lean)
+checks the exact single-bit equivalence. It yields $m+1$ equations
+linear in the selector, with quadratic coefficients in retained bits.
+If $a_0=1$, the first row forces $\sigma=S_0+A_0+c_0$; substitution
+leaves sparse cubic consistency equations and a unique extension.
+The square-matrix shortcut does not apply to this rectangular system.
+The unit pivot itself is already accessible to affine preprocessing
+in a ripple presentation. The distinct construction is functional
+elimination of the partial products and carry wires, trading variables
+for cubic equations without branching.
+
+## 65. A parsimonious cubic carry-state source
+
+Fix an odd public $N$ and a public length class $\alpha,\beta\ge2$ with
+$\alpha+\beta\in\{n,n+1\}$. Let $N_j$ be its low $\beta$ binary digits.
+Use an $\alpha$-bit multiplicand $a$ and $\alpha$-bit states
+$C_0,\ldots,C_\beta$, with public endpoints
+$$
+                         C_0=0,\qquad C_\beta=\lfloor N/2^\beta\rfloor.
+$$
+The endpoint fits the declared width. Introduce the exact integer rows
+$$
+                     2C_{j+1}+N_j=C_j+b_j a,
+                     \qquad 0\le j<\beta.
+$$
+Since $a$ is odd, their low bits force
+$b_j=N_j+C_{j,0}$ over $\mathbb F_2$. Thus no independent multiplier
+bit is needed. For each row, apply Section 64 with
+$A_i=C_{j,i}$, $S_0=N_j$, $S_i=C_{j+1,i-1}$ for $i\ge1$,
+$c_0=0$ and $c_\alpha=C_{j+1,\alpha-1}$. Substituting the forced
+$b_j$ leaves $\alpha$ Boolean equations of degree at most three.
+Require $a_0=a_{\alpha-1}=1$ and
+$N_{\beta-1}+C_{\beta-1,0}=1$ for the multiplier's leading bit.
+Its low bit is automatically one because $N$ is odd and $C_0=0$.
+
+Conversely, the exact switched-row equivalence reconstructs each integer
+row from these cubic equations and pins. Multiplying row $j$ by $2^j$
+and summing telescopes to
+$$
+  2^\beta C_\beta+\sum_{j<\beta}2^jN_j
+       =C_0+a\sum_{j<\beta}2^j b_j.
+$$
+The public endpoints make the left side $N$, proving $N=ab$.
+[CarryStateTelescope](../formalization/Wimmelbilder/CarryStateTelescope.lean)
+checks the natural-number recurrence and endpoint product identity.
+The encoding and unique-extension arguments here remain ordinary proofs.
+
+Every factor pair in the declared length class has exactly one state
+sequence. Explicitly,
+$$
+                  C_j=\left\lfloor
+                      \frac{a(b\bmod2^j)}{2^j}\right\rfloor<a.
+$$
+The low $j$ bits of the partial product equal those of $N$, so these
+states satisfy the recurrence and endpoints. The recurrence from $C_0$
+also proves uniqueness. No additional inequalities $C_j<a$ are needed
+in the Boolean source.
+
+Before substituting the three pins, there are $\alpha\beta$ Boolean
+variables and $\alpha\beta$ cubic equations. Each equation has at most
+twelve raw monomial occurrences. Sparse acquisition therefore needs
+$O(\alpha\beta\log(\alpha\beta))$ descriptor bits and polynomial work.
+First-factor pins append affine equations, preserving parsimony. This
+constructs a smaller wire representation with cubic consistency
+constraints; it does not yet bound their contraction. The current
+rank-two source compiler needs a cubic source interface or a separately
+certified block contraction before it can evaluate this construction.
+
+This particular cubic source also has constant-size affine descriptions.
+For an interior row, put $L=N_j+C_{j,0}$ and retain the switched-row
+notation. Its restrictions have the explicit product forms
+$$
+\begin{aligned}
+ q|_{L=0}&=A_iS_i+(S_{i+1}+A_{i+1}+A_i),\\
+ q|_{L=1}&=(A_i+a_i)(S_i+a_i)
+                +(S_{i+1}+A_{i+1}+a_{i+1}+A_i).
+\end{aligned}
+$$
+Each remainder is affine. For the top row, replace the remainder in
+both branches by $c_\alpha+A_{\alpha-1}$. The two-piece identity of
+Section 59, intersected with the corresponding $L$ branch, therefore
+gives at most four disjoint affine pieces per cubic row. Endpoint
+constants and affine substitutions preserve the displayed identities.
+An implementation must transport the shared cut and its witness through
+preprocessing. This bounds source size; it leaves the number of acquired
+products and intermediate supports as the quantitative target.

@@ -73,3 +73,8 @@ import Wimmelbilder.RankTwoAffineSplit
 import Wimmelbilder.RankTwoOrientations
 import Wimmelbilder.ParallelCosetMerge
 import Wimmelbilder.AffineBundleCount
+import Wimmelbilder.AffineParityStep
+import Wimmelbilder.QuadraticParitySource
+import Wimmelbilder.SwitchedAdderStep
+import Wimmelbilder.CarryStateTelescope
+import Wimmelbilder.FactorSwapParity
