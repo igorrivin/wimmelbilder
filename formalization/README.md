@@ -673,7 +673,16 @@ all nine printed axiom lists contain only `propext` and `Quot.sound`.
 The precise hypotheses are recorded in
 [the scope note](../notes/cyclic-root-readout-formalization.md).
 
-The library now has 128 theorem-bearing modules
+[OrbitBasisRootReadout](Wimmelbilder/OrbitBasisRootReadout.lean)
+checks the actual two-scaled-mask inverse count: the query on $aS,bS$
+has parity equal to the roots $x^2=(ab)^{-1}N$ that lie in $S$.
+Both unit translations and finite-set cardinality preservation are in
+the checked proof. Acquiring an orbit basis, converting target coordinates,
+the dyadic root algorithm and bit bounds remain ordinary constructions.
+Its target and registered umbrella passed on the first check, with only
+standard axioms and no numerical execution.
+
+The library now has 129 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

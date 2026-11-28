@@ -139,6 +139,7 @@ MODULES = (
     'WeightedFloorRecurrence',
     'SharedTensorCoordinates',
     'CyclicRootReadout',
+    'OrbitBasisRootReadout',
 )
 
 

@@ -7964,7 +7964,34 @@ For an acquired $d$-dimensional space, computing $JW$ costs
 $O(d^3)$ binary operations. The root rows number $O(d^2)$; their
 ordinary elimination costs at most $O(d^6)$ coefficient operations,
 with all basis, action, root, target and provenance acquisition added.
-This gives a complete polynomial readout for the stated acquired class.
+There is a cheaper readout when additional derived root targets are
+allowed. Choose an original compact basis feature $v$ outside $JW$.
+Its image generates the one-dimensional quotient, hence $v$ generates
+$W$. A queue applying $T_3,T_5$ to accepted independent orbit vectors
+has at most $2d$ proposals and acquires a basis $w_i=T_{a_i}v$ with
+public unit labels $a_i$. Dense coordinate operations and inversion of
+the basis matrix cost $O(d^3)$ binary work.
+
+Each entry of the inverse-kernel matrix in this basis is directly known:
+$$
+ G_{ij}=K_M(N;T_{a_i}v,T_{a_j}v)
+       =\sum_{x^2=N(a_i a_j)^{-1}\bmod M}v(x)\pmod2.
+$$
+Change variables by the two unit labels, then cancel nonfixed pairs
+under inversion. The actual two-scaled-set parity identity is
+Lean-checked in `OrbitBasisRootReadout`. There are at most
+$d(d+1)/2$ root targets and at most four roots per target. For a basis
+matrix $P$ and target coordinates $u,z$, the readout is
+$(P^{-1}u)^{\mathsf T}G(P^{-1}z)$. With $T$ explicitly counted
+scalar term/output incidences, the resulting bound is
+$$
+       \widetilde O\bigl(d^3+d^2\,\mathrm{poly}(k)+Td^2\bigr),
+$$
+plus prior acquisition of actual functional basis/action coordinates
+and the explicit input/output costs. Compact generator membership,
+unit labels, rejected basis proposals and all new roots are charged.
+This uses derived scales; it does not claim the same cost for dense
+elimination restricted to the original four-scale rows.
 
 Acquiring full invariant closure need not be appropriate. In
 $\mathbb F_2[U]$, Frobenius gives

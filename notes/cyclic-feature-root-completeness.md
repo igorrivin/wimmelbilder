@@ -318,3 +318,106 @@ alone gives no small orbit-dimension bound. The operation removes the
 particular odd-unit obstruction at polynomial acquisition cost; it does
 not replace the target-specific partial-closure/progress problem by a
 theorem that complete even-mask closure is small.
+
+## 7. An orbit basis gives a direct root Gram matrix
+
+Once the invariant cyclic space and its action have been acquired, there
+is a cheaper readout than eliminating all four-scale rows in $d^2$ tensor
+coordinates. This is a different acquisition policy: it uses up to
+$d(d+1)/2$ derived root targets rather than only four fixed scale labels.
+It leaves the cost of acquiring the invariant space explicit.
+
+Suppose $W\ne0$ has dimension $d$, an actual supplied basis
+$b_1,\ldots,b_d$, exact coordinate matrices for $T_3,T_5$, and
+$\dim(W/JW)=1$. At least one supplied basis vector has nonzero image in
+$W/JW$. Reduce the basis columns against a basis of $JW$ and choose the
+first such vector $v=b_j$. Section 5 proves that this $v$ is a cyclic
+generator. If the supplied basis was selected from compact mask features,
+then $v$ itself is one compact feature; no new function expansion is
+needed for its point membership. For a more general supplied basis, its
+actual membership-evaluation cost must be included instead.
+
+Build an orbit basis by a queue. Start with $v$, labeled by the unit one.
+For each accepted independent vector $T_a v$, propose $T_3T_a v$ and
+$T_5T_a v$, labeled by $3a$ and $5a$ modulo $M=2^k$. Reduce each proposal
+against the accepted coordinate columns; queue only independent proposals.
+At most $d$ vectors are accepted and at most $2d$ generator proposals are
+needed. If the queue exhausts, its span is invariant under both generators
+and contains $v$, hence is all of $W$. Cyclicity therefore guarantees an
+orbit basis
+
+$$
+                  w_i=T_{a_i}v,\qquad i=1,\ldots,d.
+$$
+
+Each matrix-vector multiplication and independence reduction costs
+$O(d^2)$ binary operations with ordinary dense coordinates. Forming $JW$,
+finding $v$, acquiring this orbit basis and inverting the change-of-basis
+matrix together cost $O(d^3)$ binary operations, with index costs separate.
+Unit-label updates are charged modular arithmetic on $k$-bit words.
+The labels are acquired from the actual queue edges; they are not supplied
+as an unpriced orbit oracle.
+
+For every pair of labels, direct change of variables gives
+
+$$
+ \begin{aligned}
+ K_M(N;T_{a_i}v,T_{a_j}v)
+   &=K_M\bigl(N(a_i a_j)^{-1};v,v\bigr)\\
+   &=\sum_{x^2=N(a_i a_j)^{-1}\bmod M}v(x)\pmod2.
+ \end{aligned}
+$$
+
+The first equality substitutes the physical operands $a_i x,a_j y$;
+both scales are units, so this is a bijection. The second is ordinary
+factor-swap cancellation. It does not require $v$ to be an interval or an
+indicator rather than a general binary function. There are at most four
+roots at each target, with the usual width-one and width-two cases.
+The resulting symmetric $d\times d$ matrix $G$ is the exact inverse-kernel
+Gram matrix on the acquired orbit basis. Compute only $i\le j$, retaining
+the target, roots and generator-membership parities for each entry.
+Repeated targets may be shared only with charged lookup and provenance;
+the bound does not require that optimization.
+
+Let $P$ be the matrix whose columns are the accepted $w_i$ in the original
+$b$ coordinates. For an original feature coordinate column $u$, its orbit
+coordinates are $P^{-1}u$. A query supplied as separable terms therefore
+has exact value
+
+$$
+ \sum_t\alpha_t\,
+       (P^{-1}u_t)^{\mathsf T}G(P^{-1}z_t),
+$$
+
+where $u_t,z_t$ are its original feature coordinates and $\alpha_t$ its
+binary coefficient. For multiple requested outputs preserve their
+coefficient vectors. If $T$ counts scalar term/output incidences, coordinate
+conversion and these contractions cost $O(Td^2)$ binary operations.
+With a shared $q$-bit output-vector representation, charge its actual
+bit-vector updates instead of treating a $q$-bit XOR as constant work.
+Input validation, zero-output bookkeeping and output serialization remain
+additional charges.
+
+Thus, for compact generator membership and already acquired exact action
+and target coordinates, a conservative readout bound is
+
+$$
+ \widetilde O\bigl(d^3+d^2\,\mathrm{poly}(k)+Td^2\bigr),
+$$
+
+including all new root targets and unit-label arithmetic. This avoids the
+general dense $d^2$-column tensor-row elimination. It does not improve an
+exponential acquired $d$, and it does not charge the prior feature/action
+acquisition for free. The zero space is a separate direct case.
+
+A replayable certificate retains the supplied action/basis bindings, the
+$JW$ reduction selecting $v$, each accepted orbit column and its parent,
+generator and unit label, all rejected dependence relations, $P$ and its
+inverse, root-entry evidence and target-coordinate conversions. These
+records have polynomial size; storing all root lists uses $O(d^2k)$ bits,
+in addition to the coordinate/provenance matrices and target data.
+Verifying the coordinate identities and inverse matrix costs another
+polynomial pass. The certificate assumes the supplied action and target
+coordinates are actual functional identities. If they were acquired by a
+random fingerprint, their error allocation remains attached; the exact
+root computation does not retroactively certify false sampled coordinates.
