@@ -3,7 +3,7 @@
 The next decisions concern **what information is acquired, how it is
 represented, and what the readout can certify**. They are not a calendar
 schedule. Several reductions and one actual shared contraction are
-complete; a uniform arithmetic progress or cost/success theorem is not.
+complete; the required arithmetic expected-work theorem is not.
 This roadmap concerns distinct odd semiprimes, on each fixed public
 input $N$ of bit length $n$. Length classes and presentations must be
 constructed or sampled publicly, with their costs included.
@@ -89,30 +89,66 @@ all residuals; their available chart bounds do not improve. The next
 policy should therefore change these residuals or their evaluation,
 rather than only reorder a fixed tree.
 
-[Random dyadic origins](random-dyadic-origins.md) now supply a specific
-mathematical seed law: sample even $v$, conjugate the inverse map by that
-translation and translate both masks. The half-turn recurrence survives;
-general negation shortcuts do not. Each residual translates back into at
-most four ordinary inverse-interval queries. Score both chart and selected
-boundary bounds before expensive work, and reject a decomposition whose
-total score exceeds a public threshold. The exact mean work is screening
-cost divided by admission probability, plus evaluation cost conditional
-on admission. One seed correlates all smaller dyadic origins.
+[Translated dyadic origins](translated-inverse-reference.md) are now
+implemented and checked. Conjugating inversion and both masks by an even
+translation preserves the half-turn recurrence; general negation
+shortcuts do not survive that conjugation. The completed policy stops
+only at empty/full masks. Its [exact symbolic profiles](dyadic-origin-profiles.md)
+acquire the geometric score of every origin with a constant number of
+affine pieces per level and polynomial total work, without enumerating
+the origins. One origin still correlates all smaller dyadic cuts.
 
-The next implementation checkpoint is the translated construction with
-only identity and half-turn matched shortcuts, independently checked
-against literal parity. Then declare the seed law and compare complete
-screened trials, including every rejection and all residual work. The
-theoretical checkpoint is an inverse-polynomial admission probability on
-the reached arithmetic queries, or a sharper bound using actual work
-when the conservative score is too large. Neither is inferred from the
-origin-zero descriptor controls.
+The [prefix-budget pool](prefix-cost-pools.md) then counts, ranks and
+unranks admitted origins in work polynomial in the numerical budget.
+It can acquire a nonempty exponentially rare pool without paying the
+inverse of its ambient density. The finite recurrence identities are
+Lean-checked; profile acquisition, endpoint closure and algorithmic cost
+bounds have ordinary proofs. Thus rarity alone is no longer the missing
+premise for this supplied cost class.
 
-The next structural target is a shared sum of those acquired fibers with
-both arithmetic endpoints retained. A proved family merge, a sufficiently
-bounded inverse-interval evaluator, or a conditional expected
-cost/success law would address that target. Counts of the existing
-relaxations and their samplers do not establish it. If an intermediate
+There is, however, an [all-origin obstruction](origin-score-obstruction.md)
+for the present additive score. Nested first-quarter factor masks retain
+two disjoint masses $a,b$ at the top for every translation, and the score
+is at least $\min(a,b)$. This is of order $\sqrt N$ for the initial
+factor boxes. No averaging over origins or exact admission-pool search
+can make that particular proxy polynomial. The bound concerns the
+separately charged chart/four-boundary menu; it is not a lower bound on
+actual residual running time or joint tensor evaluation.
+
+The next checkpoint is therefore a **stronger actual residual evaluator
+or joint contraction** that uses relationships among the retained
+obligations before charging their costs separately. Keep both arithmetic
+endpoints and all shared incidences. Prove an exact family merge or
+evaluation rule, then charge its construction, updates and readout. A
+useful new score must bound that actual joint computation; improving the
+sampler for the disproved proxy is not the critical path.
+
+The [shared-residual normal form](shared-residual-normalization.md)
+provides exact numerator shifts, product-span modulus reduction and
+complementary-lift fusion. The next implementation checkpoint is to apply
+these in a memoized computation while preserving each prefix's output
+incidences, then bound the acquired joint work. Strict modulus descent
+alone does not bound the number of acquired states.
+
+For each fixed $N$, it suffices to prove polynomial expected total joint
+work along the prefixes actually visited. Some seeds and intermediate
+states may be expensive. With fixed query reset laws, the reached-path
+sum $\sum_{x\in P_N}\mu_x/s_x$ gives the query contribution; with
+adaptive sharing, bound the conditional costs or the complete expected
+ledger directly. Charge shared preparation once and every subsequent
+update, failed attempt and verification when it occurs. Neither a
+uniformly cheap seed nor a bound on every unused prefix is required.
+
+One sufficient route is the [visited-size first-moment criterion](expected-visited-contraction.md):
+bound $\mathbb E[\sum_{v\text{ visited}}(1+\Phi_v)]$ by a polynomial,
+then cap that cumulative sum and restart. Polynomial acquisition from
+bounded inputs must include the node that crosses the cap, preparation,
+termination detection and readout. The finite weighted cap algebra is
+[Lean-checked](visited-profile-cap-formalization.md); the needed arithmetic
+mean bound and the coupling to an implemented execution remain to be proved.
+
+Counts of the existing relaxations and their samplers do not yet supply
+that joint evaluator or its expected-work law. If an intermediate
 network has only logarithmically many coupled binary states, explicit
 contraction is polynomial, provided its acquisition and node count are
 also controlled.

@@ -1,0 +1,723 @@
+{
+  "all_passed": true,
+  "cap_controls": [
+    {
+      "budget": 0,
+      "name": "max_bits",
+      "result": {
+        "acquired_cells": [],
+        "caps": {
+          "max_bits": 0,
+          "max_cells": 100000,
+          "max_executions": 200000,
+          "max_symbolic_operations": 20000000
+        },
+        "parameter_cuts": [],
+        "pending_intervals": [],
+        "r": 5,
+        "reason": "max_bits",
+        "status": "resource_limit",
+        "work": {
+          "affine_operations": 0,
+          "bit_work_proxy": 0,
+          "comparisons": 0,
+          "divisions": 0,
+          "inverse_calls": 0,
+          "max_integer_bits": 0,
+          "merged_cells": 0,
+          "numerical_origin_evaluations": 0,
+          "parameter_splits": 0,
+          "raw_cells": 0,
+          "residual_calls": 0,
+          "root_calls": 0,
+          "symbolic_executions": 0,
+          "symbolic_operations": 0
+        }
+      }
+    },
+    {
+      "budget": 2,
+      "name": "max_bits",
+      "result": {
+        "acquired_cells": [],
+        "caps": {
+          "max_bits": 2,
+          "max_cells": 100000,
+          "max_executions": 200000,
+          "max_symbolic_operations": 20000000
+        },
+        "parameter_cuts": [],
+        "pending_intervals": [],
+        "r": 5,
+        "reason": "max_bits",
+        "status": "resource_limit",
+        "work": {
+          "affine_operations": 0,
+          "bit_work_proxy": 0,
+          "comparisons": 0,
+          "divisions": 0,
+          "inverse_calls": 0,
+          "max_integer_bits": 0,
+          "merged_cells": 0,
+          "numerical_origin_evaluations": 0,
+          "parameter_splits": 0,
+          "raw_cells": 0,
+          "residual_calls": 0,
+          "root_calls": 0,
+          "symbolic_executions": 0,
+          "symbolic_operations": 0
+        }
+      }
+    },
+    {
+      "budget": 0,
+      "name": "max_cells",
+      "result": {
+        "acquired_cells": [],
+        "caps": {
+          "max_bits": 8192,
+          "max_cells": 0,
+          "max_executions": 200000,
+          "max_symbolic_operations": 20000000
+        },
+        "parameter_cuts": [
+          1,
+          2
+        ],
+        "pending_intervals": [
+          [
+            2,
+            32
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "r": 5,
+        "reason": "max_cells",
+        "status": "resource_limit",
+        "work": {
+          "affine_operations": 860,
+          "bit_work_proxy": 7664,
+          "comparisons": 247,
+          "divisions": 27,
+          "inverse_calls": 0,
+          "max_integer_bits": 6,
+          "merged_cells": 0,
+          "numerical_origin_evaluations": 0,
+          "parameter_splits": 2,
+          "raw_cells": 0,
+          "residual_calls": 0,
+          "root_calls": 0,
+          "symbolic_executions": 3,
+          "symbolic_operations": 1134
+        }
+      }
+    },
+    {
+      "budget": 1,
+      "name": "max_cells",
+      "result": {
+        "acquired_cells": [
+          {
+            "hi": 1,
+            "intercept": 11,
+            "lo": 0,
+            "slope": -1
+          }
+        ],
+        "caps": {
+          "max_bits": 8192,
+          "max_cells": 1,
+          "max_executions": 200000,
+          "max_symbolic_operations": 20000000
+        },
+        "parameter_cuts": [
+          1,
+          2
+        ],
+        "pending_intervals": [
+          [
+            2,
+            32
+          ]
+        ],
+        "r": 5,
+        "reason": "max_cells",
+        "status": "resource_limit",
+        "work": {
+          "affine_operations": 1382,
+          "bit_work_proxy": 12544,
+          "comparisons": 407,
+          "divisions": 41,
+          "inverse_calls": 0,
+          "max_integer_bits": 6,
+          "merged_cells": 0,
+          "numerical_origin_evaluations": 0,
+          "parameter_splits": 2,
+          "raw_cells": 1,
+          "residual_calls": 0,
+          "root_calls": 0,
+          "symbolic_executions": 4,
+          "symbolic_operations": 1830
+        }
+      }
+    },
+    {
+      "budget": 2,
+      "name": "max_cells",
+      "result": {
+        "acquired_cells": [
+          {
+            "hi": 1,
+            "intercept": 11,
+            "lo": 0,
+            "slope": -1
+          },
+          {
+            "hi": 2,
+            "intercept": 8,
+            "lo": 1,
+            "slope": 0
+          }
+        ],
+        "caps": {
+          "max_bits": 8192,
+          "max_cells": 2,
+          "max_executions": 200000,
+          "max_symbolic_operations": 20000000
+        },
+        "parameter_cuts": [
+          1,
+          2,
+          4,
+          5,
+          24
+        ],
+        "pending_intervals": [
+          [
+            24,
+            32
+          ],
+          [
+            5,
+            24
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "r": 5,
+        "reason": "max_cells",
+        "status": "resource_limit",
+        "work": {
+          "affine_operations": 2378,
+          "bit_work_proxy": 23176,
+          "comparisons": 715,
+          "divisions": 70,
+          "inverse_calls": 0,
+          "max_integer_bits": 6,
+          "merged_cells": 0,
+          "numerical_origin_evaluations": 0,
+          "parameter_splits": 5,
+          "raw_cells": 2,
+          "residual_calls": 0,
+          "root_calls": 0,
+          "symbolic_executions": 8,
+          "symbolic_operations": 3163
+        }
+      }
+    },
+    {
+      "budget": 0,
+      "name": "max_executions",
+      "result": {
+        "acquired_cells": [],
+        "caps": {
+          "max_bits": 8192,
+          "max_cells": 100000,
+          "max_executions": 0,
+          "max_symbolic_operations": 20000000
+        },
+        "parameter_cuts": [],
+        "pending_intervals": [
+          [
+            0,
+            32
+          ]
+        ],
+        "r": 5,
+        "reason": "max_executions",
+        "status": "resource_limit",
+        "work": {
+          "affine_operations": 0,
+          "bit_work_proxy": 0,
+          "comparisons": 0,
+          "divisions": 0,
+          "inverse_calls": 0,
+          "max_integer_bits": 0,
+          "merged_cells": 0,
+          "numerical_origin_evaluations": 0,
+          "parameter_splits": 0,
+          "raw_cells": 0,
+          "residual_calls": 0,
+          "root_calls": 0,
+          "symbolic_executions": 0,
+          "symbolic_operations": 0
+        }
+      }
+    },
+    {
+      "budget": 1,
+      "name": "max_executions",
+      "result": {
+        "acquired_cells": [],
+        "caps": {
+          "max_bits": 8192,
+          "max_cells": 100000,
+          "max_executions": 1,
+          "max_symbolic_operations": 20000000
+        },
+        "parameter_cuts": [
+          2
+        ],
+        "pending_intervals": [
+          [
+            2,
+            32
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "r": 5,
+        "reason": "max_executions",
+        "status": "resource_limit",
+        "work": {
+          "affine_operations": 4,
+          "bit_work_proxy": 84,
+          "comparisons": 1,
+          "divisions": 1,
+          "inverse_calls": 0,
+          "max_integer_bits": 6,
+          "merged_cells": 0,
+          "numerical_origin_evaluations": 0,
+          "parameter_splits": 1,
+          "raw_cells": 0,
+          "residual_calls": 0,
+          "root_calls": 0,
+          "symbolic_executions": 1,
+          "symbolic_operations": 6
+        }
+      }
+    },
+    {
+      "budget": 2,
+      "name": "max_executions",
+      "result": {
+        "acquired_cells": [],
+        "caps": {
+          "max_bits": 8192,
+          "max_cells": 100000,
+          "max_executions": 2,
+          "max_symbolic_operations": 20000000
+        },
+        "parameter_cuts": [
+          1,
+          2
+        ],
+        "pending_intervals": [
+          [
+            2,
+            32
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "r": 5,
+        "reason": "max_executions",
+        "status": "resource_limit",
+        "work": {
+          "affine_operations": 40,
+          "bit_work_proxy": 539,
+          "comparisons": 7,
+          "divisions": 5,
+          "inverse_calls": 0,
+          "max_integer_bits": 6,
+          "merged_cells": 0,
+          "numerical_origin_evaluations": 0,
+          "parameter_splits": 2,
+          "raw_cells": 0,
+          "residual_calls": 0,
+          "root_calls": 0,
+          "symbolic_executions": 2,
+          "symbolic_operations": 52
+        }
+      }
+    },
+    {
+      "budget": 3,
+      "name": "max_executions",
+      "result": {
+        "acquired_cells": [
+          {
+            "hi": 1,
+            "intercept": 11,
+            "lo": 0,
+            "slope": -1
+          }
+        ],
+        "caps": {
+          "max_bits": 8192,
+          "max_cells": 100000,
+          "max_executions": 3,
+          "max_symbolic_operations": 20000000
+        },
+        "parameter_cuts": [
+          1,
+          2
+        ],
+        "pending_intervals": [
+          [
+            2,
+            32
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "r": 5,
+        "reason": "max_executions",
+        "status": "resource_limit",
+        "work": {
+          "affine_operations": 860,
+          "bit_work_proxy": 7664,
+          "comparisons": 247,
+          "divisions": 27,
+          "inverse_calls": 0,
+          "max_integer_bits": 6,
+          "merged_cells": 0,
+          "numerical_origin_evaluations": 0,
+          "parameter_splits": 2,
+          "raw_cells": 1,
+          "residual_calls": 0,
+          "root_calls": 0,
+          "symbolic_executions": 3,
+          "symbolic_operations": 1134
+        }
+      }
+    },
+    {
+      "budget": 0,
+      "name": "max_symbolic_operations",
+      "result": {
+        "acquired_cells": [],
+        "caps": {
+          "max_bits": 8192,
+          "max_cells": 100000,
+          "max_executions": 200000,
+          "max_symbolic_operations": 0
+        },
+        "parameter_cuts": [],
+        "pending_intervals": [],
+        "r": 5,
+        "reason": "max_symbolic_operations",
+        "status": "resource_limit",
+        "work": {
+          "affine_operations": 1,
+          "bit_work_proxy": 1,
+          "comparisons": 0,
+          "divisions": 0,
+          "inverse_calls": 0,
+          "max_integer_bits": 1,
+          "merged_cells": 0,
+          "numerical_origin_evaluations": 0,
+          "parameter_splits": 0,
+          "raw_cells": 0,
+          "residual_calls": 0,
+          "root_calls": 0,
+          "symbolic_executions": 1,
+          "symbolic_operations": 1
+        }
+      }
+    },
+    {
+      "budget": 1,
+      "name": "max_symbolic_operations",
+      "result": {
+        "acquired_cells": [],
+        "caps": {
+          "max_bits": 8192,
+          "max_cells": 100000,
+          "max_executions": 200000,
+          "max_symbolic_operations": 1
+        },
+        "parameter_cuts": [],
+        "pending_intervals": [],
+        "r": 5,
+        "reason": "max_symbolic_operations",
+        "status": "resource_limit",
+        "work": {
+          "affine_operations": 2,
+          "bit_work_proxy": 6,
+          "comparisons": 0,
+          "divisions": 0,
+          "inverse_calls": 0,
+          "max_integer_bits": 5,
+          "merged_cells": 0,
+          "numerical_origin_evaluations": 0,
+          "parameter_splits": 0,
+          "raw_cells": 0,
+          "residual_calls": 0,
+          "root_calls": 0,
+          "symbolic_executions": 1,
+          "symbolic_operations": 2
+        }
+      }
+    },
+    {
+      "budget": 3,
+      "name": "max_symbolic_operations",
+      "result": {
+        "acquired_cells": [],
+        "caps": {
+          "max_bits": 8192,
+          "max_cells": 100000,
+          "max_executions": 200000,
+          "max_symbolic_operations": 3
+        },
+        "parameter_cuts": [],
+        "pending_intervals": [],
+        "r": 5,
+        "reason": "max_symbolic_operations",
+        "status": "resource_limit",
+        "work": {
+          "affine_operations": 3,
+          "bit_work_proxy": 47,
+          "comparisons": 1,
+          "divisions": 0,
+          "inverse_calls": 0,
+          "max_integer_bits": 6,
+          "merged_cells": 0,
+          "numerical_origin_evaluations": 0,
+          "parameter_splits": 0,
+          "raw_cells": 0,
+          "residual_calls": 0,
+          "root_calls": 0,
+          "symbolic_executions": 1,
+          "symbolic_operations": 4
+        }
+      }
+    },
+    {
+      "budget": 10,
+      "name": "max_symbolic_operations",
+      "result": {
+        "acquired_cells": [],
+        "caps": {
+          "max_bits": 8192,
+          "max_cells": 100000,
+          "max_executions": 200000,
+          "max_symbolic_operations": 10
+        },
+        "parameter_cuts": [
+          2
+        ],
+        "pending_intervals": [
+          [
+            2,
+            32
+          ]
+        ],
+        "r": 5,
+        "reason": "max_symbolic_operations",
+        "status": "resource_limit",
+        "work": {
+          "affine_operations": 8,
+          "bit_work_proxy": 121,
+          "comparisons": 2,
+          "divisions": 1,
+          "inverse_calls": 0,
+          "max_integer_bits": 6,
+          "merged_cells": 0,
+          "numerical_origin_evaluations": 0,
+          "parameter_splits": 1,
+          "raw_cells": 0,
+          "residual_calls": 0,
+          "root_calls": 0,
+          "symbolic_executions": 2,
+          "symbolic_operations": 11
+        }
+      }
+    },
+    {
+      "budget": 100,
+      "name": "max_symbolic_operations",
+      "result": {
+        "acquired_cells": [],
+        "caps": {
+          "max_bits": 8192,
+          "max_cells": 100000,
+          "max_executions": 200000,
+          "max_symbolic_operations": 100
+        },
+        "parameter_cuts": [
+          1,
+          2
+        ],
+        "pending_intervals": [
+          [
+            2,
+            32
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "r": 5,
+        "reason": "max_symbolic_operations",
+        "status": "resource_limit",
+        "work": {
+          "affine_operations": 78,
+          "bit_work_proxy": 1061,
+          "comparisons": 13,
+          "divisions": 10,
+          "inverse_calls": 0,
+          "max_integer_bits": 6,
+          "merged_cells": 0,
+          "numerical_origin_evaluations": 0,
+          "parameter_splits": 2,
+          "raw_cells": 0,
+          "residual_calls": 0,
+          "root_calls": 0,
+          "symbolic_executions": 3,
+          "symbolic_operations": 101
+        }
+      }
+    },
+    {
+      "budget": 1000,
+      "name": "max_symbolic_operations",
+      "result": {
+        "acquired_cells": [],
+        "caps": {
+          "max_bits": 8192,
+          "max_cells": 100000,
+          "max_executions": 200000,
+          "max_symbolic_operations": 1000
+        },
+        "parameter_cuts": [
+          1,
+          2
+        ],
+        "pending_intervals": [
+          [
+            2,
+            32
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "r": 5,
+        "reason": "max_symbolic_operations",
+        "status": "resource_limit",
+        "work": {
+          "affine_operations": 752,
+          "bit_work_proxy": 6791,
+          "comparisons": 224,
+          "divisions": 25,
+          "inverse_calls": 0,
+          "max_integer_bits": 6,
+          "merged_cells": 0,
+          "numerical_origin_evaluations": 0,
+          "parameter_splits": 2,
+          "raw_cells": 0,
+          "residual_calls": 0,
+          "root_calls": 0,
+          "symbolic_executions": 3,
+          "symbolic_operations": 1001
+        }
+      }
+    }
+  ],
+  "counts": {
+    "all_origin_level_comparisons": 34986,
+    "cap_level_calls": 15,
+    "level_calls": 4575,
+    "profile_calls": 2310,
+    "reference_origin_calls": 11526,
+    "resource_exits": 15,
+    "work_affine_operations": 4132020,
+    "work_bit_work_proxy": 48897784,
+    "work_comparisons": 1168386,
+    "work_divisions": 146401,
+    "work_inverse_calls": 0,
+    "work_max_integer_bits": 8152,
+    "work_merged_cells": 8082,
+    "work_numerical_origin_evaluations": 0,
+    "work_parameter_splits": 6512,
+    "work_raw_cells": 11087,
+    "work_residual_calls": 0,
+    "work_root_calls": 0,
+    "work_symbolic_executions": 17599,
+    "work_symbolic_operations": 5446807
+  },
+  "declaration": {
+    "bytes": 4154,
+    "path": "code/results/dyadic-origin-profile-declaration.json",
+    "sha256": "3d502253b4cd1772a8c8e197a59251450dcb8340016136abc8ccdab163c67385"
+  },
+  "maximum_cells": {
+    "case": {
+      "bits": 7,
+      "incoming": [
+        55,
+        124
+      ],
+      "target": [
+        87,
+        95
+      ]
+    },
+    "cells": 42,
+    "r": 6
+  },
+  "schema": "dyadic-origin-profile-small-v1",
+  "scope": "Every origin checked on each declared small interval pair; independent numeric reference, no inverse count run.",
+  "seconds": 8.37485470797401,
+  "sources": {
+    "check_dyadic_origin_profile.py": {
+      "bytes": 9738,
+      "path": "code/check_dyadic_origin_profile.py",
+      "sha256": "e97cf23ad516a0164c8a87ab1f020e453cbf524193a3e3e1f4521f4681546440"
+    },
+    "dyadic_origin_profile.py": {
+      "bytes": 12251,
+      "path": "code/dyadic_origin_profile.py",
+      "sha256": "819022ab312048ff49a938cf023cef35d5a18615a329b0ffd0744f17b5df0e20"
+    },
+    "inverse_dyadic_cancellation.py": {
+      "bytes": 6873,
+      "path": "code/inverse_dyadic_cancellation.py",
+      "sha256": "2d1830f8af55daabce3759ac21579bf67fa6d387d0b391d07132a933a77f5ac5"
+    },
+    "translated_inverse_reference.py": {
+      "bytes": 8121,
+      "path": "code/translated_inverse_reference.py",
+      "sha256": "76234eb745231e0a1bfcfe4ccdf960827cb9f8c76399c38d4f4c25f04da7242e"
+    }
+  }
+}

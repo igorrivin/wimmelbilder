@@ -1,0 +1,264 @@
+{
+  "budgets": [
+    0,
+    1,
+    4,
+    16,
+    64
+  ],
+  "cap_policy": "Near shape at width6: profile max_bits3/max_symbolic_operations0, pool max_work0/max_states0/max_level_intervals0, and late-unrank work baseline-minus-one.",
+  "caps": {
+    "boundary_per_call": {
+      "max_bit_work": 2000000000,
+      "max_boundary": 4096,
+      "max_input_bits": 8192,
+      "max_prefix_counts": 100000,
+      "max_word_bits": 4096
+    },
+    "chart_per_call": {
+      "max_bit_work": 2000000000,
+      "max_input_bits": 8192,
+      "max_nodes": 100000,
+      "max_trace_records": 100000,
+      "max_word_bits": 4096
+    },
+    "decomposition_per_call": {
+      "max_input_bits": 16384,
+      "max_nodes": 100000,
+      "max_residuals": 1000000,
+      "max_word_bits": 8192
+    },
+    "pool_per_session": {
+      "max_budget": 64,
+      "max_input_bits": 8192,
+      "max_level_intervals": 262144,
+      "max_payload_bits": 268435456,
+      "max_pieces": 32768,
+      "max_states": 250000,
+      "max_word_bits": 4096,
+      "max_work": 2000000000
+    },
+    "profile_per_level": {
+      "max_bits": 8192,
+      "max_cells": 100000,
+      "max_executions": 200000,
+      "max_symbolic_operations": 20000000
+    }
+  },
+  "cases": [
+    {
+      "N": 13,
+      "bits": 4,
+      "incoming": [
+        2,
+        2
+      ],
+      "name": "nested",
+      "target": [
+        1,
+        4
+      ]
+    },
+    {
+      "N": 13,
+      "bits": 4,
+      "incoming": [
+        4,
+        12
+      ],
+      "name": "near",
+      "target": [
+        6,
+        14
+      ]
+    },
+    {
+      "N": 13,
+      "bits": 4,
+      "incoming": [
+        1,
+        5
+      ],
+      "name": "skew",
+      "target": [
+        9,
+        13
+      ]
+    },
+    {
+      "N": 13,
+      "bits": 4,
+      "incoming": [
+        0,
+        8
+      ],
+      "name": "halves",
+      "target": [
+        8,
+        16
+      ]
+    },
+    {
+      "N": 61,
+      "bits": 6,
+      "incoming": [
+        2,
+        8
+      ],
+      "name": "nested",
+      "target": [
+        1,
+        16
+      ]
+    },
+    {
+      "N": 61,
+      "bits": 6,
+      "incoming": [
+        16,
+        48
+      ],
+      "name": "near",
+      "target": [
+        18,
+        50
+      ]
+    },
+    {
+      "N": 61,
+      "bits": 6,
+      "incoming": [
+        1,
+        21
+      ],
+      "name": "skew",
+      "target": [
+        33,
+        53
+      ]
+    },
+    {
+      "N": 61,
+      "bits": 6,
+      "incoming": [
+        0,
+        32
+      ],
+      "name": "halves",
+      "target": [
+        32,
+        64
+      ]
+    },
+    {
+      "N": 253,
+      "bits": 8,
+      "incoming": [
+        2,
+        32
+      ],
+      "name": "nested",
+      "target": [
+        1,
+        64
+      ]
+    },
+    {
+      "N": 253,
+      "bits": 8,
+      "incoming": [
+        64,
+        192
+      ],
+      "name": "near",
+      "target": [
+        66,
+        194
+      ]
+    },
+    {
+      "N": 253,
+      "bits": 8,
+      "incoming": [
+        1,
+        85
+      ],
+      "name": "skew",
+      "target": [
+        129,
+        213
+      ]
+    },
+    {
+      "N": 253,
+      "bits": 8,
+      "incoming": [
+        0,
+        128
+      ],
+      "name": "halves",
+      "target": [
+        128,
+        256
+      ]
+    }
+  ],
+  "expected_seed_policy": "Every even origin is evaluated only by the independent numeric reference; use its level_scores field.",
+  "history": "The initial declared pass passed all numerical loops but failed at final relative-path serialization. This identical grid is repeated after resolving binding paths; both passes are disclosed. No large profile DP or factor search.",
+  "parity_policy": "Every selected rank is evaluated at N=2^m-3 by exact roots and the residual backend of minimum certified parameter, chart then identity/negative/half-turn/negative-half-turn tie order.",
+  "pool_policy": "One symbolic profile per shape; fresh cumulative shared-cache session per budget; all admitted words determine expected count; selected ranks0,mid,last.",
+  "prior_execution": {
+    "bytes": 13988,
+    "path": "code/results/origin-profile-pool-run-history.json",
+    "sha256": "d8d2d6d58778914b0a879b3c50e69766004917825ba30ad5b1a564e3f1c33e09"
+  },
+  "schema": "origin-profile-pool-declaration-v1",
+  "sources": {
+    "carry_interval_counts.py": {
+      "bytes": 9280,
+      "path": "code/carry_interval_counts.py",
+      "sha256": "99b0806afe44835ec6273ffe3b2d1419105adebdd1b84f62a43840e940238835"
+    },
+    "check_origin_profile_pools.py": {
+      "bytes": 13234,
+      "path": "code/check_origin_profile_pools.py",
+      "sha256": "9f2e21815ec4be72719ecd7e4fb101b2de69e3e69ac12dc1228884d08203877b"
+    },
+    "dyadic_origin_profile.py": {
+      "bytes": 12251,
+      "path": "code/dyadic_origin_profile.py",
+      "sha256": "819022ab312048ff49a938cf023cef35d5a18615a329b0ffd0744f17b5df0e20"
+    },
+    "inverse_affine_charts.py": {
+      "bytes": 12499,
+      "path": "code/inverse_affine_charts.py",
+      "sha256": "7a494bead4aaf2ad0fc2ac701214563343eb1c565d096feccdfa8ff3e6e8b7be"
+    },
+    "inverse_boundary_parity.py": {
+      "bytes": 9867,
+      "path": "code/inverse_boundary_parity.py",
+      "sha256": "7d5f4685a2d2ac2ad3289caaa02dbaa44d85f624d589e99e94ad8803ebe6f71a"
+    },
+    "inverse_dyadic_cancellation.py": {
+      "bytes": 6873,
+      "path": "code/inverse_dyadic_cancellation.py",
+      "sha256": "2d1830f8af55daabce3759ac21579bf67fa6d387d0b391d07132a933a77f5ac5"
+    },
+    "inverse_involution_parity.py": {
+      "bytes": 7659,
+      "path": "code/inverse_involution_parity.py",
+      "sha256": "16e2da5fec85c1348b786ea5bc84bbc1ade52b91cec533348dd881f4f014ff23"
+    },
+    "prefix_cost_pool.py": {
+      "bytes": 18260,
+      "path": "code/prefix_cost_pool.py",
+      "sha256": "3f2468b909f9e78b0fb03f215c3b9705d013a625e864c74a054509731f6c2e5d"
+    },
+    "translated_inverse_reference.py": {
+      "bytes": 8121,
+      "path": "code/translated_inverse_reference.py",
+      "sha256": "76234eb745231e0a1bfcfe4ccdf960827cb9f8c76399c38d4f4c25f04da7242e"
+    }
+  },
+  "work_scope": "All producer result ledgers retained; literal/reference verification and call counts separate. Backend caps reset per call and profile caps per level, while each pool has one cumulative budget."
+}

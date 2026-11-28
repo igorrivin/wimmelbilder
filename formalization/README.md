@@ -462,11 +462,35 @@ checks bounded cross-product equality, a unique primitive-ray parameter
 and its modular converse with explicit coprimality.
 [HalfTurnMaskSplit](Wimmelbilder/HalfTurnMaskSplit.lean) checks the exact
 two-state mask identity, its finite aggregate, and supplied-bijection
-transport of involutions and commutation. Floor-sum boundary acquisition,
-dyadic endpoint bounds and the proposed random-origin admission law are
-not supplied by these finite/algebraic proofs. These three latest modules
-and the registered umbrella passed targeted cached checks.
-The library now has 106 theorem-bearing modules
+transport of involutions and commutation. Floor-sum boundary acquisition
+and dyadic endpoint bounds are separate ordinary proofs. These three
+modules and the registered umbrella passed targeted cached checks.
+[PrefixBudgetRecurrence](Wimmelbilder/PrefixBudgetRecurrence.lean) checks
+finite cost-level and supplied-piece partitions, clipped prefix
+differences, and the two-copy lift used by low-prefix budget pools.
+[ResidualMenuLowerBound](Wimmelbilder/ResidualMenuLowerBound.lean) checks
+the Cartesian sum-of-minima lower bound and its supplied zero-overlap
+residual-menu instance. These two new modules and the registered umbrella
+passed targeted cached checks; no full rebuild of earlier modules was
+performed this stage.
+[VisitedProfileCap](Wimmelbilder/VisitedProfileCap.lean) checks finite
+weighted first-moment cap bounds over supplied visited occurrences,
+including cumulative caps and node-count control when each size is at
+least one. A separate complete-attempt cost bound and supplied retry
+equation give the checked retry conclusion. Visits, sizes and costs may
+depend on the same seed. This module and the registered umbrella passed
+targeted cached checks. Its [formal scope](../notes/visited-profile-cap-formalization.md)
+is distinct from the ordinary [execution-coupling and expected-work argument](../notes/expected-visited-contraction.md).
+
+The symbolic all-origin profile acquisition theorem, polynomial dependence
+of pool count/rank/unrank on the **numerical** budget, and the geometric
+all-origin application of the residual-menu bound are ordinary proofs
+with separate code checks. They are not formalizations of the Python
+implementations. The lower bound concerns the current additive score,
+not actual evaluator runtime or arbitrary tensor contraction. Exact
+scopes are recorded in the [prefix-budget](../notes/prefix-budget-formalization.md)
+and [residual-menu](../notes/residual-menu-lower-bound-formalization.md) notes.
+The library now has 109 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -486,7 +510,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 106 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 109 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.
@@ -494,7 +518,9 @@ These finite input certificates do not certify the Python inference runs.
 
 ## Remaining mathematical work
 
-The principal open construction is a public, polynomial-cost source that obtains enough residual prime support with a proved inverse-polynomial probability or suitable weighted drift on general semiprimes. The saturation and annihilator theorems make the consequence of such coverage exact; they do not supply the missing source.
+The current counting target is a stronger residual evaluator or joint contraction with polynomial expected total work for each fixed input along the prefixes actually visited. This permits rare expensive seeds; acquisition, failed attempts, shared-state updates and verification must all be charged. The present additive score is exponentially large for every origin on the initial nested first-quarter factor masks, so an improved origin sampler cannot make that score polynomial there.
+
+The order-source route separately needs a public construction that obtains enough residual prime support with a proved useful probability or weighted drift. Saturation and annihilator theorems make the consequence of coverage exact; they do not supply that source.
 
 For controlled feedback, a general short-reachability theorem remains unproved. The formal probability bound applies once reachability has been established, and finite model observations do not establish that premise for arbitrary inputs.
 

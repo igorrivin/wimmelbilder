@@ -4,8 +4,14 @@ The deterministic [dyadic decomposition](inverse-dyadic-cancellation.md)
 now acquires a short list of root terms and interval remainders. A genuine
 randomization can change that list by moving the dyadic origin. This note
 specifies the mathematical construction and its exact expected-cost
-criterion. The translated implementation and its numerical seed law have
-not yet been run; the recorded decomposition controls use origin zero.
+criterion. The [translated reference](translated-inverse-reference.md),
+[symbolic all-origin profiles](dyadic-origin-profiles.md), and
+[exact budget pools](prefix-cost-pools.md) now implement the construction
+and acquisition of its admitted seeds. The present additive score has
+an [all-origin lower bound](origin-score-obstruction.md) on broad initial
+factor boxes. Consequently its polynomial-budget admission event is
+empty there; the retry formula below is a conditional theorem, not an
+admission claim for those boxes.
 
 ## 1. Conjugate the inverse map, including its masks
 
@@ -133,10 +139,16 @@ histories, with polynomial outside preparation/readout added. Expensive
 residual evaluation occurs only after admission; multiplying its cost by
 $1/\rho_K$ would lose this sharper accounting.
 
-The unresolved theorem is the admission probability for the actual
-arithmetic queries, or a sharper actual-cost law beyond this conservative
-screen. No such lower bound follows from the linear number of pieces.
-The next numerical stage should implement this exact translated family,
-declare its seeds and full caps, retain every rejected screen, and compare
-the complete residual cost with the origin-zero and direct-chart methods.
-No timing or factorization outcome for translated seeds is reported here.
+The exact low-prefix pool now removes a rarity penalty whenever a
+polynomial-budget admitted origin exists: one can count the pool and
+unrank a member directly. For the broad initial boxes, however, the
+all-origin bound excludes such a member under this score. An expectation
+over origins cannot lower a quantity bounded below for every origin.
+
+The next theorem must concern a stronger actual residual evaluator or a
+joint contraction before separate costs are added. Polynomial expected
+joint work would suffice even if some seeds produce large messages. Its
+expectation must include acquisition, every visited prefix, and rejected
+attempts on each fixed arithmetic input. The saved small composition
+checks in the pool note compare complete translated evaluations with
+literal parity; the large symbolic controls acquire scores only.

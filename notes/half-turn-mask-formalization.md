@@ -50,7 +50,7 @@ $F\circ h_Y=h_Y\circ F$. In a half-turn application the maps $h_X,h_Y$
 are the half-turns. No property of another symmetry follows from these
 hypotheses.
 
-In particular, for even $v$, the translated inverse on odd residues
+In particular, for odd $N$ and even $v$, the translated inverse on odd residues
 
 $$
                          f_v(x)=N(x+v)^{-1}-v

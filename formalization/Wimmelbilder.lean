@@ -104,3 +104,6 @@ import Wimmelbilder.RetryCostComposition
 import Wimmelbilder.MaskedOrbitPeeling
 import Wimmelbilder.BoundedScaleRay
 import Wimmelbilder.HalfTurnMaskSplit
+import Wimmelbilder.PrefixBudgetRecurrence
+import Wimmelbilder.ResidualMenuLowerBound
+import Wimmelbilder.VisitedProfileCap

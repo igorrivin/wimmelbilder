@@ -1,0 +1,25 @@
+{
+  "schema": "translated-inverse-reference-declaration-v1",
+  "source_sha256": {
+    "translated_inverse_reference.py": "76234eb745231e0a1bfcfe4ccdf960827cb9f8c76399c38d4f4c25f04da7242e",
+    "check_translated_inverse_reference.py": "f1dae80f7e0fbe00544afa353161ef5c23fbc0f076384a289886b9809b32ae8b",
+    "inverse_dyadic_cancellation.py": "2d1830f8af55daabce3759ac21579bf67fa6d387d0b391d07132a933a77f5ac5"
+  },
+  "exhaustive": "Widths1..3, every odd numerator, even origin, and two ordinary intervals",
+  "random": {
+    "seed": 982451653,
+    "widths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "per_width": 96
+  },
+  "caps": "N1,m8,I[1,100),J[150,230),origin6; node0..16,residual0..32; word/input caps",
+  "policy": "No matched-ancestor shortcut; exact half-turn root plus residual XOR obligations",
+  "prior_producer_calls": 0,
+  "scope": "Generic literal parity and score reference; no factor fixtures or large acquisitions"
+}

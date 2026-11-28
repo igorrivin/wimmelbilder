@@ -73,6 +73,12 @@ family of actual carry blocks.
 Sections 83–86 retain masks through those blocks, count exact unknown-
 multiplicand prefix families, bound their unranking work, and identify
 the remaining nonwrapping inverse-interval parity interface.
+Sections 87–93 acquire exact inverse charts, root and boundary reductions,
+and dyadic residual decompositions, with local retry accounting.
+Sections 94–96 acquire all-origin scores and rare budget pools, and prove
+an all-origin obstruction for the current additive score. Sections 97–98
+give a first-moment cap over visited work and exact residual-sharing
+identities that preserve the family of requested prefix answers.
 
 ## 2. Geometric differences and support saturation
 
@@ -5724,8 +5730,9 @@ Cyclic interval masks have two boundary points, so the $O(m)$ acquired
 piece bound survives. Translating a residual rectangle back to the
 original inverse coordinates splits it into at most four ordinary
 rectangles. This is a public randomized mathematical construction;
-its translated implementation and admission probabilities remain to be
-established. A single seed correlates the dyadic origins at all widths.
+Sections 94–96 acquire its score and admitted-seed pools, and identify
+an obstruction to low-score admission on broad initial boxes. A single
+seed correlates the dyadic origins at all widths.
 The supplied-bijection transport of involution and commutation is also
 checked in `HalfTurnMaskSplit`; that generic theorem does not assert
 the arithmetic cost or probability bound.
@@ -5755,6 +5762,268 @@ $A+\mathbf1_{\{\Lambda\le K\}}C$. For fixed $c,d\ge0$, $m=O(n)$,
 $K\le n^c$ and $\rho_K\ge n^{-d}$ uniformly at reached query histories,
 the sufficient full prefix-query
 bound is $O(n^{\max(c,d)+5})$, plus outside preparation and readout.
-Only the screening work is paid again on rejected seeds. The remaining
-probability theorem now concerns an explicit, publicly scored event;
-the decomposition theorem itself does not establish that probability.
+Only the screening work is paid again on rejected seeds. This sufficient
+probability premise concerns an explicit, publicly scored event; it is
+not a consequence of the decomposition theorem. Section 96 proves that
+the event is empty below an exponential threshold for the present score
+on broad initial boxes, motivating a stronger residual evaluator.
+
+## 94. Acquiring the cost profile for all origins
+
+For the translated construction, omit early matched-mask shortcuts and
+stop only at empty or full-side nodes. Write $w=v/2$. The contribution
+of all residuals emitted at width $k=r+1$ depends only on
+$w\bmod2^r$; denote it by $h_r$. Then
+$$
+                         \Lambda(v)=\sum_{r=1}^{m-1}h_r(w\bmod2^r).
+$$
+Each $h_r$ is a nonnegative integer piecewise-affine function with a
+bounded number of pieces independent of $m$. This is an acquired
+description, not interpolation from sampled origins.
+
+In odd-residue index coordinates, a partial dyadic block must contain
+one of the two translated source endpoints. As $w$ ranges over one
+period $[0,2^r)$, each endpoint's block index changes a bounded number
+of times. On each resulting cell, local endpoints are affine functions
+of $w$. Clipping, XOR, translating residuals back, and splitting wraps
+introduce only a bounded number of affine comparisons. The four allowed
+scale maps are affine maps $j\mapsto\pm j+c$ on unit indices. Their
+intersection sizes, boundary distances, and minimum with the chart bound
+are therefore piecewise affine as well. An empty or full ancestor cannot
+hide a descendant partial in both masks.
+
+An exact symbolic execution acquires the cells: when an affine comparison
+or a floor quotient varies on the current parameter interval, split at
+its exact integer crossing and execute the corresponding branch on each
+piece. The level program has bounded size, and every arithmetic operand
+has polynomial bit length. This gives polynomial acquisition of all
+levels and their full score without enumerating origins. Keeping early
+matched-ancestor shortcuts would require a different dependence analysis;
+the present statement concerns the explicitly specified policy.
+
+## 95. Exact acquisition of rare low-prefix seed pools
+
+Suppose $h_k:[0,2^k)\to\mathbb N$, $1\le k\le d$, are supplied as
+piecewise-affine integer functions with at most $c$ pieces each. For
+a numerical budget $K$, consider
+$$
+ \mathcal P_K=\left\{w<2^d:
+              \sum_{k=1}^{d}h_k(w\bmod2^k)\le K\right\}.
+$$
+Optional interval-union restrictions on individual low prefixes are
+handled by intersecting the level pieces. Nonnegativity ensures that
+cost levels above $K$ may be discarded. For $0\le t\le K$, each set
+$E_{k,t}=\{x:h_k(x)=t\}$ is acquired as a bounded union of intervals:
+a constant affine piece contributes its interval, and a nonconstant
+piece contributes at most one integer solution.
+
+Let $F_k(x,b)$ count words below $x\le2^k$ satisfying the first $k$
+levels with total cost at most $b$. With $H=2^{k-1}$, put
+$$
+ P_k(y,b)=\lfloor y/H\rfloor F_{k-1}(H,b)
+                         +F_{k-1}(y\bmod H,b).
+$$
+The previous constraints lift to two copies. For disjoint interval
+pieces $[l,r)$ of $E_{k,t}$, the exact recurrence is
+$$
+ F_k(x,b)=\sum_{t=0}^{b}\ \sum_{[l,r)\subseteq E_{k,t}}
+ \left(P_k(\min(x,r),b-t)-P_k(\min(x,l),b-t)\right).
+$$
+[PrefixBudgetRecurrence](../formalization/Wimmelbilder/PrefixBudgetRecurrence.lean)
+checks the finite budget partition, supplied disjoint-piece recurrence,
+clipped prefix subtraction and two-copy lift, including the endpoint
+$y=2H$. Acquiring the level sets and bounding the memoized computation
+remain ordinary algorithmic proofs.
+
+Every recursive endpoint is a truncation of an acquired endpoint or
+the queried $x$, together with zero/full endpoints. Consequently there
+are $O(cd^2(K+1)^2)$ relevant endpoint/budget states. Each processes at
+most $O(c(K+1))$ pieces. When the numerical widths dominate $\log K$,
+a conservative arithmetic bound is $O(c^2d^3(K+1)^3)$, with supplied
+coefficient acquisition and dictionary/index work charged separately.
+A balanced lookup structure gives the corresponding logarithmic overhead.
+This is polynomial in numerical $K$, not merely in its bit length.
+
+The same cumulative table supports exact rank and unrank. One may choose
+the first admitted word deterministically, or sample a uniform rank and
+unrank it. The latter samples uniformly from the acquired pool, even
+when its fraction of all $2^d$ seeds is exponentially small. Thus a
+polynomially acquired exact score profile and the existence of a
+polynomial-score origin suffice for polynomial seed acquisition; an
+inverse-polynomial random admission probability is unnecessary. An empty
+pool is detected exactly. Existence under the particular acquired score
+still matters.
+
+## 96. An all-origin obstruction for the present residual menu
+
+The current score has a uniform lower bound on important prefix boxes.
+Let $M=2^m$, $m\ge3$, and suppose
+$$
+ I\subseteq J\subseteq[0,M/4),\qquad
+ a=|I\cap\text{odd}|,\quad b=|(J\setminus I)\cap\text{odd}|,
+ \qquad a\le2^{\lceil m/2\rceil-1}.
+$$
+Folding the translated $J$ modulo $H=M/2$ is injective. The root masks
+therefore have $A=\mathrm{fold}(I-v)$ and
+$D=\mathrm{fold}((J\setminus I)-v)$, of masses $a,b$. Translating back
+the emitted $A\times(H+D)$ selects either each original point or its
+half-turn. Ordinary wrap splitting preserves disjoint partitions with
+masses $a_i,b_j$, and emits their full Cartesian product.
+
+The four scale images of a first-quarter odd point lie in distinct
+quarters. The orbit saturations of $I$ and $J\setminus I$ are therefore
+disjoint. Every catalogue overlap vanishes; its boundary size is
+$a_i+b_j$. The chart cap exceeds $a_i$, so each emitted score is exactly
+$1+\min(a_i,b_j)$. Hence, for every origin,
+$$
+ h_{m-1}(v/2)\ge\sum_{i,j}\min(a_i,b_j)
+                    \ge\min\!\left(\sum_i a_i,\sum_j b_j\right)
+                    =\min(a,b).
+$$
+If both masses are positive, setup adds at least one. The finite
+sum-of-minima inequality and concrete zero-overlap menu bound are
+checked in
+[ResidualMenuLowerBound](../formalization/Wimmelbilder/ResidualMenuLowerBound.lean).
+The translation and four-quarter geometry are ordinary proofs.
+
+For the initial proper-factor box of Section 86, $b\ge a$ and
+$a=\lfloor(\lfloor\sqrt N\rfloor-1)/2\rfloor$. The bound is attained
+at the top level at origin zero: $\min_v h_{m-1}(v/2)=a+1$.
+Thus no origin passes a polynomial threshold for this score on those
+growing inputs. This is an obstruction to the present additive
+chart/boundary menu; it is not a lower bound on actual residual evaluation
+or joint contraction. Rare-seed acquisition now has an exact mechanism,
+but this particular pool is empty below the displayed threshold. The
+next improvement must strengthen the residual evaluator or exploit
+shared information before adding the separate residual costs.
+
+## 97. A first-moment target over visited prefixes
+
+Polynomial expected work need not require every seed to produce small
+messages. Fix $N$ and a public randomized exact construction, and let
+$\Phi_v(\omega)$ be the acquired size parameter at a visited node.
+For affine lists this may be the rank-sensitive profile of Section 76;
+another shared representation must supply its own size and acquisition
+bound. Define
+$$
+ S_N(\omega)=\sum_{v\text{ visited under }\omega}(1+\Phi_v(\omega)).
+$$
+Nodes here index charged acquisition or update occurrences; repeated
+work on the same prefix is counted again. The added one charges zero
+messages and the number of nodes. The same seed controls visitation
+and profiles. Consequently
+$$
+ \mathbb E[S_N]=\sum_v\Pr(v\text{ visited})
+                 \mathbb E[1+\Phi_v\mid v\text{ visited}].
+$$
+This is a nonnegative-sum identity, not an independence assertion. A
+polynomial bound on this weighted sum is weaker than a uniform bound
+on every possible prefix.
+
+Suppose $\mathbb E[S_N]\le P(n)$ for every fixed input, where $P\ge1$
+is polynomial. Assume that the next exact node and its bookkeeping can be
+acquired in polynomial work $g(n,B)$ from supplied sizes and accumulated
+node count at most $B$, even when its output exceeds $B$. Assume also
+almost-sure termination with the required exact readout. Source messages
+are included among the charged nodes or have separately proved
+polynomial preparation and size bounds included in the cap. Preparation,
+terminal readout and termination detection also have polynomial work
+bounds in $n,B$. Set
+$B=\lceil2P(n)\rceil$. Then
+$$
+                         \Pr(S_N\le B)\ge\tfrac12.
+$$
+A trial stops after the first node making the accumulated sum exceed
+$B$. Before that node its inputs obey the bound; including an overflow
+node there are at most $\lfloor B\rfloor+1$ completed nodes. Coupling
+to the ideal execution shows that every seed with $S_N\le B$ completes
+exactly. With charged preparation and readout, each capped trial has
+polynomial work $Q(n,B)$, and fresh restarts have expected work at most
+$2Q(n,B)$.
+
+[VisitedProfileCap](../formalization/Wimmelbilder/VisitedProfileCap.lean)
+checks the finite rational weighted cumulative-cap inequality, the
+visited-occurrence count bound when sizes are at least one, and the
+finite Bellman bound with a separately supplied attempt-work bound.
+The arithmetic first moment, execution coupling and infinite retry
+expectation are ordinary proof obligations outside that module.
+
+No higher profile moment is needed for this capped construction. Merely
+substituting $\mathbb E[\Phi]$ into a nonlinear node-work bound would
+not justify the conclusion. If the ideal success probability is instead
+$s_N$, truncation retains at least $s_N-P(n)/B$ successful mass; a
+computable inverse-polynomial lower bound $\sigma_N\le s_N$ permits
+the cap $B\ge2P(n)/\sigma_N$, with the same all-outcome work premises.
+
+The all-origin inequality of Section 96 implies
+$\mathbb E[\Lambda]\ge a+1$ for every distribution over those origins.
+It therefore excludes that particular additive score as a polynomial
+first moment on the broad boxes. It leaves open a smaller joint
+contraction size or work law. Acquiring such a contraction and proving
+its fixed-input mean bound is the structural theorem required here.
+
+## 98. Exact residual sharing before individual evaluation
+
+Write $K_m(N;A,B)$ for the number of pairs in supplied odd masks
+with $ab\equiv N\pmod{2^m}$, reduced modulo two when used in a
+parity expression. Three operations expose information ignored by the
+separate geometric scores.
+
+First, for $H=2^{m-1}$, $m\ge2$, and odd masks $A,D\subset[0,H)$,
+$aH\equiv H\pmod{2^m}$ gives
+$$
+                    K_m(N;A,H+D)=K_m(N-H;A,D).
+$$
+This exact bijection exposes the lower-half ordinary product interval;
+it does not by itself reduce the modulus.
+
+Second, suppose positive interval masks have first and last odd values
+$a_-,a_+$ and $b_-,b_+$. Put $P_-=a_-b_-$, $P_+=a_+b_+$.
+If exactly one integer $T\equiv N\pmod{2^m}$ lies in
+$[P_-,P_+]$, then the original congruence is equivalent to $ab=T$
+throughout the box. For a power of two $Q>P_+-P_-$, $Q\ge2$,
+the latter is equivalent to $ab\equiv T\pmod Q$ within the same
+box. Positivity gives
+$$
+ a_+-a_-\le P_+-P_-,\qquad b_+-b_-\le P_+-P_-.
+$$
+Both operand masks therefore project injectively modulo $Q$. Trimmed
+intervals split into at most two pieces each, preserving the count as
+at most four smaller-modulus queries when $Q<2^m$. Endpoint acquisition
+is polynomial in the original operand widths; lift tags retain those
+widths for any later reconstruction. No congruent target means zero;
+multiple targets do not justify this reduction. A singleton product
+interval is handled by direct comparison.
+
+Third, complementary numerator lifts can fuse before either is counted.
+Let $m\ge2$, $Q=2^{m-1}$, and let $\pi_*A$ be the parity pushforward of $A$
+modulo $Q$: each lower residue receives the parity of its two-sheet
+fiber. The two congruence classes partition the lower-precision class,
+so finite fiber summation proves
+$$
+ K_m(N;A,B)+K_m(N+Q;A,B)
+                  =K_{m-1}(N;\pi_*A,\pi_*B)\pmod2.
+$$
+Fiber parity, rather than ordinary set image, is necessary when both
+sheets contain the same lower residue. Interval pushforwards are
+acquired by endpoint arithmetic, with XOR sweeps for supplied unions.
+Likewise two same-source queries combine by symmetric difference of
+their target masks.
+
+For a family of prefix outputs, retain the incidences
+$$
+                    y_P=c_P+\sum_Q\alpha_{P,Q}K(Q)\pmod2.
+$$
+One acquired scalar query can serve several outputs. Cancellation is
+componentwise in $P$; distinct requested answers are not discarded.
+Complementary lifts with equal coefficient vectors fuse directly. With
+unequal vectors, split their common support and fuse only that part,
+retaining the unmatched incidences.
+
+These identities permit a shared residual computation with exact prefix
+answers. A terminating policy can require strict modulus descent for
+every unresolved child of a proposed expansion, otherwise retaining the
+original query for an exact terminal evaluator. Strict descent bounds
+path length but not the number of acquired states. The next quantitative
+target is the expected total acquisition, incidence-update and terminal
+evaluation work after these normalizations, as in Section 97.

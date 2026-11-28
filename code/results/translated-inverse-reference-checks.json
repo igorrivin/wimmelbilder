@@ -1,0 +1,357 @@
+{
+  "schema": "translated-inverse-reference-checks-v1",
+  "all_passed": true,
+  "declaration": {
+    "schema": "translated-inverse-reference-declaration-v1",
+    "source_sha256": {
+      "translated_inverse_reference.py": "76234eb745231e0a1bfcfe4ccdf960827cb9f8c76399c38d4f4c25f04da7242e",
+      "check_translated_inverse_reference.py": "f1dae80f7e0fbe00544afa353161ef5c23fbc0f076384a289886b9809b32ae8b",
+      "inverse_dyadic_cancellation.py": "2d1830f8af55daabce3759ac21579bf67fa6d387d0b391d07132a933a77f5ac5"
+    },
+    "exhaustive": "Widths1..3, every odd numerator, even origin, and two ordinary intervals",
+    "random": {
+      "seed": 982451653,
+      "widths": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "per_width": 96
+    },
+    "caps": "N1,m8,I[1,100),J[150,230),origin6; node0..16,residual0..32; word/input caps",
+    "policy": "No matched-ancestor shortcut; exact half-turn root plus residual XOR obligations",
+    "prior_producer_calls": 0,
+    "scope": "Generic literal parity and score reference; no factor fixtures or large acquisitions"
+  },
+  "counts": {
+    "producer_calls": 33964,
+    "reference_inverse_values": 39189,
+    "literal_rectangle_queries": 49153,
+    "complete_parity_checks": 33912,
+    "reference_root_candidates": 38932,
+    "root_obligations_checked": 23475,
+    "residual_obligations_checked": 15241,
+    "resource_exits": 14
+  },
+  "case_digest": "e2ecff0555054c2f9ed1d24c5a7cdd2d72da09149b7794b580373732a19200e5",
+  "caps": [
+    {
+      "name": "max_nodes",
+      "value": 0,
+      "status": "resource_limit",
+      "reason": "max_nodes"
+    },
+    {
+      "name": "max_nodes",
+      "value": 1,
+      "status": "resource_limit",
+      "reason": "max_nodes"
+    },
+    {
+      "name": "max_nodes",
+      "value": 2,
+      "status": "resource_limit",
+      "reason": "max_nodes"
+    },
+    {
+      "name": "max_nodes",
+      "value": 3,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_nodes",
+      "value": 4,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_nodes",
+      "value": 5,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_nodes",
+      "value": 6,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_nodes",
+      "value": 7,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_nodes",
+      "value": 8,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_nodes",
+      "value": 9,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_nodes",
+      "value": 10,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_nodes",
+      "value": 11,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_nodes",
+      "value": 12,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_nodes",
+      "value": 13,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_nodes",
+      "value": 14,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_nodes",
+      "value": 15,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_nodes",
+      "value": 16,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 0,
+      "status": "resource_limit",
+      "reason": "max_residuals"
+    },
+    {
+      "name": "max_residuals",
+      "value": 1,
+      "status": "resource_limit",
+      "reason": "max_residuals"
+    },
+    {
+      "name": "max_residuals",
+      "value": 2,
+      "status": "resource_limit",
+      "reason": "max_residuals"
+    },
+    {
+      "name": "max_residuals",
+      "value": 3,
+      "status": "resource_limit",
+      "reason": "max_residuals"
+    },
+    {
+      "name": "max_residuals",
+      "value": 4,
+      "status": "resource_limit",
+      "reason": "max_residuals"
+    },
+    {
+      "name": "max_residuals",
+      "value": 5,
+      "status": "resource_limit",
+      "reason": "max_residuals"
+    },
+    {
+      "name": "max_residuals",
+      "value": 6,
+      "status": "resource_limit",
+      "reason": "max_residuals"
+    },
+    {
+      "name": "max_residuals",
+      "value": 7,
+      "status": "resource_limit",
+      "reason": "max_residuals"
+    },
+    {
+      "name": "max_residuals",
+      "value": 8,
+      "status": "resource_limit",
+      "reason": "max_residuals"
+    },
+    {
+      "name": "max_residuals",
+      "value": 9,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 10,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 11,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 12,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 13,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 14,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 15,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 16,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 17,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 18,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 19,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 20,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 21,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 22,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 23,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 24,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 25,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 26,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 27,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 28,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 29,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 30,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 31,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_residuals",
+      "value": 32,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "name": "max_word_bits",
+      "value": 7,
+      "status": "resource_limit",
+      "reason": "max_word_bits"
+    },
+    {
+      "name": "max_input_bits",
+      "value": 7,
+      "status": "resource_limit",
+      "reason": "max_input_bits"
+    }
+  ],
+  "scope": "Generic finite reference controls; no large or factor runs",
+  "wall_seconds": 0.9218108330387622,
+  "declaration_sha256": "7602a4f1cb1e1cd0593b06029f58e49e582f94e4f6011d5cc10f2f9d95cd6b9f"
+}

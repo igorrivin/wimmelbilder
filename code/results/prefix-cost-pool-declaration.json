@@ -1,0 +1,38 @@
+{
+  "source_sha256": {
+    "prefix_cost_pool.py": "3f2468b909f9e78b0fb03f215c3b9705d013a625e864c74a054509731f6c2e5d",
+    "check_prefix_cost_pool.py": "093b4538096bee9eb56f6e8c5252be8c18f242e046fecffe7e9bff21acac5605"
+  },
+  "caps": {
+    "max_word_bits": 4096,
+    "max_input_bits": 8192,
+    "max_budget": 64,
+    "max_pieces": 32768,
+    "max_level_intervals": 262144,
+    "max_states": 250000,
+    "max_payload_bits": 268435456,
+    "max_work": 2000000000
+  },
+  "small_random": {
+    "seed": 130363,
+    "widths": [
+      1,
+      7
+    ],
+    "models_per_width": 16,
+    "budgets": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "pieces": "up to3 sorted affine pieces per level; slopes -2..2; nonnegative; optional hard interval unions"
+  },
+  "small_popcount": "m0..8,budget0..min(m,3),with/without low even-position bit pins",
+  "small_checks": "literal all words,all accepted ranks/unranks,and every CDF endpoint",
+  "large": "m2048/4096 seed words, popcount budgets0,1,2; count and ranks0,mid,last, no factoring input",
+  "caps_controls": "existing m5 popcount budget2; work0..255 and every37 through count, state/level caps, and late-unrank cap total-1",
+  "development": "No producer calls before this declaration; no old producer reruns",
+  "scope": "supplied prefix-cost tables, not acquisition of arithmetic geometric profiles or a factoring experiment"
+}

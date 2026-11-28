@@ -117,6 +117,9 @@ MODULES = (
     'MaskedOrbitPeeling',
     'BoundedScaleRay',
     'HalfTurnMaskSplit',
+    'PrefixBudgetRecurrence',
+    'ResidualMenuLowerBound',
+    'VisitedProfileCap',
 )
 
 

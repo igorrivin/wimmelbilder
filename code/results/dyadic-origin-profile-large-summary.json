@@ -1,0 +1,47 @@
+{
+  "all_passed": true,
+  "full_record": {
+    "bytes": 32419322,
+    "path": "code/results/dyadic-origin-profile-large.json.gz",
+    "sha256": "fd5ec41844bcc4240cdfbb585185702a8524e216ff067f77919de3c2c3cc3572"
+  },
+  "records": [
+    {
+      "acquisition_seconds": 43.71641029196326,
+      "bits": 3072,
+      "exact_scope": "Profiles only; no admission pool, residual count, or factor answer.",
+      "input_bits": 2048,
+      "max_cells": 13,
+      "total_cells": 21510
+    },
+    {
+      "acquisition_seconds": 105.8576649579918,
+      "bits": 6144,
+      "exact_scope": "Profiles only; no admission pool, residual count, or factor answer.",
+      "input_bits": 4096,
+      "max_cells": 13,
+      "total_cells": 43014
+    }
+  ],
+  "schema": "dyadic-origin-profile-large-summary-v1",
+  "seconds": 149.58086866606027,
+  "uncompressed_bytes": 325963411,
+  "uncompressed_sha256": "d0c990113d7392941265caa5dba06cc78888d8ab3302927133646783b6d1ce2e",
+  "work": {
+    "affine_operations": 53923249,
+    "bit_work_proxy": 261831460811037,
+    "comparisons": 15915670,
+    "divisions": 2067262,
+    "inverse_calls": 0,
+    "level_calls": 9214,
+    "max_integer_bits": 47176706,
+    "merged_cells": 64524,
+    "numerical_origin_evaluations": 0,
+    "parameter_splits": 101350,
+    "raw_cells": 110564,
+    "residual_calls": 0,
+    "root_calls": 0,
+    "symbolic_executions": 211914,
+    "symbolic_operations": 71906181
+  }
+}
