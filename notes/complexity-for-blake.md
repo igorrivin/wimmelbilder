@@ -19,8 +19,10 @@ corresponding conditional or direct total-work bound.
 The same distinction applies to the other routes: constructing a useful
 arithmetic representation or source is separate from applying it.
 Polynomial closure, exact small contractions and checked readout identities
-do not by themselves establish polynomial acquisition. This briefing makes
-no novelty claim.
+do not by themselves establish polynomial acquisition. For the implemented
+restricted shared residual normalizer, that acquisition bound is now proved
+in the supplied family size and word widths. Evaluating its retained inverse
+queries remains a separate target. This briefing makes no novelty claim.
 
 ## Current complexity table
 
@@ -46,6 +48,11 @@ For the prefix-pool row, $d$ is the seed-word width, $K$ the numerical
 budget, $c$ the supplied cost/mask piece bound per level, $L$ the
 coefficient/endpoint bit bound, and
 $B_p=d+\lceil\log_2(K+1)\rceil+1$.
+In the shared inverse-normalizer row, $R_0$ is the supplied descriptor
+count, $m$ the maximum modulus width, $q$ the output count, and $C$ the
+maximum initial interval count in either mask. Its incidence potential is
+$P_0=\sum_Q m_Q|\alpha_Q|\le R_0qm$, where $|\alpha_Q|$ counts set
+output bits. These symbols are local to that row.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
@@ -93,6 +100,8 @@ $B_p=d+\lceil\log_2(K+1)\rceil+1$.
 | Numerical-budget low-prefix pools | $O(cd^2(K+1)^2)$ recurrence states; $O(c^2d^2(K+1)^3B_p)$ bit work up to deterministic index factors, plus $O(cd(K+1)(L+d+\log(K+1)+1)^2)$ preparation | Exact count/rank/unrank from supplied nonnegative piecewise-affine costs and hard masks. Unranking scans $O(cd(K+1))$ intervals once needed states are acquired; missing states and new rank endpoints are charged. Polynomial in numerical $K$, not $\log K$. Finite recurrence identities are Lean-checked; endpoint closure and implementation bounds are ordinary proofs. |
 | Rare admitted seed acquisition | Count the pool and unrank zero; exact uniform rank sampling has fewer than two proposals in expectation | Removes an inverse-density penalty when the acquired low-budget pool is nonempty. It does not establish existence of a cheap arithmetic origin. Cost-profile construction, pool preparation and all later residual evaluation remain charged. |
 | All-origin lower bound for the current additive residual score | For nested odd masks $I\subseteq J\subset[0,2^m/4)$ with $a=\#I$, $b=\#(J\setminus I)$ and $a\le2^{\lceil m/2\rceil-1}$, every origin has $\Lambda\ge\min(a,b)$ | The initial factor boxes have $\min(a,b)=\Theta(\sqrt N)$. No distribution over origins makes this proxy polynomial on that family. The finite Cartesian inequality is Lean-checked; the geometric application is ordinary. This is not a lower bound on actual chart work, joint contraction or arbitrary factorization. |
+| [Restricted shared inverse-residual normalization](shared-residual-acquisition-bound.md) | At most $5(R_0+P_0)$ events; at most $C+m$ intervals per acquired mask; polynomial total bit work and certificate storage in supplied sizes and original integer widths | Implemented product exclusion, one tightening per width, strict modulus reduction, duplicate XOR and complementary-lift fusion with separate output vectors. Lift fusion and numerical structural progress are Lean-checked; the full acquisition bound is an ordinary proof. No dyadic expansion or arbitrary mask grouping; retained inverse queries are not evaluated by this stage. |
+| Fixed endpoint-grid partial-mask fusion | $O(m(E_A+1)(E_B+1))$ cells for supplied source/target endpoint counts $E_A,E_B$; at most four lower rectangles per transferred cell; polynomial acquisition with all updates and indexing charged | Ordinary construction for a coherent fixed-$N$, two-numerator-phase family, preserving output vectors. Intersections and fiber projection stay in the initial endpoint truncation closure. New quotient cuts are excluded. Implementation and terminal evaluation are subsequent steps; the cell bound does not evaluate the inverse counts. |
 | Certified local prefix retries and joint expected work | $\sum_{x\in P_N}\mu_x/s_x$ for fixed reset laws on the reached path; $qB/\eta$ is one sufficient uniform conditional bound | The target is polynomial expected total work for each fixed $N$, not a bound on every seed or unused prefix. Shared-state reuse may instead be analyzed directly through its complete expected ledger. Failed attempts and verification are charged; cost and completion within an attempt may be correlated. Finite weighted retry algebra is Lean-checked; the needed general arithmetic bound remains open. |
 | [First moment of actual visited sizes](expected-visited-contraction.md) | If $S_N=\sum_{v\text{ visited}}(1+\Phi_v)$ and $\mathbb E[S_N]\le P(n)$, then $B=\lceil2P(n)\rceil$ retains at least half the exact executions; polynomial capped-attempt work $Q(n,B)$ gives expected work at most $2Q(n,B)$ | For an almost-surely terminating exact construction. Requires $P\ge1$ and polynomial preparation, node acquisition, termination detection and readout, including completion of an overflow node from bounded inputs. Repeated work has distinct occurrence labels. The finite weighted cap and supplied-work retry bounds are Lean-checked; the arithmetic mean bound and execution coupling remain ordinary premises. No higher profile moment or independence of visited nodes is required. |
 | Capped mean maximum state count | Polynomial expected work if $\mathbb E[R_{\max}]\le c\log_2 n$, there are polynomially many nodes, and width-capped acquisition/readout is polynomial in $n,2^B$ | Detect proposed width before expansion and cap at $B=\lceil2c\log_2 n\rceil$. Markov supplies at least one-half exact completion, then restart. This is a sufficient ordinary theorem; the arithmetic maximum-width premise remains unproved. |

@@ -481,6 +481,19 @@ equation give the checked retry conclusion. Visits, sizes and costs may
 depend on the same seed. This module and the registered umbrella passed
 targeted cached checks. Its [formal scope](../notes/visited-profile-cap-formalization.md)
 is distinct from the ordinary [execution-coupling and expected-work argument](../notes/expected-visited-contraction.md).
+[ComplementaryLiftFusion](Wimmelbilder/ComplementaryLiftFusion.lean)
+checks the actual two-lift remainder partition, congruence-count fusion
+with both operand fiber weights, and the output-vector identity for
+unequal coefficient supports. Ordinary set projection cannot replace
+fiber parity when two lifts collide. Its [formal scope](../notes/complementary-lift-formalization.md)
+separates those identities from mask acquisition and implementation.
+[ResidualNormalizationPotential](Wimmelbilder/ResidualNormalizationPotential.lean)
+checks structural decrease of $2P+R$ for supplied incidence mass $P$
+and active-object count $R$, the exact partial-vector fusion loss,
+finite structural trace bounds, and marked-step bounds with arbitrary
+nonincreasing administrative steps. Its [scope note](../notes/residual-normalization-potential.md)
+does not assert a bound on the number or work of unmarked steps.
+Both new modules and the registered umbrella passed targeted cached checks.
 
 The symbolic all-origin profile acquisition theorem, polynomial dependence
 of pool count/rank/unrank on the **numerical** budget, and the geometric
@@ -490,7 +503,15 @@ implementations. The lower bound concerns the current additive score,
 not actual evaluator runtime or arbitrary tensor contraction. Exact
 scopes are recorded in the [prefix-budget](../notes/prefix-budget-formalization.md)
 and [residual-menu](../notes/residual-menu-lower-bound-formalization.md) notes.
-The library now has 109 theorem-bearing modules
+The implemented [restricted inverse-residual normalizer](../code/shared_inverse_residuals.py)
+has a separate ordinary [acquisition proof](../notes/shared-residual-acquisition-bound.md):
+at most $5(R+P_0)$ events and $C+m$ intervals per acquired mask, with
+polynomial bit work and full certificate storage in the supplied sizes.
+The normalized-flag policy, interval-piece bound and source correctness
+are not formalized by the numerical potential module. Evaluation of the
+retained inverse queries remains a separate target.
+
+The library now has 111 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -510,7 +531,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 109 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 111 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

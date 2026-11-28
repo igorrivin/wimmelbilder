@@ -12,6 +12,8 @@ We have proved polynomial bounds for individual algebraic operations and for coe
 
 Exact symbolic profiles now describe the current residual score for every dyadic origin in polynomial work. Budgeted seed pools support exact counting, ranking and unranking in time polynomial in the numerical budget. For the initial nested first-quarter factor masks, however, that score is exponentially large for every origin.
 
+The shared inverse-residual normalizer now applies product-span modulus reductions, complementary-lift fusion and duplicate cancellation in polynomial acquisition work for the supplied family. It preserves each requested output separately; the retained inverse queries still need evaluation.
+
 **The next target is a stronger residual evaluator or joint contraction with [polynomial expected total work](notes/expected-visited-contraction.md) for each fixed input, along its actually visited prefixes.** Rare expensive seeds are allowed; shared acquisition, rejected attempts and verification all remain charged. The score obstruction concerns the current cost estimate, not actual runtime or arbitrary tensor contraction. Numerical results remain in the working notes.
 
 The [manuscript](manuscript/conditional-annihilators-and-feedback.md) contains the mathematical development. The [adaptive roadmap](notes/adaptive-critical-path.md) identifies the next proof steps, and the [complexity table](notes/complexity-for-blake.md) separates established bounds from their remaining hypotheses.

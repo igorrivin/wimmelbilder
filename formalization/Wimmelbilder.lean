@@ -107,3 +107,5 @@ import Wimmelbilder.HalfTurnMaskSplit
 import Wimmelbilder.PrefixBudgetRecurrence
 import Wimmelbilder.ResidualMenuLowerBound
 import Wimmelbilder.VisitedProfileCap
+import Wimmelbilder.ComplementaryLiftFusion
+import Wimmelbilder.ResidualNormalizationPotential

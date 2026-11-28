@@ -79,6 +79,10 @@ Sections 94–96 acquire all-origin scores and rare budget pools, and prove
 an all-origin obstruction for the current additive score. Sections 97–98
 give a first-moment cap over visited work and exact residual-sharing
 identities that preserve the family of requested prefix answers.
+Sections 99–100 bound acquisition for a specified shared residual
+normalizer and identify the cost of repeated product-endpoint tightening.
+Section 101 gives a fixed-grid construction for fusing overlapping masks
+with polynomial acquisition, while retaining terminal evaluation costs.
 
 ## 2. Geometric differences and support saturation
 
@@ -6010,6 +6014,13 @@ acquired by endpoint arithmetic, with XOR sweeps for supplied unions.
 Likewise two same-source queries combine by symmetric difference of
 their target masks.
 
+[ComplementaryLiftFusion](../formalization/Wimmelbilder/ComplementaryLiftFusion.lean)
+checks the actual natural-remainder partition modulo $2Q$ and $Q$, and
+the resulting finite weighted parity sum after both operand masks are
+pushed forward. It also checks the componentwise coefficient-sharing
+identity below. These statements do not assume a probabilistic
+independence of the two sheets.
+
 For a family of prefix outputs, retain the incidences
 $$
                     y_P=c_P+\sum_Q\alpha_{P,Q}K(Q)\pmod2.
@@ -6027,3 +6038,193 @@ original query for an exact terminal evaluator. Strict descent bounds
 path length but not the number of acquired states. The next quantitative
 target is the expected total acquisition, incidence-update and terminal
 evaluation work after these normalizations, as in Section 97.
+
+## 99. Polynomial acquisition for a restricted shared normalizer
+
+There is a polynomial acquisition theorem for a specified subset of the
+preceding operations. Supply $R$ descriptors, at most $m$ modulus bits,
+$q$ output coordinates, and at most $C$ intervals in either mask of a
+descriptor. The normalizer acquires all inputs, then processes a queue.
+It applies empty/full and singleton reductions, whole-half orientations,
+product exclusion, one simultaneous unique-target tightening, and strict
+modulus reduction. It indexes completed local normal forms, merges equal
+queries, and fuses complementary numerators on their common output
+coordinates. It performs no new dyadic expansion and does not evaluate
+retained inverse queries.
+
+For an active descriptor with width $b$ and nonzero output vector
+$\alpha$, charge $b|\alpha|$, where $|\alpha|$ is its number of set
+bits. Put
+$$
+ P=\sum_{\text{active}}b|\alpha|,
+ \qquad P_0=\sum_{\text{input}}b|\alpha|\le Rqm.
+$$
+A strict width reduction lowers $P$ by at least one. A complementary
+fusion with common output support of cardinality $g>0$ lowers it by
+exactly $(b+1)g$: two width-$b$ incidences become one width-$(b-1)$
+incidence on each common output. Equal-query merging never increases
+$P$; when its output supports are disjoint, $P$ stays unchanged but
+the number of active descriptors decreases.
+
+If $D$ is the current number of active descriptors, the combined
+potential $2P+D$ strictly decreases on every width reduction, fusion,
+duplicate merge or constant removal. Fusion can increase $D$ by at
+most one. The finite numerical implications and marked-step budget are
+checked in
+[ResidualNormalizationPotential](../formalization/Wimmelbilder/ResidualNormalizationPotential.lean).
+Their application to the actual descriptor transitions is an ordinary
+algorithmic argument.
+
+Let $F$ and $J$ count fusions and strict width reductions. Then
+$F+J\le P_0$. There are at most $R+F$ duplicate merges. Local
+arithmetic starts only for an input, a lower-width fusion child, or a
+strict-width continuation; a coefficient-only child retains its already
+normalized status. Thus there are at most $R+F+J$ local passes, each
+emitting at most three transformations. Including input and shared-index
+transformations gives at most $5(R+P_0)$ recorded events.
+
+Piece growth is also controlled. The cyclic difference of the parity
+pushforward of a $c$-interval mask is supported on the images of its
+$2c$ endpoints. There are at most $c$ circular runs of ones; cutting the
+circle at zero creates at most $c+1$ ordinary intervals. Clipping does
+not increase piece count. Every projection along a mask lineage lowers
+width, so every acquired mask has at most $C+m$ pieces.
+
+For example, put $V=1+R+P_0$, $C_*=C+m+1$, and
+$D_*=\max(1,L,2m+1,q,\lceil\log_2(10V)\rceil)$, where $L$
+bounds supplied integer bit lengths. Conservative bounds including
+the full immutable certificate history are
+$$
+ O\!\left(V^2(C_*+1)^2(D_*+1)^2\right)
+ \quad\text{bit work},\qquad
+ O\!\left(V(C_*+1)(D_*+1)\right)
+ \quad\text{stored bits}.
+$$
+Even linear key lookup suffices for polynomiality. Fixed resource caps
+can stop acquisition without returning a completed expression; the
+bound does not promise completion under every chosen cap.
+
+This establishes acquisition for the restricted family transformation.
+The terminal queries still need exact evaluation. Extending the policy
+with dyadic expansion or arbitrary grouping requires a new growth bound;
+those omitted operations are not covered by the displayed potential.
+
+## 100. Endpoint tightening and the local cost premise
+
+The one-pass rule in Section 99 excludes a hidden divisor search. For
+positive odd $N$ and odd $a$ with $a^2\le N$, write
+$q=\lfloor N/a\rfloor_{\rm odd}$. Then $q\ge a$ and
+$N=aq+r$ with even $0\le r<2a$. If $r=0$, $a\mid N$; otherwise
+$a<N/q<a+2$. Consequently
+$$
+ \left\lceil\frac{N}{\lfloor N/a\rfloor_{\rm odd}}\right\rceil_{\rm odd}
+ =\begin{cases}a,&a\mid N,\\a+2,&a\nmid N.\end{cases}
+$$
+Using $q=\lceil N/a\rceil_{\rm odd}$ and $N=aq-r$ similarly gives
+$$
+ \left\lfloor\frac{N}{\lceil N/a\rceil_{\rm odd}}\right\rfloor_{\rm odd}
+ =\begin{cases}a,&a\mid N,\\a-2,&a\nmid N.\end{cases}
+$$
+Thus alternating exact quotient bounds can remove only one odd
+candidate from each endpoint per round. In a distinct-semiprime box
+whose smaller factor lies far from both endpoints, iterating to a
+fixed point can take a number of rounds proportional to that distance.
+One must charge these rounds or use a different operation.
+
+There is also a quantitative limitation for the isolated broad initial
+box. Let $N\ge256$, $m_0=n+\lceil n/2\rceil$, and
+$u=\lfloor\sqrt N\rfloor_{\rm odd}$. One simultaneous tightening
+of $3\le a\le u$, $3\le b\le N-2$ leaves the first mask unchanged
+and replaces the second by
+$$
+ L=\lceil N/u\rceil_{\rm odd},\qquad U=\lfloor N/3\rfloor_{\rm odd}.
+$$
+The unique product target is $N$. Its new span $W=uU-3L$ satisfies
+$$
+ N^{3/2}/12<W<N^{3/2}/3.
+$$
+The least power of two $Q>W$ therefore reduces the padded modulus by
+between one and five bits. This is a genuine reduction, while retaining
+the leading $\tfrac32\log_2N$ width scale.
+
+More generally put $A=3+2m_0$ and suppose $\sqrt N\ge8A$.
+Under the strict-width-only continuation, with no extra masks, roots or
+cross-query fusions, each pass moves either first-mask endpoint by at
+most two. For at most $m_0$ passes the resulting extrema obey
+$l\le A$, $u>\sqrt N-A$, $L<3\sqrt N$, $U>N/A-2$.
+Hence each span exceeds $N^{3/2}/(4A)\ge2N$. Both masks remain below
+half the next modulus, closing the induction without a wrap. Any
+unresolved terminal width is therefore greater than
+$$
+                \tfrac32\log_2N-\log_2(4A),
+$$
+and its first mask retains at least $(u_0-1)/2-2m_0$ candidates, where
+$u_0=\lfloor\sqrt N\rfloor_{\rm odd}$ is the initial upper endpoint.
+This concerns the specified isolated interval continuation and its
+generic chart estimate. Shared residual masks and numerator fusion can
+change its hypotheses; their quantitative effects require their own
+analysis.
+
+## 101. Partial-mask fusion on fixed endpoint grids
+
+The complementary rule need not require identical masks. For two
+rectangles $A\times B$ and $C\times D$, put $E=A\cap C$ and
+$F=B\cap D$. With $H=2^{k-1}$ and $k\ge2$, disjoint rectangle
+partitions and the two-lift identity give
+$$
+\begin{aligned}
+ K_k(n;A,B)+K_k(n+H;C,D)
+ ={}&K_{k-1}(n;\pi_*E,\pi_*F)\\
+ &+K_k(n;A\setminus C,B)+K_k(n;E,B\setminus D)\\
+ &+K_k(n+H;C\setminus A,D)+K_k(n+H;E,D\setminus B)
+ \pmod2.
+\end{aligned}
+$$
+For output vectors $\alpha,\beta$, apply this rule on their common
+support $\gamma=\alpha\mathbin{\&}\beta$, leaving the other output
+incidences intact. The remaining same-width pieces prevent the potential
+of Section 99 from automatically controlling repeated partial fusion.
+A fixed common partition supplies a different acquisition bound.
+
+Freeze a finite initial family with maximum width $m$. Assume its
+numerators at width $k$ are the two lifts of a single fixed odd $N$
+modulo $2^{k-1}$. At width one only the odd residue class is needed.
+Let $E_A,E_B$ count the distinct supplied source and target endpoints
+in odd-index coordinates. At each width include zero, the domain end
+$2^{k-1}$, and every supplied endpoint reduced modulo $2^{k-1}$.
+These cuts give $O((E_A+1)(E_B+1))$ rectangular cells per width and
+$$
+                   O\bigl(m(E_A+1)(E_B+1)\bigr)
+$$
+cells overall.
+
+Intersections select existing cuts. Parity projection of a cell creates
+at most two pieces on either axis, and its endpoints belong to the
+lower grid: successive truncations equal direct truncation. Domain-end
+cuts also represent full-circle contributions. Thus no new endpoint
+outside this fixed family is introduced by the operation.
+
+Overlay incoming rectangles by XOR updates to the two numerator-phase
+coefficient tables. On each cell, compute $\gamma=\alpha\mathbin{\&}\beta$,
+send its parity-projected rectangle to the next width, and retain
+$\alpha\mathbin{\oplus}\gamma$ and
+$\beta\mathbin{\oplus}\gamma$ as terminal coefficients at the current
+width. Lower contributions again have numerator $N$ at that width;
+the two-phase invariant is preserved. Descending-width processing
+therefore preserves every requested output. Width-one contributions
+are evaluated directly on the single odd residue.
+
+All rectangle updates, endpoint lookup, coefficient-vector operations,
+and certificates are charged. Each projected cell produces at most four
+lower rectangles. Even full scans of the lower grid per update give
+polynomial total acquisition in the supplied family size, widths and
+output count. A two-dimensional XOR difference table can instead acquire
+each rectangular update by four corner changes and reconstruct cell
+coefficients by prefix XOR sums, with its indexing work included.
+
+This is an ordinary construction extending the checked fusion identity;
+its implementation is a subsequent step. New quotient-derived cuts
+are excluded during this phase because they need a separate closure
+bound. The number of terminal cells is polynomial, but their inverse
+counts remain unevaluated. A small expected terminal-evaluation cost
+still requires an arithmetic theorem beyond this acquisition result.

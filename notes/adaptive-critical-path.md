@@ -123,12 +123,36 @@ evaluation rule, then charge its construction, updates and readout. A
 useful new score must bound that actual joint computation; improving the
 sampler for the disproved proxy is not the critical path.
 
-The [shared-residual normal form](shared-residual-normalization.md)
-provides exact numerator shifts, product-span modulus reduction and
-complementary-lift fusion. The next implementation checkpoint is to apply
-these in a memoized computation while preserving each prefix's output
-incidences, then bound the acquired joint work. Strict modulus descent
-alone does not bound the number of acquired states.
+The [restricted shared-residual normalizer](../code/shared_inverse_residuals.py)
+is now implemented: numerator shifts, product exclusion, one simultaneous
+tightening per width, strict product-span modulus reduction, duplicate
+XOR and complementary-lift fusion preserve each prefix's output incidences.
+Its [deterministic acquisition bound](shared-residual-acquisition-bound.md)
+is at most $5(R+P_0)$ events for $R$ supplied descriptors and initial
+incidence potential $P_0=\sum_Q m_Q|\alpha_Q|$. Every acquired mask has
+at most $C+m$ intervals, for initial piece bound $C$ and width bound $m$.
+Full bit work and immutable certificate storage are polynomial in the
+supplied sizes; terminal inverse-query evaluation is not included.
+
+The next implementation checkpoint is to **evaluate or jointly contract
+the retained queries**, preserving the output-incidence vectors, or to
+extend the rewrite rules with a proved acquisition law. Adding dyadic
+expansion or arbitrary mask grouping requires a new bound; those operations
+are absent from the completed restricted normalizer. The
+[endpoint-tightening theorem](product-tightening-cost.md) also shows why
+repeated same-width tightening cannot be hidden inside a polynomial local
+step. Strict descent by itself is not a bound for a more general branching
+procedure.
+
+The [completed controls and descriptor audit](shared-inverse-residual-controls.md)
+identify concrete opposite-phase pairs whose masks overlap without being
+identical. The next prototype is partial-mask fusion on fixed endpoint
+grids, with quotient tightening disabled during that phase. Every cut is
+an initial endpoint truncated to the current width, giving polynomially
+many cells across all widths. A lower-width overlap may meet another
+residual and start a cascade. Implement and replay that construction,
+then measure its retained terminal work; the cascade and its arithmetic
+cost law have not yet been established.
 
 For each fixed $N$, it suffices to prove polynomial expected total joint
 work along the prefixes actually visited. Some seeds and intermediate

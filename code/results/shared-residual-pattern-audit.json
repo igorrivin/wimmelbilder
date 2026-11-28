@@ -1,0 +1,332 @@
+{
+  "cases": [
+    {
+      "diagnosis": {
+        "counts": {
+          "both_numerator_phases": 1,
+          "opposite_equal_source": 0,
+          "opposite_equal_target": 0,
+          "opposite_overlap_both": 1,
+          "opposite_phase_pairs_same_output": 1,
+          "output_width_groups": 4098,
+          "phase_1_only_groups": 4097,
+          "same_phase_equal_source": 4,
+          "same_phase_equal_target": 2,
+          "same_phase_pairs_same_output": 15
+        },
+        "examples": {
+          "opposite_overlap_both": {
+            "bits": 2045,
+            "equal_source": false,
+            "equal_target": false,
+            "node_ids": [
+              10269,
+              10276
+            ],
+            "output": 1
+          },
+          "same_phase_equal_side": {
+            "bits": 2045,
+            "equal_source": true,
+            "equal_target": false,
+            "node_ids": [
+              12335,
+              12337
+            ],
+            "output": 3,
+            "phase": 1
+          }
+        },
+        "input_whole_half_phase_counts": {
+          "1": 4115
+        },
+        "pair_tests": 16,
+        "status": "complete"
+      },
+      "full_record": {
+        "bytes": 8032469,
+        "packaging_seconds": 2.013092042063363,
+        "path": "code/results/shared-inverse-residuals-saved-2048.json.gz",
+        "sha256": "226bbd0af315d93d70d6f9d484e1c178b5a259cf0d874b59efbd3417f11cd979",
+        "uncompressed_bytes": 46751053,
+        "uncompressed_sha256": "9d57bc11f8039a15fabe7014f1354bbf63d0d21bebe155f48e56f30aed391147"
+      },
+      "label": "saved-2048"
+    },
+    {
+      "diagnosis": {
+        "counts": {
+          "both_numerator_phases": 4,
+          "opposite_disjoint_source": 2,
+          "opposite_disjoint_target": 2,
+          "opposite_equal_source": 2,
+          "opposite_equal_target": 2,
+          "opposite_phase_pairs_same_output": 4,
+          "output_width_groups": 4092,
+          "phase_0_only_groups": 1047,
+          "phase_1_only_groups": 3041
+        },
+        "examples": {
+          "opposite_disjoint_source": {
+            "bits": 1027,
+            "equal_source": false,
+            "equal_target": true,
+            "node_ids": [
+              7669,
+              7668
+            ],
+            "output": 0
+          },
+          "opposite_disjoint_target": {
+            "bits": 2048,
+            "equal_source": true,
+            "equal_target": false,
+            "node_ids": [
+              6147,
+              6149
+            ],
+            "output": 0
+          }
+        },
+        "input_whole_half_phase_counts": {
+          "0": 1051,
+          "1": 3048
+        },
+        "pair_tests": 4,
+        "status": "complete"
+      },
+      "full_record": {
+        "bytes": 20032270,
+        "packaging_seconds": 5.20706883398816,
+        "path": "code/results/shared-inverse-residuals-origin-2048-0.json.gz",
+        "sha256": "0ad730f342eebb8efdfa986b9eba3945adaf0704971e08e17b95556227ccd339",
+        "uncompressed_bytes": 123877932,
+        "uncompressed_sha256": "f33a8dcba74868a3006acc58c4f594983019dde947c9e64c7a24355290acb1fe"
+      },
+      "label": "origin-2048-0"
+    },
+    {
+      "diagnosis": {
+        "counts": {
+          "both_numerator_phases": 4,
+          "opposite_disjoint_source": 2,
+          "opposite_disjoint_target": 2,
+          "opposite_equal_source": 2,
+          "opposite_equal_target": 2,
+          "opposite_phase_pairs_same_output": 4,
+          "output_width_groups": 4093,
+          "phase_0_only_groups": 1002,
+          "phase_1_only_groups": 3087
+        },
+        "examples": {
+          "opposite_disjoint_source": {
+            "bits": 1025,
+            "equal_source": false,
+            "equal_target": true,
+            "node_ids": [
+              7696,
+              7695
+            ],
+            "output": 0
+          },
+          "opposite_disjoint_target": {
+            "bits": 2051,
+            "equal_source": true,
+            "equal_target": false,
+            "node_ids": [
+              6142,
+              6144
+            ],
+            "output": 0
+          }
+        },
+        "input_whole_half_phase_counts": {
+          "0": 1006,
+          "1": 3094
+        },
+        "pair_tests": 4,
+        "status": "complete"
+      },
+      "full_record": {
+        "bytes": 20076731,
+        "packaging_seconds": 4.9894750830717385,
+        "path": "code/results/shared-inverse-residuals-origin-2048-1.json.gz",
+        "sha256": "1eec2a664c7fdf37ff8aabc710397011384636162bef9aad69c04368769f0c40",
+        "uncompressed_bytes": 124131892,
+        "uncompressed_sha256": "98b0d81fe3408c3a572398286c78d31ec1064dc0bc00cd8d536bd7d698a6fa33"
+      },
+      "label": "origin-2048-1"
+    },
+    {
+      "diagnosis": {
+        "counts": {
+          "both_numerator_phases": 1,
+          "opposite_equal_source": 0,
+          "opposite_equal_target": 0,
+          "opposite_overlap_both": 1,
+          "opposite_phase_pairs_same_output": 1,
+          "output_width_groups": 8194,
+          "phase_1_only_groups": 8193,
+          "same_phase_equal_source": 4,
+          "same_phase_equal_target": 2,
+          "same_phase_pairs_same_output": 15
+        },
+        "examples": {
+          "opposite_overlap_both": {
+            "bits": 4093,
+            "equal_source": false,
+            "equal_target": false,
+            "node_ids": [
+              20509,
+              20516
+            ],
+            "output": 1
+          },
+          "same_phase_equal_side": {
+            "bits": 4093,
+            "equal_source": true,
+            "equal_target": false,
+            "node_ids": [
+              24623,
+              24625
+            ],
+            "output": 3,
+            "phase": 1
+          }
+        },
+        "input_whole_half_phase_counts": {
+          "1": 8211
+        },
+        "pair_tests": 16,
+        "status": "complete"
+      },
+      "full_record": {
+        "bytes": 30946391,
+        "packaging_seconds": 8.35483025002759,
+        "path": "code/results/shared-inverse-residuals-saved-4096.json.gz",
+        "sha256": "a71ba7e200e5f0ba64a306e6ede198efc4ea8798acadf4d60f73edbaa8d39627",
+        "uncompressed_bytes": 178765286,
+        "uncompressed_sha256": "9a544ef6b0494a84e337ce3c87ac29b28252e80e46ac9639272b7f79a0a64ad1"
+      },
+      "label": "saved-4096"
+    },
+    {
+      "diagnosis": {
+        "counts": {
+          "both_numerator_phases": 4,
+          "opposite_disjoint_source": 2,
+          "opposite_disjoint_target": 2,
+          "opposite_equal_source": 2,
+          "opposite_equal_target": 2,
+          "opposite_phase_pairs_same_output": 4,
+          "output_width_groups": 8190,
+          "phase_0_only_groups": 2057,
+          "phase_1_only_groups": 6129
+        },
+        "examples": {
+          "opposite_disjoint_source": {
+            "bits": 2050,
+            "equal_source": false,
+            "equal_target": true,
+            "node_ids": [
+              15361,
+              15360
+            ],
+            "output": 0
+          },
+          "opposite_disjoint_target": {
+            "bits": 4097,
+            "equal_source": true,
+            "equal_target": false,
+            "node_ids": [
+              12292,
+              12294
+            ],
+            "output": 0
+          }
+        },
+        "input_whole_half_phase_counts": {
+          "0": 2061,
+          "1": 6137
+        },
+        "pair_tests": 4,
+        "status": "complete"
+      },
+      "full_record": {
+        "bytes": 77759820,
+        "packaging_seconds": 26.001248333021067,
+        "path": "code/results/shared-inverse-residuals-origin-4096-0.json.gz",
+        "sha256": "42f967a7cde0cbf0c3c42f4d44533b0e1b7ade686d068bc7af7b1923d8c2ec8e",
+        "uncompressed_bytes": 483956232,
+        "uncompressed_sha256": "dff9dc82cfbc64215f33006c56bdee6e532ca6b8589809a41ba4bd044bd68a87"
+      },
+      "label": "origin-4096-0"
+    },
+    {
+      "diagnosis": {
+        "counts": {
+          "both_numerator_phases": 4,
+          "opposite_disjoint_source": 2,
+          "opposite_disjoint_target": 2,
+          "opposite_equal_source": 2,
+          "opposite_equal_target": 2,
+          "opposite_phase_pairs_same_output": 4,
+          "output_width_groups": 8187,
+          "phase_0_only_groups": 2062,
+          "phase_1_only_groups": 6121
+        },
+        "examples": {
+          "opposite_disjoint_source": {
+            "bits": 2050,
+            "equal_source": false,
+            "equal_target": true,
+            "node_ids": [
+              15354,
+              15353
+            ],
+            "output": 0
+          },
+          "opposite_disjoint_target": {
+            "bits": 4097,
+            "equal_source": true,
+            "equal_target": false,
+            "node_ids": [
+              12288,
+              12290
+            ],
+            "output": 0
+          }
+        },
+        "input_whole_half_phase_counts": {
+          "0": 2066,
+          "1": 6128
+        },
+        "pair_tests": 4,
+        "status": "complete"
+      },
+      "full_record": {
+        "bytes": 77708701,
+        "packaging_seconds": 23.383519917028025,
+        "path": "code/results/shared-inverse-residuals-origin-4096-1.json.gz",
+        "sha256": "5db61c469f22ddfe28a2118a520e8c16b64cb88f59277414ebe5f6b9b7e94939",
+        "uncompressed_bytes": 483820551,
+        "uncompressed_sha256": "8dd7e8f01605f962cee35c48e099168a694464b953efede9691e2a5e3349d287"
+      },
+      "label": "origin-4096-1"
+    }
+  ],
+  "max_pairs_per_case": 1000000,
+  "schema": "shared-residual-pattern-audit-v1",
+  "scope": "Read-only exact descriptor/mask diagnosis; zero producer, inverse, root or residual-evaluation calls.",
+  "seconds": 20.705635167076252,
+  "source": {
+    "bytes": 7155,
+    "path": "code/audit_shared_residual_patterns.py",
+    "sha256": "b877075d223154583b9c5aa1baf57b3bc4d519ab4ed2572532072176afa158a1"
+  },
+  "summary": {
+    "bytes": 42134,
+    "path": "code/results/shared-inverse-residuals-large-summary.json",
+    "sha256": "6e85d774d13ea8ab43aae5a1c129bc9fcc9f47dc4c601db84238c68b3e5d9ddb"
+  }
+}

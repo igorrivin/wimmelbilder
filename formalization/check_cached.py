@@ -120,6 +120,8 @@ MODULES = (
     'PrefixBudgetRecurrence',
     'ResidualMenuLowerBound',
     'VisitedProfileCap',
+    'ComplementaryLiftFusion',
+    'ResidualNormalizationPotential',
 )
 
 
