@@ -758,7 +758,15 @@ nonincrease and a per-level incidence bound. Actual kernel dimensions,
 coefficient certificates and evaluation costs remain separate; see
 [the scope note](../notes/kernel-dimension-descent-formalization.md).
 
-The library now has 138 theorem-bearing modules
+[HalfturnPolarCompletion](Wimmelbilder/HalfturnPolarCompletion.lean)
+checks actual characteristic-two bilinear and tensor coefficient identities:
+two polars express a fixed-vector mixed coefficient, paired scale/half-turn
+diagonals and polars lift through a supplied section, and finite exact
+coefficient certificates transport through the actual tensor map. Root
+constants, acquisition and multilevel packet formulas remain ordinary; see
+[the scope note](../notes/halfturn-polar-completion-formalization.md).
+
+The library now has 139 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

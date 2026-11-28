@@ -136,3 +136,4 @@ import Wimmelbilder.ScaleSumTransfer
 import Wimmelbilder.PersistentTensorCells
 import Wimmelbilder.SharedProbePrefixCoupling
 import Wimmelbilder.KernelDimensionDescent
+import Wimmelbilder.HalfturnPolarCompletion

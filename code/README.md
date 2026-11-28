@@ -1163,3 +1163,11 @@ with the declared output destinations absent:
 The retained declaration and sources must match. The original successful
 run and its capped outcomes are preserved; this command is for a separate
 reproduction, not an in-place overwrite.
+
+The [root-packet compiler](root_lift_packets.py) evaluates complete or
+interval-clipped scale fibers from one lower modular-interval seed. It
+visits at most four lower roots and never lists the implicit upper scales.
+The [implementation note](../notes/root-lift-packet-implementation.md)
+states the exact interface, bounds and retained cap prefixes. The source
+has passed static review; its separate fixed controls are being prepared.
+It does not alter the earlier feature prototype or its frozen menus.

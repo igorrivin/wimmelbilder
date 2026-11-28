@@ -149,6 +149,7 @@ MODULES = (
     'PersistentTensorCells',
     'SharedProbePrefixCoupling',
     'KernelDimensionDescent',
+    'HalfturnPolarCompletion',
 )
 
 

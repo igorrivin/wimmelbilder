@@ -406,6 +406,19 @@ resulting linear combinations of bounded-source restricted masks within
 the charged representation. A scalar lower answer cannot supply the
 coefficient lift, and new source families remain in the acquisition law.
 
+[Coefficient completion by root packets](halfturn-root-certificate-completion.md)
+now gives explicit low-by-low polar certificates and a shared lower-table
+construction. Complete and interval-clipped scale packets have an
+implemented polynomial readout using at most four lower roots. The full
+lift fiber can therefore remain implicit, even through repeated mixed
+section lifts. The other lift, extending both operands by zero, has an
+exact correlated carry correction. Acquiring those carry coordinates
+and a complete lower coefficient table is the next concrete operation.
+Canonical section closure can add directions beyond the earlier kernel
+space; every such addition is charged by the acquisition potential.
+Small pointwise cost of a carry predicate does not yet provide its
+whole-family coordinates or generating value.
+
 The following structural checkpoint is a decomposition/progress theorem:
 do the reached prefix expressions admit enough such aligned pieces while
 the complete retained representation has polynomial expected visited

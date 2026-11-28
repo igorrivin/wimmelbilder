@@ -28,6 +28,8 @@ For a specified nested interval family, three public origins reduce every residu
 
 **The next target is a stronger residual evaluator or joint contraction with [polynomial expected total work](notes/expected-visited-contraction.md) for each fixed input, along its actually visited prefixes.** Rare expensive seeds are allowed; shared acquisition, rejected attempts and verification all remain charged. The score obstruction concerns the current cost estimate, not actual runtime or arbitrary tensor contraction. Numerical results remain in the working notes.
 
+Complete and interval-clipped root packets now have an exact compiler: exponentially many lifted scales are evaluated through at most four lower roots. The paired tensor identities are Lean-checked. Extending both operands by zero introduces an explicit correlated carry mask; acquiring these masks and a shared coefficient table is the next construction step.
+
 The [manuscript](manuscript/conditional-annihilators-and-feedback.md) contains the mathematical development. The [adaptive roadmap](notes/adaptive-critical-path.md) identifies the next proof steps, and the [complexity table](notes/complexity-for-blake.md) separates established bounds from their remaining hypotheses.
 
 ## Repository

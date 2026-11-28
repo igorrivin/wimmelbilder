@@ -8707,3 +8707,122 @@ language, together with acquisition of the projected root certificates,
 are the remaining construction requirements. Their successful joint
 first moment can enter Section 128; the dimension bound alone does not
 supply that probability or work law.
+
+## 130. Coefficient completion by compiled root packets
+
+Let $M=2^k$, and use binary functions on its odd residues. For dyadic
+$H\mid M$, write $s_H^M$ for extension by zero from the canonical odd
+residues below $H$, and $\iota_H^M$ for periodic pullback. In a single
+step $M=2H$, set $j=1+H$, $J=T_j$ and $q=1+J$. Then
+$qs=\iota$, $J\iota=\iota$ and $qT_c=T_cq$.
+
+For $D_c(f)=f\otimes T_cf$ and
+$P_c(f,g)=f\otimes T_cg+g\otimes T_cf$, expansion gives
+$$
+ P_1(x,b)+P_j(x,b)=b\otimes a
+ \quad\text{if }x+Jx=a\text{ and }Jb=b.
+$$
+Taking $x=s(\mathrm{res}\,a)$ gives an actual two-polar coefficient
+certificate for every low-by-low tensor. Its kernel constant is zero.
+For $F_H^M=s_H^M\otimes\iota_H^M$,
+$$
+ \begin{aligned}
+ F_H^M(D_c(a))&=D_c(sa)+D_{jc}(sa),\\
+ F_H^M(P_c(a,b))&=P_c(sa,sb)+P_{jc}(sa,sb).
+ \end{aligned}
+$$
+These local identities, their actual tensor maps and transport of finite
+coefficient certificates are Lean-checked in `HalfturnPolarCompletion`.
+The section need not intertwine the scale action; the proof uses the
+intertwining of $\iota$ and the displayed section relation.
+
+Repeated paired lifting can be compiled directly. For
+$C_{M,H}(c)=\{c'\in G_M:c'\equiv c\pmod H\}$,
+$$
+ \sum_{c'\in C_{M,H}(c)}D_{c'}(s_H^Ma)
+                  =(s_H^Ma)\otimes\iota_H^M(T_ca).
+$$
+Indeed, at a fixed second argument $y$, the points $c'^{-1}y$ visit
+every lift of $c^{-1}y\pmod H$ once, and only its canonical
+representative lies in the section. The analogous polar identity follows
+by linearity. Sections and inclusions compose, so a chain of these
+mixed lifts remains one packet. Its $M/H$ individual scales are never
+needed for its coefficient description or scalar readout.
+
+Even a supplied subset $C\subseteq C_{M,H}(c)$ has an exact readout:
+$$
+ \boxed{
+ K_M\left(N;\sum_{c'\in C}D_{c'}(s_H^Ma)\right)
+ =\sum_{\substack{0<x<H\\x^2\equiv c^{-1}N\pmod H}}
+                  a(x)[Nx^{-2}\bmod M\in C].}
+$$
+For each canonical $x<H$, the only possible upper scale is
+$Nx^{-2}\pmod M$. There are at most four lower roots. Thus the
+membership representation of $C$ is queried at most four times;
+its acquisition and evaluation are charged. Every polar packet has
+value zero.
+
+For a raw modular-interval seed and a complete scale fiber, the
+implemented compiler takes $O(k+h^2)$ bit work, where $H=2^h$.
+Restricting the upper scales to one supplied interval takes
+$O(k^2+h^2)$, including the upper inversions. Inputs and the returned
+certificate have $O(k+h)$ bits up to fixed record overhead. These are
+ordinary bit-complexity bounds for an explicitly supplied packet, with
+no factor depending on $2^{k-h}$. They do not acquire a packet expression
+for a general prefix tensor.
+
+There is also an exact coefficient description for a clipped packet.
+For $y\in G_M$, put $z=c^{-1}y\bmod H$ and
+$c_y=yz^{-1}\bmod M$. Its two factors are $s_H^Ma$ and
+$g(y)=a(z)[c_y\in C]$. Pointwise evaluation is polynomial for the
+stated membership class. Acquiring the whole function's coordinates or
+generating value is a separate operation.
+
+This distinction appears in the other section lift. Let $H\mid K$,
+$M=2K$, $U=s_K^M\otimes s_K^M$, and
+$C=\{c'<K:c'\equiv c\pmod H\}$. Write $a_0=s_H^Ka$ and, on
+$0<y<K$,
+$$
+ e_a(y)=a(z)[c_y\ge K],\qquad
+ z=c^{-1}y\bmod H,\quad c_y=yz^{-1}\bmod(2K).
+$$
+The exact correction is
+$$
+ U\bigl(F_H^K(D_c(a))\bigr)
+   =\sum_{c'\in C}D_{c'}(s_H^Ma)+F_K^M(a_0\otimes e_a).
+$$
+The two second-leg indicators are respectively $[y<K]$ and $[c_y<K]$.
+Their sum is invariant under $y\mapsto y+K$ and restricts to the
+displayed carry mask. For a clipped lower scale set $C_0$, replace its
+condition by $[c_y\in C_0+K]$. Polar corrections retain both ordered
+mixed terms.
+
+The carry has an explicit public formula. Writing the integer
+$t=(y-cz)/H$, possibly negative,
+$$
+ c_y=c+H\bigl(tz^{-1}\bmod(2K/H)\bigr).
+$$
+For $H=K$ this simplifies to
+$e_a(y)=a(z)[(cz\bmod2K)\ge K]$, with $y=cz\bmod K$.
+The correlation between $z$ and the carry condition remains in the
+coefficient function.
+
+Suppose a lower shared space $W$ has acquired coefficient certificates
+for every basis tensor, and acquired coordinates for all seeds,
+companions and carry images used in those certificates. Then the same
+table completes every tensor on $sW+\iota W$: pure-section tensors use
+the displayed carry correction followed by the table; mixed tensors use
+$F$; low-by-low tensors use two polar rows. All output coefficients and
+actual top constants are retained. Work is polynomial in the supplied
+table, coordinate and membership sizes.
+
+This canonical completion is a direct sum of dimension $2\dim W$.
+An arbitrary earlier feature space need not fit it using only the
+previous descended kernel: its two half restrictions can add directions.
+Those directions enter the acquisition increments of Section 129.
+Taking the full lower function space always supplies a finite table,
+using $\delta_x\otimes\delta_y=D_{yx^{-1}}(\delta_x)$, but is
+exponential in the width. The construction target is now acquisition
+of the correlated carry coordinates and shared table with a useful
+joint-size law. Complete or clipped packet readout itself no longer
+requires an expanded scale enumeration.
