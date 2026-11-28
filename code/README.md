@@ -1316,3 +1316,15 @@ allocation and supply no prefix answer. The version 2 checker preserves
 the original zero-call metadata failure and uses a checked declaration
 round trip. Its [fixed protocol](../notes/actual-prefix-alignment-checker-v2-plan.md)
 records fresh destinations, all caps and the unchanged arithmetic inputs.
+
+The [retained-prefix solver](retained_prefix_alignment_readout.py) extends
+that frozen engine to retained cuts and previously certified exclusions.
+Its [central-rank controls](../notes/retained-prefix-central-rank-controls.md)
+completed all 16 fixed API controls and 47 declared acquisitions on six
+10-bit inputs. Exhaustive rank distributions at ten histories have no
+readable central cut or one-third mass reduction, but have positive mean
+mass reductions already supplied by the baseline. The 37 leaf histories
+stopped at the declared horizon. All certificates, failures, archive hashes
+and closing ledgers are retained. These controls use the dense engine;
+they do not measure the prospective fast-moment implementation or supply
+a general drift law.
