@@ -167,6 +167,8 @@ MODULES = (
     'GuardedCarryMask',
     'LazyGramExpectation',
     'CachedPrefixLift',
+    'QuarterPrefixCarry',
+    'DiagonalPrefixQuotient',
 )
 
 

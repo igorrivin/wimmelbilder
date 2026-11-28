@@ -147,6 +147,17 @@ only a proved pair-readout family enlarges the fully readable block $W$.
 
 ## 4. The actual fixed-input acquisition law still needed
 
+The [diagonal quotient refinement](diagonal-prefix-quotient.md) now
+provides a concrete local output state for this step. It has $O(n)$
+total defect injections and, after a positive upper branch, at most two
+unresolved directions before the next answer. The acquired intersection
+gain is therefore a precise progress observable. A conditional paid-cost
+bound by $B(n)$ times expected gain would give $O(nB(n))$ acquisition
+work. This counts the cost of every rejected or dependent proposal; it
+does not follow from the state dimension alone. Under the untransported
+common-support premise, acquire outside-support kernels before paying
+for Gram entries; otherwise retain the full global-row intersection.
+
 Use the [fixed-width upper-child schedule](fixed-width-factor-prefix-rows.md)
 on each fixed distinct odd semiprime $N$. It supplies at most $O(h)$
 queried branches, one cofactor-tightened rectangle per upper child at

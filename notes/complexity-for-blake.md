@@ -30,6 +30,14 @@ $\max(a,r+3,p+2)$ for $h\le n$. These are whole-path counts; a further
 query-count multiplier would count the queries twice. No useful fixed-$N$
 catalogue-selection law is established by the pairwise result.
 
+The [actual prefix quotient](diagonal-prefix-quotient.md) now bounds total
+local defect injections by $O(n)$. A conditional whole-attempt law
+$\mathbb E[C_j\mid\mathcal H_j]\le B(n)\mathbb E[G_j\mid\mathcal H_j]$
+would therefore give $O(nB(n))$ expected acquisition work. After the
+first positive upper branch, at most two local coefficient directions
+remain unresolved before a query answer. Acquiring a useful relation,
+with all failures paid, is the substantive remaining premise.
+
 The same distinction applies to the other routes: constructing a useful
 arithmetic representation or source is separate from applying it.
 Polynomial closure, exact small contractions and checked readout identities
@@ -70,6 +78,8 @@ output bits. These symbols are local to that row.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
+| [Actual diagonal prefix quotient](diagonal-prefix-quotient.md) | $t\le t_0+q=O(n)$ obligations and total defect injection; active defect at most one between queries and two before the next answer after the first positive upper branch. Conditional expected acquisition $O(nB(n))$ under the paid-gain law | Exact coefficient refinement and finite ledger are Lean-checked; arithmetic partition, ranks and promise consequences are ordinary. All empty-window cuts and outside tensor components survive. Common-support localization can precede Gram costs; global rows require full intersection. The useful acquisition law remains to be proved. |
+| [Base-five quarter and periodic family](base-five-quarter-prefix.md) | Two compact-mask calls per descriptor at $z^2$; $O(Rh^3+Ph^2)$ acquired pair arithmetic. Quarter prefix uses two descriptors plus coarse masks; periodic mixed pairs reduce to lower Gram values | Actual quarter arithmetic and square-sample cost are Lean-checked; group, root, multiscale and runtime realization are ordinary. No base-five numerical implementation yet. Literal sections, arbitrary deeper guards and base-three/base-five mixed pairs are not automatically acquired. |
 | [Readable carry-orbit prefixes](carry-orbit-prefix-contraction.md) and [cached endpoint lifts](cached-orbit-prefix-readout.md) | At most four existing compact-mask requests per translated $F_r$, all at $z^4$; $O(Rh^3+Ph^2)$ arithmetic for $R$ acquired descriptors and $P$ pair readouts. An acquired $t$-feature basis has a fully readable $t\times t$ Gram block | Coherent lifts modulo $2K$ and unreduced pair-endpoint sums retain their phases. Cached descriptor/eager Gram acquisition has passed [small and 2048/4096-bit controls](gate-prefix-controls.md); large field evaluations were outside that protocol. Two coarse masks extend the mathematical family to the physical half-prefix and its multiplicative translates. General threshold acquisition remains open. |
 | [Lazy readable-block contraction](gate-prefix-critical-path.md) | Whole-path mean bound $\mathbb E A+O(h^3\mathbb E R+h^2\mathbb E P)$; mean degrees $a,r,p$ give $\max(a,r+3,p+2)$ when $h\le n$. A readable $t$-dimensional block leaves $d^2-t^2$ residual coordinates | Lazy caching/block integration remains proposed. Correct every source-row RHS by its contracted value; all cache access, field/coordinate work, reductions, provenance, failed acquisitions and verification stay in $A$. Reacquisition is paid again. Correlation is allowed; a useful fixed-$N$ acquisition/progress law is still required. |
 | [Two correction blocks with one intervening multiplication](two-block-carry-amalgamation.md) | $E_3^bT_sE_3^a$ has a three-dimensional affine-band encoding, independent of the two block lengths. Output-prefix restrictions preserve that dimension; fixed $(h,a,s,\alpha,p)$ share one cone catalogue | Actual index multiplication, both gated paths, unique quotient witnesses and final output are Lean-checked. Ordinary polynomial acquisition is in modulus width $h$ and the other encoded inputs. Further separated blocks may add quotients. The generic three-band interface extends the current runner; denominator evaluations can vary between queries. |

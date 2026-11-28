@@ -32,6 +32,8 @@ Complete and interval-clipped root packets now have an exact compiler: exponenti
 
 At a fixed width, canonical scale-three corrections reduce to two polynomials of degree below the width; an implemented normalizer acquires their affine descriptors. Two correction blocks separated by one multiplication still admit a three-dimensional representation, including output prefixes. A translated carry-prefix family has exact pair readout and contains physical half-prefixes after adding two coarse masks. Cached endpoint lifts give $O(Rh^3+Ph^2)$ arithmetic for $R$ acquired descriptors and $P$ requested pairs. The implemented descriptor and eager pair readout have passed independent small and 2048/4096-bit controls; lazy shared caching remains a proposed integration. The next target is a public acquisition law with polynomial expected total work on the actual visited factor-prefix tensors, including all remaining coordinate, elimination and failed-attempt costs.
 
+The actual prefix queries now have an explicit diagonal quotient. Each reached cut adds at most one unresolved direction; after a positive upper branch, at most two remain before the next answer. The next probability theorem must bound the paid cost of acquiring a useful relation in this state. A base-five extension also supplies exact quarter-prefix and periodic multiscale readouts.
+
 The [manuscript](manuscript/conditional-annihilators-and-feedback.md) contains the mathematical development. The [adaptive roadmap](notes/adaptive-critical-path.md) identifies the next proof steps, and the [complexity table](notes/complexity-for-blake.md) separates established bounds from their remaining hypotheses.
 
 ## Repository

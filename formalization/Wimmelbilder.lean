@@ -154,3 +154,5 @@ import Wimmelbilder.OrbitPrefixContraction
 import Wimmelbilder.GuardedCarryMask
 import Wimmelbilder.LazyGramExpectation
 import Wimmelbilder.CachedPrefixLift
+import Wimmelbilder.QuarterPrefixCarry
+import Wimmelbilder.DiagonalPrefixQuotient

@@ -890,7 +890,20 @@ recovery and the retained endpoint-shift phase. The modular-unit
 realization and quadratic amortized pair cost are ordinary consequences;
 see [the derivation](../notes/cached-orbit-prefix-readout.md).
 
-The library now has 156 theorem-bearing modules
+[QuarterPrefixCarry](Wimmelbilder/QuarterPrefixCarry.lean) checks actual
+quarter-threshold carries, their residue-class compact-mask arithmetic
+and finite shared-cost preservation under squaring. The base-five group,
+root and periodic multiscale realization remains ordinary; see
+[the scope note](../notes/quarter-prefix-carry-formalization.md).
+
+[DiagonalPrefixQuotient](Wimmelbilder/DiagonalPrefixQuotient.lean) checks
+injective coefficient duplication, finite row-sum and relation-submodule
+preservation, and the finite defect ledger. Arithmetic partitions, actual
+ranks, promise-based active cells and expected acquisition costs have
+separate ordinary arguments; see
+[the scope note](../notes/diagonal-prefix-quotient-formalization.md).
+
+The library now has 158 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

@@ -10,6 +10,33 @@ constructed or sampled publicly, with their costs included.
 
 ## Current tensor branch
 
+The acquisition target now has an explicit
+[diagonal prefix quotient](diagonal-prefix-quotient.md). Refining only
+reached cuts leaves $t=O(n+q)$ safe cell obligations; full tensor
+intersection with readable and correctly valued rows supplies their
+known relation space. Each split injects at most one defect. On the
+semiprime promise, certified branches give individual zeros outside the
+chosen interval. After the first positive upper branch the active defect
+is at most one between queries and two before the next answer.
+
+This gives the next probability theorem a specific form: while a target
+is unreadable, expected whole-attempt cost must be at most $B(n)$ times
+expected certified local gain. A polynomial $B$ would give $O(nB(n))$
+expected acquisition work, plus the separately charged branch work.
+All failed proposals, coordinates, reductions and provenance belong to
+that cost. The small defect alone supplies no useful sampler. For the
+untransported common-support menu, outside-support kernels can reject an
+unhelpful catalogue before Gram acquisition; global rows retain the full
+intersection and cannot be projected onto the local cells.
+
+The [base-five refinement](base-five-quarter-prefix.md) supplies another
+readable block: two compact-mask calls per descriptor, physical half and
+quarter prefixes, and exact mixed readout with proper periodic lower
+lifts. Its arithmetic core is Lean-checked; this variant has no numerical
+implementation yet. Literal sections and products with finer guards
+remain separate. Base-three and base-five squares may both enter the
+valued span, but their mixed Gram block is not assumed known.
+
 The immediate acquired readout family is now
 [translated carry-orbit prefixes](carry-orbit-prefix-contraction.md).
 Each descriptor has a constant number of existing compact-mask
