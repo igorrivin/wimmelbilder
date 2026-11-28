@@ -1,15 +1,18 @@
 # Auxiliary-prefix alignment controls
 
-**Current status:** the fixed small phase completed once and passed all 30
-prescribed outcomes. The six-case wide phase has been launched once and is
-still running; no wide completion or gain is reported here yet. No source,
-recipe, cap or failed case has been changed or retried.
+**Current status:** both fixed phases completed once. All 30 small outcomes
+and six wide outcomes passed their declared checks. The wide phase produced
+two complete readouts and four retained certificate-budget exits; it did
+not produce six completed readouts. No source, recipe, cap or failed case
+was changed or retried.
 
 The small controls demonstrate the prescribed point-baseline improvement on
 N=143 while preserving the original safe query labels. None of the eleven
 completed small cases gained a **local relation** from the complete alignment
-menu beyond its point baseline. These are fixed-instance observations, not
-a general success or averaging law.
+menu beyond its point baseline. The two completed wide baseline cases also
+have no local alignment gain. The four capped wide packet cases supply no
+completed C table or target answer. These are fixed-instance observations,
+not a general success or averaging law.
 
 ## Protocol and independent evidence
 
@@ -38,11 +41,20 @@ objects and acquired/checked footers, and the aggregate producer, primitive,
 status and packaging ledgers. It invoked no producer, helper or arithmetic
 reference. All 30 archive directories contain their declared files.
 
+The terminal wide-artifact audit checked the same frozen bindings, its
+accepted-small binding, all six declared cases and restored objects, every
+compressed/decoded manifest and footer, exact directory contents, and the
+aggregate producer, primitive, status and packaging ledgers. It also bound
+the final CLI closing transcript. This was a saved-byte audit, with no
+producer, helper or arithmetic-reference rerun.
+
 Small archives contain **17,205 records**, **21,887,225 decoded bytes**, and
 **1,236,729 compressed bytes**. The preparation archive contains 102 records;
 its forced slice round trip and five rejection checks passed with zero
 producer/reference calls. Declaration used the actual bounded JSON
 serialization round trip. Both stages completed once before the small run.
+Wide archives contain **42,133 records**, **112,674,788 decoded bytes**, and
+**27,046,280 compressed bytes**.
 
 ## Small outcomes
 
@@ -111,7 +123,7 @@ rejections. The eight resource cases retain the exact causes:
 the row control retains its promise prefix; the primitive guard stops before
 a primitive record is entered. No capped result supplies a final answer.
 
-## Wide phase: running
+## Wide outcomes
 
 The fixed six calls use the already prime-certified 2048- and 4096-bit N,
 with the public class index h=n/2−1 and the class median rank. At each width,
@@ -121,13 +133,40 @@ These are actual class queries on the full-width N, not surrogate small
 geometry or deliberate zero-variable caps. The true-class premise is supplied
 by the saved certificates; no new primality check or factorization is run.
 
-This section will be replaced by the terminal saved outcomes and archive
-audit. A producer resource exit would remain a paid prefix with no answer;
-reference, packaging or integrity failure would stop the unattempted suffix.
-No alternate packet, multiplier, cap or replacement fixture is permitted in
-this version.
+| Width | Tier | Full cells E | Original labels q | Complete reference scales | Producer outcome | Producer seconds |
+|---|---|---:|---:|---:|---|---:|
+| 2048 | base | 8 | 2 | 143 | complete | 0.133155 |
+| 2048 | source preimages | 14 | 2 | 491 | certificate cap | 0.293271 |
+| 2048 | source and window preimages | 17 | 2 | 702 | certificate cap | 0.304721 |
+| 4096 | base | 8 | 2 | 147 | complete | 0.244054 |
+| 4096 | source preimages | 14 | 2 | 495 | certificate cap | 0.399260 |
+| 4096 | source and window preimages | 17 | 2 | 714 | certificate cap | 0.374265 |
 
-## Paid work and timing recorded so far
+All four resource exits have exact cause `max_certificate_bits` at the
+`sparse_graph` stage. This is the producer's one-billion-bit logical
+certificate reservation ceiling, not an archive-byte limit. All acquired
+rows, helper results, graph/selector prefixes and their charges were
+retained. There was no retry, cap increase, alternate packet or replacement
+fixture. No phase-level reference, packaging or integrity failure occurred.
+
+For each completed baseline, A=B=C has relation dimension one and value
+table `[0, null, null, 1]` on the two original labels. Both labels survive,
+the median query remains unreadable, and candidate mass equals the initial
+class mass. Those masses have bit lengths **1022** and **2046**, respectively;
+two surviving labels do not mean two surviving integers. Each completed
+case retains one full-menu miss. All six cases have zero separator hits;
+the four partial separator scans do not count as completed misses.
+
+The independent reference nevertheless acquired the complete catalogue and
+graph/menu oracle for all six completed geometries, including the four
+producer caps: **2,692 reference scales** and **381,467 overlap-count
+setups**, with **409,471,488 floor-reciprocity iterations**. It verified
+the reached producer prefixes against that complete reference. The capped
+outcome reports deliberately omit final linear and one-hot tables. The
+complete reference work does not turn a capped producer into a completed
+readout or license a C-gain conclusion for those four packet cases.
+
+## Paid work and timing
 
 The small phase took **18.247362 seconds** through its pre-summary-write
 snapshot; the sum of measured producer intervals was **0.674263 seconds**.
@@ -135,16 +174,22 @@ The difference includes independent oracle/replay, metadata and archive work.
 These are one-run timings, not an asymptotic estimate or a producer-only
 measurement of complete factoring work.
 
-| Small-phase ledger | Selected bit-work charge |
-|---|---:|
-| Producer operational work | 3,791,364,458 |
-| Producer outer diagnostic allowances | 3,670,016 |
-| Independent arithmetic/reference replay | 114,767,465,648 |
-| Parent-entry/policy ledger | 95,457,408 |
-| Structural framing ledger | 1,926,556,361 |
-| Metadata loading ledger | 7,480,247,488 |
-| Case archive packaging | 19,509,065,600 |
-| Metadata/recipe packaging through final summary write | 1,000,338,918,560 |
+The wide phase took **5,706.602814 seconds** through its pre-summary-write
+snapshot. Its six producer intervals sum to **1.748725 seconds**. The phase
+also includes the complete independent wide oracle, all prefix replay and
+archive work; its duration must not be labelled producer runtime. Conversely,
+the short capped producer intervals do not measure completed packet readouts.
+
+| Ledger | Small selected bit-work charge | Wide selected bit-work charge |
+|---|---:|---:|
+| Producer operational work | 3,791,364,458 | 24,695,676,464,569 |
+| Producer outer diagnostic allowances | 3,670,016 | 786,432 |
+| Independent arithmetic/reference replay | 114,767,465,648 | 335,364,989,872,059,256 |
+| Parent-entry/policy ledger | 95,457,408 | 70,291,584 |
+| Structural framing ledger | 1,926,556,361 | 3,200,817,299 |
+| Metadata loading ledger | 7,480,247,488 | 7,490,545,664 |
+| Case archive packaging | 19,509,065,600 | 111,535,253,783,296 |
+| Metadata/recipe packaging through final summary write | 1,000,338,918,560 | 1,024,535,220,256 |
 
 The disjoint small-phase total through the final summary write is
 **1,147,912,745,539** selected bits. The
@@ -155,27 +200,43 @@ framing ledgers equal their summary snapshots; final summary serialization
 adds **30,742,752** selected bits and 57,563 emitted/hash bytes to metadata
 packaging.
 
+The [wide closing transcript](../code/results/auxiliary-prefix-alignment-large-closing.json)
+binds its final summary and retains its closing counters. Case, loading,
+policy and framing ledgers equal the saved summary snapshots. Final wide
+summary serialization adds **12,107,614,752** selected bits and **47,925**
+emitted/hash bytes. The disjoint closed wide total is
+**335,502,256,099,968,356** selected bits.
+
 | Completed stage | Disjoint selected bit-work charge through its final write |
 |---|---:|
 | Preparation, including metadata audit | 5,125,680,311 |
 | Declaration, including loading and recipe acquisition | 1,154,711,788,032 |
 | Small phase, including producer, reference and packaging | 1,147,912,745,539 |
-| Total of these three completed stages | 2,307,750,213,882 |
+| Wide phase, including all six outcomes and complete reference work | 335,502,256,099,968,356 |
+| Total of the four completed stages | 335,504,563,850,182,238 |
 
 The final CLI stdout serialization, subsequent transcript transcription and
 this read-only audit are outside those recorded ledgers. The total is a sum
 of the declared selected-work proxies, not a measurement of all machine
-instructions. It includes no charge or result inferred for the running wide
-phase.
+instructions. Every capped wide producer outcome and its subsequent reference
+work remains in the total.
 
-The producer total already contains its 1,145 complete sparse child calls,
+The small producer total already contains its 1,145 complete sparse child calls,
 including their operational work and diagnostic allowances. They are not
 added again. There were 197 completed outer primitive calls (185 inverses
 and 12 root calls); their retained diagnostic proxies are contained in the
 producer's prepaid helper allowances. Constructor entry costs are in the
 parent ledger, including the two calls before a producer meter existed.
 
-Maximum producer logical payload was 452,794,719 bits and maximum producer
+The wide producer total similarly already contains **864 completed sparse
+child calls**, their operational work and diagnostic allowances, plus the
+outer prepaid allowances for **96 completed primitive calls**: 90 inverses
+and six identity-root calls. None is charged again from its diagnostic
+ledger. There were 870 completed scale records including six identity
+graphs. Zero hits means selected alignment-row/root acquisition on a hit
+was not exercised by this phase either.
+
+Small-phase maximum producer logical payload was 452,794,719 bits and maximum producer
 certificate reservation was 452,312,372 bits. The independent reference peak
 was 185,338,952 logical bits. These ledgers are conservative logical
 reservations, not measured resident memory; separate loading, framing and
@@ -183,6 +244,13 @@ packaging storage must not be silently identified with this reference peak.
 The repeated public recipe construction is charged inside its declared
 10^12-bit packaging allowance; its contained diagnostic ledger is not a
 second charge.
+
+For the wide phase, the corresponding producer logical-payload peak is
+**999,603,052 bits**, its maximum certificate reservation is
+**998,797,160 bits**, and the independent reference peak is
+**356,518,856 logical bits**. These remain reservation proxies rather than
+resident-memory measurements. The wide reference records 413,480,668 charged
+operations under its declared phase ceiling.
 
 ## Bindings and scope
 
@@ -196,6 +264,8 @@ second charge.
 | [Declaration](../code/results/auxiliary-prefix-alignment-declaration.json) | `f84fe78a81f6663d9fb932308d3f8d5fd63908a2f68a98c11b02aa7cc15ef3e1` |
 | [Small summary](../code/results/auxiliary-prefix-alignment-small.json) | `446afedfd9f3e7e433fcf5db39a025d9b770b9774cd934168e3860c3dedb5f13` |
 | [Completed-stage closing ledgers](../code/results/auxiliary-prefix-alignment-small-closing.json) | `db85caa04244d9dc794d64c1fc2a61fe9614adc0f1800b6e20b2a98713b45fd4` |
+| [Wide summary](../code/results/auxiliary-prefix-alignment-large.json) | `ac0494fcb11d820cd93c9aab3325fdc032dbffd0a70159e22be60ec5b871d01d` |
+| [Wide closing ledger](../code/results/auxiliary-prefix-alignment-large-closing.json) | `a2dcad2d60aab99c943434dc90a31eb9aac0e50c9a9c716136f280242a0b299a` |
 
 The declaration retains all transitive source bindings, fixture certificates,
 30/6 requests and caps. Summaries retain every case manifest and raw/compressed
@@ -206,6 +276,7 @@ The [median three-packet obstruction](median-three-packet-obstruction.md)
 concerns the span of the specifically supplied packets. It does not prove
 that the complete alignment family on the resulting partition cannot gain a
 local relation. Conversely, a completed C result is about the requested
-local family, not every global row. Neither the small point gains nor any
-future result of this fixed six-case phase establishes a uniform class
-selector, useful mass drift, or an expected factoring bound.
+local family, not every global row. The four wide caps leave their requested
+complete producer readouts unresolved. Neither the small point gains nor
+these six fixed wide outcomes establish a uniform class selector, useful
+mass drift, or an expected factoring bound.

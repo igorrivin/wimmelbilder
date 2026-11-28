@@ -1339,7 +1339,10 @@ controls passed: eleven complete readouts, one false-class contradiction,
 eight invalid inputs, two constructor rejections and eight retained resource
 exits. The prescribed singleton refinements improve the point baseline on
 N=143; none of the eleven complete cases gains a local relation from alignment
-beyond that baseline. The six genuine-width class calls are still running.
-The [controls record](../notes/auxiliary-prefix-alignment-controls.md) retains
-the completed small-stage artifacts, hashes and closing costs; it makes no
-terminal wide-phase claim.
+beyond that baseline. The six genuine-width class calls also passed their
+declared checks: two complete baseline readouts have A=B=C and an unreadable
+median query; all four packet cases retain `max_certificate_bits` exits
+without final readouts. The independent complete reference checked all six
+geometries. The [controls record](../notes/auxiliary-prefix-alignment-controls.md)
+retains every outcome, archive binding and closing cost, with producer,
+reference and packaging work separated.
