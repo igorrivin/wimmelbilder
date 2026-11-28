@@ -87,3 +87,6 @@ import Wimmelbilder.BooleanDegreeCancellation
 import Wimmelbilder.AffineXorCompression
 import Wimmelbilder.RowSpaceIntersectionCertificate
 import Wimmelbilder.HyperplaneSignature
+import Wimmelbilder.HyperplaneSignatureCoverage
+import Wimmelbilder.CommonSupportExtraction
+import Wimmelbilder.AffineProfilePotential

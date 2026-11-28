@@ -2,13 +2,13 @@
 
 Thanksgiving, 2026
 
-**Working theoretical manuscript.** This draft proves a conditional expected-polynomial reduction from verified positive relations, together with algebraic certificate constructions and probability bounds for specified acquisition rules. It does not establish an unconditional polynomial-time algorithm. Statements marked **Lean-checked** have corresponding proofs in the repository; other proofs below are ordinary mathematical arguments. Numerical experiments and their outcomes are maintained separately in the working notes and data, outside this manuscript.
+**Working theoretical manuscript.** This draft develops exact affine contraction and shared parity readout for semiprime factorization, a normalized support-volume invariant for tensor joins, and conditional expected-polynomial reductions from relations or bounded-profile constructions. It does not establish an unconditional polynomial-time algorithm. Statements marked **Lean-checked** have corresponding proofs in the repository; other proofs below are ordinary mathematical arguments. Numerical experiments and their outcomes are maintained separately in the working notes and data, outside this manuscript.
 
 ## 1. Parameters and the missing theorem
 
 Let `N = pq`, where `p` and `q` are distinct odd primes, and let `n = bitlength(N)`. We consider public computations using `N` and auxiliary parameters, without being given either factor.
 
-The central route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
+One route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
 A sufficient bounded-attempt interface is polynomial cost and inverse-polynomial success probability. More generally, fresh restarts require a polynomial ratio of mean trial cost to success probability; individual trials may be expensive. Section 24 proves this distinction and a truncation criterion. Efficient arithmetic alone does not establish the success bound.
 
@@ -56,6 +56,14 @@ syndrome elimination. Section 57 extends the message class to affine
 supports with quadratic phases, retaining the cost of their sums.
 Sections 58–59 give a scalar compiler, bound its coefficient precision,
 and convert the original rank-two quadratics into disjoint affine pieces.
+Sections 60–70 develop shared affine families, the sparse cubic carry
+source, global substitution, protected boundaries and direct parity
+moments. Sections 71–73 give complete affine XOR pair recognition and
+exact partner indexing. Sections 74–75 acquire common equations and
+bound randomized support-hull sampling by equation-rank spread.
+Section 76 gives the normalized support volume, its tensor join and
+private-contraction laws, and deterministic or conditional-mean profile
+recurrences sufficient for polynomial expected factor work.
 
 ## 2. Geometric differences and support saturation
 
@@ -4519,8 +4527,16 @@ with $S=(T_0+1)2^{r_0}$, $B=(r_0+1)(V+1)$ and
 $L=1+\lceil\log_2(S(B+1))\rceil$, safe bounds are
 $O(S(B+L)L)$ work and $O(S(B+L))$ stored bits.
 For $r_0=O(\log V)$ this is polynomial in the supplied $T_0,V$ and avoids the quadratic
-candidate-pair dependence on $T_0$. The current producer uses the
-Gaussian pair tester; the signature index is the next implementation.
+candidate-pair dependence on $T_0$. A bounded-rank signature index is
+now implemented, retaining the complete Gaussian test for pairs involving
+higher ranks. Single-row insertion constructs a hit's parent directly.
+For $P$ fallback tests, the corresponding comparison-dictionary bound is
+$\widetilde O((T_0+1)2^{r_0}(V+1)^2+(T_0+P+1)(V+1)^3)$,
+including generic higher-rank parallel-parent normalization.
+The Python implementation records key-work and storage proxies; its hash
+tables are not themselves a worst-case comparison-dictionary guarantee.
+The exact kernel-image and independence statements are checked in
+[HyperplaneSignatureCoverage](../formalization/Wimmelbilder/HyperplaneSignatureCoverage.lean).
 
 There is a dual key family consisting of a space and every
 one-dimensional extension inside a supplied common ambient space $W$.
@@ -4536,3 +4552,243 @@ regimes. They do not give a polynomial key count in unrestricted
 middle ranks. Mixing partial indexes requires an explicit coverage
 argument or a charged fallback. Nor does a fast partner index alone
 bound how many terms the arithmetic contraction acquires.
+
+## 74. Extracting common equations without a pair merge
+
+For an acquired affine XOR factor $f=\sum_{i=1}^T[A_i]$, let $E_i$ be
+the augmented equation space of the nonempty support $A_i$. The common
+core $R=\bigcap_i E_i$ gives the exact identity
+$$
+                              f=[Z(R)]f.
+$$
+It follows termwise, so it does not require a successful pair merge.
+Successive row-space intersections acquire $R$ in
+$O(T(V+1)^3)$ bit work, conservatively. A nonzero common core can be
+imposed on the entire current product, using one solved substitution
+for every factor and every tracked observable. Each support restricts
+to at most one support, with no product generation or multiplicity
+factor. If $h=\dim R$, the live dimension decreases by $h$, and each
+term of this factor loses exactly $h$ equations under the solved chart.
+
+The supplied-support factorization, including arbitrary other factors
+and observables, is checked in
+[CommonSupportExtraction](../formalization/Wimmelbilder/CommonSupportExtraction.lean).
+Acquiring the common row space and integrating this stronger refresh
+into the arithmetic compiler remain separate operations. At most $V$
+successful dimension-reducing passes occur, but all unsuccessful scans
+and other compiler steps must also be charged.
+
+The common core finds equations satisfied by every represented support.
+Parity cancellation may make the support of the sum smaller. The next
+construction acquires the latter's affine hull probabilistically.
+
+## 75. Rank spread and randomized acquisition of the XOR support hull
+
+Assume $T\ge1$ and write
+$$
+ r_- =\min_i\dim E_i,\qquad r_+=\max_i\dim E_i,
+ \qquad \Delta=r_+-r_-.
+$$
+Choose a term uniformly and a point $X$ uniformly from its support.
+Its point law is exactly
+$$
+                 \Pr(X=x)=\frac1T\sum_{i:x\in A_i}2^{\dim E_i-V}.
+$$
+Every point of $\mathrm{supp}(f)$ lies in at least one summand, so
+this mass is at least $1/(T2^{V-r_-})$ there.
+
+A nonzero multilinear Boolean polynomial of degree at most $d\le V$
+has at least $2^{V-d}$ nonzero values. For an elementary induction,
+write $g=g_0+x_Vg_1$. If $g_1=0$, the weight doubles from one fewer
+variable. Otherwise, each nonzero value of $g_1$ contributes one
+nonzero value among $g_0$ and $g_0+g_1$; its degree is at most $d-1$.
+The degree-zero case is constant one. Each rank-$r$ affine indicator
+has degree at most $r$, so nonzero $f$ obeys
+$$
+                         \Pr(f(X)=1)\ge\frac1{T2^\Delta}.
+$$
+
+Let $H$ be an affine hull of already sampled support points. If
+$\mathrm{supp}(f)\not\subseteq H$, an affine form $\ell$ vanishes on
+$H$ but not on all of the support. Then $f\ell$ is nonzero, of degree
+at most $\min(V,r_++1)$, and is supported outside $H$. Hence
+$$
+               \Pr(f(X)=1,\ X\notin H)\ge\frac1{2T2^\Delta}.
+$$
+Empty $H$ satisfies the stronger preceding bound. These estimates hold
+conditionally on the old history when each subsequent sample is fresh.
+
+For $0<\delta<1$, set
+$$
+ M=\left\lceil 2T2^\Delta\log\frac{V+2}{\delta}\right\rceil.
+$$
+Start with the empty hull; enlarge it on each sampled support point
+outside it. Stop after $M$ consecutive failures, resetting the counter
+after each enlargement, or when the hull is the whole space. There
+are at most $V+1$ enlargements. A union bound over at most $V+2$ stages
+shows that the returned hull equals $\mathrm{aff}(\mathrm{supp}(f))$
+with probability at least $1-\delta$, in at most $(V+2)M$ draws. A zero
+function returns the empty hull exactly.
+
+Canonical rows permit uniform support sampling, evaluation of the full
+sum and hull maintenance with polynomial work per draw. Including the
+expected cost of uniform index sampling from random bits, a conservative
+bound is
+$$
+ \widetilde O\!\left(T(T+1)2^\Delta(V+1)^3
+                       \log\frac{V+2}{\delta}\right).
+$$
+Thus logarithmic rank spread gives polynomial expected work in the
+supplied $T,V$, even for large absolute ranks. This is an ordinary proof;
+the sampling procedure and minimum-weight argument are not yet Lean
+formalizations or integrated compiler operations.
+
+Sampled equations carry the stated probability qualification. To use
+them during a factor trial, assign summable conditional error budgets,
+use fresh samples, and verify each returned divisor. Correct hull events
+preserve the exact contraction; an incorrect event may cause a failed
+trial. The total acquired term volume, rank spread and trial success on
+each arithmetic input still require bounds. A product of affine lists
+must not be treated as an already acquired short XOR sum.
+
+## 76. Tensor amalgamation and normalized support volume
+
+There is a single parameter controlling both term count and rank spread.
+For a nonempty acquired list of ranks $r_i$ on $V$ live bits, set
+$$
+ R=\max_i r_i,\qquad
+ S=\sum_i |A_i|,\qquad
+ \Phi=\sum_i2^{R-r_i}=2^{R-V}S.
+$$
+For the empty list define $\Phi=0$. Since every summand in $\Phi$ is
+at least one, and a minimum-rank term contributes $2^\Delta$,
+$$
+                          T\le\Phi,\qquad 2^\Delta\le\Phi.
+$$
+Polynomial $\Phi$ therefore controls both parameters. Unlike spread
+alone, it is monotone under the exact pair reductions already available.
+Replacing two supports by their affine XOR cannot increase the summed
+support cardinality $S$; the parent's rank cannot exceed the larger
+input rank, so the new maximum $R$ also cannot increase. Hence the
+complete list's $\Phi$ cannot increase. This includes parallel merges,
+which can increase spread by lowering only some term ranks.
+
+For a private block of $d$ bits, write $t$ for the rank of a term's
+projected equation space on the retained interface. Every nonempty
+fiber has $2^{d-r+t}$ extensions. Parity keeps precisely the terms
+with $r-t=d$, whose outgoing rank is $r-d$. All surviving terms lose
+the same rank, while other terms disappear. Consequently raw private
+parity projection, duplicate cancellation and subsequent affine XOR
+compression all make $\Phi$ nonincreasing. Installing arbitrary new
+equations is a join and is governed by the separate bound below.
+
+Take blocks with disjoint private coordinates and shared coordinates
+$s$. Let $E_i,F_j$ be their equation spaces, embedded in the joint
+coordinate space. For consistent pairs,
+$$
+ r_{ij}=r_i+q_j-h_{ij},\qquad h_{ij}=\dim(E_i\cap F_j).
+$$
+Every common equation uses only $s$ and the constant coordinate, so
+$h_{ij}$ is the intersection rank of the two interface traces. Let
+$\omega=\max h_{ij}-\min h_{ij}$ over consistent pairs. The acquired
+raw join obeys
+$$
+                         \Phi_{\mathrm{join}}le
+                               2^\omega\Phi_A\Phi_B.
+$$
+Indeed, if $R_C$ is its maximum rank and $h_-=\min h_{ij}$, then
+$R_C\le R_A+R_B-h_-$. Each summand in its profile is at most
+$2^\omega 2^{R_A-r_i}2^{R_B-q_j}$; sum over consistent pairs and bound
+by the sum over all pairs. No independence assumption is used.
+Projection and recompression can only improve this bound.
+
+A public pre-expansion bound uses the interface traces $P_i,Q_j$.
+Let $K$ be their common intersection and put
+$a=\max_i\dim P_i$, $b=\max_j\dim Q_j$, $k=\dim K$. Then
+$$
+                         \omega\le\min(a,b)-k.
+$$
+The traces and their common core are acquired by Gaussian elimination
+in $O((T_A+T_B)(V+1)^3)$ bit work conservatively. Thus the interface
+correction can be bounded without first expanding every pair.
+
+[AffineProfilePotential](../formalization/Wimmelbilder/AffineProfilePotential.lean)
+checks the term-count bound, uniform rank-drop invariance,
+surviving-subset monotonicity and the join inequality from supplied
+rank identities and bounds. Their Gaussian/rank-nullity instantiations,
+pair-compression monotonicity and the probability laws remain ordinary
+proofs.
+
+The sampling law can also use $\Phi$ directly. Choose a term with
+probability $|A_i|/S$, then a uniform point of it. Equivalently, sample
+uniformly from the tagged union of the supplied supports. The point
+law is its covering multiplicity divided by $S$. Minimum weight gives
+$$
+ \Pr(f(X)=1)\ge\frac1\Phi,\qquad
+ \Pr(f(X)=1,\ X\notin H)\ge\frac1{2\Phi}
+$$
+when the relevant support or outside-hull set is nonempty. In Section 75
+replace $T2^\Delta$ by $\Phi$ in the stopping threshold. The resulting
+expected-bit-work bound is conservatively
+$$
+           \widetilde O\!\left((T+1)\Phi(V+1)^3
+                                 \log\frac{V+2}{\delta}\right).
+$$
+The powers of two specifying support sizes have polynomial bit length;
+weighted index sampling, chart construction and full-sum evaluation
+are included. This does not require enumerating the tagged union.
+
+Tensor amalgamation can improve the multiplicative join bound when an
+entire selector family is acquired as one joint affine system in its
+retained and selector variables. Gaussian elimination contracts that
+family with its exact fiber multiplicity, without listing all selector
+values. In parity the result is zero or one affine support, with profile
+zero or one. A shared selector is one coordinate throughout; replacing
+it by independent copies changes the contraction. Affinity after fixing
+each selector separately does not by itself establish this joint-affine
+certificate.
+
+One concrete sufficient theorem is now available. Suppose a public
+balanced tree consumes the original factors, retaining every variable
+still mentioned outside the consumed block. Suppose its source profiles
+are bounded, and its actual charged reductions satisfy
+$$
+                     \Phi_{\mathrm{out}}le
+                              C(\Phi_A+\Phi_B)
+$$
+at every internal node, with an input-independent constant $C\ge1$.
+At height $H$, every acquired profile is at most $C^H$ times the sum of
+leaf profiles. For $H=O(\log I)$ and $I$ source factors this is polynomial
+in $I$. Each raw join then has polynomially many term pairs, and the
+established affine normalization and private projection operations give
+polynomial total work, including source acquisition. The recurrence
+must hold for a public construction, not just an unknown minimum
+representation. Proving it, a comparable amortized bound, or a suitable
+fixed-input probabilistic progress bound on the carry system is the
+next structural target.
+
+A conditional mean recurrence also suffices with explicit truncation.
+Suppose the exact public node procedure has polynomial work on bounded
+incoming lists and satisfies
+$$
+ \mathbb E[\Phi_{\mathrm{out}}\mid\text{incoming state}]
+                  \le C(\Phi_A+\Phi_B).
+$$
+Let $U$ be the resulting polynomial upper bound on each node's expected
+profile, and let $m$ be the number of nodes in the complete attempted
+construction. In the ideal untruncated execution, a union of Markov
+bounds gives
+$$
+             \Pr(\text{some node has }\Phi>2mU)\le\frac12.
+$$
+No independence of node profiles is required. Set $B=\lceil2mU\rceil$
+and stop a trial when a completed node exceeds $B$. Children below the
+cap supply at most $B^2$ raw join terms, so the explicit affine node
+procedure can finish or reject with polynomial work even if its output
+profile is large. Couple this capped procedure to the ideal execution.
+It completes the same exact contraction with probability at least
+one half. If completion supplies the required factor readout, fresh
+restarts have polynomial expected total work. With multiple public length
+classes, include all their nodes in $m$. This argument requires the
+stated per-node acquisition/work bound; a mean bound on profiles alone
+does not justify an unbounded search for a favorable representation.

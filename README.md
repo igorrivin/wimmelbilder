@@ -10,7 +10,7 @@ The counting route uses quadratic gate systems and a sparse cubic carry-state sy
 
 We have proved polynomial bounds for individual algebraic operations and for coefficient precision. For the phase compiler, coefficient numerators need at most $I+V+1$ magnitude bits and denominators divide $2^I$, for $I$ source constraints and $V$ variables. The repository also develops fixed-degree closure and flat-completion algorithms, structured order sources, and conditional expected-time reductions from verified relations.
 
-**The current proof target is to bound the total pieces and joins constructed on each arithmetic input.** For a randomized construction, the corresponding target is a polynomial ratio between mean trial cost and verified-factor success probability. The experiments record construction work and outcomes, retaining incomplete runs as well as successes.
+**The current proof target is to bound the total pieces and joins constructed on each arithmetic input.** A normalized support volume now controls both term count and equation-rank spread; exact affine XOR compression and private parity projection do not increase it. Shared tensor joins are the next growth bound. For a randomized construction, the corresponding target is a polynomial ratio between mean trial cost and verified-factor success probability. The experiments record construction work and outcomes, retaining incomplete runs as well as successes.
 
 The [manuscript](manuscript/conditional-annihilators-and-feedback.md) contains the mathematical development. The [adaptive roadmap](notes/adaptive-critical-path.md) identifies the next proof steps, and the [complexity table](notes/complexity-for-blake.md) separates established bounds from their remaining hypotheses.
 

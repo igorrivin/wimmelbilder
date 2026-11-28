@@ -1,0 +1,56 @@
+{
+  "failed_attempts": [],
+  "final_auditor_binding": {
+    "bytes": 27083,
+    "path": "code/check_signature_hull.py",
+    "sha256": "abb33833df578d5eebc52c355e54d02fb59bd6385064cf46c6d2f137fcd4fca3"
+  },
+  "final_successful_pass": {
+    "integrated_contract_calls": 1072,
+    "malformed_compiler_calls": 7,
+    "moment_readout_calls": 19,
+    "public_trial_replay_contract_calls": 40,
+    "same_primitive_suite_repeated": true,
+    "source_builds": 178,
+    "targeted_independent_contract_calls": 6,
+    "targeted_public_contract_calls": 6,
+    "targeted_public_factor_calls": 4
+  },
+  "initial_primitive_pass": {
+    "direct_insertion_calls": 10742,
+    "explicit_pair_key_comparisons": 96981,
+    "malformed_signature_calls": 6,
+    "malformed_term_calls": 2,
+    "malformed_threshold_calls": 4,
+    "ordinary_stream_calls": 3852,
+    "other_stream_cap_calls": 3,
+    "public_factor_calls": 0,
+    "reservation_method_calls": 3,
+    "signature_rank_cap_calls": 6,
+    "stream_cap_reference_calls": 1,
+    "stream_step_cap_calls": 530,
+    "successful_direct_signature_generator_calls": 377
+  },
+  "producer_source_sha256": "b26e47e5746192763be83cbe0410e74c8f8e2f991b71eeecdd2ecb5b123bd515",
+  "result_binding": {
+    "path": "code/results/signature-hull-audit.json",
+    "sha256": "da602c04c5df91f322aba4b41be27a78ca14c492c97d198cb9f60fb257072e2e"
+  },
+  "schema": "signature-hull-audit-development-v1",
+  "scope": "Primitive direct-call counts exclude internal invocations made by coalescers or integrated contractions; their operations are retained in the meters. Auditor calls and the producer embedded self-check are separate from the single declared 40-trial experiment. No failed audit attempt, retuning, producer edit, or producer rerun occurred.",
+  "total_additional_auditor_invocations": {
+    "contract_calls": 1124,
+    "direct_insertion_calls": 21484,
+    "explicit_pair_key_comparisons": 193962,
+    "explicit_signature_generator_calls_including_rank_caps": 766,
+    "explicit_stream_calls_including_caps": 8772,
+    "malformed_compiler_calls": 7,
+    "malformed_signature_calls": 12,
+    "malformed_term_calls": 4,
+    "malformed_threshold_calls": 8,
+    "moment_readout_calls": 19,
+    "public_factor_calls": 4,
+    "reservation_method_calls": 6,
+    "source_builds": 178
+  }
+}

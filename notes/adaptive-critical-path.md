@@ -128,17 +128,45 @@ The [complete-readout comparison](common-hull-factor-runs.md) records
 both gains and regressions under exactly matched budgets. Exhausted
 pair compression still need not minimize the list.
 
-The next implementation replaces many unsuccessful pair tests by an
-**exact bounded-rank signature index**. A rank-r equation space has
-exactly 2^r keys: itself and every hyperplane. The canonical hyperplane
-formula supplies keys and complementary equations without a Gaussian
-reduction per key, and sharing a key certifies a partner. A merge never
-increases the maximum equation rank, so a logarithmic initial rank
-bound controls a whole pass. A public preflight and explicit fallback
-must account for larger ranks. A dual index within a supplied common
-row space gives a complementary relative-corank parameter; it requires
-its own intermediate-rank control. None of these parameters has yet
-been bounded uniformly along the arithmetic contractions.
+The **exact bounded-rank signature index is implemented**. It replaces
+low-rank pair scans by self/hyperplane keys, with a complete charged
+Gaussian fallback for higher and cross-threshold ranks. Its matched
+comparison retains all index construction and maintenance, including
+cases where this overhead reaches the work cap earlier. An index bound
+in supplied term count is not yet an arithmetic term-growth bound.
+
+The next acquisition branch concerns whole lists. Their deterministic
+common equation core can be extracted and imposed globally even without
+a mergeable pair. A separate randomized construction acquires the actual
+XOR support's affine hull in expected work polynomial in supplied T,V
+when the equation-rank spread Δ is logarithmic. The
+[derivation](affine-core-acquisition-path.md) gives the exact sampling law,
+minimum-weight proof and conditional stopping bound. It distinguishes
+certified common-core equations from sampled equations carrying a stated
+failure probability.
+
+Tensor amalgamation supplies a concrete structural question: can shared
+interfaces and affine selector bundles control both term volume and
+rank spread under successive joins? Private parity elimination cannot
+increase spread among surviving terms; a join's extra spread is governed
+by variation of the equation-space intersections at its shared interface.
+The sharper quantity Φ=Σ_i 2^(R−r_i), R=max_i r_i, bounds both T and
+2^Δ. Pair compression and private parity projection never increase it;
+a join gives Φ_out≤2^ω Φ_A Φ_B. The
+[amalgamation route](tensor-amalgamation-route.md) gives these proofs and
+the support-size sampling law with success at least 1/Φ. The new Lean
+module checks the supplied-rank propagation inequalities.
+
+A public balanced contraction tree satisfying the actual acquired
+recurrence Φ_out≤C(Φ_A+Φ_B), for constant C and bounded source profiles,
+would have polynomial profiles and total work. A conditional mean
+recurrence also gives polynomial expected work through an explicit profile
+cap, a union of Markov bounds and fresh restarts, provided each bounded-input
+node is publicly acquired with polynomial work. The next structural test
+is to acquire legal block interface traces and affine selector bundles,
+then measure this profile recurrence, including overlap acquisition.
+A short factored description is useful only with a charged contraction
+and readout, retaining the same shared selectors and constraints.
 
 A separate degree certificate in the same analysis works before private
 joins. On a supplied affine term of dimension d, Gaussian intersections
@@ -169,8 +197,9 @@ flowchart TD
     P["Public arithmetic constraints; charge acquisition"] --> T["Acquired cubic carry-state source"]
     T --> M["Implemented global affine refresh"]
     M --> B["Implemented protected boundary and shared moments"]
-    B --> C["Next: exact partner indexing before private joins"]
-    C --> S["Bound total acquired work or expected trial cost"]
+    B --> C["Implemented exact partner indexing"]
+    C --> H["Next: affine cores and shared tensor interfaces"]
+    H --> S["Bound total acquired work or expected trial cost"]
     P --> E["Parallel branch: eligible-cubic inference"]
     E --> R["Test projected rank and boundary flatness"]
     R -->|"usable candidate representation"| D["Verify candidate divisors"]

@@ -390,7 +390,23 @@ algorithm and affine consistency checks remain separate.
 adjusted generators of a binary functional's kernel, their spanning
 combination formula and its coordinatewise vector lifting. Canonical
 signature acquisition and indexing costs are ordinary arguments.
-The library now has 89 theorem-bearing modules
+[HyperplaneSignatureCoverage](Wimmelbilder/HyperplaneSignatureCoverage.lean)
+checks the equivalence of kernel coefficients and off-pivot coefficients,
+exact equality of their row images, and independence under a supplied
+injective original row map. Canonical ordering, dimension counts and
+indexing costs remain ordinary arguments.
+[CommonSupportExtraction](Wimmelbilder/CommonSupportExtraction.lean)
+checks that a supplied support common to every summand can be imposed
+on their sum, with arbitrary remaining factors and observables. It applies
+over a semiring, including F2; acquiring common rows and the randomized
+rank-spread hull procedure are not formalized by this module.
+[AffineProfilePotential](Wimmelbilder/AffineProfilePotential.lean)
+defines the normalized rank profile and checks its term-count bound,
+uniform rank-drop invariance, surviving-subset monotonicity and tensor
+join bound from supplied rank/intersection hypotheses. Gaussian rank
+acquisition, pair-recompression monotonicity and the sampling laws remain
+ordinary mathematical arguments.
+The library now has 92 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -410,7 +426,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 89 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 92 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

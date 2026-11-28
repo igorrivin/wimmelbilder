@@ -891,4 +891,26 @@ The [comparison](../notes/common-hull-factor-runs.md) charges all pair
 tests and certificates, including failures. Its independent audit checks
 the pair criterion, exact intersections, complete boundary functions,
 all saved trials and public branch controls. The bounded-rank signature
-index is a separate next construction, not used by these records.
+index is a separate construction, not used by these frozen records.
+
+The [signature normalizer](signature_hull_xor.py) uses exact self/hyperplane
+keys through its declared rank threshold, then the complete Gaussian
+fallback. All key construction, maintenance and logical storage are
+charged; these proxies are not complete Python machine-bit costs.
+
+    python3 code/run_signature_hull_factor.py --declaration code/results/signature-hull-factor-declaration.json --output code/results/signature-hull-factor-runs.local.json
+    python3 code/check_signature_hull.py --output code/results/signature-hull-audit.local.json
+    python3 code/check_affine_rank_spread.py --output code/results/affine-rank-spread-controls.local.json
+
+The rank-spread checker enumerates finite truth tables and exact sampling
+probabilities. It does not implement the randomized affine-hull procedure
+or run a factor search. Its [derivation](../notes/affine-core-acquisition-path.md)
+separates the general proof from those finite controls.
+
+    python3 code/check_affine_profile.py --output code/results/affine-profile-controls.local.json
+
+The profile checker verifies literal support-size laws for merges,
+private projections and joins, plus the exact weighted-sampling bounds.
+The [signature comparison](../notes/signature-hull-factor-runs.md) retains
+its measured regression; the [tensor route](../notes/tensor-amalgamation-route.md)
+sets out the resulting structural proof target.

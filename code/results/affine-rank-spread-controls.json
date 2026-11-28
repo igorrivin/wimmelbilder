@@ -1,0 +1,61 @@
+{
+  "equality_cases": {
+    "nonzero": 2904,
+    "outside_hull": 78422
+  },
+  "irreducible_common_core": {
+    "common_row": 16,
+    "rows": [
+      [
+        16,
+        4,
+        2
+      ],
+      [
+        16,
+        8,
+        3
+      ],
+      [
+        16,
+        10,
+        7
+      ]
+    ],
+    "supports": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "variables": 4
+  },
+  "minimum_weight_nonzero_truth_tables": {
+    "0": 1,
+    "1": 3,
+    "2": 15,
+    "3": 255,
+    "4": 65535
+  },
+  "sampling_inequalities": {
+    "lists": 22390,
+    "nonzero_lists": 22215,
+    "outside_hull_inequalities": 1096275,
+    "zero_lists": 175
+  },
+  "schema": "affine-rank-spread-controls-v1",
+  "scope": "Exhaustive finite probability checks, not an implementation or scaling trial of the randomized hull procedure.",
+  "sources": {
+    "check_affine_rank_spread.py": "cc0235118bc23a42e0e82df1aa04084e9eb90afc3929df8b92947df4d27ca7c3",
+    "check_parallel_coset_compiler.py": "53817b9356bd023e0b301c733c2d268b017a60d0c3f8d35341cd201c1b547d3f"
+  },
+  "status": "pass"
+}

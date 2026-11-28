@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "even_private_projection": 792,
+    "join_equalities": 546,
+    "list_private_projection": 89312,
+    "merge_with_retained_rank": 75039,
+    "nonzero_join_bounds": 5120,
+    "profile_escape_bounds": 1096275,
+    "profile_hit_bounds": 22215,
+    "profile_sampling_lists": 22390,
+    "spread_increases_but_profile_does_not": 3592,
+    "unique_private_projection": 987,
+    "zero_joins": 297
+  },
+  "schema": "affine-profile-controls-v1",
+  "scope": "Exact finite rank, support-mass and probability controls; no factor run or randomized hull implementation.",
+  "sources": {
+    "check_affine_profile.py": "9eedd5224349888b6368a30f36cb253237e4033837dbff0c44ecb4392c966e44",
+    "check_parallel_coset_compiler.py": "53817b9356bd023e0b301c733c2d268b017a60d0c3f8d35341cd201c1b547d3f"
+  },
+  "status": "pass"
+}

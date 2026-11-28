@@ -100,6 +100,9 @@ MODULES = (
     'AffineXorCompression',
     'RowSpaceIntersectionCertificate',
     'HyperplaneSignature',
+    'HyperplaneSignatureCoverage',
+    'CommonSupportExtraction',
+    'AffineProfilePotential',
 )
 
 
