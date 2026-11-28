@@ -98,6 +98,8 @@ MODULES = (
     'BoundaryObservable',
     'BooleanDegreeCancellation',
     'AffineXorCompression',
+    'RowSpaceIntersectionCertificate',
+    'HyperplaneSignature',
 )
 
 

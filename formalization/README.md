@@ -382,7 +382,15 @@ Gaussian argument.
 XOR of two zero tests as one complementary-sum test, including a common
 weight and supplied pullbacks. Acquiring a common affine hull and its
 codimension certificate is not formalized by that module.
-The library now has 87 theorem-bearing modules
+[RowSpaceIntersectionCertificate](Wimmelbilder/RowSpaceIntersectionCertificate.lean)
+checks that the projected dependency kernel of two supplied additive
+maps has image exactly their common image. The Gaussian provenance
+algorithm and affine consistency checks remain separate.
+[HyperplaneSignature](Wimmelbilder/HyperplaneSignature.lean) checks the
+adjusted generators of a binary functional's kernel, their spanning
+combination formula and its coordinatewise vector lifting. Canonical
+signature acquisition and indexing costs are ordinary arguments.
+The library now has 89 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -402,7 +410,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 87 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 89 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

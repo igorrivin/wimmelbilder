@@ -121,12 +121,24 @@ outside the chart image, is independently checked rather than inferred
 from scalar agreement. The [protected trials](protected-carry-factor-runs.md)
 record complete acquisition and readout costs.
 
-The [next exact compression](protected-boundary-path.md) tests two affine
-supports in their common affine hull. If both relative codimensions are
-at most one, their XOR becomes a single complementary-sum constraint.
-This includes intersecting spaces and nested half-spaces as well as
-parallel cosets. Gaussian tests are polynomial, but all unsuccessful
-tests must be charged and pair exhaustion need not minimize a list.
+The [common-hull XOR compressor](common-hull-compiler-path.md) is now
+implemented. Its Gaussian criterion recognizes every two-term affine
+XOR reduction; a union-rank cutoff rejects ineligible pairs early.
+The [complete-readout comparison](common-hull-factor-runs.md) records
+both gains and regressions under exactly matched budgets. Exhausted
+pair compression still need not minimize the list.
+
+The next implementation replaces many unsuccessful pair tests by an
+**exact bounded-rank signature index**. A rank-r equation space has
+exactly 2^r keys: itself and every hyperplane. The canonical hyperplane
+formula supplies keys and complementary equations without a Gaussian
+reduction per key, and sharing a key certifies a partner. A merge never
+increases the maximum equation rank, so a logarithmic initial rank
+bound controls a whole pass. A public preflight and explicit fallback
+must account for larger ranks. A dual index within a supplied common
+row space gives a complementary relative-corank parameter; it requires
+its own intermediate-rank control. None of these parameters has yet
+been bounded uniformly along the arithmetic contractions.
 
 A separate degree certificate in the same analysis works before private
 joins. On a supplied affine term of dimension d, Gaussian intersections
@@ -157,7 +169,7 @@ flowchart TD
     P["Public arithmetic constraints; charge acquisition"] --> T["Acquired cubic carry-state source"]
     T --> M["Implemented global affine refresh"]
     M --> B["Implemented protected boundary and shared moments"]
-    B --> C["Next: certified compression before private joins"]
+    B --> C["Next: exact partner indexing before private joins"]
     C --> S["Bound total acquired work or expected trial cost"]
     P --> E["Parallel branch: eligible-cubic inference"]
     E --> R["Test projected rank and boundary flatness"]

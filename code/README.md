@@ -877,3 +877,18 @@ The [recorded comparison](../notes/protected-carry-factor-runs.md) discloses
 that one class now shares the work allowance formerly applied to each
 pinned query. Full boundary and moment checks are separate from the
 conditional arithmetic growth theorem still sought.
+
+The [common-hull normalizer](common_hull_xor.py) uses projected linear
+relations to certify broader affine XOR merges. Generic row elimination
+allows the constant vector; an early union-rank cutoff rejects ineligible
+pairs. The new protected compiler applies this normalization at every
+source, restriction and contraction step, preserving the whole boundary.
+
+    python3 code/run_common_hull_factor.py --declaration code/results/common-hull-factor-declaration.json --output code/results/common-hull-factor-runs.local.json
+    python3 code/check_common_hull_compiler.py --output code/results/common-hull-compiler-audit.local.json
+
+The [comparison](../notes/common-hull-factor-runs.md) charges all pair
+tests and certificates, including failures. Its independent audit checks
+the pair criterion, exact intersections, complete boundary functions,
+all saved trials and public branch controls. The bounded-rank signature
+index is a separate next construction, not used by these records.

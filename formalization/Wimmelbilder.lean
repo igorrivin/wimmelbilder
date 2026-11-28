@@ -85,3 +85,5 @@ import Wimmelbilder.AffineSmallMoments
 import Wimmelbilder.BoundaryObservable
 import Wimmelbilder.BooleanDegreeCancellation
 import Wimmelbilder.AffineXorCompression
+import Wimmelbilder.RowSpaceIntersectionCertificate
+import Wimmelbilder.HyperplaneSignature

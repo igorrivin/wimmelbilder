@@ -4417,8 +4417,9 @@ retained terms, reinserting a merged parent until no pair qualifies.
 For $T_0\ge1$ input terms there are at most $T_0-1$ nonzero pair reductions,
 at most $O(T_0^2)$ candidate tests and a conservative
 $\widetilde O(T_0^2(V+1)^3)$ bit bound. This is more candidate work than
-the current parallel-direction lookup; all tests and parents are
-charged. It is a proposed stronger normalization rule, with no claim
+a parallel-direction lookup; all tests and parents are charged.
+The stronger normalization is now implemented at source conversion,
+global restriction, private contraction and final joins, with no claim
 that exhausted pair compression finds a minimum affine representation.
 Using it inside a contraction requires charging this additional work,
 rather than reusing a previous bound for a different normalization rule.
@@ -4433,3 +4434,105 @@ Thus one affine term suffices for the final exact boundary in principle.
 This endpoint bound does not supply its public equations or bound the
 intermediate products needed to acquire them. The new compression rule
 is one concrete way to seek those equations during contraction.
+
+## 72. Complete two-term tests and projected dependency certificates
+
+The criterion of Section 71 is necessary as well as sufficient for two
+nonempty affine supports to have an affine or empty XOR. Identical
+supports give the empty case. If distinct $A,B$ are disjoint and
+$C=A\cup B$ is affine, its cardinality is a sum of two powers of two.
+This forces $A,B$ to have equal dimension and codimension one in $C$.
+If $B$ is properly contained in $A$, an affine complement requires
+$2^{\dim A}-2^{\dim B}$ to be a power of two, forcing codimension one.
+
+In the remaining case $J=A\cap B$ is nonempty and proper in both.
+If $C=A\mathbin{\triangle}B$ is affine, then
+$A\cap C=A\setminus B$ and $B\cap C=B\setminus A$ are nonempty affine
+intersections. Their sizes are powers of two, so
+$\dim A=\dim B=\dim J+1$. The common hull has dimension $\dim J+2$.
+This proves necessity. The cardinality of $C$ alone would not suffice;
+its intersections with $A$ and $B$ are used.
+
+Acquisition uses ordinary Gaussian elimination on augmented row vectors.
+Tag each left input row by itself and each right row by zero, and
+apply every elimination XOR to its tag. A zero-reduced row supplies
+a dependency whose tag is its left contribution. Those tags span
+$E_A\cap E_B$. The projected-kernel image identity is checked in
+[RowSpaceIntersectionCertificate](../formalization/Wimmelbilder/RowSpaceIntersectionCertificate.lean)
+for supplied additive maps. The Gaussian dependency algorithm remains
+an ordinary linear-algebra argument.
+
+The constant row $1$ must be allowed during this vector-space
+elimination. The union of two consistent equation spaces can contain
+it. Only a final affine system interprets $1=0$ as inconsistency.
+For equation ranks $r,s$ and union rank $u$, the common rank is
+$r+s-u$, so the exact eligibility condition is
+$$
+                           u\le\min(r,s)+1.
+$$
+The implementation rejects as soon as a partial union rank exceeds
+that bound; later rows cannot decrease it. It also rejects rank
+differences greater than one before elimination.
+
+Complete pair recognition is not complete list minimization. The six
+points $0,\ldots,5$ in $\mathbb F_2^3$ are a plane plus a line, but
+also the union of the three disjoint nonparallel lines
+$\{0,4\},\{1,3\},\{2,5\}$. The latter list has no reducible pair.
+Hence different exhausted merge orders may still have different sizes.
+
+## 73. Exact partner signatures at bounded equation rank
+
+A rank-$r$ equation space has an exact partner index: its own space
+and all its hyperplanes, each accompanied by one extra equation.
+There are exactly $2^r$ keys over $\mathbb F_2$, including self.
+Two supports sharing a key both extend it by at most one dimension,
+so the key and stored extras directly supply the XOR parent.
+Conversely, every eligible pair shares its common equation space
+as a key. Thus the full index has no false matches or missed partners.
+
+Key acquisition has a canonical formula. Let $r_1,\ldots,r_r$ be
+RREF rows in decreasing pivot order. For each nonzero functional
+$\lambda$ on their coefficient space, choose $k$ with the smallest
+pivot among $\lambda_k=1$. Its kernel hyperplane has canonical rows
+$$
+                       r_i+\lambda_i r_k,\qquad i\ne k,
+$$
+and extra equation $r_k$. Altered rows retain larger pivots than
+$r_k$; all remaining pivot columns are unchanged. The spanning
+identity, including its coordinatewise vector version, is checked in
+[HyperplaneSignature](../formalization/Wimmelbilder/HyperplaneSignature.lean).
+Canonical acquisition and index construction are ordinary arguments.
+
+Each key costs $O(rV)$ bit work. On a hit, reduce just the one new
+parent equation against the already canonical key and clear its new
+pivot backward. A parent's equation rank never exceeds the larger
+input rank. Therefore, from canonical inputs of ranks at most $r_0$,
+a deterministic comparison-dictionary implementation has bound
+$$
+                 \widetilde O((T_0+1)2^{r_0}(V+1)^2)
+$$
+for a complete greedy pass, with a conservative storage bound of the
+same order. Key construction, incidence deletion and reindexing are
+included; initial canonicalization is additional.
+The logarithmic factors include the generated index size. Explicitly,
+with $S=(T_0+1)2^{r_0}$, $B=(r_0+1)(V+1)$ and
+$L=1+\lceil\log_2(S(B+1))\rceil$, safe bounds are
+$O(S(B+L)L)$ work and $O(S(B+L))$ stored bits.
+For $r_0=O(\log V)$ this is polynomial in the supplied $T_0,V$ and avoids the quadratic
+candidate-pair dependence on $T_0$. The current producer uses the
+Gaussian pair tester; the signature index is the next implementation.
+
+There is a dual key family consisting of a space and every
+one-dimensional extension inside a supplied common ambient space $W$.
+If $\dim W=\rho$ and the current rank is $r$, it has $2^{\rho-r}$ keys.
+Include the constant row in $W$, so every XOR parent stays inside it.
+For a join, $W$ can be acquired from the two supplied factor lists
+before generating term products. Every eligible pair shares its union
+as a dual key. The cost must use the largest intermediate relative
+corank: merging can lower equation rank.
+
+These indexes give complementary bounded-rank and bounded-corank
+regimes. They do not give a polynomial key count in unrestricted
+middle ranks. Mixing partial indexes requires an explicit coverage
+argument or a charged fallback. Nor does a fast partner index alone
+bound how many terms the arithmetic contraction acquires.

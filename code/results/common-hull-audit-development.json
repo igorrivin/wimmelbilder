@@ -1,0 +1,95 @@
+{
+  "final_successful_pass": {
+    "auditor_sha256": "7d5620ea32bd30960c8029ade4c6bb143740efa26988c2cbf0933399e321bce6",
+    "direct_refresh_calls": 3379,
+    "exhaustive_pair_calls": 96981,
+    "explicit_bounded_intersection_calls": 28328,
+    "explicit_exhaustive_intersection_calls": 4775,
+    "explicit_linear_rref_calls": 91,
+    "explicit_random_intersection_calls": 256,
+    "integrated_contract_calls": 1072,
+    "moment_readout_calls": 31,
+    "other_stream_cap_calls": 3,
+    "pair_cap_reference_calls": 1,
+    "pair_step_cap_calls": 15,
+    "public_trial_replay_contract_calls": 40,
+    "source_builds": 178,
+    "stream_calls": 1286,
+    "stream_cap_reference_calls": 1,
+    "stream_step_cap_calls": 72,
+    "targeted_independent_contract_calls": 6,
+    "targeted_public_contract_calls": 6,
+    "targeted_public_factor_calls": 4
+  },
+  "initial_api_synchronization_attempt": {
+    "failed_pair": {
+      "left_rows": [
+        4,
+        2
+      ],
+      "right_rows": [
+        7
+      ],
+      "variables": 2
+    },
+    "integrated_contract_calls": 0,
+    "intersection_calls": 4775,
+    "linear_rref_calls": 91,
+    "pair_calls": 18,
+    "public_factor_calls": 0,
+    "random_intersection_calls": 256,
+    "reason": "Producer added union_rank_rejection certificate before the pair checker handled that schema. Generic linear controls passed; pair checker stopped on its first such certificate.",
+    "source_sha256": "589cb4fcbcf79378b8f9fa77217f641ddda20872a20871d80853b2a930662c20",
+    "source_text": "#!/usr/bin/env python3\n\"\"\"Independent augmented-row-space and common-hull XOR audit.\"\"\"\nimport argparse\nfrom collections import Counter\nfrom fractions import Fraction\nfrom itertools import product\nimport json\nfrom pathlib import Path\nimport random\n\nimport check_parallel_coset_compiler as affine_reference\nimport check_protected_carry_compiler as boundary_reference\nfrom quadratic_phase_compiler import Term, ResourceLimit\nfrom affine_parity_compiler import Meter\n\n\nHERE = Path(__file__).resolve().parent\nbinding = boundary_reference.binding\n\n\ndef linear_rref(rows):\n    \"\"\"Independent dense column elimination, treating bit zero as a variable.\"\"\"\n    matrix = sorted(set(rows))\n    rank = 0\n    for column in range(max(matrix, default=0).bit_length() - 1, -1, -1):\n        pivot = next((i for i in range(rank, len(matrix)) if matrix[i] >> column & 1), None)\n        if pivot is None:\n            continue\n        matrix[rank], matrix[pivot] = matrix[pivot], matrix[rank]\n        for i in range(len(matrix)):\n            if i != rank and matrix[i] >> column & 1:\n                matrix[i] ^= matrix[rank]\n        rank += 1\n    assert all(row == 0 for row in matrix[rank:])\n    return tuple(matrix[:rank])\n\n\ndef span(rows):\n    answer = {0}\n    for row in rows:\n        answer |= {old ^ row for old in tuple(answer)}\n    return frozenset(answer)\n\n\ndef linear_spaces(dimension):\n    bases = {()}\n    for vector in range(1, 1 << dimension):\n        bases |= {linear_rref(rows + (vector,)) for rows in tuple(bases)}\n    return [dict(rows=rows, span=span(rows)) for rows in sorted(bases)]\n\n\ndef indicator(rows, variables):\n    return sum(int(all(affine_reference.row_value(row, word) == 0 for row in rows)) << word\n               for word in range(1 << variables))\n\n\ndef unit_term(rows):\n    return Term(Fraction(1), tuple(rows), ())\n\n\ndef xor_list_truth(terms, variables):\n    result = 0\n    for term in terms:\n        if term is not None:\n            assert term.weight == 1 and not term.poly\n            result ^= indicator(term.rows, variables)\n    return result\n\n\ndef eligible_reference(left, right):\n    common = span(left) & span(right)\n    common_rank = len(common).bit_length() - 1\n    assert len(common) == 1 << common_rank\n    return max(len(left) - common_rank, len(right) - common_rank) <= 1\n\n\ndef linear_controls(subject):\n    totals = Counter()\n    for dimension in range(5):\n        family = linear_spaces(dimension)\n        for item in family:\n            # Duplicate vectors, arbitrary order, and zero do not alter a span.\n            rows = list(reversed(sorted(item['span']))) + list(item['rows']) + [0]\n            result = subject.linear_rref(rows, Meter())\n            assert result == item['rows']\n            totals['linear_rref_calls'] += 1\n        for left, right in product(family, repeat=2):\n            expected = linear_rref(left['span'] & right['span'])\n            meter = Meter()\n            result = subject.intersection(left['rows'], right['rows'], meter)\n            assert result == expected\n            assert span(result) == left['span'] & right['span']\n            totals['intersection_calls'] += 1\n            totals['constant_vector_intersections'] += int(1 in span(result))\n    rng = random.Random(2828427)\n    for _ in range(256):\n        dimension = rng.randrange(1, 13)\n        left = linear_rref(rng.randrange(1 << dimension) for _ in range(rng.randrange(dimension + 2)))\n        right = linear_rref(rng.randrange(1 << dimension) for _ in range(rng.randrange(dimension + 2)))\n        expected = span(left) & span(right)\n        result = subject.intersection(left, right, Meter())\n        assert result == linear_rref(expected) and span(result) == expected\n        totals['random_intersection_calls'] += 1\n    return dict(totals)\n\n\ndef check_certificate(left, right, eligible, parent, certificate, variables):\n    left_span, right_span = span(left.rows), span(right.rows)\n    common = linear_rref(left_span & right_span)\n    lc, rc = len(left.rows) - len(common), len(right.rows) - len(common)\n    assert eligible == (max(lc, rc) <= 1)\n    if certificate['kind'] == 'rank_rejection':\n        assert not eligible and parent is None and abs(len(left.rows) - len(right.rows)) > 1\n        assert certificate['left_rank'] == len(left.rows) and certificate['right_rank'] == len(right.rows)\n        return\n    assert tuple(certificate['common_rows']) == common\n    assert certificate['left_codimension'] == lc and certificate['right_codimension'] == rc\n    if not eligible:\n        assert parent is None and certificate['kind'] == 'codimension_rejection'\n        return\n    assert tuple(certificate['left_rows']) == left.rows and tuple(certificate['right_rows']) == right.rows\n    u, v = certificate['left_extra'], certificate['right_extra']\n    assert bool(u) == bool(lc) and bool(v) == bool(rc)\n    assert span(common + (u,)) == left_span and span(common + (v,)) == right_span\n    pivot_mask = sum(1 << (row.bit_length() - 1) for row in common)\n    assert not u & pivot_mask and not v & pivot_mask\n    expected = indicator(left.rows, variables) ^ indicator(right.rows, variables)\n    assert indicator(common + (u ^ v ^ 1,), variables) == expected\n    if parent is None:\n        assert expected == 0 and left.rows == right.rows and certificate['kind'] == 'identical'\n        assert certificate['parent_rows'] is None\n    else:\n        assert parent.weight == 1 and not parent.poly\n        assert affine_reference.reference_rows(parent.rows, variables) == parent.rows\n        assert indicator(parent.rows, variables) == expected\n        assert tuple(certificate['parent_rows']) == parent.rows\n        if not lc or not rc:\n            assert certificate['kind'] == 'nested_half'\n        elif tuple(r >> 1 for r in left.rows) == tuple(r >> 1 for r in right.rows):\n            assert certificate['kind'] == 'parallel'\n        else:\n            assert certificate['kind'] == 'intersecting'\n\n\ndef pair_controls(subject):\n    totals, kinds = Counter(), Counter()\n    for variables in range(5):\n        family = affine_reference.affine_supports(variables)\n        affine_truths = {0} | {indicator(item['rows'], variables) for item in family}\n        for left_item, right_item in product(family, repeat=2):\n            left, right = unit_term(left_item['rows']), unit_term(right_item['rows'])\n            meter = subject.Meter()\n            eligible, parent, certificate = subject.merge_pair(left, right, meter)\n            check_certificate(left, right, eligible, parent, certificate, variables)\n            truth = indicator(left.rows, variables) ^ indicator(right.rows, variables)\n            # This checks completeness of the two-term criterion, independently\n            # of its row-space codimension calculation, at these dimensions.\n            assert eligible == (truth in affine_truths)\n            totals['ordered_pairs'] += 1\n            totals['literal_point_comparisons'] += 1 << variables\n            totals['pair_work_steps'] += meter.work['steps']\n            kinds[certificate['kind']] += 1\n    assert totals['ordered_pairs'] == 96981 and totals['literal_point_comparisons'] == 1529295\n    return dict(summary=dict(totals), certificate_kinds=dict(kinds))\n\n\ndef check_stream(subject, terms, variables, caps=None):\n    meter = subject.Meter(caps)\n    result = subject.coalesce(iter(terms), meter)\n    assert xor_list_truth(result, variables) == xor_list_truth(terms, variables)\n    assert tuple(t.rows for t in result) == tuple(sorted(t.rows for t in result))\n    for i, left in enumerate(result):\n        assert affine_reference.reference_rows(left.rows, variables) == left.rows\n        for right in result[i + 1:]:\n            assert not eligible_reference(left.rows, right.rows)\n    for certificate in meter.hull_trace:\n        left, right = unit_term(certificate['left_rows']), unit_term(certificate['right_rows'])\n        parent = unit_term(certificate['parent_rows']) if certificate['parent_rows'] is not None else None\n        check_certificate(left, right, True, parent, certificate, variables)\n        assert certificate['kind'] in ('nested_half', 'intersecting')\n    inputs = sum(term is not None for term in terms)\n    merges = meter.work.get('parallel_coset_merges', 0) + meter.work.get('hull_nonparallel_merges', 0)\n    cancels = meter.work.get('identical_coset_cancellations', 0)\n    assert meter.work.get('hull_input_terms', 0) == inputs\n    assert inputs == len(result) + merges + 2 * cancels\n    assert len(meter.hull_trace) == meter.work.get('hull_nonparallel_merges', 0)\n    return result, meter\n\n\ndef streaming_controls(subject):\n    rng, totals = random.Random(3162277), Counter()\n    for variables in range(5):\n        family = affine_reference.affine_supports(variables)\n        for _ in range(256):\n            terms = [unit_term(rng.choice(family)['rows']) for _ in range(rng.randrange(0, 17))]\n            if rng.randrange(2):\n                terms.insert(rng.randrange(len(terms) + 1), None)\n            result, meter = check_stream(subject, terms, variables)\n            totals.update(dict(streams=1, input_terms=sum(t is not None for t in terms),\n                               output_terms=len(result), literal_points=1 << variables,\n                               nonparallel_merges=meter.work.get('hull_nonparallel_merges', 0),\n                               parallel_merges=meter.work.get('parallel_coset_merges', 0),\n                               cancellations=meter.work.get('identical_coset_cancellations', 0)))\n    points = {next(iter(item['support'])): item['rows'] for item in affine_reference.affine_supports(3)\n              if len(item['support']) == 1}\n    nonconfluent = []\n    for order in ((0, 1, 2, 3, 4, 5), (0, 4, 1, 3, 2, 5)):\n        result, meter = check_stream(subject, [unit_term(points[i]) for i in order], 3)\n        nonconfluent.append(dict(input_points=list(order), output_rows=[list(t.rows) for t in result],\n                                retained_terms=len(result), work=meter.work))\n    assert [record['retained_terms'] for record in nonconfluent] == [2, 3]\n    # Equal-direction, nested, and intersecting merges all work with a retained\n    # list cap of one: the cap is tested after exact reductions.\n    named = {}\n    for name, rows in (\n        ('duplicate', [(2,), (2,)]), ('parallel', [(2,), (3,)]),\n        ('nested_half', [(), (2,)]), ('intersecting', [(2,), (4,)])):\n        result, meter = check_stream(subject, [unit_term(r) for r in rows], 2, dict(max_terms=1))\n        named[name] = dict(output_rows=[list(t.rows) for t in result], work=meter.work)\n    assert named['duplicate']['output_rows'] == []\n    assert named['parallel']['output_rows'] == [[]]\n    assert named['nested_half']['output_rows'] == [[3]]\n    assert named['intersecting']['output_rows'] == [[7]]\n    return dict(summary=dict(totals), nonconfluence=nonconfluent, one_term_cap_controls=named)\n\n\ndef cap_controls(subject):\n    left, right = unit_term((2,)), unit_term((4,))\n    full = subject.Meter()\n    subject.merge_pair(left, right, full)\n    steps = full.work['steps']\n    for limit in range(steps):\n        try:\n            subject.merge_pair(left, right, subject.Meter(dict(max_steps=limit)))\n        except ResourceLimit as error:\n            assert str(error) == 'steps'\n        else:\n            raise AssertionError('unfinished pair merge returned an answer')\n    full_stream = subject.Meter()\n    subject.coalesce([left, right], full_stream)\n    stream_steps = full_stream.work['steps']\n    for limit in range(stream_steps):\n        try:\n            subject.coalesce([left, right], subject.Meter(dict(max_steps=limit)))\n        except ResourceLimit as error:\n            assert str(error) == 'steps'\n        else:\n            raise AssertionError('unfinished stream returned an answer')\n    for terms, caps, reason in (([unit_term(()), unit_term((8, 4, 2))], dict(max_terms=1), 'list_terms'),\n                               ([left], dict(max_terms=0), 'list_terms'),\n                               ([left], dict(max_coefficient_bits=0), 'coefficient_bits')):\n        try:\n            subject.coalesce(terms, subject.Meter(caps))\n        except ResourceLimit as error:\n            assert str(error) == reason\n        else:\n            raise AssertionError('stream resource cap was ignored')\n    for bad in (Term(Fraction(2), (2,), ()), Term(Fraction(1), (2,), (1,))):\n        for operation in (lambda: subject.merge_pair(bad, right, subject.Meter()),\n                          lambda: subject.coalesce([bad], subject.Meter())):\n            try:\n                operation()\n            except ValueError:\n                pass\n            else:\n                raise AssertionError('non-unit or phase-bearing term accepted')\n    for bad in (-1, True, 1.0):\n        for operation in (lambda: subject.linear_rref([bad], subject.Meter()),\n                          lambda: subject.intersection([bad], (), subject.Meter())):\n            try:\n                operation()\n            except ValueError:\n                pass\n            else:\n                raise AssertionError('invalid linear row accepted')\n    return dict(pair_step_cap_calls=steps, stream_step_cap_calls=stream_steps,\n                other_cap_calls=3, malformed_term_calls=4, malformed_linear_calls=6)\n"
+  },
+  "initial_complete_core_pass": {
+    "bounded_intersection_calls": 28328,
+    "complete_cap_reference_pair_calls": 1,
+    "complete_cap_reference_stream_calls": 1,
+    "integrated_contract_calls": 0,
+    "intersection_calls": 4775,
+    "linear_rref_calls": 91,
+    "malformed_linear_calls": 6,
+    "malformed_term_calls": 4,
+    "pair_calls": 96981,
+    "pair_cap_calls": 15,
+    "public_factor_calls": 0,
+    "random_intersection_calls": 256,
+    "source_sha256": "a1754c40b9b4fcbc66559436b3b5e6f869b570003bb7b9069af7439f2b0d792c",
+    "stream_calls": 1286,
+    "stream_cap_calls": 75
+  },
+  "initial_complete_integrated_pass": {
+    "cap_reference_contract_calls": 1,
+    "capped_contract_calls": 23,
+    "checked_hull_certificates": 572,
+    "checker_sha256": "421f91101b2e50672557485da699f8b6f45b202aeca8fc17633067ac5e1e7b49",
+    "direct_refresh_calls": 3379,
+    "malformed_contract_calls": 7,
+    "public_factor_calls": 0,
+    "source_builds": 126,
+    "system_contract_calls": 1048
+  },
+  "result_binding": {
+    "path": "code/results/common-hull-compiler-audit.json",
+    "sha256": "13722ba1fe914f8741eb573f618cdf3e4719f1e860c73ee1703c980cf301ddb9"
+  },
+  "schema": "common-hull-audit-development-v1",
+  "scope": "Additional auditor work; no experimental selection or factor-call policy change.",
+  "total_additional_auditor_invocations": {
+    "contract_calls": 2196,
+    "direct_refresh_calls": 6758,
+    "explicit_intersection_calls": 71749,
+    "explicit_linear_rref_calls": 273,
+    "explicit_pair_calls": 194012,
+    "explicit_stream_calls": 2724,
+    "malformed_compiler_calls": 14,
+    "malformed_linear_calls": 12,
+    "malformed_term_calls": 8,
+    "malformed_union_bound_calls": 3,
+    "moment_readout_calls": 31,
+    "public_factor_calls": 4,
+    "scope": "Includes the API synchronization attempt, initial complete core and integrated passes, final audit, and targeted public calls with independent replay. Direct kernel call counts exclude internal calls made by other kernels or integrated contractions; their operations remain in their meters. The declared producer experiment is separate.",
+    "source_builds": 304
+  }
+}
