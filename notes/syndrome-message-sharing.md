@@ -4,9 +4,10 @@ The completed [eight-state contraction](shared-boundary-tensor.md) has a
 further exact quotient. Its scalar messages use only two linear forms of
 the three shared bits. One private mixed-moment message breaks that
 pointwise symmetry, but an exact pushforward still gives a four-state
-join for every query with at most two pins. This is a derived construction;
-the separately charged four-state implementation/comparison is pending.
-The frozen eight-state moment experiment remains the measured result.
+join for every query with at most two pins. The
+[four-state implementation and independent replay](shared-boundary-syndrome.md)
+now preserve all 29 moments and 99 restricted counts. The frozen
+eight-state moment experiment is retained as the charged source.
 
 The identities below are ordinary finite algebra. They provide a precise
 candidate family invariant; they do not assert that multiplication
@@ -270,8 +271,8 @@ identify existing mathematical frameworks; no novelty claim is made.
   language. It is a concrete alternative to literal-state keys, with
   compilation size/cost still an obligation for the chosen family.
 
-The immediate testable next step is the predetermined four-state
-comparison, with all local channel/pushforward acquisition charged.
+The predetermined four-state comparison has now completed, with all
+local channel/pushforward acquisition charged.
 The broader mathematical question is whether public arithmetic
 constraints admit a schedule with invariant(4), or a randomized
 construction with a polynomial conditional cost/success ratio. Exact

@@ -76,6 +76,7 @@ The current results are **conditional reductions, tractable contraction classes 
 - [All one- and two-bit restrictions from shared moments](notes/shared-boundary-moments.md)
 - [Independent replay of the shared moments and all restricted counts](notes/shared-boundary-moments-audit.md)
 - [Exact linear-syndrome sharing and preservation of query information](notes/syndrome-message-sharing.md)
+- [Four-state contraction preserving all 99 restricted counts](notes/shared-boundary-syndrome.md)
 - [Adaptive critical path and the evidence that changes each branch](notes/adaptive-critical-path.md)
 - [Complexity results to discuss with Blake](notes/complexity-for-blake.md)
 - [Selection-safe relation completion](notes/sprint-relations.md) and [accepted-relation batches](notes/sprint-sources.md)

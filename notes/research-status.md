@@ -54,6 +54,13 @@ polynomial evaluations in production. Independent replay checks every
 count. The resulting support remains the 84-word relaxation, so the
 original two-point isolation premise is not supplied by these counts.
 
+The [four-state quotient](shared-boundary-syndrome.md) now preserves all
+of those moments and restrictions through exact fiber sums. Independent
+replay checks every contribution and count. Its smaller contraction uses
+110 products rather than 154, with 40 doublings and quotient acquisition
+separately charged. A noninvariant private mixed message is summed over
+fibers; replacing it by a representative would give a wrong answer.
+
 [Divided Frobenius](valuation-frobenius.md) provides another exact
 inference route: $2^{k+1}\mid q$ iff $2\mid q$ and
 $2^k\mid(q^2-q)/2$. Its pointwise certificates are Lean-checked and

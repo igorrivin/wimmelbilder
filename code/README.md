@@ -710,3 +710,23 @@ audit. The [producer](../notes/shared-boundary-moments.md) and
 python3 code/shared_boundary_moments.py --output code/results/shared-boundary-moments-checks.local.json
 python3 code/check_shared_boundary_moments.py --output code/results/shared-boundary-moments-audit.local.json
 ```
+
+## Four-state quotient with exact fiber sums
+
+[shared_boundary_syndrome.py](shared_boundary_syndrome.py) implements the
+fixed two-form quotient of the three shared bits. Seven local messages
+descend pointwise; the private mixed-message exception is pushed by an
+exact fiber sum. All 29 moments and 99 queries are preserved. Its
+[independent checker](check_shared_boundary_syndrome.py) verifies fiber
+identities, pin multiplicities, all outputs and selected counters against
+the previously certified eight-state result.
+
+The [experiment note](../notes/shared-boundary-syndrome.md) records 110
+conditional products instead of 154, with 40 doublings and additional
+quotient acquisition charged. No total-runtime improvement is inferred.
+Neither producer nor new auditor enumerates the full seven-bit domain.
+
+```sh
+python3 code/shared_boundary_syndrome.py --output code/results/shared-boundary-syndrome-checks.local.json
+python3 code/check_shared_boundary_syndrome.py --output code/results/shared-boundary-syndrome-audit.local.json
+```
