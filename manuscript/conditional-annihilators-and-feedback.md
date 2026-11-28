@@ -8,7 +8,7 @@ Thanksgiving, 2026
 
 Let `N = pq`, where `p` and `q` are distinct odd primes, and let `n = bitlength(N)`. We consider public computations using `N` and auxiliary parameters, without being given either factor.
 
-Sections 202–208 give a binomial contraction route. A public cutoff law
+Sections 202–209 give a binomial contraction route. A public cutoff law
 produces a factor with probability at least $1/4$ when its one boundary
 coefficient is evaluated exactly. The remaining premise is a polynomial
 mean cost for that evaluation. A second reduction fairly interleaves
@@ -14569,3 +14569,112 @@ A procedure fast and correct only on this band fits the fair public
 dyadic schedule of Section 204. Its implementation must act on the
 public inputs $N,B$ and acquire the slope or a proper factor; the
 proof's use of $p,q$ does not provide those values as inputs.
+
+
+## 209. Normalized trace and the variable in which compression occurs
+
+Keep the thin-band promise and put $d=B+1$ and $\sigma=(-1)^B$.
+There is a finite-free trace realization of the selected sequence.
+Over $\mathbb Z[[x]]$, use the rank-$N$ algebra
+
+$$
+                    \mathcal A=\mathbb Z[[x]][z]/(z^N-x).
+$$
+
+In the power basis, multiplication by $z$ is a shift with wrap factor
+$x$. Its power has trace $Nx^{m/N}$ if $N\mid m$, and zero otherwise.
+The element $1-z$ has inverse
+$(1+z+\cdots+z^{N-1})/(1-x)$. For $w=z/(1-z)$, expansion gives
+
+$$
+ \mathrm{Tr}(w^d)
+   =N\sum_{t\ge1}\binom{Nt-1}{B}x^t.
+$$
+
+Only finitely many terms contribute to each coefficient of $x$.
+This proves the filter without adjoining roots of unity or inverting
+$N$ in a residue ring.
+
+Ordinary trace modulo $N$ loses this information: it is zero. For
+$r=\sum_{i=0}^{N-1}r_i z^i$, retaining the integral functional
+$\lambda(r)=r_0$ instead gives $\mathrm{Tr}(r)=N\lambda(r)$ and
+allows direct reduction of $\lambda$ modulo $N$. Alternatively,
+an acquired integral trace modulo $N^2$ can be divided by $N$ as an
+integer to recover its normalized residue. For nonnegative $a$,
+
+$$
+                \frac{(Na)\bmod N^2}{N}=a\bmod N.
+$$
+
+CyclicTraceNormalization.lean checks the diagonal sum of the actual
+cyclic coefficient matrix, its vanishing modulo $N$, the impossibility
+of recovering arbitrary $r_0$ from that reduced trace alone, and the
+displayed residue division. The quotient-algebra power identity above
+is an ordinary argument.
+
+The trace functions have denominators that are powers of $1-x$, so
+they may be specialized at $x=2$ after clearing those denominators.
+In $\mathcal A_2=\mathbb Z[z]/(z^N-2)$,
+
+$$
+ w=-2-z-\cdots-z^{N-1},\qquad
+ h=\lambda(w^{B+1})=-2\sigma(1+q)\pmod N.
+$$
+
+Thus $\gcd(h+2\sigma,N)=q$. The algebra, element and requested
+functional all have public descriptions. Acquiring $h$ still requires
+work; the normalization identity does not supply it.
+
+The entire sequence of power indices has a different size from the
+fixed-index section in the variable $x$. If $W$ is multiplication
+by $w$, its norm satisfies
+
+$$
+ \det(I-uW)=\frac{1-x(1+u)^N}{1-x}.
+$$
+
+Taking its logarithmic derivative over the integral series ring and
+cancelling the integer factor $N$ gives the normalized traces. At a
+specialization $x=c$, including $h_0=1$, their generating function is
+
+$$
+ H_c(u)=\sum_{k\ge0}\lambda(w^k)u^k
+       =\frac{1-c(1+u)^{N-1}}{1-c(1+u)^N}.
+$$
+
+Assume $c$ and $1-c$ are units in $R=\mathbb Z/N\mathbb Z$.
+Put $y=1+u$, $m=N-1$, $S_m=\sum_{i=0}^{m-1}y^i$,
+$A=1-cy^m$ and $D=1-cy^{m+1}$. The geometric-sum identity gives
+
+$$
+                 (1+cyS_m)A-cS_mD=1-c.
+$$
+
+This explicit Bezout certificate makes $A,D$ coprime over $R[u]$.
+The denominator has degree $N$ and unit leading coefficient $-c$.
+If a normalized constant-coefficient recurrence has polynomial $Q$
+and holds for the whole power sequence, even after a finite initial
+segment, then $QH_c=P$ for a polynomial $P$. Thus $QA=PD$, and
+the certificate implies $D\mid Q$. A nonzero multiple of $D$ has
+degree at least $N$, so the exact recurrence order is $N$.
+Conversely $DH_c=A$ supplies that order. The geometric-sum
+certificates are Lean-checked; the polynomial and recurrence
+consequences here are ordinary.
+
+In particular, a single fixed linear realization of all power indices
+on free $R$-coordinates needs at least $N$ coordinates, by
+Cayley–Hamilton. Reseeding $c$ among values for which $c$ and $1-c$
+are units does not lower this order. This does not bound the cost of
+one requested coefficient or a method confined to the thin-band window.
+On that window the earlier formula already has an alternating sequence
+with one unknown amplitude. Nor does the order-$N$ statement contradict
+the degree-two denominator in the different variable $x$.
+
+A direct quotient implementation stores $N$ coefficients and uses
+binary powering modulo $z^N-2$. With paid polynomial multiplication
+cost $\mathcal M_N(N)$, its work is
+$O(\mathcal M_N(N)\log(B+2)+N\,\mathrm{poly}(n))$.
+This is worse than the factorial-block baseline. The remaining
+possibility is a direct contraction for the requested index or window;
+constructing a small fixed linear recurrence for all powers cannot
+provide that improvement in this model.

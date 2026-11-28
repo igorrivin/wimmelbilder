@@ -219,6 +219,7 @@ MODULES = (
     'BinomialFactorialReadout',
     'BinomialCartierNumerator',
     'SemiprimeSingularStride',
+    'CyclicTraceNormalization',
 )
 
 

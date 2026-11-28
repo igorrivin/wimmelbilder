@@ -1253,7 +1253,16 @@ Acquiring its hidden slope is not proved; generating functions and the
 shift module remain ordinary. See
 [the scope](../notes/semiprime-singular-stride-formalization.md).
 
-The library now has 208 theorem-bearing modules
+[CyclicTraceNormalization](Wimmelbilder/CyclicTraceNormalization.lean)
+checks the actual cyclic coefficient-matrix diagonal sum, its vanishing
+modulo the dimension and the information lost by that trace. Natural
+residue division checks the extra-modulus precision rule. Two explicit
+geometric-sum certificates support the ordinary normalized-resolvent
+argument. Quotient-algebra powers, the factor readout and minimal
+recurrence order remain ordinary; see
+[the scope](../notes/cyclic-trace-normalization-formalization.md).
+
+The library now has 209 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

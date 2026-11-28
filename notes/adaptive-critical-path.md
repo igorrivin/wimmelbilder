@@ -84,6 +84,32 @@ above. The next search should therefore address singular-section
 initialization or reciprocal-weight/block-product readout, rather than
 repeat a unit-stride cancellation test.
 
+Three proposed initialization shortcuts now have precise outcomes.
+
+* [Nearby known offsets](singular-section-offset-initialization.md)
+  provide cheap coefficients and shared Pascal relations, but those
+  data admit every affine slope. A successful use of offsets must add
+  arithmetic information beyond that relation family.
+* [Matrix boundary probes](binomial-matrix-boundary-probes.md) retain
+  the factor through a rank-one perturbation or reversal. Ordinary
+  traces of the nilpotent correction alone discard it. The useful
+  probes still require an acquired weighted prefix; their short matrix
+  descriptions do not supply its value.
+* [Normalized trace](singular-section-normalized-trace.md) gives a
+  legal public coefficient readout. Retaining the constant-coefficient
+  functional avoids an unnecessary precision lift; an integral trace
+  modulo $N^2$ also suffices. Its full sequence of power indices has
+  exact recurrence order $N$ for every legal unit parameter. The
+  degree-two denominator belongs to the stride variable at one fixed
+  power index. The next contraction must exploit the requested index
+  or promised window, rather than seek a small fixed linear realization
+  of all powers.
+
+These tests have not improved the factorial-block acquisition bound.
+The decisive target remains a public construction of the requested
+singular-section numerator or a verified proper factor, with the
+mixture mean or fair-schedule completion cost proved polynomial.
+
 The public list also permits a weaker completion-cost criterion. Fairly
 interleave its $O(n)$ resumable computations, with bit-level scheduling,
 state access and verification paid. One proof-selected guaranteed-band
