@@ -7905,3 +7905,85 @@ included in the complete bound. The successful-only cap theorem then
 applies. Proving these drift and cost hypotheses for a specified
 arithmetic process is the next target; full-space completeness alone
 does not supply them.
+
+## 122. Complete readout on a cyclic feature space
+
+The four-scale theorem has a smaller sufficient interface than the full
+function space. Let $W$ be an acquired binary feature space invariant
+under $T_gf(a)=f(g^{-1}a)$ for $g\in U$. Suppose $W$ is cyclic:
+$$
+                  W=\langle T_gv:g\in U\rangle
+$$
+for some $v\in W$. Then, for $\mathcal C=\{1,3,5,7\}$ at
+$k\ge3$ and the corresponding smaller scale sets at lower widths,
+$$
+ \left\langle f\otimes T_cf:f\in W,\ c\in\mathcal C\right\rangle
+                         =W\otimes W.
+$$
+
+To prove it, let a bilinear form $B$ annihilate the displayed rows.
+The identity scale gives $B(x,x)=0$, hence symmetry in characteristic
+two. Polarizing $B(x,T_cx)=0$ shows that each supplied $T_c$ is
+self-adjoint for $B$. Commuting products and inverses preserve this
+property, so every $T_g$ is self-adjoint. For $g=ch^2$, the
+square-class identity gives
+$$
+             0=B(T_hx,T_cT_hx)=B(x,T_gx).
+$$
+Consequently
+$B(T_av,T_bv)=B(v,T_{ab}v)=0$. Bilinearity and the cyclic span
+force $B=0$. Finite-dimensional annihilator duality proves the result.
+The polarization, self-adjoint transport, square-class step and actual
+linear-kernel span closure are Lean-checked in `CyclicRootReadout`.
+Concrete group generation and the final tensor duality remain ordinary
+arguments; the checked final theorem explicitly assumes self-adjointness
+of the whole action.
+
+There is also an exact diagnostic once the action matrices are acquired.
+Put
+$$
+ JW=(T_3-I)W+(T_5-I)W,\qquad r=\dim(W/JW).
+$$
+The two commuting differences are nilpotent: if $e$ is a common
+power-of-two exponent, each has $e$th power zero. Every product of
+$2e-1$ differences therefore vanishes. If $r\le1$, choose $v$
+whose image spans the quotient and let $W'$ be its orbit span. The
+quotient $Q=W/W'$ satisfies $Q=JQ$; nilpotence forces $Q=0$.
+Thus $W$ is cyclic, including $W=0$ when $r=0$.
+
+Conversely a cyclic space has $r\le1$. If $r\ge2$, any alternating
+bilinear form on $W/JW$ pulls back to a root-row annihilator, since
+every group element acts trivially on that quotient. These forms give
+at least $r(r-1)/2$ missing dimensions. Hence
+$$
+ \text{full four-scale readout on }W\otimes W
+ \quad\Longleftrightarrow\quad W\text{ cyclic}
+ \quad\Longleftrightarrow\quad r\le1.
+$$
+For an acquired $d$-dimensional space, computing $JW$ costs
+$O(d^3)$ binary operations. The root rows number $O(d^2)$; their
+ordinary elimination costs at most $O(d^6)$ coefficient operations,
+with all basis, action, root, target and provenance acquisition added.
+This gives a complete polynomial readout for the stated acquired class.
+
+Acquiring full invariant closure need not be appropriate. In
+$\mathbb F_2[U]$, Frobenius gives
+$\mathbf f^{,e}=\epsilon(f)[1]$, where $e$ is the group exponent
+and $\epsilon(f)=\sum_a f(a)$. An odd-cardinality mask is therefore
+a unit, and its entire orbit spans all $2^{k-1}$ function dimensions.
+This is a full-closure statement; singleton queries themselves are easy.
+
+The odd augmentation can be removed before closure. With
+$\delta_1=\mathbf1_{\{1\}}$, set
+$P(f)=f+\epsilon(f)\delta_1$. Then
+$$
+ K_M(N;f,g)=K_M(N;P(f),P(g))
+  +\epsilon(f)g(N)+\epsilon(g)f(N)
+  +\epsilon(f)\epsilon(g)[N\equiv1\pmod M].
+$$
+All corrections are directly acquired. A compact mask's augmentation
+is its generating value at one; $P(f)$ remains an explicit XOR of
+that mask and a singleton. Scaling moves the singleton as well, so
+these terms must stay explicit. Even augmentation alone does not bound
+orbit dimension. The target-specific partial-span and successful-cost
+criteria remain available when acquiring full cyclic closure is costly.

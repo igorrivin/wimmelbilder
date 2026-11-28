@@ -654,14 +654,26 @@ repair; all printed axioms are standard.
 [SharedTensorCoordinates](Wimmelbilder/SharedTensorCoordinates.lean)
 checks recovery of a two-index coefficient function by applying a supplied
 left inverse to each index, injectivity of the tensor evaluation, and its
-zero criterion. In finite coordinates this is
-$L(EZE^{\mathsf T})L^{\mathsf T}=Z$ when $LE=1$. The large evaluation
+zero criterion. For finite coordinates over commutative coefficients and
+a linear left inverse, this is $L(EZE^{\mathsf T})L^{\mathsf T}=Z$ when
+$LE=1$. The large evaluation
 domain appears only in the proof. Existence/acquisition of a feature basis,
 random evaluation error, finite-field construction and bit costs remain
 ordinary arguments. Its target and registered umbrella passed after
 import and function-extensionality repairs; printed axioms are standard.
 
-The library now has 127 theorem-bearing modules
+[CyclicRootReadout](Wimmelbilder/CyclicRootReadout.lean) checks twisted
+diagonal polarization, self-adjoint products and inverses, square-class
+transport, and actual linear-kernel span closure proving a cyclic-orbit
+bilinear annihilator is zero. The concrete dyadic generators, their
+extension to global self-adjointness, finite-dimensional tensor duality,
+augmentation and acquisition costs remain ordinary arguments. Its target
+and registered umbrella passed after two equality-orientation repairs;
+all nine printed axiom lists contain only `propext` and `Quot.sound`.
+The precise hypotheses are recorded in
+[the scope note](../notes/cyclic-root-readout-formalization.md).
+
+The library now has 128 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

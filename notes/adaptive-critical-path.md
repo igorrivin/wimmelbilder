@@ -300,6 +300,18 @@ of this bounded defect, paired with a bound on complete update cost on
 successful seeds, supplies the required successful-only first moment.
 The actual acquisition policy and its drift remain to be constructed.
 
+An [invariant cyclic feature space](cyclic-feature-root-completeness.md)
+now has a complete readout theorem: the four scales determine every
+tensor target in that space. The bilinear core is Lean-checked. Once its
+action matrices are acquired, cyclicity is equivalent to coinvariant
+dimension at most one, which costs polynomial Gaussian work to test.
+Full closure of an odd-cardinality mask is exponentially large, but a
+common-singleton correction removes odd augmentation with directly known
+query corrections. Neither theorem requires the search to acquire full
+closure. The immediate arithmetic experiment should measure partial
+source-span progress on the original query block, comparing direct
+compact queries with retained decompositions under separate full costs.
+
 The following structural checkpoint is a decomposition/progress theorem:
 do the reached prefix expressions admit enough such aligned pieces while
 the complete retained representation has polynomial expected visited
