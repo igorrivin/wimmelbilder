@@ -2,10 +2,11 @@
 
 The small phase completed once under its frozen declaration: 129 regular
 batches returned all 15,260 requested values, and twenty resource controls
-returned their expected capped prefixes. The separately authorized large
-phase is **pending**: its two fixed batches use modular precisions 2048
-and 4096 and field dimensions 4096 and 8192. No wide outcome is asserted
-in this version of the note.
+returned their expected capped prefixes. In the separately authorized
+large phase, the 2048-bit producer completed all twelve requests, but
+independent arithmetic replay exhausted its fixed operation budget.
+There are **zero verified large batches**; the 4096-bit batch was not
+attempted. The complete producer result and the replay failure are retained.
 
 The [producer](../code/compact_mask_evaluator.py) evaluates weighted
 polynomials and modular-affine mask generating functions exactly. Its
@@ -131,9 +132,10 @@ hashes, archive-to-summary equality, cap-stage requirements and full
 ledger sums. The artifact directory contained exactly the bound files.
 This peer audit did not rerun producer or arithmetic-reference code.
 
-## Large phase and limits
+## Large phase: producer completion and replay cap
 
-The two declared large batches remain pending here. Each has twelve
+The two declared large batches use modular precisions 2048 and 4096 and
+field dimensions 4096 and 8192. Each has twelve
 requests, in fixed order, using field points 0, 1, 2 and 3. The analytic
 references are parity progressions for slopes plus or minus a half-turn,
 three ordinary bands for slope three, paired weighted-polynomial identities
@@ -141,15 +143,59 @@ and all-one-weight identities. They do not enumerate the source domains.
 The complete request list and expected formula for each coordinate are
 in the bound checker plan and declaration.
 
-Producer defaults are unchanged: field dimension at most 8192, one million
+The first producer call returned `complete` with all twelve values,
+27 completed internal evaluations, five completed jet evaluations and
+zero enumerated domain points. The checker verified 51 chain frames and
+four internal evaluations before its reference-operation counter reached
+1,000,000,001 against the declared limit of 1,000,000,000. It stopped at
+`independent_replay`, retained the full acquired producer certificate and
+did not attempt the second batch. Four checked internal evaluations are
+not a verified twelve-request batch. No final large summary was produced.
+
+| Retained first-large-call quantity | Recorded value |
+|---|---:|
+| Producer calls / verified batches / unattempted batches | 1 / 0 / 1 |
+| Producer selected bit-work | 147,509,965,895,281 |
+| Partial independent replay selected bit-work | 1,156,907,673,312 |
+| Peak producer logical payload | 13,196,982 bits |
+| Diagnostic-archive serialization selected bit-work | 5,091,046,294 |
+| Diagnostic compressed / decoded bytes | 56,087 / 317,712 |
+| Failure capsule bytes | 29,078 |
+| Elapsed time before failure packaging | 2,159.360 s |
+
+The elapsed time includes producer execution and partial replay. A separate
+producer duration was not retained in the failure capsule. The packaging
+ledger covers the diagnostic archive, not the subsequent serialization of
+the capsule that contains that ledger. These costs are additional to the
+completed small phase; neither its totals nor this failed large attempt
+are replaced by a later check.
+
+The [failure capsule](../code/results/compact-mask-evaluator-large-artifacts/failure-0000.json)
+has SHA-256
+`5f4eeb8ac775e6729b51d6e3e62c6deb1a740bebc7f8c8bc05feb1bb4df17b2e`.
+Its [full producer diagnostic archive](../code/results/compact-mask-evaluator-large-artifacts/failure-0000.json.gz)
+has compressed SHA-256
+`1e9dd93f8a1c483a55696e2c450652c957d8f5e567e0912771b6161544873264`
+and decoded SHA-256
+`aadb99536f85c16edcd9f01fa0a6029204401cbe0cad78d1f7cd6924b2feb67e`.
+A separate read-only peer audit verified those bytes and lengths, the
+frozen source/specification/declaration bindings, the exact first declared
+case, the retained producer/work agreement and the unattempted second-case
+label. It did not rerun the producer or arithmetic reference, nor certify
+the saved values. Any future analytic-value-only check is a distinct
+protocol and cannot complete this stopped arithmetic-transcript replay.
+
+Producer defaults were unchanged: field dimension at most 8192, one million
 field operations, one million series products, sixteen million live
 coefficients, two billion certificate bits, four billion logical payload
 bits and a selected bit-work limit of $10^{18}$ per batch. All requests
 in a batch share those limits; scalar work abandoned for exact jets remains
 charged. Independent replay and packaging have separate declared limits,
-including a 512 MiB decoded artifact cap and 4 GiB phase cap. A wide cap
-will retain its prefix and suppress the complete batch value list, without
-authorizing a retry or a change of field point.
+including a 512 MiB decoded artifact cap and 4 GiB phase cap. Here the
+producer completed within its own caps; the separate replay cap caused the
+stop. No source, request, field point or budget changed, and there was no
+retry. A producer resource exit would instead retain a producer prefix
+without a complete value list.
 
 The underlying acquisition theorem concerns polynomial work in supplied
 bit lengths and field dimension. These finite controls test an exact

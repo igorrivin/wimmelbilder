@@ -1118,7 +1118,10 @@ The [compact-mask evaluator](compact_mask_evaluator.py) computes exact
 generating values by weighted Euclidean recursion, including singular
 points through truncated series. Its [independent checker](check_compact_mask_evaluator.py)
 completed 129 regular small batches with 15,260 values and checked twenty
-declared cap exits. The two fixed 2048/4096-bit modular batches are pending.
+declared cap exits. The 2048-bit producer returned its twelve values, but
+independent replay reached its fixed operation cap: zero large batches
+were verified, and the 4096-bit batch was not attempted. The complete
+producer result and replay failure are retained.
 See the [controls note](../notes/compact-mask-evaluator-controls.md) for
 bindings, separate acquisition/audit costs and the distinction from inverse
 query readout.
