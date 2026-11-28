@@ -30,6 +30,8 @@ For a specified nested interval family, three public origins reduce every residu
 
 Complete and interval-clipped root packets now have an exact compiler: exponentially many lifted scales are evaluated through at most four lower roots. Whole scale transports collapse to one endpoint, and inverse-lift correction pairs have exact reuse rules; their sheet and gated-pullback identities are Lean-checked. A single fixed-scale carry correction has a polynomial acquisition route through a three-dimensional lattice generating function; that compiler remains to be implemented. Repeated corrections require a shared coefficient table and a total-work bound. A Lean-checked finite averaging criterion allows occasional dimension increases when their acquisition credits are outweighed in expectation by charged descent.
 
+At a fixed width, canonical scale-three corrections now have a finite algebra: every correction-only expression reduces to two polynomials of degree below the width. Actual modular paths and reflected lifts are Lean-checked; an implemented normalizer acquires their affine descriptors. Their field evaluation preserves the earlier expected-cost bound up to a constant factor. The next step is to identify these blocks inside the reached prefix computations while retaining intervening translations and changes of width.
+
 The [manuscript](manuscript/conditional-annihilators-and-feedback.md) contains the mathematical development. The [adaptive roadmap](notes/adaptive-critical-path.md) identifies the next proof steps, and the [complexity table](notes/complexity-for-blake.md) separates established bounds from their remaining hypotheses.
 
 ## Repository

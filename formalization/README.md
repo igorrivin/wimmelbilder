@@ -827,7 +827,31 @@ integer translation. Matrix-certificate acquisition and the rational
 generating-function valuation remain separate; see
 [the scope note](../notes/unimodular-cone-lattice-formalization.md).
 
-The library now has 147 theorem-bearing modules
+[RepeatedTripleCarry](Wimmelbilder/RepeatedTripleCarry.lean) checks the
+actual scale-three modular carry gate and recursive paths, their exact
+centered interval and affine endpoint, sharp odd-source nonemptiness,
+reflection compatibility and the corresponding gated-pullback power.
+Four-scale operator-algebra compilation and compact fingerprints remain
+ordinary consequences; see
+[the scope note](../notes/repeated-triple-carry-formalization.md).
+
+[CanonicalTripleCarry](Wimmelbilder/CanonicalTripleCarry.lean) checks the
+actual quotient, remainder and carry identities for complementary
+canonical scales. The lift $K-1$ has zero carry on canonical odd inputs;
+$K-3$ has the scale-three gate and reflected modular step. The resulting
+gated pullback identities are checked directly. Full pushforward algebra,
+square-class generation and acquisition bounds remain ordinary; see
+[the scope note](../notes/canonical-triple-carry-formalization.md).
+
+[BoundedFiberCost](Wimmelbilder/BoundedFiberCost.lean) checks exact
+finite cost transport through a map, the bound from its fiber sizes,
+and sums of costs from several maps sharing one source sample. The
+finite cardinality-ratio mean inequality is checked as well. The
+three-preimage property of the field power maps and its execution-cost
+application are ordinary arguments; see
+[the scope note](../notes/bounded-fiber-cost-formalization.md).
+
+The library now has 150 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

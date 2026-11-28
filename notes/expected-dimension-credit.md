@@ -162,3 +162,43 @@ are checked in `ExpectedDimensionCredit`; see its
 [formal scope](expected-dimension-credit-formalization.md). Conditional
 expectation, monotone convergence and the arithmetic sampler remain
 ordinary proof obligations.
+
+## 5. A proved averaging law for the new correction family
+
+There is now a concrete positive instance of averaging under a changed
+sampling law. In the [canonical correction normal form](repeated-triple-carry.md),
+a raw-mask fingerprint is evaluated at $z^{\pm3^m}$. Choose a binary
+field of degree $D=2^s\ge2$. Its multiplicative group has order
+$2^D-1$, whose three-adic valuation is exactly one. Thus each map has
+at most three preimages per value, uniformly in $m$.
+
+If a nonnegative cost $C(y)$ has mean at most $P$ at a uniform
+nonzero field point, the transformed evaluation has mean at most $3P$:
+$$
+ \frac{1}{2^D-1}\sum_{z\ne0}C(z^{\pm3^m})
+ =\frac{1}{2^D-1}\sum_{y\ne0}|\{z:z^{\pm3^m}=y\}|C(y)
+ \le3P.
+$$
+For a fixed family of $r$ descriptors, all using the same point,
+linearity gives the sum of these bounds without independence. More
+generally, condition first on the acquired family when it is independent
+of the fresh point: if its acquisition cost is $A$, and the uniform-point
+cost bound of descriptor $i$ is $P_i$, then
+$$
+ \mathbb E[\text{total work}]
+ \le\mathbb E\!\left[A+\text{additional powers}+3\sum_iP_i\right].
+$$
+Correlated descriptor sizes are allowed. If the family is instead chosen
+using that same point, the conditional uniform law must be supplied by
+the existing semantic coupling, rather than assumed.
+
+This proves that repeated ternary corrections do not introduce an
+exponential sampling penalty at the evaluation interface. The remaining
+arithmetic expectation concerns acquired seeds, intervening mixed
+expressions, width changes and the requested coefficient readout. The
+new fixed-width algebra contains at most $2hR$ descriptors for $R$
+supplied seeds; this is a usable term in that joint-work bound.
+The finite fiber-cost identity and inequality, including a family
+reusing one source sample, are checked in `BoundedFiberCost`. The field
+power's three-preimage property is the ordinary cyclic-group argument
+above; see the [formal scope](bounded-fiber-cost-formalization.md).

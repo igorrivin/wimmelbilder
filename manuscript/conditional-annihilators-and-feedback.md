@@ -9220,3 +9220,161 @@ profile for each member. It does not yet bound the number of new
 coefficient tuples, higher-dimensional coupled constraints or the
 complete inverse-kernel readout. Those quantities, over the visited
 queries on each fixed $N$, are the remaining averaging target.
+
+## 137. A finite algebra for repeated canonical corrections
+
+At one fixed width $K=2^h$, $h\ge2$, put $H=K/2$. For canonical odd
+$x$, use the pushforward convention
+$$
+ R_cx=cx\bmod K,\qquad
+ \epsilon_c(x)=\lfloor cx/K\rfloor\bmod2,\qquad
+ E_c=T_cM_{\epsilon_c}.
+$$
+For $c=3$ the carry-one branch is exactly $K\le3x<2K$, and the
+actual modular step on this branch is $3x-K$. Put $a=3^m$. A path of
+$m$ consecutive carry-one steps exists precisely when
+$$
+ |a(x-H)|<H;
+ \qquad F_m(x)=H+a(x-H)
+$$
+is its endpoint. Intermediate conditions follow from the final one by
+dividing out positive powers of three. Since $H$ is even and $x$ odd,
+neither endpoint equality occurs. Thus
+$$
+ E_3^m=T_{3^m}M_{S_m},\qquad
+ S_m=\{x\text{ canonical odd}:|3^m(x-H)|<H\}.
+$$
+Writing $J=\lfloor(H-1)/a\rfloor$ and $x=2u+1$, the source is the
+single half-open index interval
+$$
+ \left[\left\lfloor\frac{H-J}{2}\right\rfloor,
+       \left\lfloor\frac{H+J+1}{2}\right\rfloor\right).
+$$
+It is nonempty exactly when $3^m<H$. Consequently $E_3^\nu=0$ for
+the least $\nu$ with $3^\nu\ge H$, and $\nu\le h$. A binary-encoded
+depth $m\ge h$ returns zero before constructing $3^m$. Otherwise all
+parameters have $O(h)$ bits and binary powering and endpoint acquisition
+cost $O(h^2\log(h+1))$ schoolbook bit operations, in addition to reading
+the supplied depth. This constructs a descriptor, without listing its
+support. The exceptional modulus two has $E_3=I$.
+
+For $K\ge8$, let $S=T_{-1}$. The four canonical square-class scales
+$1,3,K-3,K-1$ satisfy
+$$
+ E_1=E_{K-1}=0,\qquad E_{K-3}=SE_3,\qquad
+ S^2=I,\qquad SE_3=E_3S.
+$$
+Indeed, for a nonzero remainder of $cx$ modulo $K$,
+$$
+ \left\lfloor\frac{(K-c)x}{K}\right\rfloor
+ =x-\left\lfloor\frac{cx}{K}\right\rfloor-1,
+ \qquad (K-c)x\bmod K=K-(cx\bmod K).
+$$
+On odd inputs the quotient parities agree; reflection also preserves
+the scale-three gate. Every supplied correction-only expression can
+therefore be represented as
+$$
+ A(E_3)+SB(E_3),\qquad \deg A,\deg B<\nu,
+$$
+with binary coefficients. Its multiplication rule is
+$$
+ (A+SB)(C+SD)=(AC+BD)+S(AD+BC)\pmod{E_3^\nu}.
+$$
+An expression DAG with $L$ nodes compiles in $O(Lh^2)$ binary
+coefficient operations. Applied to $R$ supplied seeds, its whole
+correction-only closure is contained in the span of at most $2hR$
+explicit transformed masks. The descriptors need not be independent;
+rank computation, seed acquisition and requested readout remain charged.
+
+For a raw compact seed $f$ in index $u$, put
+$B=H(a-1)$ and $\delta=(a-1-B)/2$. On the surviving source interval
+$U_m$, the output index is $w=au+\delta$. For nonzero field point $z$,
+$$
+ G_{E_3^mf}(z)=z^\delta\sum_{u\in U_m}f(u)(z^a)^u.
+$$
+Reflection replaces this by
+$z^{H-1-\delta}\sum_{u\in U_m}f(u)(z^{-a})^u$.
+Thus the existing two-dimensional compact-mask evaluator applies to
+one clipped seed at a transformed point. Zero is handled directly from
+the preimage of output index zero. A whole operator polynomial can
+require $2\nu$ such evaluations; their costs are all included.
+
+This transformation also admits a useful expectation bound. Choose
+$D=2^s\ge2$. Since $2^D$ is four or seven modulo nine,
+$\nu_3(2^D-1)=1$. On $\mathbb F_{2^D}^{\times}$ the map
+$z\mapsto z^{\pm3^m}$ has at most three preimages per value, regardless
+of $m$. For any fixed nonnegative evaluation-cost function $C$,
+$$
+ \frac{1}{2^D-1}\sum_{z\ne0} C(z^{\pm3^m})
+ \le \frac{3}{2^D-1}\sum_{y\ne0}C(y).
+$$
+Applying this separately to each fixed descriptor and summing needs no
+independence among the transformed points. The earlier expected
+compact-mask bound survives a constant factor, with descriptor
+acquisition and the additional field powers charged separately. The
+family must be fixed before sampling the point, or satisfy the
+ideal-path coupling of Section 128. This controls evaluation of the
+acquired family; the expected number of acquired families remains a
+separate quantity.
+
+`RepeatedTripleCarry` checks the actual quotient gate, modular path,
+affine endpoint, sharp odd-support cutoff, reflection and gated pullback
+powers. `CanonicalTripleCarry` checks the complementary quotient and
+remainder and the canonical reflected pullbacks. Transposition on the
+finite odd domain gives the pushforward interpretation used here. The
+operator-polynomial compiler, complexity bounds and finite-field
+specialization are ordinary proofs. `BoundedFiberCost` checks the exact
+finite fiber-sum identity, its cost inequality and the shared-sample
+family sum; the three-preimage property of these field powers is the
+ordinary cyclic-group argument above.
+
+## 138. The boundary of the correction algebra
+
+The preceding closure is at a fixed width and uses correction
+operators. Translations occurring between extractions require their
+own treatment. Already $T_3$ is outside that small algebra: for $K\ge8$,
+$E_3^m\delta_1=0$ for $m\ge1$, so every $A(E_3)+SB(E_3)$ sends
+$\delta_1$ into the span of $\delta_1,\delta_{K-1}$, whereas
+$T_3\delta_1=\delta_3$.
+
+There is a stronger statement about acquiring the entire mixed
+operator algebra. Let $Q=(\mathbb Z/K\mathbb Z)^\times/\{1,-1\}$
+and $M=|Q|=2^{h-2}$. Multiplication by three is one cycle on $Q$:
+three has order $M$ and its subgroup does not contain minus one.
+These facts follow from $v_2(3^{2^j}-1)=j+2$ for $j\ge1$ and
+reduction modulo eight, with $h=3$ checked directly.
+
+The reflection-invariant gate $e=\epsilon_3$ has
+$q=\lfloor(K+5)/12\rfloor$ points on $Q$. Since $K$ is eight or
+sixteen modulo 24, $q$ is odd. Regard $e$ as an element of
+$\mathbb F_2[C_M]$. Frobenius gives $e^M=1$, so its translates
+span all functions on $Q$.
+
+On reflection-invariant functions, write $T$ for the induced cycle.
+The algebra generated by $T_3,E_3$ contains $M_e=T^{-1}E_3$ and all
+its conjugates $T^jM_eT^{-j}$. Their span contains every point
+diagonal. Hence it contains every matrix unit
+$$
+ M_{\delta_i}T^{i-j}M_{\delta_j}.
+$$
+Its restriction is the full algebra $\mathrm{Mat}_M(\mathbb F_2)$,
+and its dimension is at least $M^2=2^{2h-4}$. This is a bound on
+explicitly acquiring the whole algebra. A supplied expression DAG,
+its requested entries, or a sampled subset may admit a much smaller
+evaluation; the dimension statement supplies no lower bound for those
+tasks.
+
+Width changes also retain lift information. The carry-friendly lift of
+$K-3$ to modulus $2K$ is $K-3$, whereas the next canonical menu uses
+$2K-3$. They differ by $K$ and complement the carry at the lower
+width. The same applies to $K-1$ and $2K-1$. Thus the fixed-width
+normal form cannot be substituted at all recursive widths without
+retaining the lift or its phase correction.
+
+The resulting route is precise: normalize actual correction-only
+blocks before acquisition, retain intervening translations and lifts
+as typed data, and charge only the mixed expressions reached by the
+prefix procedure. For each fixed input, their joint expected
+acquisition and readout work is the quantity to bound. It is not
+necessary to acquire their full operator closure, or to make every
+possible profile small.

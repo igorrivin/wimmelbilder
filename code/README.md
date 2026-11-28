@@ -1187,3 +1187,26 @@ python3 code/check_root_lift_packets.py large
 
 The commands refuse to overwrite retained artifacts. Source bindings and
 a matching successful small phase are required before the large phase.
+
+The [ternary carry normalizer](ternary_carry_normalizer.py) acquires one
+affine descriptor for any binary-encoded repeated scale-three correction,
+optionally reflected. Its [controls](../notes/ternary-carry-controls.md)
+passed the 138 declared small calls and 28 calls at widths 2048 and 4096.
+The producer enumerates no source points or modular orbit steps; the
+independent checker compares actual paths and exact support endpoints.
+These are partial carry operators, not factor-prefix answers.
+
+In a separate copy with this stage's generated destinations absent:
+
+```sh
+python3 code/check_ternary_carry_normalizer.py prepare
+python3 code/check_ternary_carry_normalizer.py declare
+python3 code/check_ternary_carry_normalizer.py small
+python3 code/check_ternary_carry_normalizer.py large
+```
+
+The [LattE term parser](latte_unimodular_parser.py) accepts the specified
+signed unimodular generating-function grammar under explicit byte, term
+and integer limits. All 57 [parser controls](../notes/latte-parser-controls.md)
+passed, including malformed data and resource exits. Parsing supplied
+terms does not certify their global generating-function identity.

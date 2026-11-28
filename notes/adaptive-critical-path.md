@@ -10,6 +10,26 @@ constructed or sampled publicly, with their costs included.
 
 ## Current tensor branch
 
+The newest acquired closure concerns the canonical correction alphabet
+$1,3,K-3,K-1$ at one width $K=2^h$. Its actual repeated carry paths
+and reflected lifts are Lean-checked. Every correction-only expression
+has form $A(E_3)+SB(E_3)$ with degrees below $h$, so an $L$-node DAG
+compiles in $O(Lh^2)$ coefficient work. For $R$ supplied seeds this
+gives at most $2hR$ transformed-mask descriptors; their fingerprints use
+the existing compact-mask evaluator. The transformed random field point
+has at most three preimages, uniformly in the correction depth, so its
+expected evaluation cost increases by at most a constant factor.
+
+The next structural decision is to identify these blocks in the actual
+root-certificate trace and keep intervening translations and lifts
+explicit. Acquiring the entire mixed algebra is too large: on reflection
+pairs, $T_3,E_3$ generate a matrix algebra of dimension $2^{2h-4}$.
+This does not bound the cost of a supplied DAG or a reached query.
+The [mixed-algebra calculation](mixed-triple-operator-algebra.md) explains
+why the next bound should concern selected expressions and their joint
+visited cost, rather than full algebra closure. Cross-width canonical
+menus also require the explicit phase of the chosen lift.
+
 The current half-turn completion has two sharper next steps. A single
 fixed-scale carry now has a polynomial acquisition route through a
 three-dimensional lattice generating function, with exact binary-field

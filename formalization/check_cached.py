@@ -158,6 +158,9 @@ MODULES = (
     'InverseCarryPairs',
     'SingleCarryBoxGeometry',
     'UnimodularConeLattice',
+    'RepeatedTripleCarry',
+    'CanonicalTripleCarry',
+    'BoundedFiberCost',
 )
 
 
