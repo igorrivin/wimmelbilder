@@ -143,6 +143,8 @@ MODULES = (
     'MaskDenominatorContinuant',
     'KnownRowTransport',
     'QuadraticSpanPooling',
+    'FixedWidthPrefix',
+    'MaximalIdealBilinearCompletion',
 )
 
 

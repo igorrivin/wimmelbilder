@@ -275,7 +275,7 @@ evaluates one compact modular-affine interval mask in polynomial work,
 including singular field points. Its actual weighted-floor identity is
 Lean-checked. Explicit binary fields and fixed-family identity bounds are
 proved. The exact evaluator and its independent small finite-sum checks
-are now complete; its declared wide arithmetic controls are running.
+are now complete. The first wide producer completed, but its independent replay reached the declared cap; the saved outcome is recorded in the controls note.
 This changes acquisition cost; arithmetic prefix readability still needs
 its own theorem.
 
@@ -353,6 +353,33 @@ does not need to compute $L_*$. An optional singleton guarantees eventual
 readability for every acquired family, while leaving the mean-radius
 bound unresolved. The first two-pivot experiment remains
 a fixed smaller comparison, separate from this all-pairs extension.
+
+Two new structural reductions sharpen the next acquisition target. The
+[upper-child schedule](fixed-width-factor-prefix-rows.md) represents
+every actual query by one cofactor-tightened rectangle at the fixed
+modulus $2^n$. Its initial count-one promise is an $O(n)$-term annular
+row; all branch corrections are explicit product-zero strips. The
+arithmetic predicate identities are Lean-checked. This is a new query
+schedule, separate from the previously declared wider-box controls.
+
+The [ideal calculation](two-generator-root-deficiency.md) then identifies
+the full four-root quotient for every invariant mask space. After common
+singleton peeling and embedding in the augmentation ideal, the full
+root defect is exactly one. Two residue characters compute the target's
+remaining coordinate, and one directly known four-point row removes it.
+The annihilator/determinant mechanism is Lean-checked. The actual finite
+pool can still have larger defect: those remaining directions measure
+root relations that have not yet been acquired.
+
+The next algebraic checkpoint is therefore a short root-row expression
+for the corrected upper-child tensor, or a useful conditional mean law
+for finding such expressions. Every mask in that expression must retain
+a compact evaluator and its acquisition cost. A two-generator module
+description does not supply this: generic division by $1+[5]$ exposes
+parity prefixes along a geometric orbit. The current smaller prototype
+should first complete its declared independent controls; an extension
+using the new schedule, peeling and point row needs its own explicit
+menu and cost comparison.
 
 The following structural checkpoint is a decomposition/progress theorem:
 do the reached prefix expressions admit enough such aligned pieces while

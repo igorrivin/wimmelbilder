@@ -710,7 +710,25 @@ or characteristic two. The finite source-label interpretation, bounded
 scale catalogue, acquisition, probability and bit-work bounds remain
 ordinary. See [the scope note](../notes/quadratic-span-pooling-formalization.md).
 
-The library now has 132 theorem-bearing modules
+[FixedWidthPrefix](Wimmelbilder/FixedWidthPrefix.lean) checks the actual
+upper-child ratio bound, cofactor product inequalities and explicit
+ceiling/floor endpoints, and the equivalence of the tightened modular
+predicate to exact multiplication for every modulus greater than `N`.
+The proof permits products above the modulus while excluding every other
+lift of `N`. The adaptive schedule, semiprime promise and readout cost are
+ordinary statements. Its target and registered umbrella passed the first
+check with standard axioms; see [the scope note](../notes/fixed-width-prefix-formalization.md).
+
+[MaximalIdealBilinearCompletion](Wimmelbilder/MaximalIdealBilinearCompletion.lean)
+derives annihilation of an alternating bilinear mixed value from the
+actual module relations `u • x = 0` and `v • x = u • y`. It proves the
+two-generator determinant identity, generated-ideal annihilation and
+invariance under reducing every coefficient modulo that ideal. Concrete
+dyadic ideals, exterior-generator nonvanishing, root-row identification
+and compact acquisition remain ordinary; see
+[the scope note](../notes/maximal-ideal-bilinear-formalization.md).
+
+The library now has 134 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

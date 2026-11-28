@@ -130,3 +130,5 @@ import Wimmelbilder.OrbitBasisRootReadout
 import Wimmelbilder.MaskDenominatorContinuant
 import Wimmelbilder.KnownRowTransport
 import Wimmelbilder.QuadraticSpanPooling
+import Wimmelbilder.FixedWidthPrefix
+import Wimmelbilder.MaximalIdealBilinearCompletion
