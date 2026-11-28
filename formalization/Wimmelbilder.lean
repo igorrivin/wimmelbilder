@@ -166,3 +166,7 @@ import Wimmelbilder.OutsideKernelAmalgamation
 import Wimmelbilder.LabelledGramDescent
 import Wimmelbilder.PublicPointKernelProjection
 import Wimmelbilder.PairedOverlapPolarSpan
+import Wimmelbilder.GraphCutPromiseReadout
+import Wimmelbilder.ComponentFixedAlignment
+import Wimmelbilder.ComponentBucketReadout
+import Wimmelbilder.OneHotPrefixReadout

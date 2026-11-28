@@ -136,14 +136,36 @@ The [complete alignment reduction](sparse-complete-alignment-acquisition.md)
 removes one redundant branch: paired-overlap zero rows equal scaled
 alignment polars modulo ordinary symmetry. Their full scale range is
 already covered by the boundary-anchor catalogue. Replacing its dense
-graphs with sparse components gives expected
-$O(E^3(n+1)^2\log(E+2)+E^6+qE^4)$ acquisition and output testing on a
-supplied partition. For $E,q=O(n)$ this is $O(n^6)$ for that stage;
-rebuilding at $O(n)$ reached partitions costs $O(n^7)$ conservatively.
-The next decision is therefore actual target membership in this complete
-menu, or enrichment by additional readable rows and joint dependencies.
-Resampling paired-overlap scales alone cannot enlarge an already
-completed all-scale alignment span.
+graphs with sparse components gave an expected acquisition bound. The
+[shared dual-bin algorithm](dual-guided-alignment-readout.md) now makes
+complete local-family acquisition deterministic: at most $E^2$
+independent row hits and $q$ terminal relation/dual decisions suffice.
+Its soft bit bound is $\widetilde O(E^3(n+1)^2+E^6)$ for $q=O(E)$.
+For $E,q=O(n)$ this is $\widetilde O(n^6)$ for one partition;
+rebuilding at $O(n)$ reached partitions costs $\widetilde O(n^7)$.
+The actual component-bin/span algebra is Lean-checked; the full
+arithmetic search and costs remain ordinary.
+
+The [one-hot readout](onehot-prefix-semantic-readout.md) sharpens the
+next arithmetic decision. Exactly one source cell contains the smaller
+prime. From the complete original-valued relations, compute the candidate
+set $J$. A prefix is determined exactly when its indicator is constant
+on $J$, which can happen outside the original linear relation span.
+Adding every excluded-cell zero gives all such consequences in one pass:
+the actual linear-map preimage identity proves saturation on the
+unchanged family. The finite semantic and saturation statements are
+Lean-checked. New partition cuts or additional readable families can
+give further information; resampling a completed all-scale alignment
+menu cannot.
+
+The integrated prefix solver is under independent review. Its test must
+compare original baseline, public-point baseline, and complete alignment
+using both linear relations and surviving one-hot cells. Record the
+total odd-integer mass of those cells as well as their number. If the
+prefix remains ambiguous, its full-menu dual and candidate geometry
+identify what a further readable family must change. A useful fixed-$N$
+law may control contraction and paid work in expectation; it need not
+bound every seed's cost.
 
 The [retirement-size moment](sparse-retirement-moment.md) further bounds
 actual sparse visits by $2r+\frac12\sum_j k_j\log_2 k_j$, where the

@@ -179,6 +179,10 @@ MODULES = (
     'LabelledGramDescent',
     'PublicPointKernelProjection',
     'PairedOverlapPolarSpan',
+    'GraphCutPromiseReadout',
+    'ComponentFixedAlignment',
+    'ComponentBucketReadout',
+    'OneHotPrefixReadout',
 )
 
 

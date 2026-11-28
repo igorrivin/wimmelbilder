@@ -963,7 +963,33 @@ and inverse-domain reparameterization. Catalogue coverage and acquisition
 cost remain ordinary applications; see
 [the scope note](../notes/paired-overlap-polar-span-formalization.md).
 
-The library now has 168 theorem-bearing modules
+[GraphCutPromiseReadout](Wimmelbilder/GraphCutPromiseReadout.lean)
+derives the exact cut-plus-one-promise readout from actual walks, together
+with a one- or two-cycle separating chain and scalar margin readout.
+Forest acquisition and arithmetic substitutions are ordinary; see
+[the scope note](../notes/graph-cut-promise-readout-formalization.md).
+
+[ComponentFixedAlignment](Wimmelbilder/ComponentFixedAlignment.lean)
+proves that components moving only removed point cells contribute no new
+projected alignment span, and gives a local edge-dual annihilation test.
+The statement concerns actual label functions; see
+[the scope note](../notes/component-fixed-alignment-formalization.md).
+
+[ComponentBucketReadout](Wimmelbilder/ComponentBucketReadout.lean)
+identifies component-bin parities with actual alignment generators.
+All bins vanish exactly when the complete scale span is annihilated;
+a nonzero bin gives a strict span extension. Algorithmic search and
+cost bounds remain ordinary; see
+[the scope note](../notes/component-bucket-readout-formalization.md).
+
+[OneHotPrefixReadout](Wimmelbilder/OneHotPrefixReadout.lean)
+derives one-hot counts from a unique event, exact candidate signatures,
+constant-on-candidates readout, and saturation after adjoining excluded
+coordinates. The actual noninjective linear-map preimage identity is
+also checked; arithmetic instantiation and dimensions are ordinary.
+See [the scope note](../notes/onehot-prefix-readout-formalization.md).
+
+The library now has 172 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

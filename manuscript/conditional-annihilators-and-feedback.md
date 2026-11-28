@@ -10947,3 +10947,262 @@ All failures and other work remain in $A_N$. Random atom counts and
 retirement patterns stay jointly inside the expectation. This ordinary
 amortized theorem permits averaging over actual shared-group structure;
 it does not supply the outer selection law or useful-prefix probability.
+
+## 158. An exact graph criterion for the full-cell prefix baseline
+
+Take the common full odd-cell partition, retaining its gaps and outside
+region. Write $x_{ij}=\kappa_N(F_i,F_j)$. Ordinary symmetry identifies
+$x_{ij}=x_{ji}$, root readout supplies $\rho_i=x_{ii}$, and the full
+partition supplies margins $\sum_jx_{ij}=|F_i|\bmod2$. Substitute every
+acquired range-zero entry and every entry incident to a public singleton
+cell, retaining the scalar correction of each whole row.
+
+The remaining unordered pairs form a graph $\Gamma$. Its binary
+incidence matrix $B$ gives $Bx=d$, where $d$ is the corrected margin
+vector. The original annular promise adds $p\cdot x=b$. A whole
+target has value $c_Q+w\cdot x$. This is an explicit enrichment of
+the earlier proper-support baseline by full-cell margins and zeros.
+The actual kernel supplies a consistent assignment on the semiprime
+promise; consistency is required for a value-determination conclusion.
+
+Choose a spanning forest. Let $P_v$ be the root-to-vertex tree path and
+$C_e=P_u+e+P_v$ for an edge $e=\{u,v\}$. Define
+
+$$
+ \sigma(w)_e=w\cdot C_e,
+ \qquad a_w(v)=w\cdot P_v.
+$$
+
+Actual path cancellation gives
+$\sigma(w)_e=w_e+a_w(u)+a_w(v)$. Hence $\sigma(w)=0$ exactly
+when $w$ is a cut. With one promise row the exact readout criterion is
+
+$$
+                  \sigma(w)=0\quad\text{or}\quad
+                  \sigma(w)=\sigma(p).
+$$
+
+If $\sigma(w)=\varepsilon\sigma(p)$, set
+$a(v)=(w+\varepsilon p)\cdot P_v$. The returned value is
+$c_Q+a\cdot d+\varepsilon b$. If both signature tests fail, either
+one fundamental cycle has pairings $(p,w)=(0,1)$, or two cycles with
+promise pairing one have different target pairings. Their sum in the
+second case gives a dual $z$ satisfying
+
+$$
+                         Bz=0,\qquad p\cdot z=0,
+                         \qquad w\cdot z=1.
+$$
+
+This witness uses at most two forest fundamental cycles and thus at
+most $2E$ edges. It is a formal coefficient-menu dual, not a second
+inverse permutation. Further valued rows must also annihilate it before
+it certifies failure of an enriched menu.
+
+`GraphCutPromiseReadout.lean` derives the cut criterion, one-promise
+criterion, actual cycle-chain dual and scalar marginal readout from
+genuine walks. It assumes no cycle-space basis. Forest acquisition,
+the arithmetic baseline substitutions and the simple-path size bound
+are ordinary applications. Given the corrected graph, a forest traversal
+and signature test cost $O(E+|\mathcal E(\Gamma)|)$ binary operations
+per target, with index work separately charged.
+
+## 159. Which alignment components can change a prefix relation
+
+For one acquired scale, let $L(i),R(i)$ be the common component labels
+of source and target cell $i$. A component coefficient vector $a$ gives
+aligned functions $f_a(i)=a(L(i))$ and $g_a(i)=a(R(i))$. Define the
+moved cells by $M=\{i:L(i)\ne R(i)\}$.
+
+If $M$ contains only public singleton cells, then after the point
+projection $\pi$ one has $\pi g_a=\pi f_a$ for every $a$. Thus
+
+$$
+ (\pi\otimes\pi)(f_a\otimes g_a)=\pi f_a\otimes\pi f_a,
+$$
+
+and every projected alignment polar is an ordinary symmetric polar.
+The complete projected alignment span is already symmetrically readable.
+Exact point corrections retain its scalar values. Such a scale adds
+no information beyond the symmetric/point baseline; acquiring an extra
+scaled-root set is unnecessary merely to reject it.
+
+More locally, if both cells $i,j$ have $L=R$, every alignment diagonal
+and polar has alternating coefficient $Q_{ij}+Q_{ji}=0$ on that pair.
+An edge dual supported entirely on such pairs therefore annihilates the
+whole scale. If this holds at every catalogue scale, a surviving baseline
+dual already certifies complete-alignment non-readability.
+
+`ComponentFixedAlignment.lean` proves these statements from actual
+component-label functions, including the full span and weighted edge
+functional. Acquiring complete labels and checking their movement are
+separate arithmetic operations. Movement of a nonsingleton cell is
+necessary for new information after the point baseline, but is not
+sufficient for useful target gain.
+
+## 160. Deterministic complete-family readout by shared dual bins
+
+Let $A$ be the complete alignment-plus-baseline coefficient span and
+$B\subseteq A$ the rows actually acquired so far. Their values and
+proofs are retained. For $w\notin B$, exact echelon reduction supplies
+a homogeneous dual $z$ with $Bz=0$ and $w\cdot z=1$. Ordinary symmetry
+and diagonal rows make its full-cell matrix symmetric with zero diagonal;
+point-removed entries are zero.
+
+For a scale with component labels $L,R$, toggle the unordered bins
+
+$$
+                   \{L(i),R(j)\},\qquad \{L(j),R(i)\}
+$$
+
+for each unordered cell pair $i<j$ with $z_{ij}=1$. A diagonal bin
+$\{c,c\}$ is precisely the pairing with $A_c\otimes B_c$.
+An off-diagonal bin $\{c,d\}$ is precisely the pairing with
+$A_c\otimes B_d+A_d\otimes B_c$. This is the ordered-cell pairing
+regrouped using the symmetry of $z$; no tensor row need be expanded
+merely to perform the test.
+
+A nonzero bin supplies a row outside $B$. Acquire that one row and its
+value, apply its whole-row corrections, and repeat the target test.
+If every bin at every catalogue scale is zero, $z$ annihilates the
+complete menu and certifies $w\notin A$. Missing or capped component
+templates cannot count as zero tests. Graph templates and acquired root
+sets are cached by their actual keys.
+
+The whole target relation family can be preserved. Let
+$D:\mathbb F_2^q\to\mathbb F_2^V$ give the corrected coefficient
+rows of the original obligations, retaining their scalar corrections
+and empty labels. Maintain subspaces
+
+$$
+ K\subseteq\mathcal L:=D^{-1}(A)\subseteq C,
+                   \qquad K=0,\quad C=\mathbb F_2^q.
+$$
+
+Choose $\lambda\in C\setminus K$ and test $D\lambda$ by the preceding
+procedure, retaining this target after each row hit. A determined target
+adjoins a proved valued relation to $K$. A complete-menu dual gives
+$h=D^{\mathsf T}z$ with $h\cdot\lambda=1$; replace $C$ by
+$C\cap\ker h$. Each terminal target call decreases
+$\dim C-\dim K$, so at most $q$ such calls yield
+$K=C=\mathcal L$. Across all calls, at most $V=O(E^2)$ independent
+source rows are added. Testing only individual obligation generators
+would not prove this complete relation-space statement.
+
+There are $m=O(E^2)$ scales. Mutable array bins cost $O(E^2)$ small-index
+operations per scale, including initialization, and dense reduction/dual
+construction costs $O(V^2)$. At most $V+q$ iterations therefore cost
+$O((V+q)(V^2+mV))$ operations. For the actual prefix regime $q=O(E)$,
+target-subspace bookkeeping fits this bound. Including sparse component
+and shared root acquisition gives
+
+$$
+ O\bigl(E^3(n+1)^2\log(E+2)+E^6+qE^4\bigr)
+$$
+
+in the binary-field/small-index operation convention, or
+$\widetilde O(E^3(n+1)^2+E^6)$ bit work with explicit address and
+index costs. This readout procedure is deterministic. It avoids both
+the full $O(E^4)$ source-row list and randomized sketch acceptance.
+
+Retained selected coefficients, duals and an unexpanded XOR proof DAG
+use $\widetilde O(E^4)$ bits, in addition to component certificates.
+Store deterministic scan endpoints and selected bins; recompute each
+bin pass when checking rather than retaining every scratch array.
+Actual-kernel consistency justifies the unselected valued rows; this
+procedure does not check every unmaterialized right-hand side on an
+arbitrary nonpromised input. The result determines exactly what the
+complete alignment menu says about the requested prefix family. General
+prefix readability or an effective further enrichment remains the
+arithmetic target.
+
+`ComponentBucketReadout.lean` proves the actual bin pairings, their
+equivalence to annihilation of the whole scale span, and strict span
+extension from a nonzero bin. Complete arithmetic catalogue acquisition,
+the finite-rank iteration bound, data structures and costs remain
+ordinary algorithmic arguments.
+
+## 161. One-hot source counts strengthen the prefix readout
+
+For $N=p_1p_2$ with distinct odd primes $p_1<p_2$, the only divisor in
+$[2,S]$, where $S=\lfloor\sqrt N\rfloor$, is $p_1$. The retained source
+cells $A_i$ partition that interval. The nonwrapping interpretation of
+their cofactor-tightened rectangles $D_i$ therefore gives
+
+$$
+ z_i=\kappa_N(D_i)
+     =\#\{d\in A_i:d\mid N\}\bmod2=[i=i_*],
+$$
+
+where $i_*$ is the unique cell containing $p_1$. This is stronger than the
+annular parity promise alone. All values below refer to these original
+counts; any point, diagonal or other known corrections must first be
+restored.
+
+Let $a_r\cdot z=b_r$ be an acquired basis of the complete valued local
+relation space. Its surviving cell indices are
+
+$$
+ J=\{i:\ \forall r,\ a_r(i)=b_r\}.
+$$
+
+Since $a_r\cdot e_i=a_r(i)$, the feasible one-hot vectors are exactly
+$\{e_i:i\in J\}$. In particular $i_*\in J$. A query $w$ is determined
+by these observations exactly when $w$ is constant on $J$. Two surviving
+indices with different $w$ values witness ambiguity in this local model;
+they are not asserted to give two arithmetic factorizations.
+
+For an upper-prefix query, $w_i$ indicates the source cells on the upper
+side of its cut. Thus a prefix answer follows whenever all surviving
+cells lie on the same side, even when $w$ is outside the original linear
+relation span. Testing a valued basis of $r\le q$ relations costs
+$O(qr)$ binary/index operations, followed by $O(q)$ per supplied query.
+Here $q$ denotes the number of labelled source cells.
+
+For nonempty $J$, define the excluded-coordinate space
+$E_J=\{u:u_i=0\text{ for all }i\in J\}$. Then
+
+$$
+ \{w:w\text{ is constant on }J\}
+   =\mathrm{span}\{\mathbf1\}+E_J,
+ \qquad \dim=q-|J|+1.
+$$
+
+The space $E_J$ is generated by the unit coordinates outside $J$; each
+corresponding original count is zero. If $L$ is the complete acquired
+local relation space, its vectors are constant on $J$, and the annular
+promise puts $\mathbf1$ in $L$. Hence
+
+$$
+                         L+E_J=\mathrm{span}\{\mathbf1\}+E_J.
+$$
+
+There is no further iterative closure on this unchanged family. For the
+actual coefficient map $D$ and any subspaces $A,E$, one has
+
+$$
+                 D^{-1}(A+D(E))=D^{-1}(A)+E.
+$$
+
+Indeed $Dx=a+De$ implies $D(x-e)=a$; the reverse inclusion follows by
+linearity. No injectivity is required. Applying this to $E_J$ shows that
+adjoining the excluded-cell zeros to the complete alignment span yields
+exactly the semantic query space already computed. Every remaining
+$e_i$, $i\in J$, still satisfies all added observations. Refining the
+partition or acquiring a new global row can change this conclusion's
+inputs; repeating the same completed acquisition cannot.
+
+`OneHotPrefixReadout.lean` proves one-hot cell counts from a unique finite
+event, the exact candidate and readout criteria, the excluded-coordinate
+span, and this preimage saturation identity. The arithmetic divisor
+instantiation, dimension formula and costs are ordinary. If an excluded
+original rectangle has known removed correction $c_i$, its projected
+row receives value $c_i$, not automatically zero.
+
+The arithmetic progress target is now the location of the surviving
+cells, or their total odd-integer mass
+$M=\sum_{i\in J}|A_i\cap(2\mathbb Z+1)|$ when actual candidate
+enumeration is used. A small number of surviving cell labels alone does
+not bound that mass. Probabilistic constructions may control their paid
+cost and useful contraction in expectation on each fixed input; neither
+that law nor general prefix determination is assumed by the readout.
