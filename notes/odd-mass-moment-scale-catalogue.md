@@ -14,6 +14,11 @@ and an inverse-exponent certificate. Its scope leaves succinct product
 acquisition open. The first moment used here instead reduces to the
 already available fixed-dimensional counting interface.
 
+The subsequent [fixed-overlay product construction](fixed-overlay-mask-products.md)
+acquires that product in polynomial bit work for this representation,
+using weighted counts of a degree-$n$ logarithm polynomial. The first-moment
+construction below uses only ordinary unweighted counts.
+
 The catalogue can still miss scales with entirely even component masses.
 It is not an all-scale completeness theorem or a factor-prefix gain law.
 No numerical experiment or new implementation is asserted here.

@@ -207,6 +207,7 @@ MODULES = (
     'ThreeStateCarryRow',
     'OddMomentScaleCatalogue',
     'MomentScaleLifts',
+    'AnchoredCarryIntervalOrder',
 )
 
 

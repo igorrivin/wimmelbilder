@@ -194,3 +194,4 @@ import Wimmelbilder.RetainedCarryRowAddition
 import Wimmelbilder.ThreeStateCarryRow
 import Wimmelbilder.OddMomentScaleCatalogue
 import Wimmelbilder.MomentScaleLifts
+import Wimmelbilder.AnchoredCarryIntervalOrder

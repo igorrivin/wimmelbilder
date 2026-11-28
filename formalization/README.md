@@ -1166,7 +1166,14 @@ the dyadic $2^t$ count. Valuation extraction and the acquired catalogue's
 component coverage remain ordinary;
 see [the scope](../notes/moment-scale-lifts-formalization.md).
 
-The library now has 196 theorem-bearing modules
+[AnchoredCarryIntervalOrder](Wimmelbilder/AnchoredCarryIntervalOrder.lean)
+checks the actual anchored product quotient, endpoint equation and converse,
+guard, ordered-selector regime, suffix quotient/remainder equivalence and
+inverse-residue bijection. Binary-search cost, the full weighted inverse
+rectangle and the specific separator-rank bound are ordinary;
+see [the scope](../notes/anchored-carry-interval-order-formalization.md).
+
+The library now has 197 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

@@ -13366,3 +13366,211 @@ scales depend on its endpoints; the existing endpoint-seed compiler fixes
 scale coefficients before varying those endpoints. Per-partition
 acquisition is constructive, while the needed progress or joint-cost law
 remains to be proved.
+
+
+## 192. Products over succinct masks have polynomial acquisition
+
+For a fixed number $k$ of modular predicates, the entire product
+$P(A)=\prod_{x\in A}x\bmod2^n$ of a supplied atom is computable in
+polynomial bit work. Its exponentially many possible points need not
+be listed. This supplies the product previously required by the finite
+mask-alignment decoder.
+
+The additional counting ingredient is the uniform-degree weighted
+lattice-sum theorem: in fixed dimension, an integer polynomial of degree
+$D$ can be summed over a bounded rational polytope's lattice points in
+time polynomial in $D$ and the input lengths, including evaluation of the
+weighted generating function at one. Signed coefficients are permitted.
+[De Loera et al., Lemma 3.1 and Lemma 3.3(i)](https://www.math.ucdavis.edu/~deloera/RECENT_WORK/fptasNLIP.pdf)
+
+Assume $n\ge3$ and put $K=2^n$. Split the odd index as $u=2v+r$,
+where $r\in\{0,1\}$. For $x=2u+1$,
+
+$$
+ (-1)^r x=1+4t_r(v),\qquad t_0(v)=v,\quad t_1(v)=-v-1.
+$$
+
+Write $j=2^{a_j}o_j$ with $o_j$ odd and form the degree-$n$ integer
+polynomial whose canonical coefficients modulo $K$ are
+
+$$
+ P_n(T)=\sum_{j=1}^n c_jT^j,\qquad
+ c_j=(-1)^{j+1}2^{2j-a_j}o_j^{-1}\bmod K.
+$$
+
+The dyadic logarithm and exponential are inverse homomorphisms on
+$1+4\mathbb Z_2$ and $4\mathbb Z_2$, preserving congruences there.
+[Conrad, Theorem 8.13 and the preceding isometry results](https://kconrad.math.uconn.edu/blurbs/gradnumthy/infseriespadic.pdf)
+The logarithmic term has valuation at least $2j-v_2(j)$, so every
+term after $j=n$ vanishes modulo $K$. Consequently
+$P_n(t)=\log(1+4t)\bmod K$ for every integer $t$.
+Only odd denominators are inverted.
+
+Substituting $u=2v+r$ in each quotient polytope preserves its fixed
+dimension $k+1$ and unique-quotient correspondence. Apply the weighted
+counting theorem with weight $P_n(t_r(v))$, and separately count the
+$r=1$ points. The resulting data are
+
+$$
+ L_A=\sum_{x\in A}\log((-1)^{r(x)}x)\pmod K,\qquad c_1(A).
+$$
+
+Across all atoms there are at most $2e3^k$ disjoint branch pieces.
+The expanded polynomial has $O(n^2)$ description bits. Exact weighted
+sums have $O(n^2)$ output bits as well: there are fewer than $K$ points,
+the polynomial has degree at most $n$, and $|t|<K$.
+
+The canonical $L_A$ is divisible by four. Write $j!=2^{b_j}w_j$
+with $w_j$ odd, put $d_0=1$, $d_j=2^{2j-b_j}w_j^{-1}\bmod K$,
+and let $Q_n(Z)=\sum_{j=0}^n d_jZ^j$. Since
+$v_2(j!)\le j-1$, the exponential tail also vanishes. Therefore
+
+$$
+                     P(A)=(-1)^{c_1(A)}Q_n(L_A/4)\pmod K.
+$$
+
+All remaining factorials, odd inverses and polynomial evaluations have
+polynomial bit work. The empty mask gives product one; every mask product
+is a unit, including even masks with zero first moment.
+Disjoint atom products give union products with their preparation paid.
+This acquisition proof is ordinary; OddMaskAlignment.lean already checks
+the actual finite product transport and odd-exponent decoder.
+
+For aligned nonempty masks of equal mass $\ell$, transport now gives an
+acquired equation
+
+$$
+                         \gamma^\ell=P(B)P(A)^{-1}\pmod K.
+$$
+
+The unit group is $C_2\times C_{2^{n-2}}$. With $t=v_2(\ell)$, a
+solvable equation has exactly $2^{\min(t,1)+\min(t,n-2)}$ roots,
+and otherwise has none. These can be found in polynomial preliminary
+work and polynomial work per root: use the sign and the exponent of five,
+acquire that exponent by bit lifting, and solve the two linear congruences.
+There is one candidate for odd mass and at most $2^{t+1}$ for even mass.
+
+Thus the full valued catalogue covering every scale with a component
+mass of valuation at most $h$ has paid work
+$4^E2^h\mathrm{poly}_k(n,e,E,q)$. It can be combined with the
+first-moment catalogue. Products remove zero moments from this acquisition
+step, but the number of candidate roots still counts toward complexity.
+Useful prefix progress or a shared evaluation of those root families is
+the next arithmetic requirement.
+
+
+## 193. Refinement preserves the complete valued alignment family
+
+Let a full atom partition with function space $U$ be refined to one
+with space $U'$. The inclusion $U\subseteq U'$ preserves each old aligned
+domain: $f,T_\gamma f\in U$ implies $f,T_\gamma f\in U'$.
+This also preserves its tensor relations and their constants.
+
+Indeed each old overlap component $(A,B)$ splits into new components
+$(A_i,B_i)$ with $B_i=\gamma A_i$. The exact expansion is
+
+$$
+ 1_A\otimes1_B
+ =\sum_i1_{A_i}\otimes1_{B_i}
+  +\sum_{i<j}
+   (1_{A_i}\otimes1_{B_j}+1_{A_j}\otimes1_{B_i}).
+$$
+
+The cross terms are the same-scale polars and have value zero.
+The old diagonal's scaled-root count is the sum of the new diagonal
+counts. Old polars expand into new polars. Hence coefficients and actual
+values are both retained. Original source and cofactor masks remain their
+original functions; express them in the new coordinates.
+
+For any supplied family of $m$ scales, isolate point $1$ and each supplied
+$\gamma$. At most $m+1$ abstract atom splits suffice. The aligned singleton
+$\{1\}\mapsto\{\gamma\}$ makes each scale available to the odd-moment
+catalogue, which therefore contains its complete old menu after refinement.
+For fixed modular overlays, point isolation uses interval cuts and keeps
+the number of predicates fixed; fused residual atoms can instead retain
+the abstract atom bound, with their piece-count overhead paid.
+
+If some collection of scale menus reads the targets, choose a basis modulo
+the original baseline. At most $d$ actual rows, hence at most $d$ supplying
+scales, suffice, where $d\le E^2$ is the quotient dimension. The preceding
+construction gives an existential refinement with at most $d+1$ new
+abstract atoms that preserves that readout and exposes those scales.
+The finite labelled-row selection is already Lean-checked; this refinement
+and its tensor expansion are ordinary deductions.
+
+Existence of such a refinement does not acquire its point parameters.
+Its enumeration factor is $4^{O(E+d)}$, with fixed-overlay piece overhead
+also paid. Moreover universal low-cutoff coverage of all $2^{n-1}$ unit
+scales would require $4^{E'}2^h\ge2^{n-1}$, or
+$2E'+h\ge n-1$. A useful small refinement must exploit the particular
+target relations rather than promise every scale. No polynomial
+expected discovery law for its unknown points is assumed.
+
+
+## 194. Ordered endpoints in an anchored carry block
+
+Let $q=2^t$, $t\ge1$, and $v=N\bmod q$ be odd. The first $t$ carry
+rows starting at zero telescope to $qC_t+v=ab$, where $0<b<q$ is the
+odd selector word. Write $a=qz+a_0$ and parameterize its low word by
+
+$$
+ a_0(b)=vb^{-1}\bmod q,\qquad
+ d_b=\frac{a_0(b)b-v}{q}=\left\lfloor\frac{a_0(b)b}{q}\right\rfloor.
+$$
+
+The inverse map permutes the odd residues. The congruence gives
+$0\le d_b<b$, and the exact endpoint is $C_z(b)=zb+d_b<a$.
+Conversely this equation reconstructs the same guarded block with its
+unique trajectory.
+
+If $q\le2z$, increasing odd selectors give increasing endpoints:
+
+$$
+ b<b'\quad\Longrightarrow\quad
+ C_z(b)<zb+q\le z(b+2)\le zb'\le C_z(b').
+$$
+
+For a leading-one $m$-bit multiplicand, $m\ge2t$ ensures this condition.
+At a fixed high word $z$, two binary searches therefore turn any endpoint
+interval into one odd selector interval $J$, using $O(t)$ inverse and
+quotient evaluations, or coarse $O(tm^2)$ bit work.
+Counting and unranking unrestricted low words are then elementary.
+
+Retaining a factor-prefix interval $I$ for $a_0$ leaves exactly
+
+$$
+                \#\{(a_0,b)\in I\times J:a_0b\equiv v\pmod q\}.
+$$
+
+This preserves the requested prefix; it does not evaluate the remaining
+inverse rectangle. Nor does interval compilation automatically include
+the actual suffix. Writing $N=v+qw$, a suffix ending at zero requires
+$w=C_t+ab_{\mathrm{tail}}$, hence
+
+$$
+                  C_t=w\bmod a,\qquad b_{\mathrm{tail}}=\lfloor w/a\rfloor.
+$$
+
+An exact suffix boundary $W(a,C)$ thus gives the joint contraction
+
+$$
+ \sum_{\substack{a_0\in I,\ b\in J\\a_0b\equiv v\pmod q}}
+ W\!\left(qz+a_0,\ zb+\left\lfloor\frac{a_0b}{q}\right\rfloor\right).
+$$
+
+The suffix weight is correlated with the inverse pair and its product
+quotient. Evaluating this weighted rectangle, while sharing acquisition
+across the unfixed high words, is the precise remaining composition task.
+
+AnchoredCarryIntervalOrder.lean checks the actual quotient decomposition,
+endpoint equation and converse, range guard, strict order, leading-word
+condition, suffix quotient/remainder equivalence and inverse bijection.
+Binary-search complexity and the weighted readout are ordinary deductions.
+
+One proposed separator cannot merge the inverse labels. Split the
+retained variables as $a_0\mid(z,C_t)$ and fix $z=2^{m-t-1}$ with
+$m\ge2t$. The $2^{t-1}$ odd selectors have distinct endpoints. The rows
+$a_0(b)$ and columns $(z,C_z(b'))$ form the identity matrix $[b=b']$,
+so this cut has rank $2^{t-1}$ over every field. This is a restriction
+on that particular separation; interleaving the retained bits can use a
+different tensor representation.
