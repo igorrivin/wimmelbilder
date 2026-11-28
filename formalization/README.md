@@ -702,7 +702,15 @@ descriptors and bit costs remain ordinary. Its target and registered
 umbrella passed on the first check; the five axiom reports contain only
 standard axioms. See [the scope note](../notes/known-row-transport-formalization.md).
 
-The library now has 131 theorem-bearing modules
+[QuadraticSpanPooling](Wimmelbilder/QuadraticSpanPooling.lean) proves that
+the span of every diagonal `B(v,v)` on a generated module equals the span
+of generator diagonals and generator-pair polar rows `B(g,h)+B(h,g)`.
+The proof works over any commutative ring and does not assume symmetry
+or characteristic two. The finite source-label interpretation, bounded
+scale catalogue, acquisition, probability and bit-work bounds remain
+ordinary. See [the scope note](../notes/quadratic-span-pooling-formalization.md).
+
+The library now has 132 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

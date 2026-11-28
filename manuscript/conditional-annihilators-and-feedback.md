@@ -8120,6 +8120,11 @@ indices, even when several shifts of one feature occur. Constants use
 none. Conversely, every smaller generator space lies in $W_L$.
 The empty subset covers the constant-only case.
 
+The underlying equality between all quadratic diagonals on a generated
+space and generator diagonals/polar rows is Lean-checked in
+`QuadraticSpanPooling`. It holds over any commutative coefficient ring;
+the source-label interpretation above specializes it to the binary masks.
+
 The identity preserves the known values: a diagonal row has inverse-kernel
 value $\sum_{x^2=c^{-1}N}g(x)$ in $\mathbb F_2$, and a polar row has
 value zero. One shared span therefore contains every individual

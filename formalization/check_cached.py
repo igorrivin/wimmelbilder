@@ -142,6 +142,7 @@ MODULES = (
     'OrbitBasisRootReadout',
     'MaskDenominatorContinuant',
     'KnownRowTransport',
+    'QuadraticSpanPooling',
 )
 
 

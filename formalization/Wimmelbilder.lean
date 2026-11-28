@@ -129,3 +129,4 @@ import Wimmelbilder.CyclicRootReadout
 import Wimmelbilder.OrbitBasisRootReadout
 import Wimmelbilder.MaskDenominatorContinuant
 import Wimmelbilder.KnownRowTransport
+import Wimmelbilder.QuadraticSpanPooling

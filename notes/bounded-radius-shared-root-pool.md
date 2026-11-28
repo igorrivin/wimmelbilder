@@ -61,6 +61,11 @@ same original feature. A constant uses none. Every such row therefore
 belongs to one of the displayed pivot menus. The reverse inclusion follows
 from $W_{L,A}\subseteq W_L$.
 
+The exact quadratic-span equality underlying this expansion is
+Lean-checked in `QuadraticSpanPooling` over any commutative ring. Its
+[scope note](quadratic-span-pooling-formalization.md) separates that
+bilinear core from the ordinary source-label and scale-count arguments.
+
 This is also an equality of the correctly valued equations. The inverse
 kernel sends a diagonal to
 
