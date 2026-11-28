@@ -495,6 +495,16 @@ nonincreasing administrative steps. Its [scope note](../notes/residual-normaliza
 does not assert a bound on the number or work of unmarked steps.
 Both new modules and the registered umbrella passed targeted cached checks.
 
+[PartialMaskFusion](Wimmelbilder/PartialMaskFusion.lean) extends the
+congruence identity to overlapping, unequal masks by an exact five-piece
+rectangle partition. It also preserves every output coordinate and
+checks the finite weighted Boolean overlap-charge identity on the same
+seed space, without an independence assumption. Its
+[scope note](../notes/partial-mask-fusion-formalization.md) separates
+these identities from endpoint-grid acquisition, evaluator costs and
+the ordinary conditional drift argument. The module and registered
+umbrella passed targeted cached checks.
+
 The symbolic all-origin profile acquisition theorem, polynomial dependence
 of pool count/rank/unrank on the **numerical** budget, and the geometric
 all-origin application of the residual-menu bound are ordinary proofs
@@ -511,7 +521,7 @@ The normalized-flag policy, interval-piece bound and source correctness
 are not formalized by the numerical potential module. Evaluation of the
 retained inverse queries remains a separate target.
 
-The library now has 111 theorem-bearing modules
+The library now has 112 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -531,7 +541,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 111 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 112 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

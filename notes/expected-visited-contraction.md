@@ -128,3 +128,93 @@ bound. The [formalization note](visited-profile-cap-formalization.md)
 states the exact finite scope. The arithmetic mean bound,
 acquisition-cost premise, and coupling of an implemented execution
 remain ordinary proof obligations.
+
+## 4. The overlap moment retained by a shared cell
+
+For one output coordinate of one acquired grid cell, let
+$X,Y\in\{0,1\}$ denote its two numerator-phase coefficients. They may
+depend on the same seed and on every earlier operation. The complementary
+fusion transfers $XY$ to the lower width and retains $X\oplus Y$ at the
+current width, in the one phase where the coefficients differ. Hence
+$$
+ \mathbb E[X\oplus Y]
+       =\mathbb E[X]+\mathbb E[Y]-2\mathbb E[XY].
+$$
+In particular, retaining only the marginal coefficient frequencies
+discards the quantity that controls cancellation. No independence is
+needed or generally appropriate.
+
+Let $c$ be a common supplied charge for either upper-phase query, and
+let $d$ charge the entire projected lower obligation, including any
+necessary representation splitting. For this cost model the exact
+identity is
+$$
+ \mathbb E[c(X\oplus Y)+dXY]
+  =c\bigl(\mathbb E[X]+\mathbb E[Y]\bigr)
+       +(d-2c)\mathbb E[XY].
+$$
+It holds as well for arbitrary finite rational weights, without
+normalizing their sum. The finite equality is checked by
+`finite_weighted_overlap_charge` in
+[PartialMaskFusion](../formalization/Wimmelbilder/PartialMaskFusion.lean).
+If $d\le2c$, the overlap cannot increase this
+supplied query charge. Acquiring the grid, performing the fusion and
+maintaining every requested output are additional charges. A lower
+modulus alone does not establish $d\le2c$ after all partitioning and
+readout costs. Summing coordinate charges can also overcount reuse
+between outputs; it is a valid upper-bound policy only when each
+coordinate can actually be evaluated for the stated charge.
+
+For adaptive cells, condition the displayed equality on the reached
+history, with $c,d$ fixed by that history, and then sum the charged
+occurrences in a finite or truncated execution. Passing the separated,
+possibly signed overlap terms to an infinite sum additionally requires
+integrability; the nonnegative total-work ledger can instead be handled
+directly by monotone convergence. This retains both visitation bias and within-cell
+correlation. It supplies a measurable overlap term for the desired
+expected-work theorem, rather than an assumption that averaging must
+make that theorem true.
+
+## 5. A large initial score can still admit a short normalization phase
+
+There is another sufficient route when a large score has a compact
+description. Suppose a public, exact update policy preserves the entire
+requested prefix family. Let $W_t$ be a nonnegative score with zero
+absorbing, and assume that a positive score is at least one. Suppose
+the initial value $W_0$ is deterministic and
+$$
+ \mathbb E[W_{t+1}\mid\mathcal F_t]\le(1-\delta)W_t,
+ \qquad 0<\delta\le1,
+$$
+where $\mathcal F_t$ is the actual reached history. Let
+$\tau=\min\{t:W_t=0\}$. For $0<\delta<1$,
+$$
+ \Pr(\tau>t)\le
+ \min\{1,\mathbb E[W_t]\}
+ \le\min\{1,W_0(1-\delta)^t\}.
+$$
+For $W_0\ge1$, take
+$t_0=\lceil\ln(W_0)/\delta\rceil$. The tail starting at $t_0$ has
+sum at most $1/\delta$, since
+$(1-\delta)^{t_0}\le e^{-\delta t_0}\le1/W_0$. Consequently
+$$
+                 \mathbb E[\tau]
+          \le \lceil\ln(W_0)/\delta\rceil+1/\delta.
+$$
+If $W_0=0$, then $\tau=0$; if $\delta=1$ and $W_0>0$, nonnegativity
+gives $\tau\le1$ almost surely.
+
+Thus $W_0\le2^{p(n)}$ and $\delta\ge1/q(n)$ would suffice for a
+polynomial expected number of updates. For polynomial expected *work*,
+each update, its acquired representation, seed generation and score
+computation must have a uniform polynomial cost on reached states;
+zero score must certify a polynomial-cost exact readout. Initial
+preparation and all remaining root obligations must also be charged.
+The cost cannot be proportional to the exponentially large $W_t$ itself.
+
+This conditional argument explains how a compact large score could be
+reduced before evaluating it. The present fixed-grid compiler has
+polynomial acquisition, but no random update policy or uniform
+multiplicative-drift law for its terminal inverse obligations has yet
+been established. Its local overlap identity is one possible ingredient
+for such a law, not a proof of it.

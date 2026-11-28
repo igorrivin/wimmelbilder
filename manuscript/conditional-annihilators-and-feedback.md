@@ -83,6 +83,9 @@ Sections 99–100 bound acquisition for a specified shared residual
 normalizer and identify the cost of repeated product-endpoint tightening.
 Section 101 gives a fixed-grid construction for fusing overlapping masks
 with polynomial acquisition, while retaining terminal evaluation costs.
+Section 102 isolates the overlap moment retained by this sharing and a
+conditional drift criterion for reducing a compact large score before
+evaluating the remaining queries.
 
 ## 2. Geometric differences and support saturation
 
@@ -6191,7 +6194,10 @@ numerators at width $k$ are the two lifts of a single fixed odd $N$
 modulo $2^{k-1}$. At width one only the odd residue class is needed.
 Let $E_A,E_B$ count the distinct supplied source and target endpoints
 in odd-index coordinates. At each width include zero, the domain end
-$2^{k-1}$, and every supplied endpoint reduced modulo $2^{k-1}$.
+$2^{k-1}$, and every endpoint supplied at that width or a higher width,
+reduced modulo $2^{k-1}$. Equivalently, insert the current-width cuts
+and truncate the preceding grid's cuts. Lower-width inputs do not refine
+a higher grid because contributions move only downward.
 These cuts give $O((E_A+1)(E_B+1))$ rectangular cells per width and
 $$
                    O\bigl(m(E_A+1)(E_B+1)\bigr)
@@ -6228,3 +6234,71 @@ are excluded during this phase because they need a separate closure
 bound. The number of terminal cells is polynomial, but their inverse
 counts remain unevaluated. A small expected terminal-evaluation cost
 still requires an arithmetic theorem beyond this acquisition result.
+
+## 102. Overlap moments and compact-score descent
+
+Consider one output coordinate of a cell in Section 101. Its two phase
+coefficients are Boolean random variables $X,Y$, defined on the same
+seed space. Fusion retains $X\oplus Y$ at the current width and sends
+$XY$ to the next width. For supplied charges $c,d$,
+$$
+ \mathbb E[c(X\oplus Y)+dXY]
+ =c\bigl(\mathbb E[X]+\mathbb E[Y]\bigr)
+       +(d-2c)\mathbb E[XY].
+$$
+This follows from $X\oplus Y=X+Y-2XY$ as an identity of integer
+indicators. The finite rational weighted equality, without independence
+or normalization assumptions, is Lean-checked in
+`finite_weighted_overlap_charge`. The marginal coefficient frequencies
+alone do not determine the overlap term.
+
+Here $c$ must charge either retained upper query, and $d$ must charge the
+whole projected lower obligation, including its necessary partitioning.
+Acquisition and coefficient maintenance have separate costs. If
+$d\le2c$, fusion does not increase this particular supplied query-charge
+model. A smaller modulus does not by itself prove this inequality for
+an implemented evaluator. For an adaptive contraction, condition the
+identity on its reached history and sum the actual charged occurrences
+in a finite or truncated execution. Separating the signed overlap terms
+in an infinite sum requires integrability. This keeps the correlations
+relevant to Section 97.
+
+A compact large score admits a different sufficient expected-time
+argument. Suppose a public update policy preserves all requested
+answers, has uniformly polynomial bit cost on reached states, and
+maintains a nonnegative score $W_t$ with zero absorbing and
+$W_t\ge1$ whenever it is positive. Its description, score computation
+and seed generation are included in that cost. Assume a deterministic
+initial value $W_0$ and the conditional law
+$$
+ \mathbb E[W_{t+1}\mid\mathcal F_t]\le(1-\delta)W_t,
+ \qquad 0<\delta<1.
+$$
+For $\tau=\min\{t:W_t=0\}$, absorption and the unit lower bound give
+$$
+ \Pr(\tau>t)\le\min\{1,W_0(1-\delta)^t\}.
+$$
+If $W_0\ge1$, let $t_0=\lceil\ln(W_0)/\delta\rceil$.
+Summing the tail and using
+$(1-\delta)^{t_0}\le e^{-\delta t_0}\le1/W_0$ proves
+$$
+                  \mathbb E[\tau]
+       \le\lceil\ln(W_0)/\delta\rceil+1/\delta.
+$$
+For $W_0=0$ there are no updates; for $\delta=1$, a nonzero initial
+score reaches zero within one update almost surely. This hitting-time
+argument is an ordinary proof, separate from the Lean-checked cell
+identity.
+
+Consequently $W_0\le2^{p(n)}$ and $\delta\ge1/q(n)$, for fixed
+polynomials $p,q$, imply a polynomial expected number of updates. A
+polynomial exact readout at zero score and polynomial preparation then
+give polynomial expected work. All root obligations and requested
+prefix outputs must be included; an exponentially expensive update
+cannot be paid for merely by this short expected update count.
+
+The fixed-grid construction supplies polynomial acquisition for one
+specified sharing operation. It does not yet supply a random update
+policy satisfying the displayed arithmetic drift law. Establishing that
+law, or the weaker visited-work first moment of Section 97, would turn
+the present sharing identities into the required expected-work result.

@@ -122,6 +122,7 @@ MODULES = (
     'VisitedProfileCap',
     'ComplementaryLiftFusion',
     'ResidualNormalizationPotential',
+    'PartialMaskFusion',
 )
 
 

@@ -109,3 +109,4 @@ import Wimmelbilder.ResidualMenuLowerBound
 import Wimmelbilder.VisitedProfileCap
 import Wimmelbilder.ComplementaryLiftFusion
 import Wimmelbilder.ResidualNormalizationPotential
+import Wimmelbilder.PartialMaskFusion
