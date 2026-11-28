@@ -1231,7 +1231,29 @@ The semiprime identification, public mixture and expected-cost reduction
 remain ordinary; see
 [the scope](../notes/binomial-block-cutoff-density-formalization.md).
 
-The library now has 205 theorem-bearing modules
+[BinomialFactorialReadout](Wimmelbilder/BinomialFactorialReadout.lean)
+checks the actual factorial gcd, its invariance under modular reduction,
+the coefficient in the unit branch and the tagged factor-or-value
+readout. A correct acquired factorial residue is an explicit input;
+its block acquisition and bit cost remain ordinary. See
+[the scope](../notes/binomial-factorial-readout-formalization.md).
+
+[BinomialCartierNumerator](Wimmelbilder/BinomialCartierNumerator.lean)
+defines the finite polynomial parity section and proves its actual
+step and iteration invariants. Unit evaluation at one prevents a
+linear denominator cancellation along every Boolean path. Formal-series,
+degree and cost conclusions remain ordinary. See
+[the scope](../notes/binomial-cartier-numerator-formalization.md).
+
+[SemiprimeSingularStride](Wimmelbilder/SemiprimeSingularStride.lean)
+derives the actual binomial affine law at the public modulus stride,
+using the exceptional coefficient, off-index vanishing and a mapped
+integer telescope. The actual first and second differences follow.
+Acquiring its hidden slope is not proved; generating functions and the
+shift module remain ordinary. See
+[the scope](../notes/semiprime-singular-stride-formalization.md).
+
+The library now has 208 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -1258,6 +1280,12 @@ trial-divisor certificates and the first/next/largest-prime recipe.
 These finite input certificates do not certify the Python inference runs.
 
 ## Remaining mathematical work
+
+The binomial route now has a checked affine sequence at the public
+singular stride. Its two-state recurrence still needs initialization
+or direct scalar readout with polynomial expected work. The factorial
+readout accepts an acquired residue; it does not assume that the
+classical block computation is polynomial in the input bit length.
 
 The current counting target is a stronger residual evaluator or joint contraction with polynomial expected total work for each fixed input along the prefixes actually visited. This permits rare expensive seeds; acquisition, failed attempts, shared-state updates and verification must all be charged. The present additive score is exponentially large for every origin on the initial nested first-quarter factor masks, so an improved origin sampler cannot make that score polynomial there.
 

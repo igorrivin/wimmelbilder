@@ -8,13 +8,16 @@ Thanksgiving, 2026
 
 Let `N = pq`, where `p` and `q` are distinct odd primes, and let `n = bitlength(N)`. We consider public computations using `N` and auxiliary parameters, without being given either factor.
 
-Sections 202–204 give a binomial contraction route. A public cutoff law
+Sections 202–208 give a binomial contraction route. A public cutoff law
 produces a factor with probability at least $1/4$ when its one boundary
 coefficient is evaluated exactly. The remaining premise is a polynomial
 mean cost for that evaluation. A second reduction fairly interleaves
 logarithmically many cutoffs and requires fast completion only in a
 guaranteed separating band. These scalar targets permit shared tensor
 evaluation without constructing the full coefficient array.
+The public stride $N$ reduces the separating sequence to two states;
+their initialization remains to be acquired. Shared factorial blocks
+give a concrete classical cost baseline for this route.
 
 One route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
@@ -14337,3 +14340,232 @@ gcd conclusion and expected-work reductions above are ordinary proofs.
 The remaining theorem is a polynomial acquisition bound for the scalar:
 either the displayed mixture mean, or one guaranteed-band job in the
 fair schedule.
+
+
+## 205. Acquiring a factor or the coefficient from shared factorial blocks
+
+Let $N=pq$ with distinct odd primes $p<q$, and let
+$0\le B\le S=\lfloor\sqrt N\rfloor$. An evaluator may finish by
+returning a proper factor. This permits a simpler acquisition than
+computing the coefficient on every branch. Acquire $D=B!\pmod N$.
+Since $B<q$,
+
+$$
+ \gcd(D,N)=\begin{cases}1,&B<p,\\p,&p\le B.\end{cases}
+$$
+
+In the first case all denominators in the binomial product are units,
+and each $(N-j)/j$ is $-1$ modulo $N$. Hence
+$C_N(B)=(-1)^B$. In the second case the gcd itself finishes the
+factorization. BinomialFactorialReadout.lean checks the actual factorial
+gcd, the unit-branch coefficient and the tagged factor-or-value readout,
+given an acquired correct residue $D$.
+
+Allowing a verified factor output preserves the earlier cutoff success
+bound. At every good cutoff, either that output or an exact scalar
+completes the trial. The mean cost may therefore charge the work until
+the first of those valid outputs, including all failed internal attempts.
+
+There is a classical shared acquisition for that residue. For $B>0$,
+put $m=\lceil\sqrt B\rceil$ and $B=mb+t$, where $0\le t<m$.
+Form and evaluate
+
+$$
+ Q_m(X)=\prod_{i=1}^{m}(X+i),\qquad
+ D=\left(\prod_{j=0}^{b-1}Q_m(jm)\right)
+       \prod_{i=1}^{t}(mb+i)\pmod N.
+$$
+
+One product tree builds $Q_m$ and one monic remainder tree evaluates
+all full blocks. Reversal of a monic divisor gives constant coefficient
+one, so Newton series inversion uses no nonunit division. No inverse
+of a difference between evaluation points is required. This is the
+factorial blocking described by
+[Bostan, Gaudry and Schost, pp. 1779–1780](https://specfun.inria.fr/bostan/publications/BoGaSc07.pdf).
+
+If $\mathcal M_N(m)$ charges degree-$O(m)$ polynomial multiplication
+modulo $N$, and $\mu(n),g(n)$ charge scalar multiplication and gcd,
+the bit work is
+
+$$
+ O\bigl(\mathcal M_N(m)\log(m+1)+m\mu(n)+g(n)+\mathrm{poly}(n)\bigr).
+$$
+
+A stored product/remainder tree uses
+$O(mn\log(m+1)+\mathrm{poly}(n))$ bits. Integer packing with
+quasi-linear multiplication gives
+$\widetilde O((\sqrt B+1)n+\mathrm{poly}(n))$ work. Increasing the
+clipped dyadic cutoffs stops before $2p$, and their block sizes form a
+geometric sum, giving
+$\widetilde O(\sqrt p\,n+\mathrm{poly}(n))$ overall. These are
+ordinary acquisition bounds for this classical implementation, not an
+improvement on the stronger general bounds discussed earlier.
+
+The next compression must reduce the acquired data. A block length
+$d$ retains a degree-$d$ array and $\lfloor B/d\rfloor$ values;
+their size is at least $2\sqrt B-1$. This is specific to that explicit
+interface. The full-block product is also the structured resultant
+$\mathrm{Res}(\prod_{j=0}^{b-1}(X-jm),Q_m)$, in that order, but a
+short name for that scalar does not yet provide a smaller acquisition
+algorithm.
+
+
+## 206. A first-order contraction with one singular denominator
+
+Suppose $p\le B<\min(2p,q)$. Rational congruences in this section
+use reduced denominators coprime to $N$. Each $N/j$ for
+$1\le j\le B$ belongs to this domain: the exceptional index is
+$j=p$, where $N/j=q$; all other denominators are units.
+
+Every product of two or more distinct quantities $N/j$ is zero
+modulo $N$. If a denominator is $p$, it appears only once, leaving
+at least one factor $N$ after cancellation. If none is $p$, all
+denominators are units. Therefore, with
+$H_B=\sum_{j=1}^{B}1/j$,
+
+$$
+ \prod_{j=1}^{B}(1-N/j)=1-NH_B\pmod N,
+ \qquad A_N(B)=NH_B=q\pmod N.
+$$
+
+This removes all higher multilinear terms exactly. It does not justify
+termwise truncation of the logarithmic power sums: the exceptional
+term in $N^r\sum_jj^{-r}$ is $q^r$, nonzero modulo $p$ at every
+order. The product truncates because its denominators are distinct.
+
+If $H_B=a/d$ in lowest terms, then $\gcd(d,N)=p$. Indeed write
+$H_B=1/p+u/v$, with $v$ coprime to $N$. The numerator $v+pu$ is
+nonzero modulo $p$, so one factor $p$ remains in the denominator,
+and no factor $q$ can occur. Either the reduced denominator or the
+residue of $NH_B$ would expose a factor if acquired.
+
+There is already a constant-size transfer for the unnormalized pair.
+For $E^2=0$, the exact integer identity is
+
+$$
+ \prod_{j=1}^{B}(jI+E)=D I+S_1 E,
+ \qquad D=B!,\quad S_1=D H_B.
+$$
+
+Its merge rule is
+$(D_1,S_1)(D_2,S_2)=(D_1D_2,D_1S_2+S_1D_2)$.
+The local state has two coordinates, but acquiring the product over
+all varying $j$ still needs work. The shared block method applies
+over this dual-number ring at constant overhead. Dividing $NS_1$ by
+$D$ modulo $N$ is unavailable once $D$ is a nonunit; its gcd already
+provides the factor if $D$ has been acquired.
+
+The remaining primitive is a compressed reciprocal-weight contraction.
+Polynomial interpolation alone cannot supply low degree: a rational
+polynomial agreeing with $1/j$ at $1,\ldots,B$ has degree at least
+$B-1$, since otherwise $XR(X)-1$ would have too many roots. This
+restricts that interpolation route, not every rational representation.
+
+
+## 207. Exact coefficient halving and the unit-stride invariant
+
+For $0\le B<N$, put $d=B+1$ and $K=N-1-B$. The binomial series gives
+$C_N(B)=[y^K](1-y)^{-d}$. Let $\Lambda_b$ select coefficients with
+indices $2j+b$. An actual rational-state update is
+
+$$
+ \Lambda_b\left(\frac{P(y)}{(1-y)^d}\right)
+   =\frac{\Lambda_b(P(y)(1+y)^d)}{(1-y)^d}.
+$$
+
+The identity follows by changing the denominator to $(1-y^2)^d$.
+Beginning with $P_0=1$, consume successive low bits of $K$. The
+numerator degree stays at most $B$, and the final answer is the
+constant coefficient of the last numerator. Dense schoolbook updates
+cost $O((B+1)^2\log(N+1))$ ring operations, including construction
+of the fixed multiplier. This is an exact algorithm polynomial in
+the numerical cutoff.
+
+For a polynomial $A$,
+$2(\Lambda_bA)(1)=A(1)+(-1)^bA(-1)$. Applied to
+$A=P(1+y)^d$, this gives
+
+$$
+                    P_{r+1}(1)=2^B P_r(1),\qquad
+                    P_r(1)=2^{rB}.
+$$
+
+Since $N$ is odd, this is a unit. BinomialCartierNumerator.lean
+checks the actual finite parity section, its update, iteration and
+absence of a factor $1-y$ in the numerator. The formal-series
+interpretation and cost bound here are ordinary. In each prime
+component the pole order remains exactly $B+1$; this does not
+lower-bound other representations or scalar evaluation methods.
+
+More generally, for integers $M\ge1$ and $a\ge0$, the sequence
+$f(j)=\binom{Mj+a+B}{B}$ has generating function
+$P(y)/(1-y)^{B+1}$ with $\deg P\le B$ and $P(1)=M^B$.
+Expand $f$ in the Newton basis $\binom jr$; evaluation of the
+numerator at one leaves $\Delta^B f(0)=M^B$. This is an integer
+identity before reduction and uses no factorial inverse modulo $N$.
+Every unit stride therefore preserves the pole order. A singular
+stride can behave differently, including the public choice $M=N$,
+whose gcd with $N$ supplies no proper factor.
+
+
+## 208. The public singular stride collapses to an affine sequence
+
+Return to $p\le B<\min(2p,q)$ and put $\sigma=(-1)^B$.
+For every positive integer $t$, the same distinct-denominator argument
+as in Section 206 gives
+
+$$
+ \boxed{\quad \sigma\binom{Nt-1}{B}=1-tq\pmod N.\quad}
+$$
+
+All higher products remain zero after multiplication by powers of $t$.
+Thus the $N$-way section, at the public offset $a=N-1-B$, of the
+series $(1-y)^{-(B+1)}$ is exactly
+
+$$
+ \sum_{j\ge0}\binom{N(j+1)-1}{B}y^j
+       =\sigma\frac{(1-q)-y}{(1-y)^2}\pmod N.
+$$
+
+This is a genuine degree collapse. Modulo $p$ the numerator at one is
+$-\sigma q\ne0$, so the remaining pole order is two. Modulo $q$
+the numerator cancels one factor $1-y$, leaving order one. The common
+two-state update has the public recurrence
+
+$$
+                        s_{j+2}-2s_{j+1}+s_j=0.
+$$
+
+SemiprimeSingularStride.lean proves the actual binomial affine identity
+and its recurrence by prime cancellation and a finite alternating
+binomial sum. The generating-function and module descriptions here are
+ordinary consequences.
+
+For a precise account of the retained information, let $E$ shift the
+sequence and let $R=\mathbb Z/N\mathbb Z$. If
+$u(E)$ annihilates it, put $a=u(1)$ and $b=u'(1)$. Since
+$(E-1)^2s=0$, its action is
+$a s+b\Delta s$. The coefficient of $j$ forces $aq=0$;
+the constant term then gives $a=qb$. The ideals $pR$ and $qR$
+intersect in zero, so $a=0$ and $b\in pR$. Conversely those conditions
+annihilate the sequence. Its exact annihilator is therefore
+
+$$
+             \bigl((E-1)^2,\ p(E-1)\bigr),
+ \qquad R[E]s\simeq R\oplus R/(pR)
+$$
+
+as an $R$-module. The smaller representation has retained one
+factor-dependent parameter. Acquiring $s_0$ or the first difference
+would give $q$ by the already proved readout. The public second-order
+recurrence alone leaves that parameter undetermined. Even adjoining
+the known formal value $\sigma\binom{-1}{B}=1$ does not determine
+the slope: every sequence $1-tc$ has that value and zero second
+difference. A polynomial initialization or direct readout of this
+singular section remains the target; the degree collapse supplies
+the desired small state but does not yet acquire it.
+
+A procedure fast and correct only on this band fits the fair public
+dyadic schedule of Section 204. Its implementation must act on the
+public inputs $N,B$ and acquire the slope or a proper factor; the
+proof's use of $p,q$ does not provide those values as inputs.

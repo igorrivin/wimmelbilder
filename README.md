@@ -23,6 +23,16 @@ fairly interleaving the $O(n)$ public cutoff jobs suffices if just one
 guaranteed-band job has polynomial mean completion cost, even when the
 others never finish. Scheduling and verification remain charged.
 
+The public stride $N$ now gives an exact two-state reduction on that
+band: $(-1)^B\binom{Nt-1}{B}=1-tq\pmod N$ for $t\ge1$. The corresponding
+generating-function denominator drops to degree two. Its public
+second-difference recurrence is known; acquiring its unknown slope is
+the remaining initialization problem. A first-order harmonic identity
+and a shared factorial-block evaluator make two possible acquisition
+routes explicit. The latter has the classical
+$\widetilde O(\sqrt p\,n+\mathrm{poly}(n))$ bound, so it supplies a
+priced baseline rather than the sought polynomial bound.
+
 The counting route uses quadratic gate systems and a sparse cubic carry-state system. Each local source constraint has a constant-size affine-piece representation; the quadratic route also supports phase representations. Products, elimination, global affine substitution and certified affine XOR compression preserve the required counts or parities. One- and two-bit parity moments recover a factor; the protected-boundary compiler acquires one message and shares it across the moment readout.
 
 We have proved polynomial bounds for individual algebraic operations and for coefficient precision. For the phase compiler, coefficient numerators need at most $I+V+1$ magnitude bits and denominators divide $2^I$, for $I$ source constraints and $V$ variables. The repository also develops fixed-degree closure and flat-completion algorithms, structured order sources, and conditional expected-time reductions from verified relations.

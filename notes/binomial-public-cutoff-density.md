@@ -81,6 +81,12 @@ If a bounded sampling transcript is required, use one such draw and treat $R\ge 
 
 ## 4. The expected-work target is a joint mean, not a worst cutoff
 
+An evaluator may also return a verified proper factor instead of the
+scalar. Such a factor-or-value contract preserves the same cutoff
+success bound: every good cutoff still succeeds, and some other cutoffs
+may now succeed too. The cost is that of reaching either valid output;
+no computation of a scalar after an early factor return is required.
+
 Suppose a fresh trial using the exact-uniform mixture acquires its scalar correctly, with finite mean total charged work $\mu_N$. This includes sampler work, every internal failed or retried computation, readout, gcd and verification. The cost may depend arbitrarily on $B$ and may be correlated with whether its scalar is good. Fresh whole-trial restarts have expected total work
 
 $$

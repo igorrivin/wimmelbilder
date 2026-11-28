@@ -216,6 +216,9 @@ MODULES = (
     'SemiprimeBinomialThreshold',
     'SemiprimeThinBinomialBand',
     'BinomialBlockCutoffDensity',
+    'BinomialFactorialReadout',
+    'BinomialCartierNumerator',
+    'SemiprimeSingularStride',
 )
 
 

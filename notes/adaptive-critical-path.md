@@ -22,9 +22,9 @@ the scalar-acquisition cost, either averaged under that law or controlled
 for a guaranteed-band job in a fair public pool. The other two branches
 still need useful original-prefix progress:
 
-| Branch | Acquired representation | Next decisive statement | What changes the route |
+| Branch | Established structure or algorithm | Next decisive statement | What changes the route |
 |---|---|---|---|
-| Boundary binomial contraction | An exact alternating-prefix telescope, a guaranteed $O(n)$ cutoff list and a public random cutoff with success at least $1/4$ | Prove polynomial mean scalar cost under that law, or polynomial mean completion of a guaranteed-band job under fair dovetailing | Useful-cutoff probability is proved. No coefficient array or hidden-cutoff search is needed; a short power circuit alone does not acquire its boundary scalar |
+| Boundary binomial contraction | Exact telescope and cutoff law; the public singular stride reduces a guaranteed-band section to an affine sequence with two states | Acquire its initial slope or boundary scalar with polynomial mean cost, either under the public cutoff law or on the guaranteed-band promise | The small final state and useful-cutoff probability are proved. Initialization remains factor-dependent. Unit-stride pole arguments do not exclude this public singular stride |
 | Joined carry rows | Exact three-state tensors, or six with the range guard; an exponential identity minor at the joined horizontal cut | Acquire the joint suffix-weighted original-prefix contraction, or avoid this unrestricted retained boundary | A polynomial-state horizontal chain is ruled out for the stated block. Full-suffix preprocessing, different two-dimensional orders and actual visited-state/profile bounds remain separate possibilities |
 | Complete alignment readout | Polynomial complete menus for the patched family, now with a uniform local no-gain theorem; moment/product catalogues for broader partitions | Retain an independent selector on low cells and prove an actual useful local certificate without losing the original queries or hiding its acquisition | Outside phases alone cannot progress in the proved top-class regime. A new low-cell selector changes the coarse geometry; its scale acquisition and query readout must both be established |
 
@@ -55,6 +55,34 @@ success at least $1/8$. The cutoff theorem does not guarantee the
 correctness or useful-output probability of an approximate or capped
 scalar procedure. The contraction takes place in $\mathbb Z/N\mathbb Z$;
 the earlier characteristic-two cancellation cannot be transplanted to it.
+
+The [public singular stride](semiprime-singular-stride.md) now sharpens
+the target. On the separating band,
+$(-1)^B\binom{Nt-1}{B}=1-tq\pmod N$ for $t\ge1$. Thus an
+$N$-way section at offset $N-1-B$ has a degree-two denominator and
+a public zero-second-difference recurrence. Acquiring the remaining
+initial slope would expose $q$. The representation's small dimension
+is proved; its public initialization is not.
+
+Two actual acquisition interfaces are now available for comparison.
+The [harmonic contraction](thin-band-harmonic-product.md) reduces the
+normalized product exactly to $NH_B$; a two-coordinate transfer acquires
+the unnormalized factorial and harmonic numerator, whose final division
+is singular. The [shared factorial blocks](binomial-factorial-block-acquisition.md)
+instead return a factor directly on that branch, with the classical
+$\widetilde O(\sqrt p\,n+\mathrm{poly}(n))$ early-stop bound.
+That gives a concrete paid baseline. An improvement must acquire the
+scalar or its proper-gcd event while avoiding the degree-sized block
+arrays and retaining their shifted-index dependence.
+
+The [binary-section construction](binomial-cartier-sections.md) also
+has exact closed updates, but keeps $B+1$ explicit numerator
+coefficients. Its checked invariant prevents pole cancellation for
+unit strides. It places no such restriction on stride $N$, whose
+gcd is the whole modulus and whose actual affine collapse is proved
+above. The next search should therefore address singular-section
+initialization or reciprocal-weight/block-product readout, rather than
+repeat a unit-stride cancellation test.
 
 The public list also permits a weaker completion-cost criterion. Fairly
 interleave its $O(n)$ resumable computations, with bit-level scheduling,
