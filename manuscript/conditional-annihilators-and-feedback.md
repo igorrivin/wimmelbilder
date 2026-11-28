@@ -3672,3 +3672,54 @@ fractions. It does not imply fewer terms: signed phases can cancel
 where positive affine pieces cannot. Controlling actual list growth
 under joins and preserving the required factor-bit responses remain
 the arithmetic construction problem.
+
+## 60. Source orientations and a common linearizing span
+
+For the supplied decomposition $q=uv+\ell$ of Section 59, the three
+nonzero cut directions give the exact identities
+$$
+\begin{aligned}
+[q=0]&=[u=0,\ell=0]+[u=1,v+\ell=0],\\
+&=[v=0,\ell=0]+[v=1,u+\ell=0],\\
+&=[u+v=0,u+\ell=0]+[u+v=1,\ell=0].
+\end{aligned}
+$$
+The last follows from $uv=(u+v)u+u$ for Boolean $u$.
+[RankTwoOrientations](../formalization/Wimmelbilder/RankTwoOrientations.lean)
+checks the three supplied-value formulas and the local distinction count:
+every nonzero difference in $(u,v)$ is distinguished by exactly two of
+the three cuts. That count does not bound the cost of a complete
+elimination or the success probability of a factor-producing trial.
+
+There is a concrete sufficient certificate for polynomial counting.
+After affine preprocessing, let $W_j$ be the two-dimensional span of
+the linear parts of $u_j,v_j$ in the dual of the remaining Boolean
+space. Suppose a supplied row space $H$ of rank $r$ satisfies
+$H\cap W_j\ne0$ for every nonaffine source equation. Choose one
+nonzero cut from each intersection. On each of the $2^r$ affine fibers
+of a basis of $H$, all these cuts are fixed and each source equation
+becomes affine by the displayed identities. Gaussian elimination,
+including any requested unary pins, counts each fiber exactly.
+The total bit work is
+$$
+                       O(2^r\,\mathrm{poly}(I,V)).
+$$
+Counts have at most $V+1$ bits. The intersection condition is verified
+in polynomial work. Public acquisition of $r=O(\log n)$ therefore
+suffices for the required queries on a factor-containing source, or on
+a publicly covered collection of length classes. An empty class alone
+does not provide a factor.
+
+Equivalently, every source polar form vanishes on $\ker H$:
+its two generating linear forms restrict dependently there precisely
+when their plane meets $H$. This proves the common-span criterion
+without enumerating the Boolean cube.
+
+For raw partial-product equations $z_{ij}+a_i b_j=0$, a matching of
+$\min(\alpha,\beta)$ disjoint operand pairs gives that many polar
+planes on disjoint coordinate supports. Nonzero choices from those
+planes are independent. Hence any common linearizing span for this
+subsystem has rank at least $\min(\alpha,\beta)$; taking all coordinates
+of the smaller operand attains the bound. This statement precedes
+arithmetic substitution. It directs the construction toward simplified
+or local interfaces, rather than a change of raw global orientations.

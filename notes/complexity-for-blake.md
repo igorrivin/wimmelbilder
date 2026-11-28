@@ -37,8 +37,9 @@ index/logarithmic factors, not acquisition or an exponential table.
 |---|---|---|
 | Proper-factor prefix-parity reduction | $Q_N=\lfloor\log_2(\mathrm{isqrt}N+1)\rfloor+1\le\lfloor n/2\rfloor+1$ queries; total $Q_N\cdot T(n)+\mathrm{poly}(n)$ **bit work** | Requires one uniform exact evaluator for every promised $N$ and queried prefix, including acquisition costs. The reduction is available; this evaluator is not. |
 | One bilinear column $\sum_{i=1}^m a_i b_i=c$, with fixed unary pins | $O(m)$ recurrence updates by bounded local counts; $O(m)$-bit accumulators; conservative $O(m^2)$ **bit work** | Exact even/odd convolution counts this one constraint; the unpinned column has pointwise linear-syndrome rank $2m$. Other columns and outgoing-carry constraints are not included. |
-| Affine-supported quadratic-phase sums | Polynomial single-term operations; a join processes all $R_1R_2$ products. For the Boolean factor-consuming source, coefficient magnitude/denominator precision is bounded by $I+V+1$ bits | Exact capped compiler and independent replay are now available. The precision bound is an ordinary proof; polynomial total processed terms and required pinned responses remain the arithmetic target. |
-| Rank-two quadratic source as affine pieces | Two disjoint affine terms per nonaffine source equation; polynomial certified conversion; each surviving positive coefficient needs at most $e+1$ bits after summing $e$ variables | Indicator identity Lean-checked; extraction and multiplicity proof ordinary. The alternative compiler comparison remains to be implemented; fewer terms are not guaranteed. |
+| Affine-supported quadratic-phase sums | Polynomial single-term operations; a join processes all $R_1R_2$ products. For the Boolean factor-consuming source, numerator magnitude needs at most $I+V+1$ bits and denominator divides $2^I$ | Exact capped compiler and independent replay are now available. The precision bound is an ordinary proof; polynomial total processed terms and required pinned responses remain the arithmetic target. |
+| Rank-two quadratic source as affine pieces | Two disjoint affine terms per nonaffine source equation; polynomial certified conversion; each surviving positive coefficient needs at most $e+1$ bits after summing $e$ variables | Indicator identity Lean-checked; extraction and multiplicity proof ordinary. The positive compiler and independent comparison are implemented; fewer terms are not guaranteed. |
+| Supplied common linearizing span of rank $r$ | $O(2^r\,\mathrm{poly}(I,V))$ bit work, including pinned counts | Every rank-two polar plane must meet the supplied span. Public acquisition of logarithmic rank is sufficient; raw partial-product gates alone force rank at least $\min(\alpha,\beta)$ before arithmetic simplification. |
 | Supplied linear-syndrome elimination schedule | Table work controlled by $S=\sum_t2^{r_t}$, times incoming-factor and index costs; integer arithmetic also charges $B$ and $M(B)$ | Polynomial $S$, descriptor acquisition and bit lengths suffice. No such arithmetic-family bound is proved. Small outgoing rank alone is insufficient. |
 | Same schedule, at most two unary pins per query | $r'_t\le r_t+2$, hence $S'\le4S$ **per query**. The $2n-1$ two-pin recovery protocol costs $O(n)$ times the unpinned table-work scale | Requires structural row-space joins/intersections, pins introduced before elimination, and each factor/pin occurrence consumed once. Acquisition remains separate. This is a different interface from prefix parity. |
 | Required factor moments from a formal $W$-gate circuit | Acquisition work $A$, then $O(W+h)$ one-/two-bit coefficient operations; $O((W+h)\log(W+h+1))$ graph-metadata bits | Reverse readout is implemented. Index/key work and all acquisition joins are charged; a small final circuit does not imply small $A$. |
@@ -85,8 +86,11 @@ small counts and two retained work-cap exits on the larger declared
 class. Most small counts are solved in affine preprocessing; two
 unpinned counts exercise the phase joins. These outcomes motivate the
 [two-affine-piece source](rank-two-affine-source.md), preserving the full
-quadratic equation and all projected multiplicities. Its comparison
-remains a next experiment, not an established speedup.
+quadratic equation and all projected multiplicities. Its [comparison and independent audit](rank-two-affine-compiler-audit.md)
+complete 45 of the same 46 counts under the fixed caps; one remains
+inconclusive. This is a representation comparison, not an asymptotic
+speedup. The three exact orientations and the common-span certificate
+are derived in [the orientation note](rank-two-orientation-path.md).
 
 The [prefix-parity proof](prefix-parity-reduction.md) uses public dyadic
 blocks covering $[0,\mathrm{isqrt}N]$ to isolate the smaller factor,

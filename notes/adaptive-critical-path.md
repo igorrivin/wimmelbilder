@@ -52,17 +52,21 @@ fixed-input \(\mu_N/s_N\) bound. The existing eligible-cubic and candidate
 sampling branches remain available, but are not prerequisites for
 exploring this closed message class.
 
-The first [complete-circuit phase suite](quadratic-phase-compiler-runs.md)
-is now recorded. Its independent audit distinguishes small cases solved
-by affine preprocessing from actual phase joins and retains both
-larger work-cap exits. The resulting next comparison is the
-[rank-two affine source](rank-two-affine-source.md): replace each
-original quadratic's two half-phases by two disjoint affine pieces,
-then keep positive integer fiber multiplicities during elimination.
-Use the same declared inputs and caps, charging conversion. Compare
-constructed products and normalization work, not only surviving pieces.
-Signed cancellation may favor the phase version, so no outcome is
-assumed in advance.
+The [positive affine comparison](rank-two-affine-compiler-audit.md) is
+now implemented and independently replayed on the same declared suite.
+It keeps exact positive integer multiplicities after every projection.
+The [orientation analysis](rank-two-orientation-path.md) supplies three
+exact source cuts and a public linearizing-span certificate: rank $r$
+reduces every required pinned count to $2^r$ affine systems. Raw balanced
+partial-product gates require a linear-size common rank before arithmetic
+simplification, so simply varying those global cuts does not provide the
+needed logarithmic certificate.
+
+The current next operation is to merge equal-weight parallel affine
+cosets into their affine union. This can merge distinct supports while
+preserving multiplicities. Its value must be assessed through the full
+sequence of joins, projections and merges, including work before pieces
+coalesce. Local schedules and arithmetic simplification remain essential.
 
 ## The next dependency branches
 

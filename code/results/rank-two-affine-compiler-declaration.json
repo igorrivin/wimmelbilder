@@ -1,0 +1,201 @@
+{
+  "baseline": {
+    "path": "results/quadratic-phase-compiler-runs.json",
+    "sha256": "74ed0b593bff10b550dac423857bff6e4cbbc5781653d57e80c222152bbff3cd"
+  },
+  "caps": {
+    "max_coefficient_bits": 16384,
+    "max_equations": 4096,
+    "max_steps": 3000000,
+    "max_term_products": 20000,
+    "max_terms": 2048,
+    "max_variables": 512
+  },
+  "cut": 0,
+  "models": [
+    {
+      "N": 35,
+      "alpha": 3,
+      "beta": 3,
+      "pins": [
+        [],
+        [
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "N": 65,
+      "alpha": 3,
+      "beta": 4,
+      "pins": [
+        [],
+        [
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "N": 77,
+      "alpha": 3,
+      "beta": 4,
+      "pins": [
+        [],
+        [
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "N": 143,
+      "alpha": 4,
+      "beta": 4,
+      "pins": [
+        [],
+        [
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "N": 31,
+      "alpha": 2,
+      "beta": 3,
+      "pins": [
+        []
+      ]
+    },
+    {
+      "N": 49,
+      "alpha": 3,
+      "beta": 3,
+      "pins": [
+        [],
+        [
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    }
+  ],
+  "orders": [
+    "ascending",
+    "descending"
+  ],
+  "plan_seed": null,
+  "presentation": "direct",
+  "schema": "rank-two-affine-compiler-declaration-v1",
+  "scope": "Exact length-class counts; incomplete cap exits never provide a parity.",
+  "sources": {
+    "adder_presentations.py": "8153091f418867bea01c903286720270b8c74c56cefdd406e66b957e16cdd08c",
+    "boolean_linear_closure.py": "f0b8ec21cc550267c390e55e6516c5311048cdad1ef0bae48f7d5b2b41ab278f",
+    "quadratic_phase_compiler.py": "01ed9169657257fd295778e8310527b63ee2e5a25fc29e4bba8773fd9b074d12",
+    "rank_two_affine_compiler.py": "4a55d54b835c1fbc38588b1fd43c0a0a486fbd421b40d8e9c29c57ca601dfb75",
+    "run_rank_two_affine_compiler.py": "250b49e8a9d0cfe30504c461ea7948126a5da6e45c6856af3f6ea40e079cfe32"
+  },
+  "stress": {
+    "N": 2491,
+    "alpha": 6,
+    "beta": 6,
+    "pins": [
+      []
+    ]
+  },
+  "validation": "Independent audit receives records afterward; no factors supplied to the compiler."
+}

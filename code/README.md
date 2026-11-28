@@ -782,6 +782,14 @@ affine preprocessing resolves before the phase operations begin.
     python3 code/run_quadratic_phase_compiler.py --output code/results/quadratic-phase-compiler-runs.local.json
     python3 code/check_quadratic_phase_compiler.py --output code/results/quadratic-phase-compiler-audit.local.json
 
-The alternative positive affine source is proved in
-[the conversion note](../notes/rank-two-affine-source.md) but has not yet
-been implemented in this compiler.
+The alternative [positive affine compiler](rank_two_affine_compiler.py)
+certifies each rank-two source decomposition and preserves integer
+multiplicities after projection. Its same-suite comparison and
+[independent audit](../notes/rank-two-affine-compiler-audit.md) are recorded.
+The original phase compiler and saved baseline remain unchanged.
+
+    python3 code/run_rank_two_affine_compiler.py --output code/results/rank-two-affine-compiler-runs.local.json
+    python3 code/check_rank_two_affine_compiler.py --output code/results/rank-two-affine-compiler-audit.local.json
+
+The saved record also discloses an initial full run followed by a driver
+serialization correction and rerun; the audit accounts for both attempts.

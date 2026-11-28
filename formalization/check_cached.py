@@ -83,6 +83,7 @@ MODULES = (
     'QuadraticPhaseElimination',
     'QuadraticPhaseStep',
     'RankTwoAffineSplit',
+    'RankTwoOrientations',
 )
 
 

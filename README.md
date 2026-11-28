@@ -8,7 +8,7 @@ The aim is a public algorithm that recovers the factors of $N=pq$ in polynomial 
 
 The current counting route expresses multiplication as a quadratic Boolean system. Its gate equations admit exact representations by quadratic phases or disjoint affine pieces. Products and elimination preserve these representations, including the multiplicities needed for exact counts. One- and two-bit parity queries then recover a factor from the exact factor-pair solution set.
 
-We have proved polynomial bounds for individual algebraic operations and for coefficient precision. For the phase compiler, $I+V+1$ coefficient bits suffice for $I$ source constraints and $V$ variables. The repository also develops fixed-degree closure and flat-completion algorithms, structured order sources, and conditional expected-time reductions from verified relations.
+We have proved polynomial bounds for individual algebraic operations and for coefficient precision. For the phase compiler, coefficient numerators need at most $I+V+1$ magnitude bits and denominators divide $2^I$, for $I$ source constraints and $V$ variables. The repository also develops fixed-degree closure and flat-completion algorithms, structured order sources, and conditional expected-time reductions from verified relations.
 
 **The current proof target is to bound the total pieces and joins constructed on each arithmetic input.** For a randomized construction, the corresponding target is a polynomial ratio between mean trial cost and verified-factor success probability. The experiments record construction work and outcomes, retaining incomplete runs as well as successes.
 

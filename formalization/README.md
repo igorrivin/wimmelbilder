@@ -320,7 +320,12 @@ ordinary proofs or numerical checks.
 exact two-branch natural-number indicator decomposition of uv+l=0,
 its zero-set equivalence and disjointness over ZMod 2. Polar rank and
 the extraction of affine u,v,l are not formalized by that module.
-The library now has 72 theorem-bearing modules
+[RankTwoOrientations](Wimmelbilder/RankTwoOrientations.lean) checks the
+swapped and sum-coordinate decompositions, their exact indicator splits,
+and that a nonzero pair difference is distinguished by exactly two of
+the three cuts. This is a local finite count, not a global completion
+probability or compiler-work bound.
+The library now has 73 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -340,7 +345,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 72 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 73 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.
