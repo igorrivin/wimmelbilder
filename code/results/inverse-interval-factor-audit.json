@@ -1,0 +1,1452 @@
+{
+  "all_passed": true,
+  "auditor_sha256": "1b33d18f8492294fcb2bcfebd02de64515a7082e34719da08aba4abc9a010124",
+  "runs_sha256": "695905698b2480d54102da78b0f94f3126413783952224d73751b93f93fa32e9",
+  "declaration_sha256": "9fcaf24129960c75f87c4550cc12cced85cfd408ce2e558fc7663c8101c4cf09",
+  "producer_source_sha256": {
+    "run_inverse_interval_factor.py": "0f20bcc31c1da00dace9376ad465299ee0a608283d840b66fc46293e5886c73b",
+    "inverse_interval_factor.py": "d081679040ed17da0991430f327589e6e320dadf859e040d922ba47757f67ab1",
+    "inverse_affine_charts.py": "7a494bead4aaf2ad0fc2ac701214563343eb1c565d096feccdfa8ff3e6e8b7be",
+    "carry_interval_counts.py": "99b0806afe44835ec6273ffe3b2d1419105adebdd1b84f62a43840e940238835",
+    "run_parallel_coset_compiler.py": "3341909b309ef980c4ec0fe02baa976643092d855926e31b8ea7a032da666d55",
+    "build_quadratic_family_inputs.py": "3bf93e245e20dd542f2eab5db70e7e73e118b71188e95d9ea4d1f701b0f79409"
+  },
+  "totals": {
+    "saved_chart_nodes": 26584,
+    "literal_query_divisions": 25192,
+    "complete_queries": 82,
+    "final_divisions": 10,
+    "prime_check_divisions": 702
+  },
+  "runs": [
+    {
+      "N": 1517,
+      "input_bits": 11,
+      "status": "factor",
+      "queries": [
+        {
+          "before": [
+            2,
+            39
+          ],
+          "queried_interval": [
+            2,
+            20
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 9,
+          "bit_work": 17280
+        },
+        {
+          "before": [
+            20,
+            39
+          ],
+          "queried_interval": [
+            20,
+            29
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 3,
+          "bit_work": 8197
+        },
+        {
+          "before": [
+            29,
+            39
+          ],
+          "queried_interval": [
+            29,
+            34
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 3,
+          "bit_work": 5360
+        },
+        {
+          "before": [
+            34,
+            39
+          ],
+          "queried_interval": [
+            34,
+            36
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 1,
+          "bit_work": 2071
+        },
+        {
+          "before": [
+            36,
+            39
+          ],
+          "queried_interval": [
+            36,
+            37
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 1,
+          "bit_work": 839
+        },
+        {
+          "before": [
+            37,
+            39
+          ],
+          "queried_interval": [
+            37,
+            38
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            37
+          ],
+          "nodes": 1,
+          "bit_work": 3450
+        }
+      ],
+      "work": {
+        "bit_work": 67149,
+        "wrapper_bit_work": 29952,
+        "nodes": 18,
+        "trace_records": 18,
+        "queries": 6
+      },
+      "factor": 37,
+      "cofactor": 41
+    },
+    {
+      "N": 2257,
+      "input_bits": 12,
+      "status": "factor",
+      "queries": [
+        {
+          "before": [
+            2,
+            48
+          ],
+          "queried_interval": [
+            2,
+            25
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 13,
+          "bit_work": 24095
+        },
+        {
+          "before": [
+            25,
+            48
+          ],
+          "queried_interval": [
+            25,
+            36
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 7,
+          "bit_work": 12667
+        },
+        {
+          "before": [
+            36,
+            48
+          ],
+          "queried_interval": [
+            36,
+            42
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            37
+          ],
+          "nodes": 3,
+          "bit_work": 6922
+        },
+        {
+          "before": [
+            36,
+            42
+          ],
+          "queried_interval": [
+            36,
+            39
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            37
+          ],
+          "nodes": 1,
+          "bit_work": 3732
+        },
+        {
+          "before": [
+            36,
+            39
+          ],
+          "queried_interval": [
+            36,
+            37
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 1,
+          "bit_work": 933
+        },
+        {
+          "before": [
+            37,
+            39
+          ],
+          "queried_interval": [
+            37,
+            38
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            37
+          ],
+          "nodes": 1,
+          "bit_work": 3732
+        }
+      ],
+      "work": {
+        "bit_work": 87661,
+        "wrapper_bit_work": 35580,
+        "nodes": 26,
+        "trace_records": 26,
+        "queries": 6
+      },
+      "factor": 37,
+      "cofactor": 61
+    },
+    {
+      "N": 4757,
+      "input_bits": 13,
+      "status": "factor",
+      "queries": [
+        {
+          "before": [
+            2,
+            69
+          ],
+          "queried_interval": [
+            2,
+            35
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 15,
+          "bit_work": 38804
+        },
+        {
+          "before": [
+            35,
+            69
+          ],
+          "queried_interval": [
+            35,
+            52
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 9,
+          "bit_work": 22122
+        },
+        {
+          "before": [
+            52,
+            69
+          ],
+          "queried_interval": [
+            52,
+            60
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 3,
+          "bit_work": 10665
+        },
+        {
+          "before": [
+            60,
+            69
+          ],
+          "queried_interval": [
+            60,
+            64
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 1,
+          "bit_work": 4683
+        },
+        {
+          "before": [
+            64,
+            69
+          ],
+          "queried_interval": [
+            64,
+            66
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 1,
+          "bit_work": 2800
+        },
+        {
+          "before": [
+            66,
+            69
+          ],
+          "queried_interval": [
+            66,
+            67
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 1,
+          "bit_work": 1111
+        },
+        {
+          "before": [
+            67,
+            69
+          ],
+          "queried_interval": [
+            67,
+            68
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            67
+          ],
+          "nodes": 1,
+          "bit_work": 4708
+        }
+      ],
+      "work": {
+        "bit_work": 132325,
+        "wrapper_bit_work": 47432,
+        "nodes": 31,
+        "trace_records": 31,
+        "queries": 7
+      },
+      "factor": 67,
+      "cofactor": 71
+    },
+    {
+      "N": 8509,
+      "input_bits": 14,
+      "status": "factor",
+      "queries": [
+        {
+          "before": [
+            2,
+            93
+          ],
+          "queried_interval": [
+            2,
+            47
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 23,
+          "bit_work": 61610
+        },
+        {
+          "before": [
+            47,
+            93
+          ],
+          "queried_interval": [
+            47,
+            70
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            67
+          ],
+          "nodes": 15,
+          "bit_work": 36180
+        },
+        {
+          "before": [
+            47,
+            70
+          ],
+          "queried_interval": [
+            47,
+            58
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 7,
+          "bit_work": 16728
+        },
+        {
+          "before": [
+            58,
+            70
+          ],
+          "queried_interval": [
+            58,
+            64
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 3,
+          "bit_work": 8260
+        },
+        {
+          "before": [
+            64,
+            70
+          ],
+          "queried_interval": [
+            64,
+            67
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 1,
+          "bit_work": 3127
+        },
+        {
+          "before": [
+            67,
+            70
+          ],
+          "queried_interval": [
+            67,
+            68
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            67
+          ],
+          "nodes": 1,
+          "bit_work": 5037
+        }
+      ],
+      "work": {
+        "bit_work": 182074,
+        "wrapper_bit_work": 51132,
+        "nodes": 50,
+        "trace_records": 50,
+        "queries": 6
+      },
+      "factor": 67,
+      "cofactor": 127
+    },
+    {
+      "N": 17947,
+      "input_bits": 15,
+      "status": "factor",
+      "queries": [
+        {
+          "before": [
+            2,
+            134
+          ],
+          "queried_interval": [
+            2,
+            68
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 31,
+          "bit_work": 103343
+        },
+        {
+          "before": [
+            68,
+            134
+          ],
+          "queried_interval": [
+            68,
+            101
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 15,
+          "bit_work": 45785
+        },
+        {
+          "before": [
+            101,
+            134
+          ],
+          "queried_interval": [
+            101,
+            117
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 7,
+          "bit_work": 22282
+        },
+        {
+          "before": [
+            117,
+            134
+          ],
+          "queried_interval": [
+            117,
+            125
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 3,
+          "bit_work": 13582
+        },
+        {
+          "before": [
+            125,
+            134
+          ],
+          "queried_interval": [
+            125,
+            129
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 1,
+          "bit_work": 5855
+        },
+        {
+          "before": [
+            129,
+            134
+          ],
+          "queried_interval": [
+            129,
+            131
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 1,
+          "bit_work": 3669
+        },
+        {
+          "before": [
+            131,
+            134
+          ],
+          "queried_interval": [
+            131,
+            132
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            131
+          ],
+          "nodes": 1,
+          "bit_work": 5965
+        }
+      ],
+      "work": {
+        "bit_work": 266529,
+        "wrapper_bit_work": 66048,
+        "nodes": 59,
+        "trace_records": 59,
+        "queries": 7
+      },
+      "factor": 131,
+      "cofactor": 137
+    },
+    {
+      "N": 32881,
+      "input_bits": 16,
+      "status": "factor",
+      "queries": [
+        {
+          "before": [
+            2,
+            182
+          ],
+          "queried_interval": [
+            2,
+            92
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 49,
+          "bit_work": 164104
+        },
+        {
+          "before": [
+            92,
+            182
+          ],
+          "queried_interval": [
+            92,
+            137
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            131
+          ],
+          "nodes": 25,
+          "bit_work": 81699
+        },
+        {
+          "before": [
+            92,
+            137
+          ],
+          "queried_interval": [
+            92,
+            114
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 13,
+          "bit_work": 38820
+        },
+        {
+          "before": [
+            114,
+            137
+          ],
+          "queried_interval": [
+            114,
+            125
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 5,
+          "bit_work": 17329
+        },
+        {
+          "before": [
+            125,
+            137
+          ],
+          "queried_interval": [
+            125,
+            131
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 3,
+          "bit_work": 10582
+        },
+        {
+          "before": [
+            131,
+            137
+          ],
+          "queried_interval": [
+            131,
+            134
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            131
+          ],
+          "nodes": 3,
+          "bit_work": 11701
+        },
+        {
+          "before": [
+            131,
+            134
+          ],
+          "queried_interval": [
+            131,
+            132
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            131
+          ],
+          "nodes": 1,
+          "bit_work": 6339
+        }
+      ],
+      "work": {
+        "bit_work": 406034,
+        "wrapper_bit_work": 75460,
+        "nodes": 99,
+        "trace_records": 99,
+        "queries": 7
+      },
+      "factor": 131,
+      "cofactor": 251
+    },
+    {
+      "N": 67591,
+      "input_bits": 17,
+      "status": "factor",
+      "queries": [
+        {
+          "before": [
+            2,
+            260
+          ],
+          "queried_interval": [
+            2,
+            131
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 63,
+          "bit_work": 246228
+        },
+        {
+          "before": [
+            131,
+            260
+          ],
+          "queried_interval": [
+            131,
+            195
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 31,
+          "bit_work": 117503
+        },
+        {
+          "before": [
+            195,
+            260
+          ],
+          "queried_interval": [
+            195,
+            227
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 15,
+          "bit_work": 52913
+        },
+        {
+          "before": [
+            227,
+            260
+          ],
+          "queried_interval": [
+            227,
+            243
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 7,
+          "bit_work": 29602
+        },
+        {
+          "before": [
+            243,
+            260
+          ],
+          "queried_interval": [
+            243,
+            251
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 3,
+          "bit_work": 14366
+        },
+        {
+          "before": [
+            251,
+            260
+          ],
+          "queried_interval": [
+            251,
+            255
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 1,
+          "bit_work": 7410
+        },
+        {
+          "before": [
+            255,
+            260
+          ],
+          "queried_interval": [
+            255,
+            257
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 1,
+          "bit_work": 4621
+        },
+        {
+          "before": [
+            257,
+            260
+          ],
+          "queried_interval": [
+            257,
+            258
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            257
+          ],
+          "nodes": 1,
+          "bit_work": 7181
+        }
+      ],
+      "work": {
+        "bit_work": 574432,
+        "wrapper_bit_work": 94608,
+        "nodes": 122,
+        "trace_records": 122,
+        "queries": 8
+      },
+      "factor": 257,
+      "cofactor": 263
+    },
+    {
+      "N": 130813,
+      "input_bits": 17,
+      "status": "factor",
+      "queries": [
+        {
+          "before": [
+            2,
+            362
+          ],
+          "queried_interval": [
+            2,
+            182
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 95,
+          "bit_work": 384247
+        },
+        {
+          "before": [
+            182,
+            362
+          ],
+          "queried_interval": [
+            182,
+            272
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            257
+          ],
+          "nodes": 51,
+          "bit_work": 189914
+        },
+        {
+          "before": [
+            182,
+            272
+          ],
+          "queried_interval": [
+            182,
+            227
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 23,
+          "bit_work": 86319
+        },
+        {
+          "before": [
+            227,
+            272
+          ],
+          "queried_interval": [
+            227,
+            249
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 13,
+          "bit_work": 46569
+        },
+        {
+          "before": [
+            249,
+            272
+          ],
+          "queried_interval": [
+            249,
+            260
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            257
+          ],
+          "nodes": 7,
+          "bit_work": 28426
+        },
+        {
+          "before": [
+            249,
+            260
+          ],
+          "queried_interval": [
+            249,
+            254
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 3,
+          "bit_work": 12295
+        },
+        {
+          "before": [
+            254,
+            260
+          ],
+          "queried_interval": [
+            254,
+            257
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 1,
+          "bit_work": 4654
+        },
+        {
+          "before": [
+            257,
+            260
+          ],
+          "queried_interval": [
+            257,
+            258
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            257
+          ],
+          "nodes": 1,
+          "bit_work": 7214
+        }
+      ],
+      "work": {
+        "bit_work": 854246,
+        "wrapper_bit_work": 94608,
+        "nodes": 194,
+        "trace_records": 194,
+        "queries": 8
+      },
+      "factor": 257,
+      "cofactor": 509
+    },
+    {
+      "N": 8402929,
+      "input_bits": 24,
+      "status": "factor",
+      "queries": [
+        {
+          "before": [
+            2,
+            2899
+          ],
+          "queried_interval": [
+            2,
+            1450
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 767,
+          "bit_work": 5314385
+        },
+        {
+          "before": [
+            1450,
+            2899
+          ],
+          "queried_interval": [
+            1450,
+            2174
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            2053
+          ],
+          "nodes": 377,
+          "bit_work": 2725612
+        },
+        {
+          "before": [
+            1450,
+            2174
+          ],
+          "queried_interval": [
+            1450,
+            1812
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 193,
+          "bit_work": 1342596
+        },
+        {
+          "before": [
+            1812,
+            2174
+          ],
+          "queried_interval": [
+            1812,
+            1993
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 95,
+          "bit_work": 655811
+        },
+        {
+          "before": [
+            1993,
+            2174
+          ],
+          "queried_interval": [
+            1993,
+            2083
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            2053
+          ],
+          "nodes": 49,
+          "bit_work": 332778
+        },
+        {
+          "before": [
+            1993,
+            2083
+          ],
+          "queried_interval": [
+            1993,
+            2038
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 25,
+          "bit_work": 171309
+        },
+        {
+          "before": [
+            2038,
+            2083
+          ],
+          "queried_interval": [
+            2038,
+            2060
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            2053
+          ],
+          "nodes": 13,
+          "bit_work": 92106
+        },
+        {
+          "before": [
+            2038,
+            2060
+          ],
+          "queried_interval": [
+            2038,
+            2049
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 5,
+          "bit_work": 39221
+        },
+        {
+          "before": [
+            2049,
+            2060
+          ],
+          "queried_interval": [
+            2049,
+            2054
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            2053
+          ],
+          "nodes": 3,
+          "bit_work": 29373
+        },
+        {
+          "before": [
+            2049,
+            2054
+          ],
+          "queried_interval": [
+            2049,
+            2051
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 1,
+          "bit_work": 8790
+        },
+        {
+          "before": [
+            2051,
+            2054
+          ],
+          "queried_interval": [
+            2051,
+            2052
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 1,
+          "bit_work": 8790
+        },
+        {
+          "before": [
+            2052,
+            2054
+          ],
+          "queried_interval": [
+            2052,
+            2053
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 1,
+          "bit_work": 3219
+        }
+      ],
+      "work": {
+        "bit_work": 10982914,
+        "wrapper_bit_work": 258924,
+        "nodes": 1530,
+        "trace_records": 1530,
+        "queries": 12
+      },
+      "factor": 2053,
+      "cofactor": 4093
+    },
+    {
+      "N": 2147188691,
+      "input_bits": 31,
+      "status": "factor",
+      "queries": [
+        {
+          "before": [
+            2,
+            46338
+          ],
+          "queried_interval": [
+            2,
+            23170
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 12247,
+          "bit_work": 141847738
+        },
+        {
+          "before": [
+            23170,
+            46338
+          ],
+          "queried_interval": [
+            23170,
+            34754
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            32771
+          ],
+          "nodes": 6075,
+          "bit_work": 68689391
+        },
+        {
+          "before": [
+            23170,
+            34754
+          ],
+          "queried_interval": [
+            23170,
+            28962
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 3063,
+          "bit_work": 36981240
+        },
+        {
+          "before": [
+            28962,
+            34754
+          ],
+          "queried_interval": [
+            28962,
+            31858
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 1531,
+          "bit_work": 18187669
+        },
+        {
+          "before": [
+            31858,
+            34754
+          ],
+          "queried_interval": [
+            31858,
+            33306
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            32771
+          ],
+          "nodes": 765,
+          "bit_work": 8929768
+        },
+        {
+          "before": [
+            31858,
+            33306
+          ],
+          "queried_interval": [
+            31858,
+            32582
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 383,
+          "bit_work": 4412799
+        },
+        {
+          "before": [
+            32582,
+            33306
+          ],
+          "queried_interval": [
+            32582,
+            32944
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            32771
+          ],
+          "nodes": 193,
+          "bit_work": 2186311
+        },
+        {
+          "before": [
+            32582,
+            32944
+          ],
+          "queried_interval": [
+            32582,
+            32763
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 95,
+          "bit_work": 1075847
+        },
+        {
+          "before": [
+            32763,
+            32944
+          ],
+          "queried_interval": [
+            32763,
+            32853
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            32771
+          ],
+          "nodes": 51,
+          "bit_work": 588051
+        },
+        {
+          "before": [
+            32763,
+            32853
+          ],
+          "queried_interval": [
+            32763,
+            32808
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            32771
+          ],
+          "nodes": 27,
+          "bit_work": 302634
+        },
+        {
+          "before": [
+            32763,
+            32808
+          ],
+          "queried_interval": [
+            32763,
+            32785
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            32771
+          ],
+          "nodes": 13,
+          "bit_work": 150239
+        },
+        {
+          "before": [
+            32763,
+            32785
+          ],
+          "queried_interval": [
+            32763,
+            32774
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            32771
+          ],
+          "nodes": 7,
+          "bit_work": 86243
+        },
+        {
+          "before": [
+            32763,
+            32774
+          ],
+          "queried_interval": [
+            32763,
+            32768
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 3,
+          "bit_work": 37778
+        },
+        {
+          "before": [
+            32768,
+            32774
+          ],
+          "queried_interval": [
+            32768,
+            32771
+          ],
+          "literal_count": 0,
+          "literal_hits": [],
+          "nodes": 1,
+          "bit_work": 14590
+        },
+        {
+          "before": [
+            32771,
+            32774
+          ],
+          "queried_interval": [
+            32771,
+            32772
+          ],
+          "literal_count": 1,
+          "literal_hits": [
+            32771
+          ],
+          "nodes": 1,
+          "bit_work": 24994
+        }
+      ],
+      "work": {
+        "bit_work": 284058012,
+        "wrapper_bit_work": 542720,
+        "nodes": 24455,
+        "trace_records": 24455,
+        "queries": 15
+      },
+      "factor": 32771,
+      "cofactor": 65521
+    }
+  ],
+  "controls": [
+    {
+      "N": 15,
+      "input_bits": 4,
+      "status": "resource_limit",
+      "queries": [
+        {
+          "before": [
+            2,
+            4
+          ],
+          "status": "resource_limit",
+          "reason": "max_nodes"
+        }
+      ],
+      "work": {
+        "bit_work": 1461,
+        "wrapper_bit_work": 1392,
+        "nodes": 0,
+        "trace_records": 0,
+        "queries": 1
+      },
+      "factor": null,
+      "cofactor": null
+    },
+    {
+      "N": 15,
+      "input_bits": 4,
+      "status": "resource_limit",
+      "queries": [
+        {
+          "before": [
+            2,
+            4
+          ],
+          "status": "resource_limit",
+          "reason": "max_trace_records"
+        }
+      ],
+      "work": {
+        "bit_work": 1461,
+        "wrapper_bit_work": 1392,
+        "nodes": 0,
+        "trace_records": 0,
+        "queries": 1
+      },
+      "factor": null,
+      "cofactor": null
+    },
+    {
+      "N": 15,
+      "input_bits": 4,
+      "status": "resource_limit",
+      "queries": [],
+      "work": {
+        "bit_work": 1000,
+        "wrapper_bit_work": 1000,
+        "nodes": 0,
+        "trace_records": 0,
+        "queries": 0
+      },
+      "factor": null,
+      "cofactor": null
+    }
+  ],
+  "wall_seconds": 0.17423366697039455,
+  "scope": "No producer imports/calls. Literal nonwrapping divisibility counts, decisions, final prime factors, source bindings and shared work ledger. Chart arithmetic has a separate audit."
+}

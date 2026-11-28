@@ -5413,3 +5413,168 @@ The new pool and fixed-prefix families give exact acquired pieces of
 this interface. The remaining task is to sum coupled, unfixed selector
 prefixes with the initial and final arithmetic restrictions retained,
 or prove an adequate public cost/success or progress law for that sum.
+
+## 87. Acquiring affine charts for the variable inverse
+
+The inverse-interval interface admits an exact chart algorithm. Set
+$M=2^m$ and partition the odd units into acquired low-bit classes
+$a=r+2^s t$. When $2s\ge m$, the perturbation has square zero modulo
+$M$, so
+$$
+ N(r+2^s t)^{-1}=Nr^{-1}-N2^s r^{-2}t\pmod M.
+$$
+[SquareZeroInverse](../formalization/Wimmelbilder/SquareZeroInverse.lean)
+checks the inverse formula in a commutative ring, including construction
+of the perturbed unit. Its dyadic instantiation and the chart algorithm
+below are ordinary arithmetic proofs.
+
+Write $Q=M/2^s$, $b_0=Nr^{-1}\bmod M$, $d=b_0\bmod2^s$ and
+$e_0=\lfloor b_0/2^s\rfloor$. The source interval restricts $t$ to an
+integer interval; the target interval restricts the index $z$ in
+$b=d+2^s z$ to another. The remaining chart count is an affine modular
+interval count with modulus $Q$, slope $-Nr^{-2}$ and offset $e_0$.
+Section 83 therefore evaluates it by two Euclidean floor sums.
+
+These charts are constructed from the initial odd class. Splitting a
+class partitions its next low bit, and the inverse of each child residue
+is acquired by one-bit lifting. Inversion bijects each whole source
+class with its corresponding target class. Consequently an empty mask
+contributes zero, and a mask containing a whole class reduces the count
+to the cardinality of the other mask in its class. A singleton is
+decided by one inverse calculation. Necessary product bounds can also
+discard a class or tighten both intervals without losing a solution.
+All these operations precede the next split.
+
+For $h=\lceil m/2\rceil$, the number of leaves is at most
+$$
+ L=\min\{2^{h-1},\ \#\{a\in I:a\text{ odd}\},\
+                      \#\{b\in J:b\text{ odd}\}\},
+$$
+apart from an empty root. Indeed, a split occurs only when each masked
+class contains at least two consecutive class indices. Both children
+therefore inherit a point from each interval; terminal classes are
+disjoint on both sides. Each node costs $O(m^3)$ elementary bit work,
+including acquisition and a possible floor-sum calculation. If the
+supplied integer $N$ has $B$ bits, a conservative total bound is
+$O(B^2+(L+1)m^3)$.
+
+This policy can acquire all $2^{h-1}$ affine leaves. For $N=1$ and
+$I=J=[0,M/2)$, $m\ge4$, each terminal class remains half covered;
+the necessary product bounds do not exclude or tighten it. This is a
+limitation of the specified full-count policy. Its identical-mask
+**parity** admits the different aggregation in Section 88.
+For the nonwrapping semiprime bisection of Section 86, the smaller
+source-interval bound gives $O(2^{n/2}\,\mathrm{poly}(n))$ total work:
+the successive source lengths decrease geometrically. Controlling their
+joint count more cheaply remains a substantive acquisition problem.
+
+## 88. Involution aggregation with a retained mask
+
+Let $G$ be a commutative group, let $S\subseteq G$ be finite, and let
+$N,u\in G$. Then
+$$
+ \#\{a\in S:Na^{-1}\in uS\}
+ \equiv\#\{a\in S:a^2=u^{-1}N\}\pmod2.
+$$
+To prove this, put $g(a)=u^{-1}Na^{-1}$. It is an involution. The set
+$\{a\in S:g(a)\in S\}$ is invariant under $g$, even when $S$ is not.
+Its nonfixed orbits have two elements and cancel in parity. Its fixed
+points are precisely the displayed square roots in $S$.
+[InverseInvolutionParity](../formalization/Wimmelbilder/InverseInvolutionParity.lean)
+checks the finite-set cancellation and this scaled-target identity.
+
+For the units modulo $2^m$, $m\ge3$, an odd target $t$ has square roots
+exactly when $t\equiv1\pmod8$. There are then four. They can be acquired
+without factoring: starting with $r=1$ at precision three, a lift from
+precision $k$ to $k+1$ replaces $r$ by
+$$
+ r+\varepsilon2^{k-1},\qquad
+ \varepsilon=\left((t-r^2)/2^k\right)\bmod2.
+$$
+The square changes by $\varepsilon2^k r$ modulo $2^{k+1}$, which
+corrects exactly the next bit. Maintaining the full square incrementally
+gives $O(m^2)$ elementary bit work. The roots are
+$r,-r,r+2^{m-1},-r+2^{m-1}$ modulo $2^m$.
+For completeness, if $x^2=r^2$, put $v=xr^{-1}$. The two adjacent even
+integers $v-1,v+1$ have one two-adic valuation equal to one, so their
+product being divisible by $2^m$ forces $v\equiv\pm1\pmod{2^{m-1}}$.
+These are exactly the four stated possibilities.
+
+Thus the scaled-mask parity costs polynomial arithmetic plus at most
+four membership queries to the acquired descriptor of $S$. The root
+algorithm and its bit bound are ordinary proofs; the Lean theorem
+checks the group and finite-set identity. Arbitrary prefix restrictions
+may be included in $S$, provided both masks use that same restricted
+set after scaling. An unrelated target interval need not have the form
+$uS$. If its indicator can be acquired as an XOR of $r$ such scaled
+indicators, linearity gives $r$ root-based parity calculations, charging
+both the decomposition and its full size. No general polynomial bound
+for that decomposition is assumed.
+
+## 89. Expected cost along the reached prefix path
+
+Preserving the required prefix answers does not require a single random
+representation to handle every query cheaply. Fix $N$. For each exact
+query descriptor $x$, suppose a fresh attempt returns its exact answer
+or an explicit inconclusive result. Write $\mu_x<\infty$ for the full
+mean attempt cost and $s_x>0$ for its completion probability. Independent
+fresh resets of this query's attempt law have expected total cost
+$\mu_x/s_x$: the $j$th attempt is reached with probability
+$(1-s_x)^{j-1}$, and its mean cost conditional on being reached is
+$\mu_x$. This uses no independence between cost and success within
+the same attempt. Acquisition, failed attempts and verification all
+belong to the charged cost.
+
+Exact deterministic bisection has a fixed path
+$P_N=(x_1(N),\ldots,x_q(N))$ once $N$ is fixed. The implementation
+discovers this path through its exact answers; the proof need not know
+the smaller factor in advance. Local retries therefore give
+$$
+ \mathbb E[W_N]
+   =\sum_{j=1}^{q}\frac{\mu_{x_j(N)}}{s_{x_j(N)}}
+$$
+for query work, with outside preparation and final readout added
+separately. Only reached prefixes occur in this sum. Polynomial mean
+cost on a uniformly sampled prefix would be a different statement.
+
+For a more general adaptive retry policy, let $\mathcal H$ include the
+entire reached history, retained data and current descriptor. Uniform
+conditional bounds
+$$
+ \mathbb E[W\mid\mathcal H]\le B(n),\qquad
+ \Pr(\text{exact completion}\mid\mathcal H)\ge\eta(n)>0
+$$
+give expected local query cost at most $B(n)/\eta(n)$. Indeed the
+probability of reaching attempt $j$ is at most
+$(1-\eta)^{j-1}$; sum the conditional expected work and pass from finite
+partial sums by monotone convergence. Applying the tower rule at at
+most $q(n)$ reached queries yields
+$$
+ \mathbb E[W_N]\le q(n)B(n)/\eta(n).
+$$
+The queries and their costs need not be independent. Query-specific
+conditional bounds may instead be summed along the actual path; with
+randomized query choices this sum is itself averaged under their
+reached-history law. Restarting the whole computation after every
+inconclusive query would unnecessarily demand simultaneous completion
+of all queries in one trial. Local retry requires certified completion
+before the next answer-dependent branch.
+
+The averaged representation quantity must match the actual operation
+cost. For a method costing a polynomial factor times $(T+1)\Phi$, its
+mean cost involves $\mathbb E[(T+1)\Phi]$, not
+$(\mathbb E T+1)\mathbb E\Phi$. Alternatively, truncate before costly
+expansion and bound the exact-completion probability under that cap.
+A separate compact representation may avoid a large affine-list
+profile altogether, as in the earlier comparator family. All these
+routes permit rare expensive seeds. Each still requires a proved law
+for the public algorithm on each fixed arithmetic input; repeating an
+unchanged deterministic capped counter supplies no new such law.
+
+[RetryCostComposition](../formalization/Wimmelbilder/RetryCostComposition.lean)
+checks the finite rational algebra: removing a supplied retry self-loop,
+retaining success-weighted continuation values, telescoping the
+sequential equations, and bounding their sum by $qB/\eta$. The
+infinite-expectation, termination and reached-history arguments above
+are ordinary proofs; the finite equations do not supply the arithmetic
+cost or completion hypotheses.

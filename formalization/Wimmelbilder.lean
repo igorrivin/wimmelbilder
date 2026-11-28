@@ -98,3 +98,6 @@ import Wimmelbilder.ComparatorBorrow
 import Wimmelbilder.GuardedPermutationMasks
 import Wimmelbilder.SelectorPrefixIntervals
 import Wimmelbilder.FixedSelectorFiber
+import Wimmelbilder.InverseInvolutionParity
+import Wimmelbilder.SquareZeroInverse
+import Wimmelbilder.RetryCostComposition

@@ -53,9 +53,46 @@ condition. The existing affine modular count has a constant multiplier;
 it does not apply to a variable-dependent inverse. Fixing every selector
 prefix separately likewise leaves an uncontrolled number of fibers.
 
+The [acquired chart counter](inverse-affine-charts.md) now evaluates this
+interface completely when its declared resources suffice. Square-zero
+inverse charts reduce to the existing affine floor sums, with all chart
+construction charged. Its general chart bound is exponential. A distinct
+[involution identity](inverse-aggregation-formalization.md) merges scaled
+copies of the same mask directly in parity, using at most four modular
+square roots. The next structural question is whether the unrelated
+interval masks reached by factor bisection admit similarly inexpensive
+aggregations or decompositions.
+
+The probabilistic requirement can be localized to these reached queries.
+[Certified local retries](prefix-retry-composition.md) give the sum of
+mean-cost/completion-probability ratios along the actual prefix path.
+They do not require one seed to make all queries cheap, or a bound on
+every unused prefix. A useful next randomized policy must change the
+acquired aggregation and prove this pathwise expected bound; merely
+retrying the deterministic chart traversal leaves its cost unchanged.
+
+One concrete next decomposition would express a reached query's Boolean
+indicator as an XOR of $h$ matched-mask terms and acquired residual
+interval terms. Matched terms use the checked involution identity;
+residual terms use the complete chart counter. If $D$ charges acquiring
+and certifying the decomposition and its membership descriptors, and
+$L_j$ bounds the acquired charts of residual term $j$, the resulting
+query work is bounded by
+$$
+ D+O\!\left(hm^2+\text{membership work}
+                      +\sum_j(L_j+1)m^3\right).
+$$
+The decomposition must preserve the actual query indicator, including
+both masks; a supplied list with no acquired identity is insufficient.
+A bound on this complete expression in expectation, divided by exact
+completion probability, would address the local-retry target even if
+some decompositions are large. The present depth-first child order only
+permutes a fixed semantic chart tree. New randomness must change the
+aggregation, the residual terms, or a separately verified stopping rule.
+
 The next structural target is a shared sum of those acquired fibers with
-both arithmetic endpoints retained. A proved family merge, a public
-inverse-interval counting algorithm, or a conditional expected
+both arithmetic endpoints retained. A proved family merge, a sufficiently
+bounded inverse-interval evaluator, or a conditional expected
 cost/success law would address that target. Counts of the existing
 relaxations and their samplers do not establish it. If an intermediate
 network has only logarithmically many coupled binary states, explicit

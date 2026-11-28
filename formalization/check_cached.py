@@ -111,6 +111,9 @@ MODULES = (
     'GuardedPermutationMasks',
     'SelectorPrefixIntervals',
     'FixedSelectorFiber',
+    'InverseInvolutionParity',
+    'SquareZeroInverse',
+    'RetryCostComposition',
 )
 
 
