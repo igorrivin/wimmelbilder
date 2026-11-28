@@ -228,6 +228,7 @@ MODULES = (
     'BinaryCovarianceTail',
     'SharedTailRecurrence',
     'UniformTensorRate',
+    'TranslatedCrossingSampler',
 )
 
 

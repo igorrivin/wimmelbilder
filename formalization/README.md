@@ -1327,7 +1327,16 @@ Instantiation with the external evaluator, its complete cost envelopes,
 logarithmic asymptotics and finite-alphabet compilation remain ordinary;
 see [the scope](../notes/uniform-tensor-rate-formalization.md).
 
-The library now has 217 theorem-bearing modules
+[TranslatedCrossingSampler](Wimmelbilder/TranslatedCrossingSampler.lean)
+checks the concrete three-bit permutation, character cancellation,
+translated crossing sum, row factorization and finite weighted
+environment identity over the integers. It also checks the division-free
+product identity for the square-tower width correction. Padded strings,
+network composition, variance, complete sample acquisition and bit costs
+remain ordinary; see
+[the scope](../notes/translated-crossing-sampler-formalization.md).
+
+The library now has 218 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

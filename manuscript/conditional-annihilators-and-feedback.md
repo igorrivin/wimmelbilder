@@ -25,6 +25,9 @@ polynomial acquisition remains the arithmetic target. Section 220
 derives an explicit subexponential rate for the existing uniform
 tensor evaluator and identifies the costs that its polynomial
 extension would have to reduce.
+Section 221 constructs an unbiased translated-crossing estimator,
+prices one complete sample and derives the exact variance still
+to be controlled on the multiplication queries.
 
 One route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
@@ -15611,3 +15614,179 @@ are incompatible. This is a limitation of that cost certificate,
 not a lower bound on factoring. A polynomial result must improve
 the actual shared acquisition, or acquire the needed scalar without
 executing this full evaluator.
+
+
+## 221. A translated crossing removes the coefficient-mode sum
+
+There is an exact randomized alternative to the coefficient-mode
+decomposition. It changes the acquired child tensors themselves.
+Work over the integers, with three-bit words in $\mathbb F_2^3$.
+All additions inside words in this section are modulo two. Define
+
+$$
+ F(p_1,p_2,p_3)=
+ (p_1+p_2p_3,\ p_1+p_2+p_1p_3,\
+ p_1+p_2+p_3+p_1p_2),
+ \qquad \sigma(p,q)=(-1)^{F(p)\cdot q}.
+$$
+
+The map $F$ is a permutation of the eight words. The source's row
+crossing is exactly
+
+$$
+ R(x,y,u,v)=[x+y=u+v]\,\sigma(x,y)\sigma(v,u).
+$$
+
+For a public uniform word $h$, translating the two middle arguments
+preserves the balance condition and gives
+
+$$
+ R(x,y+h,u+h,v)
+ =R(x,y,u,v)(-1)^{(F(x)+F(v))\cdot h}.
+$$
+
+Character orthogonality and injectivity of $F$ therefore give
+
+$$
+ \boxed{\quad
+ \sum_{h\in\mathbb F_2^3}R(x,y+h,u+h,v)
+ =8[x=v][y=u].\quad}
+$$
+
+This is an integer identity; its probabilistic form uses ordinary
+expectation, not division by eight in a finite coefficient ring.
+Every fixed sample still has the explicit three-bit factorization
+
+$$
+ R(x,y+h,u+h,v)
+ =\sum_{k\in\mathbb F_2^3}
+ [x+y+h=k]\sigma(x,y+h)
+ [u+h+v=k]\sigma(v,u+h).
+$$
+
+[TranslatedCrossingSampler.lean](../formalization/Wimmelbilder/TranslatedCrossingSampler.lean)
+checks the actual permutation,
+character cancellation, translated crossing, row factorization and
+finite weighted-sum identity, as well as the finite product identity
+used below. The block construction and its
+costs are ordinary proofs; see the
+[sampler construction](../notes/translated-crossing-sampler.md)
+and [formal scope](../notes/translated-crossing-sampler-formalization.md).
+
+For words of length $\lambda$, pad to three-bit blocks and draw
+independent translations for the blocks. The latent word needs
+exactly $\lambda$ bits, rather than three times the rounded block
+count: reindex each block by $k'=k+h$. Its support forces
+$k'=x+y$, whose padded coordinates are zero. No nonzero summand
+is lost. For each rectangle of the grid, use this sampled row
+factorization. Independent averaging recovers all original crossing
+equalities, with arbitrary signed integer tensor entries allowed.
+
+Every pair of the $G$ rows now has the same width
+
+$$
+ c=G\lambda+\binom G2\lambda
+   =\frac{G(G+1)}2\lambda.
+$$
+
+Keep these $G$ row tensors as the next clique. There is no grouping
+search. The dense width measure changes exactly by
+
+$$
+ X=G^4\lambda,\qquad
+ X'=G^2c=\frac{G+1}{2G}X.
+$$
+
+Use $K_0=48$, $K_{j+1}=K_j^2$ and, at the step ending at
+height $j$, $G=K_j$. If $P=K_\ell$, repeated widths satisfy
+
+$$
+ X_d=2^{-(\ell-d)}X_\ell
+       \frac{1-1/P}{1-1/K_d}
+ \le\frac{48}{47}\,2^{-(\ell-d)}X_\ell.
+$$
+
+The equality follows from the finite identity
+$(1-x)\prod_{j<r}(1+x^{2^j})=1-x^{2^r}$.
+The improvement over the previous parameter tower concerns a
+sampled contraction, not an exact deterministic count.
+
+All tables can be acquired explicitly. One row has at most
+$2^{G^3\lambda}$ settings, and its table has at most $2^{Gc}$
+label assignments. Enumerating both and evaluating the original
+entries costs a polynomial factor times
+$2^{G^3\lambda+Gc}=2^{O(X/G)}$. If $b$ bounds the bit length
+of an old entry, a new entry has at most
+$Gb+G^3\lambda+O(1)$ bits. Multiplying this bound by the number
+of new rows shows that the total bit-length allowance increases
+by only $X+O(G)$ at that level. Signed arithmetic remains paid.
+
+The source's initial integer tables can be retained. Choose
+$P^{40}\le n<P^{80}$ along the square tower. Then
+$2^\ell=\Theta(\log n)$. Its top-table exponent is bounded by
+$O(n/P+P^8n^{3/4}+P^{10})$, all smaller than $n/\log n$.
+The exact width formula bounds every subsequent local exponent
+by $O(2^{-\ell}n)$; bottom enumeration has that same bound.
+Thus one complete independent sample $Y$ is acquired in
+
+$$
+ C_s(n)=2^{O(n/\log n)}
+$$
+
+bit work, with $\mathbb E Y=C_N(z)$ for the requested integer
+prefix count. The source's divisor count includes the trivial divisors;
+subtract their publicly known prefix contributions from the sample.
+This changes neither its variance nor its acquisition bound.
+This is a bound on evaluating one random variable.
+It is not yet a factoring-time bound.
+
+The statistical cost has an exact expression. At one level, let
+$A(\theta)$ be the product of the remaining tensor entries and
+unchanged equality constraints. Restrict to assignments satisfying
+every crossing balance equation. For such an assignment define
+$s(\theta)$ as the product of its unshifted row signs, and let
+$\omega(\theta)$ concatenate all words $F(x)+F(v)$. Put
+
+$$
+ a_\omega=
+ \sum_{\theta:\,\omega(\theta)=\omega}
+ A(\theta)s(\theta).
+$$
+
+These coefficients are used in the analysis; the algorithm does not
+query them as supplied data.
+The sampled contraction is its actual Fourier sum
+
+$$
+ Z_h=\sum_\omega a_\omega(-1)^{\omega\cdot h},\qquad
+ a_0=Z,\qquad
+ \mathbb E Z_h=Z,\qquad
+ \mathrm{Var}(Z_h)=\sum_{\omega\ne0}a_\omega^2.
+$$
+
+Across independent fresh levels, the exact values of the acquired
+networks form a martingale. Conditional orthogonality gives
+
+$$
+ \mathrm{Var}(Y)=
+ \sum_{\text{visited levels }j}
+ \mathbb E\left[\sum_{\omega\ne0}a_{j,\omega}^2\right].
+$$
+
+The coefficients at later levels include their acquired signed
+weights. A small original count does not bound these squared sums.
+For example, pin $y=v=0$ and leave $x,u$ free. The original
+crossing has count one; for $t$ independent three-bit blocks its sampled value is $8^t$
+with probability $8^{-t}$ and zero otherwise. Its variance is
+$8^t-1$. This is a symbolic family identifying a missing premise,
+not a lower bound on a preprocessed multiplication tensor.
+
+If the whole-path variance were bounded by $V(n)$ on the needed
+prefix queries, medians of $O(\log n)$ independent batch averages,
+each using $O(1+V(n))$ samples, and final verification would give expected
+factoring work $\widetilde O(n(1+V(n))C_s(n))$. Such a variance
+bound is not established here. Even polynomial variance would
+leave the displayed subexponential sample cost to improve for
+the polynomial endpoint. The next theorem must control the joint
+cost and squared Fourier coefficients of the actual multiplication
+queries, or acquire their useful scalar by another construction.

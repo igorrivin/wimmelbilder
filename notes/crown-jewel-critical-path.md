@@ -269,3 +269,41 @@ without contracting an arbitrary network. Accept it only after it
 acquires a useful sign or factor on the actual reached family and
 proves the full fixed-input work bound. The next mathematical gain
 must be in that acquisition, not another constant-state description.
+
+## 8. A concrete randomized replacement and its remaining cost
+
+The [translated-crossing construction](translated-crossing-sampler.md)
+now replaces each crossing by one sampled row factor. Its exact
+eight-word average is the original equality; every sample factors
+through only the original word width. All row pairs consequently
+have the same width $G(G+1)\lambda/2$, so the next clique uses the
+rows directly, with no grouping search or coefficient-mode sum.
+
+This gives an actual square-tower schedule, $K_{j+1}=K_j^2$, and
+exact width shrinkage $(K_j+1)/(2K_j)$. Explicit table acquisition,
+signed bit lengths, the original top initialization and bottom
+enumeration give $C_s(n)=2^{O(n/\log n)}$ work per complete sample.
+Its mean is the required prefix count. That is a sampled evaluator,
+not yet a factoring bound.
+
+Its unresolved statistical quantity is now explicit:
+
+$$
+ V_N(z)=\sum_j\mathbb E\left[
+    \sum_{\omega\ne0}a_{j,\omega}^2\right].
+$$
+
+Here $a_{j,\omega}$ is the signed sum of actual balanced assignments
+with the specified crossing Fourier label, in the network reached
+at level $j$. The formula is an equality for the complete sample
+variance. It includes correlations and all accumulated tensor weights.
+Count zero, one or two at the original boundary does not itself
+control this quantity.
+
+A proved bound $V_N(z)\le V(n)$ on the needed queries would give
+expected factoring work $\widetilde O(n(1+V(n))C_s(n))$ by independent
+averaging, count descent and final factor verification. Polynomial
+variance alone still leaves the subexponential sample acquisition.
+The next acceptance test therefore concerns their joint price, or
+a cheaper construction with a proved fixed-input progress law.
+An unbiased identity or a short sampled description is insufficient.
