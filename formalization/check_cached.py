@@ -78,6 +78,9 @@ MODULES = (
     'SharedSeparator',
     'RestrictedMoments',
     'SharedPushforward',
+    'PinRankGrowth',
+    'PrefixParityIsolation',
+    'QuadraticPhaseElimination',
 )
 
 

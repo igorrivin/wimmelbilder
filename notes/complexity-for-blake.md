@@ -1,16 +1,18 @@
 # Complexity briefing for Blake
 
-The useful distinction in this work is between **constructing a source
-with enough arithmetic coverage** and **applying a source once it has
-been constructed**. The latter now has small executable examples,
-large numerical runs and several checked algebraic reductions. A
-general inverse-polynomial coverage or controlled-hitting theorem is
-still missing. A separate exact evaluator is now available for supplied
-affine-parity tensor networks modulo four; acquiring a suitable
-multiplication representation remains open. This briefing makes no claim
-of novelty and does not
-assume anything about Blake beyond the request for a complexity-focused
-discussion.
+On the distinct odd-semiprime promise, the counting route now has a
+precise conditional bound: a uniform
+evaluator of proper-factor **prefix parity**, costing $T(n)$ bit
+operations per query, would recover a factor in at most
+$Q_N T(n)+\operatorname{poly}(n)$ bit operations, with
+$Q_N\le\lfloor n/2\rfloor+1$. The reduction is proved and has bounded
+replays. The required general evaluator has not been acquired.
+
+The same distinction applies to the other routes: constructing a useful
+arithmetic representation or source is separate from applying it.
+Polynomial closure, exact small contractions and checked readout identities
+do not by themselves establish polynomial acquisition. This briefing makes
+no novelty claim.
 
 ## Current complexity table
 
@@ -19,23 +21,82 @@ variables in the acquired presentation, and $h\le n$ is the number of
 observed factor bits queried. Write
 $C_D(V)=\sum_{j=0}^{\min(D,V)}\binom Vj$, and let $I$ count supplied
 polynomial rows. For tensor computations, $R$ counts retained separator
-states; it is not the input bit length or an algebraic row rank.
+states, while $r_t$ is the joined syndrome row rank at step $t$.
+Write $S=\sum_t2^{r_t}$ for a supplied exact syndrome schedule's
+table-entry work scale. Neither $R$ nor $r_t$ is the input bit length.
 If all integer intermediates have at most $B$ bits, addition costs
 $O(B)$ and multiplication costs $M(B)$; schoolbook $M(B)=O(B^2)$ is
 sufficient for the stated polynomial implications. The soft bounds hide
 index/logarithmic factors, not acquisition or an exponential table.
 
-| Component | Bound and charged premise | Current status and missing condition |
+| Component | Bound | Premise and current scope |
 |---|---|---|
-| Persistent quadratic closure $L$ using cubic columns | $\widetilde O((I+VC_2)C_3^2)$ coefficient-bit work; for basis-sized inputs this is $\widetilde O(V^9)$ | Implemented with certificates and early readout. Useful projected rank on every arithmetic input is not proved. |
-| Stronger eligible-cubic closure $P$ | Shared systematic kernels give $\widetilde O(IC_3^2+V^9)$ work and $\widetilde O(IC_3+V^6)$ coefficient/provenance storage | Ordinary algorithm/cost proof and bounded update primitives checked; full arithmetic engine still pending. This is not unrestricted $L_3$. |
-| Flat completion at fixed degree $D$ | After input-basis acquisition, $\widetilde O(V^{3D})$ coefficient-bit work; at most $C_{D-1}(V)$ Boolean candidates | General helper independently checked on 236 controls. Acquiring a useful flat arithmetic space remains unproved; growing $D$ changes the bound. |
-| One shared-separator join | For private domains of sizes $A_{\rm priv},B_{\rm priv}$: $R(A_{\rm priv}+B_{\rm priv})$ local predicate evaluations, then $O(R)$ products/additions, or $O(R(M(B)+B))$ join bit work; local source acquisition/evaluation is additional | Actual $R=8$, private sizes 4 and 4: 64 local evaluations, eight products, exact count 84. This is a relaxation count, not factor recovery. |
-| All at-most-two-pin queries from local moments | After acquiring the local moment tables: $O(Rh^2)$ scalar products/additions plus $O(h^2)$ inclusion–exclusion, hence $O(Rh^2(M(B)+B))$ bit work | All 29 moments and 99 queries for seven observed bits independently pass. Reuse does not prove small $R$ or cheap moment acquisition for a general arithmetic family. |
-| Query-aware four-state quotient of that example | Four-state joins after exact fiber-sum/table acquisition; no division or independent-separator assumption | All29 moments/99 queries independently checked. Conditional products drop154→110, with40 doublings and quotient acquisition separately charged. One private mixed message requires a fiber sum. |
-| Required factor moments from a supplied arithmetic DAG | After acquisition of a valid $W$-gate formal circuit, $O(W+h)$ coefficient work for the first moments and one required mixed row; tape/index costs retained | Reverse readout implemented. Polynomial expected acquisition of that exact arithmetic circuit is not established. |
-| Verified relation acquisition followed by completion | Polynomial expected work under the explicit uniform inverse-polynomial acceptance, exponent-bit and attempt-cost hypotheses; full formula below | Conditional reduction proved. A public relation finder satisfying those hypotheses on every promised fixed input remains missing. |
-| Geometric support compilation | $O(m)$ source/update operations and $O(m^2\log b)$ state bits; gcd/power work at those bit sizes is charged | Exact support sharing is proved. Polynomial cost in numerical $m$ does not mean polynomial cost in $\log m$. |
+| Proper-factor prefix-parity reduction | $Q_N=\lfloor\log_2(\operatorname{isqrt}N+1)\rfloor+1\le\lfloor n/2\rfloor+1$ queries; total $Q_NT(n)+\operatorname{poly}(n)$ **bit work** | Requires one uniform exact evaluator for every promised $N$ and queried prefix, including acquisition costs. The reduction is available; this evaluator is not. |
+| One bilinear column $\sum_{i=1}^m a_i b_i=c$, with fixed unary pins | $O(m)$ recurrence updates by bounded local counts; $O(m)$-bit accumulators; conservative $O(m^2)$ **bit work** | Exact even/odd convolution counts this one constraint; the unpinned column has pointwise linear-syndrome rank $2m$. Other columns and outgoing-carry constraints are not included. |
+| Affine-supported quadratic-phase sums | A single term's join, pin and private-variable elimination have polynomial descriptor/coefficient-bit cost. A list join processes all $R_1R_2$ term products before normalization | Local elimination identities are Lean-checked; general closure is an ordinary proof. Polynomial total processed terms, coefficient sizes and preservation of the required pinned responses remain arithmetic-family premises. |
+| Supplied linear-syndrome elimination schedule | Table work controlled by $S=\sum_t2^{r_t}$, times incoming-factor and index costs; integer arithmetic also charges $B$ and $M(B)$ | Polynomial $S$, descriptor acquisition and bit lengths suffice. No such arithmetic-family bound is proved. Small outgoing rank alone is insufficient. |
+| Same schedule, at most two unary pins per query | $r'_t\le r_t+2$, hence $S'\le4S$ **per query**. The $2n-1$ two-pin recovery protocol costs $O(n)$ times the unpinned table-work scale | Requires structural row-space joins/intersections, pins introduced before elimination, and each factor/pin occurrence consumed once. Acquisition remains separate. This is a different interface from prefix parity. |
+| Required factor moments from a formal $W$-gate circuit | Acquisition work $A$, then $O(W+h)$ one-/two-bit coefficient operations; $O((W+h)\log(W+h+1))$ graph-metadata bits | Reverse readout is implemented. Index/key work and all acquisition joins are charged; a small final circuit does not imply small $A$. |
+| Persistent quadratic closure $L$ | $\widetilde O((I+VC_2)C_3^2)$ coefficient-bit work; $\widetilde O(V^9)$ for basis-sized inputs | Implemented with certificates and early readout. Useful projected rank on every arithmetic input is unproved. |
+| Stronger eligible-cubic closure $P$ | $\widetilde O(IC_3^2+V^9)$ work; $\widetilde O(IC_3+V^6)$ coefficient/provenance storage | Ordinary cost proof and bounded update primitives checked; full arithmetic engine pending. This is not unrestricted $L_3$. |
+| Flat completion at fixed degree $D$ | After basis acquisition, $\widetilde O(V^{3D})$ coefficient-bit work; at most $C_{D-1}(V)$ candidates | General helper checked. Acquiring useful flatness remains open; uncontrolled growth of $D$ loses this polynomial bound. |
+| Verified relation followed by completion | Polynomial expected work under uniform acceptance, exponent-bit and attempt-cost hypotheses | Conditional reduction proved; a general public relation finder meeting those hypotheses is missing. |
+| Geometric support compilation | $O(m)$ source/update operations; $O(m^2\log b)$ state bits, with gcd/power work charged | Exact sharing proved. Polynomial in numerical $m$ does not mean polynomial in $\log m$. |
+
+The positive [quadratic-phase extension](quadratic-phase-path.md) shows
+why a large pointwise syndrome rank is not itself a counting obstacle.
+For a disjoint product pair, let $(e_i,o_i)$ be its even/odd counts after
+pins. Updating $(E,O)$ to
+$(Ee_i+Oo_i,\,Eo_i+Oe_i)$ retains the exact count using only two integers.
+This proves the one-column bound above without constructing a
+$2^{2m}$-entry table. Different multiplication columns share operand
+bits, so their counts cannot simply be multiplied.
+
+The larger proposed representation stores terms
+$w[Ax=b](-1)^{q(x)}$, with quadratic Boolean $q$ and exact dyadic-rational
+$w$. [QuadraticPhaseElimination](../formalization/Wimmelbilder/QuadraticPhaseElimination.lean)
+checks the finite sign, one-variable and coupled-pair elimination identities,
+plus the convolution total/difference identities. The complete elimination
+compiler and its cost are not formalized there. Source construction, every
+candidate term product, normalization, equality lookup and coefficient bit
+growth remain charged, even if the final list is small. Pins must be applied
+before their variables disappear, or their responses must be retained by a
+proved shared representation. Exact division in the count formulas is
+integer/rational arithmetic, not inversion of two modulo two or four.
+No general polynomial multi-column growth bound or new numerical total is
+asserted here.
+
+The [prefix-parity proof](prefix-parity-reduction.md) uses public dyadic
+blocks covering $[0,\operatorname{isqrt}N]$ to isolate the smaller factor,
+then descends through count-one prefixes. Its full algorithm and query
+bound are ordinary proofs; [PrefixParityIsolation](../formalization/Wimmelbilder/PrefixParityIsolation.lean)
+checks the finite disjoint-block and singleton-branch cores. The bounded
+replay includes 300 small distinct odd semiprimes. The 2048/4096-bit
+replays simulate the oracle from supplied factors; they do not acquire
+that oracle or demonstrate new large-input factoring. For an always-correct
+randomized evaluator, the same expected-work bound needs a uniform
+conditional mean query cost. Noisy answers require separately charged
+error control.
+
+The structural pin row comes from
+[syndrome-message-sharing, §4](syndrome-message-sharing.md).
+[PinRankGrowth](../formalization/Wimmelbilder/PinRankGrowth.lean) checks only
+the local inequalities for an explicitly monotone modular natural-valued
+lattice rank. The finite-dimensional subspace instantiation and schedule
+induction remain ordinary mathematics. The factor-four statement does
+not apply to an accidental scalar compression that discarded private-pin
+information, nor to a schedule that duplicates factor provenance.
+Prefix queries may fix more than two bits; the factor-four overhead
+applies to the separate two-pin protocol, not automatically to the
+smaller $Q_N$ prefix-query count.
+
+The small shared-tensor observations have a separate scope:
+
+| Supplied boundary example | Exact work/result | What it establishes |
+|---|---|---|
+| Two eight-entry messages, two private bits on each side | 64 local predicate evaluations; eight products; count 84 | One exact shared-separator contraction of acquired relations, not factor recovery. |
+| Seven observed bits, all local first/mixed moments | 29 moments and 99 at-most-two-pin counts checked | Query reuse on this finite boundary. In general, after local moment acquisition, the join needs $O(Rh^2)$ coefficient operations, or $O(Rh^2(M(B)+B))$ bit work. |
+| Query-aware four-state quotient of the same boundary | Conditional products 154→110, plus 40 doublings and charged quotient acquisition; all moments/counts preserved | A smaller exact example. One noninvariant private mixed message is pushed by fiber **sum**, not replaced by a representative. |
 
 The matrix bounds concern explicit Boolean coefficient spaces; the tensor
 bounds concern acquired messages or circuits. Neither automatically

@@ -32,6 +32,26 @@ The last item is a concrete reason to continue the sharing approach.
 Its [producer, certificates and proof](shared-boundary-tensor.md) supply
 an example, not a general separator-width bound.
 
+The current mathematical extension is
+[affine-supported quadratic phases](quadratic-phase-path.md).
+A single multiplication-column parity has full pointwise linear-syndrome
+rank, yet its pinned count has a two-integer product formula. More
+generally, terms \(w[Ax=b](-1)^{q(x)}\), with quadratic \(q\), are closed
+under products, pins and private-variable summation. Initial
+multiplication gates are short sums of these terms. This changes the
+target from small syndrome tables alone to a bound on the actual phase
+products, eliminations and merges processed by a compiler.
+
+The next branch is concrete: preserve the shared operand variables while
+adding original column/carry constraints, and measure term growth before
+and after normalization. If those lists grow, test a different exact
+elimination order or a proved block identity; a small final scalar is
+insufficient. If a randomized construction succeeds only for some
+presentations, its full acquisition and restart costs enter the
+fixed-input \(\mu_N/s_N\) bound. The existing eligible-cubic and candidate
+sampling branches remain available, but are not prerequisites for
+exploring this closed message class.
+
 ## The next dependency branches
 
 ```mermaid

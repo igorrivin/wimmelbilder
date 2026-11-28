@@ -50,6 +50,10 @@ local constraints through a common separator.
 Section 53 reuses conditional moments for every one- and two-bit restriction.
 Section 54 contracts through exact fiber sums and gives a sufficient
 joined-rank invariant for supplied linear-syndrome representations.
+Section 55 reduces factor recovery to unmodified prefix parity queries.
+Section 56 controls one- and two-bit restrictions under structural
+syndrome elimination. Section 57 extends the message class to affine
+supports with quadratic phases, retaining the cost of their sums.
 
 ## 2. Geometric differences and support saturation
 
@@ -3362,3 +3366,161 @@ representations; proving it, or a suitable expected-cost version, for
 the arithmetic family remains a separate task. The linear constructions
 and complexity implications are ordinary proofs, distinct from the
 Lean-checked finite identities.
+
+## 55. Unmodified prefix parity is sufficient for factor recovery
+
+For a padded binary prefix $z$, let $C_N(z)$ count proper ordered
+factor pairs whose first factor begins with $z$. The statement here
+requires one uniform evaluator on $(N,z)$, for all promised inputs and
+prefix lengths. A separate hardcoded function for each fixed finite
+input length does not supply that evaluator.
+
+Put $m=\lfloor\sqrt N\rfloor$ and $L=m+1$. Exactly the smaller prime
+lies in $[0,L)$; zero and one contribute nothing. Write
+$L=\sum_{j=1}^t2^{k_j}$ with $k_1>\cdots>k_t$. The consecutive blocks
+of those lengths, starting from zero, are aligned dyadic intervals
+and hence ordinary padded binary prefixes.
+
+Query their parities in decreasing-size order. Exactly one block has
+odd count, and its count is one. If it is the $j$th block, descend its
+$k_j$ remaining bits by querying the zero child at each step. Parity
+selects the child containing the unique factor. The total query count is
+$$
+ j+k_j\le k_1+1
+   =\lfloor\log_2(\lfloor\sqrt N\rfloor+1)\rfloor+1
+   \le\lfloor n/2\rfloor+1.                              \tag{55.1}
+$$
+Only ordinary prefix queries are used; no interval predicate is added
+to the oracle. Integer square root, prefix construction and final
+division take polynomial additional bit work.
+
+Conversely, factoring supplies every prefix count by testing the two
+factor encodings. Thus on the stated promise, uniform deterministic
+polynomial-time prefix parity, prefix counting modulo four, and
+factoring are equivalent. If a supplied exact parity evaluator costs
+$T(n)$ per query, (55.1) gives total cost $Q_NT(n)+\operatorname{poly}(n)$.
+This is a reduction, not a construction of that evaluator.
+
+[PrefixParityIsolation](../formalization/Wimmelbilder/PrefixParityIsolation.lean)
+checks the finite unique-odd-block and singleton-child assertions with
+explicit cover and support hypotheses. The dyadic construction and
+machine-cost implication are ordinary proofs. These prefix queries may
+fix many bits; they are distinct from Section 28's at-most-two-pin queries.
+
+## 56. Two pins under a structural syndrome schedule
+
+For the elimination construction of Section 54, embed every active
+syndrome row space in the dual of the original variable space. A join
+adds the incoming row spaces. Eliminating a set of coordinates replaces
+the joined space $U$ by $U\cap W$, where $W$ consists of forms zero on
+those coordinates.
+
+Compare the base schedule with the same schedule after inserting at
+most $h$ unary pins, each once before its variable disappears. For every
+active message its new row space $U'$ contains the old space $U$.
+The modular dimension identity gives
+$$
+ \dim(U'\cap W)-\dim(U\cap W)\le\dim U'-\dim U,
+$$
+and, for nested pairs $U\subseteq U'$, $V\subseteq V'$,
+$$
+ \dim(U'+V')-\dim(U+V)
+       \le(\dim U'-\dim U)+(\dim V'-\dim V).
+$$
+Inserting one pin adds at most one to this excess. A join consumes its
+input occurrences, so the sum of excesses over active messages never
+increases except at pin insertion. It is at most $h$. Consequently the
+joined ranks satisfy $r'_t\le r_t+h$.
+
+For $h=2$, the same structural schedule therefore has at most four times
+the base table-size bound per query. Applying Section 28's at most
+$2n-1$ queries gives polynomial total factoring work if acquisition,
+descriptors and coefficient lengths are polynomial and
+$\sum_t2^{r_t}$ is polynomial. The smaller prefix-query bound in
+Section 55 does not automatically inherit this factor-four estimate.
+
+[PinRankGrowth](../formalization/Wimmelbilder/PinRankGrowth.lean) checks
+the local excess inequalities for a supplied monotone modular
+natural-valued lattice rank. The finite-dimensional interpretation and
+schedule induction above are ordinary proofs. Semantic compression
+depending on the unpinned values is outside this argument: it can erase
+responses to pins on an earlier private variable.
+
+## 57. Affine-supported quadratic phases
+
+A multiplication-column parity has the form
+$q(a,b)=\sum_{i=1}^m a_i b_i$. Its translation difference vanishes
+identically only for the zero translation, so a pointwise linear
+syndrome representation has rank $2m$. Nevertheless, if $e_i,o_i$
+count allowed assignments of the $i$th pair with product zero or one,
+then
+$$
+ \#\{q=c\}
+   =\frac{\prod_i(e_i+o_i)+(-1)^c\prod_i(e_i-o_i)}2.       \tag{57.1}
+$$
+Indeed, adjoining one pair changes the accumulated counts by
+$(E,O)\mapsto(Ee_i+Oo_i,Eo_i+Oe_i)$. Their sum and difference multiply
+separately. Unary pins merely change the local pair counts.
+Equation (57.1) is evaluated with polynomial bit work and no full
+syndrome table. It counts one column parity; outgoing carries and
+other columns remain separate constraints.
+
+A more general closed term is
+$$
+                         w[Ax=b](-1)^{q(x)},             \tag{57.2}
+$$
+where $A$ is binary, $q$ has Boolean degree at most two, and $w$ is
+a rational number with power-of-two denominator. Products intersect
+affine supports and add phases; pins add affine equations.
+Private summation also preserves this class.
+
+To prove the last assertion, solve the affine equations in the private
+variables and substitute their affine parametrization. Quadratic
+elimination then uses the exact kernels
+$$
+ \sum_{u\in\mathbb F_2}(-1)^{ua}=2[a=0],\qquad
+ \sum_{u,v\in\mathbb F_2}(-1)^{uv+ua+vb+c}=2(-1)^{c+ab}. \tag{57.3}
+$$
+An internal cross term removes a pair and adds the product of its
+affine couplings to the remaining quadratic. An uncoupled internal
+variable imposes an affine condition. The result is zero or one term
+of form (57.2). Explicit affine elimination, quadratic substitution
+and coefficient handling take polynomial bit work in their descriptors.
+Canonical affine free coordinates and a reduced quadratic give an
+exact identity test for merging matching terms.
+
+AND gates obey $z+xy=0$; full adders obey
+$s+x+y+z=0$ and $c+xy+xz+yz=0$ over $\mathbb F_2$. Together with
+affine gates, fixed outputs and proper-factor comparisons, these give
+a polynomial-size parsimonious quadratic system for the original
+factor problem. Each equation has the identity
+$$
+                      [q_j=0]=(1+(-1)^{q_j})/2.          \tag{57.4}
+$$
+Thus all initial local factors are sums of two terms (57.2).
+Expanding every equation immediately would still give $2^t$ selectors
+for $t$ equations. Efficient single-term elimination does not remove
+that cost.
+
+An exact compiler can instead maintain sums of normalized terms along
+a factor-consuming elimination schedule. A binary join with input
+lengths $R_1,R_2$ charges all $R_1R_2$ products, their elimination,
+normalization and merging. A polynomial bound on total processed terms,
+descriptor lengths and coefficient bits would make the compiler
+polynomial. It must cover the actual one- and two-bit queries or a
+shared representation proved to retain those responses. Local closure
+under a pin does not bound the size of a complete pinned run after
+unpinned cancellations.
+
+All divisions in (57.1) and (57.4) are exact integer or rational
+operations. In the global selector formula, division by $2^t$ requires
+the numerator modulo $2^{e+t}$ to recover the answer modulo $2^e$.
+No inverse of two in the target residue ring is assumed.
+
+[QuadraticPhaseElimination](../formalization/Wimmelbilder/QuadraticPhaseElimination.lean)
+checks (57.3), sign multiplication and the even/odd convolution
+identities underlying (57.1). General phase elimination, canonical
+compilation and their cost implications are ordinary proofs. A uniform
+arithmetic bound on the processed phase lists, or a polynomial
+mean-cost/success ratio for a public randomized compiler, remains the
+construction target.

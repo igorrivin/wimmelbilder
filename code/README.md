@@ -730,3 +730,31 @@ Neither producer nor new auditor enumerates the full seven-bit domain.
 python3 code/shared_boundary_syndrome.py --output code/results/shared-boundary-syndrome-checks.local.json
 python3 code/check_shared_boundary_syndrome.py --output code/results/shared-boundary-syndrome-audit.local.json
 ```
+
+## Prefix parity as a supplied-oracle reduction
+
+[check_prefix_parity_reduction.py](check_prefix_parity_reduction.py)
+checks the public dyadic-block and singleton-prefix recovery procedure.
+The [record](results/prefix-parity-reduction-checks.json) covers 300
+small distinct odd semiprimes and complete-prefix controls. Its
+2048/4096-bit cases explicitly simulate the oracle with already supplied
+fixture factors. They verify the reduction and query bound, not
+acquisition of a polynomial-time oracle. See
+[the audit](../notes/prefix-parity-reduction-audit.md).
+
+    python3 code/check_prefix_parity_reduction.py --output code/results/prefix-parity-reduction-checks.local.json
+
+## Exact pinned bilinear-column counts
+
+[check_bilinear_column_counts.py](check_bilinear_column_counts.py)
+checks the signed-product formula against literal small counts and an
+independent two-state recurrence. The [record](results/bilinear-column-counts-checks.json)
+covers every ternary pin pattern through four disjoint operand pairs,
+plus fixed patterns on columns with 2048 and 4096 Boolean inputs.
+Those large checks compute the column's exact counts without enumerating
+its full domain. They are neither full multiplication counts nor
+factorization runs. The
+[audit](../notes/bilinear-column-counts-audit.md) separates output bit
+lengths, arithmetic work and validation.
+
+    python3 code/check_bilinear_column_counts.py --output code/results/bilinear-column-counts-checks.local.json

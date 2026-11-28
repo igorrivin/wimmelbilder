@@ -57,6 +57,13 @@ test. Neither small count bound holds for arbitrary composite inputs.
 Also, the transformed child contractions need not remain small integer
 counts: the required invariant is an exact ring identity.
 
+The subsequent [prefix-parity reduction](prefix-parity-reduction.md)
+shows that even this unchanged prefix oracle suffices modulo two:
+partition the public interval below the square root into dyadic prefix
+blocks, locate its unique odd block and descend. This needs at most
+\(\lfloor\log_2(\lfloor\sqrt N\rfloor+1)\rfloor+1\) queries.
+It is a reduction to a uniform evaluator, not its construction.
+
 ## 2. What the checked local engine already proves
 
 The inspected local source is pinned to

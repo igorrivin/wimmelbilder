@@ -65,3 +65,6 @@ import Wimmelbilder.RestrictedPivotKernel
 import Wimmelbilder.SharedSeparator
 import Wimmelbilder.RestrictedMoments
 import Wimmelbilder.SharedPushforward
+import Wimmelbilder.PinRankGrowth
+import Wimmelbilder.PrefixParityIsolation
+import Wimmelbilder.QuadraticPhaseElimination
