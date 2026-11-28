@@ -16,22 +16,23 @@ current work schedule; no new numerical run is proposed here.
 The [complete critical path](crown-jewel-critical-path.md) now fixes the
 endpoint: an unconditional classical polynomial expected-time algorithm
 for every semiprime. Every acquisition and progress statement used in
-that endpoint must be proved. The active proof search is the binomial
-scalar contraction; the other branches below are retained mathematical
+that endpoint must be proved. The active proof search is block cofactor
+acquisition in the binomial descent; the other branches below are retained mathematical
 alternatives.
 
 ## Current tensor branch
 
-The recorded route has three concrete arithmetic branches. The new
-boundary-binomial branch has both a guaranteed separating public cutoff
-list and a constant-success public sampling law. Its remaining target is
-the scalar-acquisition cost, either averaged under that law or controlled
-for a guaranteed-band job in a fair public pool. The other two branches
-still need useful original-prefix progress:
+The recorded route has three concrete arithmetic branches. The active
+binomial branch now has a public cutoff pool and a factor-preserving
+cofactor descent with polynomially many queries. Its remaining target is
+the paid acquisition of two moments on separating rectangle calls. A
+capped complete pass handles the other calls, preserving the original
+tail before each request. The other two branches still need useful
+original-prefix progress:
 
 | Branch | Established structure or algorithm | Next decisive statement | What changes the route |
 |---|---|---|---|
-| Boundary binomial contraction | Exact telescope and cutoff law; the public singular stride reduces a guaranteed-band section to an affine sequence with two states | Acquire its initial slope or boundary scalar with polynomial mean cost, either under the public cutoff law or on the guaranteed-band promise | The small final state and useful-cutoff probability are proved. Initialization remains factor-dependent. Unit-stride pole arguments do not exclude this public singular stride |
+| [Block cofactor descent](progression-cofactor-descent.md) | The actual cofactor moments select the unique vanishing block; a factor exit or at most three square-root-length children preserve a separating path. The complete tree has polynomially many nodes in $n$ | Prove a public pair-or-factor job with polynomial conditional mean on separating rectangle calls | The tail is queued before acquisition. A common cap charges all other calls, even without an off-promise correctness or completion guarantee. The three-coordinate update still requires acquired subtree products; its size alone proves no acquisition bound |
 | Joined carry rows | Exact three-state tensors, or six with the range guard; an exponential identity minor at the joined horizontal cut | Acquire the joint suffix-weighted original-prefix contraction, or avoid this unrestricted retained boundary | A polynomial-state horizontal chain is ruled out for the stated block. Full-suffix preprocessing, different two-dimensional orders and actual visited-state/profile bounds remain separate possibilities |
 | Complete alignment readout | Polynomial complete menus for the patched family, now with a uniform local no-gain theorem; moment/product catalogues for broader partitions | Retain an independent selector on low cells and prove an actual useful local certificate without losing the original queries or hiding its acquisition | Outside phases alone cannot progress in the proved top-class regime. A new low-cell selector changes the coarse geometry; its scale acquisition and query readout must both be established |
 
@@ -41,9 +42,10 @@ $A_N(B)=1-(-1)^B\binom{N-1}{B}\pmod N$.
 For $N=pq$, $p<q$, it equals $q$ whenever
 $p\le B<\min(2p,q)$. The public cutoffs
 $B_j=\min(2^j,\lfloor\sqrt N\rfloor)$ always include one such boundary.
-Thus the remaining problem is a single scalar readout at each of $O(n)$
-public boundaries, not a conjectured rate of useful cuts. There is now
-also a [proved constant-success cutoff law](binomial-public-cutoff-density.md):
+Thus single-scalar acquisition at these $O(n)$ public boundaries is a
+sufficient route. The active cofactor descent supplies a factor-only
+alternative without requiring the complete parent scalar. There is also
+a [proved constant-success cutoff law](binomial-public-cutoff-density.md):
 choose $S=\lfloor\sqrt N\rfloor$ with probability $1/4$, otherwise
 choose uniformly from $1,\ldots,S$. The block residue
 $1-(-1)^j\binom{q-1}{j}$, $j=\lfloor B/p\rfloor$, cannot vanish in
@@ -113,9 +115,10 @@ Three proposed initialization shortcuts now have precise outcomes.
   of all powers.
 
 These tests have not improved the factorial-block acquisition bound.
-The decisive target remains a public construction of the requested
-singular-section numerator or a verified proper factor, with the
-mixture mean or fair-schedule completion cost proved polynomial.
+They leave the singular-section numerator as one sufficient acquisition
+target. The active cofactor route replaces that request by a pair that
+preserves a factor in a shorter progression query; its capped-pass mean
+bound is specified in the complete critical path.
 
 The [retained unit evaluation](truncated-binomial-sparse-oracle.md)
 sharpens the readout: on the separating band, one value of the actual
@@ -137,9 +140,10 @@ acquisition costs $\widetilde O(\sqrt L+v)$ ring operations. The block and
 tail dataflow is Lean-checked; the shared interval-tree acquisition and
 cost are ordinary. This removes repeated single-query charges, including
 unequal tails. The all-residue candidate still has the classical
-degree-plus-value table size, so the next scalar target is its aggregate
-resultant with both coefficient/value expansions avoided. All later
-batches and factor exits remain charged.
+degree-plus-value table size. Its aggregate resultant remains an
+alternative target with both coefficient/value expansions avoided.
+The active cofactor pair instead selects a block label and passes to
+shorter children. All later batches and factor exits remain charged.
 
 The public list also permits a weaker completion-cost criterion. Fairly
 interleave its $O(n)$ resumable computations, with bit-level scheduling,

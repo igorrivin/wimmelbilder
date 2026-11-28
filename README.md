@@ -6,6 +6,16 @@ The aim is an unconditional classical algorithm that recovers the factors of eve
 
 ## The construction
 
+The active factor-only route now uses two block cofactor moments.
+On a separating rectangle they select its unique vanishing branch in
+one prime component. A gcd either returns a factor, or their ratio gives
+two shorter progression queries; the original tail is retained as a third.
+The full tree has polynomially many nodes in $n$, and the finite selection
+and child-transfer identities are Lean-checked. Polynomial mean acquisition
+of the two moments remains to be proved. Capped complete passes allow that
+bound to hold only on separating rectangle calls, with every other call
+still charged and every returned divisor verified.
+
 A binomial boundary formulation now reduces factoring to a public list
 of $O(n)$ scalar coefficient queries modulo $N$. Pascal cancellation
 contracts an entire alternating prefix to
@@ -13,7 +23,7 @@ $1-(-1)^B\binom{N-1}{B}$. One listed boundary is guaranteed to return
 the larger factor. On its separating prefix, the actual coefficient
 tensor is $q\delta_p$; this identity and its weighted contraction are
 Lean-checked. Acquiring the boundary scalar from the short power circuit
-with polynomial expected work is the current tensor target. A public
+with polynomial expected work is another sufficient tensor target. A public
 mixture of cutoffs now gives a verified factor with probability at least
 $1/4$ under exact scalar acquisition, so fresh retries cost at most four
 times the mean charged trial work. Its binomial block recurrence and
@@ -37,9 +47,9 @@ The block method now acquires all $v$ declared prefixes of one fixed
 progression through length $L$ jointly in $\widetilde O(\sqrt L+v)$
 ring operations, including unequal tails. Its finite-product dataflow
 is Lean-checked; the shared acquisition and cost proof are ordinary.
-The single-query square-root scale remains. The next aggregate-norm
-reduction preserves one shifted tail per level; acquiring the norms
-with polynomial total expected work is still to be proved.
+The single-query square-root scale remains. An exact aggregate-norm
+reduction also preserves one shifted tail per level; it supplies an
+alternative acquisition target to the active cofactor descent.
 
 The counting route uses quadratic gate systems and a sparse cubic carry-state system. Each local source constraint has a constant-size affine-piece representation; the quadratic route also supports phase representations. Products, elimination, global affine substitution and certified affine XOR compression preserve the required counts or parities. One- and two-bit parity moments recover a factor; the protected-boundary compiler acquires one message and shares it across the moment readout.
 

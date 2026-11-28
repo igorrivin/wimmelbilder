@@ -223,6 +223,7 @@ MODULES = (
     'SparseJetEvaluation',
     'HalfExponentBinomialReadout',
     'ProgressionPrefixBlocks',
+    'ProgressionCofactorChildren',
 )
 
 

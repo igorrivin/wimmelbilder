@@ -3,169 +3,152 @@
 The goal is one public classical algorithm that, for **every fixed semiprime**
 $N$, returns a verified proper divisor almost surely with expected bit work
 at most $C\,\mathrm{bitlength}(N)^k$, for constants $C,k$ independent of $N$.
-Only internal randomness is averaged. This theorem has **not** been proved.
-The open construction below is a proof obligation, not an assumption under
-which we declare the goal achieved.
+Only internal randomness is averaged. **This theorem has not been proved.**
+The active route now has a proved finite descent and a specific unresolved
+arithmetic acquisition step. That step must be proved, not left as a
+standing assumption in the final theorem.
 
-## 1. Proved reduction to a public scalar request
+## 1. Public roots with one guaranteed separating product
 
 Parity and exact-square tests settle even semiprimes and prime squares.
-For distinct odd primes $N=pq$, $p<q$, put $n=\mathrm{bitlength}(N)$ and
-$S=\lfloor\sqrt N\rfloor$. The scalar and factor readout are
+Otherwise write $N=pq$ with distinct odd primes $p<q$, put
+$n=\mathrm{bitlength}(N)$ and $S=\lfloor\sqrt N\rfloor$, and use the public
+pool $B_j=\min(2^j,2\lceil S/2\rceil)$ for $j\ge1$, stopping at its
+clipped endpoint. There are $O(n)$ roots. The endpoint is below $q$, and
+one even member satisfies $p\le B_j<\min(2p,q)$.
+
+Set $b_j=B_j/2$ and $Q_L(a)=\prod_{i=0}^{L-1}(a+i)$ in
+$R=\mathbb Z/N\mathbb Z$. Start the descent at every $(a,L)=(2^{-1},b_j)$.
+For the guaranteed member, $b_j<p$ and
 
 $$
-C_N(B)=\binom{N-1}{B}\pmod N,\qquad A_N(B)=1-(-1)^B C_N(B).
+\gcd(Q_{b_j}(2^{-1}),N)
+=\gcd\left(\prod_{i<b_j}(2i+1),N\right)=p.
 $$
 
-The alternating-prefix telescope and [checked thin band](semiprime-thin-binomial-band-formalization.md)
-give $A_N(B)=q$ whenever $p\le B<\min(2p,q)$. Use the public even pool
-$B_j=\min(2^j,2\lceil S/2\rceil)$ for $j\ge1$, stopping at its clipped
-endpoint. That endpoint is below $q$; the $O(n)$ cutoffs include an even
-thin-band member. On it, $B=2b$ also satisfies
-$\gcd(\binom{(N-1)/2}{b},N)=p$. Since $b!$ is a unit, acquiring just the
-child numerator product and taking its gcd suffices. **Stop at this factor
-before acquiring any residual correction.** A public factor-or-value
-procedure receives only $N,B$; the factors are not initialization data.
-The child coefficient/product is an internal factor test; any scalar output
-retains the declared original $C_N(B)$ contract.
+The odd product contains exactly one multiple of $p$ and none of $q$.
+The [even-pool derivation](binomial-signed-query-halving.md) and
+[checked half-exponent readout](half-exponent-binomial-readout-formalization.md)
+connect this directly to the binomial boundary route. No residual binomial
+correction is needed after a verified factor. The primes and the successful
+root index are used only in the proof, never supplied to the algorithm.
 
-A globally correct factor-or-value evaluator with polynomial joint mean
-cost under the proved [quarter-endpoint law](binomial-public-cutoff-density.md)
-is an alternative. That law does not give constant mass to the thin band
-itself. The band-promised public pool is the main route here.
+## 2. A proved descent with three shorter children
 
-## 2. Exact tensorization and a useful first cancellation
+Call $(a,L)$ **separating** when $L<p$ and $Q_L(a)$ has a proper gcd with
+$N$. Exactly one factor then vanishes modulo one prime, and none modulo
+the other. At $L<16$, test the individual factors by gcd.
 
-The [shared-query interface](binomial-shared-query-interface.md) fixes the
-gate semantics. Squaring uses two occurrences of the same coefficient
-function on distinct indices $i,j$, constrained by $i+j=k$. Binary columns
-use the carry equation
+For $L\ge16$, choose the largest power of two $d\le\sqrt L$ and write
+$L=dm+t$, $0\le t<d$. Since $N$ is odd, $d$ is a unit. Define
 
 $$
-i_t+j_t+c_t=k_t+2c_{t+1},\qquad c_t\in\{0,1\}.
+\alpha_s=(a+s)d^{-1},\qquad v_s=Q_m(\alpha_s),\qquad
+u=\sum_{s<d}\prod_{h\ne s}v_h,\qquad
+w=\sum_{s<d}\alpha_s\prod_{h\ne s}v_h.
 $$
 
-The boundary pins $k$; a prefix query also retains its comparison state.
-Small local carries do not remove either child occurrence. Cache keys must
-preserve exponents, index restrictions, carry endpoints and weights. The
-object sought is the conditioned scalar contraction, not a full coefficient
-tensor or a universal convolution sketch.
-
-A concrete cancellation is $(1+T)^e(1-T)^e=(1-T^2)^e$. Define
+These are requested residues, not already acquired values. **Queue the
+actual tail $(a+dm,t)$ before starting their acquisition.** If $\gcd(u,N)$
+is proper, stop. If $u$ is a unit, put $z=wu^{-1}$ and add the children
 
 $$
-K_e^{rs}(b)=\sum_{u+v=b}\binom e{2u+r}\binom e{2v+s},
-\qquad r,s\in\{0,1\},
+(a-dz,d),\qquad (z,m).
 $$
 
-with zero value for $b<0$. For $N=2e+1$ it gives
+If $u=0$ or no usable pair returns, skip only those two children.
+The tail and all other queued states remain.
+
+The [cofactor proof](progression-cofactor-descent.md) gives the exact
+transfer. If the unique zero is in the tail, the tail is separating. If it
+is in the rectangle, just one $v_{s_*}$ vanishes in the dividing prime
+field, so $u\ne0$ there and $w=\alpha_{s_*}u$. A unit $u$ makes both new
+child products zero there. They cannot both be zero in the other field:
+that would give indices $s<d,j<m$ with $a+s+dj=0$, contradicting the
+nonzero parent product. Thus at least one child is separating.
+
+Every child has length below $2\sqrt L$. The quantity $\log_2L-2$
+halves along every nonleaf edge. Each root therefore has depth
+$O(\log\log(L+2))$ and at most
+$O((\log(L+2))^{\log_2 3})$ nodes. This counts the **whole generated tree**,
+including unhelpful siblings. For the public pool of $K=O(n)$ roots take
+$h=\lceil\log_2(n+1)\rceil+2$ and $M=K\sum_{j=0}^{h}3^j=O(n3^h)$.
+All descriptors are $O(n)$ bits, and non-acquisition work per node is
+polynomial in $n$.
+
+## 3. The precise missing arithmetic lemma
+
+Construct one public job on input $(N,a,L)$, with the split above.
+A **rectangle-hit** input is a separating state whose unique zero lies
+among its first $dm$ factors. The required theorem is:
+
+> On every fixed rectangle-hit input, the job returns the exact pair
+> $(u,w)$ or a verified proper divisor, with conditional mean total bit work
+> at most $T(n)=C_0n^{k_0}$. The same bound holds after every reached history,
+> with fresh internal randomness. Neither the hidden prime nor its zero
+> index is an input.
+
+Initialization, entry acquisition, intermediate sizes, memory access,
+randomness, retries and bounded output handling all belong to this cost.
+**No such polynomial bound or job has been proved.** Correctness and finite
+completion mean are unnecessary on other inputs: a bounded canonical pair
+there may be arbitrary. It can generate only the same two shorter children;
+all alleged factors must still pass a public proper-divisor test.
+
+The actual shared update is concrete. A leaf is $(v_s,1,\alpha_s)$, and
+processed sets merge by
 
 $$
-\begin{aligned}
-C_N(2b)&=(-1)^b\binom eb+2K_e^{11}(b-1),\\
-C_N(2b+1)&=2K_e^{01}(b).
-\end{aligned}
+(P,u,w)=(P_1P_2,\ u_1P_2+P_1u_2,\ w_1P_2+P_1w_2).
 $$
 
-The signed square subtracts the odd-odd part that the unsigned square adds.
-Thus an even cutoff leaves a child boundary and one odd-section square at
-half the cutoff. These exact residuals provide a concrete test family for
-acquired query closure; two is a unit, so the correction cannot be ignored.
+This provides a specific algebraic target for shared contraction. It does
+not acquire the $v_s$ or subtree products $P_i$. Acquiring all of them by
+monic batching costs $\widetilde O(m+d)$ ring operations; on a successful
+rectangle an acquired full product already factors $N$. A three-coordinate
+state alone therefore gives no new bound. The next proof must acquire the
+two cofactor sums, or a factor, without silently paying for that full state.
+Ordinary progression-parameter derivatives are not this block perturbation.
+The [fixed-progression prefix compiler](odd-product-residue-batching.md#4-a-positive-shared-prefix-compiler-for-one-fixed-progression)
+is a proved sharing baseline; norm and unit-pivot routes remain alternatives,
+not additional prerequisites for this elementary descent.
 
-The child separator follows because its numerator contains a multiple of
-$p$ and no multiple of $q$, while $b<p$. The [signed-query derivation](binomial-signed-query-halving.md)
-retains these values and the even-pool proof. Residual closure is an optional
-mechanism for a chosen contraction route, not a mandatory detour. The child
-shortcut itself supplies no faster acquisition bound: its numerator is
-$(-1)^b2^{-b}(2b-1)!!\pmod N$, the existing odd-factorial workload.
+## 4. Why the weaker promise suffices for unconditional expected time
 
-## 3. The missing construction and its measurable cost
+Once the missing theorem supplies $T$, cap **every** moment job at the same
+$\lceil2hT(n)\rceil$ charged bit steps. Parse only bounded canonical residue pairs or
+bounded factor candidates; malformed output, failure and timeout discard
+only the rectangle children. Preserve the tail first. No off-promise job
+may abort the pass, emit uncharged data or block the remaining queue.
 
-The next arithmetic obligation is a **public acquired factor-or-value
-closure**, prioritizing the child numerator or child boundary. A residual-based attempt
-must reduce the next parity/carry-restricted generation to already acquired
-smaller queries with an acyclic descent. Replacing a residual by the original
-parent coefficient is not progress. Child exponents are not generally
-semiprimes, so the thin-band identity cannot be reused indiscriminately.
+Fix a separating root for the proof and follow a separating child after
+each successful transfer. Tail steps need no successful moment job. At most
+$h$ rectangle-hit calls are required. Conditional Markov bounds each required
+timeout by $1/(2h)$; the union bound gives success probability at least
+$1/2$ for the complete pass. No independence of job costs is required.
+Arbitrary off-promise pairs cannot invalidate this proof path.
 
-A concrete compression mechanism is unit-pivot elimination after the known
-binomial relations. At each reached query key $v$, an $a_v$-by-$b_v$ separator
-matrix must first be acquired from children by exact local operations
-$M(\alpha,\beta)=\sum_zL(\alpha,z)R(z,\beta)$ in its original environment.
-Let $E_v$ count this entry-generation work, excluding child acquisitions
-charged separately. No unacquired entry oracle is allowed.
+Each pass costs $O(MhT(n)+M\,\mathrm{poly}(n))$, including every failed
+call, sibling, leaf, gcd and queue operation. Fresh complete-pass restarts
+have expected at most two passes, and almost-sure termination. Every accepted
+factor is verified. This yields the stated unconditional theorem **only when
+the public construction and the polynomial promise-mean bound are proved**.
 
-For a nonzero canonical pivot $x$, a gcd either permits a unit inverse or
-returns a proper factor. Exhausting the residual after $r_v$ unit pivots
-gives an exact matrix factorization, costing $O(a_vb_v(r_v+1))$ ring/gcd
-operations beyond $E_v$. Each unit pivot removes one rank in both prime
-components; a bound on the **smaller** rank suffices for compression or a
-factor. It does not supply the entries or bound the number of queries.
+## 5. Proof dependencies and next acceptance test
 
-The open algorithm must specify its public bases, initial values and updates,
-and preserve every future restriction generated by the actual query. Its
-open cost proof must establish, on every fixed promised input,
+The [progression block core](progression-prefix-blocks-formalization.md)
+checks actual residue partition and tail identities. The
+[cofactor-child core](progression-cofactor-children-formalization.md) checks
+finite cofactor selection, scaled grid evaluation and nonzero-parent
+transfer in a domain. Short-progression uniqueness, the CRT argument,
+public pool, tree bound and capped-pass reduction are ordinary proofs.
+Neither checked identities nor a short symbolic description acquire the
+requested residues.
 
-$$
-\mathbb E\!\left[H+n^2\sum_{v\ \mathrm{actually\ reached}}
-\bigl(E_v+a_vb_v(r_v+1)\bigr)\right]\le C_0n^{k_0}.
-$$
-
-Here $H$ pays for keys, storage access, scheduling, retained proof data and
-output. Repetitions and failed attempts count. Dimensions and operations
-are acquired, not supplied by an unknown-rank oracle. Final output sparsity
-alone does not bound this ledger. **Neither the required public closure nor
-this polynomial bound has been proved.**
-
-One part of acquisition now has an actual shared construction. All $v$
-declared prefixes of one fixed progression through length $L$ cost
-$\widetilde O(\sqrt L+v)$ ring operations, including every unequal tail;
-see the [prefix compiler](odd-product-residue-batching.md#4-a-positive-shared-prefix-compiler-for-one-fixed-progression).
-That replaces separate query charges but leaves the single-prefix scale.
-Write $b=dm+t$ with $0\le t<d$. The tested all-residue state
-still acquires a degree-$m$ polynomial and
-$d$ values with $m+d\ge2\sqrt b-1$ for a completed batch. A linear
-state for all translated values has exact order $m+1$ when $m<p$.
-These facts restrict that candidate, not an early-factor exit or another
-contraction. For a general progression of length $L=dm+t$ and unit step
-$D$, put $U=Dd$. The next distinct
-target is $U^{md}\,\mathrm{Res}(A_{r,D,d},Q_m)$, with the public
-progression polynomials defined in the linked note, acquired without the
-two full arrays. The original prefix also retains the shifted tail
-$P_{r+Ddm,D}(t)$. Choosing $d$ near $\sqrt L$ leaves only one tail
-below $\sqrt L$ at each level, so its bookkeeping is explicit. The
-norm's short description is not yet an acquired value; initialization
-and the cost of every reached shift remain the central proof obligation.
-
-## 4. Completing the unconditional theorem
-
-After that construction and its uniform mean bound are proved, fair charged
-simulation of the $O(n)$ public jobs finishes the reduction: one fixed band
-job has polynomial mean completion, even if others never finish. Outputs
-must be bounded canonical residues or verified factors, with parsing paid.
-
-Alternatively, once the proof supplies $C_0,k_0$, cap every public job at twice
-the uniform proved thin-band mean bound and repeat the pool with fresh coins.
-The fixed band job finishes within its cap with probability at least one half
-by Markov's inequality. Every pass has polynomial work, including all aborted
-jobs and gcd checks; the expected number of passes is at most two. Termination
-is almost sure and every accepted divisor is verified. Scheduling and stored
-state stay polynomial during each pass.
-
-The final theorem must substitute a proved bound here, not conclude “if the
-tensor contracts efficiently.” The [factorial-block construction](binomial-factorial-block-acquisition.md)
-is a valid degree-dependent baseline, not the required polynomial bound.
-
-## 5. Dependencies and completion test
-
-The checked [thin-band core](semiprime-thin-binomial-band-formalization.md),
-integer alternating telescope and public cutoff coverage support the main
-reduction. The [density core](binomial-block-cutoff-density-formalization.md)
-supports the alternative law. The [sparse-jet core](sparse-jet-evaluation-formalization.md)
-checks an acquired unit-value factor readout; it does not acquire that value.
-
-The remaining chain is exact residual identities → public conditioned-query
-construction → faithful reduction or proper-gcd exit → proved total mean cost
-and bounded complete passes → fixed-input factoring. Formalized identities do not close the
-construction and cost edges. Only after every edge is proved is the
-unconditional goal reached and the final bare-proof/reference rewrite due.
+The next acceptance test is a concrete public acquisition construction for
+the two sums above, with its proved rectangle-hit mean ledger. Its proof may
+return a proper factor before either sum is completed. The final dependency
+chain is **public roots → cofactor transfer → acquired pair or factor →
+proved promise-mean bound → bounded complete passes → unconditional factoring**.
+The acquisition and mean-bound edges remain open. No further general roadmap
+or conditional endpoint substitutes for closing them.

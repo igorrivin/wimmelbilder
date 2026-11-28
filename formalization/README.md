@@ -1285,7 +1285,15 @@ No invertibility premise is used. The shared query compiler and its
 total-work bound are ordinary arguments; see
 [the scope](../notes/progression-prefix-blocks-formalization.md).
 
-The library now has 212 theorem-bearing modules
+[ProgressionCofactorChildren](Wimmelbilder/ProgressionCofactorChildren.lean)
+checks selection by the actual finite cofactor moments, unit-scaled grid
+evaluation and the root-index identity. In a domain, simultaneous zero
+child products force a zero parent rectangle; its contrapositive supports
+the other prime component's transfer. The CRT descent, complete tree and
+acquisition bounds remain ordinary; see
+[the scope](../notes/progression-cofactor-children-formalization.md).
+
+The library now has 213 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

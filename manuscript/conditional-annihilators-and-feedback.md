@@ -14898,3 +14898,139 @@ on their actual sum. Neither that polynomial bound nor a public
 compressed norm acquisition is supplied by the resultant notation.
 They remain the construction and complexity obligations for the
 unconditional factoring theorem.
+
+
+## 214. Two cofactor moments give a smaller factor-preserving query
+
+The factor readout permits a different reduction from exact norm
+evaluation. For a unit step $D$, write $a=rD^{-1}$, so
+$P_{r,D}(L)=D^LQ_L(a)$ with $Q_L(a)=\prod_{j<L}(a+j)$.
+Their gcds with $N$ agree. The public even-cutoff pool supplies an
+initial state $(a,L)=(2^{-1},b)$ with $L<p$ and proper gcd $p$.
+Call any state with $L<p$ and a proper gcd **separating**. This
+property is used in the proof, not tested by the algorithm.
+
+For $L\ge16$, choose the largest power of two $d\le\sqrt L$
+and write $L=dm+t$, with $0\le t<d$. Put
+
+$$
+ \alpha_s=(a+s)d^{-1},\qquad v_s=Q_m(\alpha_s),\qquad
+ C_s=\prod_{h\ne s}v_h,
+ \qquad u=\sum_{s<d}C_s,\quad w=\sum_{s<d}\alpha_s C_s.
+$$
+
+These are two finite sums, with no division by a branch value.
+On a separating state exactly one factor $a+i$ vanishes modulo
+the dividing prime, and none vanishes modulo the other: the length
+is shorter than either prime. If that factor lies in the rectangle
+$0\le i<dm$, exactly one $v_{s_*}$ vanishes in the dividing
+component. Consequently
+
+$$
+                 u=C_{s_*}\ne0,\qquad w=\alpha_{s_*}u
+                 \quad\text{in that prime field}.
+$$
+
+All other cofactors contain the zero branch, while $C_{s_*}$ is a
+product of nonzero elements. ProgressionCofactorChildren.lean checks
+this selection from the actual finite products and sums.
+
+A proper $\gcd(u,N)$ finishes the factorization. Otherwise, on a
+separating rectangle, $u$ is a unit and $z=wu^{-1}$ is defined.
+Generate the public states
+
+$$
+                  (a-dz,d),\qquad(z,m),\qquad(a+dm,t).
+$$
+
+Both of the first two products vanish in the dividing component.
+Indeed $z=\alpha_{s_*}$, so $a-dz+s_*=0$, and
+$Q_m(z)=v_{s_*}=0$. They cannot both vanish in the other component.
+If they did, zero-factor witnesses $s<d$ and $j<m$ would give
+$a-dz+s=0$ and $z+j=0$, hence $a+s+dj=0$ in the parent rectangle,
+contrary to its nonzero product there. This actual index argument
+and its nonzero-parent consequence are also checked in Lean.
+At least one of these two children is therefore separating.
+
+If the original vanishing factor lies in the tail instead, the
+third child is separating regardless of the rectangle's result.
+Retain that child before requesting the moments. If the acquired
+$u=0$ modulo $N$, skip only the rectangle children; this cannot
+occur on a separating rectangle. At $L<16$, directly gcd-test
+the at most fifteen factors. Every accepted divisor is verified.
+
+Every child length is less than $2\sqrt L$. For internal nodes,
+$x(L)=\log_2L-2$ therefore satisfies $x(L')<x(L)/2$.
+The depth is $O(\log\log(L+2))$, and the whole tree, including
+unsuccessful siblings, has
+
+$$
+            O\bigl((\log(L+2))^{\log_2 3}\bigr)
+$$
+
+nodes. All offsets are reduced modulo $N$. Apart from moment
+acquisition, each node takes polynomial bit work. The uniqueness,
+CRT conclusion and tree bound in this argument are ordinary;
+the finite selection and child-product identities are checked.
+
+There is an exact update once branch values have been acquired.
+For product $C$ and moments $U,W$, insertion of $(v,\alpha)$ sends
+
+$$
+             (C,U,W)\longmapsto(Cv,\ Uv+C,\ Wv+\alpha C).
+$$
+
+Disjoint branch sets merge by
+$(C_1C_2,U_1C_2+C_1U_2,W_1C_2+C_1W_2)$.
+The monic block construction acquires the values and moments in
+$\widetilde O(m+d)$ ring operations. Its three coordinates do not
+make the acquired subtree products free; a separating full product
+already gives a factor. The new target is direct acquisition of the
+pair or a proper factor with polynomial expected work.
+
+
+## 215. Only separating rectangle calls need a fast completion theorem
+
+The descent also permits a precise weaker acquisition target.
+Suppose a public job, on every separating state whose vanishing
+factor lies in the rectangle, returns the exact pair or a verified
+proper factor with conditional mean charged work at most $T(n)$.
+This is the theorem still to be proved. It includes initialization,
+internal retries, random draws and outputs. The bounded-pass
+construction needs no correctness or finite completion mean on
+other states.
+
+Let $h\ge1$ bound path length and let $M$ bound all nodes of the
+forest containing every public root. With $K=O(n)$ roots, one may
+take $h=\lceil\log_2(n+1)\rceil+2$ and
+$M=K\sum_{j=0}^{h}3^j=O(n3^h)$. Queue each tail before invoking
+its moment job, and cap every job at $\lceil2hT(n)\rceil$ charged
+bit operations. A bounded pair with unit $u$ produces the same two
+shorter children even outside the promise. An absent or malformed pair
+produces no rectangle children and leaves the queued tail intact.
+All accepted factors are checked against $N$.
+
+Fix one guaranteed separating root for the proof and follow a
+separating child after each transfer. Tail steps need no successful
+moment request. At most $h$ required rectangle calls occur. For
+each, conditional Markov bounds the chance of a timeout by
+$1/(2h)$. A union bound gives probability at least one half that
+none of those calls is lost. A separating leaf or an earlier
+proper-gcd exit then returns a factor. The algorithm explores
+the generated forest; it need not recognize this proof path.
+
+Every complete pass, including timeouts, arbitrary bounded
+off-promise outputs and unsuccessful siblings, costs
+
+$$
+                 O\bigl(MhT(n)+M\,\mathrm{poly}(n)\bigr).
+$$
+
+Fresh passes have expected count at most two. No independence
+between individual query costs was used; the conditional bound
+is required on the reached promised calls. This closes the
+scheduling and success argument once the arithmetic bound is
+proved. Neither the finite cofactor identities nor the classical
+batch computation establishes a polynomial $T(n)$, and that
+unproved statement cannot remain an assumption in the final
+unconditional factoring theorem.
