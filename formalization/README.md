@@ -350,7 +350,12 @@ Bits, unique states and the complete cubic source are ordinary proofs.
 a finite symmetric factor-pair predicate on a nonsquare input. It needs
 no supplied factors. This certifies the unpinned equal-length scalar
 query only; pinned queries and intermediate messages remain separate.
-The library now has 80 theorem-bearing modules
+[CarryRowAffineSplit](Wimmelbilder/CarryRowAffineSplit.lean) checks the
+four-piece natural-number indicator identity, disjoint branch labels,
+and the overlapping F2 variant. It requires the explicit shared-selector
+decomposition; it does not find one for an arbitrary cubic or formalize
+the source builder, witness transport or contraction cost.
+The library now has 81 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -370,7 +375,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 80 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 81 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

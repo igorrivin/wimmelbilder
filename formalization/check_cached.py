@@ -91,6 +91,7 @@ MODULES = (
     'SwitchedAdderStep',
     'CarryStateTelescope',
     'FactorSwapParity',
+    'CarryRowAffineSplit',
 )
 
 

@@ -1,0 +1,198 @@
+{
+  "all_completed": true,
+  "declaration": {
+    "encoding": "UTF-8 json.dumps(row,sort_keys=True,separators=(',',':')) plus LF; every full row and witness included",
+    "factor_diagnostics": false,
+    "input_file_bytes": 5068,
+    "input_path": "code/results/carry-column-large.json",
+    "input_sha256": "1f60a673b29bd277d751cbc5388c733bd9f829a0d5f257783456cccc0b4a9044",
+    "inputs": [
+      {
+        "N": 19641572457949707961259416691569045003053018905409893944982032627031991934206278830467881556778532303197669485021582593419726196028566281708137858795029032882952773251071914031944172201877960163608384654037349397360393572756991934322260169188883693693201973050784541227077526933110439085671367359729249293427897563913758832915389677285453379337459539136185625723315491577836004240779431083603157200592185561756031509763164080589811651074092806653233809884972826372977758068565816458081841971821660089050415190125009034505261607228602524388549833299560423867053012483904279769168219425688011016391545921468943159344303,
+        "alpha": 1024,
+        "beta": 1024,
+        "dense_preflight_caps": {
+          "max_equations": 8192,
+          "max_input_bits": 4096,
+          "max_source_steps": 1048579000,
+          "max_variables": 4096
+        },
+        "expected_carry_rows": 1048576,
+        "expected_rows": 1048579,
+        "input_bits": 2048,
+        "input_record": 0,
+        "max_encoded_row_bytes": 8192,
+        "max_encoded_total_bytes": 8589959168,
+        "source_step_cap": 1048579000,
+        "variables": 1048576
+      },
+      {
+        "N": 644188327078394118515306193698313220579869751275405531261392580586871743023537512601899959035714821855470296100027691572818453359456487975443922219067321984948678039263076558973363175140325709150362217666999335278560732137849052001103959150388594680526359782845104020576228033044419467935888191653961873399352770244280522701795356674973087441125077353241035889395994736261205183839193227075499345882571807749802377100185550559675990438584497834784314231706051339529168867027900962477507014421562530619085236553844144304859747713036322781792230286222120085921952609835064864402444720595632399544794078470537311086190068427122250254848372382772361859962358661089925262440338603462156423045277240274666438944239311158053716479381633041644334810394370771860751799832389932185015731395062033182068951213757050847699389394546009148928180071344309884055949049622655982720424081949763322491130442936235849725950007198454790481109377572100517233253365379866469976978478175497936093979001812560163917849425421446755515474205889944665926694859497470523996914630272396881307465273357963093298117401141346909144179226562397832638752032385540060730129307803971966432682507398637741399075309089827277512635073217364401551326819056759746302987670373,
+        "alpha": 2048,
+        "beta": 2048,
+        "dense_preflight_caps": {
+          "max_equations": 8192,
+          "max_input_bits": 4096,
+          "max_source_steps": 4194307000,
+          "max_variables": 4096
+        },
+        "expected_carry_rows": 4194304,
+        "expected_rows": 4194307,
+        "input_bits": 4096,
+        "input_record": 1,
+        "max_encoded_row_bytes": 8192,
+        "max_encoded_total_bytes": 34359762944,
+        "source_step_cap": 4194307000,
+        "variables": 4194304
+      }
+    ],
+    "large_algebra_replay": false,
+    "resident_source_policy": "one emitted row plus O(alpha) builder affine forms",
+    "schema": "carry-state-large-source-v1-declaration",
+    "scope": "Actual sparse source acquisition and hashing only. Dense adapters must reject variables before emission. No solution, parity, or factor search.",
+    "source_step_multiplier": 1000,
+    "sources": {
+      "carry_state_source.py": "33650313fc28762ef49048523b95bc10b682cbf7a3bcd16536e4ad65a177fd68",
+      "quadratic_phase_compiler.py": "01ed9169657257fd295778e8310527b63ee2e5a25fc29e4bba8773fd9b074d12",
+      "run_carry_state_large_sources.py": "3b55d1c7a021749097faabaa06d0a13a14e6f81358f9767910cd65039de2634a"
+    },
+    "traversals": 2
+  },
+  "interpreter": {
+    "implementation": "cpython",
+    "version": [
+      3,
+      14,
+      6
+    ]
+  },
+  "records": [
+    {
+      "alpha": 1024,
+      "beta": 1024,
+      "dense_preflight": {
+        "N": 19641572457949707961259416691569045003053018905409893944982032627031991934206278830467881556778532303197669485021582593419726196028566281708137858795029032882952773251071914031944172201877960163608384654037349397360393572756991934322260169188883693693201973050784541227077526933110439085671367359729249293427897563913758832915389677285453379337459539136185625723315491577836004240779431083603157200592185561756031509763164080589811651074092806653233809884972826372977758068565816458081841971821660089050415190125009034505261607228602524388549833299560423867053012483904279769168219425688011016391545921468943159344303,
+        "alpha": 1024,
+        "beta": 1024,
+        "caps": {
+          "max_equations": 8192,
+          "max_input_bits": 4096,
+          "max_source_steps": 1048579000,
+          "max_variables": 4096
+        },
+        "equations": 1048579,
+        "pins": [],
+        "reason": "dense_variables",
+        "status": "resource_limit",
+        "variables": 1048576,
+        "work": {
+          "emitted_rows": 0,
+          "max_row_degree": 0,
+          "max_row_terms": 0,
+          "output_index_bits": 0,
+          "output_indices": 0,
+          "output_monomials": 0,
+          "steps": 0
+        }
+      },
+      "dense_preflight_wall_seconds": 3.433297388255596e-05,
+      "encoded_bytes_hashed": 380386041,
+      "first_row_sha256": "6e4e6496f118c8a1558df6e7cbd52c79945600e427caf71e32a4525cf014a3db",
+      "input_bits": 2048,
+      "kind_counts": {
+        "carry": 1048576,
+        "leading_a": 1,
+        "leading_b": 1,
+        "odd_a": 1
+      },
+      "last_row_sha256": "615cb0cc09e32e7271eb0d6037787c1de2d90b9db59ccaafc3a70e3394d78816",
+      "max_encoded_row_bytes": 423,
+      "maximum_variable_index": 1048575,
+      "memory_scope": "No whole-source list or V-bit monomial masks in streaming path; measured maximum encoded row size is not process peak RSS.",
+      "rows_hashed": 1048579,
+      "source_work": {
+        "emitted_rows": 1048579,
+        "max_row_degree": 3,
+        "max_row_terms": 12,
+        "output_index_bits": 542289363,
+        "output_indices": 33478771,
+        "output_monomials": 25640926,
+        "sparse_product_pairs": 11502172,
+        "sparse_xor_visits": 37687760,
+        "steps": 50238511
+      },
+      "status": "complete",
+      "stream_sha256": "9ae19f33d7a9d1d1ed66476589c6b019f18be95da3a54982cb13e73b5fe13aab",
+      "variables": 1048576,
+      "wall_seconds_including_encoding_hashing_and_metadata": 48.31171866704244
+    },
+    {
+      "alpha": 2048,
+      "beta": 2048,
+      "dense_preflight": {
+        "N": 644188327078394118515306193698313220579869751275405531261392580586871743023537512601899959035714821855470296100027691572818453359456487975443922219067321984948678039263076558973363175140325709150362217666999335278560732137849052001103959150388594680526359782845104020576228033044419467935888191653961873399352770244280522701795356674973087441125077353241035889395994736261205183839193227075499345882571807749802377100185550559675990438584497834784314231706051339529168867027900962477507014421562530619085236553844144304859747713036322781792230286222120085921952609835064864402444720595632399544794078470537311086190068427122250254848372382772361859962358661089925262440338603462156423045277240274666438944239311158053716479381633041644334810394370771860751799832389932185015731395062033182068951213757050847699389394546009148928180071344309884055949049622655982720424081949763322491130442936235849725950007198454790481109377572100517233253365379866469976978478175497936093979001812560163917849425421446755515474205889944665926694859497470523996914630272396881307465273357963093298117401141346909144179226562397832638752032385540060730129307803971966432682507398637741399075309089827277512635073217364401551326819056759746302987670373,
+        "alpha": 2048,
+        "beta": 2048,
+        "caps": {
+          "max_equations": 8192,
+          "max_input_bits": 4096,
+          "max_source_steps": 4194307000,
+          "max_variables": 4096
+        },
+        "equations": 4194307,
+        "pins": [],
+        "reason": "dense_variables",
+        "status": "resource_limit",
+        "variables": 4194304,
+        "work": {
+          "emitted_rows": 0,
+          "max_row_degree": 0,
+          "max_row_terms": 0,
+          "output_index_bits": 0,
+          "output_indices": 0,
+          "output_monomials": 0,
+          "steps": 0
+        }
+      },
+      "dense_preflight_wall_seconds": 2.8583104722201824e-05,
+      "encoded_bytes_hashed": 1625092104,
+      "first_row_sha256": "ad3e8a2841c8cc9523faa83c638fef02dde5f36a0ed7ef686de2224828082b6c",
+      "input_bits": 4096,
+      "kind_counts": {
+        "carry": 4194304,
+        "leading_a": 1,
+        "leading_b": 1,
+        "odd_a": 1
+      },
+      "last_row_sha256": "7a2f81fb4e3bcaeb9479281d60d34be1eacdb4f2c40a9406a0767b7e31c1388a",
+      "max_encoded_row_bytes": 423,
+      "maximum_variable_index": 4194303,
+      "memory_scope": "No whole-source list or V-bit monomial masks in streaming path; measured maximum encoded row size is not process peak RSS.",
+      "rows_hashed": 4194307,
+      "source_work": {
+        "emitted_rows": 4194307,
+        "max_row_degree": 3,
+        "max_row_terms": 12,
+        "output_index_bits": 2403320721,
+        "output_indices": 134213603,
+        "output_monomials": 102785014,
+        "sparse_product_pairs": 46171096,
+        "sparse_xor_visits": 150971388,
+        "steps": 201336791
+      },
+      "status": "complete",
+      "stream_sha256": "a968b0616401845228d700d7754a88f531a8771580ee406c2acfb23ef77b6b70",
+      "variables": 4194304,
+      "wall_seconds_including_encoding_hashing_and_metadata": 179.76141245802864
+    }
+  ],
+  "schema": "carry-state-large-source-v1",
+  "scope": "Actual sparse source acquisition and hashing only. Dense adapters must reject variables before emission. No solution, parity, or factor search.",
+  "summary": {
+    "elapsed_seconds": 228.0744668340776,
+    "encoded_bytes_hashed": 2005478145,
+    "rows_hashed": 5242886,
+    "source_steps": 251575302,
+    "traversals": 2
+  }
+}

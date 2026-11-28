@@ -78,3 +78,4 @@ import Wimmelbilder.QuadraticParitySource
 import Wimmelbilder.SwitchedAdderStep
 import Wimmelbilder.CarryStateTelescope
 import Wimmelbilder.FactorSwapParity
+import Wimmelbilder.CarryRowAffineSplit

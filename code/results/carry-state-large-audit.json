@@ -1,0 +1,366 @@
+{
+  "all_passed": true,
+  "auditor_binding": {
+    "bytes": 8763,
+    "path": "code/check_carry_state_large_sources.py",
+    "sha256": "555f01911a7eda1be6b68cdcb43d8afd69b78be9a0f669f1b04ecb5a89bf264f"
+  },
+  "declaration_binding": {
+    "bytes": 3917,
+    "path": "code/results/carry-state-large-declaration.json",
+    "sha256": "c283b30779787f2de27ec1a07d4a8fe0cbc3d8cdcd5c023f0ae8cd2f4123a774"
+  },
+  "full_stream_replayed": false,
+  "original_inputs_binding": {
+    "bytes": 5068,
+    "path": "code/results/carry-column-large.json",
+    "sha256": "1f60a673b29bd277d751cbc5388c733bd9f829a0d5f257783456cccc0b4a9044"
+  },
+  "producer_reported_summary": {
+    "elapsed_seconds": 228.0744668340776,
+    "encoded_bytes_hashed": 2005478145,
+    "rows_hashed": 5242886,
+    "source_steps": 251575302,
+    "traversals": 2
+  },
+  "records": [
+    {
+      "audited_producer_rows": 1,
+      "bound_recorded_stream_sha256": "9ae19f33d7a9d1d1ed66476589c6b019f18be95da3a54982cb13e73b5fe13aab",
+      "dense_preflight_replayed": true,
+      "first_actual_row_verified": true,
+      "full_stream_replayed": false,
+      "input_bits": 2048,
+      "last_recorded_row_hash_verified": true,
+      "rows_reported": 1048579,
+      "sparse_coordinate_identity_controls": [
+        {
+          "column": 0,
+          "expected_row_sha256": "6e4e6496f118c8a1558df6e7cbd52c79945600e427caf71e32a4525cf014a3db",
+          "row": 0,
+          "terms": 2
+        },
+        {
+          "column": 1,
+          "expected_row_sha256": "0220d4ae6d584cee9a2961838e8e75723f42c16b3cff92d579174028e93589d3",
+          "row": 0,
+          "terms": 4
+        },
+        {
+          "column": 512,
+          "expected_row_sha256": "3af816e70952be84fa15bbd97b646e3dbd1fd71ac77205699cea0795124aae67",
+          "row": 0,
+          "terms": 4
+        },
+        {
+          "column": 1022,
+          "expected_row_sha256": "fa6617570407ec811b8161fcd777dee14b62c214b165b21d0ef7b74c2b435057",
+          "row": 0,
+          "terms": 4
+        },
+        {
+          "column": 1023,
+          "expected_row_sha256": "e0cd82cf75c170ce147f47f43b54892a3fef896056c0826157ad9c8adfb866c5",
+          "row": 0,
+          "terms": 3
+        },
+        {
+          "column": 0,
+          "expected_row_sha256": "ab50a7fdd774282dee672d01078835a7aa4305b0f45d33b9cdfadd563991f35e",
+          "row": 1,
+          "terms": 4
+        },
+        {
+          "column": 1,
+          "expected_row_sha256": "f00b90e62f68df5e811e763fe09748eabfc8f494d40b21488907bf973c5c39d8",
+          "row": 1,
+          "terms": 12
+        },
+        {
+          "column": 512,
+          "expected_row_sha256": "f43066639bf4fe4d9c440b804a916a33317c4175f72b5cc21b5dc12eeec68049",
+          "row": 1,
+          "terms": 12
+        },
+        {
+          "column": 1022,
+          "expected_row_sha256": "1663f3be694feb55d60b39364be3431adcf50d8ad9e263a801377614bff65c2a",
+          "row": 1,
+          "terms": 12
+        },
+        {
+          "column": 1023,
+          "expected_row_sha256": "931d05047fee3766ed885e45129e382242639493bc8e1dbea84e9cb46503dcbc",
+          "row": 1,
+          "terms": 9
+        },
+        {
+          "column": 0,
+          "expected_row_sha256": "6a2c1c7894afdd400ddf3a8e7b1eb43cd87f736b48cbf8c9e84a70261cbedc2e",
+          "row": 512,
+          "terms": 4
+        },
+        {
+          "column": 1,
+          "expected_row_sha256": "2cb6a4cbfe054f008c85cd90e06cf7100c38327ef1e82a02da5bd3f73a2901a9",
+          "row": 512,
+          "terms": 8
+        },
+        {
+          "column": 512,
+          "expected_row_sha256": "33a8c3f08bd4b555ead6b45305bad09d95123cbe693c364a7f94910ee00539d4",
+          "row": 512,
+          "terms": 8
+        },
+        {
+          "column": 1022,
+          "expected_row_sha256": "a57903951ed690854cc52a22b53f74ab54dcfba6f644bbf6492162b7744d7ddc",
+          "row": 512,
+          "terms": 8
+        },
+        {
+          "column": 1023,
+          "expected_row_sha256": "13f83835f2e73dd7092ba87801ef312d4fc40380fadbfd07f1039c2d2119ec7d",
+          "row": 512,
+          "terms": 6
+        },
+        {
+          "column": 0,
+          "expected_row_sha256": "ce43b9a7ba424c3f4e86f2c5f0556a3130a733869bb28ea9e8ae0a7f5cee986b",
+          "row": 1022,
+          "terms": 4
+        },
+        {
+          "column": 1,
+          "expected_row_sha256": "efe18356e165d238e0c974adf3c7cf0df9a9c233c416eb88d2ae51f74114943c",
+          "row": 1022,
+          "terms": 12
+        },
+        {
+          "column": 512,
+          "expected_row_sha256": "e86314a9064f4465ed7adb84d6500bbd86c370de0cd92d2289b00510ce50ffff",
+          "row": 1022,
+          "terms": 12
+        },
+        {
+          "column": 1022,
+          "expected_row_sha256": "0a6c3f6d3572434e5559b36796ea2a35df55b8e7f8857272b93ea59ca7903e9d",
+          "row": 1022,
+          "terms": 12
+        },
+        {
+          "column": 1023,
+          "expected_row_sha256": "948fef0cad874331db5336608100ae1f6c84e7e14118a9dcf7b1ec0c9b997a4b",
+          "row": 1022,
+          "terms": 9
+        },
+        {
+          "column": 0,
+          "expected_row_sha256": "6ca497ce4f5b4b4d2ed3a28b66ef9dd9188c740607e922e40131f16aea549a62",
+          "row": 1023,
+          "terms": 3
+        },
+        {
+          "column": 1,
+          "expected_row_sha256": "2060f4499562ecc1111ef5187bd40368663a561763c9739849e8cd10dd5b265e",
+          "row": 1023,
+          "terms": 6
+        },
+        {
+          "column": 512,
+          "expected_row_sha256": "8ff661dc6059cda9da4fd91f51adbcf29436921d90930509889cb434b5d210c1",
+          "row": 1023,
+          "terms": 4
+        },
+        {
+          "column": 1022,
+          "expected_row_sha256": "6b5d10e5b906bc849dce59d9540421daf8b0373a60d26bf6e89d03c78d38f807",
+          "row": 1023,
+          "terms": 5
+        },
+        {
+          "column": 1023,
+          "expected_row_sha256": "5a7fbe9d9aab2b75fd583885983e79a6e171a9bd7c9973804d6b8a5b60bdc3a4",
+          "row": 1023,
+          "terms": 4
+        }
+      ],
+      "variables": 1048576
+    },
+    {
+      "audited_producer_rows": 1,
+      "bound_recorded_stream_sha256": "a968b0616401845228d700d7754a88f531a8771580ee406c2acfb23ef77b6b70",
+      "dense_preflight_replayed": true,
+      "first_actual_row_verified": true,
+      "full_stream_replayed": false,
+      "input_bits": 4096,
+      "last_recorded_row_hash_verified": true,
+      "rows_reported": 4194307,
+      "sparse_coordinate_identity_controls": [
+        {
+          "column": 0,
+          "expected_row_sha256": "ad3e8a2841c8cc9523faa83c638fef02dde5f36a0ed7ef686de2224828082b6c",
+          "row": 0,
+          "terms": 2
+        },
+        {
+          "column": 1,
+          "expected_row_sha256": "6e146056278eae932d6bb6f78af44812592052b94bff7be6f2088ae11933ca27",
+          "row": 0,
+          "terms": 4
+        },
+        {
+          "column": 1024,
+          "expected_row_sha256": "adc3806d4f56abb339a52bdf647902661cd39906feeccb392db61d40cd8964c0",
+          "row": 0,
+          "terms": 4
+        },
+        {
+          "column": 2046,
+          "expected_row_sha256": "425323b80f2d4652740069e676223920392f738d7610743559f879c893d9c8ed",
+          "row": 0,
+          "terms": 4
+        },
+        {
+          "column": 2047,
+          "expected_row_sha256": "9f686f894aa6b2fa793f4f13fadefd7c4437dfec917fcd10b9f9119d54a5e210",
+          "row": 0,
+          "terms": 3
+        },
+        {
+          "column": 0,
+          "expected_row_sha256": "19bf8044ae11f55546675da544980917c2a364c776d29e91d1d12368a0a9d4df",
+          "row": 1,
+          "terms": 4
+        },
+        {
+          "column": 1,
+          "expected_row_sha256": "6ebb4de44c8377a7cda8aeddcb100820bf0427ce478e3fb8291b3ed8b2066982",
+          "row": 1,
+          "terms": 8
+        },
+        {
+          "column": 1024,
+          "expected_row_sha256": "4243b1f72170d5e8dcb38a87720823319582438734a9e9002a20b63abc6723ae",
+          "row": 1,
+          "terms": 8
+        },
+        {
+          "column": 2046,
+          "expected_row_sha256": "e3c31c720c63590989713150c6fb7e3dbf3db68deba609c571f11ce36b87d814",
+          "row": 1,
+          "terms": 8
+        },
+        {
+          "column": 2047,
+          "expected_row_sha256": "38cc2987b6079ccc9fe29cc560866388fbd653e770cf1f12632d0635e4a7859e",
+          "row": 1,
+          "terms": 6
+        },
+        {
+          "column": 0,
+          "expected_row_sha256": "6033052a14d92a5d737189076a583e671b3a0192be11724d7c0ebcb522da52ef",
+          "row": 1024,
+          "terms": 4
+        },
+        {
+          "column": 1,
+          "expected_row_sha256": "c923510d289a3cf5b8a571ed6b17c018c371e68e3e0424a8b8208c89067b3843",
+          "row": 1024,
+          "terms": 12
+        },
+        {
+          "column": 1024,
+          "expected_row_sha256": "197d6b8b4f28825c320976917931a0ab782435dcc4a3921ec9080ab8a19ca5bd",
+          "row": 1024,
+          "terms": 12
+        },
+        {
+          "column": 2046,
+          "expected_row_sha256": "51eb7cb3447898437b9c4d1be78b9c249f6f9acf9ceca077144795940864e80c",
+          "row": 1024,
+          "terms": 12
+        },
+        {
+          "column": 2047,
+          "expected_row_sha256": "cdd96e55adf647092cfe776144b2875783b2458ecc4bdb85b1c47940e9d4b191",
+          "row": 1024,
+          "terms": 9
+        },
+        {
+          "column": 0,
+          "expected_row_sha256": "69ea4ec92f96dccbf7999fb3200e206420de87502b4163c5455497f5c018fe37",
+          "row": 2046,
+          "terms": 4
+        },
+        {
+          "column": 1,
+          "expected_row_sha256": "2332d2f50f31a593fd3cfee0079074d8bb9d18fa578b6a250e0270924167b149",
+          "row": 2046,
+          "terms": 12
+        },
+        {
+          "column": 1024,
+          "expected_row_sha256": "086b710c0320c7cab38625172731767d1aa53b37e4865726e1db627d21d12288",
+          "row": 2046,
+          "terms": 12
+        },
+        {
+          "column": 2046,
+          "expected_row_sha256": "97a4a424cec5b4192e49de63e5ac32e0c9cb1423681c2cf3f9397dab79c9cacb",
+          "row": 2046,
+          "terms": 12
+        },
+        {
+          "column": 2047,
+          "expected_row_sha256": "b56c242cd14f8d65707f9cf4723c104f9bfa34311404ee10747b280db92091e6",
+          "row": 2046,
+          "terms": 9
+        },
+        {
+          "column": 0,
+          "expected_row_sha256": "579a8e516e979e74ea39ac61495bc0ec4914c016214fba27c12821d1d13d6727",
+          "row": 2047,
+          "terms": 3
+        },
+        {
+          "column": 1,
+          "expected_row_sha256": "84964b65316d40cf392deaff2f702c8abd18f56984151ca7754e19677861286e",
+          "row": 2047,
+          "terms": 6
+        },
+        {
+          "column": 1024,
+          "expected_row_sha256": "b779c4588f37c5e71fc64e46bb916dabc80895af55cafdf8cf27f44648e33487",
+          "row": 2047,
+          "terms": 3
+        },
+        {
+          "column": 2046,
+          "expected_row_sha256": "111fd8201faf22f977ec80e31211edf5a76f912e1e93e401b29ee3dbf6623b66",
+          "row": 2047,
+          "terms": 5
+        },
+        {
+          "column": 2047,
+          "expected_row_sha256": "12e604d1fb155818f4a01cfa9f61f38cde7ba5b5030bc7848525f485265fe7bf",
+          "row": 2047,
+          "terms": 4
+        }
+      ],
+      "variables": 4194304
+    }
+  ],
+  "result_binding": {
+    "bytes": 10395,
+    "path": "code/results/carry-state-large-sources.json",
+    "sha256": "ad886d8c29473e68b4e130e71c2158b45e1fc313d9e7e626f75ee685ec8f1681"
+  },
+  "schema": "carry-state-large-audit-v1",
+  "scope": "Independent input/source bindings, exact size/cap checks, two actual first rows, two last-row anchors and fifty expected sparse row identities. Full stream digests and timings are bound producer observations, not independent full replays.",
+  "source_hashes": {
+    "carry_state_source.py": "33650313fc28762ef49048523b95bc10b682cbf7a3bcd16536e4ad65a177fd68",
+    "quadratic_phase_compiler.py": "01ed9169657257fd295778e8310527b63ee2e5a25fc29e4bba8773fd9b074d12",
+    "run_carry_state_large_sources.py": "3b55d1c7a021749097faabaa06d0a13a14e6f81358f9767910cd65039de2634a"
+  }
+}

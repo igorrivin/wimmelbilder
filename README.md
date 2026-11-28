@@ -6,7 +6,7 @@ The aim is a public algorithm that recovers the factors of $N=pq$ in polynomial 
 
 ## The construction
 
-The current counting route expresses multiplication as a quadratic Boolean system. Its gate equations admit exact representations by quadratic phases or disjoint affine pieces. Products and elimination preserve these representations, including the multiplicities needed for exact counts. One- and two-bit parity queries then recover a factor from the exact factor-pair solution set.
+The counting route uses quadratic gate systems and a sparse cubic carry-state system. Each source has a short exact affine representation; the quadratic route also supports phase representations. Products and elimination preserve the required counts or parities. One- and two-bit parity queries then recover a factor from the exact factor-pair solution set.
 
 We have proved polynomial bounds for individual algebraic operations and for coefficient precision. For the phase compiler, coefficient numerators need at most $I+V+1$ magnitude bits and denominators divide $2^I$, for $I$ source constraints and $V$ variables. The repository also develops fixed-degree closure and flat-completion algorithms, structured order sources, and conditional expected-time reductions from verified relations.
 

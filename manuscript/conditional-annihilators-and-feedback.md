@@ -3980,9 +3980,9 @@ twelve raw monomial occurrences. Sparse acquisition therefore needs
 $O(\alpha\beta\log(\alpha\beta))$ descriptor bits and polynomial work.
 First-factor pins append affine equations, preserving parsimony. This
 constructs a smaller wire representation with cubic consistency
-constraints; it does not yet bound their contraction. The current
-rank-two source compiler needs a cubic source interface or a separately
-certified block contraction before it can evaluate this construction.
+constraints; it does not yet bound their contraction. The transported
+four-piece interface below evaluates the complete cubic source through
+affine-supported messages.
 
 This particular cubic source also has constant-size affine descriptions.
 For an interior row, put $L=N_j+C_{j,0}$ and retain the switched-row
@@ -4002,3 +4002,64 @@ constants and affine substitutions preserve the displayed identities.
 An implementation must transport the shared cut and its witness through
 preprocessing. This bounds source size; it leaves the number of acquired
 products and intermediate supports as the quantitative target.
+
+## 66. Transported witnesses for the carry-state compiler
+
+The source of Section 65 admits an executable certificate interface.
+For every row supply its cubic $q$ and seven affine forms satisfying
+$$
+ q=(1+L)(u_0v_0+\ell_0)+L(u_1v_1+\ell_1).
+$$
+The explicit formulas above construct these forms from public bit
+positions and the bits of $N$. Coefficientwise Boolean polynomial
+arithmetic verifies the displayed identity without evaluating the
+full assignment cube. The four disjoint supports are
+$$
+ [L=s,u_s=0,\ell_s=0],\qquad
+ [L=s,u_s=1,v_s+\ell_s=0],\qquad s\in\{0,1\}.
+$$
+[CarryRowAffineSplit](../formalization/Wimmelbilder/CarryRowAffineSplit.lean)
+checks their natural-number indicator sum and disjoint branch labels.
+It also checks the alternative overlapping F2 supports
+$[L=s,\ell_s=0]$ and $[L=s,u_s=1,v_s=1]$.
+The decomposition is a supplied certificate, not a claimed property
+of every Boolean cubic.
+
+Let $\rho$ be the final affine parametrization produced by solving
+affine source equations and iterating newly affine consequences.
+Substitution by $\rho$ is a Boolean-algebra homomorphism. Applying it
+to $q,L,u_s,v_s,\ell_s$ therefore preserves the witness identity and
+the affine nature of its seven forms. Rechecking the identity gives a
+direct certificate for each surviving polynomial.
+
+For this preprocessing rule, every original equation restricted by
+the final $\rho$ is either zero or a retained nonlinear equation.
+The set of nonzero restricted source polynomials must equal the final
+retained set exactly. This gives a checkable interface invariant.
+If several original equations restrict to the same polynomial, retain
+one verified witness: repeated equation indicators are idempotent under
+conjunction. They must not be canceled as though they were repeated
+summands. A constant-one equation certifies inconsistency. A cut $L$
+that becomes constant simply deletes one branch after normalization.
+
+The implementation charges source construction, dense conversion,
+affine preprocessing, witness transport, identity verification and every
+later product. Its sparse source interface stores monomials as lists
+of at most three coordinate indices and can stream rows with $O(\alpha)$
+live source forms. A separate dense adapter checks its dimension caps
+before constructing variable-index bitmasks. Sparse descriptor size
+must not be confused with storing every monomial in a $V$-bit mask.
+
+All preprocessing degrees remain at most three. A conservative explicit
+implementation has at most $V+1$ passes, at most $I$ rows with
+$O(V^3)$ monomials each, and at most $O(V^3)$ expansion products per
+substituted monomial. With $O(V)$-bit masks, this gives a coarse
+$\widetilde O(IV^8)$ bit bound using deterministic parity normalization.
+Recomputing the original constant-size rows under the current full
+parametrization at every pass would instead give
+$\widetilde O(IV^5)$, including Gaussian work when $I\ge V$.
+The latter is an implementation alternative; the present compiler
+reuses the existing expanded-row preprocessing. Python work counters
+are separate measured proxies, not a claim of constant-time hashing.
+Neither preprocessing bound controls the subsequent number of term
+products or retained affine supports.

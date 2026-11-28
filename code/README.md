@@ -830,6 +830,22 @@ adaptive trials. Counting-step proxies are reported separately from
 source-building and planning work. The
 [symmetry audit](../notes/symmetric-affine-parity-audit.md) separately
 checks the omitted query certificate and every resulting adaptive query.
-The cubic carry-state source remains
-a proved construction to implement; these drivers use the frozen direct
-quadratic presentation.
+These drivers retain the frozen direct quadratic presentation.
+
+The [carry-state builder](carry_state_source.py) now constructs sparse
+cubic rows with explicit four-piece affine witnesses. The
+[carry-state parity compiler](carry_state_parity_compiler.py) transports
+and checks those witnesses through affine preprocessing. Its
+[complete-readout comparison](../notes/carry-state-factor-runs.md) includes
+two matched orders and one additional declared state-first order.
+
+    python3 code/run_carry_state_factor.py --declaration code/results/carry-state-factor-declaration.json --output code/results/carry-state-factor-runs.local.json
+    python3 code/check_carry_state_compiler.py --output code/results/carry-state-compiler-audit.local.json
+    python3 code/run_carry_state_large_sources.py --declaration code/results/carry-state-large-declaration.json --output code/results/carry-state-large-sources.local.json
+    python3 code/check_carry_state_large_sources.py --output code/results/carry-state-large-audit.local.json
+
+The large-source command streams and hashes every row at the declared
+2048/4096-bit inputs. It does not retain the whole source or evaluate a
+factor count. Dense conversion is separately capped before allocation.
+The [audit](../notes/carry-state-compiler-audit.md) distinguishes complete
+arithmetic replay from the scope of independent large-source checks.

@@ -88,11 +88,11 @@ $2C_{j+1}+N_j=C_j+b_j a$. Oddness forces $b_j=N_j+C_{j,0}$, and the
 switched-adder identity removes internal carries without branching.
 The result has $\alpha\beta$ variables and the same number of sparse
 cubic equations; telescoping and unique state extensions prove parsimony.
-The next concrete implementation is this source builder plus its
-four-piece affine interface: split each residual at the shared affine
-selector, then use its two explicit rank-two product witnesses. Transport
-the selector and witness through preprocessing. The current compiler
-does not yet accept these cubic sources directly.
+The source builder and four-piece affine interface are now implemented:
+each residual is split at its shared affine selector, with both explicit
+rank-two witnesses transported through preprocessing. The full sparse
+source has also been traversed at actual 2048- and 4096-bit input sizes;
+these are acquisition controls, not large factor counts.
 
 Parity-only affine contraction and complete adaptive factor readout are
 now implemented and independently checked. A public factor-swap proof
@@ -104,6 +104,19 @@ or a proved useful bounded-degree closure, preserving the full residual
 constraints. The main quantitative target remains polynomial acquired
 and processed representations, or a fixed-input expected cost/success
 bound for an explicitly randomized construction.
+
+The [new complete-readout trials](carry-state-factor-runs.md) locate the
+remaining caps in joins or private elimination, rather than source
+acquisition or preprocessing. The next measured priority is **global
+affine refresh from a single-term live factor**. If one current parity
+message is exactly $[Ax=b]$, solve its pivots, substitute into every
+other live factor, and remove those pivots from the live/order set.
+Unique extension gives no multiplicity factor. Each nontrivial refresh
+removes a variable, but its work must charge every updated term.
+This is a constraint of the current query's parity message; it cannot
+be exported to a different pin query as an original-solution fact.
+The [compiler path](carry-state-compiler-path.md) records this precise
+next step. The current implementation does not yet perform the refresh.
 
 ## The next dependency branches
 
