@@ -117,6 +117,26 @@ are acquired, not supplied by an unknown-rank oracle. Final output sparsity
 alone does not bound this ledger. **Neither the required public closure nor
 this polynomial bound has been proved.**
 
+One part of acquisition now has an actual shared construction. All $v$
+declared prefixes of one fixed progression through length $L$ cost
+$\widetilde O(\sqrt L+v)$ ring operations, including every unequal tail;
+see the [prefix compiler](odd-product-residue-batching.md#4-a-positive-shared-prefix-compiler-for-one-fixed-progression).
+That replaces separate query charges but leaves the single-prefix scale.
+Write $b=dm+t$ with $0\le t<d$. The tested all-residue state
+still acquires a degree-$m$ polynomial and
+$d$ values with $m+d\ge2\sqrt b-1$ for a completed batch. A linear
+state for all translated values has exact order $m+1$ when $m<p$.
+These facts restrict that candidate, not an early-factor exit or another
+contraction. For a general progression of length $L=dm+t$ and unit step
+$D$, put $U=Dd$. The next distinct
+target is $U^{md}\,\mathrm{Res}(A_{r,D,d},Q_m)$, with the public
+progression polynomials defined in the linked note, acquired without the
+two full arrays. The original prefix also retains the shifted tail
+$P_{r+Ddm,D}(t)$. Choosing $d$ near $\sqrt L$ leaves only one tail
+below $\sqrt L$ at each level, so its bookkeeping is explicit. The
+norm's short description is not yet an acquired value; initialization
+and the cost of every reached shift remain the central proof obligation.
+
 ## 4. Completing the unconditional theorem
 
 After that construction and its uniform mean bound are proved, fair charged

@@ -131,6 +131,16 @@ a complexity proof. The next representation must specify its public
 updates, acquired entries and full cost ledger before any proposed
 rank or progress estimate is counted toward the final theorem.
 
+There is now an exact [shared-prefix compiler](odd-product-residue-batching.md#4-a-positive-shared-prefix-compiler-for-one-fixed-progression):
+for $v$ declared prefixes of one fixed progression through $L$, whole-family
+acquisition costs $\widetilde O(\sqrt L+v)$ ring operations. The block and
+tail dataflow is Lean-checked; the shared interval-tree acquisition and
+cost are ordinary. This removes repeated single-query charges, including
+unequal tails. The all-residue candidate still has the classical
+degree-plus-value table size, so the next scalar target is its aggregate
+resultant with both coefficient/value expansions avoided. All later
+batches and factor exits remain charged.
+
 The public list also permits a weaker completion-cost criterion. Fairly
 interleave its $O(n)$ resumable computations, with bit-level scheduling,
 state access and verification paid. One proof-selected guaranteed-band

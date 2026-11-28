@@ -1270,7 +1270,22 @@ minus one distinguishes this sum from the untruncated power circuit.
 These seven statements specify the required readout; they do not
 acquire it. See [the scope](../notes/sparse-jet-evaluation-formalization.md).
 
-The library now has 210 theorem-bearing modules
+[HalfExponentBinomialReadout](Wimmelbilder/HalfExponentBinomialReadout.lean)
+checks the actual even-child numerator, its unit multiple of the odd
+factorial product, and the proper gcd of both the numerator and binomial
+coefficient on the separating band. An acquired numerator residue
+suffices. The public cutoff pool and acquisition cost remain ordinary;
+see [the scope](../notes/half-exponent-binomial-readout-formalization.md).
+
+[ProgressionPrefixBlocks](Wimmelbilder/ProgressionPrefixBlocks.lean)
+checks exact prefix splitting, full blocks, residue-class blocks and their
+shifted tail, the canonical quotient and remainder, overlap and zero
+propagation over any commutative semiring.
+No invertibility premise is used. The shared query compiler and its
+total-work bound are ordinary arguments; see
+[the scope](../notes/progression-prefix-blocks-formalization.md).
+
+The library now has 212 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

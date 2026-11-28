@@ -14775,5 +14775,126 @@ $$
 Thus the numerator is an odd factorial product up to a unit, and
 its gcd equals that of $(2b)!$ on this band. The classical block
 method still costs $\widetilde O(\sqrt b\,n+\mathrm{poly}(n))$.
-The ordinary identities in this section isolate a useful early
-factor exit; they do not provide a polynomial-cost recursive update.
+HalfExponentBinomialReadout.lean now checks the numerator product
+identity, its proper gcd, the unit factorial and the binomial readout,
+including reduction of an acquired numerator modulo $N$. The signed
+cancellation and public even-cutoff argument remain ordinary. This
+factor exit does not provide a polynomial-cost recursive update.
+
+
+## 212. Shared acquisition of an entire progression-prefix family
+
+For fixed $r,D\in R=\mathbb Z/N\mathbb Z$, define
+
+$$
+                    P_{r,D}(k)=\prod_{j=0}^{k-1}(r+Dj).
+$$
+
+Given $v$ declared cutoffs $0\le k_i\le L$, all their exact residues
+can be acquired together in $\widetilde O(\sqrt L+v)$ ring operations
+with fast monic polynomial arithmetic. For $L\le N$, a conservative
+bit bound is $\widetilde O((\sqrt L+v)n^2)$. This includes construction
+and all unequal tails; it does not charge $v$ separate square-root
+computations. The progression and the cutoffs are public inputs.
+
+Choose a positive block width $\ell$ and put
+$G(X)=\prod_{j<\ell}(X+Dj)$. A product tree acquires $G$, and a
+monic remainder tree evaluates it at $x_t=r+D\ell t$ for every full
+block through $L$. Multiplying the block values successively gives
+all full-block prefixes. For $k_i=q_i\ell+s_i$, the exact identity is
+
+$$
+ P_{r,D}(k_i)
+       =\left(\prod_{t<q_i}G(x_t)\right)
+          \prod_{j<s_i}(x_{q_i}+Dj).
+$$
+
+The variable tails also share a tree. Each node $[a,b)$ stores
+$G_{[a,b)}(X)=\prod_{a\le j<b}(X+Dj)$. Decompose $[0,s_i)$
+into its canonical nodes and assign the point $x_{q_i}$ to each.
+At a fixed depth, the total node degree is at most $\ell$ and at
+most $v$ points are assigned: one query selects at most one node
+at that depth. Batch monic evaluation therefore costs
+$\widetilde O(\ell+v)$ per depth. The logarithmic tree depth,
+full-block work and output products give total
+
+$$
+ \widetilde O(\ell+L/\ell+v)
+$$
+
+ring operations and $\widetilde O((\ell+L/\ell+v)n)$ retained bits.
+For $L\ge1$, choose $\ell=\lceil\sqrt L\rceil$; when $L=0$ all
+answers are one. All polynomial divisors are monic. Neither $D$
+nor any progression factor is inverted, so nonunits and zero
+prefixes are handled exactly.
+
+ProgressionPrefixBlocks.lean checks the finite-product split,
+full-block product, quotient/remainder tail and overlap identities,
+as well as zero propagation. The interval-tree cover, monic
+evaluation algorithm and cost proof above are ordinary. Taking
+$r=1,D=2$ supplies the shared odd-prefix family used in Section 211.
+A proper gcd of an acquired output is a verified factor.
+
+This is a total-work improvement for a declared family. It does not
+make a single large prefix polynomial in $\log L$, or acquire
+different progressions and later enlarged query families for free.
+The remaining target is the aggregate product across residue
+branches without constructing their whole coefficient or value
+tables. The current shared compiler retains the classical
+square-root scale for that acquisition.
+
+
+## 213. The aggregate reduction preserves its shifted tail
+
+The aggregate-product target must include the short incomplete row.
+For a unit progression step $D$, write $L=dm+t$, with $0\le t<d$
+and $d$ a unit. Put
+
+$$
+ U=Dd,\qquad Q_m(X)=\prod_{j<m}(X+j),\qquad
+ A_{r,D,d}(X)=\prod_{s<d}\bigl(X-(r+Ds)U^{-1}\bigr).
+$$
+
+There is an exact update over $R$:
+
+$$
+ P_{r,D}(L)=
+ U^{md}\,\mathrm{Res}(A_{r,D,d},Q_m)\,
+ P_{r+Ddm,D}(t).
+$$
+
+To prove it, partition the first $dm$ indices as $s+dj$.
+Each factor is $U((r+Ds)U^{-1}+j)$. For the monic split polynomial
+$A_{r,D,d}$, the resultant in the displayed order is the product
+of $Q_m$ at those roots. This identity uses no inverse of a difference
+between roots and holds even when roots coincide modulo a factor of $N$.
+The remaining original indices give exactly the shifted tail.
+
+ProgressionPrefixBlocks.lean checks this actual residue-class
+partition and its shifted tail over any commutative semiring.
+The unit normalization and resultant interpretation here are ordinary.
+
+For $L\ge4$, take the largest power of two $d\le\sqrt L$.
+It is a unit modulo odd $N$ and leaves $t<\sqrt L$. Repeating on
+the tail gives only one descendant per level and depth
+$O(\log\log(L+4))$; lengths below four are direct products.
+Starting points are updated rather than reset, and the step $D$
+is preserved. Thus the reduction retains the original prefix family.
+
+All these parameter updates, powers and unit inverses cost polynomial
+work for $L<N$. What remains unacquired is the norm at each level.
+If $W_j$ denotes its fully charged work on the actual reached query,
+the total product work is bounded by
+
+$$
+             \sum_{j<h}W_j+h\,\mathrm{poly}(n),
+       \qquad h=O(\log\log(L+4)).
+$$
+
+A proper factor returned during a norm query stops the computation.
+Otherwise its exact value is required. Taking expectations needs no
+independence between query costs, but it does require a proved bound
+on their actual sum. Neither that polynomial bound nor a public
+compressed norm acquisition is supplied by the resultant notation.
+They remain the construction and complexity obligations for the
+unconditional factoring theorem.

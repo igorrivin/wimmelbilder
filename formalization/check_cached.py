@@ -221,6 +221,8 @@ MODULES = (
     'SemiprimeSingularStride',
     'CyclicTraceNormalization',
     'SparseJetEvaluation',
+    'HalfExponentBinomialReadout',
+    'ProgressionPrefixBlocks',
 )
 
 
