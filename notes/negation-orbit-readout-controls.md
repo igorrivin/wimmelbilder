@@ -126,10 +126,76 @@ a fresh separately charged caller-root acquisition and independent replay.
 
 ## 4. Large results
 
-The authorized fixed two-case phase is in progress. Its outcomes will be
-recorded here from the frozen result artifacts without changing sources,
-budgets or declared inputs. Until those records exist, no large completion
-or output determination is asserted by this note.
+The fixed two-case phase completed once, with two complete producer results,
+two complete caller-root acquisitions, and no caps, exceptions or retries.
+The [final summary](../code/results/negation-orbit-readout-large-summary.json)
+binds the full artifacts. These are the same saved public inputs of 2048
+and 4096 bits, with their supplied residual moduli extending to widths 3071
+and 6143 respectively.
+
+| Saved input bits | Input records | Grid cells across widths | Formal parameters | Retained queried parameters | Whole-query determined mask |
+|---|---:|---:|---:|---:|---:|
+| 2048 | 4,108 | 11,179,189 | 553,413 | 120 | 4 |
+| 4096 | 8,204 | 22,394,825 | 1,109,334 | 119 | 4 |
+
+The output order is `factor_initial`, `factor_left_half`, `quarter_matched`,
+`long_skew`. Mask 4 determines only `quarter_matched`: its parity is one
+for the 2048-bit input and zero for the 4096-bit input. Both agree with the
+previously determined coordinate of the bound baseline. The two requested
+factor-prefix coordinates and `long_skew` remain unresolved on both inputs.
+No new factor-prefix determination occurred in these two fixed controls.
+
+The baseline retained 149 and 138 queried parameters, respectively; the
+new outputs retain 120 and 119. Those counts concern the actual requested
+expressions. The total formal parameter counts increase because reflection
+refines the grids; comparing those dimensions across different variable
+sets would not measure a loss or gain in a fixed matrix's rank. The exact
+same-grid span theorem and small matrix checks establish the algebraic
+extension separately.
+
+Independent replay checked all 9,214 completed width records and 2,362,836
+orbit records. These include 128,779 reflected-root pairs and 122 exceptional
+opposite-exclusion cases. The latter were checked through 244 endpoint
+products and 168 refined lower-zero cells. The caller-root stages acquired
+and independently replayed all 12,314 saved root obligations. No large
+literal inverse evaluation or dense matrix was used.
+
+Whole-query values combine four separately retained quantities: the inherited
+residual constant, the new residual constant, the original source constant,
+and the caller-root value. An output is reported only on the intersection
+of the residual stage's determined mask and the caller stage's completed
+mask. Merely completing either acquisition is insufficient.
+
+| Saved input bits | Producer seconds | Independent replay seconds | Caller-root/source/replay seconds | Artifact seconds |
+|---|---:|---:|---:|---:|
+| 2048 | 35.205 | 171.447 | 3.437 | 185.086 |
+| 4096 | 88.810 | 940.951 | 4.936 | 321.733 |
+
+The full recorded large-phase interval is 1,756.500 seconds. It includes
+the two cases' loading, producer work, independent replay, caller-root work
+and artifact generation. It starts after CLI declaration validation and
+stops before final-summary serialization; it is not advertised as complete
+end-to-end command time. The direct independent verifier reconstructs each
+width from the original endpoint family, recording 671,972,608 endpoint
+images across the two cases. Its cost is therefore visible separately from
+the sparse producer's time. No faster verifier was substituted during the
+declared run.
+
+The producer ledgers total 51,734,571,793,777 selected bit-work units.
+The separate caller-root ledgers total 715,109,519,476 units, and archive
+formatting/encoding reports 7,214,672,838,020 selected units. These are
+explicit logical proxies, not measured instruction counts. The maximum
+reported producer payload is 9,519,676,350 bits; caller data, independent
+replay and physical Python overhead are outside that producer gauge.
+
+The full artifacts contain 1,322,884,325 raw bytes in 41 ordered chunks,
+compressed to 115,305,994 bytes. The 2048-bit case uses 13 chunks and the
+4096-bit case 28. Both encoding passes and their work are retained; the
+raw stream is concatenated before JSON parsing. The final summary is
+30,840 bytes. All source bindings, compressed chunk hashes, byte counts and
+raw offsets were checked again without rerunning a producer or arithmetic
+oracle. These are paired finite observations, not an estimated success
+probability or a general factorization rate.
 
 ## 5. Binding and reproduction
 
@@ -139,6 +205,7 @@ or output determination is asserted by this note.
 | Checker | `2a6a369d9ce44caa0eec46617bb34ae72ac86dd74d98b6985a300e1dc28754ca` |
 | Declaration | `00589b9c496ca94927abfc5e2f40ecb1c4bf791e045cded49ad0ad2b92e299e5` |
 | Small result | `8f9fb4d3f097c13dc8f1f125daff63ca894a80503b83c9d83a8edf0ced1cb295` |
+| Large summary | `dedb0cb1b05282ed7bc515da342e9ef510f77e88c0109f9b2f223d7871863eba` |
 
 The executed phases use these commands:
 

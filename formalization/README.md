@@ -633,7 +633,15 @@ random success probability and the elimination cost remain ordinary
 proofs. Its target and registered umbrella passed on the first attempt;
 the printed axioms are `propext` and `Quot.sound` only.
 
-The library now has 124 theorem-bearing modules
+[OrbitAlignmentSeparation](Wimmelbilder/OrbitAlignmentSeparation.lean)
+checks the actual finite orbit functional, cancellation on involutively
+aligned mask rows, separation from their linear span, and the concrete
+integer inequalities used by the scale-three example. The dyadic group
+realization, target pairing and cell aggregation remain ordinary proofs.
+Its target and registered umbrella passed after parenthesization and
+import repairs; all printed axioms are standard.
+
+The library now has 125 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

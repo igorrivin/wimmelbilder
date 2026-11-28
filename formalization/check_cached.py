@@ -135,6 +135,7 @@ MODULES = (
     'WeightedSymmetricReadout',
     'SuccessWeightedProfileCap',
     'CompressedKernelCertificate',
+    'OrbitAlignmentSeparation',
 )
 
 

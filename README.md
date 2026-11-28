@@ -20,6 +20,8 @@ Exact multiplicative alignment of two interval unions now has an implemented det
 
 The alignment construction now extends theoretically to every union of cells in a supplied partition. At most $4E^2$ candidate scales cover all nonconstant alignments among its $2^E$ masks; graph components and their pairwise equations encode all those root relations. Random compression with an exact kernel check improves their elimination bound from $O(E^8)$ to expected $O(E^6)$ binary operations. A separate shared-mask symmetry test can read weighted rectangle families before constructing their Cartesian grid.
 
+A family with at most seven cells gives a new root-readable combination of five source-prefix counts, outside the four-scale alignment span at every width $k\ge5$. An explicit eight-point witness proves that separation even after refinement; its finite orbit algebra is Lean-checked.
+
 For a specified nested interval family, three public origins reduce every residual at one selected width to $[N\equiv1\pmod8]$. Three uniform origins expose a fixed root-readable block with probability at least $21/256$, independently of scale. The remaining widths and root obligations stay explicit.
 
 **The next target is a stronger residual evaluator or joint contraction with [polynomial expected total work](notes/expected-visited-contraction.md) for each fixed input, along its actually visited prefixes.** Rare expensive seeds are allowed; shared acquisition, rejected attempts and verification all remain charged. The score obstruction concerns the current cost estimate, not actual runtime or arbitrary tensor contraction. Numerical results remain in the working notes.

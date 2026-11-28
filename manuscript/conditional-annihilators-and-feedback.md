@@ -7484,3 +7484,85 @@ successful capped ideal path. Combined with the half-mass profile cap,
 this gives success at least $3\sigma(n)/8$ and expected work at most
 $8Q(n,B)/(3\sigma(n))$, when $Q$ includes those bounded sketches
 and all other guarded work. No additional profile moment is needed.
+
+## 117. A new alignment equation for five source prefixes
+
+The complete alignment catalogue supplies strictly more information
+than the four involutive scales on a fixed, constant-size partition.
+The separation persists under every refinement representing the same
+masks. This is a statement about those alignment equations; additional
+product exclusions, row/column counts and inter-width lifts are outside
+the comparison.
+
+Let $M=2^k$, $P=M/2$, $k\ge5$, and use odd indices $j$ for
+physical residues $2j+1$. Set
+$$
+ B=[0,P/4+1),\qquad A=\{j:3j+1\bmod P\in B\}.
+$$
+Physical multiplication by three carries $A$ onto $B$. There are
+three source bands:
+$$
+ A=[0,b_0)\sqcup[a_1,b_1)\sqcup[a_2,b_2),
+$$
+where
+$$
+ b_0=\lceil P/12\rceil,\quad
+ a_1=\lceil(P-1)/3\rceil,\quad b_1=\lceil5P/12\rceil,\quad
+ a_2=\lceil(2P-1)/3\rceil,\quad b_2=3P/4.
+$$
+They follow by solving $tP\le3j+1<tP+P/4+1$ for
+$t=0,1,2$. All endpoints, including those of $B$ and the full
+circle, define at most seven cells and have $O(k)$ bits.
+In the kernel and root formulas, the same mask letters denote their
+corresponding physical odd residues.
+
+Put
+$$
+ H_4=\{1,-1,1+M/2,M/2-1\},\qquad y=M/8+1,
+$$
+and form the eight ordered points
+$$
+                   \mathcal O=\{(g,gy),(gy,g):g\in H_4\}.
+$$
+The four-element group $H_4$ consists of involutions. The orbits
+of $1$ and $y$ are distinct: each has exactly one representative
+in physical $B=\{1,3,\ldots,M/4+1\}$, respectively $1$ and
+$y$. Their other representatives are outside that interval, as the
+inequalities with $M=8D$, $D\ge4$ show. Thus the eight ordered
+points are distinct.
+
+For each $s\in H_4$, the map $T_s(a,b)=(sb,sa)$ permutes
+$\mathcal O$ without fixed points and preserves every aligned
+rectangle $U\times sU$. Its coefficient pairing therefore vanishes:
+$$
+       \sum_{(a,b)\in\mathcal O}[a\in U][b\in sU]=0\pmod2.
+$$
+This annihilates all four-scale alignment rows and their linear
+combinations; the whole-domain row also has pairing zero. Aggregate
+these eight point indicators into any partition's cell-pair coordinates.
+The resulting homogeneous witness remains valid under refinement.
+
+In contrast, the only point of $\mathcal O$ in $A\times B$ is
+$(1,y)$. Target membership forces $g=1$ in either orientation;
+$1\in A$ because $3\in B$, whereas $y\notin A$ because
+$3y=3M/8+3$ lies beyond $B$ and below $M$. Hence the pairing
+with this target row is one. It cannot lie in the four-scale span.
+The finite orbit linearity, involutive cancellation, general span
+obstruction and concrete interval inequalities are Lean-checked in
+`OrbitAlignmentSeparation`; the dyadic realization and cell aggregation
+above are ordinary proofs.
+
+The complete catalogue does contain the target row, with value
+$$
+ K_M(N;A,B)=\#\{a\in A:a^2=3^{-1}N\bmod M\}\bmod2.
+$$
+Define ordinary source-prefix queries $F(t)=K_M(N;[0,t),B)$.
+Their five-term sum
+$$
+             F(b_0)+F(a_1)+F(b_1)+F(a_2)+F(b_2)
+$$
+is exactly the newly determined target. Thus shared alignment yields
+a new known linear combination of a constant-size prefix family.
+It need not determine any specified individual prefix, and this family
+is not identified with the factor-prefix boxes without a further
+arithmetic argument.

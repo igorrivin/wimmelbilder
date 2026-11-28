@@ -244,8 +244,27 @@ the all-scale alignment span already equals the four-symmetry span.
 Uniform partitions test acquisition but cannot show a new row from
 this extension in that range. The prototype therefore also includes
 nonuniform endpoints from the three-band preimage construction, where
-the unique scale three is acquired. Exact span comparisons must still
-establish whether that different alignment adds useful information.
+the unique scale three is acquired. The comparison must use the same
+partition and preserve every requested output coordinate.
+
+The [eight-point separation proof](cell-union-new-information.md) now
+settles the four-scale comparison analytically: at every width $k\ge5$,
+the three-band matched rectangle supplies a new row, including on every
+refinement. It gives one new known combination of five ordinary
+source-prefix queries on at most seven cells. Its finite orbit algebra
+and interval inequalities are Lean-checked. The numerical comparison
+will verify acquisition and certificates; it is no longer needed to
+guess whether that row is independent. The broader old compiler also
+contains product and lift constraints, so gain over that menu and gain
+on the actual saved factor-prefix families still need their own checks.
+
+The next actual-prefix composition groups all retained inverse queries
+by width and compiles each entire output coefficient vector on the common
+active-endpoint partition. It charges extraction and every failed attempt,
+retains every unresolved remainder, and falls back to the original whole
+width group on a cap. This uses the acquired active descriptors without
+reconstructing the old full grid. The single-width implementation and
+independent checker must pass their declared controls first.
 
 The following structural checkpoint is a decomposition/progress theorem:
 do the reached prefix expressions admit enough such aligned pieces while
