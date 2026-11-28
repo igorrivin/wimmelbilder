@@ -1,0 +1,22 @@
+{
+  "scope": "Closing stdout ledgers from the four once-only declared commands; no rerun or inferred work.",
+  "prepare": {
+    "binding": {"path": "code/results/sparse-copy-intersection-preparation.json", "bytes": 1698, "sha256": "cd81d344d43076d3c9f79d16999950eeab6b6d8f0c4b8da5224f6eda5a3271be"},
+    "closing_packaging": {"json_objects": 122, "bit_work": 1090357728, "measured_bytes": 3182, "emission_attempt_bytes": 3045, "emitted_bytes": 3045, "compression_input_bytes": 1347, "hash_bytes": 119997}
+  },
+  "declare": {
+    "binding": {"path": "code/results/sparse-copy-intersection-declaration.json", "bytes": 451479, "sha256": "bc01bc11c837e9074b583247169ff09c36ba05a7c43721bc7747610986d02dca"},
+    "closing_packaging": {"hash_bytes": 594563, "bit_work": 265716189856, "recipe_reserved_bits": 64000000, "recipe_acquisition_bit_work": 100000000, "json_objects": 11205, "measured_bytes": 451478, "emission_attempt_bytes": 451479, "emitted_bytes": 451479},
+    "loading_work": {"reference_storage": 1, "operations": 1719, "bit_work": 1292928, "live_bits": 1157248, "peak_bits": 1157248, "input_bytes": 1698, "input_integer_conversion": 20}
+  },
+  "small": {
+    "binding": {"path": "code/results/sparse-copy-intersection-small.json", "bytes": 65749, "sha256": "28886ae60ca69035547bcc3b3d96a28473d4e0a8e1dcddf908ff60d54d283b9c"},
+    "closing_packaging": {"hash_bytes": 1091714, "bit_work": 876499552, "recipe_reserved_bits": 64000000, "recipe_acquisition_bit_work": 100000000, "json_objects": 139071, "measured_bytes": 1373558, "emission_attempt_bytes": 1373759, "emitted_bytes": 1373759, "compression_input_bytes": 918430},
+    "closing_loading": {"reference_storage": 1, "operations": 456207, "bit_work": 24121632768, "live_bits": 29943232, "peak_bits": 29943232, "input_bytes": 451479, "input_integer_conversion": 4727}
+  },
+  "large": {
+    "binding": {"path": "code/results/sparse-copy-intersection-large.json", "bytes": 7372, "sha256": "6cf70004b7b944ec717b9c65f4f8d7556fe99daac59a9c812db1f076724f5be1"},
+    "closing_packaging": {"hash_bytes": 1211659, "bit_work": 1482017558240, "recipe_reserved_bits": 64000000, "recipe_acquisition_bit_work": 100000000, "json_objects": 30630, "measured_bytes": 2170570, "emission_attempt_bytes": 2170595, "emitted_bytes": 2170595, "compression_input_bytes": 2104004},
+    "closing_loading": {"reference_storage": 2, "operations": 523275, "bit_work": 24132892352, "live_bits": 35199744, "peak_bits": 35199744, "input_bytes": 517228, "input_integer_conversion": 5855, "input_float_conversion": 190}
+  }
+}

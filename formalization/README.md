@@ -956,7 +956,14 @@ once, and projected transport rows receive the proved scalar correction.
 The finite-sum proof does not acquire the point set or compact evaluations;
 see [the scope note](../notes/public-point-kernel-projection-formalization.md).
 
-The library now has 167 theorem-bearing modules
+[PairedOverlapPolarSpan](Wimmelbilder/PairedOverlapPolarSpan.lean)
+proves equality of the paired-overlap and scaled-alignment polar spans
+after adjoining ordinary symmetric polars, including actual tensor rows
+and inverse-domain reparameterization. Catalogue coverage and acquisition
+cost remain ordinary applications; see
+[the scope note](../notes/paired-overlap-polar-span-formalization.md).
+
+The library now has 168 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

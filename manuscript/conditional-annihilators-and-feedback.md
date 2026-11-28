@@ -10794,7 +10794,7 @@ gain means a new relation in the remaining diagonal target quotient.
 The sharper sparse bound gives a concrete expected-work ledger. For a
 fixed input $N$, let $\mathcal D_N$ index distinct completed template
 acquisitions, keyed by the atom partition version and relative scale.
-Let $r_v$ be their atom counts, and put
+Their modulus widths are at most $n$. Let $r_v$ be their atom counts, and put
 
 $$
  L_N=\sum_{v\in\mathcal D_N}\bigl(1+r_v\log_2(r_v+2)\bigr).
@@ -10816,3 +10816,134 @@ query multiplier is inserted. Rare large acquisitions are allowed by
 the expectation, and the successful-path cap theorem allows a moment
 bound only on verified completion paths. The arithmetic selection law
 must still establish the required total cost and completion probability.
+
+## 156. Complete alignment acquisition with sparse components
+
+The paired-overlap zero rows introduce no additional information once
+the complete scaled-alignment polar menu and ordinary symmetry are
+available. Indeed, for $f\in D_\beta$ and
+$g\in D_{\beta^{-1}}$, put $h=T_{\beta^{-1}}g\in D_\beta$.
+Then $g=T_\beta h$ and
+
+$$
+ \begin{aligned}
+ f\otimes g+T_\beta f\otimes T_{\beta^{-1}}g
+  ={}& f\otimes T_\beta h+h\otimes T_\beta f\\
+     &+T_\beta f\otimes h+h\otimes T_\beta f.
+ \end{aligned}
+$$
+
+The first line is a scaled-alignment polar, and the second an ordinary
+symmetric polar. Conversely the same identity expresses the alignment
+polar using the paired row and the symmetric polar. Their row spans
+therefore agree after adjoining that common symmetric subspace.
+The scaled-alignment diagonals still require their separate root values.
+This comparison concerns the complete specified menus; it does not
+identify arbitrary joint-copy dependencies with pairwise overlaps.
+`PairedOverlapPolarSpan.lean` proves the actual bilinear span equality,
+its tensor-product instance and the inverse-domain reparameterization.
+Neither symmetry of the row map nor involutivity of the transport is
+assumed in that coefficient theorem.
+
+For a supplied cyclic partition into $E$ odd-index intervals, the
+existing boundary-anchor construction gives at most $4E^2$ raw scales
+covering every proper nonempty aligned cell union. If the atom space
+has proper support, every nonzero $D_\beta$ supplies such a union and
+hence a catalogue scale. For the full partition, a noncatalogue scale
+can have only the constant domain $\mathrm{span}\{\mathbf1\}$;
+its sole aligned diagonal is the already known whole-domain count.
+Thus no scale sampling is needed to acquire this complete class.
+
+Replace each dense overlap graph in the full alignment construction by
+the sparse compiler of Section 153. Its components are exactly the old
+aligned pairs $\beta A_C=B_C$. Acquire the roots of $\beta^{-1}N$
+once per scale and route them to source components, obtaining
+
+$$
+ \kappa_N(A_C,B_C)=r_C,\qquad
+ \kappa_N(A_C,B_D)+\kappa_N(A_D,B_C)=0\quad(C\ne D).
+$$
+
+Diagonal and polar expansion still generates every aligned-union
+identity, with the same constants. Across $O(E^2)$ scales, sparse
+component acquisition costs
+$O(E^3(n+1)^2\log(E+2))$ schoolbook bit work. Candidate construction,
+deduplication and shared root acquisition add $O(E^2(n+1)^2)$.
+
+There remain $O(E^4)$ raw row incidences. The previously proved exact
+randomized compression therefore retains its expected $O(E^6)$ binary
+elimination bound, including its full kernel acceptance check. With
+$q$ supplied output tests, the combined bound is
+
+$$
+ O\bigl(E^3(n+1)^2\log(E+2)+E^6+qE^4\bigr).
+$$
+
+The sketches have constant success probability for each fixed acquired
+matrix; arithmetic and root acquisition occur once before their retries.
+Proof references remain shared, rather than expanding every intermediate
+certificate into all original rows. For $E=O(n)$ and $q=O(n)$ this
+is $O(n^6)$ expected work for one supplied partition. Rebuilding at
+$O(n)$ visited partitions instead gives the conservative $O(n^7)$
+bound for this acquisition stage. Further reuse needs its own charged
+whole-path bound.
+
+The paired/polar identity also survives public point projection, with
+the corrections of Section 155 on every whole row. Cropping need not
+commute with transport. Acquiring alignments of a newly cropped atom
+algebra instead requires its own refined endpoint partition and cost.
+The completed acquisition determines exactly which outputs follow from
+the alignment menu; it does not assert that every required factor-prefix
+output belongs to that span. That target membership, or an effective
+enrichment of the menu, remains the next arithmetic question.
+
+## 157. A retirement-size moment for shared acquisition
+
+There is a more precise first-moment bound for the sparse compiler.
+In one completed invocation, let $k_1,\ldots,k_t$ be the sizes of
+groups retired by sealing or forcing into OUT. These groups partition
+the $2r$ original vertices. Every selected group is either retired or
+merged with an active group at least as large. Thus the selected-atom
+work $S$ satisfies
+
+$$
+                  S=2r+\sum_{\text{merges}}a,
+$$
+
+where $a$ is the selected size in a merge with size $b\ge a$.
+For $F(k)=k\log_2 k$,
+
+$$
+ F(a+b)-F(a)-F(b)
+   =a\log_2(1+b/a)+b\log_2(1+a/b)\ge2a.
+$$
+
+The first term is at least $a$, and the second is at least $a$ by
+$\log_2(1+x)\ge x$ on $[0,1]$. Track the sum of $F$ over active
+groups and a ledger of retired groups. Retirement transfers potential
+to that ledger; only merges increase the total. The initial singleton
+potential is zero, so
+
+$$
+                   S\le2r+\frac12\sum_j k_j\log_2 k_j.
+$$
+
+Forced groups remain separate ledger entries: OUT need not be connected.
+If all retired groups have size at most $B$, the bound becomes
+$S\le r(2+\log_2 B)$. For a uniformly chosen original vertex, the
+mean logarithm of its retirement-group size is
+$(2r)^{-1}\sum_j k_j\log_2 k_j$; this is a size-weighted mean.
+
+Consequently Section 155's expected-acquisition ledger can be sharpened
+to $\mathbb E[C_N]\le\mathbb E[A_N]+O((n+1)^2\mathbb E[J_N])$,
+where
+
+$$
+ J_N=\sum_{v\in\mathcal D_N}
+       \left(1+2r_v+\frac12\sum_j k_{v,j}\log_2 k_{v,j}\right).
+$$
+
+All failures and other work remain in $A_N$. Random atom counts and
+retirement patterns stay jointly inside the expectation. This ordinary
+amortized theorem permits averaging over actual shared-group structure;
+it does not supply the outer selection law or useful-prefix probability.

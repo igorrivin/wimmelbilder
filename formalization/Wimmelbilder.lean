@@ -165,3 +165,4 @@ import Wimmelbilder.FiniteSupportAtomReduction
 import Wimmelbilder.OutsideKernelAmalgamation
 import Wimmelbilder.LabelledGramDescent
 import Wimmelbilder.PublicPointKernelProjection
+import Wimmelbilder.PairedOverlapPolarSpan

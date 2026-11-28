@@ -105,8 +105,11 @@ for the default path without count preflight and with $O(n)$-bit raw scales.
 The complete pairwise graph need not be expanded. Relative-scale templates
 can be shared for a fixed partition; their lifting and the later Gram
 constraints still enter the cost. The [pure core](sparse-copy-intersection-implementation.md)
-is implemented; independent certificate replay at small and actual
-2048/4096-bit widths is the next numerical checkpoint.
+has now passed [independent certificate replay](sparse-copy-intersection-controls.md)
+on all 189 prescribed small outcomes and twelve complete 2048/4096-bit
+cases. The wide reference acquires the entire overlap graph by floor
+counts and checks every sparse witness and seal. This closes the declared
+pairwise acquisition checkpoint; it does not establish prefix gain.
 
 The [paired-overlap and point quotient](transport-convolution-and-point-quotient.md)
 specifies the next gain test. Two compatible copy equalities acquire a
@@ -128,6 +131,26 @@ $A_N$. Small successful-path means can be used with the existing caps
 and restart theorem; no independence of size and useful gain is assumed.
 Proving those means and useful success for the actual prefix policy is
 the remaining probabilistic step.
+
+The [complete alignment reduction](sparse-complete-alignment-acquisition.md)
+removes one redundant branch: paired-overlap zero rows equal scaled
+alignment polars modulo ordinary symmetry. Their full scale range is
+already covered by the boundary-anchor catalogue. Replacing its dense
+graphs with sparse components gives expected
+$O(E^3(n+1)^2\log(E+2)+E^6+qE^4)$ acquisition and output testing on a
+supplied partition. For $E,q=O(n)$ this is $O(n^6)$ for that stage;
+rebuilding at $O(n)$ reached partitions costs $O(n^7)$ conservatively.
+The next decision is therefore actual target membership in this complete
+menu, or enrichment by additional readable rows and joint dependencies.
+Resampling paired-overlap scales alone cannot enlarge an already
+completed all-scale alignment span.
+
+The [retirement-size moment](sparse-retirement-moment.md) further bounds
+actual sparse visits by $2r+\frac12\sum_j k_j\log_2 k_j$, where the
+retired groups partition the original vertices. Small retired groups
+therefore reduce the paid acquisition mean. This refines the cost side
+of the averaging theorem; the target-membership/progress condition is
+unchanged.
 
 The [base-five refinement](base-five-quarter-prefix.md) supplies another
 readable block: two compact-mask calls per descriptor, physical half and

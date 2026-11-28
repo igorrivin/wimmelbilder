@@ -178,6 +178,7 @@ MODULES = (
     'OutsideKernelAmalgamation',
     'LabelledGramDescent',
     'PublicPointKernelProjection',
+    'PairedOverlapPolarSpan',
 )
 
 

@@ -1295,6 +1295,11 @@ complete intersection of two scaled disjoint-interval atom spaces using
 integer boundary certificates. It has no domain enumeration or dense
 overlap table. The [implementation contract](../notes/sparse-copy-intersection-implementation.md)
 records its API, atomic resource prefixes and sharper
-$O((n+1)^2(1+r\log(r+2)))$ schoolbook bound. Source and independent
-static review are complete; numerical certificate controls are a separate
-pending checkpoint.
+$O((n+1)^2(1+r\log(r+2)))$ schoolbook bound. Its independent
+[certificate controls](../notes/sparse-copy-intersection-controls.md)
+passed all 189 prescribed small outcomes and all twelve 2048/4096-bit
+cases, including atom counts growing with the width. The wide reference
+checks every overlap by floor counts and replays every sparse event.
+These are complete two-copy intersections; no factor-prefix gain is
+claimed. The bound implementation contract retains its earlier
+source-review checkpoint.
