@@ -195,6 +195,7 @@ MODULES = (
     'HypothesisRefutationReadout',
     'ConditionalPotentialCost',
     'HarmonicMassPotential',
+    'FixedOverlayQuotientCount',
 )
 
 

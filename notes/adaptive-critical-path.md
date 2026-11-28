@@ -24,6 +24,27 @@ retained profiles and failures; separate mean profile and initial-progress
 estimates do not suffice. The remaining arithmetic task is to acquire
 relations satisfying one of these laws.
 
+[Fixed modular overlays](fixed-overlay-alignment-acquisition.md) provide
+a broader polynomial acquisition interface. Keep $e$ interval base cells
+and overlay a fixed number $k$ of modular predicates: at most $e2^k$
+Boolean atoms preserve all original queries, even for numerically large
+multipliers. Lean checks the exact finite quotient-count correspondence and realized
+atom bound. Unique-quotient encodings reduce atom and overlap counts to
+lattice counting in dimensions at most $k+1$ and $2k+2$. A proved
+fixed-dimensional counting algorithm therefore supplies complete valued
+readout for any paid polynomial-size list of declared scales. This is an
+ordinary construction, not the implemented interval engine or an all-scale
+catalogue. It changes acquisition without supplying the required gain law.
+
+The [nine/seven packet calculation](nine-seven-baseline-dual-separation.md)
+shows why the next search must test joint query progress. One supplied
+diagonal breaks a paired low-cell triangle dual, but a wrapped triangle
+with zero original-query signature repairs it. In general the local gain
+is the rank of the packet map on the baseline kernel minus its rank on
+the zero-query subspace. A useful family must prevent those joint repairs;
+ambient rank growth alone is insufficient. Complete scale-component and
+multi-scale families remain possible extensions.
+
 Two conditional bounds now separate large accepted gains from persistent
 small gains. The accepted-trial bound is
 $\widetilde O(n^6/\rho)$ **without a movement-moment hypothesis**.

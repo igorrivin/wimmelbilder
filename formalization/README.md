@@ -1069,7 +1069,14 @@ is at most $n$ for $M\le2^n$. The finite conditional mass-loss law then
 gives paid cost at most $A(n)n$ plus explicit overhead; see
 [the scope note](../notes/harmonic-mass-potential-formalization.md).
 
-The library now has 184 theorem-bearing modules
+[FixedOverlayQuotientCount](Wimmelbilder/FixedOverlayQuotientCount.lean)
+constructs the simultaneous canonical-quotient equivalence for modular-band
+atoms, proves its exact count and unique integer quotients, and bounds
+realized base-cell/predicate labels by $e2^k$. The fixed-dimensional counting
+algorithm and declared-scale acquisition are ordinary; see
+[the scope note](../notes/fixed-overlay-quotient-count-formalization.md).
+
+The library now has 185 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

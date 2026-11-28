@@ -12213,3 +12213,135 @@ from positive nested integer masses and their fractional-loss premise.
 For normalized path weights this bound is $A(n)n$ plus expected overhead.
 The last step to mass one is included, with $V(1)=0$. This is a potential
 for analysis; the algorithm does not enumerate or evaluate its harmonic sum.
+
+## 178. A useful packet test must exclude zero-query repairs
+
+The support obstruction of Section 176 can be escaped without obtaining a
+local relation. Let the bit length be even, $L=2^{n/2-1}\ge256$,
+$K=4L^2$, and assume the smaller factor is in $[L,S]$. At the class
+median $c$, write $A_+=[c,S]$ and $B_+=[b_0,b_1]$ for the upper
+safe source and window. Set
+
+$$
+ I=[\max(9c,7b_0),\min(9S,7b_1)],\qquad
+ W=I\cap(2\mathbb Z+1),\qquad U=9^{-1}W,\quad V=7^{-1}W.
+$$
+
+Here $S\ge45L/32$, $c\le157S/180$, and $Z=\sqrt{63N}$ lies
+strictly more than 18 from both ends of $I$. For example,
+$Z-9c>S/20\ge18$ and
+$7b_1-Z>(221/2512)S-7>18$; the other margins follow from
+$b_0\le S+2$ and $N<(S+1)^2$. The low preimage pieces $U_0,V_0$
+are therefore nonsingleton cells whose product range strictly straddles
+$N$. All wrapped pieces lie outside the original source and window masks.
+Cross-family pieces other than the two low pieces have distinct rational
+offsets separated by at least $K/63$; the low pieces lie in disjoint
+source and window masks. Pieces within each family are also disjoint.
+
+The final outside cell $H_*$ has odd-extrema width at least
+$K/9-2L-3$. Its product ranges with these cells have width at least
+$K-1$. Hence the unknown-edge graph has an upper triangle through
+$U_0,V_0,H_*$ and a lower triangle through the unchanged lower source,
+window and $H_*$. The packet diagonal $D=\mathbf1_U\otimes\mathbf1_V$
+pairs with these cycles as one and zero respectively. It is a new
+ambient constraint beyond the named baseline and count-one promise.
+
+Nevertheless, the last wrapped cells $U_8,V_6$ are nonsingletons with
+minima exceeding $8K/9,6K/7$. Their product-range width exceeds
+$220K/63$, leaving their mutual edge unknown. Their triangle with $H_*$
+has zero signature on both original obligations but pairs to one with $D$.
+Adding this triangle to the original pair repairs the dual. The baseline
+plus this single supplied diagonal still admits both original one-hot
+vectors and retains the full candidate mass. Further component generators
+and scales can detect the repaired vector; they are outside this conclusion.
+
+More generally, let $\mathcal Z$ be the baseline homogeneous space,
+$Q$ its original-query map, and $R$ the joint pairing map of the added
+packet rows. With $\mathcal Z_0=\mathcal Z\cap\ker Q$, the gain in
+original local relation dimension is
+
+$$
+ \dim Q(\mathcal Z)-\dim Q(\mathcal Z\cap\ker R)
+ =\mathrm{rank}(R|\mathcal Z)-\mathrm{rank}(R|\mathcal Z_0).
+$$
+
+Indeed a perturbation retains its original query signature while killing
+the new rows exactly when a zero-query perturbation can cancel its entire
+$R$-image. The packet above makes both ranks one. For a family of packets,
+their joint image must therefore be tested after accounting for zero-query
+repairs; separate ambient rank gains do not suffice.
+
+## 179. Fixed modular overlays avoid enumeration of preimage runs
+
+Large numerical multipliers need not force large interval partitions when
+only a fixed number of modular predicates is retained. Write physical odd
+residues as $x=2u+1$, with $0\le u<P=2^{n-1}$. Preserve an interval
+partition of $e$ base cells containing all original source/window endpoints,
+and overlay $k$ predicates
+
+$$
+ F_j(u)=[L_j\le(a_ju+b_j)\bmod P<U_j],
+ \qquad 0\le a_j,b_j<P,\quad0\le L_j\le U_j\le P.
+$$
+
+Fix $k$ independently of the input width. Intersecting each base cell with
+the Boolean truth patterns gives at most $E=e2^k$ nonempty atoms. Every
+old safe query remains a union of these atoms. A false predicate splits
+into its two disjoint complementary bands; across all patterns there are
+at most $3^k$ band choices per base cell.
+
+For base interval $[s,t)$ and chosen bands $[\ell_j,r_j)$, use the
+bounded rational polytope
+
+$$
+ s\le u\le t-1,\qquad
+ Pz_j+\ell_j\le a_ju+b_j\le Pz_j+r_j-1.
+$$
+
+An admitted integer $u$ has exactly one tuple of integer quotient
+coordinates, $z_j=\lfloor(a_ju+b_j)/P\rfloor$. Conversely the displayed
+inequalities force those quotients and the required remainders. This is
+a bijection, so its lattice-point count is the desired band count.
+FixedOverlayQuotientCount.lean constructs this simultaneous finite
+equivalence, proves that unrestricted integer quotients are canonical,
+and checks exact finite counts, disjoint complementary bands and the
+realized-label bound $e2^k$. Polytope acquisition and its complexity remain
+ordinary applications.
+Dimension is at most $k+1$ and the binary input size is $O_k(n)$.
+Exact counting is polynomial for fixed dimension by
+[Barvinok–Pommersheim, Theorem 4.4 and Algorithm 5.2](https://library.slmath.org/books/Book38/files/barvinok.pdf).
+
+For a declared odd scale $\beta$, counting the overlap of two transformed
+atoms imposes the left $k$ predicates, the target base interval, and the
+right $k$ predicates composed with
+$u\mapsto\beta u+(\beta-1)/2\pmod P$. Composition is still affine
+modulo $P$ after paying for coefficient reduction. The same construction
+uses at most $2k+1$ quotient coordinates, hence dimension at most $2k+2$.
+Multiplication by $\beta$ is bijective, so this count gives the exact
+overlap without multiplicity.
+
+These counts acquire the complete bipartite atom graph for each supplied
+scale. Its components give the whole aligned subspace for that scale.
+Diagonal values use at most four dyadic roots of $\beta x^2=N$; same-scale
+polars have value zero. Atom counts give margins and recognize singletons;
+binary search with interval-clipped counts acquires extrema and point-star
+corrections. Extrema give sound, possibly incomplete range-zero tests even
+for noncontiguous atoms. Original queries and their exact scalar
+corrections are retained throughout.
+
+For a supplied list of $m$ scales, this uses $O_k(e+nE+mE^2)$
+fixed-dimensional counts and polynomial graph, root, tensor and binary
+elimination work. Thus acquisition of the complete local relation space
+for this declared menu is polynomial in $n,e,m,q$ at fixed $k$, even when
+the numerical multipliers are large. This is an ordinary construction
+using the counting algorithm, not a claim that the existing interval
+implementation already executes it.
+
+Completeness concerns the declared scales. The interval endpoint catalogue
+does not transfer automatically to these Boolean atoms, and arbitrary
+inverse-kernel rectangle counts have not been acquired. Preserving an
+unbounded number of overlays also invalidates the fixed-dimension bound.
+A fresh fixed-size overlay can retain certified interval candidate filters
+while discarding its global rows, with the associated transport paid. The
+remaining arithmetic target is useful original-query progress relative
+to the complete cost of this actual policy.
