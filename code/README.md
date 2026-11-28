@@ -1094,3 +1094,22 @@ with this stage's result destinations absent:
 The large phase requires the matching small result. It uses exactly the
 two saved pregrid families and a geometric budget declared before the
 run. Preserve all source bindings, capped outcomes and existing artifacts.
+
+The [cell-union alignment compiler](cell_union_alignment.py) acquires the
+whole-domain and all exact cell-union alignment equations on one supplied
+partition. Its independent [V2 checker](check_cell_union_alignment_v2.py)
+completed 179 regular small cases and verified 21 cap exits, followed by
+all twelve declared 2048/4096-bit modular controls. The initial V1 driver
+failed while serializing timing metadata after its first successful case;
+V2 reused that bound result without another producer call and executed
+only the remaining 199 small cases. All versions and the failure remain
+preserved: 212 distinct producer calls overall.
+
+The [small](results/cell-union-alignment-v2-small.json) and
+[large](results/cell-union-alignment-v2-large.json) summaries bind every
+certificate. On the nonuniform large grid, the full menu had rank 32 versus
+30 for the four-scale menu and determined an XOR of five separate prefix
+queries; each individual prefix remained unresolved. These are modular
+representation controls, not factorization results. See the
+[controls note](../notes/cell-union-alignment-controls.md) and
+[repair accounting](../notes/cell-union-alignment-checker-repair.md).

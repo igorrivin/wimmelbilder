@@ -224,9 +224,11 @@ every nonconstant alignment among all $2^E$ masks in a supplied
 partition. A bipartite cell graph and its component equations encode
 all aligned unions. The complete finite alignment span therefore has
 polynomial acquisition, with explicit graph, root, row and elimination
-costs. Its next bounded checkpoint is a certifying prototype checked
-against all-unit small references, then declared large modular-width
-partitions. Requested-output span membership is the readout criterion;
+costs. Its certifying prototype now passes independent small references
+and all twelve declared 2048/4096-bit modular-width controls; the
+[controls note](cell-union-alignment-controls.md) retains the original
+packaging failure and the corrected checker's saved-case reuse.
+Requested-output span membership is the readout criterion;
 full determination of every cell is a stronger diagnostic.
 
 The [exact random-compression refinement](randomized-sparse-alignment-elimination.md)
@@ -253,8 +255,8 @@ the three-band matched rectangle supplies a new row, including on every
 refinement. It gives one new known combination of five ordinary
 source-prefix queries on at most seven cells. Its finite orbit algebra
 and interval inequalities are Lean-checked. The numerical comparison
-will verify acquisition and certificates; it is no longer needed to
-guess whether that row is independent. The broader old compiler also
+now verifies acquisition and certificates, including this gain at both
+large widths. The broader old compiler also
 contains product and lift constraints, so gain over that menu and gain
 on the actual saved factor-prefix families still need their own checks.
 
@@ -264,7 +266,39 @@ active-endpoint partition. It charges extraction and every failed attempt,
 retains every unresolved remainder, and falls back to the original whole
 width group on a cap. This uses the acquired active descriptors without
 reconstructing the old full grid. The single-width implementation and
-independent checker must pass their declared controls first.
+independent checker have passed their declared controls; the composition
+must still pay for the actual retained family.
+
+A second representation now avoids expanding modular masks into interval
+bands. The [exact generating-function recurrence](modular-mask-generating-functions.md)
+evaluates one compact modular-affine interval mask in polynomial work,
+including singular field points. Its actual weighted-floor identity is
+Lean-checked. Explicit binary fields and fixed-family identity bounds are
+proved. The next implementation checkpoint is the exact evaluator with
+independent finite-sum checks and declared wide arithmetic controls.
+This changes acquisition cost; arithmetic prefix readability still needs
+its own theorem.
+
+The [shared-width basis](shared-width-mask-tensor-readout.md) now lifts
+every original interval query directly to one fixed top modulus. For
+$R$ features and $C$ supplied scales, at most $(C+1)R$ compact
+descriptors acquire the binary coordinates for every diagonal/polar root
+row. Their tensor products use $d^2$ coordinates, without an interval-cell
+partition. The two-index recovery algebra is Lean-checked; exact mask
+evaluation, random basis acquisition and total bit bounds are ordinary
+proofs. Implementing and checking the mask evaluator is the next concrete
+step toward this representation.
+
+The [orbit and progress criterion](shared-mask-progress-criterion.md)
+then gives a useful route distinction. Four scales $1,3,5,7$ already span
+the full arbitrary-mask coefficient space, so a growing scale catalogue
+is not inherently necessary. Full mask closure can nevertheless be
+exponential. For a fixed actual target block, track instead the quotient
+dimension $\delta_t$ left outside the acquired source span, measuring old
+and new rows in one common feature basis. A conditional positive drift
+of this bounded defect, paired with a bound on complete update cost on
+successful seeds, supplies the required successful-only first moment.
+The actual acquisition policy and its drift remain to be constructed.
 
 The following structural checkpoint is a decomposition/progress theorem:
 do the reached prefix expressions admit enough such aligned pieces while

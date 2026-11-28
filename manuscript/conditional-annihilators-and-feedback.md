@@ -7566,3 +7566,342 @@ a new known linear combination of a constant-size prefix family.
 It need not determine any specified individual prefix, and this family
 is not identified with the factor-prefix boxes without a further
 arithmetic argument.
+
+## 118. Compact modular masks without interval-band expansion
+
+The number of ordinary interval bands need not measure acquisition
+cost. A mask such as $[3^h x\bmod 2^k\in I]$ retains a short
+modular descriptor even when its interval expansion is large. Its
+generating polynomial can be evaluated exactly in polynomial work.
+This evaluates the supplied mask, not an arbitrary inverse-kernel count.
+
+For nonnegative integer parameters with $m>0$, define
+$$
+ G(n,m,a,b;X,Y)=\sum_{i=0}^{n-1}X^iY^{\lfloor(ai+b)/m\rfloor}.
+$$
+Write $a=qm+a_0$, $b=rm+b_0$, with remainders below $m$.
+Then
+$$
+ G(n,m,a,b;X,Y)=Y^rG(n,m,a_0,b_0;XY^q,Y).
+$$
+The empty sum is zero; slope zero gives a geometric polynomial.
+For $n>0$, $0<a<m$, $0\le b<m$, put
+$H=\lfloor(a(n-1)+b)/m\rfloor$. The first index with floor
+value at least $j+1$ is
+$$
+ \ell_j=\left\lfloor\frac{mj+m-b+a-1}{a}\right\rfloor.
+$$
+Expand $Y^r=1+(Y-1)\sum_{j<r}Y^j$ and sum the corresponding
+suffixes in $i$. This gives the polynomial identity
+$$
+ (1-X)G(n,m,a,b;X,Y)
+ =1-X^nY^H+(Y-1)G(H,a,m,m-b+a-1;Y,X).
+$$
+There is one recursive child and the moduli follow the Euclidean
+algorithm. For parameters of $O(k)$ bits the recursion has $O(k)$
+frames and uses $O(k)$-bit quotients and exponents at each frame.
+The finite weighted identity and its actual natural-floor threshold
+substitution are Lean-checked in `WeightedFloorRecurrence`, over any
+commutative coefficient ring, including the empty-sum case. The
+algorithmic and field-evaluation bounds below are ordinary proofs.
+
+The resulting rational expression has $O(k)$ denominator factors
+$1-X^pY^q$. Each exponent pair is a row of the accumulated weight
+changes $(X,Y)\mapsto(XY^j,Y)$ and $(X,Y)\mapsto(Y,X)$.
+Their integer matrices are unimodular, so $(p,q)$ is primitive.
+
+Denominator zeros do not require rejecting evaluation points. Over a
+characteristic-two field of size at least four, choose
+$\eta\notin\{0,1\}$ and, for nonzero supplied weights, substitute
+$$
+                    X=X_0(1+z),\qquad Y=Y_0(1+\eta z).
+$$
+A denominator factor vanishing at $z=0$ has linear coefficient
+$p+\eta q$, one of $1,\eta,1+\eta$; it therefore has a simple
+zero. If there are $L=O(k)$ factors, the full denominator has
+vanishing order $r\le L$. Acquire the rational numerator and
+denominator in the truncated ring through degree $L$. If their
+coefficients at degree $r$ are $a_r,b_r$, with $b_r\ne0$, then
+$$
+                             G(X_0,Y_0)=a_r/b_r.
+$$
+Polynomial regularity proves this quotient formula, including
+$a_r=0$. No division by a singular series occurs. Naive truncated
+multiplication and binary powering give $O(k^4)$ field operations;
+ordinary nonsingular evaluation uses $O(k^2)$. Retaining rational
+pairs makes only one final field inversion necessary.
+
+For example, with $d=c^{-1}\bmod M$, $b=dL\bmod M$, and
+$n=U-L$, the pullback of an interval has generating value
+$$
+ \sum_{j=L}^{U-1}t^{dj\bmod M}
+       =t^bG(n,M,d,b;t^d,t^{-M}).
+$$
+At $t=0$ use direct membership of residue zero. Affine offsets and
+odd-only intervals change the initial offset and slope, without
+enumerating the pulled-back bands.
+
+Source-domain restrictions are also permitted. Let
+$$
+ W(n,m,a,b;t)=\sum_{i<n}t^i\left\lfloor\frac{ai+b}{m}\right\rfloor,
+$$
+mapping its integer coefficients into the field. Quotient extraction
+uses geometric and index-weighted geometric sums. In the normalized
+nonzero-slope case,
+$$
+ (1-t)W(n,m,a,b;t)
+       =G(H,a,m,m-b+a-1;1,t)-Ht^n.
+$$
+At $t=1$ the integer Euclidean floor-sum recurrence applies; at
+$t=0$ use the constant coefficient, with empty sums handled first.
+The integer identity
+$$
+ [L\le u\bmod m<U]
+ =\left\lfloor\frac{u+m-L}{m}\right\rfloor
+  -\left\lfloor\frac{u+m-U}{m}\right\rfloor
+$$
+therefore evaluates a compact modular mask restricted to a supplied
+source interval by two $W$ calls. Reflection transforms the interval
+and affine coefficients, retaining a constant-size descriptor.
+All shifted parameter bit lengths and source acquisition are charged.
+
+## 119. Random identity tests for the compact weighted readout
+
+Let $f_1,\ldots,f_R$ be supplied binary masks on $[0,M)$ with
+the compact descriptors of Section 118, and set
+$$
+                   F_i(T)=\sum_{x<M}f_i(x)T^x\in\mathbb F_2[T].
+$$
+Every pointwise binary dependency is preserved by evaluation at a
+field point. A nonzero binary combination has degree at most $M-1$.
+For uniform $t\in\mathbb F_{2^D}$, a union bound consequently gives
+$$
+ \Pr(\text{any false dependency})
+       \le(2^R-1)(M-1)/2^D.
+$$
+Expanding the evaluated values into $D$ binary coordinates permits
+ordinary polynomial linear algebra. A sampled zero remains a
+probabilistic identity decision; the generating-function evaluation
+itself is exact, including singular points.
+
+The weighted-reflection test can be cheaper. For each requested output
+write $Q_o(x,y)=\sum_i\alpha_{o,i}1_{U_i}(x)1_{V_i}(y)$ on a
+common index domain $[0,P)$, reflected by $\tau(x)=P-1-x$.
+Its symmetrized reflection defect has generating polynomial
+$$
+ H_o(T,S)=\sum_i\alpha_{o,i}\bigl(
+ F_{U_i}(T)F_{V_i}(S)+F_{V_i}(T)F_{U_i}(S)
+ +F_{\tau U_i}(T)F_{\tau V_i}(S)
+ +F_{\tau V_i}(T)F_{\tau U_i}(S)\bigr).
+$$
+The exact hypothesis in Section 112 is equivalent to $H_o=0$.
+Its total degree is at most $2(P-1)$. At independent uniform field
+points $t,s$, a nonzero defect vanishes with probability at most
+$2(P-1)/2^D$: separate the possible zeros of its leading coefficient
+in one variable, then bound the roots in the other. Thus for $q$
+fixed outputs the probability of any false zero is at most
+$$
+                             2q(P-1)/2^D.
+$$
+No sampled shared basis or interval-cell expansion is required for
+this sufficient test. On a true zero defect, the existing root formula
+applies, and its root memberships can be evaluated directly in the
+compact descriptors. Lower-width obligations remain explicit.
+
+The field is also publicly constructible. Start with
+$f_2(X)=X^2+X+1$ and repeatedly use
+$$
+                       Q(f)(X)=X^{\deg f}f(X+X^{-1}).
+$$
+If $f$ is monic irreducible with constant, linear and next-to-leading
+coefficients one, then for a root $\alpha$ its inverse has absolute
+trace one. Hence $z^2+z=\alpha^{-2}$ has no solution in its field.
+A root $\beta$ of $T^2+\alpha T+1$ has twice the degree, since
+$\alpha=\beta+\beta^{-1}$. It follows that $Q(f)$ is irreducible.
+Reciprocity and coefficient inspection preserve the three coefficient
+conditions. This gives degrees $D=2^r$, $r\ge1$.
+
+The formula $Q(f)=\sum_i f_iX^{n-i}(X^2+1)^i$, with successive
+powers updated by a two-place shift and XOR, constructs the coefficients
+in $O(D^2)$ total bit work. Polynomial-basis multiplication costs
+$O(D^2)$ and conservative powering-based inversion costs $O(D^3)$.
+Thus each compact descriptor has the safe evaluation bound
+$O(k^4D^2+D^3)$, plus its integer preparation. Choose the least
+power of two at least the maximum of two and the required sampling
+dimension; for required dimension at least two this increases it by
+less than a factor two. Uniform $D$-bit strings
+sample the field exactly, and the class of $X$ supplies the required
+nonbinary perturbation element.
+
+Families must be fixed before drawing their evaluation points. Adaptive
+families use fresh points and an explicit conditional error allocation.
+In a factorization wrapper, direct verification of the final proper
+divisor ensures that an incorrect intermediate decision is never returned
+as a factor. A polynomial expected restart bound still needs a proved
+success or progress law for the resulting visited-query construction.
+These algorithms remove the interval-band expansion cost of the stated
+tests; they do not force the tested reflection identities to hold.
+
+## 120. One compact tensor basis across all retained dyadic widths
+
+Fix a top modulus $M=2^k$, $P=M/2$, and an odd numerator $N$.
+A lower-width query at $m=2^\ell\mid M$, with odd numerator
+$N_\ell$, has the exact lift
+$$
+ K_m(N_\ell;A,B)=K_M(N;\widehat A,\widehat B),\qquad
+ \widehat B(b)=[N_\ell N^{-1}b\bmod m\in B].
+$$
+Here $\widehat A$ contains only the original representatives of $A$
+below $m$. It is a literal source embedding. Each such source has one
+top partner, and reducing that partner modulo $m$ proves the equality,
+even for integer counts. Repeating $A$ periodically would change it.
+
+For interval masks in odd indices, both lifted features have the form
+$$
+ f(2u+1)=[L\le au+b\bmod p<U],\qquad p\mid P.
+$$
+The source uses $p=P$; the target can use $p=m/2$. For a supplied odd
+scale $c$, put $d=c^{-1}\bmod M$. Then $f(c^{-1}(2u+1))$ has
+coefficients $ad$ and $a(d-1)/2+b$ modulo $p$. These descriptors stay
+compact without expanding periodic bands. Fix the top width throughout
+an attempt: lifting an already transformed mask to a still larger width
+can introduce an extra intersection outside this single-predicate class.
+
+Let $f_1,\ldots,f_R$ be the acquired features and let $C$ supplied
+scales be fixed. Write $g_{c,i}(b)=f_i(c^{-1}b)$. Every root relation
+obtained from a mask in the binary span of the original $f_i$ is in
+the span of
+$$
+ D_{c,i}=f_i\otimes g_{c,i},\qquad
+ B_{c,i,j}=f_i\otimes g_{c,j}+f_j\otimes g_{c,i}\quad(i<j).
+$$
+The first has known inverse-kernel sum
+$\sum_{a^2=c^{-1}N}f_i(a)$; the second has sum zero.
+Indeed the involution $(a,b)\mapsto(c^{-1}b,ca)$ cancels nonfixed
+pairs, and expansion of $f=\sum_i z_i f_i$ gives all diagonal and
+polar rows. Conversely the polar row is the sum of the diagonal rows
+for $f_i+f_j$, $f_i$ and $f_j$. Thus at most
+$J=CR(R+1)/2$ rows generate the complete stated menu, despite the
+$2^R$ possible masks. The original-feature qualification matters:
+root rows for the larger transported feature span require their own
+scaled features.
+
+Retain the $K\le(C+1)R$ original and transported features. Section 119
+acquires one binary basis by exact generating-function evaluation in
+$\mathbb F_{2^D}$, with failure probability less than $2^{K+k-D}$.
+Choose $D$ as a power of two at least $\max(2,K+k+\eta)$.
+On the good event, the acquired coordinate vectors $u_f\in\mathbb F_2^d$,
+$d\le K$, represent actual independent functions. Their tensor products
+are also independent: if $E$ is the conceptual evaluation matrix and
+$LE=1$, then
+$$
+                    L(EZE^{\mathsf T})L^{\mathsf T}=Z.
+$$
+Neither exponentially tall matrix is constructed by the algorithm.
+The recovery identity and injectivity of the two-index evaluation are
+Lean-checked in `SharedTensorCoordinates`, with a supplied left inverse;
+its existence for an independent finite feature family is used in the
+ordinary basis argument above.
+Consequently $u_f u_g^{\mathsf T}$ is a faithful $d^2$-coordinate
+representation of every supplied tensor product. Binary elimination
+acquires all root-row and target relations jointly, without an atomic
+partition of the underlying domain.
+
+If $T$ counts explicitly supplied target product terms and there are
+$q$ requested outputs, a coarse bound is
+$$
+ K A(k,D)+O\bigl(DK^2+(J+T)d^2+(J+q)d^4\bigr),\qquad
+ A(k,D)=O(k^4D^2+D^3),
+$$
+plus field construction, descriptor transport, modular roots, membership
+tests and provenance. A shared XOR proof DAG needs at most
+$O((J+q)d^2)$ nodes, whose indices and materialization remain charged.
+Everything is polynomial in the acquired catalogue and target sizes.
+
+True functional relations survive every sampled projection. A bad
+sample can introduce extra dependencies, so positive readouts remain
+probabilistic until covered by the error bound. Families are fixed
+conditional on the preceding history before each fresh probe. Coupling
+to an ideal successful bounded path, with total conditional error at
+most $\varepsilon$, preserves at least a $1-\varepsilon$ fraction of
+that path's probability. An ideal success mass $\rho$ therefore gives
+at least $\rho(1-\varepsilon)$ success with the additional field
+randomness. Final divisor verification remains exact.
+
+The new acquisition theorem removes interval-band expansion from this
+cross-width root menu. The next arithmetic statement is that the needed
+prefix outputs enter such acquired spans with sufficient probability
+and sufficiently small total visited catalogue cost. The successful-seed
+moment theorem of Section 116 applies to that total cost; it does not
+require every seed or every unused prefix family to have a small basis.
+
+## 121. Four-scale completeness and a target-specific progress quantity
+
+The number of scale labels need not grow without bound. Let
+$U=(\mathbb Z/2^k\mathbb Z)^\times$. If every binary function on $U$
+is available as a mask, then for a fixed $c$ the rows
+$f(a)f(c^{-1}b)$ span precisely the functions invariant under
+$S_c(a,b)=(c^{-1}b,ca)$. Singleton masks give its fixed-point
+indicators; polarization of two singleton masks gives every two-point
+orbit indicator.
+
+A coefficient vector annihilates these rows exactly when it is
+constant on each $S_c$ orbit and zero at each fixed point. For several
+scales it is therefore constant on each orbit of the group generated by
+the $S_c$, and zero on every such orbit containing a fixed point of any
+of them. Each remaining orbit contributes one annihilator dimension.
+This proves an exact full-space span criterion.
+
+The composition $S_cS_d$ sends $(a,b)$ to $(ra,r^{-1}b)$ with
+$r=d/c$. If these ratios generate $U$, each product fiber $ab=z$
+is a single orbit. It contains a fixed point when $z/c$ is a square
+for some supplied $c$. Thus scale ratios generating $U$ and scale
+representatives for every class in $U/U^2$ suffice for the entire
+coefficient space to be generated by root rows.
+
+For $k\ge3$, the four scales $1,3,5,7$ meet both conditions.
+Repeated squaring proves $v_2(5^{2^r}-1)=r+2$, so $5$ generates
+the units congruent to one modulo four. The other coset contains $3$.
+The squares are precisely the units congruent to one modulo eight,
+whose four cosets have the stated representatives. Widths one and two
+have the corresponding smaller scale sets.
+
+This theorem uses the full arbitrary-mask space. A short operator
+description does not yet evaluate its required sums: for $k\ge3$, formally
+$$
+ \sum_{r\in U}R_r=(I+R_3)\prod_{j=0}^{k-3}(I+R_{5^{2^j}}),
+ \qquad R_r(a,b)=(ra,r^{-1}b),
+$$
+but applying this sum to $f(a)g(b)$ at a point gives exactly
+$K_{2^k}(ab;f,g)$. The shared operator expression still needs a
+proved evaluation representation.
+
+For a fixed current target block $Q_1,\ldots,Q_q$, let $V_t$ be
+the span of all acquired source functions and define
+$$
+ \delta_t=\dim\bigl(V_t+\langle Q_1,\ldots,Q_q\rangle\bigr)
+                 -\dim V_t.
+$$
+Then $0\le\delta_t\le q$; retained source rows make it
+nonincreasing, and zero means every target is readable. A new known
+linear combination can decrease $\delta_t$ without determining an
+individual target. Old and new spans must be compared in one common
+representation, with fresh probes and their error budget where used.
+
+Suppose an actual ideal sampling policy has a successful seed event $G$
+of mass $\rho>0$. Conditional on each nonstopped history within $G$,
+suppose its expected defect decrease is at least $\epsilon>0$ and its
+expected full update cost is at most $A$. Telescoping the bounded
+nonnegative defect gives
+$\mathbb E[\tau\mid G]\le q/\epsilon$. Summing the conditional
+update costs gives
+$$
+             \mathbb E\!\left[\sum_{t<\tau}w_t\mid G\right]
+                         \le Aq/\epsilon.
+$$
+Progress and cost need not be independent. Preparation, all visited
+blocks, failed proposals, probe work and final readout must also be
+included in the complete bound. The successful-only cap theorem then
+applies. Proving these drift and cost hypotheses for a specified
+arithmetic process is the next target; full-space completeness alone
+does not supply them.

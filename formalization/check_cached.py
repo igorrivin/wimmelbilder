@@ -136,6 +136,8 @@ MODULES = (
     'SuccessWeightedProfileCap',
     'CompressedKernelCertificate',
     'OrbitAlignmentSeparation',
+    'WeightedFloorRecurrence',
+    'SharedTensorCoordinates',
 )
 
 

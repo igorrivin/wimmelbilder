@@ -641,7 +641,27 @@ realization, target pairing and cell aggregation remain ordinary proofs.
 Its target and registered umbrella passed after parenthesization and
 import repairs; all printed axioms are standard.
 
-The library now has 125 theorem-bearing modules
+[WeightedFloorRecurrence](Wimmelbilder/WeightedFloorRecurrence.lean)
+checks finite geometric and suffix identities, the weighted threshold
+recurrence over every commutative ring, the actual natural-floor threshold
+equivalence, and its direct weighted-floor reciprocity specialization.
+The identities use no division in the coefficient ring and include empty
+summation length. Euclidean quotient extraction, denominator-zero series
+evaluation, field construction and algorithmic costs remain ordinary
+proofs. Its target and registered umbrella passed after a finite-sum import
+repair; all printed axioms are standard.
+
+[SharedTensorCoordinates](Wimmelbilder/SharedTensorCoordinates.lean)
+checks recovery of a two-index coefficient function by applying a supplied
+left inverse to each index, injectivity of the tensor evaluation, and its
+zero criterion. In finite coordinates this is
+$L(EZE^{\mathsf T})L^{\mathsf T}=Z$ when $LE=1$. The large evaluation
+domain appears only in the proof. Existence/acquisition of a feature basis,
+random evaluation error, finite-field construction and bit costs remain
+ordinary arguments. Its target and registered umbrella passed after
+import and function-extensionality repairs; printed axioms are standard.
+
+The library now has 127 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
