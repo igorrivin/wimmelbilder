@@ -11911,3 +11911,56 @@ against general factorization or complete alignment. It identifies
 which information the mean-progress construction must improve:
 new valued relations must remove mass beyond these endpoint exclusions,
 or the acquisition policy itself must change.
+
+## 173. Auxiliary refinements and conditional length classes
+
+The source-only boundary rule can be relaxed without altering the requested
+safe counts. Insert arbitrary public auxiliary endpoints into the full
+partition, keeping the original obligation labels. Each old cell indicator
+is the sum of its child indicators; the induced tensor map preserves every
+old coefficient row and its original value. Margins, symmetry/root rows,
+range zeros and previously aligned masks remain available after refinement.
+Singleton projection must again apply the exact whole-row scalar correction.
+
+For a supplied certified alignment $\beta U=V$, insert the endpoints of
+both interval unions. If together they have $k$ intervals, this adds at
+most $2k$ cells while leaving the original query count $q$ unchanged.
+The new full menu contains the root-valued diagonal and corresponding
+same-scale polars. All mask representations and equality certificates
+are paid; a generic modular image is not presumed to have few intervals.
+Auxiliary cuts may split the outside cell and safe windows, so the earlier
+baseline-only obstruction does not automatically extend to this interface.
+A new valued target relation is still required to establish progress.
+
+A second reduction controls initial geometry by a conditional length
+class. For a public integer $h\ge1$ with $2^h\le S$, set
+
+$$
+ A_h=[2^h,\min(2^{h+1}-1,S)],\qquad
+ B_h=[\lceil N/\max A_h\rceil,\lfloor N/2^h\rfloor].
+$$
+
+Under the additional promise $p\in A_h$, the safe count is one. Initially
+there is one source label and only $O(1)$ full cells; a single central
+split leaves both counts $O(1)$, independently of the bit length of $N$.
+Complete acquisition at this fixed geometry has the conservative
+$\widetilde O(n^2)$ arithmetic envelope. If its odd source mass is
+$M\ge7$, every central split has both child masses at least three;
+the baseline retains both unknown obligations and gives no mass gain.
+Any added alignment improvement must therefore provide further information.
+
+There are $L=O(n)$ public nonempty classes with $h\ge1$, exactly one
+containing $p$. Conditional prefix values within that class agree with
+the original factor-prefix values, but this does not reproduce the whole
+global relation menu. A false class has actual count zero, and appending
+a false count-one premise need not be detected by an incomplete menu.
+Keep those attempts local and accept only a checked proper divisor.
+
+If all class attempts, including false classes and resource exits, cost
+at most $Q(n)$ and a correct-class attempt succeeds with probability
+at least $\eta(n)$, uniform class selection gives success at least
+$\eta/L$ and fresh verified retries cost at most $LQ/\eta$ in expectation.
+Thus small conditional geometry is compatible with a general public
+algorithm after paying for class selection. This is a prospective
+construction: its useful arithmetic probability and its integrated
+implementation are separate remaining tasks.

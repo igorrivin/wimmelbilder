@@ -77,6 +77,17 @@ is still required. A broader full-partition refinement that splits the
 outside cell is another possible change, requiring its own construction
 and preserved-query proof before drawing any gain conclusion.
 
+The [auxiliary refinement and length-class construction](auxiliary-full-partition-refinement.md)
+now supplies that ordinary preserved-query proof. Its next concrete
+implementation target uses a publicly supplied dyadic source-length class:
+under an explicit factor-in-class promise, one central query has constant
+initial cell count even at actual 2048/4096-bit widths. For class mass at
+least seven, the baseline provably makes no central-cut progress, giving
+a clean test for additional alignment information. A general algorithm
+must pay for selecting among $O(n)$ classes, cap false-class attempts,
+and return only verified proper divisors. This interface requires a new
+implementation and declared controls; no wide gain has yet been measured.
+
 The next expected-work checkpoint now has a more economical
 [accepted-trial policy](accepted-mass-trials.md): retain a proposed cut
 only after a verified factor or certified $M'\le2M/3$. There are at
