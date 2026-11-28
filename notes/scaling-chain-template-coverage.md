@@ -226,3 +226,44 @@ per-witness survival masses bounded by $\delta$, using the existing finite
 union theorem. The iid estimate $\delta=(1-\varepsilon)^m$, sequential rank
 expectation, scale arithmetic, endpoint compilation and runtime remain
 ordinary arguments with the hypotheses stated above.
+
+## 6. Uniform scales can be too sparse for a fixed interval seed
+
+Fix an endpoint seed whose full physical partition has $E$ interval cells,
+after splitting wrapped intervals and including gaps. The
+[complete interval catalogue](sparse-complete-alignment-acquisition.md)
+contains at most $4E^2$ raw candidate scales. Outside its deduplicated set
+$\mathrm{Cat}$, the aligned domain is exactly $\mathrm{span}\{1\}$.
+The only diagonal is $1\otimes1$, already the sum of the whole-leg margin
+rows, and all constant polars vanish. Thus an outside scale cannot hit any
+baseline-annihilating target witness.
+
+For a nonempty finite scale set $H$, uniform sampling gives, for every such
+witness $z$,
+
+$$
+ \Pr_{\beta\sim\mathrm{Unif}(H)}
+       \{\text{some scale-}\beta\text{ row hits }z\}
+ \le\frac{|\mathrm{Cat}\cap H|}{|H|}
+ \le\frac{4E^2}{|H|}.
+$$
+
+When the target is not already in the baseline, its witness set is
+nonempty. A proposed common lower bound $\varepsilon$ for this fixed seed
+must therefore obey that upper bound. Constant or polynomial $E$ and an
+exponentially large uniform chain cannot by themselves provide the desired
+inverse-polynomial hit law. Already-readable seeds need no hitting law.
+
+This is a fixed-seed, fixed-interval-partition statement. It does not bound
+the event that some endpoint seed works after a sampled scale list, nor a
+nonuniform sampler directed toward an acquired catalogue. Boolean overlay
+atoms can have exponentially many physical interval runs even with few
+labels; their label count cannot be substituted for $E$ here. This gives a
+specific reason to investigate compressed large multipliers or a paid,
+catalogue-directed public scale law, without claiming that either ensures
+useful original-query gain. A known public partition has an acquired
+catalogue, but the catalogue of an unknown witness seed $y_*$ depends on
+that seed. It cannot be supplied before endpoint selection for free.
+Joint endpoint/scale design needs a further acquisition argument; directly
+controlling the adaptive event that some seed succeeds remains a distinct
+alternative to the sufficient fixed-hidden-seed hit law.

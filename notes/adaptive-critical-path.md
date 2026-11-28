@@ -83,6 +83,14 @@ arithmetic hit bound is one concrete next theorem. Directly bounding the
 probability that some seed works after sampling is a weaker alternative;
 a different seed may serve each list. Root coverage or finitely many span
 gains alone does not supply either law.
+For a fixed unreadable interval partition, the complete endpoint catalogue
+limits each dual's uniform-scale hit probability to $4E^2/|H|$ on a scale
+set $H$. An exponentially large uniform chain therefore needs a different
+mechanism. This fixed-seed bound does not cover adaptive endpoint choice or
+Boolean atoms with many physical runs; it motivates compressed overlays
+and catalogue-directed scale selection on known public partitions. The
+catalogue of an unknown witness seed cannot be acquired in advance for free;
+joint endpoint/scale design needs its own argument.
 
 The [joint wrapped-repair theorem](shared-mask-wrapped-repair.md) gives a
 corresponding negative test for specified templates. Broad shared atoms and
