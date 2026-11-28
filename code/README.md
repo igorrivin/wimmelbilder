@@ -1122,6 +1122,11 @@ declared cap exits. The 2048-bit producer returned its twelve values, but
 independent replay reached its fixed operation cap: zero large batches
 were verified, and the 4096-bit batch was not attempted. The complete
 producer result and replay failure are retained.
+The subsequent output-only audit independently verified two of the twelve
+retained 2048-bit analytic values before reaching its separate fixed
+operation cap. Ten values remain unverified by that audit; no additional
+producer calls were made, and 4096 bits remains unattempted. This checks
+final analytic values, separately from the earlier full internal replay.
 See the [controls note](../notes/compact-mask-evaluator-controls.md) for
 bindings, separate acquisition/audit costs and the distinction from inverse
 query readout.
@@ -1136,12 +1141,25 @@ The large phase requires its matching successful small record. Each phase
 uses fresh paths and makes each declared call once, preserving resource
 prefixes without a complete batch answer.
 
-The [compact-feature readout prototype](compact_feature_readout.py) is
-source-only: it shares one binary fingerprint across two partial root
-menus and preserves explicit known-row premises and output combinations.
-No numerical invocation has been made. Its
-[core design](../notes/compact-feature-readout-design.md) and
-[checker plan](../notes/compact-feature-checker-plan.md) separate sampled
-coordinates from actual functional identities; the independent checker
-and driver are still in development. A reviewed declaration is required
-before controls begin.
+The [compact-feature readout prototype](compact_feature_readout.py)
+shares one binary fingerprint across two partial root menus and preserves
+explicit known-row premises and output combinations. Its fixed small
+phase completed all 64 declared calls: 29 complete, three deliberately
+inconsistent sampled systems and 32 resource-limit controls, each with
+the expected independently checked outcome. The
+[controls note](../notes/compact-feature-readout-controls.md) records
+functional versus sampled defects, cost ledgers and retained artifacts.
+These controls use the original fixed menus; the norm extension and
+persistent adaptive-path construction are separate mathematical stages.
+
+The [independent oracle](check_compact_feature_readout.py) compares
+literal small functions, kernel rows, sampled coordinates and exact
+functional menus. The [fixed driver](check_compact_feature_readout_small.py)
+binds every source and case before execution. In a disposable checkout
+with the declared output destinations absent:
+
+    python3 code/check_compact_feature_readout_small.py small --execute
+
+The retained declaration and sources must match. The original successful
+run and its capped outcomes are preserved; this command is for a separate
+reproduction, not an in-place overwrite.

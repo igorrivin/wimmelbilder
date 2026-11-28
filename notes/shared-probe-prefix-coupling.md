@@ -177,6 +177,11 @@ state shared by both runs. The option-valued run makes aborts absorbing
 and proves that every completed state is exactly the ideal state.
 Final state agreement is a conclusion, not a supplied premise.
 
+The pinned target and registered 137-module umbrella passed in session
+98242. All four declarations use only standard Lean axioms; there is no
+new axiom or admitted proof. This was a target/umbrella check against the
+existing pinned dependency cache, not a fresh dependency build.
+
 Polynomial root counts, binary-coordinate faithfulness, semantic-policy
 compliance, expectation and full-trial retry bounds remain ordinary
 arguments. The prototype's fixed random-seed output is a reproducible

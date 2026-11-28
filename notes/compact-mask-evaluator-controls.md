@@ -7,6 +7,9 @@ large phase, the 2048-bit producer completed all twelve requests, but
 independent arithmetic replay exhausted its fixed operation budget.
 There are **zero verified large batches**; the 4096-bit batch was not
 attempted. The complete producer result and the replay failure are retained.
+A separately declared final-output audit subsequently verified saved
+coordinates zero and one, then reached the same reference-operation cap
+while checking coordinate two. Ten coordinates remain unverified.
 
 The [producer](../code/compact_mask_evaluator.py) evaluates weighted
 polynomials and modular-affine mask generating functions exactly. Its
@@ -182,8 +185,8 @@ A separate read-only peer audit verified those bytes and lengths, the
 frozen source/specification/declaration bindings, the exact first declared
 case, the retained producer/work agreement and the unattempted second-case
 label. It did not rerun the producer or arithmetic reference, nor certify
-the saved values. Any future analytic-value-only check is a distinct
-protocol and cannot complete this stopped arithmetic-transcript replay.
+the saved values. The subsequent analytic-value-only check below is a
+distinct protocol and does not complete this stopped transcript replay.
 
 Producer defaults were unchanged: field dimension at most 8192, one million
 field operations, one million series products, sixteen million live
@@ -204,6 +207,73 @@ inverse-kernel evaluation or expected factorization time follows from a
 completed batch, and these fixed field points are not random identity
 probes.
 
+## Separate analytic-output audit: two verified coordinates
+
+The [new audit plan](compact-mask-output-audit-plan.md) declared a distinct
+verification method for the saved 2048-bit result. It reuses the exact
+analytic progression formulas and independent field arithmetic, while
+omitting intermediate rational/jet-array replay. It makes **zero producer
+calls**. The original full-transcript failure remains unchanged.
+
+Before its declaration, one metadata-only smoke loaded the three immutable
+inputs, passed two temporary JSON round trips, and rejected four nonfinite
+float forms and two oversized integer forms. No field construction,
+analytic-value routine or producer was called. Its
+[preparation ledger](../code/results/compact-mask-output-audit-metadata-smoke.json)
+has SHA-256
+`80595d8289280e4b1f5bf6e283dfc212f625d89b342ea64184cb70ace9d7f17d`;
+its input/JSON selected work is 21,411,500,040 and its serialization
+selected work 134,295,390. These preparation costs are separate from the
+subsequent audit. Temporary files were removed; closing-record
+serialization is explicitly outside that ledger.
+
+The [new declaration](../code/results/compact-mask-output-audit-declaration.json),
+SHA-256 `61d78c384e29c5f2227e0a7def3e8d1c49e8eb35c23e2095406a6976551dcd25`,
+binds the output-only source
+`d7b878c99ab08ac37c22110e885367645f92c41ed74ba43a07258cc791ca0ea6`,
+the unchanged reference helpers, plan, exact old request list and
+inherited artifact hashes. It keeps the original one-billion-operation
+and $10^{18}$ reference-bit-work ceilings. No source, recipe or budget
+changed after the audit began.
+
+The field-construction list was independently reconstructed. Saved
+coordinates **0 and 1**, both half-turn progression masks at field points
+2 and 3 respectively, matched their exact analytic values. The audit
+then reached reference operation 1,000,000,001 during coordinate 2,
+before completing its expected value. It stopped once, with coordinates
+2 through 11 unverified. No complete output-audit summary was produced,
+and the 4096-bit producer batch remains unattempted.
+
+| Separate output-audit quantity | Recorded value |
+|---|---:|
+| New producer calls / completed output comparisons | 0 / 2 |
+| Selected reference/input bit-work | 3,191,419,643,378 |
+| Peak reference/input logical payload | 174,073,488 bits |
+| Recorded progress-serialization selected bit-work | 359,626,114 |
+| Completed progress bytes written, cumulatively | 29,339 |
+| Final progress / failure capsule bytes | 16,440 / 10,242 |
+| Elapsed time before failure metadata packaging | 889.506 s |
+
+The [failure capsule](../code/results/compact-mask-output-audit-failure.json)
+has SHA-256
+`5dc60debe455453c5a068501d46a512450a7f7629e813e8cc3f4bef5637c37f3`.
+Its [last completed checkpoint](../code/results/compact-mask-output-audit-progress.json)
+has SHA-256
+`6e1ec4608fe7e3e7b5983802e7fd131395dc040047028460dc588271b29d3b58`.
+The checkpoint retains the two exact expected/saved equalities; the
+failure retains those comparisons, the incomplete third request and all
+remaining indices. Final failure-capsule serialization is not recursively
+included in its own packaging ledger.
+
+A read-only peer audit checked source/specification/declaration and
+inherited artifact bindings, the checkpoint hash, both retained equality
+records against the original saved outputs, the pending index and cap
+counter. It performed no field or analytic arithmetic. The two methods'
+costs remain cumulative: this partial final-value audit neither replaces
+the earlier replay work nor completes its transcript certificate. Two
+verified coordinates do not make a verified twelve-request batch or an
+inverse-kernel readout.
+
 ## Reproduction
 
 In a disposable checkout with the frozen declaration and all its source
@@ -218,3 +288,15 @@ The large command requires the matching successful small record. Preserve
 the committed declaration and artifacts. A changed source, request family,
 budget or output destination needs a separate reviewed declaration;
 the fixed-path driver deliberately refuses to overwrite an existing phase.
+
+To reproduce the separate output-only protocol in a disposable checkout,
+retain the old saved artifact and both frozen declarations, with only the
+new output-audit result/progress/failure destinations absent:
+
+```sh
+python3 code/check_compact_mask_outputs.py verify --execute
+```
+
+This invokes no producer and uses its own immutable declaration. Existing
+outcomes are preserved; repeating either audit under changed conditions
+requires a separate declaration.
