@@ -528,7 +528,17 @@ polynomial acquisition bounds have ordinary proofs and independent
 numerical replay controls. They are not formalized by `PartialMaskFusion`;
 the acquired terminal inverse queries still require evaluation.
 
-The library now has 112 theorem-bearing modules
+[TripleOriginOverlap](Wimmelbilder/TripleOriginOverlap.lean) checks the
+actual three-category XOR event and its independent product-weight mass
+$6p_0p_1p_e$, together with the three fixed-baseline laws and the
+zero-empty-mass corollary. The
+[source-geometry note](../notes/translated-source-phase-geometry.md)
+separates these finite equalities from the ordinary phase-separation and
+constant-probability window proofs. Geometry of the Python source and
+expected total readout cost are not formalized by this module. Its target
+and the registered umbrella passed cached checks.
+
+The library now has 113 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
@@ -548,7 +558,7 @@ The packaging check elaborated this executable but did not run it or build a nat
 is a different optional artifact: kernel-checked finite primality and
 product identities for the declared quadratic family. It uses `decide`,
 not native evaluation, and is not imported by the main library or counted
-among its 112 modules. Add `--check-quadratic-family-inputs` to the cache
+among its 113 modules. Add `--check-quadratic-family-inputs` to the cache
 checker command to verify it. The separate
 [fixture builder](../code/build_quadratic_family_inputs.py) records exact
 trial-divisor certificates and the first/next/largest-prime recipe.

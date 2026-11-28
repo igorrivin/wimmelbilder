@@ -170,6 +170,20 @@ matrix acquisition and elimination have polynomial bounds in the explicit
 grid size; implementation and arithmetic completeness remain subsequent
 checkpoints. Residual nullity is a diagnostic, not a factoring lower bound.
 
+The [source-geometry theorem](translated-source-phase-geometry.md) now
+distinguishes the sampling operations. A single origin has disjoint native
+phase supports; width-preserving clipping and subdivision cannot create
+overlap. Odd pooling of complete sources preserves the requested parity,
+and descendant full-target stops can give the empty category needed for
+three-origin fusion. For a specified nested interval family, three public
+origin windows acquire a fixed block whose lower query is a negative-mask
+count, read by at most four modular roots. Uniform ambient sampling finds
+that block with probability at least $3/2^{20}$, independently of its scale;
+choosing the public windows directly acquires it with certainty. The next
+theoretical checkpoint is closure or charged progress for the remaining
+pieces and for the actual factor-prefix family. A local readable block
+alone is not full-prefix retry success.
+
 For each fixed $N$, it suffices to prove polynomial expected total joint
 work along the prefixes actually visited. Some seeds and intermediate
 states may be expensive. With fixed query reset laws, the reached-path

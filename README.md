@@ -14,6 +14,8 @@ Exact symbolic profiles now describe the current residual score for every dyadic
 
 The shared inverse-residual normalizer applies product-span modulus reductions, complementary-lift fusion and duplicate cancellation. An active endpoint grid now extends fusion to overlapping masks with polynomial acquisition work. Both preserve each requested output separately; the retained inverse queries still need evaluation.
 
+For a specified nested interval family, three public origins now acquire a block whose parity is read from at most four modular roots in polynomial work. The remaining pieces of its prefix expression stay explicit.
+
 **The next target is a stronger residual evaluator or joint contraction with [polynomial expected total work](notes/expected-visited-contraction.md) for each fixed input, along its actually visited prefixes.** Rare expensive seeds are allowed; shared acquisition, rejected attempts and verification all remain charged. The score obstruction concerns the current cost estimate, not actual runtime or arbitrary tensor contraction. Numerical results remain in the working notes.
 
 The [manuscript](manuscript/conditional-annihilators-and-feedback.md) contains the mathematical development. The [adaptive roadmap](notes/adaptive-critical-path.md) identifies the next proof steps, and the [complexity table](notes/complexity-for-blake.md) separates established bounds from their remaining hypotheses.

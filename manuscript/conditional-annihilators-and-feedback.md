@@ -86,6 +86,9 @@ with polynomial acquisition, while retaining terminal evaluation costs.
 Section 102 isolates the overlap moment retained by this sharing and a
 conditional drift criterion for reducing a compact large score before
 evaluating the remaining queries.
+Section 103 distinguishes single-origin separation from pooling several
+exact expressions and gives a uniform positive-probability example that
+acquires a large root-readable block.
 
 ## 2. Geometric differences and support saturation
 
@@ -6307,3 +6310,114 @@ specified sharing operation. It does not yet supply a random update
 policy satisfying the displayed arithmetic drift law. Establishing that
 law, or the weaker visited-work first moment of Section 97, would turn
 the present sharing identities into the required expected-work result.
+
+## 103. Origin separation and a uniformly probable readable block
+
+Fix a native modulus $2^k$, $k\ge2$, and put $h=2^{k-2}$.
+Odd indices form the circle of length $2h$. A translated source with
+physical origin $2s$ emits rectangles whose source lies in
+$E_s=s+[0,h)$ and whose target lies in its complementary half-circle
+$E_s+h$. This follows directly from its folded masks
+$A=L_0\triangle L_1$, $B=R_0\triangle R_1$ and emitted rectangle
+$A\times(h+(A\triangle B))$, followed by translation by $s$.
+The same statement holds at every node of that native width.
+
+Whole-half orientation by flags $\varepsilon,\beta\in\{0,1\}$ changes
+the numerator phase by $\eta=\varepsilon+\beta\pmod2$. If
+$\chi_s=1_{E_s+h}$, every point of the resulting rectangle satisfies
+$$
+                       \chi_s(x)+\chi_s(y)=1+\eta
+                           \quad\text{in }\mathbf F_2.
+$$
+Opposite phases from a single origin therefore have disjoint Cartesian
+supports. Width-preserving restrictions and grid refinement preserve
+that separation. A width reduction or a second origin need not preserve
+the same color function.
+
+Pooling an odd number of complete expressions for the same prefix is
+exact. In particular, three copies of its value $Q$ sum to $Q$ in
+$\mathbf F_2$. All constants, roots and output incidences must be pooled
+alongside the residual rectangles. At a fixed point and native width,
+separated coefficients have three categories: phase zero, phase one,
+or empty. For three independent draws with respective probabilities
+$p_0,p_1,p_e$, the common coefficient has probability
+$$
+                           6p_0p_1p_e.
+$$
+The actual three-category XOR event and its finite product-weight mass
+are Lean-checked in `triple_origin_common_iff` and
+`triple_origin_overlap_mass`. An empty category is essential. For a
+single lower-half split with origin-independent phase-forgotten support,
+odd pooling cannot create overlap. Descendant full-mask stops can change
+that support, as the following ordinary construction shows.
+
+Let $d=2^r\ge4$, use top odd-index domain $[0,32d)$, and take
+$$
+ I=[d,2d),\qquad J=[d,9d),\qquad
+ X=[3d/2,7d/4),\qquad Y=[d/4,d/2).
+$$
+The physical modulus at the top is $64d$. Examine the native odd-index
+domain of length $4d$, whose physical modulus is $8d$. Choose each origin index
+$s$ uniformly from $[0,32d)$, independently for three complete sources.
+Consider the disjoint windows
+$$
+ W_1=[0,d/4),\qquad W_0=[11d/4,3d),\qquad W_e=[d,5d/4).
+$$
+Each has probability $1/128$.
+
+For $s\in W_1$, the relevant native local masks are
+$[d-s,2d-s)$ and $[d-s,4d)$. Their folded difference is
+$[0,2d-s)$, and orientation emits phase one on $I\times[s,2d)$.
+For $s\in W_0$, the local masks are $[5d-s,6d-s)$ and
+$[5d-s,4d)$; the folded difference is $[4d-s,2d)$.
+Both transported coordinates are upper-half pieces, giving phase zero
+on $I\times[0,s-2d)$. Both rectangles contain the fixed $X\times Y$.
+Their source-containing ancestors have nonfull targets, so these
+native events are reached.
+
+For $s\in W_e$, every point of $X$ belongs to the native block whose
+target is full. That block, or a full-target ancestor, stops without
+emitting the native residual. The wrapped source portion lies in
+$[d,s)$, outside $X$. Since $|I|=d<2d$, no other source point can alias
+onto $X$ under native half folding. Thus this window contributes neither
+phase on $X\times Y$.
+
+One origin in each window, in any order, gives both pooled phase
+coefficients one throughout the fixed rectangle. The six assignments
+are disjoint, so
+$$
+ \Pr(\text{common coefficient throughout }X\times Y)
+                 \ge\frac6{128^3}=\frac3{2^{20}}.
+$$
+The rectangle is fixed before sampling, avoiding conditioning on a
+cell chosen after observing the origins. This bound is uniform in $r$;
+it is an ordinary window-counting proof, separate from the finite
+categorical Lean theorem.
+
+The windows are public. Sampling one origin from each acquires the block
+with certainty in polynomial work; fixing one point in each window also
+suffices. The ambient bound describes uniform whole-domain reseeding.
+The three source acquisitions use the polynomial constructions above.
+Introducing the four fixed mask boundaries for $X,Y$ refines each source
+rectangle into at most nine pieces, so the subsequent shared acquisition
+also retains polynomial size and work.
+
+Complementary fusion projects this rectangle to physical modulus $4d$.
+Projection is injective on each mask. At that modulus the odd-index
+negation is $j\mapsto2d-1-j$, which maps $X$ exactly to $Y$.
+Consequently the acquired lower query is a scaled-mask count with
+scale $-1$. The involution identity of Section 88 gives its value as
+$$
+ \#\{a=2j+1:\ j\in X,\ a^2\equiv -N\pmod{4d}\}\pmod2.
+$$
+There are at most four such modular roots, acquired by bit lifting in
+polynomial bit work. Thus the uniformly probable block has an actual
+polynomial-cost parity readout even when its masks contain exponentially
+many indices. Its acquisition and the rest of the expression remain
+charged separately.
+
+This theorem supplies a tractable portion for the specified interval
+family and source law. The other pieces of the pooled expression still
+require evaluation. Repeated use would need a closure or progress law
+for those remaining pieces; neither the positive probability nor the
+readable block establishes that law for arbitrary factor-prefix queries.
