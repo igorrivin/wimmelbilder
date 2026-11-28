@@ -11206,3 +11206,84 @@ enumeration is used. A small number of surviving cell labels alone does
 not bound that mass. Probabilistic constructions may control their paid
 cost and useful contraction in expectation on each fixed input; neither
 that law nor general prefix determination is assumed by the readout.
+
+## 162. Shared candidate filters and expected mass contraction
+
+The one-hot consequence permits an arithmetic target that does not
+require a prescribed upper-prefix answer. Let $C$ be the union of the
+surviving odd source intervals and $M=|C|$. Every sound acquired menu
+retains the smaller prime, which is the unique divisor in $C$. Ordered
+interval masses and cumulative sums give an explicit rank bijection
+$\{0,\ldots,M-1\}\to C$ using $O(n)$-bit arithmetic.
+
+Suppose an attempted acquisition reaches a guarded uniform candidate
+draw on an event $H$. Uniformity is required conditional on its acquired
+representation and $H$; guarding before the draw, or capping rejection
+sampling symmetrically over all ranks, preserves it. Exactly one rank
+passes the divisor test. For fresh stationary attempts the exact laws are
+
+$$
+ s_N=\mathbb E\left[\frac{\mathbf1_H}{M}\right],
+ \qquad
+ \mathbb E[T_N]=\frac{\mathbb E[C_{\rm attempt}]}{s_N}.
+$$
+
+Every failed acquisition, capped draw and verification is paid. Polynomial
+$\mathbb E[M]$ is unnecessary: a polynomial mean attempt cost and an
+inverse-polynomial reciprocal-mass success term suffice. For a fixed
+partition and the same complete valued menu, however, $M$ is deterministic.
+Changing pivot or scan order does not change this law's candidate set.
+An improvement through averaging requires an actual public variation in
+the acquired arithmetic information.
+
+Candidate filters from different interval partitions have an exact shared
+representation. In the odd-integer coordinate $u=(d-1)/2$, the boundary
+of their intersection is contained in the union of their boundaries.
+Thus the common refinement has additive endpoint size. A two-pointer
+merge computes the intersection in linear endpoint comparisons and
+preserves the actual smaller prime. This bounds the candidate-filter
+representation; the tensors and proofs used to acquire each filter
+still require their own work bounds.
+
+Consider nested sound candidate sets $C_t$, with $M_t=|C_t|\ge1$,
+and stop at $\tau=\inf\{t:M_t\le B(n)\}$ for a public $B(n)\ge1$.
+Assume valid updates continue until that threshold and, at every reached
+active history $\mathcal H_t$,
+
+$$
+ \mathbb E[M_{t+1}\mid\mathcal H_t]
+        \le(1-\delta)M_t,\qquad 0<\delta<1.
+$$
+
+Failures leaving $M$ unchanged belong to this conditional average.
+The killed mass $X_t=M_t\mathbf1_{\{\tau>t\}}$ obeys
+$\mathbb E X_t\le M_0(1-\delta)^t$. Therefore
+
+$$
+ \Pr(\tau>t)\le
+ \min\left\{1,\frac{M_0}{B(n)}e^{-\delta t}\right\},
+ \qquad
+ \mathbb E[(\tau+1)^k]
+   =O_k\left(\left(\frac{1+\ln M_0}{\delta}\right)^k\right)
+$$
+
+for every fixed positive integer $k$. Here $\ln M_0=O(n)$. These
+moments pay for polynomial growth of the shared endpoint state; a bound
+only on $\mathbb E\tau$ would not justify a nonlinear maintenance cost.
+
+For example, if each exact complete-alignment update adds $O(1)$ retained
+cuts, then $E_t,q_t=O(n+t)$ and the deterministic rebuild costs
+$\widetilde O((n+t)^6)$. Summing through $\tau$ and applying its tail
+bound gives the conditional expected rebuild bound
+
+$$
+                         \widetilde O((n/\delta)^7).
+$$
+
+Add all separately charged preparation and policy work and the final
+$O(B(n)\,\mathrm{poly}(n))$ divisor enumeration. This is polynomial
+when those costs, $B(n)$ and $\delta^{-1}$ are polynomial. The
+arithmetic contraction law and the stated cut/acquisition interface
+are hypotheses; no such general refinement policy is proved here.
+These expectation and stopping-time arguments are ordinary corollaries
+of the checked one-hot readout, not Lean runtime or probability theorems.

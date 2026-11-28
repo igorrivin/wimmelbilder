@@ -167,6 +167,20 @@ identify what a further readable family must change. A useful fixed-$N$
 law may control contraction and paid work in expectation; it need not
 bound every seed's cost.
 
+The [candidate-mass corollary](onehot-candidate-mass-progress.md) now
+makes that alternative explicit. Filters on different interval partitions
+intersect with additive endpoint count. If actual nested updates have
+conditional fractional mass reduction at least $\delta(n)$, their
+threshold stopping time has an exponential tail, controlling every fixed
+moment of the growing shared state. With $O(1)$ new cuts per update and
+the complete alignment rebuild, this gives conditional expected
+$\widetilde O((n/\delta)^7)$ work, plus separately paid preparation,
+policy and final bounded enumeration. The next arithmetic question is
+whether a public refinement rule attains inverse-polynomial $\delta$,
+or the more general paid-mass law. A split alone preserves mass; only
+sound exclusions count as gain. The present first-prefix engine does
+not yet implement this nested random policy.
+
 The [retirement-size moment](sparse-retirement-moment.md) further bounds
 actual sparse visits by $2r+\frac12\sum_j k_j\log_2 k_j$, where the
 retired groups partition the original vertices. Small retired groups
