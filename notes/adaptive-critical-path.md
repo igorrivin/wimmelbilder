@@ -88,8 +88,23 @@ copy intersections have a deterministic modular-interval incidence
 construction; their certified kernel supplies a sound partial test,
 while joint dependencies may require more. Bilinear descent and its
 finite generator criterion are Lean-checked. A new bounded literal
-coordinate implementation is being independently prepared to compare
-the complete first-query menus; it has not yet run.
+coordinate implementation has now passed its
+[39-case physical-pair controls](global-transport-prefix-controls.md).
+All twenty regular first-query menus completed and had nonzero copy
+dependencies, but none added a diagonal relation beyond the baseline.
+This fixed small-domain result does not establish a general probability
+law. It directs the next test to dependencies that survive effective-base
+elimination, including their interaction with readable tensor rows.
+
+The pairwise stage now has a [sparse exact construction](sparse-copy-component-acquisition.md).
+Integer boundary differences either close a component or locate a crossing
+edge. Smallest-active processing needs at most $2r$ comparisons and
+$O(r\log r)$ charged atom visits, giving
+$O(r\log^2(r+2)\,\mathrm{poly}(n+1))$ acquisition per relative scale.
+The complete pairwise graph need not be expanded. Relative-scale templates
+can be shared for a fixed partition; their lifting and the later Gram
+constraints still enter the cost. This deterministic compiler is the next
+wide-width implementation target after the finite whole-menu control.
 
 The [base-five refinement](base-five-quarter-prefix.md) supplies another
 readable block: two compact-mask calls per descriptor, physical half and

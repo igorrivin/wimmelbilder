@@ -10582,3 +10582,79 @@ must pass the effective-base target test and pay their actual acquisition
 and elimination costs. The independent-copy extension, incidence graph,
 effective elimination and arithmetic cost are ordinary applications;
 the bilinear descent and generator criterion have the checked core above.
+
+## 153. Sparse acquisition of complete pairwise copy intersections
+
+The preceding pairwise graph can be acquired without listing its $r^2$
+possible incidences. Put $P=K/2$ and use odd indices $0\le j<P$.
+For copies $a,b$, let $\beta=b^{-1}a\bmod K$ and $c=(\beta-1)/2$.
+A current group of left and right vertices represents original atom
+unions $A,B$. Its support comparison is between $B$ and the affine
+image $j\mapsto\beta j+c\bmod P$ of $A$.
+
+Work over the integers modulo $X^P-1$. Set
+
+$$
+ H=B(X)-X^cA(X^\beta),\qquad
+ F=(1-X)(1-X^\beta)H.
+$$
+
+Each interval contributes two signed boundary terms. For a group of $k$
+ordinary vertices, $F$ has at most $4k$ raw terms, acquired from endpoints
+without expanding either indicator polynomial. Sort the exponents and
+sum their signed integer coefficients. A nonzero coefficient at $v$
+implies that at least one of
+
+$$
+ H(v),\ H(v-1),\ H(v-\beta),\ H(v-1-\beta)
+$$
+
+is nonzero. Four membership tests therefore give an actual crossing
+point and an edge leaving the current group. If $F=0$, the integer
+mixed-difference kernel theorem makes $H$ constant, since shifts by one
+and by the unit $\beta$ are transitive. Testing $H(0)$ either certifies
+exact closure or supplies a crossing point. Signed integer coefficients
+are essential; reducing this test modulo two would be invalid.
+
+Maintain connected unforced groups, a forced-zero sink, and sealed
+groups. Process a smallest active group. A crossing witness merges it
+with another active group or forces it into the sink. Exact closure
+seals it. Same-side atoms are disjoint, so a closed connected group is
+one full unforced component and cannot be reached by a later crossing
+edge. The sink can combine disconnected forced components; this records
+their common value zero without asserting their graph connectivity.
+
+Every comparison decreases the active-group count, giving at most $2r$
+comparisons. On an unforced merge, the selected group's atoms move to a
+group at least twice as large. Each atom receives such a charge at most
+$\lfloor\log_2(2r)\rfloor$ times, plus a final seal or sink charge.
+For $r\ge1$,
+
+$$
+ \sum_{\text{comparisons}}k
+       \le2r\bigl(\lfloor\log_2(2r)\rfloor+2\bigr).
+$$
+
+Sparse endpoint arithmetic, sorting, membership lookup, the priority
+queue and certificate bookkeeping consequently cost
+$O(r\log^2(r+2)\,\mathrm{poly}(n+1))$. This acquires the complete
+pairwise intersection basis and its left/right atom descriptions. The
+empty atom family returns the zero space separately. An optional
+outside-mark preflight uses only $4r$ modular-interval counts because
+the original atom union has two physical intervals; it is unnecessary
+for correctness of the sparse construction.
+
+For a fixed atom partition, the graph depends only on the relative
+scale $\beta$. Templates can therefore be reused over
+$\mathcal A^{-1}\mathcal A$, with the partition version in the cache
+key. If $\mathcal A=\{g^j:0\le j<m\}$, this set has at most $2m-1$
+members. Computing ratios, lifting the templates into the relevant copy
+labels, reducing dependency rows and forming Gram constraints remain
+charged. The saving concerns graph acquisition; it does not grant a
+complete joint kernel or a useful prefix relation.
+
+The integer mixed-difference statement has its earlier Lean proof.
+The graph algorithm, complete pairwise interpretation and amortized
+cost above are ordinary proofs. They provide deterministic acquisition
+of the shared functions needed by the partial Gram test, while its
+effective-base gain and expected total work remain separate targets.

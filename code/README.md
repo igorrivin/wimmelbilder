@@ -1280,11 +1280,12 @@ localization and actual prefix gain remain separate tests. The bound
 [implementation note](../notes/boundary-gate-catalogue-implementation.md)
 preserves the earlier static-review checkpoint.
 
-The [global transport prefix oracle](global_transport_prefix.py) is a new,
-unexecuted bounded source. It acquires literal function coordinates and
-the complete first-query relation spaces for three nested $W=0$ menus,
-retaining the diagonal corrections and known-row witnesses. The
-[implementation note](../notes/global-transport-prefix-implementation.md)
-states its independent static review and eight-bit literal-domain limit.
-This finite checker target is separate from the proposed polynomial-width
-dependency acquisition.
+The [global transport prefix oracle](global_transport_prefix.py) acquires
+literal function coordinates and complete first-query relation spaces for
+three nested $W=0$ menus, retaining diagonal corrections and known-row
+witnesses. Its [independent physical-pair controls](../notes/global-transport-prefix-controls.md)
+passed all 39 prescribed outcomes. All twenty regular calls completed;
+the declared transport menu added no diagonal relation on these inputs.
+The bound [implementation note](../notes/global-transport-prefix-implementation.md)
+preserves its earlier static-review checkpoint and eight-bit literal-domain
+limit. Polynomial-width dependency acquisition remains separate.

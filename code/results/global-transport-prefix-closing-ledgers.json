@@ -1,0 +1,18 @@
+{
+  "schema": "global-transport-prefix-closing-ledgers-v1",
+  "provenance": "Exact closing ledgers transcribed from the three successful once-only driver command outputs; no arithmetic rerun.",
+  "prepare": {
+    "binding": {"path": "code/results/global-transport-prefix-preparation.json", "bytes": 1692, "sha256": "3f7b9d9d509cb0e398b287c6fa899891a1ffe77c0f8dcf42c926204696a1aaea"},
+    "closing_packaging": {"json_objects": 122, "bit_work": 1088493056, "measured_bytes": 3173, "emission_attempt_bytes": 3036, "emitted_bytes": 3036, "compression_input_bytes": 1344, "hash_bytes": 105471}
+  },
+  "declare": {
+    "binding": {"path": "code/results/global-transport-prefix-declaration.json", "bytes": 13712, "sha256": "cb026f9e30739ce4c5a16e44fac78a0831d63c64d6452a82642ed614e87149cd"},
+    "closing_packaging": {"hash_bytes": 132661, "bit_work": 132649504, "recipe_acquisition_bit_work": 100000000, "json_objects": 1300, "measured_bytes": 13711, "emission_attempt_bytes": 13712, "emitted_bytes": 13712},
+    "loading_work": {"reference_storage": 1, "operations": 1713, "bit_work": 1292160, "live_bits": 1156864, "peak_bits": 1156864, "input_bytes": 1692, "input_integer_conversion": 20}
+  },
+  "small": {
+    "binding": {"path": "code/results/global-transport-prefix-small.json", "bytes": 24032, "sha256": "3c3663ea219da2dce22d85d798544e176355044344f096b6d2c995da0cff19a7"},
+    "closing_packaging": {"hash_bytes": 513691, "bit_work": 2640007712, "recipe_acquisition_bit_work": 100000000, "json_objects": 424050, "measured_bytes": 2427759, "emission_attempt_bytes": 2427808, "emitted_bytes": 2427808, "compression_input_bytes": 2254516},
+    "closing_loading": {"reference_storage": 1, "operations": 14148, "bit_work": 4214400, "live_bits": 1926144, "peak_bits": 1926144, "input_bytes": 13712, "input_integer_conversion": 435}
+  }
+}
