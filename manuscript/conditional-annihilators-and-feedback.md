@@ -4718,7 +4718,7 @@ $h_{ij}$ is the intersection rank of the two interface traces. Let
 $\omega=\max h_{ij}-\min h_{ij}$ over consistent pairs. The acquired
 raw join obeys
 $$
-                         \Phi_{\mathrm{join}}le
+                         \Phi_{\mathrm{join}}\le
                                2^\omega\Phi_A\Phi_B.
 $$
 Indeed, if $R_C$ is its maximum rank and $h_-=\min h_{ij}$, then
@@ -8826,3 +8826,120 @@ exponential in the width. The construction target is now acquisition
 of the correlated carry coordinates and shared table with a useful
 joint-size law. Complete or clipped packet readout itself no longer
 requires an expanded scale enumeration.
+
+## 131. Expected acquisition credits along the visited descent
+
+The shared representation need not have small profiles on every seed.
+Fix $N$ and average over the algorithm's own choices of representations
+and visited prefixes. For the actual dimension balance of Section 129,
+define
+$$
+ I_t=2d_ta_t+a_t^2,\qquad D_t=2r_td_{t+1}+r_t^2.
+$$
+The exact pathwise identity is
+$$
+ \sum_{t<H}D_t+d_H^2=d_0^2+\sum_{t<H}I_t.
+$$
+Suppose, uniformly over finite horizons $H$, the displayed expectations
+are finite and satisfy
+$$
+ \mathbb E\sum_{t<H}I_t\le\theta\,\mathbb E\sum_{t<H}D_t+B,
+ \qquad 0\le\theta<1,
+$$
+$$
+ \mathbb E\sum_{t<H}C_t\le A\,\mathbb E\sum_{t<H}D_t+C_0,
+ \qquad A\ge0,
+$$
+where $C_t\ge0$ includes every charged operation, including unsuccessful
+acquisition and required readout. Nonnegativity of $d_H^2$ gives
+$$
+ \mathbb E\sum_{t\ge0}C_t
+ \le\frac{A(\mathbb E[d_0^2]+B)}{1-\theta}+C_0.
+$$
+The finite-horizon bound follows by absorption; the infinite nonnegative
+cost sum follows by monotone convergence. If active stages cost at least
+one, finite expected work also implies almost-sure termination.
+Initial acquisition and final verification are included in $C_t$ or
+$C_0$. If termination is only a factor trial with verified success
+probability $s$, fresh complete restarts with that same law add the
+factor $1/s$.
+
+The premises can be proved conditionally on the actual reached history,
+with additive allowances whose expected sums are bounded by $B,C_0$.
+There is no independence assumption on successive dimensions or on
+acquisition and removal. Polynomial constants and inverse-polynomial
+$1-\theta$ give polynomial expected trace work even when some stages
+increase the dimension substantially.
+
+`ExpectedDimensionCredit` checks the exact natural trace balance,
+its finite weighted form, credit absorption and the finite-horizon
+cost implication. Conditional probability, the infinite-horizon passage
+and the arithmetic acquisition law are ordinary arguments. This
+criterion differs from a first moment of dimension alone: it averages
+the actual credits and their charged work. Alternatively, a construction
+satisfying Section 128's size/work guard conditions can use a first moment
+of successful joint size and restart. Both approaches retain correlations and avoid a bound
+on every possible prefix.
+
+## 132. Polynomial acquisition of a single-scale carry fingerprint
+
+One carry correction from Section 130 has a fixed-dimensional lattice
+encoding. Let $K=2^h$, $h\ge2$, let $c$ be odd with $1\le c<K$,
+and write a supplied raw mask as
+$$
+ a(2u+1)=[A\le u<B]\,[L\le(\alpha u+\beta)\bmod p<U],
+$$
+where $p>0$, $0\le A\le B\le K/2$ and $0\le L\le U\le p$.
+For $z=c^{-1}y\bmod K$ in its canonical range, the correction is
+$e(y)=a(z)[(cz\bmod2K)\ge K]$.
+
+Its supported output indices correspond bijectively to integer points
+$(u,t,v)$ satisfying
+$$
+ \begin{aligned}
+ A&\le u\le B-1,\\
+ L&\le\alpha u+\beta-pt\le U-1,\\
+ 1&\le c(2u+1)-K(2v+1)\le K-1.
+ \end{aligned}
+$$
+Both quotient coordinates are unique for a supplied $u$. The output
+index is $w=cu+(c-1)/2-Kv-K/2$, with $0\le w<K/2$.
+Multiplication by $c$ permutes the odd residues, so different admitted
+source indices give different outputs. `SingleCarryLattice` checks
+the integer index identity, range, exact modular-band equivalences and
+uniqueness of the two auxiliary quotients. The full bijection and the
+following generating-function algorithm are ordinary proofs.
+
+In fixed dimension three, the signed unimodular construction of
+[Barvinok--Pommersheim, Theorem 4.4](https://library.slmath.org/books/Book38/files/barvinok.pdf)
+acquires the lattice generating function in polynomial encoding size
+and time. Each term has integer sign and three primitive denominator
+rays. This yields a compact representation of
+$G(Z)=\sum_w e(2w+1)Z^w$ without expanding its degree.
+
+There is an exact binary-field specialization even at poles of the
+individual rational terms. At $z\ne0$ in $\mathbb F_{2^D}$, $D\ge3$,
+choose three binary-linearly independent elements $\eta_i$ and substitute
+$$
+ X_i=z^{\ell_i}(1+\eta_i\varepsilon),\qquad \ell=(c,0,-K).
+$$
+For a primitive ray $v$, a singular factor has linear coefficient
+$\sum_i(v_i\bmod2)\eta_i\ne0$. Every singularity is therefore simple,
+and each term has pole order at most three. Numerator jets through
+degree three and original denominator-factor jets through degree four
+suffice for its Laurent constant. Sum these constants and multiply by
+$z^{(c-1)/2-K/2}$ to obtain $G(z)$ exactly. At zero, evaluate $e(1)$
+directly. The finitely many smaller fields admit fixed-dimensional
+residue-class counting. Retaining the original integer-signed
+multivariate expression avoids reduction of rational coefficients with
+even denominators.
+
+Thus one supplied single-scale carry fingerprint has polynomial
+acquisition and evaluation cost in its encoded parameters and field
+degree. This is an algorithmic existence proof using the cited lattice
+algorithm; the corresponding compiler is not yet implemented here.
+Repeated carries can increase lattice dimension or denominator index.
+Their total encoded size and processing cost require a further bound,
+potentially the correlated expected-work criterion of Section 131.
+The bundled $H<K$ inverse-carry correction is not covered by this
+fixed-scale linear encoding.

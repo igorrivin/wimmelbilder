@@ -137,3 +137,5 @@ import Wimmelbilder.PersistentTensorCells
 import Wimmelbilder.SharedProbePrefixCoupling
 import Wimmelbilder.KernelDimensionDescent
 import Wimmelbilder.HalfturnPolarCompletion
+import Wimmelbilder.ExpectedDimensionCredit
+import Wimmelbilder.SingleCarryLattice

@@ -150,6 +150,8 @@ MODULES = (
     'SharedProbePrefixCoupling',
     'KernelDimensionDescent',
     'HalfturnPolarCompletion',
+    'ExpectedDimensionCredit',
+    'SingleCarryLattice',
 )
 
 

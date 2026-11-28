@@ -10,6 +10,26 @@ constructed or sampled publicly, with their costs included.
 
 ## Current tensor branch
 
+The current half-turn completion has two sharper next steps. A single
+fixed-scale carry now has a polynomial acquisition route through a
+three-dimensional lattice generating function, with exact binary-field
+specialization. Implementing that compiler gives a new charged local
+operation. Repeated carry images still require a shared representation
+whose total acquisition and coefficient work are controlled.
+
+For that second step, the
+[expected acquisition-credit criterion](expected-dimension-credit.md)
+allows large individual profiles. The actual trace satisfies
+$d_{t+1}+r_t=d_t+a_t$; charge acquisitions by $I_t=2d_ta_t+a_t^2$
+and removals by $D_t=2r_td_{t+1}+r_t^2$. Proving
+$\mathbb E\sum I_t\le\theta\mathbb E\sum D_t+B$, $\theta<1$,
+and a full-work bound against the removal credits yields the explicit
+expected bound in manuscript Section 131. The finite weighted implication
+is Lean-checked. Its missing premise is an actual public acquisition law,
+not a bound on every seed or every unvisited prefix. If work is instead
+polynomial only after capping joint size, use the successful-size
+first-moment and restart route of Section 128.
+
 The next branch has two complementary proof obligations. The public
 middle-third schedule supplies an exact conditional cut law. Its fixed
 seed controls retain random-bit proposals, local incidence acquisition,

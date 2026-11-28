@@ -766,7 +766,24 @@ coefficient certificates transport through the actual tensor map. Root
 constants, acquisition and multilevel packet formulas remain ordinary; see
 [the scope note](../notes/halfturn-polar-completion-formalization.md).
 
-The library now has 139 theorem-bearing modules
+[ExpectedDimensionCredit](Wimmelbilder/ExpectedDimensionCredit.lean)
+averages the actual natural dimension trace over finite rational seed
+weights, absorbs a strict mean acquisition-credit factor, and derives
+a total-cost bound from a separately supplied work inequality. A finite
+stagewise-mean version holds at any supplied horizon. Arithmetic mean
+laws, actual runtime domination and infinite stopping semantics remain
+separate; see [the scope note](../notes/expected-dimension-credit-formalization.md).
+
+[SingleCarryLattice](Wimmelbilder/SingleCarryLattice.lean) checks the affine
+odd-output index and range, exact modular-interval and open upper-half
+carry-band equivalences, and uniqueness of both auxiliary quotient
+coordinates in the three-dimensional encoding. The odd-unit permutation,
+global output bijection, lattice generating-function algorithm and binary
+field jet specialization remain ordinary proofs in the
+[single-carry note](../notes/single-carry-lattice-generating-function.md).
+See the [formal scope](../notes/single-carry-lattice-formalization.md).
+
+The library now has 141 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
