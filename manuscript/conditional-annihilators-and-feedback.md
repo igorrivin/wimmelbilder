@@ -28501,3 +28501,89 @@ tracks these fibers and the unit gates. The resulting source
 choice is precise: a further conic tensor construction must
 acquire new arithmetic information while accounting for every
 private direction consumed by its public output.
+
+## 353. The acquisition balance that a faster tensor construction must change
+
+The descent ratio and backward propagation are not the first source
+of the one-third scale. Three earlier acquisition estimates already
+have that balance. Write $n=\mathrm{bitlength}(N)\ge3$,
+$\lambda=\log n$ and $b=\log B$. Up to fixed positive constants,
+the retained proof budgets
+
+$$
+ \mathcal B_c(n;d,b)=
+ \max\left\{b,\ d\lambda,\
+       \frac{cn}{db}\log\left(2+\frac{cn}{db}\right)\right\},
+ \qquad c>0.
+$$
+
+The first term comes from explicit base-prime processing. The
+second comes from the private-shape cap, whose reciprocal success
+bound contains $(64n)^{2\kappa d}$. The third retains the original
+input scale in the smoothness estimate: $M=\lfloor N^{1/d}\rfloor$
+gives a rational smoothness parameter at least $cn/(db)$, and the
+retained density estimate charges order $u\log(2u)$.
+The [source-formula audit](../notes/acquisition-budget-balance.md)
+identifies each operation and distinguishes the allocated ceilings
+from actual discovered columns.
+
+This is a comparison budget. Its shape and density terms come from
+sufficient probability estimates. They are not asserted lower bounds
+on the actual mean work. We may nevertheless minimize this budget
+exactly, to determine whether changing only its parameters can prove
+a smaller exponent. Allowing arbitrary positive real $d,b$ is a
+relaxation; it does not assert admissibility of those source parameters.
+
+Put
+
+$$
+ f_n(t)=\frac{cn\lambda}{t^2}
+                 \log\left(2+\frac{cn\lambda}{t^2}\right).
+$$
+
+This is continuous and strictly decreasing from infinity to zero.
+It has a unique positive fixed point $t_n$. If
+$\mathcal B_c(n;d,b)\le t$, then $b\le t$ and $d\le t/\lambda$,
+so $cn/(db)\ge cn\lambda/t^2$. Hence $f_n(t)\le t$, which
+forces $t\ge t_n$. Conversely $b=t_n$, $d=t_n/\lambda$
+makes all three terms equal. Thus
+
+$$
+                  \inf_{d,b>0}\mathcal B_c(n;d,b)=t_n.
+$$
+
+The asymptotic size follows without a source heuristic. Set
+$\Phi=n^{1/3}\lambda^{2/3}$ and suppose a budget $t<\Phi$.
+Then $v=cn/(db)>c(n/\lambda)^{1/3}$, so eventually
+$\log(2+v)\ge\lambda/4$. Consequently
+$t^3\ge(c/4)n\lambda^2$. The case $t\ge\Phi$ already gives
+the required lower comparison. Taking
+$d=(n/\lambda)^{1/3}$ and $b=\Phi$ gives the matching upper
+comparison. Therefore $t_n=\Theta_c(\Phi)$, and its fixed-point
+identity sharpens this to
+
+$$
+ t_n^3=\left(\frac c3+o(1)\right)n\lambda^2,\qquad
+ t_n=(c/3)^{1/3}n^{1/3}(\log n)^{2/3}(1+o(1)).
+$$
+
+This leading coefficient belongs to the relaxed scalar budget,
+not the full factoring bound of Section 351.
+
+For a desired expected bound $n^{g(n)+O(1)}$, with $g(n)\ge1$,
+the logarithmic allowance is $O(g(n)\log n)$. Keeping all three
+estimates above therefore requires
+$g(n)=\Omega((n/\log n)^{1/3})$. A tensor construction seeking
+a smaller $g$ must improve at least one of the actual acquisitions:
+base processing, private-shape incidence, or joint smoothness search.
+Improving only the later propagation estimate leaves this scalar
+minimum unchanged.
+
+The [Lean companion](../notes/acquisition-budget-minimax-formalization.md)
+proves the exact minimization implication for any loss function
+monotone on positive arguments and any supplied positive fixed
+point: every positive $d,b$ has budget at least that point, and
+the displayed choice attains it. Existence of the logarithmic
+fixed point, its asymptotics, and the source cost interpretation
+are ordinary arguments above. The result concerns this retained
+proof of cost; it does not bound all factoring algorithms.

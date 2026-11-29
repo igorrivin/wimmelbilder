@@ -306,6 +306,16 @@ The [finite Lean module](separate-character-ledger-formalization.md)
 checks the cutoff and three supplied ledger comparisons.
 It does not formalize the external analytic construction.
 
+The [exact scalar budget calculation](acquisition-budget-balance.md)
+shows what a smaller exponent must change in this route.
+Retaining explicit base processing, the private-shape cap and the
+separate smoothness budget gives a relaxed minimum of order
+$n^{1/3}(\log n)^{2/3}$ in the logarithm of work.
+A shared construction must improve at least one of these
+acquisitions. This is not a necessary cost for factoring:
+the shape and density inputs here are sufficient estimates,
+and a better estimate or changed source may replace them.
+
 The [uniform-bootstrap criterion](uniform-exponent-bootstrap.md)
 now makes one stronger recurrence explicit. Polynomial multiplicity
 with children of at most the square root of the current **bit length**

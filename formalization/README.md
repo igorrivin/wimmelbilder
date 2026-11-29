@@ -2196,7 +2196,15 @@ records the exact natural cutoff $\kappa\ge4504$ and comparison
 constant $C\ge44208$. The character estimates, acquisition costs,
 complete recursion and expected-work conclusion remain ordinary.
 
-The library now has 301 theorem-bearing modules
+[AcquisitionBudgetMinimax](Wimmelbilder/AcquisitionBudgetMinimax.lean)
+proves the exact lower bound and attainment for the three-term
+scalar budget from a supplied positive fixed point and a loss
+monotone on positive arguments. Its
+[scope note](../notes/acquisition-budget-minimax-formalization.md)
+separates those two general statements from the logarithmic
+fixed-point existence, asymptotics and source-cost interpretation.
+
+The library now has 302 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

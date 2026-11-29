@@ -413,6 +413,19 @@ the analytic ranges and complete expected-work proof are ordinary.
 The exponent remains one third, so this completed improvement does
 not replace the useful-matrix source target.
 
+The next exponent step is sharpened by the
+[acquisition-budget proof](acquisition-budget-balance.md).
+The base, private-shape and smoothness estimates already give
+the relaxed minimum
+$\inf_{d,b>0}\max\{b,d\log n,v\log(2+v)\}
+\sim(c/3)^{1/3}n^{1/3}(\log n)^{2/3}$, with $v=cn/(db)$.
+Thus lowering degree or changing the descent ratio alone cannot
+improve this retained cost proof. Shared tensor work must reduce
+at least one of those three acquisition budgets, while preserving
+the actual relation and private-root laws. The statement is a
+restriction on this comparison argument, not a lower bound on
+the actual algorithm or other factoring methods.
+
 The [shared-atom S-unit construction](s-unit-relation-readout.md)
 now replaces square certification and avoids expanding signed row
 products. Literal cancellation gives a finite rank bound; the actual

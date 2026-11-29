@@ -204,6 +204,18 @@ analytic moment used to retain concentration. This improves the
 paid acquisition constant. Lowering the growth exponent requires
 a further change to acquisition, beyond this fixed-parameter choice.
 
+The [acquisition-budget minimization](acquisition-budget-balance.md)
+locates that change before the propagation argument. With
+$b=\log B$, the retained budgets contain
+$\max\{b,d\log n,v\log(2+v)\}$, where $v=cn/(db)$.
+Their exact scalar minimum is
+$(c/3)^{1/3}n^{1/3}(\log n)^{2/3}(1+o(1))$.
+A tensor construction seeking smaller effective degree must
+reduce base processing, private-shape acquisition, or the joint
+smoothness-search budget. Improving propagation alone does not
+change this minimum. These are retained sufficient cost estimates,
+not a lower bound on actual expected factoring work.
+
 The current dense-block refinement is the
 [interleaved gcd-repair source](interleaved-gcd-repair-source.md).
 Its full $2k$ private-root law and polynomial expected source cost

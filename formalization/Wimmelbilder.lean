@@ -299,3 +299,4 @@ import Wimmelbilder.SupportTranslationFibers
 import Wimmelbilder.RetunedShapeLedger
 import Wimmelbilder.BinaryTraceMask
 import Wimmelbilder.SeparateCharacterLedger
+import Wimmelbilder.AcquisitionBudgetMinimax

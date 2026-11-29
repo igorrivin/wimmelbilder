@@ -312,6 +312,7 @@ MODULES = (
     'RetunedShapeLedger',
     'BinaryTraceMask',
     'SeparateCharacterLedger',
+    'AcquisitionBudgetMinimax',
 )
 
 

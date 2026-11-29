@@ -28,6 +28,15 @@ recursive tree. The displayed constant is conservative and does not
 give a practical finite-size estimate. Further recursive substitution
 alone retains the parent epoch's one-third scale.
 
+The [acquisition-budget calculation](acquisition-budget-balance.md)
+now isolates the corresponding parameter tradeoff. Its three
+retained logarithmic charges have minimum
+$\Theta(n^{1/3}(\log n)^{2/3})$, even when degree and bottom
+base size vary continuously. A smaller exponent requires a
+better base-processing, private-shape or joint smoothness
+bound. This concerns the present sufficient cost proof,
+not a lower bound on actual expected factoring work.
+
 The acquired source and readout operations give the following
 conditional targets:
 
