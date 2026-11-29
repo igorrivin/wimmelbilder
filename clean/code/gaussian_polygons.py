@@ -1,4 +1,9 @@
-"""Multiscale rational Gaussian lattice masks and quadratic polygon character sums.
+"""Numerical illustrations of Gaussian masks and quadratic character identities.
+
+Atom parameters are rational, but evaluation uses ordinary floating point.
+The quadrature degree is heuristic and the checks truncate the lattice. This
+module supplies neither certified error bounds nor the polynomial-time
+quadratic-polygon evaluator discussed in the manuscript.
 
 Corresponds to:
 - Lean modules: `Wimmelbilder.FourierGaussian.BilinearCharacterSum`,
@@ -60,11 +65,11 @@ def _lagrange_quadrature_weights(lo: Fraction, hi: Fraction, degree: int) -> lis
 def construct_gaussian_window(
     lo: int, hi: int, b_prec: int = 12, piece_subdivisions: int = 8
 ) -> list[GaussianAtom1D]:
-    """Construct a short list of rational 1D Gaussian atoms approximating [lo <= x <= hi]
-    with guaranteed whole-lattice L1 error sum_{x in Z} |g(x) - [lo <= x <= hi]| <= 2^(-b_prec).
+    """Construct rational Gaussian atoms intended to approximate [lo <= x <= hi].
 
-    Implements the multiscale dyadic erf-difference telescoping construction of
-    Manuscript Section 4.1 (`gaussian-mask-quadratic-acquisition.md`).
+    Illustrates the multiscale dyadic erf-difference construction in Section 4.1.
+    `b_prec` sets a target error, not a certified accuracy: the interpolation
+    degree below has no proved whole-lattice error constant in this code.
     """
     if lo > hi:
         return []
@@ -84,7 +89,7 @@ def construct_gaussian_window(
         s *= 2
     s_J = s
 
-    # Interpolation degree d = O(b_prec + log(R + J + 2))
+    # Heuristic degree of the theoretical asymptotic form; 1.8 is not certified.
     degree = max(4, ceil((b_prec + 8 + log(R + len(scales) + 2, 2)) / 1.8))
 
     # Quadrature rule on [1/2, 1] for edge atoms W_s - W_{2s}
@@ -163,8 +168,9 @@ def triangle_quadratic_character_sum(M: int, alpha: Fraction, beta: Fraction) ->
     """Verify `QuadraticTriangleCharacter.lean`: pairing (x, y) with (M - 1 - y, M - 1 - x) or
     opposite-frequency decomposition reduces 2D unshifted triangle sums to 1D Gauss sums.
 
-    Computes S_tri = sum_{0 <= y <= x < M} exp(2*pi*i * (alpha*x^2 + beta*y^2)) both directly in 2D
-    and in O(M) via 1D prefix sums / symmetry when beta == -alpha (real part = 1/2 (|G|^2 + diag)).
+    Computes S_tri directly in O(M^2) work. When beta == -alpha, recomputes
+    only its real part in O(M) via symmetry: Re(S_tri) = (|G|^2 + M)/2.
+    The second returned value reuses the directly computed imaginary part.
     """
     direct = 0j
     for x in range(M):
@@ -179,10 +185,12 @@ def triangle_quadratic_character_sum(M: int, alpha: Fraction, beta: Fraction) ->
 
 
 def squared_product_gaussian_target(N: int, lo: int, hi: int) -> float:
-    """Evaluate H_N(I) = sum_{P in [lo, hi]} sum_{Q=1}^{2^n - 1} exp(-pi * (n + 4) * (P*Q - N)^2).
+    """Return a truncated floating-point illustration of the Gaussian target H_N(I).
 
-    Manuscript Section 4.3 proves 0 <= H_N(I) - [p in I] < 1/16 for distinct odd N = p*q
-    and I subseteq [2, isqrt(N)], so rounding H_N(I) gives the exact factor-prefix indicator.
+    The mathematical target sums exp(-pi*(n+4)*(P*Q-N)^2) over all P in I
+    and 1 <= Q < 2^n. Here only five Q values near N/P are inspected for each P,
+    and underflow tails are discarded. Section 4.3's bound for the full sum
+    does not certify this routine's floating-point error or polynomial cost.
     """
     n = N.bit_length()
     T = 1 << n
@@ -200,9 +208,11 @@ def squared_product_gaussian_target(N: int, lo: int, hi: int) -> float:
 
 
 def run_checks() -> dict:
-    """Verify 1D whole-lattice Gaussian mask error, 2D facet product error, bilinear Gauss sums,
-    and the squared-product Gaussian rounding theorem."""
-    # 1. Whole-lattice L1 error of rational Gaussian window expansion
+    """Check finite numerical illustrations of mask, character, and rounding identities.
+
+    These tests are not whole-lattice error or floating-point certificates.
+    """
+    # 1. Truncated L1 sums for the rational Gaussian window expansion
     mask_checks = 0
     for lo, hi, b_prec in ((3, 9, 8), (0, 0, 10), (-5, 12, 8)):
         atoms = construct_gaussian_window(lo, hi, b_prec=b_prec)
@@ -210,7 +220,7 @@ def run_checks() -> dict:
             abs(eval_gaussian_window(atoms, x) - (1.0 if lo <= x <= hi else 0.0))
             for x in range(lo - 40, hi + 41)
         )
-        assert l1_err <= 2.0 ** (-b_prec), f"L1 error {l1_err} exceeded 2^-{b_prec}"
+        assert l1_err <= 2.0 ** (-b_prec), f"Truncated L1 sum {l1_err} exceeded 2^-{b_prec}"
         mask_checks += 1
 
     # 2. Bilinear character sum G_N(c) = N * gcd(c, N) and alternating progression bridge
@@ -247,7 +257,7 @@ def run_checks() -> dict:
                 target_checks += 1
 
     return {
-        "gaussian_window_l1_checks": mask_checks,
+        "gaussian_window_truncated_l1_checks": mask_checks,
         "bilinear_character_checks": gauss_checks,
         "squared_product_target_checks": target_checks,
     }

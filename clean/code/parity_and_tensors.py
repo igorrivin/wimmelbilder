@@ -109,12 +109,16 @@ def marked_moment_contraction(N: int, group_size: int = 3) -> dict:
 
 
 def ryser_permanent(mat: list[list[Fraction]]) -> Fraction:
-    """Exact permanent of an m x m matrix via Ryser's O(2^m * m) inclusion-exclusion formula."""
+    """Exact permanent via Ryser's formula, using O(2^m * m^2) ring work here.
+
+    This simple subset enumeration recomputes row sums. Gray-code updates
+    would reduce the work to O(2^m * m), but are not implemented here.
+    """
     m = len(mat)
     if m == 0:
         return Fraction(1)
     total = Fraction(0)
-    # Gray-code style subset iteration over non-empty column subsets
+    # Enumerate non-empty column subsets grouped by cardinality.
     for size in range(1, m + 1):
         sign = Fraction(1 if (m - size) % 2 == 0 else -1)
         for cols in combinations(range(m), size):

@@ -1,8 +1,8 @@
-# Distilled Lean 4 Formalization (`Wimmelbilder`)
+# Selected Historical Lean Formalization (`Wimmelbilder`)
 
-This directory contains the **dependency-closed 55-module core** of the `Wimmelbilder` Lean 4 library, refactored from the flat 240-file exploratory development into five self-contained thematic sub-libraries.
+This directory packages a dependency-closed selection of 55 theorem-bearing modules from snapshot `a4af522`, whose reference manuscript ended at Section 237. Five thematic import files and the umbrella organize that selection. This is not the full current library: see the [current formalization](../../formalization/README.md), [reference manuscript](../../manuscript/conditional-annihilators-and-feedback.md), and [critical path](../../notes/polynomial-critical-step.md).
 
-**Important scope statement:** None of these modules asserts an unconditional polynomial-time factoring algorithm. Every proof uses only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`), sets `set_option autoImplicit false`, uses zero `sorry`, `admit`, custom `axiom`, `unsafe`, or `native_decide`, and ends with explicit `#print axioms` checks.
+None of these modules asserts an unconditional polynomial-time factoring algorithm. The theorem-bearing sources set `autoImplicit false`, contain no `sorry`, `admit`, custom `axiom`, `unsafe`, or `native_decide`, and include explicit `#print axioms` checks using only subsets of `propext`, `Classical.choice`, and `Quot.sound`. Import-only aggregators contain no proofs. The statements below specify the finite checked scope; analytic acquisition, algorithm runtime, and the behavior of the separate Python examples require their own arguments.
 
 ## Building
 

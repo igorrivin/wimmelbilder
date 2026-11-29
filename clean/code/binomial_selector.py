@@ -7,6 +7,12 @@ Corresponds to:
 - Manuscript: Section 3 (Binomial Boundaries and Branch-Free Digit Descent).
 
 Public factoring routines receive ONLY N (never p, q, or hidden zero indices).
+These reference implementations use sequential polynomial products and Horner
+evaluation. Both selector evaluators have O(ell) ring work; the factorial-block
+routine has O(B) ring work. The manuscript's square-root bounds require fast
+product trees and multipoint evaluation, which are not implemented here.
+The returned `ring_ops` fields are diagnostic counters, not exact operation
+counts or certificates of bit complexity.
 """
 from __future__ import annotations
 
@@ -34,10 +40,10 @@ def public_even_root_pool(N: int) -> list[int]:
 
 def thin_binomial_boundary_via_factorial_blocks(N: int, B: int) -> dict:
     """Compute Pascal boundary scalar A_N(B) = 1 - (-1)^B * C(N-1, B) mod N
-    or extract a proper factor via O(sqrt(B)) polynomial baby-step/giant-step blocks.
+    or extract a proper factor using polynomial blocks with O(B) ring work.
 
     Matches `SemiprimeThinBinomialBand.lean` and `BinomialFactorialReadout.lean`:
-    When p <= B < min(2p, q), A_N(B) == q (mod N) and gcd(B!, N) == p!
+    When p <= B < min(2p, q), A_N(B) == q (mod N) and gcd(B!, N) == p.
     """
     if B <= 0:
         return {"status": "scalar", "value": 0, "ring_ops": 0}
@@ -148,10 +154,12 @@ def _poly_eval(p: list[int], x: int, N: int) -> int:
 
 
 def selector_sum_blocked(N: int, a: int, ell: int) -> dict:
-    """Evaluate S_ell(a) mod N in O~(sqrt(ell)) ring ops via 3x3 polynomial block matrices.
+    """Evaluate S_ell(a) mod N in O(ell) ring work via polynomial block matrices.
 
-    Forms M_a(X + b - 1) ... M_a(X) for block size b = ceil(sqrt(ell - 1)), evaluates
+    Forms M_a(X + b - 1) ... M_a(X) for block size b = floor(sqrt(ell - 1)), evaluates
     the 3x3 polynomial matrix at giant steps X = 0, b, 2b, ..., and finishes any tail.
+    Building the block sequentially costs O(b^2); separate Horner evaluations
+    cost O(ell). Blocking alone does not give the theoretical square-root bound.
     """
     if ell <= 0:
         raise ValueError("Requires ell >= 1")

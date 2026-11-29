@@ -29,21 +29,21 @@
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\F}{\mathbb{F}}
 \newcommand{\E}{\mathbb{E}}
-\newcommand{\per}{\operatorname{per}}
-\newcommand{\poly}{\operatorname{poly}}
-\newcommand{\bitlen}{\operatorname{bitlength}}
+\newcommand{\per}{\mathrm{per}}
+\newcommand{\poly}{\mathrm{poly}}
+\newcommand{\bitlen}{\mathrm{bitlength}}
 
 \title{\textbf{Exact Algebraic, Geometric, and Tensor Routes\\to Semiprime Factorization:\\Reductions, Algorithms, and Obstructions}\\[0.5em]
 \large A Distilled Synthesis of the \texttt{wimmelbilder} Development}
 \author{Distilled from the \texttt{wimmelbilder} Research Repository\\
 \small (Original repository copyright \copyright\ 2026 Sasha Kolpakov, MIT License)}
-\date{November 2026}
+\date{Thanksgiving, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We present a self-contained mathematical synthesis of the \texttt{wimmelbilder} research program on classical deterministic and randomized factorization of semiprimes $N = pq$ of bit length $n = \lceil \log_2 N \rceil$. Crucially, \textbf{no unconditional polynomial-time factoring algorithm is claimed}. Instead, the development establishes five families of exact reductions, unconditional exponential and subexponential baselines, polynomial-time subroutines, and formal structural obstructions, backed by a dependency-closed 55-module Lean~4 formalization (using zero \texttt{sorry}s or custom axioms) and standalone Python reference implementations:
+We present a selected mathematical synthesis of the \texttt{wimmelbilder} research program on classical deterministic and randomized factorization of semiprimes $N = pq$ of bit length $n = \lfloor \log_2 N \rfloor+1$. Crucially, \textbf{no unconditional polynomial-time factoring algorithm is claimed}. Instead, the development establishes five families of exact reductions, unconditional exponential and subexponential baselines, polynomial-time subroutines, and formal structural obstructions, with specified finite cores checked by a 55-module Lean~4 extraction (using no \texttt{sorry}s or custom axioms) and selected constructions illustrated by standalone Python prototypes. Neither resource certifies every theorem or implements every asymptotic algorithm below:
 \begin{enumerate}[nosep,leftmargin=1.6em]
   \item \textbf{Geometric hyperbola collars:} Nested endpoint-tangent and secant polygons around $PQ = N$, paired with $O(\log m)$ Euclidean floor-sum lattice counting and quadratic resolution of collinear leaves, yield an unconditional deterministic $O(N^{1/3}\poly(n))$-time, polynomial-space algorithm, while isolating $\{(p,q)\}$ uniquely at width $K = 2^{\lceil n/2\rceil}$.
   \item \textbf{Thin binomial bands and branch-free digit descent:} On $0 < k < \min(2p, q)$, the binomial coefficients modulo $N$ collapse to a single Kronecker delta $\binom{pq}{k} \equiv q\,\delta_{k,p} \pmod{pq}$. Lagrange quotient-digit interpolation yields a truncated binomial sum $S_\ell(a) = \sum_{k<\ell} (-2)^k \binom{-a}{k} \equiv (-1)^{i_*} \pmod p$ that extracts the bits of $p$ \emph{without parity branching}, governed by a $3\times 3$ polynomial matrix recurrence evaluable in $\widetilde{O}(N^{1/4})$ ring operations.
@@ -52,6 +52,9 @@ We present a self-contained mathematical synthesis of the \texttt{wimmelbilder} 
   \item \textbf{Formal obstructions:} Across all routes, proved lower bounds---on coarse collar trees ($\Omega(N^{1/4})$), bivariate polynomial grid covers ($\sum d_i \ge \min(|X|,|Y|)$), interleaved carry-cut tensor ranks ($2^{t-1}$), Fourier importance-sampling variance ($2^{\Omega(\sqrt{n})}$), and real-stability violations of multiplication/copying gates---explain precisely where naive polynomial-time compressions fail.
 \end{enumerate}
 \end{abstract}
+
+\paragraph{Historical scope.}
+This is a selected synthesis of commit \texttt{a4af522}, through \S237 of the development manuscript. Its 55-module extraction is a historical subset. At review baseline \texttt{5e9fff8}, the main manuscript has reached \S338 and the registered development has 290 modules. This document does not supersede those later results or their current research targets.
 
 \tableofcontents
 \newpage
@@ -62,10 +65,10 @@ We present a self-contained mathematical synthesis of the \texttt{wimmelbilder} 
 
 Let $N = pq$ be the product of two unknown distinct odd primes $2 < p < q$, and let $n = \bitlen(N) = \lfloor \log_2 N \rfloor + 1$ (even integers and perfect squares are handled in $\poly(n)$ preprocessing). The overarching question studied in \texttt{wimmelbilder} is whether exact algebraic identities, lattice-point geometry, or structured tensor contractions can compress the exponential search space of divisors to expected $\poly(n)$ classical bit operations.
 
-To maintain strict mathematical hygiene in a domain prone to subtle circularities, every result in this monograph is classified into one of four categories:
+Verification tags have the following limited meanings:
 \begin{itemize}[nosep]
-  \item \textbf{[Lean]} Finite algebraic, number-theoretic, geometric, or combinatorial statements verified in Lean~4.35.0 against Mathlib inside \texttt{clean/formalization/Wimmelbilder/} using only standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
-  \item \textbf{[Proved]} Complete, unconditional mathematical theorems and bit-complexity bounds proved by ordinary analysis (with finite algebraic cores frequently checked in \textbf{[Lean]}).
+  \item \textbf{[Lean core]} The named module verifies its literal finite algebraic, number-theoretic, geometric or combinatorial statements in Lean~4.35.0 against Mathlib in the selected module tree using only standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Factoring-instance identification, analytic limits, probability and runtime remain ordinary arguments unless literally stated in that source.
+  \item \textbf{[Proved]} Ordinary mathematical theorems, proved here or in a linked development note; the tag does not certify the Python implementation. Finite cores may separately be checked in Lean.
   \item \textbf{[External]} Results imported by explicit literature or external-repository citation rather than proved locally (e.g., Kieffer's genus-two reduction~\cite{Kieffer2020}, Jerrum--Sinclair--Vigoda permanent approximation~\cite{JSV2004}, or external subexponential Turing-machine tensor baselines).
   \item \textbf{[Open]} Unproved complexity hypotheses required to reach $\poly(n)$ factoring.
 \end{itemize}
@@ -79,16 +82,19 @@ To maintain strict mathematical hygiene in a domain prone to subtle circularitie
 \textbf{Route / Construction} & \textbf{Unconditional Bound} & \textbf{Lean Core \& Remaining Barrier} \\
 \midrule
 Adaptive endpoint-tangent collars (\S\ref{sec:collars}) & Deterministic $O(N^{1/3}\poly(n))$ bit work, $\poly(n)$ space & \texttt{EndpointTangentCollars}, \texttt{CollarLineReadout}. Fine width $K=2^{\lceil n/2\rceil}$ isolates $(p,q)$, but summing $K$ pieces hits divisor-prefix counting. \\
-Blocked Lagrange digit-selector descent (\S\ref{sec:selector}) & $\widetilde{O}(N^{1/4}\poly(n))$ bit work ($O(n^2)$ states total) & \texttt{PublicEvenRootCover}, \texttt{NormalizedProgressionSelector}. Branch-free descent; compressing length-$\ell$ $3\times 3$ matrix product hits Strassen's factorial barrier. \\
-Thin binomial boundary pool (\S\ref{sec:binomial}) & $\widetilde{O}(\sqrt{p}\,n + \poly(n))$ via factorial blocks & \texttt{SemiprimeThinBinomialBand}, \texttt{HalfExponentBinomialReadout}. Defect jet is $q\delta_p$; single-coefficient $(1+T)^{N-1}[T^B] \bmod N$ remains $\widetilde{O}(\sqrt{B})$. \\
+Blocked Lagrange digit-selector descent (\S\ref{sec:selector}) & $\widetilde{O}(N^{1/4}\poly(n))$ bit work ($O(n^2)$ states total) & \texttt{PublicEvenRootCover}, \texttt{NormalizedProgressionSelector}. Branch-free descent; compressing length-$\ell$ $3\times 3$ matrix product hits the known square-root factorial baseline. \\
+Thin binomial boundary pool (\S\ref{sec:binomial}) & $\widetilde{O}(\sqrt{p}\,n + \poly(n))$ via factorial blocks & \texttt{Semiprime\-Thin\-Binomial\-Band}, \texttt{HalfExponentBinomialReadout}. Defect jet is $q\delta_p$; single-coefficient $(1+T)^{N-1}[T^B] \bmod N$ remains $\widetilde{O}(\sqrt{B})$. \\
 Quadratic character sums on rational polygons (\S\ref{sec:gaussian}) & Deterministic $\poly(\mathcal{L}+b)$ for error $2^{-b}$ & \texttt{FiniteMaskProductError}, \texttt{QuadraticTriangleCharacter}. Handles degree-$\le 2$ phases; $PQ=N$ projection introduces cubic $\tau PQ$ or quartic $(PQ-N)^2$. \\
-Close-prime $p+q$ group search (\S\ref{sec:orders}) & Expected $\widetilde{O}(1 + (q-p)/N^{1/4})$ group ops & \texttt{WeightedSumCertificate}, \texttt{WeightedSumSearch}. Polynomial when $q - p \le N^{1/4}\poly(n)$; exponential for balanced primes. \\
+Close-prime $p+q$ group search (\S\ref{sec:orders}) & Expected $\widetilde{O}(1 + (q-p)/N^{1/4})$ group ops & \texttt{WeightedSumCertificate}, \texttt{WeightedSumSearch}. Polynomial when $q - p \le N^{1/4}\poly(n)$; potentially exponential for widely separated balanced primes. \\
 Parity isolation \& positive permanents (\S\ref{sec:tensors}) & $\le 2n-1$ two-pin parity queries; $\poly(r,L)$ matching & \texttt{TwoPointIsolation}, \texttt{SquareZeroMarkedMoment}. Multiplication \& bit-copying gates fail real stability; carry cuts have rank $\ge 2^{t-1}$. \\
 \bottomrule
 \end{tabular}
-\caption{Summary of core unconditional algorithms, Lean-checked modules, and exact complexity barriers.}
+\caption{Theoretical algorithms, selected finite Lean cores, and remaining acquisition problems.}
 \label{tab:summary}
 \end{table}
+
+\paragraph{Implementation scope.}
+The fast selector and factorial bounds require fast polynomial multiplication and monic multipoint evaluation. The supplied selector uses $O(\ell)$ ring operations per query, and the factorial prototype uses $O(B)$. The Gaussian code uses floating-point evaluation and finite test windows with a heuristic quadrature degree; it does not implement the certified whole-lattice evaluator. The collar implementation uses exact rational arithmetic. Parity and marked readouts still require their indicated oracle or contraction, and matching requires an already supplied nonnegative matrix word. These acquisition costs are not removed by the finite identities.
 
 % ============================================================================
 \section{Route I: Hyperbola Collars and Adaptive Lattice Resolution}
@@ -108,11 +114,11 @@ The \emph{endpoint-tangent collar} $\mathcal{C}(a, b)$ consists of all integer p
   \max\{L_a(P), L_b(P)\} \le Q \le U_{a,b}(P).
 \end{equation}
 
-\begin{proposition}[Lean: \texttt{EndpointTangentCollars}, \texttt{CollarLineReadout}]\label{prop:collar-geom}
+\begin{proposition}[Proved; finite rational geometry in \texttt{EndpointTangentCollars} and \texttt{CollarLineReadout}]\label{prop:collar-geom}
 Let $N > 0$ and $0 < a < c < b$ in $\Q$.
 \begin{enumerate}[nosep]
   \item \emph{Target retention:} Every real pair $(P, Q)$ with $a \le P \le b$ and $PQ = N$ satisfies $\max\{L_a(P), L_b(P)\} \le Q \le U_{a,b}(P)$.
-  \item \emph{Nesting:} On $[a, c]$, $U_{a,c}(P) \le U_{a,b}(P)$ and $L_c(P) \ge L_b(P)$; symmetrically on $[c, b]$, $U_{c,b}(P) \le U_{a,b}(P)$ and $L_c(P) \ge L_a(P)$. Hence splitting at $c$ partitions the integer $P$-domain disjointly while strictly shrinking the admissible $Q$-interval.
+  \item \emph{Nesting:} On $[a, c]$, $U_{a,c}(P) \le U_{a,b}(P)$ and $L_c(P) \ge L_b(P)$; symmetrically on $[c, b]$, $U_{c,b}(P) \le U_{a,b}(P)$ and $L_c(P) \ge L_a(P)$. Hence splitting at $c$ partitions the integer $P$-domain disjointly while weakly shrinking the admissible $Q$-interval.
   \item \emph{Product defect:} Every $(P, Q) \in \mathcal{C}(a,b)$ satisfies
   \[
     |PQ - N| \le \frac{N(b - a)^2}{4ab}.
@@ -129,13 +135,13 @@ At $Q = N/P$, $Q - L_v(P) = N(P - v)^2/(Pv^2) \ge 0$ and $U_{a,b}(P) - Q = N(P-a
 
 \subsection{Non-Enumerative Counting and Adaptive \texorpdfstring{$O(N^{1/3}\poly(n))$}{O(N\^{}(1/3) poly(n))} Factoring}
 
-Writing $P = 2u + 1$, a collar piece (optionally restricted to a sub-box $[p_{\mathrm{lo}}, p_{\mathrm{hi}}] \times [q_{\mathrm{lo}}, q_{\mathrm{hi}}]$) is defined by at most four rational affine lower bounds and three rational affine upper bounds on $Q$. Splitting the $u$-interval at the $O(1)$ pairwise intersections of those lines partitions the domain into $O(1)$ sub-intervals on each of which a single lower line $L(u)$ and a single upper line $U(u)$ govern, so the exact integer point count is $\sum_u (\lfloor U(u)\rfloor + \lfloor -L(u)\rfloor + 1)$.
+Writing $P = 2u + 1$, a collar piece (optionally restricted to a sub-box $[p_{\mathrm{lo}}, p_{\mathrm{hi}}] \times [q_{\mathrm{lo}}, q_{\mathrm{hi}}]$) is defined by at most four rational affine lower bounds and three rational affine upper bounds on $Q$. Splitting the $u$-interval at the $O(1)$ pairwise intersections of those lines partitions the domain into $O(1)$ sub-intervals on each of which a single lower line $L(u)$ and a single upper line $U(u)$ govern. Discard sub-intervals on which $U<L$; on the others the exact integer point count is $\sum_u (\lfloor U(u)\rfloor + \lfloor -L(u)\rfloor + 1)$.
 
 Each sum has the form $F(\ell, m, \alpha, \beta) = \sum_{i=0}^{\ell-1} \lfloor (\alpha i + \beta)/m \rfloor$ ($m > 0$). Writing $\alpha = q_\alpha m + \alpha_0$ and $\beta = q_\beta m + \beta_0$ with $0 \le \alpha_0, \beta_0 < m$ and $y_{\max} = \lfloor (\alpha_0(\ell-1) + \beta_0)/m \rfloor$, counting lattice points by horizontal strips yields the Euclidean reciprocity recurrence
 \begin{equation}\label{eq:floor-rec}
   F(\ell, m, \alpha, \beta) = q_\alpha \frac{\ell(\ell-1)}{2} + q_\beta \ell + \ell y_{\max} - F(y_{\max}, \alpha_0, m, m - \beta_0 + \alpha_0 - 1),
 \end{equation}
-which terminates in $O(\log m)$ arithmetic steps on $O(n)$-bit integers.
+used only when $\ell>0$ and $\alpha_0>0$. If $\ell=0$ or $\alpha_0=0$, the normalized residual sum is zero and recursion stops. The integer-quotient terms are retained for signed inputs. The Euclidean recursion takes $O(\log m)$ arithmetic steps on $O(n)$-bit integers here.
 
 \begin{theorem}[\textbf{[Proved; line core in \texttt{CollarLineReadout}]}]\label{thm:adaptive-collar}
 There is a deterministic public algorithm that factors every semiprime $N = pq$ in $O(N^{1/3}\poly(n))$ bit operations and $\poly(n)$ space.
@@ -148,11 +154,13 @@ Process the $R = O(n)$ dyadic bands $[A, 2A)$ by depth-first midpoint subdivisio
   \begin{equation}\label{eq:line-quad}
     A_0 P^2 - C_0 P + B_0 N = 0, \qquad (2A_0 P - C_0)^2 = C_0^2 - 4A_0 B_0 N,
   \end{equation}
-  so one integer square root resolves the entire collinear set (regardless of how large $M$ is!) in $\poly(n)$ bit work, after which the node is discarded.
+  If $A_0B_0\ne0$, one integer square root supplies the possible solutions; horizontal and vertical lines are handled directly without dividing by zero. Check every candidate against the original bounds and product. This resolves the entire collinear set in $\poly(n)$ bit work, after which the node is discarded.
   \item Otherwise the node contains three noncollinear integer points, whose triangle has area at least $1/2$ (since twice its area is a nonzero integer determinant). By~\eqref{eq:collar-area}, at subdivision depth $j$ within $[A, 2A)$, $b - a = A/2^j$ and $a, b \ge A$, so $\mathcal{A}_{a,b} \le \frac{N(A/2^j)^3}{2 A^2 (2A)} = \frac{N}{4 \cdot 8^j}$.
 \end{itemize}
 For $8^j \ge N$ (i.e., $2^j = \Theta(N^{1/3})$), $\mathcal{A}_{a,b} \le 1/4 < 1/2$, forcing every reached node at depth $\lceil \frac{1}{3}\log_2 N \rceil$ to be empty, singleton, or collinear. Hence the depth-first search visits at most $O(n N^{1/3})$ nodes, each costing $\poly(n)$ bit work, with stack depth $O(n)$.
 \end{proof}
+
+The complete count, unranking and tree-cost proof is ordinary mathematics, already present in \href{../../notes/adaptive-collar-refinement.md}{\texttt{adaptive-collar-refinement.md}} and development \S231 before this snapshot. The named Lean modules prove the rational boundary, area and line identities; they do not implement the adaptive factoring algorithm.
 
 \begin{remark}[Fine-collar isolation at $K = 2^{\lceil n/2\rceil}$]
 If instead one subdivides each dyadic band uniformly into $K = 2^{\lceil n/2\rceil}$ midpoint-tangent bins $a = A(1 + j/K)$, $b = A(1 + (j+1)/K)$, Proposition~\ref{prop:collar-geom}(3) gives $|PQ - N| \le \frac{N}{4K^2} < \frac{1}{4} < 1$, forcing $PQ = N$ at every integer point! Thus the disjoint union over all $A, j$ on $P \in I \subseteq [2, \lfloor\sqrt{N}\rfloor]$ contains \emph{exclusively} the true factor pair, with total count $[p \in I]$. However, scanning all $K$ bins costs $\widetilde{O}(\sqrt{N})$, while eliminating empty $j$ algebraically reduces the row count at $P$ to $\lfloor N/P \rfloor - \lfloor (N-1)/P \rfloor$, recovering the classical divisor-prefix sum problem.
@@ -168,7 +176,7 @@ The second route replaces two-dimensional lattice geometry by one-dimensional po
 
 \subsection{The Thin Binomial Separating Band}
 
-\begin{theorem}[Lean: \texttt{SemiprimeThinBinomialBand}, \texttt{PublicEvenRootCover}]\label{thm:thin-band}
+\begin{theorem}[Proved; finite binomial and cutoff cores]\label{thm:thin-band}
 Let $N = pq$ with odd primes $p < q$.
 \begin{enumerate}[nosep]
   \item For every integer $k$ with $0 < k < \min(2p, q)$ and $k \ne p$, $\binom{N}{k} \equiv 0 \pmod N$.
@@ -199,7 +207,7 @@ Rather than computing the full product $Q_L(a) = \prod_{i=0}^{L-1}(a + i) \bmod 
 Initialize at each public even cutoff $B \in \mathcal{B}(N)$ the root state $(a_0, L_0) = (2^{-1} \bmod N,\, B/2)$. On the guaranteed separating cutoff $p \le B < \min(2p, q)$, modulo $p$ we have $-a_0 \equiv -2^{-1} \equiv \frac{p-1}{2} =: i_* \pmod p$ with $0 \le i_* < B/2 = L_0 < p$, while modulo $q$ we have $-a_0 \equiv \frac{q-1}{2} \ge L_0$, so \emph{none} of $a_0 + i$ ($0 \le i < L_0$) vanishes modulo $q$.
 
 \begin{theorem}[\textbf{[Proved; interpolation core in \texttt{NormalizedProgressionSelector}]}]\label{thm:selector-descent}
-Let $(a, L)$ be a separating state over $\Z/N\Z$: there exists a prime $r \in \{p, q\}$ and a unique index $0 \le i_* < L < p$ with $a + i_* \equiv 0 \pmod r$, while $a + i \not\equiv 0 \pmod{N/r}$ for all $0 \le i < L$. If $L$ is odd and $\gcd(a + L - 1, N) = 1$, then $i_* < \ell := 2\lfloor L/2 \rfloor$. Define the public truncated binomial sum
+Let $(a, L)$ be a separating state over $\Z/N\Z$: there exists a prime $r \in \{p, q\}$ and a unique index $0 \le i_* < L < p$ with $a + i_* \equiv 0 \pmod r$, while $a + i \not\equiv 0 \pmod{N/r}$ for all $0 \le i < L$. At $L<2$, gcd-test the at most one term and stop. Assume $L\ge2$. If $L$ is odd, first gcd-test $a+L-1$; on a separating state, a tail zero gives a proper factor. If no factor was returned, $i_* < \ell := 2\lfloor L/2\rfloor$. Define the public truncated binomial sum
 \begin{equation}\label{eq:selector-sum}
   S_\ell(a) := \sum_{k=0}^{\ell - 1} (-2)^k \binom{-a}{k} \pmod N.
 \end{equation}
@@ -220,16 +228,19 @@ Modulo $r$, substituting $-a \equiv i_*$ into $\binom{-a}{k} = (-a)(-a-1)\cdots(
 
 For~(2), let $\delta = S_\ell(a) \bmod N$ and $\varepsilon = (-1)^{i_*} \in \{\pm 1\}$, so $r \mid (\delta - \varepsilon)$. If neither $\gcd(\delta - 1, N)$ nor $\gcd(\delta + 1, N)$ is a proper divisor of $N$, then $\gcd(\delta - \varepsilon, N)$ cannot be $r$, so it must equal $N$; hence $\delta \equiv \varepsilon \pmod N$, uniquely fixing $b = (1 - \varepsilon)/2 = i_* \bmod 2$. For $j < \ell/2$, $2\bigl((a+b)2^{-1} + j\bigr) = a + (2j + b)$, which hits $a + i_* \equiv 0 \pmod r$ at $j = \lfloor i_*/2 \rfloor$ and stays nonzero modulo $N/r$.
 
-For~(3), $y_{j+1} - (j+1)y_j = (j+1)!(-2)^{j+1}\binom{-a}{j+1} = 2(j+a)\cdot j!(-2)^j\binom{-a}{j} = 2(j+a)(y_j - jy_{j-1})$, rearranging to~\eqref{eq:selector-matrix}.
+For~(3), the $j=0$ update follows directly from $y_1=1+2a$; the formal $y_{-1}=0$ is an initialization, not a negative factorial. For $j\ge1$, $y_{j+1} - (j+1)y_j = (j+1)!(-2)^{j+1}\binom{-a}{j+1} = 2(j+a)\cdot j!(-2)^j\binom{-a}{j} = 2(j+a)(y_j - jy_{j-1})$, rearranging to~\eqref{eq:selector-matrix}.
 \end{proof}
 
 \begin{corollary}[Conditional vs.\ classical complexity of selector descent]\label{cor:selector-cost}
 Across all $|\mathcal{B}(N)| \le n + 1$ public roots, the descent forest has $O(n^2)$ states total.
 \begin{itemize}[nosep]
-  \item \textbf{[Proved]} Multiplying~\eqref{eq:selector-matrix} in blocks of $b = \lceil\sqrt{\ell}\rceil$ via polynomial multipoint evaluation computes each $S_\ell(a)$ in $\widetilde{O}(\sqrt{\ell})$ ring operations, giving an unconditional $\widetilde{O}(N^{1/4}\poly(n))$ factoring bound.
+  \item \textbf{[Proved]} Form the ordered degree-$O(b)$ block matrix polynomial by a balanced product tree, evaluate its entries at all block starts using monic remainder trees, multiply the returned matrices in order, and handle the tail. Fast polynomial arithmetic costs $\widetilde O(b+\ell/b)$ ring operations without inverting evaluation-point differences. With $b=\lceil\sqrt\ell\rceil$, this gives $\widetilde O(\sqrt\ell)$ per state. Root lengths are $O(\sqrt N)$ and paths halve, so the public pool costs $\widetilde O(N^{1/4}\poly(n))$ bit work.
+  \item \textbf{Implementation distinction.} The supplied code constructs block polynomials sequentially and uses Horner evaluation, costing $O(\ell)$ ring operations per selector query; its factorial prototype similarly costs $O(B)$. On off-promise inputs, a proper factorial gcd returns a factor, a unit permits division, and gcd $N$ stops the chain. These implementations do not realize the theoretical square-root bounds.
   \item \textbf{[Proved conditional reduction]} If any randomized public procedure computes a residue $\delta \equiv (-1)^{i_*} \pmod r$ (or a proper factor) on reached separating states with conditional expected bit cost $T(n)$, capping each whole root chain at $\lceil 2(n+1)(T(n) + \poly(n))\rceil$ steps yields an unconditional factoring algorithm in expected $O(n^2(T(n) + \poly(n)))$ bit work.
 \end{itemize}
 \end{corollary}
+
+The ordinary \href{../../notes/binary-digit-selector-descent.md}{initialized selector proof} and \href{../../notes/binomial-factorial-block-acquisition.md}{factorial acquisition proof} give full division and cost guards. The three-coordinate recurrence above is ordinary; it is not the separate four-coordinate \texttt{SharedTailRecurrence} statement. These square-root bounds are classical acquisition baselines, not lower bounds against every algorithm; see also Harvey~\cite{Harvey2020}. Whole-chain caps in the conditional assertion include all unsuccessful roots and all overhead, and require a uniform conditional mean on every reached promised state.
 
 % ============================================================================
 \section{Route III: Rational-Polygon Quadratic Gauss Sums and Gaussian Masks}
@@ -245,7 +256,7 @@ Remarkably, every \emph{individual} quadratic/bilinear exponential sum $K_I(\tau
 \subsection{Multiscale Rational Gaussian Windows}
 
 \begin{lemma}[\textbf{[Proved; facet error composition in \texttt{FiniteMaskProductError}]}]\label{lem:gaussian-mask}
-Given integers $l \le h$ ($R = h - l + 1$) and precision $b \ge 0$ with input bit length $\mathcal{L}$, one can construct in deterministic $\poly(\mathcal{L} + b)$ bit work a list of $O((\log R + \log(b+2))(b + \log R))$ rational Gaussian atoms
+Given integers $l \le h$ ($R = h - l + 1$) and precision $b \ge 0$ with input bit length $\mathcal{L}$, one can construct in deterministic $\poly(\mathcal{L} + b)$ bit work a polynomial-size list of rational Gaussian atoms
 \[
   g(x) = \sum_{\nu=1}^{A} (u_\nu x + v_\nu) e^{-\pi \gamma_\nu (x - \mu_\nu)^2}, \qquad u_\nu, v_\nu, \gamma_\nu, \mu_\nu \in \Q,\quad \gamma_\nu > 0,
 \]
@@ -256,7 +267,7 @@ Put $L = l - \frac{1}{2}$, $H = h + \frac{1}{2}$, and let $W_s(x) = \frac{1}{s}\
 \[
   W_s(x) - W_{2s}(x) = \frac{x - L}{s}\int_{1/2}^{1} e^{-\pi t^2 (x-L)^2/s^2}\,dt - \frac{x - H}{s}\int_{1/2}^{1} e^{-\pi t^2 (x-H)^2/s^2}\,dt,
 \]
-and $W_{s_J}(x) = \frac{R}{s_J}\int_{-1/2}^{1/2} e^{-\pi((x-c)/s_J - (R/s_J)t)^2}\,dt$ ($c = \frac{L+H}{2}$). Discretizing each integral on sub-intervals of width $1/100$ by degree-$d$ rational Lagrange interpolation ($d = O(b + \log R)$) yields exponentially decaying Cauchy remainder $O((R + J)4^{-d})$ summed over all $x \in \Z$.
+and $W_{s_J}(x) = \frac{R}{s_J}\int_{-1/2}^{1/2} e^{-\pi((x-c)/s_J - (R/s_J)t)^2}\,dt$ ($c = \frac{L+H}{2}$). Discretize each integral on sub-intervals of width $1/100$ by degree-$d$ rational Lagrange interpolation and integrate the basis exactly. The Cauchy remainder summed over all $x\in\Z$ is at most $1000(R+J+1)4^{-d}$. For example, choose an integer $d\ge1$ with $2d\ge b+2+\lceil\log_2(1000(R+J+1))\rceil$. This leaves error at most $2^{-b-2}$ for quadrature. There are $O((J+1)(d+1))$ atoms, with polynomial rational bit lengths.
 \end{proof}
 
 \subsection{Polynomial-Time Quadratic Character Sums on Convex Polygons}
@@ -265,8 +276,11 @@ and $W_{s_J}(x) = \frac{R}{s_J}\int_{-1/2}^{1/2} e^{-\pi((x-c)/s_J - (R/s_J)t)^2
 Given a bounded convex rational polygon $\mathcal{P} \subseteq \R^2$, a real rational polynomial $Q(x_1, x_2)$ of total degree $\le 2$, and precision $b \ge 0$ (total binary input length $\mathcal{L}$), a deterministic algorithm computes a dyadic complex number within $2^{-b}$ of $\sum_{x \in \mathcal{P}\cap\Z^2} e^{2\pi i Q(x)}$ in $\poly(\mathcal{L} + b)$ bit work.
 \end{theorem}
 \begin{proof}[Proof sketch]
-By signed rational triangulation, reduce $\mathcal{P}$ to constantly many ($q \le 3$) affine facet inequalities inside a bounding box $[l_1, h_1]\times[l_2, h_2]$. Replace both box intervals and the $q$ facet intervals by 1D Gaussian masks from Lemma~\ref{lem:gaussian-mask} at precision $\delta = 2^{-b-\poly(\mathcal{L})}$; the telescoping bound (\texttt{FiniteMaskProductError.lean}) keeps the whole-lattice $\ell_1(\Z^2)$ error below $2^{-b-1}$ while expanding into polynomially many terms $\sum_{x\in\Z^2} P_\nu(x) e^{-\pi R_\nu(x) + 2\pi i Q(x)}$ with $\deg P_\nu \le q + 2$ and positive-definite rational $G_\nu = \frac{1}{2}\nabla^2 R_\nu > 0$ (guaranteed by the two coordinate Gaussians). Writing $\tau = \nabla^2 Q + i G_\nu \in \mathcal{H}_2$ in the Siegel upper half-space, Kieffer's symplectic reduction algorithm~\cite[Theorem~4.3]{Kieffer2020} finds $\gamma \in \mathrm{Sp}_4(\Z)$ in $\poly(\mathcal{L})$ bit work mapping $\tau$ into a relaxed Siegel fundamental domain where $\lambda_{\min}(\Im(\gamma\tau)) > 1/4$. Tracking the normalized theta function $\Theta(z, \tau) = e^{-\pi y^{\mathsf T}Y^{-1}y}\theta(z,\tau)$ across integer basis changes, symmetric shifts, and 1D partial Poisson inversions avoids catastrophic cancellation and reduces evaluation to a $\poly(b+\mathcal{L})$-point rapidly convergent lattice sum.
+A polygon with $v$ vertices is a signed sum of $O(v)$ closed triangles and internal spoke segments: for vertices $v_0,\ldots,v_{v-1}$ in boundary order, sum $[\mathrm{conv}(v_0,v_i,v_{i+1})]$ and subtract the internal segments $[v_0,v_i]$. This counts every boundary point once. Empty, point and segment cases are handled separately. Each piece has a constant number $q$ of affine facet inequalities inside a rationally acquired integer box. Allocate the precision across all pieces. For each piece replace both box intervals and the $q$ facet intervals by 1D Gaussian masks from Lemma~\ref{lem:gaussian-mask} at precision $\delta = 2^{-b-\poly(\mathcal{L})}$; the telescoping bound (\texttt{FiniteMaskProductError.lean}) keeps the whole-lattice $\ell_1(\Z^2)$ error below $2^{-b-1}$ while expanding into polynomially many terms $\sum_{x\in\Z^2} P_\nu(x) e^{-\pi R_\nu(x) + 2\pi i Q(x)}$ with $\deg P_\nu \le q + 2$ and positive-definite rational $G_\nu = \frac{1}{2}\nabla^2 R_\nu > 0$ (guaranteed by the two coordinate Gaussians). Writing $\tau = \nabla^2 Q + i G_\nu \in \mathcal{H}_2$ in the Siegel upper half-space, Kieffer's symplectic reduction algorithm~\cite[Theorem~4.3]{Kieffer2020} finds $\gamma \in \mathrm{Sp}_4(\Z)$ in $\poly(\mathcal{L})$ bit work mapping $\tau$ into a relaxed Siegel fundamental domain where $\lambda_{\min}(\Im(\gamma\tau)) > 1/4$. Tracking the normalized theta function $\Theta(z, \tau) = e^{-\pi y^{\mathsf T}Y^{-1}y}\theta(z,\tau)$ across integer basis changes, symmetric shifts, and 1D partial Poisson inversions avoids catastrophic cancellation and reduces evaluation to a $\poly(b+\mathcal{L})$-point rapidly convergent lattice sum. The complete ordinary proof, including exact transformation phases, normalized tails, fixed-degree polynomial weights and guard bits, is in \href{../../notes/rational-gaussian-theta-acquisition.md}{\texttt{rational-gaussian-theta-acquisition.md}}; the signed polygon construction is in \href{../../notes/gaussian-mask-quadratic-acquisition.md}{\texttt{gaussian-mask-quadratic-acquisition.md}}. Kieffer's cited theorem supplies period reduction, not the entire polygon evaluator by itself.
 \end{proof}
+
+\paragraph{Numerical prototype scope.}
+The supplied Python degree rule using division by \texttt{1.8} is heuristic. Its floating-point evaluations and truncated sums of mask errors certify neither whole-lattice error nor arbitrary-precision output. It implements neither the normalized genus-two evaluator nor the polynomial-time polygon theorem. Those are ordinary analytic results, and \texttt{FiniteMaskProductError} checks only the finite product-error composition.
 
 \subsection{The Quadratic-to-Quartic Barrier on \texorpdfstring{$PQ = N$}{PQ = N}}
 
@@ -274,7 +288,7 @@ Theorem~\ref{thm:polygon-gauss} evaluates each $K_I(\tau)$ in~\eqref{eq:fourier-
 \begin{equation}\label{eq:quartic-gaussian}
   H_N(I) := \sum_{P \in I} \sum_{Q=1}^{2^n - 1} e^{-\pi \kappa (PQ - N)^2} \quad \Longrightarrow \quad 0 \le H_N(I) - [p \in I] < 2^{2n} e^{-\pi(n+4)} < \frac{1}{16},
 \end{equation}
-because every non-divisor pair has $|PQ - N| \ge 1$ and $2^{2n} e^{-\pi(n+4)} = e^{(2\ln 2 - \pi)n - 4\pi} < 1/16$. Thus approximating $H_N(I)$ to additive error $< 1/8$ immediately determines $[p \in I]$ by rounding! However, in~\eqref{eq:fourier-target} making $\tau$ a summation variable turns $\tau PQ$ into a \emph{cubic} form, while in~\eqref{eq:quartic-gaussian} $(PQ - N)^2$ is \emph{quartic}; furthermore, covering the broad coordinate Gaussian by fixed reduced Siegel theta charts requires $\Omega(\sqrt{N})$ charts.
+because every non-divisor pair has $|PQ - N| \ge 1$ and $2^{2n} e^{-\pi(n+4)} = e^{(2\ln 2 - \pi)n - 4\pi} < 1/16$. Thus approximating $H_N(I)$ to additive error $< 1/8$ immediately determines $[p \in I]$ by rounding! However, in~\eqref{eq:fourier-target} making $\tau$ a summation variable turns $\tau PQ$ into a \emph{cubic} form, while in~\eqref{eq:quartic-gaussian} $(PQ - N)^2$ is \emph{quartic}; furthermore, the explicit fixed-chart cover considered in \href{../../notes/shared-theta-chart-cost.md}{\texttt{shared-theta-chart-cost.md}} requires $\Omega(\sqrt N)$ charts for its broad coordinate Gaussian. This is not a lower bound for every evaluation method.
 
 % ============================================================================
 \section{Route IV: Parity Isolation, \texorpdfstring{$\Z/R^2\Z$}{Z/R\^{}2Z} Jets, and Layered Permanents}
@@ -283,11 +297,11 @@ because every non-divisor pair has $|PQ - N| \ge 1$ and $2^{2n} e^{-\pi(n+4)} = 
 
 \subsection{Two-Pin Parity Isolation and Single-Contraction \texorpdfstring{$\sigma_1(N)$}{sigma\_1(N)} Readout}
 
-\begin{proposition}[Lean: \texttt{TwoPointIsolation}, \texttt{SquareZeroMarkedMoment}]\label{prop:parity-and-jet}
+\begin{proposition}[Proved; finite cores in \texttt{TwoPointIsolation} and \texttt{SquareZeroMarkedMoment}]\label{prop:parity-and-jet}
 Let $N = pq$ with distinct odd primes $p < q$ and $n = \bitlen(N)$.
 \begin{enumerate}[nosep]
-  \item \emph{Two-pin parity recovery:} Given an oracle returning the parity (in $\F_2$) of the number of proper divisors $d \in (1, N)$ of $N$ satisfying at most two bit-pins $\{d_{i} = 1\}$, a deterministic algorithm recovers $p$ and $q$ in at most $2n - 1$ queries: scan unary pins $\{d_i = 1\}$ ($0 \le i < n$) until the first odd answer $i_{\mathrm{iso}}$ (which exists since $p \ne q$ and $p + q$ cannot have identical bit vectors), then read every other bit $j \ne i_{\mathrm{iso}}$ of that unique isolated factor via the two-bit pin $\{d_{i_{\mathrm{iso}}} = 1, d_j = 1\}$.
-  \item \emph{Single $\Z/R^2\Z$-marked tensor contraction:} Partition the $n$ binary digit positions of a divisor $d \mid N$ into disjoint local groups $\gamma$ with partial place-value sums $d_\gamma(z_\gamma)$ ($\sum_\gamma d_\gamma = d$), and set $R = 2^{n+3}$. Replacing local Boolean validity indicators $b_\gamma \in \{0,1\}$ by $b_\gamma (1 + R d_\gamma) \bmod R^2$ yields a global contraction $V$ satisfying
+  \item \emph{Two-pin parity recovery:} Given an oracle returning the parity (in $\F_2$) of the number of proper divisors $d \in (1, N)$ of $N$ satisfying at most two bit-pins $\{d_{i} = 1\}$, a deterministic algorithm recovers $p$ and $q$ in at most $2n - 1$ queries: scan unary pins $\{d_i = 1\}$ ($0 \le i < n$) until the first odd answer $i_{\mathrm{iso}}$ (which exists since $p \ne q$ implies their bit vectors differ), then read every other bit $j \ne i_{\mathrm{iso}}$ of that unique isolated factor via the two-bit pin $\{d_{i_{\mathrm{iso}}} = 1, d_j = 1\}$.
+  \item \emph{Single $\Z/R^2\Z$-marked tensor contraction:} Assume the supplied validity encoding counts each divisor once. Partition the $n$ binary digit positions of a divisor $d \mid N$ into disjoint local groups $\gamma$ with partial place-value sums $d_\gamma(z_\gamma)$ ($\sum_\gamma d_\gamma = d$), and set $R = 2^{n+3}$. Replacing local Boolean validity indicators $b_\gamma \in \{0,1\}$ by $b_\gamma (1 + R d_\gamma) \bmod R^2$ yields a global contraction $V$ satisfying
   \begin{equation}\label{eq:marked-moment}
     V \equiv \sum_{d \in \{1, p, q, N\}} \prod_\gamma (1 + R d_\gamma) \equiv 4 + R(1 + N + p + q) \pmod{R^2}.
   \end{equation}
@@ -295,9 +309,11 @@ Let $N = pq$ with distinct odd primes $p < q$ and $n = \bitlen(N)$.
 \end{enumerate}
 \end{proposition}
 
+The modules prove finite isolation, marked-product and no-wrap identities. Obtaining the parity answers or the complete marked contraction is a separate cost; neither identity makes that acquisition polynomial.
+
 \subsection{Fixed-Boundary Contractions of Permanental Compounds}
 
-Inspired by Gurvits's capacity machinery for real-stable operators, suppose a prefix count $C_N(I) \in \{0, 1\}$ could be expressed as an entry of a product of exponentially large $\binom{r}{k} \times \binom{r}{k}$ permanental compound matrices $(P_k(A))_{T, S} := \per(A[T, S])$. The following elementary reduction eliminates the exponential intermediate state space completely:
+Inspired by Gurvits's capacity machinery for real-stable operators, suppose a prefix count $C_N(I) \in \{0, 1\}$ could be expressed as an entry of a product of exponentially large $\binom{r}{k} \times \binom{r}{k}$ permanental compound matrices $(P_k(A))_{T, S} := \per(A[T, S])$. For a supplied nonnegative word, the following reduction eliminates explicit enumeration of intermediate subset states from the positivity readout:
 
 \begin{theorem}[\textbf{[Proved]}]\label{thm:layered-perm}
 Let $A_0, \dots, A_{L-1} \in \Q_{\ge 0}^{r \times r}$ ($L \ge 1$), let $U, V \subseteq \{1, \dots, r\}$ have size $k$, and fix any bijection $\phi : V \to U$. Define an $r(L+1) \times r(L+1)$ matrix $M$ indexed by $(i, u) \in \{0, \dots, L\} \times \{1, \dots, r\}$ whose nonzero entries are:
@@ -312,45 +328,53 @@ Then $\per(M) = \bigl(P_k(A_{L-1}) \cdots P_k(A_0)\bigr)_{V, U}$. In particular,
 In any nonzero permutation $\sigma$ of $M$, rows $(L, v)$ for $v \in V$ lack self-loops and must use the unique closing edges $(L, v) \to (0, \phi(v))$, saturating columns $\{0\} \times U$, while rows $(L, u)$ for $u \notin V$ must use their self-loops $(L, u) \to (L, u)$. Inductively on $i = 0, \dots, L-1$, if columns $\{i\} \times S_i$ ($|S_i| = k$) are occupied from the previous layer, columns $\{i\} \times (\{1,\dots,r\}\setminus S_i)$ have no other incoming edges and force self-loops, whereas rows $\{i\} \times S_i$ must advance to $\{i+1\} \times S_{i+1}$ ($|S_{i+1}| = k$), ending at $S_L = V$. Summing over bijections $S_i \to S_{i+1}$ yields $\prod_{i=0}^{L-1} \per(A_i[S_{i+1}, S_i])$.
 \end{proof}
 
+This is an ordinary exact cycle-cover argument. Matching computes support and a promised $0/1$ value, not an arbitrary exact permanent. Jerrum--Sinclair--Vigoda~\cite{JSV2004} is external approximation context and is not required for this support decision. Constructing the nonnegative word with the requested factoring entry remains open. Rational encoding lengths must be included in bit-cost statements.
+
 % ============================================================================
 \section{Route V: Order Guards, Close-Prime Search, and Drift Potentials}
 \label{sec:orders}
 % ============================================================================
 
-\begin{proposition}[\textbf{[Lean: \texttt{Discussion}, \texttt{WeightedSumSearch}]}]\label{prop:order-sum}
-Let $N = pq$ with odd primes $p < q$.
+\begin{proposition}[Proved; finite algebra and search cores]\label{prop:order-sum}
+The finite cores are \texttt{Discussion} and \texttt{WeightedSumSearch}. Let $N=pq$ with odd primes $p<q$.
 \begin{enumerate}[nosep]
   \item \emph{Residual support annihilation:} If $x \in G$ satisfies $x^a = 1$ ($0 < a < 2^n$) and every prime $r \mid \frac{a}{\gcd(a, E)}$ divides $S > 0$, then repeated $S$-powering from $x^E$ hits $x^{E S^n} = 1$ in $n$ steps.
-  \item \emph{Exact order-guard rejection law and $p+q$ window search:} In baby-step/giant-step search for $p + q = N + 1 - \varphi(N) \ge \lceil\sqrt{4N}\rceil$ using $x^{N+1-(p+q)} \equiv 1 \pmod N$, testing $\gcd(x^i - 1, N)$ for $1 \le i < m$ either splits $N$, certifies $\min(\operatorname{ord}_p(x), \operatorname{ord}_q(x)) \ge m$, or rejects $x$ iff $x = 0$ or $\operatorname{ord}_p(x) = \operatorname{ord}_q(x) = d < m$. The exact number of rejected residues $x \in \Z/N\Z$ is
+  \item \emph{Exact order-guard rejection law and $p+q$ window search:} In baby-step/giant-step search for $p + q = N + 1 - \varphi(N) \ge \lceil\sqrt{4N}\rceil$ using $x^{N+1-(p+q)} \equiv 1 \pmod N$, first testing $\gcd(x,N)$ and then $\gcd(x^i - 1, N)$ for $1 \le i < m$ either splits $N$, certifies $\min(\mathrm{ord}_p(x), \mathrm{ord}_q(x)) \ge m$, or rejects $x$ iff $x = 0$ or $\mathrm{ord}_p(x) = \mathrm{ord}_q(x) = d < m$. The exact number of rejected residues $x \in \Z/N\Z$ is
   \[
-    1 + \sum_{\substack{d \mid \gcd(p-1, q-1) \\ 1 \le d < m}} \varphi(d)^2 \;\le\; \frac{N}{2} \qquad (m \le p - 1).
+    1 + \sum_{\substack{d \mid \gcd(p-1, q-1) \\ 1 \le d < m}} \varphi(d)^2 \;\le\; \frac{N}{2} .
   \]
   Doubling windows from $\lceil\sqrt{4N}\rceil$ therefore finds $(p, q)$ in expected $\widetilde{O}(1 + (q - p)/N^{1/4})$ group operations.
 \end{enumerate}
 \end{proposition}
 
-To analyze adaptive randomized search policies where trial costs and progress correlate across history, \texttt{Order\-And\-Cost} formalizes general stopping-time and potential lemmas (\texttt{Cost\-Truncation}, \texttt{Conditional\-Potential\-Cost}, \texttt{Harmonic\-Mass\-Potential}): whenever conditional expected step cost $\E[C_t \mid \mathcal{H}_t]$ is bounded by $A(n)$ times expected fractional candidate-mass reduction, a harmonic potential bounds total expected cost across the entire search trajectory by $O(n A(n))$ without requiring independent steps.
+For the rejection bound, set $g=\gcd(p-1,q-1)$. Since $\sum_{d\mid g}\varphi(d)^2\le(\sum_{d\mid g}\varphi(d))^2=g^2$ and $(p-1)/g,(q-1)/g$ are distinct positive integers, $N\ge2g^2+3g+1$, so $1+g^2\le N/2$ for every threshold $m$. This is ordinary CRT counting, not a probability conclusion of the named Lean modules. A length-$W$ search, including its fresh-base guard, costs $\widetilde O(1+\sqrt W)$. The exact identity
+\[
+ \sqrt{p+q-2\sqrt N}=\sqrt q-\sqrt p=\frac{q-p}{\sqrt q+\sqrt p}
+\]
+then yields the displayed instance-sensitive upper bound after doubling the window. There is no square root on $q-p$ in that bound. A capped prototype may return a resource/no-factor outcome, not an exhausted unlimited search. The separate general fifth-root fallback of Harvey~\cite{Harvey2020} is not attributed to that prototype; see the full \href{../../notes/weighted-sum-search.md}{weighted-sum analysis}.
+
+The modules \texttt{CostTruncation}, \texttt{ConditionalPotentialCost} and \texttt{HarmonicMassPotential} prove finite truncation and potential inequalities. For nonincreasing positive integer mass initially at most $2^{O(n)}$, an ordinary conditional-expectation and monotone-limit argument gives $O(nA(n))$ total expected work when each reached history pays at most $A(n)$ times the expected fractional mass loss. The complete stopping argument and its paid-history hypothesis are not supplied by a finite identity alone. No independence between successive costs is required.
 
 % ============================================================================
 \section{Proved Structural Obstructions and Conservation of Difficulty}
 \label{sec:obstructions}
 % ============================================================================
 
-A central contribution of \texttt{wimmelbilder} is that whenever a proposed shortcut appears to bypass exponential enumeration, the development proves an explicit obstruction pinpointing why:
+The following obstructions apply to specified representations and readouts. They are not lower bounds against all factoring algorithms:
 
 \begin{theorem}[Four Structural Barriers]\label{thm:obstructions}
 \leavevmode
 \begin{enumerate}[nosep]
   \item \textbf{Coarse collar noncollinearity (\textbf{[Proved]}):} On any balanced band $[A, 2A)$ with $A > \sqrt{N}/8$, every sub-collar of width $\ge 16\sqrt{A}$ contains an odd-source $2\times 2$ integer rectangle inside the cap between $N/x$ and its secant, hence cannot be resolved as a collinear leaf. Completing a false balanced root therefore visits $\Omega(N^{1/4})$ leaves on \emph{every} random offset sequence.
-  \item \textbf{Bivariate polynomial grid-cover lower bound (\textbf{[Lean: \texttt{GridPolynomialCover}]}):} Let $X, Y \subseteq \F$ be finite subsets of a field and $\{f_i(x, y)\}_{i \in s}$ nonzero polynomials of separate (or total) degree $\le d_i$. If $\bigcup_{i \in s} Z(f_i) \supseteq X \times Y$, then
+  \item \textbf{Bivariate polynomial grid-cover lower bound (\textbf{[Lean core: \texttt{Grid\-Polynomial\-Cover}]}):} Let $X, Y \subseteq \F$ be finite subsets of a field and $\{f_i(x, y)\}_{i \in s}$ nonzero polynomials of separate (or total) degree $\le d_i$. If $\bigcup_{i \in s} Z(f_i) \supseteq X \times Y$, then
   \begin{equation}
     \sum_{i \in s} d_i \ge \min(|X|, |Y|).
   \end{equation}
   Since an unchanged balanced collar root contains a target-free integer grid of side $m > \sqrt{N}/2048$, any complete cover by degree-$D$ algebraic curves requires $> \sqrt{N}/(2048 D)$ pieces.
-  \item \textbf{Interleaved carry-cut tensor rank (\textbf{[Lean: \texttt{AnchoredCarryBitCut}]}):} Across an interleaved low/high bit cut of $t$ anchored multiplication rows ($m \ge 2t + 1$, $q = 2^t$, odd low multiplicand $a_0 < q$), the crossed compatibility predicate $\exists\,\mathrm{sel} < q,\; q(z b' + \lfloor a_0 b / q \rfloor) + (a_0 b \bmod q) = (qz + a_0)\,\mathrm{sel}$ holds \emph{if and only if} $b' = b$. Thus the retained multiplication tensor contains an exact diagonal identity minor of order $2^t$ (and leading-one minor of order $2^{t-1}$), forcing exponential bond dimension along that cut.
+  \item \textbf{Interleaved carry-cut tensor rank (\textbf{[Lean diagonal core; ordinary rank consequence]}):} Across an interleaved low/high bit cut of $t$ anchored multiplication rows ($m \ge 2t + 1$, $q = 2^t$, $z=2^{m-t-1}>0$, $0\le b,b\prime<q$, odd $a_0<q$), the crossed compatibility predicate $\exists\,\mathrm{sel} < q,\; q(z b' + \lfloor a_0 b / q \rfloor) + (a_0 b \bmod q) = (qz + a_0)\,\mathrm{sel}$ holds \emph{if and only if} $b' = b$. The finite equivalence is checked in \texttt{AnchoredCarryBitCut}. Its ordinary rank consequence is that the retained multiplication tensor contains an exact diagonal identity minor of order $2^t$ (and leading-one minor of order $2^{t-1}$), forcing exponential bond dimension along that cut.
   \item \textbf{Real-stability \& Fourier-variance obstructions (\textbf{[Proved / \texttt{FourierImportance}]}):}
   \begin{itemize}[nosep]
-    \item The Boolean multiplication gate polynomial $g(x,y,z) = 1 + x + y + xyz$ is not Hurwitz/real-stable: at $z = 2 > 0$ it vanishes at $x = y = \frac{-1+i}{2}$ ($\Im x = \Im y = \frac{1}{2} > 0$). Likewise, bit-copying maps the real-stable $(x_0 + x_1)y_0$ to $x_0 y_0 + x_1 y_1$, which vanishes at $x_0 = y_0 = 1 + i,\; x_1 = y_1 = -1 + i$ in the open upper half-plane, blocking gate-by-gate compilation into Theorem~\ref{thm:layered-perm}.
+    \item The Boolean multiplication gate polynomial $g(x,y,z) = 1 + x + y + xyz$ is not real-stable: at the real specialization $z=2$ (which would preserve real stability unless identically zero) it vanishes at $x = y = \frac{-1+i}{2}$ ($\Im x = \Im y = \frac{1}{2} > 0$). Likewise, bit-copying maps the real-stable $(x_0 + x_1)y_0$ to $x_0 y_0 + x_1 y_1$, which vanishes at $x_0 = y_0 = 1 + i,\; x_1 = y_1 = -1 + i$ in the open upper half-plane, blocking gate-by-gate compilation into Theorem~\ref{thm:layered-perm}.
     \item On broad odd factor boxes, non-target products contribute $2^{\Omega(\sqrt{n})}$ divisor-multiplicity L1 mass, forcing single-frequency Fourier importance-sampling variance $\ge 2^{\Omega(\sqrt{n})}$ by Cauchy--Schwarz.
   \end{itemize}
 \end{enumerate}
@@ -360,10 +384,10 @@ A central contribution of \texttt{wimmelbilder} is that whenever a proposed shor
 \section{Distilled Open Problems}
 % ============================================================================
 
-Removing all historical scaffolding leaves three clean, self-contained mathematical targets, any \emph{one} of which would unconditionally place semiprime factoring in $\mathrm{BPP}$ or $\mathrm{P}$ via the reductions proved above:
+Within this historical selection, each of the following targets, with uniform correctness and complete polynomial bit-work bounds, would give expected or deterministic polynomial-time factoring via the stated reductions. These are not an exhaustive list of the current development targets:
 
 \begin{problem}[Fast Separating Truncated Binomial Sign]
-Given odd semiprime $N = pq$ ($n = \bitlen N$), $a = c \cdot 2^{-(t+1)} \bmod N$ with $c \equiv p \pmod{2^{t+1}}$, and even $\ell \le \lfloor B / 2^{t+1} \rfloor < p$ where $i_* = (-a \bmod p) < \ell$, construct a classical algorithm computing a residue $\delta \equiv (-1)^{i_*} \pmod p$ (or a nontrivial factor of $N$) in expected $\poly(n)$ bit operations, beating the $\widetilde{O}(\sqrt{\ell})$ holonomic matrix-block barrier of Corollary~\ref{cor:selector-cost}.
+On public reached states write $a=c\,2^{-(t+1)}\bmod N$ and $S_\ell(a)=\sum_{k<\ell}(-2)^k\binom{-a}{k}$. Construct a public procedure returning a factor or a residue $\delta\equiv(-1)^{i_*}\pmod r$ whenever the state is separating, $i_*<\ell<p$, with uniform expected $\poly(n)$ bit work on all public states; off-promise failure is allowed. Alternatively use the fully charged whole-chain caps of Corollary~\ref{cor:selector-cost} with a uniform conditional promised-state mean. No factor or promise certificate is an input. Such an acquisition improves the $\widetilde O(\sqrt\ell)$ baseline.
 \end{problem}
 
 \begin{problem}[Quartic Product-Defect Gaussian Contraction]
@@ -374,16 +398,23 @@ Given $N = pq$, $\kappa = n + 4$, and an interval $I \subseteq [2, \lfloor\sqrt{
 Given $(N, I)$, construct in $\poly(n)$ bit work a nonnegative rational matrix word $A_0, \dots, A_{L-1} \in \Q_{\ge 0}^{r \times r}$ with $r, L \le \poly(n)$ and $k$-subsets $U, V$ such that $(P_k(A_{L-1})\cdots P_k(A_0))_{V,U} = [p \in I]$, enabling polynomial-time deterministic readout via Theorem~\ref{thm:layered-perm}.
 \end{problem}
 
+The current \href{../../manuscript/conditional-annihilators-and-feedback.md}{development manuscript}, through \S338 at the review baseline, treats later unit and squareclass routes. Its acquired locally eligible square candidates still require a global-square frequency or squareclass-codimension bound; this historical distillation supplies no such new bound.
+
 \begin{thebibliography}{9}
 \bibitem{JSV2004}
 M.~Jerrum, A.~Sinclair, and E.~Vigoda,
 \emph{A polynomial-time approximation algorithm for the permanent of a matrix with nonnegative entries},
-J.\ ACM \textbf{51} (2004), no.~4, 671--697.
+J.\ ACM \textbf{51} (2004), no.~4, 671--697. \url{https://doi.org/10.1145/1008731.1008738}.
 
 \bibitem{Kieffer2020}
 J.~Kieffer,
 \emph{Evaluating modular equations for abelian surfaces},
-Math.\ Comp.\ \textbf{91} (2022), 2869--2905; \texttt{arXiv:2010.10094}.
+Primary preprint, \url{https://arxiv.org/abs/2010.10094}, especially \S4.1, Theorem~4.3 and Lemmas~4.4--4.6.
+
+\bibitem{Harvey2020}
+D.~Harvey,
+\emph{An exponent one-fifth algorithm for deterministic integer factorisation},
+primary preprint, \url{https://arxiv.org/abs/2010.05450}.
 
 \bibitem{Shamir1979}
 A.~Shamir,

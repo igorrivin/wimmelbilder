@@ -58,7 +58,10 @@ def search_prime_sum_window(N: int, max_width: int, seed: int = 0) -> dict:
 
     Since base^((p-1)(q-1)) == 1 (mod N) implies base^(N + 1 - (p + q)) == 1 (mod N)
     modulo each prime whenever gcd(base, N) == 1, baby-step/giant-step in Z/NZ
-    recovers S = p + q in O~(sqrt(q - p) / N^(1/4) + 1) group operations.
+    searches a width-W interval in O~(sqrt(W) + 1) group operations per draw.
+    At the first covering width, sqrt(W) = O(1 + (q-p)/(sqrt(p)+sqrt(q))),
+    hence O(1 + (q-p)/N^(1/4)). Guard rejections are charged separately;
+    this reference routine caps draws at 32 per width and can return without a factor.
     """
     if N < 4 or N % 2 == 0:
         raise ValueError("Requires odd composite N >= 9")
