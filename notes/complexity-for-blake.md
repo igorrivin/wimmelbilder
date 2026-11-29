@@ -160,6 +160,10 @@ condition.
 | [All critical parameters and their components](critical-component-completion.md) | At most $(4s+2)(2E_*+1)^3$ parameter-label pairs; polynomial expanded work per pair | The generic algorithm is exact, but the actual two-supported source has no integer critical parameters for $s\ge6$ |
 | [Clustered-source nonnegative exclusion](two-supported-nonnegative-obstruction.md) | Zero nonnegative-family candidates for $s\ge12$ and $0\le b\le s+1$, for all integer exceptional increments | Ordinary sum-of-squares interpolation forces both increments to vanish; reciprocal identities exclude the diagonal. The finite reciprocal identities and bracket inequalities are Lean-checked |
 | [Component degrees and complete even-source reducibility selector](two-supported-component-degree.md) | For even $s\ge6$, at most one rational parameter per signed triple; complete polynomial expanded acquisition and tests | Every component has degree at least $s$, all completions are squarefree, and the two zero-slope patterns are irreducible for every parameter. This exhausts reducible completions; their useful admission rate remains unproved |
+| [Exact quartic norm admission](quartic-norm-admission.md) | A degree-at-most-four polynomial-square test, then one polynomial gcd and exact division, all polynomial in expanded data | Equivalent to candidate reducibility; actual congruence, component signature and useful source rate remain tested or unproved |
+| [Free CRT offsets and public residue prefilter](free-offset-reducibility-selector.md) | Polynomial expanded acquisition of every candidate offset in nonzero-equation branches | Integer roots exhaust potentially admissible offsets within each such branch of the unbounded positive progression; identity branches remain explicit. The public residue vector is invariant under the offset |
+| [Sparse exponent irreducibility](sparse-exponent-irreducibility.md) | Even $s\ge7h+4d+11$ forces every such completion to be irreducible; $d=\max(0,-b,b-s-1)$ | No exception-size or offset bound is needed. A reducible pattern requires $7h+4d\ge s-10$; this is a restriction on this quadratic family |
+| [Integral block compiler and rectangle source](dense-block-exponent-source.md) | Polynomial expanded compilation from $P_S-P_T=\pm X$; four-atom rectangle has polynomial expected source work and coefficient bits $O(n)$ | Exact joint law has three independent directions under one product constraint. Larger blocks retaining $2k-1$ directions are not acquired; ordinary tensoring preserves only $\ell+1$ on $2^\ell$ atoms |
 | [Log-star shared-work budget](log-star-shared-bootstrap.md) | Conditional bound $2n^{C(h_0+1)}=n^{O(\log^* n)}$ | Actual active parameter must shrink to at most its ceiling logarithm; all conditional paid work and child counts are bounded by one fixed $n^C$. This arithmetic recursion is not yet acquired |
 | [Exact helper-rank exception catalogue](helper-rank-exception-catalogue.md) | $\mathcal L^{O(m^2+1)}$ deterministic work, then exact uniform sampling on the retained signature family | Fixed $m$ is polynomial; the retained set can be empty; the one-helper supported source already has automatic rank one |
 
@@ -185,7 +189,7 @@ admission rate.
 For the selected two-supported source, all critical parameters are
 [excluded](two-supported-component-degree.md) for $s\ge6$; the
 nonnegative interval is also empty in the natural range for $s\ge12$.
-The new acquired event is a proper-factor exit or an eligible component
+The acquired event is a proper-factor exit or an eligible component
 at the affine selector's sole candidate. Choosing even $s$ removes
 its exceptional pencils by the irreducibility theorem. Outside the
 natural shift range, the exact nonnegative
@@ -194,7 +198,19 @@ a history-conditional rate $n^{-g(n)}$ for an actual acquired union
 would give $n^{g(n)+O(1)}$ expected whole work. The new target is
 $g(n)=O(\log^* n)$; neither that rate nor a preceding
 $g(n)=O(\log n)$ rate is established by these local results.
+The later sparse-pattern theorem removes all reducible candidates
+whenever $s\ge25+4d$ for this two-supported source. In particular
+the whole natural window is empty at even $s\ge26$, including every
+free offset. A positive-rate target must use a remaining shift range
+or a changed pattern. The block prototype has its own correlated
+root law and cannot silently use the earlier independent-root readout.
 No complete-algorithm row is changed.
+
+The integer-node extension also excludes nonnegative completions at
+$d>0$ when $s\ge16+4d$. Combined with the earlier $d=0$
+result, the actual two-supported source has no component satisfying
+the current rank condition throughout even $s\ge25+4d$.
+Early factor exits and other generated-rank readouts are separate.
 
 More explicitly, assume compact acquisition and all seed/lift/helper
 generation have uniform history-conditional expected work polynomial

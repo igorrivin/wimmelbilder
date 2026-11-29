@@ -284,12 +284,50 @@ expanded work. For even $s$, the only two identically vanishing
 slope patterns are irreducible for every parameter. Choosing even
 $s\ge12$ therefore exhausts all reducible completions and, in the
 natural shift range, every component meeting the current rank bound.
-The next target is useful admission of these actual candidates at
+The next target is useful admission of these actual candidates outside
+the excluded band below, at
 rate $n^{-O(\log^* n)}$. A separate
 [log-star queue theorem](log-star-shared-bootstrap.md) gives the same
 scale from a paid shared recursion with a logarithmically decreasing
 active parameter. Neither arithmetic conclusion follows from the
 finite selector alone.
+
+The [exact quartic criterion](quartic-norm-admission.md) now replaces
+the candidate's polynomial factorization by a small polynomial-square
+test and an explicit gcd. The
+[free-offset construction](free-offset-reducibility-selector.md)
+also acquires every potentially reducible positive CRT offset in
+nonzero-equation branches. Identity branches remain separately
+unresolved, and no offset changes the public necessary residue vector.
+
+The next source theorem must respect the stronger
+[sparse-pattern restriction](sparse-exponent-irreducibility.md):
+even $s\ge7h+4d+11$ forces irreducibility, where $h$ counts
+noncommon slots and $d=\max(0,-b,b-s-1)$.
+Thus increasing only $O(\log^*n)$ isolated supports cannot give
+natural-window admission for a faster-growing seed count. The
+two-supported natural window is empty for even $s\ge26$.
+
+For a displaced common shift, the same source also has no nonnegative
+completion when $s\ge16+4d$, by alternating integer-node signs.
+Together these statements exclude every component meeting the current
+rank condition throughout even $s\ge25+4d$. This does not exclude
+early proper-factor exits or stronger generated-rank criteria.
+
+The constructive continuation is now a
+[dense block certificate](dense-block-exponent-source.md).
+An acquired identity $U H_S+V H_T=Y^2-1$ supplies one integral
+direction changing every exponent in $S$. Split coefficient polynomials
+differing by $\pm X$ suffice. The rectangle provides an actual
+four-atom source with three private directions. Growing blocks must
+retain the joint law with $2k-1$ directions under one block-product
+constraint; ordinary tensoring currently retains only $\ell+1$ on
+$2^\ell$ atoms and loses the linear certificate.
+The next proof must acquire the growing certificate and root law
+together, or establish useful admission outside the excluded shift
+band. Its total admission or progress cost must then meet the
+log-star budget. These are concrete arithmetic obligations rather
+than a recurrence inferred from the number of tensor levels.
 
 For more helpers, the
 [exact rank-exception catalogue](helper-rank-exception-catalogue.md)

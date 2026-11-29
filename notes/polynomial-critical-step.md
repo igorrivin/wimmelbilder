@@ -2212,3 +2212,67 @@ applies if a shared recursion reduces an active parameter by a logarithm
 at each level, with uniformly polynomial conditional work and child
 count. Both need an arithmetic theorem for the actual source;
 the previous conditional rate formulas do not prove either one.
+
+## 39. Exact norm admission and an acquired offset search
+
+At an acquired candidate, the norm has the form
+$R_F=1+AM+BM^2$, with $\deg A\le2$ and $B$ monic quadratic.
+For the even two-supported source the
+[quartic criterion](quartic-norm-admission.md) proves that reducibility
+is equivalent to $A^2-4B$ being a nonzero integer polynomial square.
+The resulting norm factors lift to the two actual factors by a
+polynomial gcd. This replaces a factorization routine by an explicit
+small-degree arithmetic event.
+
+The [free-offset selector](free-offset-reducibility-selector.md)
+also treats the entire positive final CRT progression. All signed
+interpolation and affine selector coefficients are integer polynomials
+in the offset. A nonzero compatibility minor, or a nonzero coefficient
+equation of one of the four norm-split types, acquires all possible
+integer offsets by polynomial gcd and integer-root extraction.
+Identically vanishing branches remain stated separately. The necessary
+residue vector is computed directly from the public square images
+and is unchanged by the offset. These operations supply no independent
+uniform-residue law or useful admission rate.
+
+## 40. The sparse family is excluded in a quantified band; acquire a block
+
+The [sparse-pattern theorem](sparse-exponent-irreducibility.md) proves
+
+$$
+ s\text{ even},\quad s\ge7h+4d+11
+       \quad\Longrightarrow\quad F\text{ irreducible},
+ \qquad d=\max(0,-b,b-s-1).
+$$
+
+Here $h$ is the number of noncommon slots. The proof compares the
+actual norm against its two possible factor norms. After
+$Z=Y^{-1}-Y$, their difference has at most $6h+4d+11$ Laurent
+monomials but $s-h$ distinct positive zeros. The resulting identity
+forces every exponent to be common; the diagonal is then excluded
+by the same argument and its exact norm. Distinct positive integer
+coefficients suffice, without a large-offset or pairwise-gap premise.
+
+Thus, for even $s$, the two-supported selector has no reducible admission when
+$s\ge25+4d$. Reseeding and free CRT offsets do not change this
+fact. The next source may use larger displacement, or it must acquire
+a direction with dense support. A small number of parameters is
+compatible with dense support; the theorem restricts changed slots,
+not parameter count.
+
+The [block compiler and rectangle](dense-block-exponent-source.md)
+give an actual first construction. An integral identity
+$U H_S+V H_T=Y^2-1$ supplies the block remainder $Y^2$ on
+$S$ and one on $T$. Split coefficient polynomials differing by
+$\pm X$ provide that identity. The rectangle acquires four public
+square images with a uniform joint root law on three directions
+subject to one product constraint.
+
+Growing blocks must retain an acquired integral certificate and a
+useful joint root law. The precise target has $2k-1$ directions
+on $2k$ atoms under its one block-product constraint. Ordinary
+tensoring currently gives only $\ell+1$ directions on $2^\ell$
+atoms and replaces the linear coefficient-polynomial difference by
+one of degree $2^{\ell-1}-1$. Those are the two arithmetic
+interfaces the next tensor construction must improve before a
+log-star work budget can apply.

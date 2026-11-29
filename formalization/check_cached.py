@@ -282,6 +282,7 @@ MODULES = (
     'SupportedExponentInterpolation',
     'SupportedCrossCoprimality',
     'ReciprocalQuadraticProduct',
+    'AffineNormSelector',
 )
 
 

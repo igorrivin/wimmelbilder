@@ -23510,3 +23510,281 @@ separates these cases and includes termination and output-law guards.
 It is a sufficient recurrence, not an acquired arithmetic reduction.
 Neither this argument nor an earlier conditional logarithmic exponent
 establishes a new complete factoring bound.
+
+## 297. The candidate factors exactly when a quartic polynomial is a square
+
+For an integer candidate passing the affine equations, write its
+actual norm as
+
+$$
+ R_F(Z)=1+A(Z)M(Z)+B(Z)M(Z)^2,
+       \qquad \deg A\le2,\qquad B\text{ monic quadratic}.
+$$
+
+For the even two-supported source,
+
+$$
+ F\text{ reducible over }\mathbb Q
+     \quad\Longleftrightarrow\quad
+ A^2-4B\text{ is a nonzero square in }\mathbb Z[Z].
+$$
+
+Here the norm is squarefree. A collision between two of its root
+images $\alpha^{-1}-\alpha$ would pair roots of $F$ under
+$\alpha\mapsto-\alpha^{-1}$. A proper self-reciprocal component
+would have norm equal, up to sign, to the square of a polynomial
+of degree at most $(s+2)/2<s$. Its values at the $s$ coefficients would again
+force that smaller degree to be at least $s$, a contradiction.
+Two paired components, or a self-reciprocal whole polynomial, would
+give $F=F^\#$ and hence $2e_i=s+1$ at every quadratic slot,
+impossible for even $s$ and integer exponents. Thus
+$\gcd(F,F^\#)=1$, and the already squarefree $F$ has a
+squarefree norm.
+
+Necessity now follows from
+$R_f=\epsilon+MU$, $R_g=\epsilon+MV$:
+$A=\epsilon(U+V)$, $B=UV$ and $A^2-4B=(U-V)^2\ne0$.
+Conversely, if $A^2-4B=D_0^2\ne0$, reduction modulo two gives
+$A\equiv D_0\pmod2$. Hence
+
+$$
+ U=(A+D_0)/2,\quad V=(A-D_0)/2,\quad
+ W_1=1+MU,\quad W_2=1+MV
+$$
+
+are integer polynomials with $R_F=W_1W_2$. The norm factors
+are nonconstant and coprime. If $d_1=\deg W_1$, the explicit gcd
+
+$$
+                  \gcd\bigl(F(Y),Y^{d_1}W_1(Y^{-1}-Y)\bigr)
+$$
+
+is a proper factor of degree $d_1$, and the other factor is
+obtained by exact division. Their degrees make both irreducible.
+
+Writing $B=Z^2+\beta Z+\gamma$, the test has only two forms:
+$A=\pm(B+1)$, or
+$A=\pm(2Z+\beta)$ with $\beta^2-4\gamma$ a positive integer
+square of the correct parity. These follow from the possible degrees
+$(0,2)$ or $(1,1)$ of $U,V$. The
+[full norm proof](../notes/quartic-norm-admission.md) gives the exact
+coefficient, gcd and component checks. All work is polynomial in the
+expanded data. Neither the quartic degree nor this equivalence supplies
+an admission probability.
+
+The actual affine norm expansion, supported quotient, degree-bounded
+remainder and component-product cancellation used by the selector
+are now [Lean-checked](../notes/affine-norm-selector-formalization.md).
+The reciprocal field argument, source degree theorem and factor
+extraction above remain ordinary proofs.
+
+## 298. Search the free CRT progression by polynomial equations
+
+Fix the source data before its last positive CRT choice. Write
+$C_-=\prod_{j\ge3}(aw_j+1-a)$ and retain the original solution
+$T_0$. Its whole positive progression is
+
+$$
+ T(z)=T_0+NC_-z,\qquad z\ge0.
+$$
+
+The coefficients $C_i(z)$ and the two supported interpolation
+quotients are integer polynomials in $z$. The multiplication matrices
+of the supported units have determinant identically one over
+$\mathbb Z[z]$. Their adjugates therefore acquire signed inverse
+powers in the same ring. The normalized interpolant and every affine
+selector coefficient are polynomial in $z$, with polynomial expanded
+degree and coefficient bits.
+
+Write the high coefficient equations as
+$\alpha_j(z)t+\beta_j(z)=0$. If any compatibility minor
+
+$$
+                 \alpha_j\beta_k-\alpha_k\beta_j
+$$
+
+is a nonzero polynomial, the gcd of all nonzero minors has every
+possible integer offset as a root. Rational polynomial factorization
+and integer-root extraction acquire the whole finite list. Root bounds
+give polynomial bit lengths for its offsets and their specialized
+candidates; no numerical height cutoff is needed.
+
+If all minors vanish identically, they instead give a rational curve
+$t(z)=-\beta_j(z)/\alpha_j(z)$. Its denominator roots are handled
+separately. The four coefficient-equality types in Section 297
+provide further polynomial equations on that curve. A nonzero equation
+again gives a complete finite search for its type. A type consisting
+only of identities remains explicitly unresolved; in the linear case
+it still includes a rational square-value condition.
+
+Every coefficient of this construction is constant modulo $N$
+throughout the progression. Thus the necessary residue vector
+
+$$
+                        \alpha_jt_e+\beta_j=0\pmod N
+$$
+
+depends only on the public square images and the exponent label.
+It can be acquired directly over $\mathbb Z/N\mathbb Z$ before
+the large integer lifts. A nonzero entry rules out every offset for
+that label; a proper gcd returns a factor. The
+[complete offset proof](../notes/free-offset-reducibility-selector.md)
+handles repeated common images, monic division over the composite ring,
+all signed powers and the conditional root law. Offset freedom can
+improve integrality or factorization after this gate passes; it cannot
+repair a failed residue vector.
+
+## 299. Sparse patterns force a large displacement of the common exponent
+
+The previous selectors are exact, but their admission family has a
+stronger restriction. Let the $C_i\ge2$ be distinct integers,
+let $s$ be even, and suppose an integer monic $F$ of degree
+$2s+2$ and constant term one has $F(y_i)=y_i^{2e_i}$.
+If at least $s-h$ exponents equal $b$, put
+
+$$
+                           d=\max(0,-b,b-s-1).
+$$
+
+Then
+
+$$
+                         s\ge7h+4d+11
+                    \quad\Longrightarrow\quad F\text{ irreducible}.
+$$
+
+The factor-degree argument needs only distinct integer coefficients.
+Their extreme gap is at least five when $s\ge6$. Every coefficient
+is more than two from at least one extreme, so the integer norm values
+$\pm1$ have one sign throughout. Every component still has degree
+at least $s$, giving the two-factor norm expression of Section 295
+without assuming squarefreeness.
+
+For $d=0$, let $G$ be the product of the $s-h$ common quadratics.
+The exact quotient
+$F=Y^{2b}+GQ$ has $\deg Q\le2h+2$. With $M_0$ the common
+coefficient product and $D_h$ the exceptional one, quadratic norm
+comparison gives
+
+$$
+ A-\epsilon D_h(U+V)=M_0(D_h^2UV-B),
+$$
+
+where $A$ is, up to sign,
+$\mathrm{Tr}(Y^{s-h-2b}Q)$ and $B$ is the norm of $Q$,
+again up to sign. Substitute $Z=Y^{-1}-Y$. The trace has at
+most $4h+6$ Laurent monomials and the correction has at most
+$2h+5$, yet their difference has $s-h$ distinct positive zeros.
+A nonzero Laurent polynomial with $r$ monomials has at most
+$r-1$ positive zeros, by induction and Rolle's theorem.
+The stated threshold therefore forces an identity. Its norm part
+vanishes at all exceptional coefficients, making every exponent common.
+
+For the resulting diagonal family, the trace comparison has at most
+eleven Laurent monomials. It forces a trace of degree at most two.
+The endpoint shifts have trace degree $s+2$; an interior shift has
+degree $|s+1-2b|+1$. Only the two even middle shifts survive,
+and their exact norm comparison already gives the contradiction
+$5=4$.
+
+An upper displacement $b=s+1+d$ increases the quotient degree
+to at most $2h+2d+2$, adding at most $4d$ Laurent monomials.
+For a lower displacement $b=-d$, first use $Y^{2d}F$:
+its norm equals the original norm, and its quotient after subtracting
+one has the same bound. Component degrees always refer to the original
+$F$. In both outside cases the final diagonal trace has a unique
+highest term of degree $s+2d+2$, giving the same contradiction.
+The [full proof](../notes/sparse-exponent-irreducibility.md) includes
+all signs, endpoints and zero-count details.
+
+Thus any reducible completion requires $7h+4d\ge s-10$.
+For the two-supported source, the natural range is wholly excluded
+at even $s\ge26$, and every reducible shifted candidate must have
+$d\ge\lceil(s-24)/4\rceil$ when that bound is positive.
+This applies to every positive CRT offset. A small number of parameters
+can still describe a dense direction; the theorem restricts changed
+slots, not parameter dimension. No source rate may be assigned to the
+excluded band.
+
+There is also a nonnegativity exclusion outside the natural range.
+For $b=-d<0$, nonnegative $F$ would give
+$Y^{2d}F=1+GQ\ge0$, where $\deg Q=2h+2d+2$.
+At the common integer nodes $-C_i$, the nonzero values of $G$
+have alternating signs and absolute values greater than one.
+Integrality forces the values of $Q$ to weakly match those signs.
+The consecutive intervals give
+$s-h-1\le2\deg Q\le4h+4d+4$, contradicting
+$s\ge5h+4d+6$. Reciprocity handles the upper shift.
+For the actual two-supported source this applies throughout the
+outside part of the sparse band; the earlier clustered argument
+handles $d=0$. Hence even $s\ge25+4d$ excludes every component
+meeting the current rank condition. Early proper-factor exits and
+stronger generated-rank readouts remain separate.
+
+## 300. Acquire a block direction with its actual joint root law
+
+There is an integral compiler for a dense direction. Let two disjoint
+lists of $k$ positive integer coefficients satisfy
+
+$$
+ P_S(X)=\prod_{c\in S}(X+c),\quad
+ P_T(X)=\prod_{c\in T}(X+c),\quad
+                       P_S-P_T=\epsilon X,\quad\epsilon=\pm1.
+$$
+
+For their quadratic products, literal substitution gives
+$H_S-H_T=\epsilon Y^{k-1}(Y^2-1)$.
+Since $Y$ is an integral unit modulo $H_S$, acquire
+$E=Y^{-(k-1)}\pmod {H_S}$. Then
+
+$$
+                       U=1-\epsilon E H_T
+$$
+
+has remainder $Y^2$ on every component of $S$ and one on every
+component of $T$. It has determinant one in the full integral quotient,
+so its inverse and signed powers are acquired too. All costs are
+polynomial in the expanded coefficients and numerical exponents.
+
+A symbolic rectangle supplies an actual four-coefficient instance:
+
+$$
+ a=(t+1)(z+1),\quad b=tz,\quad c=(t+1)z,\quad d=t(z+1).
+$$
+
+For distinct positive $t,z$, these are distinct positive integers,
+$ab=cd$ and $a+b-c-d=1$. Thus their split polynomials differ
+by $X$. Two independent conic sources
+$v^2-u^2=w^2-r^2=1\pmod N$ acquire the public values
+$t=u^2$, $z=r^2$ and private product roots
+
+$$
+                         (X_a,X_b,X_c,X_d)=(vw,ur,vr,uw).
+$$
+
+Uniform unit parameters give the conic sources with constant expected
+retry overhead after small-prime preprocessing. Public integer lifts
+keep coefficient bits $O(n)$. Conditional on the public transcript,
+the product roots are exactly uniform subject to
+$X_aX_b=X_cX_d$: there are three independent four-root directions.
+The parity characters zero and $(1,1,1,1)$ are both trivial.
+A primitive relation alone therefore does not guarantee a fresh root
+direction; the actual incidence map must be used.
+
+Tensoring $\ell$ such pairs acquires $2^\ell$ atoms with polynomial
+expanded cost, but only $\ell+1$ independent directions. Its two
+parity-block coefficient polynomials differ by a polynomial of exact
+degree $2^{\ell-1}-1$, so the linear compiler applies directly
+only to the rectangle. The
+[complete block proof](../notes/dense-block-exponent-source.md)
+gives the exact fibers, integer lifts and finite algebra.
+
+The growing target is a literal integral block certificate together
+with the joint law retaining $2k-1$ directions under its one
+block-product constraint. That constraint matters: equality of the
+block coefficient products would already give a fresh square root of
+one if all $2k$ private roots were independent. The rectangle consumes
+exactly this direction. A larger certificate and retained joint law
+must be acquired together before applying any rank/readout or log-star
+work argument. No growing constructor or admission rate is asserted
+by this prototype.

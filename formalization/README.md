@@ -1900,7 +1900,19 @@ inequality from the two odd brackets. The six statements and their
 do not formalize the sum-of-squares interpolation, CRT geometry or
 whole nonnegative-completion exclusion.
 
-The library now has 271 theorem-bearing modules
+## The affine norm selector
+
+[AffineNormSelector](Wimmelbilder/AffineNormSelector.lean) derives the
+literal quadratic norm expansion, its supported quotient and a genuine
+degree-bounded affine remainder. Actual component norm multiplication,
+nonzero-factor cancellation and polynomial degree uniqueness force
+the high coefficient tests. A nonzero slope then gives parameter
+uniqueness. The six statements and their
+[scope](../notes/affine-norm-selector-formalization.md) do not establish
+the source degree theorem, trace classification, sparse irreducibility,
+admission probability or bit-cost bound.
+
+The library now has 272 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

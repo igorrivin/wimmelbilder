@@ -418,3 +418,13 @@ It tests the acquired parameter's integrality, source congruence and
 actual components in polynomial expanded work. This replaces the
 empty critical branch by a noncritical search. The useful fixed-input
 admission rate of this finite search remains to be proved.
+
+The [sparse-pattern theorem](sparse-exponent-irreducibility.md)
+now excludes every reducible completion whenever
+$s\ge25+4\max(0,-b,b-s-1)$ and $s$ is even. This includes
+the entire natural shift range for even $s\ge26$ and every
+positive CRT offset. The [offset selector](free-offset-reducibility-selector.md)
+remains a paid enlargement outside this band when its compatibility
+equations are nonzero. It leaves the public residue obstruction
+unchanged. A denser exponent pattern requires a new acquired
+certificate, such as the [block compiler](dense-block-exponent-source.md).

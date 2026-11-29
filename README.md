@@ -256,6 +256,36 @@ components are tested in polynomial expanded work. Thus the search
 exhausts reducible completions without scanning their heights.
 The next rate concerns useful admission of these computed candidates.
 
+The candidate's reducibility now has an
+[exact quartic test](notes/quartic-norm-admission.md):
+after the acquired norm division, $A^2-4B$ must be a nonzero
+polynomial square, with $\deg A\le2$ and $B$ monic quadratic.
+A polynomial gcd then extracts both factors. A
+[free CRT offset](notes/free-offset-reducibility-selector.md)
+can also be searched over its entire positive progression when a
+nonzero compatibility polynomial is present. Its integer roots are
+acquired without a numerical cutoff. The necessary residue test
+depends only on the public square images and stays fixed under that
+offset; identity branches remain explicit.
+
+The [sparse-pattern theorem](notes/sparse-exponent-irreducibility.md)
+now sharply restricts this event. With $h$ noncommon slots and
+$d=\max(0,-b,b-s-1)$, even $s\ge7h+4d+11$ forces
+irreducibility. Thus the two-supported source cannot admit a reducible
+completion in its natural range for even $s\ge26$, at any CRT offset.
+Useful admission must come from a sufficiently displaced common shift
+or a denser relative pattern.
+
+An [integral block compiler](notes/dense-block-exponent-source.md)
+gives a concrete direction for the latter. Split coefficient
+polynomials differing by $X$ supply one exponent direction on an
+entire block. A symbolic rectangle acquires four square images and
+this certificate in polynomial expected work, with three independent
+private-root directions under one product constraint. The growing
+target is larger blocks retaining all but that one direction.
+Ordinary tensoring of rectangles does not yet supply the required
+integral identity or that joint law.
+
 For several helpers, an
 [exact exceptional-parameter catalogue](notes/helper-rank-exception-catalogue.md)
 removes helper-rank failures from the signature selector in

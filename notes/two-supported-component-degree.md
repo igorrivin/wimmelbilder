@@ -18,6 +18,13 @@ parameter, its integrality and source congruence, and its actual field
 factors are checked rather than assumed. No useful admission probability
 is proved.
 
+The [later sparse-pattern theorem](sparse-exponent-irreducibility.md)
+settles a large part of this source: with
+$d=\max(0,-b,b-s-1)$, every completion is irreducible when
+$s\ge25+4d$ and $s$ is even. In particular the natural-window
+selector returns no reducible candidate for even $s\ge26$.
+The complete selector below remains valid outside that excluded band.
+
 ## 1. The actual source has all pair gaps greater than two
 
 Use the literal source coefficients
