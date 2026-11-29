@@ -1524,7 +1524,16 @@ leaves the concrete source modulus, Fourier inverse and complete
 ordinary. No factoring or contraction runtime is asserted by these
 five finite algebraic statements.
 
-The library now has 238 theorem-bearing modules
+[BoundedCarryRun](Wimmelbilder/BoundedCarryRun.lean) derives the inclusive
+four-digit coefficient alphabet and the actual floor-carry arithmetic.
+It checks carry-range preservation, telescoping, equivalence of all
+local digit checks to one word congruence, the final-zero equality,
+and the bound of six on the carry used by the column counter. Its
+[scope](../notes/bounded-carry-run-formalization.md) distinguishes these
+eight finite statements from the ordinary 112-state count, exact
+sampler, bit-cost proof and source-specific boundary bijection.
+
+The library now has 239 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

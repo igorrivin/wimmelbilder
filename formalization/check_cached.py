@@ -249,6 +249,7 @@ MODULES = (
     'UniqueTensorImportance',
     'SquareZeroMarkedMoment',
     'UnitDifferenceInterpolation',
+    'BoundedCarryRun',
 )
 
 

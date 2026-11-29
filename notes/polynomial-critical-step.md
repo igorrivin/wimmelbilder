@@ -205,3 +205,82 @@ implementation. The next proof target is therefore to contract the
 acquired row procedures without expanding their common label set,
 with all expected work and failures charged. Later signed tensors
 are not yet proved to preserve the raw interpolation invariant.
+
+## 8. Whole one-side supports are now acquired
+
+There is now a polynomial aggregate beyond the individual rows.
+Keep the FA, IB and carry colors of Section 7, but color MID index
+$k$ by $\rho(k)\bmod P$, where $\rho$ reverses its $\log_2A$
+bits. The width bounds and raw merging invariant survive. At two
+groups, MID indices form contiguous halves, while owned carry-block
+indices have one parity. The corresponding inverse-transform minor
+is an invertible $h$-point Fourier matrix with unit rescalings.
+This makes every owned carry coefficient independently prescribable
+once the upstream inputs have been selected.
+
+Put $B=2^L$, so $M=B^4+1$. The complete valid boundary support
+$\mathcal S_\gamma$ of one side has the acquired factorization
+
+$$
+ |\mathcal S_\gamma|=2^W M^L
+                     \prod_{\mathrm{owned\ runs}}C_{\mathrm{run}}.
+$$
+
+The factors count $L$ owned input digits, $L$ free external-FA
+residues and valid carry runs. Each carry run is counted by an
+explicit transfer with at most 112 states. Four base-$B$ digits
+encode a coefficient below $B^4$; one delayed flag retains the extra
+endpoint $B^4$. Constant-dimensional bounded-composition formulas
+sum the digit choices without scanning $B$. The exact counts,
+canonical marked sum, and exact uniform or marked sampler all have
+polynomial bit cost, with expectation needed only for random-rank
+generation. The full bijection and cost proof are in the
+[support construction](bit-reversed-boundary-support.md), with the
+[carry recurrence](bounded-carry-run-counting.md) given explicitly.
+
+The first join restriction is also acquired: replace the free
+external-FA fields by their actual digit images. Interpolation makes
+that replacement injective, and the inverse IB block still accepts
+every upstream choice. The resulting support has size
+
+$$
+ |\mathcal S_\gamma^{\mathrm{FA}}|
+       =2^{2W}\prod C_{\mathrm{run}},
+$$
+
+with the same polynomial count and sampling bounds. It contains
+every global solution and removes a factor $(M/B)^L>2^{3W}$.
+
+The next restriction uses the actual product coefficients
+
+$$
+ c_j(P,Q)=\sum_{u+v=j}p_uq_v,\qquad
+ P=\sum_{u<L}p_uB^u,\quad Q=\sum_{v<L}q_vB^v.
+$$
+
+For every input pair these coefficients satisfy
+$c_j\le L(B-1)^2<M$, so the integer lift is unambiguous.
+Agreement with the external MID gates fixes the owned-IB half of
+each owned carry run to these coefficients. The transfer also
+counts runs with arbitrary prescribed coefficient slots, so each
+$C_{\mathrm{run}}(P,Q)$ is acquired in polynomial work. The next
+sum to compress is therefore the explicit joint normalization
+
+$$
+       \sum_{0\le P,Q<2^W}\prod C_{\mathrm{run}}(P,Q),
+$$
+
+while retaining the subsequent external-IB and carry-boundary
+equalities. This locates the remaining dependence: many carry
+counts reuse the same input digits through their convolution.
+It is no longer an unspecified local-state sum.
+
+Uniform samples from either acquired support have global-compatible
+mass exactly $4/|\mathcal S|$; their support sizes are at least
+$2^{5W}$ and $2^{2W}$ respectively. The canonical mark changes
+the probability of any event by at most a factor two. Thus these
+particular local samplers do not supply polynomial expected common-
+boundary rejection. Those event bounds do not limit other use of
+the decoded inputs, adaptive conditioning or exact joint contraction.
+The next proof must acquire the displayed shared-input sum or a
+useful continuation of it with a proved complete expected-work bound.

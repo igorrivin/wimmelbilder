@@ -17860,3 +17860,154 @@ specified unary pad has length $2^{\Omega(n/\sqrt{\log n})}$.
 These are costs of this implementation, not lower bounds on the
 scalar or on factoring. The raw merging invariant has not been
 extended to the external evaluator's signed piece tensors.
+
+## 239. A complete boundary support can be counted and sampled
+
+The row decoder can be strengthened to an exact count and sampler
+for all valid rows on one side. This requires a different grouping
+of the middle layer. Retain $A,h,L,M,w,W$ from Section 238, and
+write $B=2^L$, so $M=B^4+1$. Color the FA and IB gates by their
+index modulo $P$, and the carry gate $j_1+Aj_2$ by $j_2\bmod P$.
+Color MID index $k$ by $\rho(k)\bmod P$, where $\rho$ reverses
+the $\log_2A$ bits of $k$.
+
+The groups have the same sizes and edge-width bound as before,
+and still coarsen by merging colors modulo $P/2$. Each FA gate
+has at least $h$ exposed values, so the unit-separated interpolation
+proof continues to reconstruct its digits. At two groups, however,
+the MID indices of color $\gamma$ now form a contiguous half,
+while its carry-block indices still have parity $\gamma$.
+
+This makes the needed inverse block nonsingular. Put
+$\xi=(\omega')^A$ and $\tau=(A^2)^{-1}$ in $\mathbb Z/M\mathbb Z$.
+The IB output at $j_2$ is
+
+$$
+                 y_{j_2}=\tau\sum_{k<A}x_k\xi^{kj_2}.
+$$
+
+For an owned IB gate, the inputs from owned MID gates are already
+known. The missing inputs have indices $k=k_0+t$, $0\le t<h$,
+where $k_0=(1-\gamma)h$. Its owned carry outputs have indices
+$j_2=\gamma+2s$. Their matrix entries factor as
+
+$$
+ \xi^{(k_0+t)(\gamma+2s)}
+    =\xi^{k_0(\gamma+2s)}\xi^{t\gamma}(\xi^2)^{ts}.
+$$
+
+The two outer factors are units and the remaining matrix is the
+principal $h$-point Fourier matrix. Consequently any prescribed
+owned output vector has exactly one missing input vector, acquired
+by its Fourier inverse. This argument works over the actual
+composite modulus. The earlier parity partition on both indices
+would instead have rank $A/4$ when $A\ge4$.
+
+It remains to count the permitted carry outputs. In a run of $A$
+owned carry gates, let $d_i$ be the digits of $N$. Its equations are
+
+$$
+ \kappa_i+c_i=d_i+B\kappa_{i+1},\qquad
+ 0\le c_i\le B^4,\quad 0\le\kappa_0<2B^4.
+$$
+
+The first global incoming carry and the last global outgoing carry
+are pinned to zero; other run endpoints are free. All intermediate
+carries stay below $2B^4$ because
+$\kappa_i+c_i<3B^4\le B(2B^4)$. Multiplication by $B^i$ and
+summation gives the exact equivalent low-digit condition
+
+$$
+ V:=\kappa_0+\sum_{i<A}B^ic_i
+       \equiv\sum_{i<A}B^id_i\pmod{B^A}.
+$$
+
+A final zero pin replaces this congruence by equality.
+
+There is a constant-state transfer for this count. Write each
+$c_i<B^4$ as four base-$B$ digits; the additional coefficient
+$B^4$ is represented by a flag contributing one in column $i+4$.
+A free incoming carry has four base-$B$ digits and a top bit.
+At any column there are at most five free digits, four pending
+endpoint flags and an arithmetic carry between zero and six.
+Indeed their total is at most $6+2+5(B-1)<7B$. Hence at most
+$7\cdot2^4=112$ states suffice.
+
+For $1\le r\le5$, the number of labeled free digits summing to
+$S$ is
+
+$$
+ E_r(S)=\sum_{v=0}^r(-1)^v\binom rv
+                       \binom{S-vB+r-1}{r-1},
+$$
+
+where infeasible binomial terms are zero. These fixed-degree
+formulas, and their cumulative versions, acquire every transition
+weight in polynomial bit work. Unrestricted high output digits
+are summed by the cumulative formula. The bound
+$V<2B^4+B^4B^A/(B-1)<B^{A+5}$ shows that $A+5$ columns suffice.
+Counts have $O((A+1)L)$ bits. Backward counts and binary-search
+unranking of each bounded digit tuple give exact uniform samples
+in polynomial expected work. The same transfer handles any supplied
+fixed coefficient slots by adding their known digits to the column
+offset. The [complete recurrence and sampling proof](../notes/bounded-carry-run-counting.md)
+includes both endpoint choices and the exceptional coefficient.
+The [Lean core](../notes/bounded-carry-run-formalization.md) checks
+the actual finite alphabet identity, the division-generated carry
+range, the telescoping identity and both local-to-global digit
+equivalences, together with the column-carry bound. The transfer
+construction, sampling and bit-cost argument remain ordinary proofs.
+
+Let $\mathcal S_\gamma$ be the set of valid boundary labels for one
+group in the unconditioned query. We now have a bijection between
+this set and three independent choices: its $L$ owned FA digits,
+the $L$ external-FA residues entering its MID gates, and compatible
+configurations of its $h$ carry runs. The first two choices determine
+all owned MID outputs. The third prescribes the owned carry
+coefficients, and the inverse block above determines the missing
+MID-to-IB messages. All remaining fields follow by forward
+evaluation. Conversely, row uniqueness recovers these parameters
+from the boundary. Therefore
+
+$$
+ |\mathcal S_\gamma|
+       =2^W M^L\prod_{\mathrm{owned\ runs}}C_{\mathrm{run}}.
+$$
+
+This is an acquired exact count and an acquired uniform sampler.
+The canonical marked sum is also explicit: if $J_\gamma$ consists
+of the owned first-input bit positions below $\log_2R$ and $W$,
+then
+
+$$
+ \sum_{z\in\mathcal S_\gamma}[1+Rd_\gamma(z)]_{R^2}
+   =|\mathcal S_\gamma|
+         \left(1+\frac R2\sum_{j\in J_\gamma}2^j\right).
+$$
+
+Replacing the free external-FA residue vectors by their injective
+digit images enforces both groups' FA constraints directly. Carry
+choices remain independent, and the resulting support has count
+$2^{2W}\prod C_{\mathrm{run}}$. This removes a factor
+$(M/B)^L>2^{3W}$ while retaining every global solution.
+
+The next join is explicit. With input digits $p_u,q_v$, the true
+coefficient at $j$ is $c_j(P,Q)=\sum_{u+v=j}p_uq_v$.
+For every input pair, $c_j\le L(B-1)^2<M$ since $L\le B$;
+the canonical residue is therefore the actual integer coefficient.
+Agreement with external MID gates fixes half of each owned run to these
+values. The transfer acquires the resulting conditional count
+$C_{\mathrm{run}}(P,Q)$ for every supplied input pair. Their sum
+over all input pairs is not acquired by that pointwise operation;
+the other IB outputs and crossing carries must still agree too.
+The [boundary construction](../notes/bit-reversed-boundary-support.md)
+gives the precise remaining equations.
+
+Exactly four labels survive the complete join. Uniform one-side
+sampling meets it with probability $4/|\mathcal S|$, and canonical
+marking improves any event's probability by at most a factor two.
+These samplers alone therefore do not give polynomial expected
+common-boundary rejection. The gain is a polynomial exact aggregate
+and conditional construction for one side; the remaining task is
+to contract the shared input-dependent counts without enumerating
+their digit assignments.

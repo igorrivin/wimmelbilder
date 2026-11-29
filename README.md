@@ -28,6 +28,16 @@ enumeration and the grouping search. This representation survives
 successive merges down to two groups. Their remaining common-label
 sum is the [next contraction target](notes/interpolated-top-row-acquisition.md).
 
+A bit-reversed middle-layer grouping now counts each side's entire
+support in polynomial bit work and samples it exactly in polynomial
+expected bit work.
+Its carry sum uses at most 112 states; the exponentially large digit
+alphabet is handled by bounded-composition formulas. Enforcing both
+sides' input-digit constraints also has a direct polynomial constructor.
+The [remaining join](notes/bit-reversed-boundary-support.md) couples
+these carry counts through the shared product coefficients. Its total
+expected contraction cost is the next theorem to establish.
+
 A separate factor-only route has one continuing child at each step.
 A normalized interpolation polynomial identifies the parity of the
 unique vanishing factor in a separating progression; its normalization

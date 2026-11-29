@@ -50,6 +50,22 @@ The next task is its weighted common-label contraction; neither
 writing its full table nor the existing unary-pad evaluator is a
 polynomial implementation.
 
+The [bit-reversed grouping](bit-reversed-boundary-support.md) now
+acquires more than a row: its complete one-side support count and
+first marked sum have polynomial bit cost. Exact uniform or canonically
+marked sampling has polynomial expected bit cost. The carry counter
+has at most 112 states and
+handles prescribed coefficients too. A further direct restriction
+enforces both sides' FA digit constraints, removing more than
+$2^{3W}$ auxiliary choices without rejection. The next join fixes
+half of each owned run's coefficients to the actual convolution of
+the shared input digits. Conditional run counts are acquired; their
+sum over those shared digits, followed by the remaining boundary
+agreement, is the current contraction target. The acquired uniform
+and canonical-mark samplers still have exponentially small global
+compatibility probability, so their polynomial local cost alone
+does not improve the total factoring bound.
+
 ## 1. Public initialization
 
 Parity and exact-square tests settle even semiprimes and prime squares.
