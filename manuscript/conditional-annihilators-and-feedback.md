@@ -16097,5 +16097,114 @@ Their joint character entry is a bounded bilinear sum modulo
 $T^2-1$, over only $T$ values of the second input. Neither marginal
 period formula acquires it. Moreover, an algorithm for each such
 entry would still need to acquire the final target-weighted frequency
-contraction. These are the two remaining operations in this exact
-two-modulus representation.
+contraction. These are the two operations to acquire in this exact
+two-modulus representation; the next section acquires the entry.
+
+## 224. Polynomial acquisition of each bounded bilinear character entry
+
+The first of those two operations has a deterministic polynomial
+algorithm. Let $M\ge1$, let $I,J$ be bounded integer intervals,
+and let $\alpha,\beta,\gamma,\delta$ be integer coefficients. Write
+$\lambda$ for their total binary input length, including the modulus
+and interval endpoints. For any requested precision $b\ge0$, one can
+acquire a dyadic complex number $v$ satisfying
+
+$$
+ \left|v-
+ \sum_{P\in I,Q\in J}
+ \chi_M(\alpha PQ+\beta P+\gamma Q+\delta)\right|
+ \le2^{-b}
+$$
+
+in deterministic $\mathrm{poly}(\lambda+b)$ bit work. This includes
+every requested $K_I(\tau)$ from the preceding section, for every
+frequency, without requiring a factorization of the modulus. The output is an absolute
+approximation, not a dense exact cyclotomic representation.
+
+Empty intervals and $M=1$ are immediate. Otherwise shift the second
+interval to $0\le Q<V$,
+absorbing the shift into the linear and constant coefficients. With
+$r=\alpha P+\gamma\pmod M$ in its canonical range, the inner sum
+is $V$ if $r=0$, and otherwise
+
+$$
+ \frac{1-\chi_M(Vr)}{1-\chi_M(r)}.
+$$
+
+The zero-residue inputs form one acquired arithmetic progression, or
+the empty set. Their remaining linear-character sum is geometric.
+
+Partition the nonzero residues into disjoint narrow bands. On the
+positive half, a band begins at $R$ and ends at
+$R+\lfloor R/8\rfloor$, clipped at the midpoint; then start the
+next band at the following integer. Reflect the construction for the
+negative half, counting the midpoint only once. There are
+$O(\log M)$ bands. If $z=\chi_M(r)$ and $z_0$ is the character
+at the signed band anchor, then
+
+$$
+ \left|\frac{z-z_0}{1-z_0}\right|\le\frac\pi{16}<\frac14.
+$$
+
+Use the actual degree-$h$ polynomial
+
+$$
+ H_h(z)=\sum_{j=0}^{h}\frac{(z-z_0)^j}{(1-z_0)^{j+1}}.
+$$
+
+Its exact residual is
+
+$$
+ H_h(z)-\frac1{1-z}
+ =-\frac1{1-z}
+       \left(\frac{z-z_0}{1-z_0}\right)^{h+1}.
+$$
+
+Since $|1-\chi_M(r)|\ge4/M$ for nonzero residues, the reciprocal
+error is at most $M4^{-h}$. The total error after multiplication by
+the numerator and summation is at most $2|I|M4^{-h}$. Thus
+$h=O(b+\log(|I|+1)+\log M)$ suffices. Expanding $H_h$ in powers
+of $z$ leaves only polynomially many linear-character sums.
+
+Each band is represented by the integer points of a two-dimensional
+rational polygon:
+
+$$
+ P\in I,\qquad r_{\min}\le\alpha P+\gamma-Mk\le r_{\max}.
+$$
+
+There is exactly one label $k$ for each admitted input. The
+fixed-dimensional generating-function algorithm of
+[Barvinok–Pommersheim, Theorem 4.4](https://library.slmath.org/books/Book38/files/barvinok.pdf)
+constructs its signed rational representation with polynomial total
+bit length. Each fraction has at most two binomial denominator
+factors. Evaluating it at the required roots of unity acquires the
+linear-character sums.
+
+This last evaluation includes singular terms. A public integer
+perturbation direction avoids every denominator vector. Exact modular
+tests identify the factors that vanish at the requested root, and
+constant-order Laurent coefficients give each fraction's finite
+contribution. Pole order is at most two. Nonzero root denominators
+have magnitude at least $4/M$; the acquired exponents have polynomial
+bit length. Together with the bound on the coefficients of $H_h$,
+these facts give a polynomial guard-bit budget for all cancellations.
+The [full acquisition proof](../notes/bounded-bilinear-character-acquisition.md)
+gives the formulas and error allocation.
+
+[CharacterBandKernel.lean](../formalization/Wimmelbilder/CharacterBandKernel.lean)
+checks the finite kernel, its residual, the polynomial constructor and
+the weighted power-sum identity. The analytic band estimates,
+generating-function construction and bit-cost theorem are ordinary
+proofs, with their boundary recorded in the
+[formal scope](../notes/character-band-kernel-formalization.md).
+
+The remaining operation is now the target Fourier coefficient itself.
+The polygon above depends on the supplied frequency through
+$\alpha$. Making that frequency another summation variable introduces
+a product of variables in its defining inequalities. The fixed-dimensional
+linear-polytope algorithm therefore does not acquire that last join.
+Nor does the approximation proved at one root embedding automatically
+remain valid at all its conjugates. The entry theorem removes one
+arithmetic acquisition cost; a polynomial total-work coefficient
+construction remains to be proved.

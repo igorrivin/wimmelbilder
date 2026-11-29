@@ -380,17 +380,29 @@ $$
 $$
 
 This replaces the growing-dimensional Hankel expression by one
-bounded two-variable entry and one target Fourier coefficient. It is
-a cleaner arithmetic target for the native route. The two outstanding
-costs are still distinct: acquire $K_I(\tau)$ to controlled absolute
-precision without enumerating $I\times[0,T)$, and acquire its target
-coefficient without enumerating all $D$ frequencies. An exact compact
-representation stable under that last operation, or a useful joint
-sampler with a proved total-work bound, would address both. Separate
-polynomial entry evaluation would address only the first. The
+bounded two-variable entry and one target Fourier coefficient. The
+first operation now has a proved deterministic polynomial constructor:
+[bounded bilinear acquisition](bounded-bilinear-character-acquisition.md)
+returns every requested $K_I(\tau)$ to absolute error $2^{-b}$ in
+$\mathrm{poly}(n+b)$ bit work, uniformly in $\tau$. It retains the
+sharp input intervals, constructs every lattice generating function,
+and pays for singular terms and cancellation precision. The finite
+reciprocal kernel and its polynomial dataflow are Lean-checked; the
+analytic and bit-cost theorem is ordinary.
+
+The remaining native target is to acquire the displayed coefficient
+with polynomial total work. An acquired representation stable under
+that final operation, or a useful joint sampler with a proved total-work
+bound, would suffice. The new entry constructor alone does not pay a
+$D$-term frequency sum. Its band polygons have $\tau P$ in their
+constraints: at supplied $\tau$ these are linear in the lattice variables,
+but not when $\tau$ is another variable. Likewise, the reciprocal
+approximation is proved at the requested root embedding; conjugating
+one approximant does not preserve its band convergence. The next
+construction must share the actual frequency dependence, or prove a
+useful fixed-input sampling law. The
 [correlated modulus calculation](native-arithmetic-gate-compiler.md)
-proves the identities and the individual marginal constructors; it
-establishes neither remaining bound.
+supplies the exact product and prefix identities needed for that readout.
 
 **A useful randomized contraction.** The present native independent-edge
 sampler has polynomial acquisition cost but exponentially large variance,

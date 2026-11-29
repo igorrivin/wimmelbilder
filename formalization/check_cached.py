@@ -231,6 +231,7 @@ MODULES = (
     'TranslatedCrossingSampler',
     'BilinearCharacterSum',
     'CompletePeriodCharacterJoin',
+    'CharacterBandKernel',
 )
 
 

@@ -643,6 +643,8 @@ in a period has length $T^2-T-1$. Neither individual period formula
 evaluates this joint entry. Even a per-entry algorithm for this bounded
 bilinear sum would still leave the final target-weighted frequency
 contraction to acquire; summing all $(T-1)(T+1)$ frequency pairs is
-not polynomial in $\log T$. Both operations are explicit outstanding
-costs. The two-modulus identity supplies the exact constraint, not an
-unpriced evaluation of it.
+not polynomial in $\log T$. The
+[bounded-entry construction](bounded-bilinear-character-acquisition.md)
+now supplies that polynomial per-entry approximation, including all
+sharp input bounds and numerical precision. The final target-weighted
+frequency contraction is the remaining cost in this representation.

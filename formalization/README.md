@@ -1351,7 +1351,15 @@ The physical interval bijection, correlated modulus composition and
 acquisition costs remain ordinary; see
 [the scope](../notes/complete-period-character-join-formalization.md).
 
-The library now has 220 theorem-bearing modules
+[CharacterBandKernel](Wimmelbilder/CharacterBandKernel.lean)
+checks the actual finite reciprocal kernel, its Horner recurrence,
+telescoping residual, recursively acquired polynomial of degree at most
+the truncation index, and weighted power-sum expansion. The complex
+band estimates, lattice generating functions, precision and polynomial
+bit-cost theorem remain ordinary; see
+[the scope](../notes/character-band-kernel-formalization.md).
+
+The library now has 221 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

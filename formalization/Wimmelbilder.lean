@@ -218,3 +218,4 @@ import Wimmelbilder.UniformTensorRate
 import Wimmelbilder.TranslatedCrossingSampler
 import Wimmelbilder.BilinearCharacterSum
 import Wimmelbilder.CompletePeriodCharacterJoin
+import Wimmelbilder.CharacterBandKernel
