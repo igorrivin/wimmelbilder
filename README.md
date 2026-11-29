@@ -21,12 +21,17 @@ work in the base size. With the classical small-square sampler and
 retuned bins, this gives expected
 $\exp((2/\sqrt3+o(1))\sqrt{\log N\log\log N})$ bit work,
 improving our preceding composition while remaining above stronger
-classical bounds. The next tensor target is shared sampling of occupied
-lattice regions at a smaller residue window, preserving the root law
-and charging each refinement. The
+classical bounds. A [factored-drawer construction](notes/thin-window-factored-drawers.md)
+now acquires thinner residue windows with expected cost
+$\mathrm{poly}(n)(1+\sqrt N/H^{3/4})$ for
+$H\ge C\sqrt N\log N$. It counts the exact progression intervals,
+and couples factor exits to a complete root reference distribution.
+This improves direct rejection at a prescribed thinner window; the
+optimized complete factoring bound above stays the same. The
 [bootstrap threshold](notes/polynomial-critical-step.md#12-what-a-repeatable-window-refinement-would-have-to-achieve)
 requires only $\log H=O((\log n)^2/\log\log n)$ if total sampling work
-and distribution distortion stay polynomial.
+and distribution distortion stay polynomial. The next refinement must
+reduce the acquired sampling factor without dropping the interval masks.
 
 The collar route reuses exact piece counts for candidate sampling.
 Its original balance gives $N^{1/3+o(1)}$ work. At a finer public width,

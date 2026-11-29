@@ -254,6 +254,7 @@ MODULES = (
     'BatchedSmoothPart',
     'SeparatedPrimeProducts',
     'SparseRelationKernel',
+    'DyadicRootCapacity',
 )
 
 

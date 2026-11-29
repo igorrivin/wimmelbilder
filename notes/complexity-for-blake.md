@@ -32,7 +32,22 @@ is $\log H=O((\log n)^2/\log\log n)$ with polynomial sampling work
 and accumulated distortion. A fixed multiplier over $O(\log n)$
 refinements would suffice; a polylogarithmic multiplier would instead
 give $n^{O(\log\log n)}$. These are requirements on the proposed
-refinement, not an acquired sampler below the current window.
+refinement; the acquired construction below does not yet satisfy them.
+
+There is now an [acquired thinner-window proposal](thin-window-factored-drawers.md):
+$\mathrm{poly}(n)(1+\sqrt N/H^{3/4})$ expected work for
+$H\ge C\sqrt N\log N$. Its reference contains unit roots and excludes
+positive integer-square residues. A factor-or-reference coupling handles
+nonunit denominators; roots conditioned on avoiding factor exits need
+not have the full reference law. This improves the proposal cost
+$N^{2/3}/H$ from direct rejection, but optimizing the resulting complete
+factoring expression still gives coefficient $2/\sqrt3$.
+Directly collecting smooth raw proposals gives the stronger composition
+$T_{\mathcal F}+\mathrm{poly}(n)(h\mathcal W/G+h^2)$, where $G$ counts
+positive unit nonsquare smooth residues and $\mathcal W$ is the paid
+proposal capacity. The reference population cancels, so this complete
+factoring calculation applies to all growing $H<N/2$; the displayed
+population threshold belongs only to the standalone window sampler.
 
 The complete tensor comparison is now the reviewed external bound
 $2^{O(n/\sqrt{\log n})}$, including a uniform finite-alphabet machine,
@@ -180,6 +195,7 @@ output bits. These symbols are local to that row.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
+| [Factored drawers for a thinner window](thin-window-factored-drawers.md) | $\mathrm{poly}(n)(1+\sqrt N/H^{3/4})$ expected acquisition for $C\sqrt N\log N\le H<N/2$. With separated bins, total factoring work is this factor times $\exp((\sqrt2+o(1))\sqrt{\log H\log\log H})$. | Factored-denominator proposals, indexed CRT roots, exact progression counts and all rejections are charged. Nonunit denominators return a factor and dominate a virtual complete reference draw. Integer-square residues are removed; the remaining reference has full four-root fibers and constant distortion. The finite two-root and dyadic-divisibility bounds are Lean-checked. The complete construction and cost are ordinary; its optimized leading factoring bound is unchanged. |
 | [Sparse square-relation kernel](sparse-square-relation-kernel.md) | $T_{\mathcal F}+\widetilde O(h(A_H+\mathrm{poly}(n))/\rho_H+h^2\mathrm{poly}(n))$ complete expected work; the retuned classical window gives $\exp((2/\sqrt3+o(1))\sqrt{\log N\log\log N})$. | Save actual matrix powers and compute coordinate recurrences over $\mathbb F_2$. A zero-row extension forces a vector outside the image and yields a verified nonzero kernel vector. Collect $h+1$ independent accepted relations per trial and discard the block after failure, preserving success $1/2$. Matrix access, full exponent acquisition, rejected proposals and retries are charged. Algorithm and cost proof are ordinary; the finite padded-operator kernel is checked separately in Lean. |
 | [Separated prime products](separated-prime-product-density.md) | $\exp((\sqrt{3/2}+o(1))\sqrt{\log N\log\log N})$ complete expected bit work. At window $H$, $\rho_H\ge M^2/(8H2^J)$, where $M$ is the product of the $J$ bin sizes. | Same-class pairs of words contribute at least $M^2/4$ pairs; actual integer-product fibers have at most $2^J$ elements. This stronger density proof uses a different explicit base and the same acquired sampler and dense elimination. Base construction and every rejected proposal remain charged. The finite swap/counting core is Lean-checked; the complete complexity argument is ordinary. |
 | [Shared square-relation acquisition](batched-square-relation-acquisition.md) | $T_{\mathcal F}+\widetilde O(\mathrm{poly}(n)(h/\rho_N+h^3))$ expected total bit work; $T_{\mathcal F}$ constructs the base, $h\ge1$ is its size, and $\rho_N$ is a fresh uniform unit square's smoothness probability. An explicit schedule gives $\exp((3+o(1))\sqrt{\log N\log\log N})$. | Product/remainder sharing removes one factor $h$ from the naive proposal-testing cost. Every tested dependency contains a fresh accepted row, giving exact success $1/2$ conditional on the full past and its residue. Acquisition, accepted trial divisions, elimination and the final batch are charged. This is a classical construction with an ordinary complexity proof; the linked formalization checks its arithmetic core only. |

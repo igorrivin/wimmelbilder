@@ -241,3 +241,4 @@ import Wimmelbilder.BoundedResidueFiber
 import Wimmelbilder.BatchedSmoothPart
 import Wimmelbilder.SeparatedPrimeProducts
 import Wimmelbilder.SparseRelationKernel
+import Wimmelbilder.DyadicRootCapacity

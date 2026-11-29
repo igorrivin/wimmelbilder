@@ -693,3 +693,79 @@ particular recoding therefore does not supply the repeated shrinkage
 assumed in the table. A successful closure must exploit the second
 interval or change the residue-width law. The calculation concerns
 this scale and recoding; it is not a bound against other refinements.
+
+## 13. An acquired thinner-window cost
+
+The [factored-drawer construction](thin-window-factored-drawers.md) now
+supplies a complete proposal with the exact quadratic band retained.
+For a distinct odd semiprime and a window in the range
+$C\sqrt N\log N\le H<N/2$, its expected acquisition work satisfies
+
+$$
+ A_H^*(N)\le\mathrm{poly}(n)
+             \left(1+\frac{\sqrt N}{H^{3/4}}\right).
+$$
+
+This notation denotes a factor-or-reference procedure, not the earlier
+exact-uniform root-only sampler. The reference consists of unit roots
+whose centered squares lie in the window and are not nonnegative
+integer squares. The public procedure is coupled to fresh full-reference
+draws with probability ratio at most two, and can terminate with a
+verified factor earlier. Conditioning away those factor exits need not
+preserve the full root law.
+
+The new acquisition generates denominators together with factorizations,
+weights them by their number of indexed CRT roots, and counts the exact
+progression intervals by integer square roots. Its explicitly paid
+capacity is
+
+$$
+ \mathrm{poly}(n)\left(K+N/K+K^3H/N+\sqrt H+H
+                                      +K^2H^{3/2}/N\right).
+$$
+
+Choosing $K\asymp(N^2/H)^{1/4}$ gives
+$\mathrm{poly}(n)(H+\sqrt N H^{1/4})$.
+The reference population is $\Omega(H)$ in the stated range by completed
+quadratic-character sums. The nonunit-denominator coupling uses the
+root-blind square deletion and a divisor-weighted count of full dyadic
+line blocks. The finite two-root and dyadic-divisibility bounds are
+[Lean-checked](dyadic-root-capacity-formalization.md); the acquisition,
+population and expected-cost proof are ordinary.
+
+For $H\le N^{2/3}$, the nonconstant sampling factor is
+$(N^{2/3}/H)^{3/4}$, improving the $N^{2/3}/H$ cost of direct rejection
+from the classical window. This is a concrete reduction in the cost of
+this arithmetic operation, rather than an assumption about a compressed
+representation. Its full factoring composition is stronger than the
+standalone sampler statement: if $G$ counts the positive nonsquare smooth
+residues, raw acceptance is at least $G/(24\mathcal W)$. Directly batching
+raw proposals gives total cost
+$T_{\mathcal F}+\mathrm{poly}(n)(h\mathcal W/G+h^2)$.
+The reference population cancels. Consequently, uniformly over $N>2H$
+as $H\to\infty$, the full factoring bound is
+
+$$
+ \mathrm{poly}(n)\left(1+\frac{\sqrt N}{H^{3/4}}\right)
+       \exp\bigl((\sqrt2+o(1))\sqrt{\log H\log\log H}\bigr).
+$$
+
+For every fixed $1/2<\alpha<2/3$, choosing $H=N^{\alpha+o(1)}$
+still introduces an exponential-in-$n$ sampling factor. Optimizing this
+expression retains the current two-thirds-window leading coefficient;
+the gain does not yet iterate into the bootstrap of Section 12.
+The next construction must lower this acquired capacity, or reuse it
+through a proved refinement that also retains the inherited masks.
+At the terminal width from Section 12, the separated-bin estimates make
+$h$ and $H/G$ polynomial in $n$. Thus a capacity
+$\mathcal W\le H\,\mathrm{poly}(n)$ with polynomial mean work per raw
+proposal would finish this route. A separate theorem that the full
+reference population is comparable to $H$ is not required for that
+implication.
+
+The earlier observation that the residue $1$ alone suffices at a
+polynomial window applies to the original full-window sampler contract.
+This modified reference excludes that residue. For growing windows its
+separated-bin density remains sufficient, but a bounded tiny window can
+have an empty reference. The generic population-denominator bound is
+asserted only when that population is positive.

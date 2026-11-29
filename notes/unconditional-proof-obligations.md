@@ -11,7 +11,10 @@ The active route acquires square relations through a narrower root
 window. Batching, separated prime bins and a paid sparse kernel give the
 complete expected bound
 $\exp((2/\sqrt3+o(1))\sqrt{\log N\log\log N})$.
-The next construction is a repeatable window refinement with its
+The thinner-window construction now has acquired expected cost
+$\mathrm{poly}(n)(1+\sqrt N/H^{3/4})$ for
+$H\ge C\sqrt N\log N$, with a complete factor-or-reference coupling.
+The next construction is a repeatable improvement of this cost with its
 sampling work and distribution distortion bounded jointly, as specified
 in the [bootstrap ledger](polynomial-critical-step.md#12-what-a-repeatable-window-refinement-would-have-to-achieve).
 The collar and selector statements below remain established alternatives.
@@ -34,7 +37,8 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 
 | Route edge | What is already proved | What still needs a proof |
 |---|---|---|
-| Fresh square roots → verified factor | Shared smoothness testing, the separated-bin density estimate and deterministic sparse kernel give complete cost $T_{\mathcal F}+\widetilde O(h(A_H+\mathrm{poly}(n))/\rho_H+h^2\mathrm{poly}(n))$; each fresh block splits with probability $1/2$ | Acquire a narrower-window sampler with the claimed full mean cost and root distribution |
+| Fresh square roots → verified factor | Shared smoothness testing, the separated-bin density estimate and deterministic sparse kernel give complete cost $T_{\mathcal F}+\widetilde O(h(A_H+\mathrm{poly}(n))/\rho_H+h^2\mathrm{poly}(n))$; each fresh exact-uniform block splits with probability $1/2$ | Improve the next row's acquired window cost while preserving its factor-or-reference law |
+| Factored drawers → thinner-window reference | Exact indexed-root and progression proposals give expected $\mathrm{poly}(n)(1+\sqrt N/H^{3/4})$ acquisition above $C\sqrt N\log N$; direct raw smooth acceptance gives complete factoring cost $\mathrm{poly}(n)(h\mathcal W/G+h^2)$ without a population hypothesis | Reduce the capacity to $\mathcal W\le H\,\mathrm{poly}(n)$ at the terminal width, with all proposal costs and the factor-or-reference coupling retained; the present bound still optimizes at the two-thirds scale |
 | Repeated window refinement → polynomial expected work | The cost transfer becomes polynomial at $\log H=O((\log n)^2/\log\log n)$ if sampling work and distortion remain polynomial | Construct the refinement and bound its total recursive work; counting one supplied lattice line does not acquire the joint indexed count |
 | Fine collar family → unique factor pair | Public $K=2^{\lceil n/2\rceil}$ gives product defect below one; disjoint ownership retains exactly $(p,q)$ | No new uniqueness estimate is needed |
 | Indexed family → joint interval count | The count equals the divisor count on $I\cap[2,\lfloor\sqrt N\rfloor]$; the external prefix constructor evaluates it in $2^{O(n/\sqrt{\log n})}$ work | Improve total acquisition to polynomial expected work |

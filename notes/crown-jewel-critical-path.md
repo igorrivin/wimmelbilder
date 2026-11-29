@@ -25,6 +25,19 @@ with a proved total draw cost; the
 [cost transfer](polynomial-critical-step.md#11-square-relations-paid-sharing-and-the-next-arithmetic-contraction)
 specifies exactly which bound would improve the exponent.
 
+That checkpoint now has a [concrete thinner-window acquisition](thin-window-factored-drawers.md)
+with expected work $\mathrm{poly}(n)(1+\sqrt N/H^{3/4})$ for
+$H\ge C\sqrt N\log N$. Factored denominators permit indexed CRT roots;
+the exact band is counted along each progression. Factor exits are
+coupled to the full unit, nonsquare-residue reference. This improves
+the prescribed-window cost but leaves the optimized complete bound
+unchanged. The next checkpoint is to reduce this acquired sampling
+factor, retaining the two interval constraints and their coupling.
+Direct raw smooth acceptance removes the population term from the full
+factoring composition. At the terminal width, it suffices to lower the
+proposal capacity to $H\,\mathrm{poly}(n)$; a separate full-window
+population estimate is unnecessary.
+
 A repeatable refinement must reduce $m=\log_2H$ while bounding the
 joint expected cost of its calls to the previous sampler. The
 [bootstrap ledger](polynomial-critical-step.md#12-what-a-repeatable-window-refinement-would-have-to-achieve)

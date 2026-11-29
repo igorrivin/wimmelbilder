@@ -1584,7 +1584,19 @@ distinguishes its six checked statements from the ordinary sharp
 dimension bound, coordinate recurrence algorithm and complete
 expected-bit-cost proof.
 
-The library now has 243 theorem-bearing modules
+## Dyadic divisor and root capacities
+
+[DyadicRootCapacity](Wimmelbilder/DyadicRootCapacity.lean) derives the
+two-sign classification for actual product square roots with one
+coordinate fixed, and bounds the resulting finite fiber by two. It
+also proves $d\,|\{t\in[T,2T):d\mid t\}|\le2T$ for $T>0$,
+including $d=0$. The
+[scope record](../notes/dyadic-root-capacity-formalization.md)
+separates these three checked statements from the ordinary CRT,
+prime-power root, sampling, population and complexity arguments in the
+thin-window construction.
+
+The library now has 244 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

@@ -8,12 +8,15 @@ Thanksgiving, 2026
 
 Let `N = pq`, where `p` and `q` are distinct odd primes, and let `n = bitlength(N)`. We consider public computations using `N` and auxiliary parameters, without being given either factor.
 
-Sections 241–243 give the current square-relation construction. Shared
+Sections 241–244 give the current square-relation construction. Shared
 smoothness testing, a density proof retaining disjoint prime bins, and
 a deterministic sparse dependency computation compose with the classical
 small-square sampler. Their complete expected cost is
 $\exp((2/\sqrt3+o(1))\sqrt{\log N\log\log N})$.
-The next target is a repeatable reduction of the residue-window width
+Factored drawers now give a thinner-window acquisition bound
+$\mathrm{poly}(n)(1+\sqrt N/H^{3/4})$ above $C\sqrt N\log N$,
+with exact band counts and a factor-or-reference coupling. The optimized
+complete bound is unchanged. The next target is a repeatable reduction of the residue-window width
 with total sampling work and root-distribution distortion controlled.
 The earlier routes below supply alternative arithmetic representations.
 
@@ -18564,3 +18567,148 @@ $n^{O(\log n)}$. The
 records the intermediate rates and the required distribution bounds.
 These are consequences for a refinement procedure, whose joint
 sampling construction remains to be supplied.
+
+## 244. Factored drawers give a cheaper thin-window proposal
+
+We can acquire thinner windows at a smaller cost than rejecting samples
+from the classical two-thirds window. Let $N=p_1p_2$ be a distinct odd
+semiprime and let $2\le H<N/2$. The reference set consists of units
+$x\bmod N$ whose centered square $w$ belongs to $[-H,H)$, excluding
+positive integer-square values of $w$. Write its size as $S_H$.
+The construction below is coupled to a fresh draw on this set with
+point-probability ratio at most two. Some branches return a verified
+factor earlier. The roots conditioned on avoiding those exits are not
+claimed to have the full reference distribution.
+
+For $H\ge C\sqrt N\log N$, with a sufficiently large fixed constant
+$C$, its expected acquisition cost is
+
+$$
+ A_H^*(N)\le\mathrm{poly}(n)
+                  \left(1+\frac{\sqrt N}{H^{3/4}}\right).
+$$
+
+Here $A_H^*$ prices the factor-or-reference procedure, including every
+rejection. In the narrower range $H\le N^{2/3}$, the nonconstant term
+is $(N^{2/3}/H)^{3/4}$. Direct rejection from the classical window has
+scale $N^{2/3}/H$ under the same population estimate.
+
+Choose an integer Farey order $K\asymp(N^2/H)^{1/4}$. For each
+half-root $0<x<N/2$, retain the primitive fractions $a/q$ satisfying
+
+$$
+ 1\le q\le K,\qquad 0\le a\le q,\qquad
+                    |2Kqx-KaN|<N.
+$$
+
+Every half-root belongs to one or two such intervals. Put
+$z=2qx-aN$ and $t=(z^2-4q^2w)/N$. These are integers, and
+
+$$
+ |z|<N/K,\qquad z^2\equiv Nt\pmod{4q^2},\qquad
+              -H\le\frac{z^2-Nt}{4q^2}<H.
+$$
+
+The last inequality is retained exactly. For a supplied root class
+modulo $4q^2$, it cuts the $z$ progression into at most two intervals.
+Integer square roots and division count their points and unrank any
+one in polynomial bit work. No sum over those points is needed.
+
+The denominator is generated together with its factorization, using
+[Kalai's factored-integer sampler](https://mit6875.github.io/FA23HANDOUTS/adam-kalai-generating-factored-numbers.pdf).
+This permits indexed modular-root extraction without factoring a
+supplied arbitrary denominator. In a dyadic denominator band
+$Q\le q<2Q$, $Q=2^s$, an explicit corrected proposal for coprime
+ordered products $q=de$ gives every such pair raw mass
+$1/(2Q(s+1))$. There are exactly $2^{\omega(q)}$ pairs. Padding the
+CRT root choices to $R(q)=4\cdot2^{\omega(q)}$ slots cancels this
+multiplicity. One indexed root is constructed in polynomial expected
+work; the slots are not enumerated.
+
+Partition the line indices into a central block (rejecting $t=0$) and full
+positive dyadic blocks. If $J$ is a block and $U$ bounds the number
+of admissible progression points in one root slot, give the box
+weight $Q(s+1)|J|U$. Let $W$ be the sum of these explicit integer
+weights. For unit denominators, each actual incidence has raw mass
+$1/(8W)$ before a final constant thinning. The central progression
+bound is $O(1+\sqrt H/Q)$; a positive block $[T,2T)$ beyond the
+central region has bound $O(1+H/\sqrt{NT})$. Summing these bounds
+across the dyadic boxes gives
+
+$$
+ W\le\mathrm{poly}(n)\left(
+ K+\frac NK+\frac{K^3H}{N}+\sqrt H+H
+                         +\frac{K^2H^{3/2}}N\right).
+$$
+
+At the stated $K$, this is at most
+$\mathrm{poly}(n)(H+\sqrt N H^{1/4})$.
+The [full construction](../notes/thin-window-factored-drawers.md)
+specifies the integer caps, exact pair correction, root indexing and
+all endpoint conventions.
+
+Nonunit denominators need a separate argument. If $d=\gcd(q,N)>1$,
+the public procedure immediately returns that factor. For the
+comparison with the full reference law, a primitive incidence has
+$\gcd(z,q)=d$ and $d\mid t$. The restricted prime-power congruence
+has at most $dR(q)$ roots. On a full nonzero dyadic block, the number
+of multiples of $d$ compensates for this extra factor. At most two
+original roots correspond to a fixed $(q,z,t)$ after imposing the
+actual square equation. Consequently at most $6R(q)|J|U$ actual
+incidences belong to the box at this denominator. The gcd-exit
+probability dominates assigning mass $1/(48W)$ to each of them.
+Thinning the unit-denominator outputs by $1/6$ gives that same mass.
+The [finite Lean proof](../notes/dyadic-root-capacity-formalization.md)
+checks the actual two-root fiber bound and the divisor-weighted dyadic
+count. Prime-power capacities, the coupling and its costs are ordinary.
+
+Excluding integer-square residues removes $t=0$, where the dyadic
+cancellation would fail. This deletion preserves all four roots of
+every retained unit residue and removes at most $4\sqrt H$ points.
+The virtual complete incidence law, followed by a fair sign, therefore
+has full reference support and probability ratio at most two. An
+actual factor exit only stops the factoring procedure sooner.
+
+For completeness, the reference population has an unconditional
+estimate. If $\chi_1,\chi_2$ are the quadratic characters, the number
+of unit roots over a residue $w$ is
+$(1_{p_1\nmid w}+\chi_1(w))(1_{p_2\nmid w}+\chi_2(w))$.
+Summing over the interval and completing the character sums gives
+
+$$
+ S_H=2H\frac{\varphi(N)}N
+               +O(\sqrt N\log N+\sqrt H).
+$$
+
+The main coefficient is bounded below by an absolute positive
+constant. Hence $S_H\gg H$ in the stated range. Without this range,
+and when $S_H>0$, the direct acquisition bound has $S_H$ in its denominator; no
+unproved thin-interval population estimate is used.
+
+The separated-bin density estimate survives the deletion: at most
+$\sqrt H$ of its positive products are integer squares, whereas its
+certified product count is $H\exp(-O(\sqrt{\log H\log\log H}))$.
+For the complete factoring cost, no separate population hypothesis is
+needed. Let $G$ count these nonsquare smooth residues. Each has four
+roots, each of raw mass at least $1/(96W)$, so raw smooth acceptance
+is at least $G/(24W)$. Batch the raw proposals, with rejected and
+ineligible draws marked as dummy leaves. Acquiring $h+1$ accepted
+relations costs $O(hW/G)$ raw proposals plus the last-batch overhead.
+The virtual fresh-block dependency splits with probability at least
+$1/3$. Including the sparse kernel gives
+$T_{\mathcal F}+\mathrm{poly}(n)(hW/G+h^2)$ expected work.
+Hence, uniformly over $N>2H$ as $H\to\infty$, the complete factoring
+cost is bounded by
+
+$$
+ \mathrm{poly}(n)\left(1+\frac{\sqrt N}{H^{3/4}}\right)
+          \exp\bigl((\sqrt2+o(1))\sqrt{\log H\log\log H}\bigr).
+$$
+
+The reference population has cancelled from this composition; the
+earlier range restriction applies to the standalone window acquisition.
+This improves the paid proposal entering the factoring calculation.
+Optimizing this particular full expression still chooses
+the two-thirds scale and retains Section 243's leading coefficient.
+A further bootstrap must reduce the new sampling factor while keeping
+the exact band condition and the factor-or-reference coupling.
