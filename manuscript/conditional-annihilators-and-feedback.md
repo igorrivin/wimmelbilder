@@ -8,7 +8,7 @@ Thanksgiving, 2026
 
 Let `N = pq`, where `p` and `q` are distinct odd primes, and let `n = bitlength(N)`. We consider public computations using `N` and auxiliary parameters, without being given either factor.
 
-Sections 241–251 develop the current square-relation construction.
+Sections 241–252 develop the current square-relation construction.
 Shared smoothness tests and a sparse dependency computation first
 compose with the classical small-square sampler. Section 245 changes
 the source to factored ideals and reduced class squares. A uniform
@@ -42,6 +42,8 @@ Section 251 improves the complete bound to
 $L_N[1/3,27\,000\,000\,000]$. An actual top-count second-moment
 estimate reduces the field pool; the full recurrence retains and
 charges the original certificate and reconstruction.
+Section 252 rechecks the arithmetic ranges under smaller fixed descent
+parameters and obtains complete expected work $L_N[1/3,200000]$.
 
 Sections 202–209 give a binomial contraction route. A public cutoff law
 produces a factor with probability at least $1/4$ when its one boundary
@@ -19687,3 +19689,146 @@ including its diagonal expansion, second-moment inequality, variance
 identity and deviation bound. The arithmetic pair law, independent
 pool coverage and complete complexity proof in this section are
 ordinary mathematics.
+
+## 252. Retuning the descent with its analytic ranges retained
+
+The smaller field pool allows a second improvement of the complete
+constant. We now set
+
+$$
+ \kappa=16384,\qquad q_*=8192,\qquad b_0=100,
+ \qquad U_*=6q_*=49152,
+$$
+
+and retain $J=2^{m_b^2}$ and the source's integer cutoff recurrence
+
+$$
+ e_{i+1}=\max\left\{b_0dm_b,
+          \left\lceil\frac{e_i+2dm_b}{q_*}\right\rceil\right\},
+ \qquad e_0=\left\lfloor\frac{n-5}{2\kappa d}\right\rfloor-1.
+$$
+
+The new depth is
+$j=\log D/(39\log2)+O(1)$. Keep the analytic amplification
+$A=4^{j+10}=D^{2/39+o(1)}$, but use moment order
+$m=\lceil1000A\rceil$. These last two quantities are used in the
+proof; the program does not build the density proxy or execute a
+loop of length $m$.
+
+Changing the depth requires a new check of the concentration proof.
+Its three controlling comparisons now read
+
+$$
+ 4m\gamma_{\max}\log(2z)=D^{-3/13+o(1)},\qquad
+ \eta_{{\rm FO},U}\le D^{-1/39+o(1)},\qquad
+ A^5/d=D^{-1/13+o(1)}.
+$$
+
+Thus the growing-moment hypothesis and finite-pattern ranges still
+hold. The weaker proxy error is sufficient: multiplying its logarithmic
+decay by $m$ gives more than $10A\log D$, since $1000/39>10$.
+The proxy deviation therefore retains failure probability at most
+$D^{-10A}$. The corrected centering estimate from Section 246 is
+used throughout; its discarded-value normalization is not omitted.
+
+The remaining errors retain their required ranges as well. In
+particular
+
+$$
+ D^{1/4}\gg D^{1/6}(\log\log N)^2
+              \gg A(\log D)^2,
+ \qquad A\log D=o(\Lambda).
+$$
+
+These inequalities pay the character residual, thin pairs, discarded
+patterns and endpoint errors. The retained-cell and Bonferroni sizes
+remain below the available $d\log Y$ widths. The normalized
+total-variation errors decay on the larger $d\Lambda$ scale.
+After transfer, the same incoming-measure failure target $D^{-2A}$
+is available. Backward propagation remains effective because
+
+$$
+                   A/2^j=D^{1/39+o(1)},
+$$
+
+so $(A/2^j)\log D\gg(\log D)^2$, which dominates the
+remaining logarithmic losses in the failure estimate.
+
+The rational character range is a separate check. Its sufficient
+conductor-to-endpoint ratio is now bounded by
+
+$$
+              \frac{12}{\kappa-7/2}+o(1)<\frac1{1000}.
+$$
+
+This has strict margin at $\kappa=16384$. The algebraic ratio still
+tends to zero as $d\to\infty$. The small-conductor endpoint and
+smoothness ranges also remain valid. The
+[full range audit](../notes/retuned-descent-parameters.md) derives
+these comparisons from the actual windows and the primary character
+estimates, rather than applying statements with their former numerical
+constants unchanged.
+
+The candidate-density budget is recomputed directly. The same field
+windows give
+
+$$
+ \log_2(2X_i)<6d(e_i+2dm_b),\qquad
+ e_{i+1}\ge(e_i+2dm_b)/q_*.
+$$
+
+Hence the smoothness parameter is at most $U_*d$. The Dickman lower
+bound, rational eligibility and denominator roughness retain
+$p_{\rm den}=2^{-(U_*+10)dm_b}$. The large-mean estimates and the
+top-pair argument of Section 251 remain uniform. Their fixed constants
+may change; the explicit $J$ still dominates every fixed power of $D$.
+The pool is fixed before private roots, and the same conservative
+conditional epoch success probability $1/128$ is preserved.
+
+The changed raw-value bound must be used in the executable recursion:
+
+$$
+ |F(P)|<N^{(3+6/b_0)/\kappa}<N^{1/4096}.
+$$
+
+Thus the two actual auxiliary caps are
+$\lceil\sqrt{2N}\rceil$ and $\lceil N^{1/4096}\rceil$,
+with the explicit requirement that every recursive input be strictly
+smaller than $N$. The second cap applies to the raw form value, not
+its expanded monic norm.
+
+Retain and fully charge the original certificate, dense elimination
+and algebraic square-root reconstruction. The column and retained-data
+coefficient is $r=101$; the shape and search coefficient is
+$s=r+2\kappa+10=32879$; the point-proposal coefficient is
+$v=U_*+10=49162$. The complete direct-work and recursive-call
+coefficients are therefore
+
+$$
+       a_0=s+v+2r+1=82244,\qquad
+       a_1=s+1=32880,\qquad a_2=s+v+1=82042.
+$$
+
+These include failed trees, all actual auxiliary factorizations,
+field scans, copied local states, character arithmetic and the final
+readout. For $C=200000$ the strict induction margins are
+
+$$
+ a_0<C,\qquad
+ a_1+2^{-1/3}C<a_1+4C/5=192880<C,
+ \qquad a_2+4096^{-1/3}C=a_2+C/16=94542<C.
+$$
+
+The complete fixed-input expected bound is consequently
+
+$$
+                              L_N[1/3,200000].
+$$
+
+The same finite guards and persistent trial-divisor backup handle
+exceptional sizes and give termination on every tape. Strict slack
+absorbs the uniform lower-order terms and outer factor-tree cost.
+This proof changes the complete leading constant while preserving
+the one-third growth exponent. It is an ordinary analytic and
+complexity proof; the finite count identities used in the field-pool
+step remain the Lean scope of Section 251.

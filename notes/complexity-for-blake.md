@@ -15,6 +15,7 @@ $L_N[\alpha,c]=\exp((c+o(1))(\log N)^\alpha(\log\log N)^{1-\alpha})$.
 | $r$ fixed applications of the acquired recursive epoch | $L_N[1/2,2^{-r/2}]$ | Same square-root growth, smaller constant |
 | One uniformly closed recursive program | $L_N[1/3,10^{13}]$ | $O((n/\log n)^{1/3})$ |
 | [Smaller field pool, fully repriced](reduced-pool-bootstrap-cost.md) | $L_N[1/3,27\,000\,000\,000]$ | Same one-third growth, smaller complete constant |
+| [Smaller pool and retuned descent](retuned-descent-parameters.md) | $L_N[1/3,200000]$ | Same one-third growth, strongest complete bound here |
 | Endpoint sought | $n^{O(1)}$ | A constant |
 
 The one-third bound uses the external arithmetic construction, with the
@@ -34,6 +35,16 @@ $\log J=o(\Lambda)$. The improved complete constant above uses
 the original square certificate and reconstruction, with every
 dependent cap recomputed; it does not depend on an unspecified degree
 for the alternative relation-lattice algorithm.
+
+The [retuned construction](retuned-descent-parameters.md) further sets
+$q_*=8192$, $\kappa=16384$ and proof moment order
+$m=\lceil1000A\rceil$. The changed proxy decay, character ranges,
+exceptional-set propagation and raw-value cap are rechecked. Its
+complete recurrence coefficients are $(82244,32880,82042)$, with
+auxiliary inputs at most $\lceil\sqrt{2N}\rceil$ and
+$\lceil N^{1/4096}\rceil$. Their strict induction margins give the
+displayed $200000$ constant; no empirical estimate or unpriced
+readout is used.
 
 The [S-unit readout](s-unit-relation-readout.md) now replaces the large
 square certificate. It acquires relations on the original atoms, then
@@ -241,6 +252,7 @@ output bits. These symbols are local to that row.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
+| [Retuned complete descent](retuned-descent-parameters.md) | $L_N[1/3,200000]$ expected total bit work for every fixed input | All changed analytic and operand ranges are reverified with $q_*=8192$, $\kappa=16384$ and larger proof moment order. The original certificate/readout and all recursive calls are charged. Ordinary proof; the one-third exponent is unchanged. |
 | [Top-count field pool](top-pool-second-moment.md) | $J=2^{(\mathrm{bitlength}\,n)^2}$ slots, with the same asymptotic dense-parent coverage | The actual unconditioned pair law gives a polynomial normalized second moment. Rejected-field losses retain their separate deterministic bound. All slots and dependent caps are charged; full cost is $L_N[1/3,27\,000\,000\,000]$ with the original readout. Arithmetic and complexity proofs are ordinary. |
 | [Pooled residual-ideal kernel](gcd-free-ideal-refinement.md) | Deterministic polynomial bit work in the supplied fields, atoms, row exponents and written terminal support | Integral saturation and coprime ideal refinement acquire the exact outside-support kernel without integer factorization. The acquired rank defect is monotone under genuine fresh rows; no positive expected drift is claimed. Eight finite kernel identities are Lean-checked; ideal acquisition and costs are ordinary. |
 | [Divisor-block modular transition](divisor-block-modular-kernel.md) | Expected $\exp(O(L^{2/9}(\log L)^{7/9}))=\exp(o(\Lambda))$ per rational transition at the current parameters, where $L=\log N$ and $\Lambda=L^{1/3}(\log L)^{2/3}$ | Exact geometric counts, smaller-operand factorizations and a divisor-count correction give a uniform invariant law. Initialization, improved mixing and the fixed-field predicate remain; a full joint step can retain $\exp(O(\Lambda))$ norm-factor work. Ordinary proof; no complete-bound improvement. |

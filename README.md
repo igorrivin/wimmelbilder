@@ -30,14 +30,14 @@ retries and a corrected intermediate tail estimate; the Lean scope is
 the finite algebraic components. This is an asymptotic bound, with no
 finite-size efficiency claim.
 
-The [top-count second moment](notes/top-pool-second-moment.md) now
-reduces the field pool to $2^{(\mathrm{bitlength}\,n)^2}$ slots.
-Recomputing every dependent cap with the original certificate and
-readout gives the [complete improved bound](notes/reduced-pool-bootstrap-cost.md)
-$L_N[1/3,27\,000\,000\,000]$. This lowers the explicit leading
-constant; the one-third growth exponent remains the same. The proof
-uses actual pair probabilities and pays all field acquisition and
-failed searches.
+The [top-count second moment](notes/top-pool-second-moment.md) reduces
+the field pool to $2^{(\mathrm{bitlength}\,n)^2}$ slots. Retuning the
+fixed descent and private-shape constants, with every affected analytic
+range checked, now gives the [complete bound](notes/retuned-descent-parameters.md)
+$L_N[1/3,200000]$. The original certificate and readout are fully
+charged, together with all field acquisition, failed searches and
+recursive calls. This lowers the explicit leading constant; the
+one-third growth exponent remains the same.
 
 Square certification now has a [shared-atom replacement](notes/s-unit-relation-readout.md).
 Signed descent cancels all good large ideal valuations exactly. An acquired

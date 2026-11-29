@@ -41,6 +41,15 @@ This removes its former positive leading pool exponent; the proposal
 density and private-shape costs still have to be lowered to change
 the one-third growth exponent.
 
+The [retuned range proof](retuned-descent-parameters.md) further lowers
+the complete bound to $L_N[1/3,200000]$. It uses $q_*=8192$,
+$\kappa=16384$ and a larger analytic moment order, with all affected
+character, density, proxy and propagation estimates reverified.
+The actual raw-value cap becomes $N^{1/4096}$. All three complete
+recurrence inequalities retain strict slack. This is the current
+strongest complete bound in this construction; the one-third growth
+exponent still requires a different acquisition improvement.
+
 The [shared-atom S-unit construction](s-unit-relation-readout.md)
 now replaces square certification and avoids expanding signed row
 products. Literal cancellation gives a finite rank bound; the actual

@@ -26,6 +26,10 @@ reduces the required field pool. Repricing all original operations
 gives [complete expected work](reduced-pool-bootstrap-cost.md)
 $L_N[1/3,27\,000\,000\,000]$. This improved constant is proved
 without assuming a faster relation readout or a rank-defect drift law.
+The [retuned parameter proof](retuned-descent-parameters.md) lowers
+this further to $L_N[1/3,200000]$, rechecking every affected analytic
+range and the changed recursive operand cap. It retains the original
+certificate and readout with explicit cost bounds.
 
 An alternative task is to acquire the same factored-ideal annulus restricted
 to smooth reduced squares more cheaply, preserving the full squaring
@@ -51,6 +55,7 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 
 | Route edge | What is already proved | What still needs a proof |
 |---|---|---|
+| Retuned ranges → changed auxiliary cap → complete recursion | $q_*=8192$, $\kappa=16384$ and moment order $\lceil1000A\rceil$ preserve the unconditional arithmetic estimates; the complete bound is $L_N[1/3,200000]$ | Lower the growth order of the remaining acquisition; this is a leading-constant improvement |
 | Actual top pair law → smaller pool → complete recurrence | The normalized top-count second moment is polynomial; an explicit subleading pool retains dense-parent coverage and closes at $L_N[1/3,27\,000\,000\,000]$ with all original readout costs | Lower the remaining complete parent and acquisition growth; the one-third exponent is unchanged |
 | Partial rows → residual kernel → acquired rank defect | Integral saturation and coprime ideal refinement acquire the exact outside-support kernel in polynomial input work, without norm or determinant factorization. The true rank defect is monotone and its stated threshold forces an odd relation. | Bound the complete fresh-row acquisition and growth of that defect, preserving independent private roots and paying data-dependent processing |
 | Factored numerator → divisor-block geometric proposal → reversible rational chain | Exact floor sums acquire the proposal; the explicit acceptance ratio proves symmetry. Each rational step has expected work $\exp(o(\Lambda))$ at current parameters. | Acquire initialization and improved conditional mixing or regeneration; include the same field's smoothness predicate and its actual operand costs |

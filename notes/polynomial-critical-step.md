@@ -5,6 +5,8 @@
 Section 18 proves a reduction of the complete parent cost: the actual
 top-count second moment permits a smaller field pool, giving complete
 expected work $L_N[1/3,27\,000\,000\,000]$ with the original readout.
+Section 19 retunes the descent with all analytic ranges rechecked and
+improves this complete bound to $L_N[1/3,200000]$.
 
 The endpoint is one finite public classical program and universal constants $C,k$ such that, for **every fixed semiprime** $N$, it returns a verified proper divisor almost surely with expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Expectation uses only internal randomness. Even inputs and perfect squares are handled first by elementary polynomial work. This endpoint is still open.
 
@@ -1090,3 +1092,43 @@ input. This is an actual reduction of the complete bound. The
 one-third exponent remains; the remaining proposal-density and
 private-shape contributions, or the fresh-row rank-defect source,
 are the next operations to improve.
+
+## 19. Retune the complete descent within the proved ranges
+
+The [parameter audit](retuned-descent-parameters.md) now supplies a
+further complete improvement. Keep the smaller pool and original
+certificate/readout, but use
+
+$$
+ q_*=8192,\qquad \kappa=16384,\qquad b_0=100,
+ \qquad A=4^{j+10},\qquad m=\lceil1000A\rceil.
+$$
+
+The depth gives $A=D^{2/39+o(1)}$. The proxy error is now
+$D^{-1/39+o(1)}$, and the larger proof moment order still gives the
+required $D^{-10A}$ failure bound. The finite-pattern, interval,
+total-variation, character and thin-pair estimates all retain strict
+range margins. Backward loss propagation remains smaller than every
+fixed inverse power of $D$.
+
+The actual raw values satisfy the changed guard
+$|F(P)|<N^{1/4096}$. The complete recurrence has coefficients
+
+$$
+ (a_0,a_1,a_2)=(82244,32880,82042).
+$$
+
+For $C=200000$,
+
+$$
+ a_0<C,\qquad a_1+2^{-1/3}C<a_1+4C/5=192880<C,
+ \qquad a_2+C/16=94542<C.
+$$
+
+Strong induction therefore gives $L_N[1/3,200000]$ expected total
+work for every fixed input. The moment order is an analytic device,
+not an executed loop. All changed field, search, row, storage and
+factorization caps are paid. This result improves the complete leading
+constant; it does not infer a smaller exponent from parameter tuning.
+The next growth reduction remains the actual joint relation source or
+a paid fresh-row rank-defect bound from Section 17.
