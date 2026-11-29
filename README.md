@@ -32,6 +32,14 @@ the aggregate that selects $PQ=N$: making the frequency a variable
 introduces a cubic term, so the quadratic theorem alone does not
 complete that contraction.
 
+The Fourier readout now has a checked radix-two refinement with all
+original product occurrences retained. Its first $n$ odd-grid packets
+vanish exactly; the remaining packets test correlated inverse-quotient
+bits. A random shifted grid has an exact alias-variance formula. The
+next FFT construction must share those remaining averages with a proved
+total-work bound; logarithmic transform depth alone does not bound their
+number of states.
+
 The shared square now retains its correction as one boundary factor
 times a correlated prefix sum. This finite contraction and its actual
 coefficient splitting are Lean-checked. An initialized four-coordinate

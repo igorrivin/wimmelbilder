@@ -223,3 +223,4 @@ import Wimmelbilder.CharacterBandKernel
 import Wimmelbilder.FourierImportance
 import Wimmelbilder.QuadraticTriangleCharacter
 import Wimmelbilder.FiniteMaskProductError
+import Wimmelbilder.FourierAliasRefinement

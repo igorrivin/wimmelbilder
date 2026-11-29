@@ -49,6 +49,9 @@ triangles. Section 227 acquires the full complex quadratic sum on every
 bounded rational polygon, including weighted triangles and prefix
 intersections, in polynomial binary-input work. Its Gaussian mask and
 normalized period reduction remove the earlier numerical residue cost.
+Section 228 retains the exact radix-two Fourier refinement, acquires
+its initial zero packets and derives the shifted-grid alias variance.
+The remaining correlated averages require a joint work bound.
 
 One route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
@@ -16626,3 +16629,119 @@ Each resulting Gaussian term has the additional nonnegative square
 $(n+4)(PQ-N)^2$. Its evaluation is the specific new operation required
 here, and remains open. Gaussian Fourier inversion expresses it as an
 integral of the acquired entries, but does not yet bound the joint work.
+
+## 228. What a shared Fourier refinement must evaluate
+
+Poisson summation already appears inside the theta constructor. A theta
+chart is a chosen integer symplectic transformation: it rewrites the
+same lattice sum using basis changes, phase changes and Gaussian Fourier
+duality. This makes a supplied quadratic entry cheap. The finite Fourier
+transform that selects its product coefficient is a further operation.
+Its radix-two structure can be retained exactly.
+
+Let $I_o$ be the odd integers in a requested interval
+$I\subseteq[2,\lfloor\sqrt N\rfloor]$, let $a=|I_o|$, and set
+$T=2^n>N$. Empty intervals are immediate. Otherwise take
+$h=\lceil\log_2\max I\rceil$, $J=n+h$ and $M=T2^h$.
+For $e(t)=\exp(2\pi it)$, define
+
+$$
+ F(t)=e(-Nt)\sum_{P\in I_o}\sum_{0\le Q<T}e(tPQ)
+     =\sum_{0\le m<M}a_m e((m-N)t).
+$$
+
+Here $a_m$ counts the original product occurrences, including repeats.
+The modulus exceeds both $N$ and every product in the box, so
+$a_N=[p\in I]$. For $0\le j\le J$, define
+
+$$
+ U_j(t)=2^{-j}\sum_{r<2^j}F(t+r/2^j)
+       =\sum_{2^j\mid m-N}a_m e((m-N)t).
+$$
+
+Splitting the finer grid into its even and odd points gives
+
+$$
+ U_{j+1}(t)=\frac{U_j(t)+U_j(t+2^{-(j+1)})}{2},
+ \qquad U_0(t)=F(t),\qquad U_J(t)=a_N.
+$$
+
+Put $C_j=U_j(0)$ and $D_j=U_j(2^{-(j+1)})$. Then
+$2C_{j+1}=C_j+D_j$. The
+[finite congruence and odd-frequency identities](../notes/fourier-alias-refinement-formalization.md)
+are Lean-checked without dividing by the modulus. Their proofs retain
+the actual integer defects $PQ-N$, including negative defects and
+repeated products, and derive the odd packet by geometric cancellation.
+The complex specialization and the work bounds here are ordinary.
+
+For $j\le n$, the full $Q$ interval contains $T/2^j$ copies of every
+residue modulo $2^j$. Since $P$ is odd,
+
+$$
+ C_j=aT/2^j,\qquad D_j=0\quad(0\le j<n).
+$$
+
+Thus these initial packet values are acquired. This does not acquire
+the whole shifted function $U_j(t)$. The first remaining packet is
+explicit. Write
+
+$$
+ q_0(P)=[NP^{-1}]_T,\qquad b(P)=\frac{Pq_0(P)-N}{T}.
+$$
+
+Because $0<N<T$ and $0<q_0<T$, the integer $b(P)$ satisfies
+$0\le b(P)<P$. Therefore
+
+$$
+ U_n(t)=\sum_{P\in I_o}e(Tb(P)t),\qquad
+ D_n=\sum_{P\in I_o}(-1)^{b(P)},\qquad
+ C_{n+r}=\#\{P\in I_o:2^r\mid b(P)\}.
+$$
+
+After $h$ further refinements only $b(P)=0$ remains. The logarithmic
+number of refinements is established; their joint evaluation cost is
+not supplied by the recurrence.
+
+A random shift of a small grid has an exact statistical cost to address.
+Let $S$ be a power of two dividing $M$, let $R=M/S$, and draw $\tau$
+uniformly modulo $R$. The shifted average is
+
+$$
+ Z_S(\tau)=\frac1S\sum_{r<S}F(\tau/M+r/S)
+          =\sum_{r\bmod R}b_r e(r\tau/R),
+ \qquad b_r=a_{[N+Sr]_M}.
+$$
+
+Finite character orthogonality gives
+
+$$
+ \mathbb E Z_S=a_N,\qquad
+ \mathbb E|Z_S-a_N|^2=\sum_{r\ne0}b_r^2,
+ \qquad
+ \mathrm{Var}(\Re Z_S)=\frac14\sum_{r\ne0}(b_r+b_{-r})^2.
+$$
+
+For $S\le T$, the same complete-period count gives
+$\sum_r b_r=aT/S$. Since the coefficients are nonnegative integers
+and $a_N\in\{0,1\}$,
+
+$$
+ \mathbb E|Z_S-a_N|^2\ge aT/S-a_N,
+ \qquad
+ \mathrm{Var}(\Re Z_S)\ge\tfrac12(aT/S-a_N).
+$$
+
+This is a fixed-input variance bound for the specified shifted-grid
+estimator. If it acquires its $S$ entries separately, their count times
+the complex variance is at least $aT-Sa_N$. It is not a lower bound for
+all sampling procedures, shared controls or Fourier algorithms.
+
+Ordinary FFT arithmetic shares a grid's operations, but the present
+full grid still has numerical width $M$. A sparse-spectrum premise is
+also unavailable: one nonempty $P$ row already supplies $T$ distinct
+product indices, while the requested coefficient is at most one.
+The [shared Fourier construction target](../notes/fft-shared-product-readout.md)
+is therefore a representation that evaluates the reached correlated
+averages with polynomial total work, or a changed randomized contraction
+with a proved useful cost-to-success law. The finite refinement is
+correct; the required bound on its acquired states remains open.

@@ -608,3 +608,25 @@ boxes in the table. The next successful stage must reduce the actual
 joint contraction cost or prove its complete expected cost-to-success
 bound; extending the catalogue of separately evaluable polygons would
 leave that stage unchanged.
+
+The [FFT refinement](fft-shared-product-readout.md) now identifies a
+specific shared operation to test. With the target phase retained,
+the functions $U_j(t)=2^{-j}\sum_{r<2^j}F(t+r/2^j)$ obey
+$2U_{j+1}(t)=U_j(t)+U_j(t+2^{-(j+1)})$. The first $n$ odd-grid packets
+at the distinguished origin vanish. At the next level the exact
+remaining value is $D_n=\sum_{P\in I_o}(-1)^{b(P)}$, where
+$b(P)=(P[NP^{-1}]_T-N)/T$. This finite alias refinement and its actual
+odd-frequency packet are Lean-checked. The full shifted functions
+are not thereby acquired. A useful representation must evaluate the
+correlated averages without expanding their numerical-width grids.
+For the explicitly shifted-grid sampler, the exact variance is the
+squared mass of the other coefficients in the target residue class;
+its derived bound is specific to that sampler.
+
+Two other tested transformations are recorded in working notes to
+preserve the distinctions needed for the next construction.
+[One-coordinate Poisson summation](squared-product-poisson-contraction.md)
+gives a paid pointwise evaluator but leaves a reciprocal family in the
+outer variable. [Packet and orbit grouping](shared-theta-packet-readout.md)
+keeps an inverse-window count or an unacquired orbit multiplicity.
+These identities do not supply new total acquisition bounds.

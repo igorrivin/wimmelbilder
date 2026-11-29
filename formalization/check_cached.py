@@ -236,6 +236,7 @@ MODULES = (
     'FourierImportance',
     'QuadraticTriangleCharacter',
     'FiniteMaskProductError',
+    'FourierAliasRefinement',
 )
 
 

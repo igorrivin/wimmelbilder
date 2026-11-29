@@ -1388,7 +1388,15 @@ smoothing, infinite summability, period reduction and bit complexity
 remain ordinary proofs; see
 [the scope](../notes/finite-mask-product-error-formalization.md).
 
-The library now has 225 theorem-bearing modules
+[FourierAliasRefinement](Wimmelbilder/FourierAliasRefinement.lean)
+derives the actual weighted integer congruence split and its odd-grid
+Fourier packet from finite geometric cancellation. Negative product
+defects and repeated occurrences are retained, and composite moduli
+are allowed. The normalized complex application, random-shift variance
+and acquisition costs remain ordinary; see
+[the scope](../notes/fourier-alias-refinement-formalization.md).
+
+The library now has 226 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

@@ -161,6 +161,14 @@ Gaussian sum. Polynomial evaluation of that produced family, or a
 proved polynomial total mean along bisection, would complete this route.
 No such evaluation theorem is currently proved.
 
+The [shared FFT refinement](fft-shared-product-readout.md) supplies
+another exact form of that operation. Its first $n$ distinguished
+odd-grid packets vanish; the next is a signed inverse-quotient bit sum.
+The actual finite split is Lean-checked. Polynomial transform depth is
+established, while polynomial total acquisition of its correlated
+averages remains the required construction. The shifted-grid variance
+bound concerns its specified estimator, not every FFT-based method.
+
 Reprioritize when a construction reduces the proved joint readout cost
 or establishes a useful new progress law. An arithmetic control needs
 its acquired mean and a quantified residual or progress bound;
