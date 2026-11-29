@@ -25,8 +25,10 @@ polynomial bit lengths. The complete source has polynomial expected
 bit cost in $k,n$. This acquires a growing dense integral
 exponent direction. It does not yet acquire a number-field component
 with the required rank, or a probability of such component admission.
-Everything in this note is ordinary mathematics; no Lean coverage is
-asserted.
+The cross-edge Bezout and divisor-support star arguments are
+[Lean-checked](growing-block-cross-coprimality-formalization.md).
+The integral ideal criterion, valuation-based CRT compatibility,
+source law and complete costs remain ordinary proofs.
 
 ## 1. An exact scalar test for the general certificate
 
@@ -198,6 +200,11 @@ by the difference of their edges, which has valuation at least the
 minimum of the two edge valuations. All congruences are therefore
 compatible at this prime. The column-star case is identical. A
 single edge may be treated as either type of star.
+
+The literal cross-edge Bezout identity, integer gcd consequence and
+single-row-or-column support statement are
+[formally checked](growing-block-cross-coprimality-formalization.md).
+The prime-adic valuation argument in this paragraph is ordinary.
 
 The generalized CRT, using only gcds and extended Euclidean
 identities, now acquires $M$. Its modulus divides

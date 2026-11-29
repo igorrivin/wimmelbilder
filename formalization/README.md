@@ -1925,7 +1925,18 @@ The six statements and their
 do not formalize the conic sampling probabilities, semiprime CRT,
 growing general block source, field admission or expected costs.
 
-The library now has 273 theorem-bearing modules
+## Cross-edge coprimality and prime-support stars
+
+[GrowingBlockCrossCoprimality](Wimmelbilder/GrowingBlockCrossCoprimality.lean)
+constructs explicit cross-edge Bezout coefficients from the actual
+common-multiple identity. It derives integer gcd one, then proves
+that every nonempty nonunit-divisor support in the source's array
+lies in a single row or column. The five claims and their
+[scope](../notes/growing-block-cross-coprimality-formalization.md)
+leave the valuation-based CRT compatibility, general ideal
+certificate, sampling law and expected costs as ordinary proofs.
+
+The library now has 274 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

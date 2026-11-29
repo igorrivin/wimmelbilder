@@ -23920,6 +23920,13 @@ algebra all have polynomial bit cost in $n,k$.
 The [complete source proof](../notes/growing-block-square-source.md)
 includes every lift, valuation and height bound.
 
+The actual cross-edge Bezout identity and the theorem that a nonunit
+divisor's support is a row or column star are
+[Lean-checked](../notes/growing-block-cross-coprimality-formalization.md).
+The passage from these stars to compatible product congruences,
+the conditional source law and the bit-cost estimates are ordinary
+proofs.
+
 This is a polynomial expected-cost source of a dense exponent
 direction on arbitrarily many independent seeds. Its acceptance
 probability concerns the source gates. The field-completion event
@@ -23996,3 +24003,65 @@ This makes a very slowly growing $g$ the next quantitative target.
 The new construction proves the numerator bound and preserves the
 root law needed for readout; its source acceptance of at least one
 half does not yet lower-bound $\rho_N$.
+
+## 304. Eliminate the two adjacent central block labels exactly
+
+The first complementary labels, $e_A=k+1,e_B=k$ and their
+exchange, cannot pass the field-rank test. This follows from the
+actual block certificate, without a size cutoff or a search.
+
+Use coefficient variable $Z=Y^{-1}-Y$ and write
+$M=M_AM_B=\prod_i(Z-C_i)$. The integral ideal certificate
+acquires the unique $R$ of degree below $s=2k$ satisfying
+
+$$
+ R\equiv0\pmod{M_A},\qquad R\equiv Z\pmod{M_B}.
+$$
+
+Its degree $d_R$ is at least $k$. The polynomial
+$J_0=R(R-Z)/M$ is integral, has degree $2d_R-s<d_R$,
+and has leading coefficient $\mathrm{lc}(R)^2$.
+Every completion for the first label is
+
+$$
+ F_t=H(Y)(Y^2+tY+1)+Y^{s+1}(Y+R(Y^{-1}-Y)).
+$$
+
+Its exact quadratic norm is
+
+$$
+ R_{F_t}
+ =1+M[Z^2+4-J_0+t(Z-2R)]+M^2(Z^2+4-t^2).
+$$
+
+Reducibility would force the bracket to have degree at most two.
+Since $d_R\ge k\ge4$ and $\deg J_0<d_R$, this forces
+$t=0$ and then $\deg J_0\le2$.
+The two component norm quotients must multiply to $Z^2+4$.
+This polynomial is irreducible over the rationals, so one quotient
+is a unit constant. Their required sum would give either
+$J_0=-1$ or $J_0=2Z^2+9$. Both contradict its nonzero
+square leading coefficient. Every completion is therefore irreducible.
+
+Nonnegativity fails independently. At the two real points
+$y>0$ and $-1/y$, put $z=y^{-1}-y$ and $w=y+y^{-1}>0$.
+Their normalized values are respectively
+
+$$
+ w(M+1/2)+C,\qquad -w(M+1/2)+C,
+ \qquad C=tM+R-z/2.
+$$
+
+Since the normalizing exponent $s+1$ is odd, nonnegativity of
+both original values requires $M(z)\ge-1/2$.
+The source coefficients have gaps exceeding two. An integer
+between the smallest two coefficients instead has $M(z)\le-1$.
+Reciprocity gives the same conclusions for the exchanged label.
+The [complete proof](../notes/central-block-label-exclusion.md)
+checks the integral representatives, norm signs and reciprocal scope.
+
+Thus these labels give an irreducible degree-$2s+2$ polynomial
+with real roots, failing $d+r\le2s+2$. The source construction
+remains valid, and a proper gcd or a stronger test of the actual
+generated unit rank is not excluded. Useful signature-based admission
+must use other block exponent patterns.

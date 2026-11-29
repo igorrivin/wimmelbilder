@@ -2325,3 +2325,10 @@ bound of one half is proved; it is not a field-admission bound.
 The next work is to lower-bound the latter for the actual dense
 completion family, or change that family in a way whose complete
 expected cost is still controlled.
+
+The [adjacent central labels](central-block-label-exclusion.md)
+are now eliminated before signature search: $(e_A,e_B)=(k+1,k)$
+and its exchange give irreducible completions with real roots at
+every parameter. This exact exclusion leaves the other dense labels
+and any stronger actual generated-rank test. It prevents assigning
+a positive signature-admission rate to the first two central patterns.

@@ -295,6 +295,11 @@ $n^{-g(n)}$ gives $n^{g(n)+O(1)}$ expected total work through the
 existing one-helper readout. A slowly growing proved $g$ is the
 intermediate target; no particular iterated logarithm is assumed.
 
+The [first central complementary labels](notes/central-block-label-exclusion.md)
+are already excluded by an exact norm and sign argument. The
+remaining dense patterns, and the low-degree square-root interpolant
+in the same selector, are the concrete admission targets.
+
 For several helpers, an
 [exact exceptional-parameter catalogue](notes/helper-rank-exception-catalogue.md)
 removes helper-rank failures from the signature selector in

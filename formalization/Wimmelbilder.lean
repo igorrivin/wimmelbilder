@@ -271,3 +271,4 @@ import Wimmelbilder.SupportedCrossCoprimality
 import Wimmelbilder.ReciprocalQuadraticProduct
 import Wimmelbilder.AffineNormSelector
 import Wimmelbilder.RectangleBlockCompiler
+import Wimmelbilder.GrowingBlockCrossCoprimality

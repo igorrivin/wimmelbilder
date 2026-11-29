@@ -284,6 +284,7 @@ MODULES = (
     'ReciprocalQuadraticProduct',
     'AffineNormSelector',
     'RectangleBlockCompiler',
+    'GrowingBlockCrossCoprimality',
 )
 
 

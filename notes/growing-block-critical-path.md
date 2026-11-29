@@ -369,3 +369,11 @@ Section 4, with the useful-square construction of Section 5 as a
 concrete sufficient subevent. All new claims in this note are ordinary
 proofs. No new Lean theorem, numerical experiment, recursive active-size
 reduction or complete factoring rate is asserted.
+
+The first two central complementary patterns are now
+[excluded for the field-rank test](central-block-label-exclusion.md):
+$e_A=k+1,e_B=k$ and its exchange give irreducible completions
+with real roots for every completion parameter. This does not
+exclude proper-factor exits or the stronger actual generated-rank
+test. The paid trial remains as stated; a useful signature-based
+rate must come from its other labels.
