@@ -36,6 +36,17 @@ package. A scalar retraction of the whole quotient is not required
 or acquired. Producing the package at a useful paid rate remains
 the source obligation.
 
+The [matrix-only interface](commuting-square-representation-readout.md)
+now permits a broader constructor. Supply public commuting matrices
+$M_i^2=R_iI_a$ with polynomial written size, preserving the
+independent private-root law. Weighted traces acquire a public
+root basis of computed rank $r$; $2^k\nmid a$ is sufficient
+for $r>0$. A history-uniform positive-rank event of probability
+$\rho$ and complete mean work $\mu$ gives $2\mu/\rho$.
+The missing theorem concerns acquisition of those matrices with
+nonconstant weighted sign data. No global number-field square
+roots are premises of this broader interface.
+
 The immediate controlled-source obligation is a uniform lower bound on
 
 $$

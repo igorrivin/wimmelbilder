@@ -33,6 +33,19 @@ guarantees one root on a nonfull fiber. Thus there is no remaining
 separator or private-retraction search inside this readout.
 The arithmetic constructor still must acquire its global-root
 package and a nonfull fiber with a proved complete expected cost.
+
+A [broader verified input](commuting-square-representation-readout.md)
+removes the need for a number field or integral roots: acquire
+commuting matrices $M_i\in\mathrm{Mat}_a(\mathbb Z/N\mathbb Z)$
+with $M_i^2=R_iI_a$, from the public square images.
+The same deterministic trace list recovers the entire weighted
+Fourier span. Its rank satisfies $r\ge k-v_2(a)$ and is positive
+whenever $2^k\nmid a$. The critical source step is to construct
+a polynomial-size representation with nonconstant sign
+multiplicities, or satisfy that sufficient dimension test, at
+a proved paid rate. Its matrix identities are verified directly.
+The universal quadratic tensor has constant multiplicities and
+zero acquired rank; writing it does not discharge this step.
 The [simultaneous-cover theorem](simultaneous-square-cover-degree.md)
 excludes a fixed-coefficient rational pencil in the degree-only
 sufficient range, while leaving isolated points, changing coefficients

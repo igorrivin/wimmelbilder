@@ -18,6 +18,20 @@ This gives $2\mu/\rho$ expected work. For odd $a_0$, the
 roots directly and gives failure $2^{-k}$. Both operations retain the
 full cost of acquiring their global roots.
 
+The current broader
+[matrix interface](commuting-square-representation-readout.md)
+requires only verified public matrices with
+$M_iM_j=M_jM_i$ and $M_i^2=R_iI_a$.
+Their weighted trace algebra gives a deterministically acquired
+public parity-root basis. The sufficient condition is
+$2^k\nmid a$; the more general success event is positive computed
+root rank. Polynomial total acquisition with history-uniform
+probability $\rho\ge n^{-g(n)}$ gives $n^{g(n)+O(1)}$ expected
+factoring work. No number-field lift is required by this interface.
+The universal tensor has constant sign multiplicities and zero
+root rank. The remaining constructor must change that multiplicity
+function at a proved paid rate, preserving the private-root law.
+
 The [trace projection](order-fiber-fourier-readout.md) makes the
 readout public and deterministic. The $v_2(a_0)+1$ coordinate
 subcube has at most $2a_0-1$ nonzero masks and must contain a

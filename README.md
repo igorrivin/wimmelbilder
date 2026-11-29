@@ -80,6 +80,14 @@ Fourier-span root basis. Its rank $r$ gives comparison failure
 $2^{-r}$, with $r\ge k-v_2(a_0)$. This is deterministic polynomial
 readout of the acquired fiber; its source cost remains included.
 
+The same [trace method](notes/commuting-square-representation-readout.md)
+also accepts public commuting matrices $M_i^2=R_iI_a$ directly.
+It retains their actual eigenspace multiplicities; $2^k\nmid a$
+guarantees a public parity root. The source can therefore target a
+polynomial-size modular representation instead of a number field.
+The universal quadratic tensor has uniform multiplicities and gives
+no parity direction by this readout.
+
 ## The construction
 
 The starting construction samples factored ideals, squares their classes,

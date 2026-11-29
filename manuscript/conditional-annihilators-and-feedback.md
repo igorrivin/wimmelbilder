@@ -28171,3 +28171,130 @@ with probability at least $\rho$ therefore gives expected
 total work at most $2\mu/\rho$, with the private-root law
 preserved after public selection. This includes the still-required
 acquisition of the original global roots and their order.
+
+## 350. A modular matrix interface for the tensor construction
+
+The trace argument can be separated from number-field acquisition.
+Let $R=\mathbb Z/N\mathbb Z$ with $N=pq$ for distinct odd primes.
+Suppose the public preparation supplies unit square images $R_i$,
+positive integers $a,k$, and actual matrices satisfying
+
+$$
+ M_i\in\mathrm{Mat}_a(R),\qquad
+ M_i^2=R_iI_a,\qquad M_iM_j=M_jM_i.
+$$
+
+These matrix identities and unit conditions are checked directly.
+Square status comes from saved roots whose two prime-sign vectors
+are independent and uniform conditional on the entire public
+construction. The constructor may use the square images and
+public randomness, but not the saved roots. Trial division through
+$a$ either factors $N$ or leaves $p,q>a$.
+
+At either prime, the matrices are simultaneously diagonalizable.
+Each satisfies a split quadratic with distinct roots, and
+commutation preserves each successive eigenspace decomposition.
+Let $w_\ell(u)$ be the multiplicity of the joint sign vector
+$u\in\mathbb F_2^k$. Then
+
+$$
+ w_\ell(u)\ge0,\qquad \sum_u w_\ell(u)=a,\qquad
+ \mathrm{Tr}_{R^a}(M^e)
+       =r_{e,\ell}\sum_u w_\ell(u)(-1)^{e\cdot u}\pmod\ell.
+$$
+
+The coefficient is an integer in $[-a,a]$. The trace gcd and
+magnitude scan of Section 349 therefore give a public parity
+root or factor from every nonzero coefficient. If $2^k\nmid a$,
+choose $h=v_2(a)+1\le k$. The weighted marginal counts on any
+$h$ coordinates still sum to $a$. Their nonzero Walsh
+coefficients cannot all vanish, by the same checked integer
+divisibility theorem. At most $2^h-1\le2a-1$ masks suffice.
+No cyclic vector, field interpretation or integral lift of the
+matrix identities is needed.
+
+For the full span, acquire the generated operator algebra
+$\mathcal C=R[M_1,\ldots,M_k]$ inside the ambient free module
+$R^{a^2}$. Unit-pivot monomial closure either gives a factor
+or a common basis of rank $c\le a$, with one included.
+The inequality follows from the actual prime algebras:
+
+$$
+ \mathcal C_\ell\simeq\mathbb F_\ell^{S_\ell},
+ \qquad S_\ell=\{u:w_\ell(u)>0\}.
+$$
+
+Indeed joint spectral projectors
+$\prod_i((I\pm M_i/r_{i,\ell})/2)$ give every function on
+the occupied labels. This establishes the structure without
+using those reference roots in the algorithm.
+
+The trace functional is the module trace on $R^a$.
+Its pairing on $\mathcal C_\ell$ is
+
+$$
+             \langle f,g\rangle
+               =\sum_{u\in S_\ell}w_\ell(u)f(u)g(u).
+$$
+
+It is nondegenerate because $1\le w_\ell(u)\le a<\ell$.
+Using the acquired monomial basis, the same at most
+$(k+1)c^2$ Gram and generator-Gram masks acquire public
+roots spanning a space $V$. Their zero and nonzero statuses
+are synchronized by gcd tests; otherwise a factor is returned.
+For $v\in V^\perp$, the diagonal sign map satisfies the
+two Gram identities from Section 349 and hence is a sign
+automorphism of $\mathcal C_\ell$ fixing one.
+
+Here support preservation alone is insufficient. The first
+Gram identity also proves trace preservation:
+
+$$
+ \mathrm{Tr}(\sigma x)
+   =\langle\sigma x,\sigma1\rangle
+   =\langle x,1\rangle=\mathrm{Tr}(x).
+$$
+
+Applying this to the primitive idempotents gives equality
+of the corresponding weights modulo $\ell$. Since their
+values lie between zero and $a<\ell$, they are equal as
+integers. Thus $v$ stabilizes the entire weight function.
+Conversely, a translation preserving that function gives
+the sign automorphism and preserves module trace. Therefore
+
+$$
+                 V^\perp=\mathrm{Stab}(w_p)
+                           =\mathrm{Stab}(w_q).
+$$
+
+Fourier inversion identifies $V$ with the full weighted
+Fourier-support span. If $r=\dim V$, constancy on
+$V^\perp$-cosets gives $2^{k-r}\mid a$ and
+$r\ge k-v_2(a)$. Rank zero means exactly a constant
+positive integer multiplicity on the whole cube.
+The acquired independent public roots give exact private
+comparison failure $2^{-r}$.
+
+All matrix verification, ambient $a^2$ closure, trace masks,
+magnitude scans and binary elimination have deterministic
+polynomial bit cost in the written input. The
+[matrix proof](../notes/commuting-square-representation-readout.md)
+details the pivots and weighted trace argument.
+The finite Walsh theorem applies to its integer multiplicities;
+the matrix structure and complete runtime remain ordinary.
+For history-uniform proposal mean $\mu$ and probability
+at least $\rho$ of positive acquired rank, preserving the
+private law after public selection, expected work is at
+most $2\mu/\rho$.
+
+This changes the arithmetic construction target. It is enough
+to acquire a polynomial-size modular representation with
+nonconstant sign multiplicities. A monic quotient $R[T]/(f)$
+and verified polynomials $b_i^2=R_i\bmod f$ supply one
+possible format, without rational number-field lifts.
+The universal tensor of the quadratic companion matrices
+has dimension $2^k$, each multiplicity one and rank zero.
+Direct sums retain constant multiplicities. A useful tensor
+construction must therefore acquire a representation that
+changes these multiplicities at a proved paid rate; the
+existence of the universal matrices does not provide it.
