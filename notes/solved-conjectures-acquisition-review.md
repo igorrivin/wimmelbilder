@@ -83,3 +83,12 @@ For an explicit sample of size $r$, sorting supplies all losses and child minima
 For the threshold, recurrence, greedy-Fourier, and finite color-trace endpoints, 81 project modules in their import closures were fetched and statically scanned. No proof-position `sorry`/`admit`, custom axiom declaration, `native_decide`, unsafe implementation hook, or external-code hook was found in those fetched sources; the sole `admit` text match was ordinary prose in a comment. Relevant theorem statements and their actual definitions were inspected. This is not a fresh Lean replay or a repository-wide certification. The [recurrence receipt](https://github.com/1337isnot1337/solved-conjectures/blob/19b8a61c035d88123b61adbaa09f1e6d70c75beb/results/kauers-koutschan-recurrence/verification/order-thirteen/receipt.json) reports only `propext`, `Classical.choice`, and `Quot.sound`; all 36 fetched Lean files listed in that receipt matched its source hashes.
 
 The recommended reusable lead is the positive stable-transfer/cyclic-permanent construction, with its hypotheses tested on an actual proposed representation before pursuing it. No inspected result currently closes the polynomial acquisition gap in the semiprime roadmap, and no change of the main route is justified solely by these repository results.
+
+A subsequent [fixed-boundary construction](layered-positive-prefix-contraction.md)
+makes this adoption test concrete. A word of different nonnegative
+permanental transfers has one explicit polynomial-size permanent
+with both boundary subsets forced. Matching already computes a
+promised binary contraction. This is a proved operation for the
+supplied positive word; constructing that word from the arithmetic
+input remains open. It is a local consequence inspired by the reviewed
+trace construction, not a claim about the external repository's scope.

@@ -92,4 +92,72 @@ Summing this paired jump over the prefix still requires acquisition; the existin
 $E_{\mathrm{pad}}=3P_{\mathrm{top}}^9+(P_{\mathrm{top}}-1)\lambda+B+q_{\mathrm{eval}}$.
 Here $P_{\mathrm{top}},\lambda,B,q_{\mathrm{eval}}$ are public vertex-count, row-width, entry-bit and evaluator-budget parameters, not the unknown factors. Its complete row table is still written. A claimed polynomial replacement must preserve the prefix count while bounding both entry acquisition and the entire shared computation; a shorter descriptor, an unacquired tensor entry, or small output alone is insufficient. A proved intermediate reduction of the current joint-query cost is useful progress; completion requires the polynomial mean above.
 
-The other reviewed repository's [stable-transfer FPRAS](solved-conjectures-acquisition-review.md) has a precise adoption test for this same query: construct its allowed nonnegative stable transfer from $(N,I)$ in polynomial work, and prove a positive public polynomial-bit threshold with an inverse-polynomial spectral gap relative to that threshold distinguishing $C_N(I)=0$ from $1$. Then inverse-polynomial relative accuracy and failure $O(1/n)$ per adaptive query would give polynomial queries, constant whole-pass success and verified restarts. Neither the constructor nor that readout gap is acquired. Approximate Perron roots alone do not extract our coefficient, and the naive multiplication-gate polynomial already fails stability. This is a test of a tool for the same collar readout, not an additional active route.
+## 5. A concrete positive tensor compiler would finish the same readout
+
+The [positive layered contraction](layered-positive-prefix-contraction.md)
+now supplies an exact interface for coupling the reviewed constructions.
+Given explicit nonnegative rational matrices $A_0,\ldots,A_{L-1}$ of
+order $r$, and $k$-subsets $U,V$, the actual boundary entry
+
+$$
+ Z_{V,U}=\bigl(P_k(A_{L-1})\cdots P_k(A_0)\bigr)_{V,U}
+$$
+
+is the permanent of one explicitly constructed matrix of order
+$r(L+1)$. Here $P_k(A)_{T,S}=\mathrm{per}(A[T,S])$; the
+exponentially large compound matrices are never written. Forward
+layers, identity loops and a forced closing matching impose both
+boundaries. The construction works for different matrices at every
+layer, and charges their full rational input lengths.
+
+For the required $0/1$ count, a perfect-matching support test then
+computes the answer deterministically. Thus a public polynomial-cost
+compiler from $(N,I)$ to such a polynomial-size word with
+$Z_{V,U}=C_N(I)$ would already give polynomial deterministic factoring.
+No additional approximation or spectral-gap theorem is needed for
+this interface. The unsigned arithmetic network and the external
+signed crossing expansion do not yet provide that compiler.
+
+A weaker spectral-only interface also has a concrete target. Closing
+a polynomial-depth verifier with one baseline accepting path gives
+$\rho=(1+C_N(I))^{1/h}$, with inverse-polynomial relative gap for
+polynomial $h$. Its full state space is still exponential. The missing
+step is a compact allowed positive representation preserving that
+readout, not an estimate of this clock's gap.
+
+The local copy test in the same note rules out a literal gate-by-gate
+replacement using only the stated stability-preserving operations.
+It does not exclude a global arithmetic compiler. Randomized
+construction remains allowed under the complete-attempt $\mu_N/s_N$
+criterion above; small tensor descriptions or individually cheap
+samples do not supply its probability bound.
+
+## 6. One acquired marked contraction can replace the prefix sequence
+
+There is now an [ordinary adapter](one-contraction-factor-moment.md)
+that shares the existing exact evaluator across the full factor
+readout. Leave all source factor-input digits unpinned. Each top
+group owns a disjoint part $d_\gamma$ of the first factor coordinate.
+For $R=2^{n+3}$, mark its valid local states by $1+R d_\gamma$
+and reduce each written row modulo $R^2$. One exact integer clique
+evaluation then has residue
+
+$$
+                   4+R(1+N+p+q)\pmod{R^2}.
+$$
+
+Both digits are below $R$, so integer division recovers $p+q$ and
+an exact square root recovers the factors. The modified constructor
+uses the same row and state loops. Its new entry height is $2n+6$
+bits, entering only the evaluator's logarithmic height overhead;
+the state enumeration keeps its original bound. All construction,
+output and decoding costs remain $2^{O(n/\sqrt{\log n})}$.
+
+This removes repeated prefix readout from that adapter. The next
+compression theorem may therefore target this one marked contraction
+directly, retaining its construction and exact residue readout, or
+the positive binary-query compiler in Section 5. Constant-relative
+approximation of the marked integer does not recover its residue.
+For a randomized replacement the complete verified-attempt ratio
+$\mu_N/s_N$ is still the required bound; no useful arithmetic law
+for that ratio has yet been established.

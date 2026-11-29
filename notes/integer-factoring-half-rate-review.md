@@ -1,5 +1,12 @@
 # External integer-factoring repository: the uniform half-rate theorem
 
+A subsequent [one-contraction adapter](one-contraction-factor-moment.md)
+uses this exact integer evaluator with modified marked tables to
+recover the factor sum. It retains the half-rate bound while sharing
+the full readout. The adapter and its new cost argument are ordinary
+local proofs; they are not part of the external kernel theorem reviewed
+below.
+
 This is a source and proof-interface review of
 [`1337isnot1337/integer-factoring`](https://github.com/1337isnot1337/integer-factoring/tree/1b331929bb774ae8dcb8f50cdd10a3243b7c649f)
 at commit `1b331929bb774ae8dcb8f50cdd10a3243b7c649f`. It identifies an

@@ -1491,7 +1491,29 @@ isolation and the external prefix-count compiler ordinary. The
 faster acquired contraction of this actual family; the finite encoding
 does not assume or prove polynomial counting work.
 
-The library now has 235 theorem-bearing modules
+[UniqueTensorImportance](Wimmelbilder/UniqueTensorImportance.lean)
+defines the actual product of natural local table entries and its finite
+contraction. Total one forces a single positive assignment with unit
+local multiplicities. The actual importance sample then has second
+moment equal to the reciprocal proposal mass of that assignment, and
+variance one less. Its [scope](../notes/unique-tensor-importance-formalization.md)
+distinguishes field identities from their probability interpretation,
+unsigned arithmetic tensors from signed pieces, and a hit from paid
+reconstruction of internal states. It supplies no proposal sampler or
+arithmetic success bound.
+
+[SquareZeroMarkedMoment](Wimmelbilder/SquareZeroMarkedMoment.lean)
+specializes the existing finite product expansion to a common mark,
+then to the actual ring modulo $R^2$. It checks weighted and local-factor
+contractions and canonical-residue digit decoding with the required
+no-wrap bounds. Its [scope](../notes/square-zero-marked-moment-formalization.md)
+leaves the external digit ownership, marked-table constructor and
+half-rate cost proof ordinary. The resulting
+[adapter](../notes/one-contraction-factor-moment.md) uses the external
+integer evaluator, with no assumption that its internal divisions
+work over a quotient ring.
+
+The library now has 237 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

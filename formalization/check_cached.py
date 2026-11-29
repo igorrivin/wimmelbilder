@@ -246,6 +246,8 @@ MODULES = (
     'GridPolynomialCover',
     'FiniteFeatureLeverage',
     'IndexedCollarSlack',
+    'UniqueTensorImportance',
+    'SquareZeroMarkedMoment',
 )
 
 

@@ -17610,3 +17610,145 @@ is Lean-checked, as is the aligned factorization of the slack by
 $N-PQ$. The physical integer box, oddness and prefix pins are retained
 in the ordinary compiler. This representation still contains $j^2Q$;
 it does not turn the joint query into an affine lattice-point count.
+
+## 236. A positive layered contraction has an explicit boundary readout
+
+There is a precise positive transfer class for which shared tensor
+evaluation is polynomial. Let $A_0,\ldots,A_{L-1}$ be explicitly
+given nonnegative rational matrices of order $r$, and let $U,V$ be
+$k$-subsets of their index set. Write
+$P_k(A)_{T,S}=\mathrm{per}(A[T,S])$. Although these compound
+matrices may have exponential order, their boundary contraction
+
+$$
+ Z_{V,U}=\bigl(P_k(A_{L-1})\cdots P_k(A_0)\bigr)_{V,U}
+$$
+
+is one permanent of order $r(L+1)$. Construct $L+1$ layers of
+$r$ vertices. Give unused vertices identity loops, join successive
+layers by the entries of $A_i$, and close the final subset $V$ to
+the initial subset $U$ by one fixed bijection. Delete the identity
+loops at $V$ in the final layer.
+
+Every perfect matching must use all the closing edges. At each layer
+exactly $k$ vertices therefore use forward edges. Their subsets give
+one term of the compound product; the matchings between successive
+subsets give its permanent factors. Conversely every such term
+extends uniquely by the fixed closing edges and unused identity loops.
+There is no extra factorial multiplier. This proves the claimed
+identity, including zero entries and $k=0$; an empty transfer word
+simply tests $U=V$.
+
+The [complete construction](../notes/layered-positive-prefix-contraction.md)
+charges the written matrix and its rational bit lengths. A perfect
+matching in its positive support decides $Z_{V,U}>0$ in polynomial
+deterministic work. On the promise $Z_{V,U}\in\{0,1\}$, this
+already computes the value exactly. For general magnitudes the
+nonnegative-permanent approximation theorem applies to the same
+explicit matrix. Neither procedure expands the compound state space.
+
+This strengthens the proposed use of the external stable-transfer
+construction. If the actual collar query $C_N(I)$ can be compiled
+into such a word with polynomial total size and construction cost,
+its readout needs no further spectral-gap estimate. Polynomial
+deterministic factoring would follow by bisection. That arithmetic
+compiler is not supplied by the external signed crossing decomposition.
+Nor is a literal replacement of verifier gates sufficient: the stable
+input $(x_0+x_1)y_0$ would become $x_0y_0+x_1y_1$ under bit
+copying, but the latter vanishes at
+$x_0=y_0=1+i$, $x_1=y_1=-1+i$. The stated stable operations
+cannot produce this nonstable output. This local test leaves an
+input-specific global representation open.
+
+Random assignment sampling has a separate exact diagnostic. In a
+nonnegative integer tensor, total contraction one forces a single
+nonzero assignment of weight one. If a proposal places mass $q_*$
+on that assignment, its ordinary importance sample $Y$ satisfies
+
+$$
+                    \mathbb E Y=1,\qquad
+                    \mathbb E Y^2=1/q_*,\qquad
+                    \mathrm{Var}(Y)=1/q_*-1.
+$$
+
+These [finite identities](../notes/unique-tensor-importance-formalization.md)
+are Lean-checked for the actual product of local entries. They show
+exactly what a probabilistic contraction must gain in this sampling
+class: useful mass on the witness, together with paid construction
+and sampling. The identities do not estimate that mass for the
+arithmetic network, and do not apply to arbitrary signed estimators.
+
+## 237. One marked contraction recovers the factor sum
+
+The exact external evaluator can share the entire factor readout in
+one contraction. Use its original multiplication network with all
+factor-input digits free. For $N=pq$ with distinct odd primes, the
+source has exactly four valid global settings, one for each first
+coordinate $1,p,q,N$. This uniqueness is part of the source's
+arithmetic network theorem.
+
+Keep its clustering and top grouping. Let $d_\gamma(z_\gamma)$
+be the sum of the first-factor input digits owned by group $\gamma$,
+with their original binary place values. Each digit has exactly one
+owner, so their sum on an assembled state is its first coordinate.
+Put $R=2^{n+3}$. Replace the original Boolean row sum by
+
+$$
+ \widetilde F_\gamma(\theta)=
+ \left[\sum_z b_\gamma(z,\theta)
+           (1+R d_\gamma(z))\right]_{R^2},
+$$
+
+where $b_\gamma$ is the original local validity test and the brackets
+denote the canonical integer residue. This is an explicit modified
+constructor: it uses the same local-state loop, computes the mark,
+and reduces its accumulator after every addition. Its entries are
+ordinary nonnegative integers, so the external integer-table evaluator
+applies without an assumption about its internal arithmetic over a
+quotient ring.
+
+Let $V$ be the exact integer contraction of these written tables.
+Reduction modulo $R^2$ commutes with the original finite sums and
+products. Products of two marks vanish, giving
+
+$$
+ V\equiv\sum_{d\mid N}(1+Rd)
+   =4+R(1+N+p+q)\pmod{R^2}.
+$$
+
+Since $4<R$ and $1+N+p+q<4N<R$, integer division of
+$V\bmod R^2$ by $R$ recovers $\sigma_1(N)=1+N+p+q$.
+Subtract $N+1$ to obtain $h=p+q$, then use
+$h^2-4N=(q-p)^2$ and an exact integer square root. Verification
+of the resulting divisor completes the readout in polynomial work.
+The [square-zero and digit identities](../notes/square-zero-marked-moment-formalization.md)
+are checked separately from the ordinary source adapter.
+
+The [cost argument](../notes/one-contraction-factor-moment.md)
+keeps the state enumeration budget separate from the new entry height.
+The former is unchanged; every new entry has at most $B'=2n+6$
+bits. In the external evaluator this height contributes
+$O(P_{\mathrm{top}}^2\log n)$ to the pad exponent. Its selected
+schedule satisfies $P_{\mathrm{top}}^{40}\le n$ and
+$r\le P_{\mathrm{top}}$, hence
+
+$$
+ rP_{\mathrm{top}}^2\log n
+       \le n^{3/40}\log n=O(n).
+$$
+
+The original grouping, written rows and state loops still cost
+$2^{O(n/r)}$, and marking adds only polynomial bit work per
+summand. The exact output has polynomial bit length. Consequently
+one marked contraction factors the promised semiprime within the
+same bound $2^{O(n/\sqrt{\log n})}$, with all construction and
+decoding included. The earlier adaptive sequence of prefix calls is
+unnecessary for this adapter.
+
+This gives a single acquired contraction to compress further. The
+large written tables and the signed recursive evaluation remain.
+A constant-relative approximation of $V$ would not determine its
+residue, so the positive approximation theorem cannot replace this
+exact call without a further readout argument. The remaining goal is
+a proved polynomial total cost, or polynomial complete-attempt ratio
+$\mu_N/s_N$, for an actual improved construction.

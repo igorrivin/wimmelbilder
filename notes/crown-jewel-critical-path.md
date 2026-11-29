@@ -24,6 +24,23 @@ is already known and does not locate the point. Sections below retain
 the earlier derivations and alternatives; they do not add mandatory
 stages or replace this active route.
 
+The external coupling now has a concrete
+[positive layered interface](layered-positive-prefix-contraction.md).
+A supplied polynomial-size word of nonnegative permanental transfers
+has a polynomial-size fixed-boundary matching construction. For the
+binary collar query, that support test is exact and deterministic.
+What remains is to construct such a word from the arithmetic input,
+or improve the existing signed evaluator with a proved complete
+expected-work bound. The construction is not obtained by replacing
+ordinary verifier gates one at a time with stable transfers.
+
+The [single marked contraction](one-contraction-factor-moment.md)
+already removes the adaptive prefix sequence from an ordinary adapter
+to the exact external evaluator. It recovers $1+N+p+q$ modulo a
+public square, with construction and bit work still within the same
+half-rate. This gives one concrete shared contraction to compress;
+it does not alter the polynomial endpoint or average away its cost.
+
 ## 1. Public initialization
 
 Parity and exact-square tests settle even semiprimes and prime squares.

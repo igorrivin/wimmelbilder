@@ -15,6 +15,13 @@ $2^{O(n/\sqrt{\log n})}$ work. The
 [focused critical step](notes/polynomial-critical-step.md) states exactly
 what must become polynomial in expected total work.
 
+The exact external evaluator also admits a
+[single marked contraction](notes/one-contraction-factor-moment.md)
+that recovers $1+N+p+q$ and hence both factors. This shares the entire
+factor readout in one evaluation, with the same subexponential bound.
+The construction and cost argument are ordinary proofs; its finite
+square-zero identities are checked separately in Lean.
+
 A separate factor-only route has one continuing child at each step.
 A normalized interpolation polynomial identifies the parity of the
 unique vanishing factor in a separating progression; its normalization
