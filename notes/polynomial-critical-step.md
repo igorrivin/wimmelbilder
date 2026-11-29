@@ -1233,3 +1233,69 @@ ideal equality in a supplied order gives a polynomially checkable
 sufficient certificate; no unpriced maximal-order computation is
 assumed. The future construction must also preserve the original
 seed-fiber law rather than manufacture dependent private roots.
+
+## 22. Mixed signature, coverage, and the remaining relation search
+
+The [actual quadratic family](mixed-signature-quadratic-seed-family.md)
+now has signature $(1,m)$, positive norms and one ideal direction:
+
+$$
+ P(Y)=Y\prod_i(Y^2+c_i),\quad P(\gamma)=a=3/A,
+ \quad (\gamma)=J,\quad(\gamma^2+c_i)=J^2.
+$$
+
+CRT and Eisenstein acquire the field and independent square images in
+polynomial expected work. There are $m+1$ supplied rows and a rank
+ceiling of $m+1$. Acquiring an additional positive-norm atom in $J^2$
+with a fresh square image would force a relation.
+
+For a monic quadratic $q=T^2+bT+c$, the exact norm condition is
+
+$$
+               A c\prod_i((c-c_i)^2+b^2c_i)=3S(b,c).
+$$
+
+The actual two-coordinate remainder recurrence computes $S$ in
+$O(m)$ arithmetic updates, with polynomial intermediate bits.
+Its [finite core](mixed-quadratic-norm-formalization.md) is checked.
+For $b,c\in3\mathbb Z$, the equation also gives the ideal
+certificate. The target image is the linear congruence
+$c\equiv\sigma-u^2-bu\pmod N$. Every genuinely new monic
+quadratic solution has positive nonsquare discriminant; the other
+cases close exactly. This is a candidate family, not a requirement
+to restrict every useful atom to degree two.
+
+For $m=3$, the [coverage theorem](mixed-unit-image-coverage.md)
+settles existence and compressed size more broadly. Its units
+$U_i=(\gamma^2+c_i)/\gamma^2$ have independent uniform images
+$R_i=\sigma_i\sigma_0^{-2}$ conditional on $\sigma_0$. For every
+fixed semiprime,
+
+$$
+        \Pr(\langle R_1,R_2,R_3\rangle=\mathrm{QR}_N)>2/5.
+$$
+
+On that event every target admits
+$\chi=\gamma^2\prod_iU_i^{e_i}$ with $0\le e_i<N$, norm $a^2$,
+ideal $J^2$, and the desired image. Its three binary exponents and
+the original atoms give a polynomial-size description. No expanded
+height bound or coverage-detection algorithm is asserted.
+
+The remaining arithmetic is to acquire a useful representation or
+another compatible atom, with a proved expected total cost. A supplied
+exponent vector is verified and read out by polynomial modular powers.
+The characteristic-zero relation lattice does not compute a missing
+column from its modular image. Choosing exponents first and using
+their known private product as the target root does not create a new
+seed direction. Full target coordinates are sufficient; the factor-only
+task also permits any correctly acquired relation with nonzero actual
+seed parity. Every failed or noncovering attempt remains charged.
+
+There is a separate [conic source](conic-root-source.md) with full
+conditional private fibers and polynomial expected work. Its public
+quadratic offsets can be used by later field choices, but its public
+squares are nonuniform, so the preceding coverage probability cannot
+be transferred to it. The [integral interpolation](integral-quadratic-unit-crt.md)
+acquires genuine norm-one rows while exposing an exact seed-product
+constraint. These constructions identify actual source laws and costs;
+they do not yet reduce the complete one-third bound.

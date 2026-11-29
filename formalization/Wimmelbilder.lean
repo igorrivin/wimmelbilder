@@ -249,3 +249,5 @@ import Wimmelbilder.PooledValuationKernel
 import Wimmelbilder.TopCountSecondMoment
 import Wimmelbilder.QuotientStarCompression
 import Wimmelbilder.CubicIntegerEndpoints
+import Wimmelbilder.MixedQuadraticNorm
+import Wimmelbilder.ConicRootSource

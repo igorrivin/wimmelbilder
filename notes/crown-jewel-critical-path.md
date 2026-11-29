@@ -90,12 +90,23 @@ has now made prescribed prime values cheap, but its exact unit rank
 uses all the independent seed directions. A signature change within
 that same common-ideal integer-linear family is ruled out for degree
 at least five; its cubic exception has the explicit rare-pattern bound.
-The next [arithmetic candidate](polynomial-critical-step.md#21-construct-the-field-and-its-norm-values-together)
-uses nonlinear atoms with directly constructed ideal and norm
-identities. Positive norms, equal principal ideals and a complex pair would
-force a visible relation in odd degree, provided their images retain
-independent seed squares. Acquiring such a family and paying its total
-expected work are the next construction, not assumptions already met.
+The [quadratic construction](mixed-signature-quadratic-seed-family.md)
+now acquires signature $(1,m)$, prescribed positive norms and one ideal
+direction in polynomial expected work. It reaches the rank ceiling
+with $m+1$ seeded atoms. One additional compatible independent row
+would force a relation. Its monic-quadratic norm equation has a checked
+two-coordinate evaluator and a direct ideal certificate, but no paid
+solution acquisition.
+
+For semiprimes, [degree-seven unit coverage](mixed-unit-image-coverage.md)
+settles existence and compressed size for unrestricted shared atoms:
+with probability greater than $2/5$, every square has a compatible
+description using three exponents below $N$. The constructor need not
+know the group orders; the proof does not detect coverage or acquire
+those coordinates. The [next acquisition](polynomial-critical-step.md#22-mixed-signature-coverage-and-the-remaining-relation-search)
+must produce a useful relation at lower expected total cost. Finding
+the full target coordinates is sufficient; a different compatible
+atom with nonzero actual seed parity can also suffice.
 
 The [tilted smooth source](tilted-smooth-shell-source.md) acquires the
 smooth marginal exactly in polynomial expected work. Its next joint

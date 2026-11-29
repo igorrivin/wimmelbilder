@@ -262,6 +262,8 @@ MODULES = (
     'TopCountSecondMoment',
     'QuotientStarCompression',
     'CubicIntegerEndpoints',
+    'MixedQuadraticNorm',
+    'ConicRootSource',
 )
 
 

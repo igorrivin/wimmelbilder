@@ -20184,3 +20184,271 @@ total work, with the common-ideal and signature properties proved.
 The linear construction above cannot provide it. A generic larger
 coefficient box retains Section 254's cost, so the next attempt must
 construct the needed resultants and ideal equalities directly.
+
+## 256. Mixed signature with an explicit quadratic norm equation
+
+Mixed signature and independently seeded quadratic atoms can be acquired
+together. Let $d=2m+1$, $m\ge1$, and expose independent unit squares
+$\sigma_0,\ldots,\sigma_m$ modulo $N$, after the gcd with $3$.
+Choose an integer lift $u$ of $\sigma_0$. CRT supplies distinct
+positive multiples $c_i$ of $3$, each smaller than $3N(m+1)$, with
+$u^2+c_i\equiv\sigma_i\pmod N$. It also supplies $3N<A<6N$,
+$A\equiv1\pmod3$, and $Au\prod_i\sigma_i\equiv3\pmod N$.
+Put
+
+$$
+ P(Y)=Y\prod_{i=1}^m(Y^2+c_i),\qquad a=3/A<1/2,
+ \qquad F(T)=A P(T+u)-3.
+$$
+
+Before translation, the polynomial is primitive and Eisenstein at $3$.
+Moreover $F(0)=0\bmod N$. These choices have polynomial bit cost
+after the seeds are exposed, and the entire acquisition has polynomial
+expected work. If $\gamma$ satisfies $P(\gamma)=a$, the supplied
+modular map sends $\gamma$ to $u$ and $\gamma^2+c_i$ to
+$\sigma_i$. The integral model $\beta=A\gamma$ has monic equation
+$T\prod_i(T^2+A^2c_i)-3A^{d-1}$ and maps $\beta$ to $Au$.
+Only $A$ and the original unit-valued atoms are localized.
+
+The norms and ideals are
+
+$$
+ \mathrm N(\gamma)=a,\qquad
+ \mathrm N(\gamma^2+c_i)=a^2,
+ \qquad J=(\gamma),\qquad (\gamma^2+c_i)=J^2.
+$$
+
+For the ideal equality, away from $3A$ all atoms are locally integral
+and their product has valuation zero. Above $A$, $v(\gamma)<0$,
+so the quadratic term is uniquely smallest. Above $3$, the product
+identity forces $d v(\gamma)=v(3)$ and
+$2v(\gamma)<v(3)\le v(c_i)$. Thus the same equality of valuations
+holds everywhere. No maximal-order computation or factorization of
+$A$ is used.
+
+The derivative
+
+$$
+ P'(x)=\prod_i(x^2+c_i)+2x^2\sum_i\prod_{j\ne i}(x^2+c_j)>0
+$$
+
+shows that the field has signature $(1,m)$. Its unit rank is $m$;
+the generated atoms have one ideal direction and positive norms, so
+their torsion-free group has rank at most $m+1$. There are $m+1$
+seeded rows. This calculation supplies no rank surplus and makes no
+claim that these particular atoms are independent.
+
+The next quadratic can be tested without expanding a large expression.
+For $q(T)=T^2+bT+c$, compute the remainder of $P$ modulo $q$ as
+$v+u_1T$. Start with $(v,u_1)=(0,1)$; each factor $T^2+c_i$ gives
+
+$$
+ v'=(c_i-c)v+bcu_1,
+ \qquad u_1'=-bv+(c_i-c+b^2)u_1.
+$$
+
+The trace is $S(b,c)=2v-bu_1$, and the exact resultant identity is
+
+$$
+ \mathrm N(q(\gamma))
+   =a^2+c\prod_i((c-c_i)^2+b^2c_i)-aS(b,c).
+$$
+
+Thus the desired norm is equivalent to
+
+$$
+                 A c\prod_i((c-c_i)^2+b^2c_i)=3S(b,c).
+$$
+
+This is an acquired $O(m)$-step arithmetic contraction with polynomial
+intermediate bit lengths. If $b,c\in3\mathbb Z$, this exact norm
+also proves $(q(\gamma))=J^2$: at $3$ and above $A$ the leading
+term has the required uniquely smallest valuation, and outside $3A$
+integrality and the norm rule out any remaining valuation. For a fresh
+target square $\sigma$, its modular image is imposed by
+$c\equiv\sigma-u^2-bu\pmod N$. A successfully acquired extra
+independent row would exceed the rank ceiling.
+
+Several candidate classes can be removed exactly. Since $\gamma^2$
+generates this odd-degree field,
+
+$$
+         \mathrm N(\gamma^2+c)=a^2+c\prod_i(c-c_i)^2,
+$$
+
+so changing only the constant gives existing rows or $\gamma^2$.
+If a monic integer quadratic $q$ has a nonreal root $\theta$, its
+norm equation gives $|P(\theta)-a|^2=a^2$, hence
+$|P(\theta)|<1$. But $|P(\theta)|^2=\mathrm{Res}(q,P)$ is a
+nonnegative integer. It vanishes, forcing $q=T^2+c_i$ for some $i$.
+If $q$ is reducible, its roots are integers; the same equation and
+$1/a>2$ force both roots to be zero. Therefore every new monic
+integer quadratic at this norm has positive nonsquare discriminant.
+
+The [construction and ideal proof](../notes/mixed-signature-quadratic-seed-family.md)
+are ordinary. The
+[Lean contraction](../notes/mixed-quadratic-norm-formalization.md)
+checks the actual remainder multiplication, factor-list evaluation,
+norm, trace and shifted root product over a commutative ring.
+Finding coefficients is separate from evaluating them. Nor is the
+restriction to monic quadratics a requirement of the factor readout;
+more general atoms with compact descriptions remain available.
+
+## 257. A complete root-fiber source and an integral interpolation test
+
+Independence of the public squares is stronger than the readout needs.
+For a distinct odd semiprime $N=pq$, take a uniform unit $t$ and set
+
+$$
+                   h=(t+t^{-1})/2,\qquad v=(t-t^{-1})/2.
+$$
+
+Expose $v$ and retain $h$. The map is a bijection from units to the
+full conic $h^2-v^2=1$: its inverse is $t=h+v$, with inverse unit
+$h-v$. Consequently, conditional on any public $v$, every root of
+$v^2+1$ occurs with equal weight. Unit status is determined by $v$,
+so retaining unit roots preserves the entire four-element fiber.
+Independent calls give the product of these conditional fiber laws.
+This acquires the positive quadratic $(T+v)^2+1$ with its required
+private root in polynomial expected work. The public square
+$v^2+1$ is generally not uniform in the square group.
+
+The actual implementation samples $t$ uniformly in $[1,N)$, returning
+a proper gcd when $t$ or $h$ is a nonunit and retrying only when
+$h=0\bmod N$. If $a_r$ denotes the number of roots of $-1$ modulo
+$r\in\{p,q\}$, the raw retry probability is exactly
+$a_pa_q/(N-1)$. All other outcomes return a factor or a unit root.
+Fair-bit range sampling, gcds, inversion and the returned coefficients
+therefore have fixed-input expected $O(n^3)$ work under the stated
+padded arithmetic implementation. The
+[source proof](../notes/conic-root-source.md) gives the complete
+conditional law and accounts for retries. The
+[Lean core](../notes/conic-root-source-formalization.md) checks the
+actual ring-unit, conic and fixed-offset fiber equivalences. The
+probability and bit-work arguments remain ordinary.
+
+The local source does not settle global interpolation. An explicit
+integral construction illustrates what must still be paid. For $s\ge1$
+and integers $w,v_1,\ldots,v_s$, let
+
+$$
+ h_i(T)=(T+w)(T+v_i)+1,
+ \qquad f(T)=\frac{\prod_i h_i(T)-1}{T+w}.
+$$
+
+This is monic and integral of degree $2s-1$, even without comaximal
+moduli. The recursion $f_k=h_kf_{k-1}+T+v_k$, $f_0=0$, acquires
+it in polynomial work. Its remainders are $T+v_i$, and the atoms
+in $\mathbb Z[T]/(f)$ are actual norm-one units with product one.
+Irreducibility and a particular signature are not asserted.
+
+If a public $m$ has $m+w$ invertible modulo $N$, assigning
+$h_i(m)=\sigma_i$ gives the exact equivalence
+
+$$
+               f(m)=0\pmod N
+                    \quad\Longleftrightarrow\quad\prod_i\sigma_i=1.
+$$
+
+For independent uniform square seeds this has probability $1/|G|$.
+Enforcing it by making the last private root the inverse product of
+the earlier ones makes the known relation's seed parity zero. If
+independent roots happen to meet the constraint, their product already
+supplies the root-of-one test before the field is built.
+
+There is a separate integral obstruction for the conic quadratics.
+If an integer polynomial has remainders $T+a$ and $T+b$ modulo
+$(T+a)^2+1$ and $(T+b)^2+1$, evaluation at $-a+i$ and $-b-i$
+forces $(b-a)+2i$ to divide $2i$ in $\mathbb Z[i]$. Norms force
+$a=b$. This rules out that particular pair of prescribed remainders
+in every degree, while leaving the conic source and other prescriptions
+intact. The [full integral argument](../notes/integral-quadratic-unit-crt.md)
+separates global units from rational elements merely having norm one.
+
+## 258. Constant-probability coverage with short power descriptions
+
+For semiprimes, the mixed-signature construction has a stronger
+existence property than its monic-quadratic extension. Use $m=3$,
+so the degree is seven, with the original uniform-unit-square source.
+Its three supplied units
+
+$$
+            U_i=(\gamma^2+c_i)/\gamma^2,
+            \qquad R_i=\sigma_i\sigma_0^{-2}\pmod N
+$$
+
+have norm one and trivial principal ideals. Conditional on $\sigma_0$,
+the images $R_1,R_2,R_3$ are independent uniform elements of
+
+$$
+          G=\mathrm{QR}_N\simeq C_{(p-1)/2}\times C_{(q-1)/2}.
+$$
+
+The decomposition is used only in the proof. No group order or factor
+is supplied to the constructor.
+
+For each prime $\ell$ dividing $|G|$, its primary component has
+quotient dimension $r_\ell\le2$ modulo multiplication by $\ell$.
+Three uniform vectors span that quotient with probability
+$\prod_{j=0}^{r_\ell-1}(1-\ell^{j-3})$. Spanning is equivalent
+to generating the primary group: the quotient by the generated
+subgroup would otherwise be a nonzero finite group on which
+multiplication by $\ell$ is surjective, which is impossible.
+The primary components are independent. Therefore
+
+$$
+ \Pr(\langle R_1,R_2,R_3\rangle=G)
+       \ge\frac1{\zeta(2)\zeta(3)}>\frac25.
+$$
+
+Integral comparison gives $\zeta(2)<2$ and $\zeta(3)<5/4$,
+so this is an exact uniform bound for every fixed admitted semiprime.
+A proper gcd during seed acquisition is already a factor exit;
+the same uniform-source coupling gives the factor-or-coverage bound.
+The coverage event is not claimed to be publicly detected.
+
+On this event, every target square $\sigma\in G$ has exponents
+
+$$
+ \prod_{i=1}^3R_i^{e_i}=\sigma\sigma_0^{-2},
+ \qquad 0\le e_i<\mathrm{ord}(R_i)\le|G|<N.
+$$
+
+Consequently
+
+$$
+ \chi=\gamma^2\prod_iU_i^{e_i},
+ \qquad (\chi)=J^2,
+ \qquad \mathrm N(\chi)=a^2,
+ \qquad \chi\longmapsto\sigma.
+$$
+
+This is a polynomial-size description on the original shared atoms:
+the three exponents use at most $3n$ bits. Expanding the powers into
+field coordinates can require much larger height and is unnecessary
+for the shared-atom relation method. The existence statement is
+simultaneous for every target; it includes a further independently
+sampled square without imposing a quadratic coefficient restriction.
+
+Acquiring the exponent vector remains a separate computation. A
+proposed vector is checked by polynomial-time modular powering. Once
+it is supplied, a compatible root is computed without field expansion:
+
+$$
+       k=\sigma_0^{\,1-\sum_i e_i}\prod_i h_i^{e_i}\pmod N,
+       \qquad k^2=\sigma.
+$$
+
+Comparison with a fresh private root of $\sigma$ then has the usual
+conditional success probability $1/2$. Choosing the exponents first
+and manufacturing the target root from this expression supplies no
+fresh ambiguity. Likewise, the characteristic-zero atom-relation
+algorithm does not acquire an unknown column from its modular image.
+
+The [coverage proof](../notes/mixed-unit-image-coverage.md) settles
+existence and compressed size with constant fixed-input probability.
+The remaining operation is paid modular representation, including
+behavior when the sampled images fail to generate. The conic source
+of Section 257 has a different public distribution and does not
+inherit this coverage estimate. These ordinary results leave the
+complete bound of Section 252 unchanged.

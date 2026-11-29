@@ -64,11 +64,14 @@ of already acquired vertex representations have an exact forest
 compression. A faster shared search must acquire additional arithmetic
 representations and increase the visible parity rank.
 
-A [joint field and point construction](notes/prescribed-norm-seed-family.md)
-now prescribes prime polynomial values in polynomial work. Its exact
-unit rank accounts for all the seed directions, so it supplies no
-factor relation. The resulting signature theorem directs the next
-construction toward nonlinear atoms with a surplus of seed directions.
+A [quadratic-atom construction](notes/mixed-signature-quadratic-seed-family.md)
+now acquires a field with exactly one real embedding and prescribed
+positive norms. In degree seven, its three supplied unit images
+[cover every modular square](notes/mixed-unit-image-coverage.md) with
+probability greater than $2/5$, using the uniform-square source.
+Every target then has a short binary-exponent description. Finding
+that description at low expected cost is the next acquisition step;
+the complete bound above is unchanged.
 
 An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples
 factored smooth integers in polynomial expected work in the stated

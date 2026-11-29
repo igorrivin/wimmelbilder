@@ -1677,7 +1677,26 @@ The [scope record](../notes/cubic-integer-endpoints-formalization.md)
 separates these four checked statements from real-root existence,
 number-field signatures, ideals, seed probabilities and acquisition.
 
-The library now has 251 theorem-bearing modules
+## A two-coordinate quadratic norm contraction
+
+[MixedQuadraticNorm](Wimmelbilder/MixedQuadraticNorm.lean) computes
+the remainder of the actual odd product polynomial modulo a monic
+quadratic, then proves its factored norm, trace and shifted root-product
+identity over any commutative ring. Its
+[scope record](../notes/mixed-quadratic-norm-formalization.md) separates
+the seven finite statements from number-field norms, ideal equality,
+signatures, acquisition costs and finding a useful coefficient pair.
+
+## Complete conic root fibers
+
+[ConicRootSource](Wimmelbilder/ConicRootSource.lean) constructs the
+actual unit-to-conic bijection and its fixed-offset restriction to all
+square roots. The fiberwise unit test works over a commutative ring
+with unit two. The [scope record](../notes/conic-root-source-formalization.md)
+separates its seven checked statements from CRT probabilities, exact
+sampling, expected bit cost and the joint arithmetic construction.
+
+The library now has 253 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
