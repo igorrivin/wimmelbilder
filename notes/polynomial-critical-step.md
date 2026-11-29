@@ -2054,3 +2054,58 @@ and selected exponent instead. A polynomial $E_*$ and rate
 $n^{-O(h+1)}$ would reach $n^{O(h+1)}$. The finite lattice and
 signature algorithms have been acquired; the joint source rate is
 the next arithmetic theorem, not an assumption discharged by them.
+
+## 36. A paid short-exponent source and the restriction it reveals
+
+The [joint supported source](adaptive-supported-exponent-source.md)
+acquires square images, their full conditional private-root fibers,
+positive polynomial-bit lifts, and $(1,0,\ldots,0)\in\Lambda$
+in polynomial expected work. A period or lattice search is unnecessary
+for this tuple. Common shifts cost polynomial work in their numerical
+size. Its zero helper is non-torsion in every component, so helper-rank
+rejection is also unnecessary for this one-helper construction.
+
+The exact signature selector nevertheless returns an empty whole
+no-real family for its canonical lifts whenever $s\ge11$ and
+$0\le b\le s+1$. The
+[central-shift proof](supported-source-central-obstruction.md) includes
+all remaining central offsets. A probability estimate cannot improve
+this particular empty family. The next admission construction must
+change its lift geometry, relative exponent pattern or shift range,
+or acquire a component satisfying $d_j+r_j\le2s+2$ despite real
+roots elsewhere in the completed polynomial.
+
+For a general fixed helper count, the
+[exception catalogue](helper-rank-exception-catalogue.md) now acquires
+and removes every parameter where any component has deficient helper
+rank. Its cost is $\mathcal L^{O(m^2+1)}$. The resulting exact
+uniform sampler needs only nonemptiness of the retained signature
+family; its conservative whole-work envelope is
+$(\rho')^{-1}(nE_*)^{O(m^2+1)}$. The catalogue does not help the
+excluded one-helper policy, whose helper rank was already full.
+It is an alternative to the cheaper sampled rank test, with its
+different cost and admission event explicitly retained.
+
+The [two-direction constructor](two-supported-exponent-source.md)
+changes the relative pattern and the canonical lift geometry together.
+A simultaneous lcm makes two cross products coprime, and one further
+CRT forces both supported-coordinate divisibilities. All coefficients
+have $O(s^3(n+\log(s+1)))$ bits. For any numerical cap $E_*$,
+all $(2E_*+1)^3$ triples $b\mathbf1+\kappa_1e_1+\kappa_2e_2$ and all
+their signature-eligible completion lifts are acquired in
+$\mathrm{poly}(n,s,E_*)$ expected work. The root fibers are preserved
+and helper rank one is automatic. This is the selected next finite
+source family. The next bound is its fixed-input probability of
+a proper-factor exit or a nonempty acquired no-real family.
+Smaller components outside that target require a separately paid
+selection rule.
+For polynomial $s,E_*$, rate $n^{-g(n)}$ would give
+$n^{g(n)+O(1)}$ total work.
+
+For a recursive tensor alternative, the
+[conditional shared-work budget](expected-shared-bootstrap-budget.md)
+allows adaptive sizes and reuse: charge local work and the weight of
+actual newly scheduled children against the processed state's weight.
+Its proved consequence is $\mathbb E W\le P(n)V_0$. The arithmetic
+source must establish that budget and preserve the output law;
+the current CRT constructor does not itself make a smaller recursive call.

@@ -215,6 +215,37 @@ $\rho^{-1}(nE_*)^{O(h+1)}$, including complete proposal costs.
 Polynomial $E_*$ and rate $\rho\ge n^{-O(h+1)}$ would make
 $h=O(\log\log n)$ a slowly growing intermediate exponent.
 
+An [explicit joint source](notes/adaptive-supported-exponent-source.md)
+now acquires the square images and an integral exponent
+$(1,0,\ldots,0)$ with polynomial expected work, without a period
+search. Its single coordinate helper is automatically non-torsion.
+The literal interpolation identities are Lean-checked. The canonical
+lift geometry also has a proved restriction: for $s\ge11$, its
+common shifts $0\le b\le s+1$ cannot meet the whole no-real
+signature target. Eligible smaller components and changed sources
+remain separate possibilities.
+
+A [simultaneous CRT construction](notes/two-supported-exponent-source.md)
+now supplies two supported directions and a common shift for arbitrary
+seed count, with polynomial coefficient lengths. It permits a
+polynomial expected search of all bounded triples $(b,\kappa_1,\kappa_2)$
+and their complete no-real completion families. The remaining bound
+is the probability of a proper factor or a nonempty retained family.
+
+For several helpers, an
+[exact exceptional-parameter catalogue](notes/helper-rank-exception-catalogue.md)
+removes helper-rank failures from the signature selector in
+$\mathcal L^{O(m^2+1)}$ work. This is polynomial for fixed helper
+count $m$; a nonempty retained family is still required.
+
+For a further tensor bootstrap, an
+[adaptive work budget](notes/expected-shared-bootstrap-budget.md)
+allows expensive child states when their conditional total weight
+is controlled. It charges every retry and lookup while counting
+genuinely shared computations once. A polynomial initial budget
+would prove polynomial expected work; the arithmetic construction
+still has to satisfy that inequality.
+
 An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples
 factored smooth integers in polynomial expected work in the stated
 range, without enumerating the prime base. Using this marginal source

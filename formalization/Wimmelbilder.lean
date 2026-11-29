@@ -266,3 +266,4 @@ import Wimmelbilder.NormMarginCells
 import Wimmelbilder.ExponentComponentDigits
 import Wimmelbilder.PrincipalUnitFiltration
 import Wimmelbilder.ConductorUnitDescent
+import Wimmelbilder.SupportedExponentInterpolation

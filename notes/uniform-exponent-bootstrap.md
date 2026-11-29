@@ -298,3 +298,28 @@ version must also give the smaller parameter and the conditional
 number of calls, so that its whole work enters one of the recurrences
 above. Local polynomial enumeration and a paid global bootstrap are
 distinct steps.
+
+## 7. A budget on actual shared work
+
+The [conditional queue criterion](expected-shared-bootstrap-budget.md)
+replaces a worst-child bound by the actual expected total child weight.
+For each processed state $\sigma$, require
+
+$$
+ \mathbb E\left[W/P(n)+\sum_{\tau\in\mathcal C}v_n(\tau)
+                  \,\middle|\,\mathcal H\right]\le v_n(\sigma),
+$$
+
+where $\mathcal C$ contains the newly scheduled states, including
+retries and unfinished continuations, and $W$ charges all local
+work and every lookup. The initial weight $V_0$ then gives
+$\mathbb E W_{\mathrm{total}}\le P(n)V_0$ by finite telescoping
+and monotone convergence. Every processing step must finish almost
+surely and cost at least one operation; correctness and the required
+joint sample law are separate.
+
+This is a precise way for tensor reuse and average child sizes to
+improve a complete recurrence. It does not assume independence between
+the work and the created states. The current supported sources instead
+give paid nonrecursive trials: their next required estimate is the
+rate of obtaining a usable component.

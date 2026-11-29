@@ -22668,3 +22668,357 @@ The theorem no longer requires a polynomial numerical period or
 rejection sampling of the completion parameter. The next arithmetic
 bound is a sufficiently frequent joint short-tuple and component
 source, with these acquired operations included in its cost.
+
+## 287. Acquire a short integral exponent together with the square images
+
+The period condition can be removed for one actual source. Fix $s\ge2$
+and distinct odd primes $p,q$. Draw and retain fresh unit roots $x_i$
+modulo $N=pq$, and publish $R_i=x_i^2$.
+Preprocess the prime three. For each $i>1$, test
+$\gcd(R_i-R_1,N)$, returning any proper factor and retrying an equal
+image. The probability of a unit difference in a fresh unit-square
+draw is
+
+$$
+ \left(1-\frac2{p-1}\right)
+ \left(1-\frac2{q-1}\right)\ge\frac13.
+$$
+
+All selection uses public images. Conditional on the whole retained
+public transcript, the roots remain independent and uniform in their
+four-element fibers, although the retained images are not independent
+uniform squares.
+
+Let $\delta_i\in\{1,\ldots,N-1\}$ represent $R_i-R_1$, and acquire
+
+$$
+ a_i=\delta_i+(i-1)N,\qquad D=\prod_{i=2}^s a_i,\qquad
+ \theta D=R_1\pmod N,\quad 1\le\theta<N.
+$$
+
+Put $C_1=D\theta$ and $C_i=C_1+a_i$. These are distinct positive
+lifts of the images, with $O(s(n+\log(s+1)))$ coefficient bits.
+For $k_i=Y^2+C_iY-1$ and $H_1=\prod_{i>1}k_i$, the actual base
+root satisfies
+
+$$
+ y_1^{-1}=y_1+C_1,\qquad H_1(y_1)=D y_1^{s-1}.
+$$
+
+Consequently the literal integral polynomial
+
+$$
+ P_\circ=1+H_1Q,\qquad
+ Q=\mathrm{rem}_{k_1}\bigl(-\theta(Y+C_1)^{s-2}\bigr)
+$$
+
+has values $(y_1^2,1,\ldots,1)$ in the quadratic components. Its
+degree is at most $2s-1$ and all expanded data and work are polynomial
+in $s,n$. This acquires $(1,0,\ldots,0)\in\Lambda$ with numerical
+exponent size one, without an order, period, factorization, or lattice
+search. The
+[finite Lean proof](../notes/supported-exponent-interpolation-formalization.md)
+derives the two values of the unreduced product from the literal root
+equations; integer division and the source law remain ordinary.
+
+For any integer common shift $b$, integral inversion modulo
+$H=\prod_i k_i$ acquires the tuple $(b+1,b,\ldots,b)$ in
+$\mathrm{poly}(n,s,|b|)$ work. Correct its interpolant to have value
+one at zero, obtaining $P_b^*$ of degree at most $2s$. The completion
+
+$$
+ F_u=(Y+u)YH+P_b^*,\qquad
+ u=-1-P_b^*(1)/H(1)\pmod N
+$$
+
+is monic of degree $2s+2$, has constant term one, and supplies the
+public root at one and all unit resultants.
+
+Its coordinate helper is non-torsion in every field component. If a
+root $\alpha$ were torsion, every conjugate $\zeta$ would have absolute
+value one, whereas
+
+$$
+ |k_i(\zeta)|=|C_i+\zeta-\zeta^{-1}|\ge C_i\ge2.
+$$
+
+The unit $k_i(\alpha)$ would then have absolute norm greater than
+one, a contradiction. Hence the helper rank is exactly one. A
+completion with no real roots would make every component eligible
+for $d_j+r_j\le2s+2$. This sufficient signature condition is not
+automatic.
+
+The [source proof](../notes/adaptive-supported-exponent-source.md)
+also acquires full period one for two seeds and, by a different
+CRT lift, for three seeds. The latter uses
+$C=(ab\theta,ab\theta+a,ab\theta+b)$ and arranges
+$b=1\pmod a$ and $a\theta=-1\pmod{b-a}$. Thus
+$D_i=\prod_{j\ne i}(C_j-C_i)$ divides $C_i$ in all three slots.
+There cannot be four such individually supported slots: two odd
+coefficients violate their divisibility, and among three even
+coefficients a smallest two-adic valuation $\nu$ would force
+$v_2(D_i)\ge2\nu>\nu$. This restriction concerns standard coordinate
+generators, not arbitrary short exponent vectors.
+
+The canonical lift geometry has an exact restriction. For $s\ge11$,
+none of its tuples $(b+1,b,\ldots,b)$ with $0\le b\le s+1$ has
+a whole no-real completion, for any integer $u$. Low and high shifts
+are excluded by alternating signs of a quartic quotient at $-C_i$.
+In the remaining central range, put $r=2b-s+2$ and write
+$y_1^r=A-By_1$. The actual test at $-t_i$, where
+$t_i=C_1+a_i$, has center and error
+
+$$
+ v_i=t_i+\frac{(-1)^s}{t_i}
+           -\theta\frac{Aa_i+B}{t_i a_i-1},\qquad
+ \varepsilon_i=
+       \frac{t_i^{2b-1}}{(t_i a_i-1)|H_1(-t_i)|}.
+$$
+
+Positivity requires alternating upper and lower bounds
+$u<v_i+\varepsilon_i$ and $u>v_i-\varepsilon_i$.
+For the seven possible values $0\le r\le6$, differentiation of
+the displayed rational function shows that a neighboring pair of
+centers is ordered incompatibly with these requirements. Their
+separation exceeds the sum of errors: in the high cases, the
+error-to-gap ratio is at most
+
+$$
+                        \frac{2^{s+3}s^2}{N^{s-5}}<1.
+$$
+
+The [complete inequality proof](../notes/supported-source-central-obstruction.md)
+is uniform for $N\ge35$, $s\ge11$. This closes the whole signature
+branch in that range; it does not exclude smaller eligible components,
+other lifts, other relative patterns, or shifts outside the range.
+Further admission work must use one of those changes.
+
+## 288. Acquire and remove the exceptional helper-rank parameters
+
+For several helpers, rank failure can be removed explicitly from a
+bounded completion family. Fix $m\ge1$. Supply monic $H$ of degree
+$q\ge1$ and integral
+$P$ of degree below $q$, with $\gcd(H,P)=1$. Let the distinct helper
+centers $a_1,\ldots,a_m$ satisfy $H(a_j)=0$, $P(a_j)=1$.
+For
+
+$$
+ F_t=(Y+t)H+P,\qquad D=q+1,\qquad |t|\le T,
+$$
+
+the helpers $\alpha-a_j$ are units in every irreducible component.
+An explicit Cauchy bound supplies an integer $B$, polynomially bounded
+in the expanded input length, such
+that every helper logarithmic vector has supremum norm at most
+$DB\log2$.
+
+The logarithmic gap $\log2/(4D)$ used in Section 283 implies a
+bounded relation whenever these $m$ units have rank less than $m$.
+Put
+
+$$
+ A=1+8mD^2B,\qquad K=A^{m-1},\qquad E=2D^2K.
+$$
+
+Packing the logarithmic images of $\{0,\ldots,K\}^m$ in their
+rank-at-most-$m-1$ subspace gives at most
+$(AK)^{m-1}=K^m$ distinct images. Two tuples therefore coincide.
+Their difference has coordinates at most $K$ and gives a torsion
+unit; multiplying by its order, at most $2D^2$, gives a nonzero
+exact relation with coordinates at most $E$.
+
+For each such relation vector $e$, acquire
+
+$$
+ \begin{split}
+ Q_e(Y)&=\prod_j(Y-a_j)^{e_j^+}
+                  -\prod_j(Y-a_j)^{e_j^-},\\
+ S_e(T)&=\mathrm{Res}_Y(Q_e(Y),(Y+T)H(Y)+P(Y)).
+ \end{split}
+$$
+
+Distinct linear factors make $Q_e$ nonzero. The resultant is also
+nonzero: at each complex root $z$ of $Q_e$, its factor
+$H(z)T+zH(z)+P(z)$ cannot vanish identically, by coprimality.
+Its degree is at most $mE$. The integer roots of all these
+polynomials in $[-T,T]$ form exactly the parameters where some
+component has deficient helper rank. Their number is at most
+
+$$
+                              mE(2E+1)^m.
+$$
+
+Resultants, integer-root isolation and deduplication acquire this
+set in $\mathcal L^{O(m^2+1)}$ work, where $\mathcal L$ is the
+total expanded input length including $\log(2T)$. This is
+polynomial for fixed $m$; the dependence on $m$ is charged.
+No scan through the numerical parameter interval is needed.
+
+The signature selector supplies a polynomial-bit bound $T$ for all
+its eligible lifts. Subtracting the exceptional points from its
+arithmetic progressions gives an exact count and uniform sampler
+for the retained family $\mathcal T^*$. In degree $2s+m+1$, the
+whole real-root cap $m-1$ and full helper rank imply
+$d_j+r_j\le2s+2m$ in every component. Thus each retained completion
+gives a proper factor or an eligible field.
+
+The [complete catalogue proof](../notes/helper-rank-exception-catalogue.md)
+includes both directions of the exceptional-set identity and all
+expanded costs. Under polynomial conditional proposal costs up to
+exponent cap $E_*$, the resulting whole-work envelope is
+
+$$
+                 (\rho')^{-1}(nE_*)^{O(m^2+1)}.
+$$
+
+Here $\rho'$ includes a proper-factor exit or nonemptiness of
+$\mathcal T^*$. The construction supplies no lower bound for that
+rate. It exchanges a higher, explicitly charged catalogue cost for
+removal of rank rejection. Section 287 needs no such catalogue:
+its single helper is already non-torsion in every component.
+
+## 289. Two integral exponent directions from one simultaneous CRT
+
+A different lift construction acquires two supported directions for
+arbitrary $s\ge3$, with polynomial coefficient lengths. Preprocess
+the integers through $16s$, returning a factor if found. Otherwise
+$p,q>16s$. Draw saved unit roots and their public squares, requiring
+$\delta=R_2-R_1$ to be a unit. For each $j\ge3$, require
+
+$$
+ R_j-R_1,\quad R_j-R_2,\quad
+ R_j-R_i+\delta,\quad R_j-R_i-\delta\quad(3\le i<j)
+$$
+
+to be units. Gcd tests give a proper factor or decide these gates.
+At each prime at most $2j-4$ square values are forbidden, so a fresh
+unit draw passes with probability at least $9/16$. All failed draws
+are paid, and public selection preserves the full private-root fibers.
+
+Acquire
+
+$$
+ w_j=r_j+2jN,\qquad
+ r_j=\delta^{-1}(R_j-R_1-1)\pmod N,\quad 0\le r_j<N,
+$$
+
+and let $L$ be the lcm of the nonzero integers
+$|w_i-w_j+1|$, for $i,j\ge3$. The gates make $L$ coprime
+to $N$. Choose $0<a<NL$ with $a=\delta\pmod N$ and $L\mid a$.
+Set
+
+$$
+ b_j=aw_j+1,\qquad B=\prod_{j\ge3}b_j,\qquad
+ C=\prod_{j\ge3}(b_j-a).
+$$
+
+These satisfy $\gcd(B,C)=1$. Indeed, a common divisor of
+$b_i$ and $b_j-a$ is coprime to $a$, divides $w_i-w_j+1$,
+and hence divides $a$; it must be one. This simultaneous lcm
+avoids repeated enlargement of previously constructed CRT moduli.
+
+A second CRT chooses $0<T<NC$ with
+
+$$
+ BT=-1\pmod C,\qquad aBT=R_1\pmod N.
+$$
+
+Now put $C_1=aBT$, $C_2=C_1+a$, and $C_j=C_1+b_j$ for
+$j\ge3$. All are distinct positive lifts of their respective images.
+Their supported-coordinate products satisfy
+
+$$
+ D_1=aB\mid C_1,\qquad D_2=-aC\mid C_2.
+$$
+
+Thus, for $i=1,2$, the actual polynomial
+
+$$
+             1-\frac{C_i}{D_i}
+                 \left(\prod_{j\ne i}k_j(Y)\right)(Y+C_i)^{s-2}
+$$
+
+represents $y_i^2$ in slot $i$ and one in every other slot.
+These are the same finite Lean identities from Section 287,
+with the chosen base slot relabeled. All CRT moduli and final
+coefficients have $O(s^3(n+\log(s+1)))$ bits. The
+[complete source proof](../notes/two-supported-exponent-source.md)
+charges every gcd, lcm, inverse, retry and expanded polynomial.
+
+Together with the common direction, this acquires every tuple
+
+$$
+                       e=b\mathbf1+\kappa_1e_1+\kappa_2e_2.
+$$
+
+For an integer cap $E_*\ge1$, enumerate
+$|b|,|\kappa_1|,|\kappa_2|\le E_*$. There are at most $(2E_*+1)^3$
+triples; each tuple has numerical magnitude at most $3E_*$.
+Construct its interpolant, append the helper at zero, and acquire
+the complete no-real family among all congruent completion lifts.
+Total expected work is polynomial in $n,s,E_*$, including the source.
+A selected component still has automatic helper rank one.
+
+This is a complete search of a specified family. Its relative
+patterns and lift geometry differ from the excluded canonical source.
+The remaining event for this search is a proper-factor exit or a
+nonempty acquired no-real family. Finding a usable smaller component
+outside that family is a separate alternative requiring a paid
+selection rule. For polynomial $s,E_*$, a uniform conditional bound
+on the stated event
+$\rho_N\ge n^{-g(n)}$ would give $n^{g(n)+O(1)}$ expected
+whole work through the one-helper readout. No such rate follows
+from the CRT construction alone.
+
+## 290. A conditional budget for shared recursive work
+
+The exponent iteration in Section 264 can be replaced by a bound on
+the actual adaptive execution. Fix $N$ and its bit length $n$.
+An algorithm maintains a finite queue of unresolved states with
+weights $v_n(\sigma)\ge1$. When it processes $\sigma$, let $W$
+include all local bit work, retries, queries and bookkeeping, and
+let $\mathcal C$ be the multiset of newly scheduled states. A retry
+or unfinished continuation must be retained as a state.
+
+Suppose every step finishes almost surely, every processed state
+costs at least one operation, and, conditional on every reached
+history $\mathcal H$,
+
+$$
+ \mathbb E\left[\frac{W}{P(n)}
+            +\sum_{\tau\in\mathcal C}v_n(\tau)
+             \,\middle|\,\mathcal H\right]\le v_n(\sigma),
+ \qquad P(n)\ge1.
+$$
+
+If the initial total weight is at most $V_0$, then
+
+$$
+                         \mathbb E W_{\mathrm{total}}\le P(n)V_0.
+$$
+
+To prove it, add normalized work already spent to the total weight
+still in the queue. The displayed inequality makes its conditional
+expectation nonincreasing. Sum over any finite number of processed
+states and drop the remaining nonnegative queue weight. Monotone
+convergence gives the total bound. Since each processed state costs
+at least one operation, infinitely many steps have probability zero.
+Initialization must be charged as well.
+
+This permits correlated work and child sizes. With exact sharing,
+only genuinely new computations need appear among the children;
+every repeated lookup still contributes to $W$. Cached random
+samples require a separate proof that their reuse preserves the
+joint output law. The budget proves work and termination, while
+correctness and factor readout remain separate.
+
+Polynomial $P(n)$ and polynomial initial weight would give polynomial
+expected work. Weights $m^{C g(m)}$ for nondecreasing $g\ge1$,
+polynomially many initial states of sizes at most $n$, and polynomial
+$P(n)$ instead give $n^{C g(n)+O(1)}$. The
+[complete budget proof](../notes/expected-shared-bootstrap-budget.md)
+also writes the exact retry inequality. This is an ordinary
+conditional theorem; the current arithmetic constructions have not
+established its required budget. In particular, the source in
+Section 289 supplies paid trials and a precise admission event,
+rather than a recursive transformation of an arbitrary factorer.

@@ -39,6 +39,13 @@ the child condition $m^{g(n)}\le n^{g(n)-1}$ closes the analogous
 recurrence with $n^{O(g(n))}$ work. This includes the intermediate
 target $n^{O(\log\log n)}$ as well as a polynomial endpoint.
 
+The [adaptive shared-work criterion](expected-shared-bootstrap-budget.md)
+also permits random child sizes: conditional local work divided by
+$P(n)$ plus the weight of newly scheduled states must not exceed
+the processed state's weight. This gives expected total work at most
+$P(n)V_0$. Retries and all cache lookups are charged; the criterion
+is not another acquired factoring algorithm.
+
 The new [top-count estimate](top-pool-second-moment.md) proves
 $\mathbb E Z_p^2\le\tau_p+D^C\tau_p^2$ for the actual raw field law.
 It replaces the pool variance ceiling by a polynomial one while
@@ -147,6 +154,9 @@ condition.
 | [Short signed exponent and expanded completion](short-integral-exponents.md) | Polynomial basis-reduction work, then $\mathrm{poly}(n,s,m,E,L)$ for $E=\max|e_i|$ | Actual determinant/diagonal-step bound; no assertion of uniformly small $E$ |
 | [All signature-eligible completion lifts](signature-conditioned-monic-completion.md) | $\mathrm{poly}(q,L_P,n)$ deterministic preprocessing and expected uniform sampling | Expanded degree-$q$ product and interpolant of coefficient bits $L_P$; empty families and actual component/helper ranks remain tested |
 | [Readout with $h$ independent helpers](several-kernel-unit-readout.md) | $n^{O(h+1)}$ for polynomial explicit data, times conditional model-acquisition cost | Actual generated rank at most $s+h-1$ and preserved private-root fibers |
+| [Square images with a supported exponent](adaptive-supported-exponent-source.md) | $\mathrm{poly}(n,s)$ expected work, then $\mathrm{poly}(n,s,|b|)$ for a common shift | Acquires $E=1$ and preserves all private fibers; canonical shifts $0\le b\le s+1$ have no whole no-real completion for $s\ge11$ |
+| [Two supported directions and all bounded triples](two-supported-exponent-source.md) | $\mathrm{poly}(n,s,E_*)$ expected source and complete family search; at most $(2E_*+1)^3$ triples | Simultaneous CRT keeps polynomial heights; all no-real completion lifts are acquired, but a proper factor or nonempty family needs a useful rate |
+| [Exact helper-rank exception catalogue](helper-rank-exception-catalogue.md) | $\mathcal L^{O(m^2+1)}$ deterministic work, then exact uniform sampling on the retained signature family | Fixed $m$ is polynomial; the retained set can be empty; the one-helper supported source already has automatic rank one |
 
 For the completed polynomial the sufficient component condition is
 $d_j+r_j\le2s+2h_j$, with helper rank measured in that component.
@@ -156,6 +166,16 @@ the signature selector now imposes the whole real-root condition
 over all congruent lifts. Nonemptiness and actual component/helper
 rank remain separate. The one-helper case retains its sharper
 order cap $8D^3B$.
+
+The supported source's canonical whole-signature family is
+[proved empty](supported-source-central-obstruction.md) in the stated
+range; a positive admission probability is therefore not a premise
+available for that policy. Its component criterion can still hold
+outside the whole no-real target. For the general helper catalogue,
+the alternative cost is $(\rho')^{-1}(nE_*)^{O(m^2+1)}$, with
+$\rho'$ the rate of a proper factor or a nonempty retained family.
+The cheaper rank-testing route remains available when it has a proved
+admission rate.
 
 More explicitly, assume compact acquisition and all seed/lift/helper
 generation have uniform history-conditional expected work polynomial

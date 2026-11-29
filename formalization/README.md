@@ -1863,7 +1863,19 @@ keeps local-order construction, residue matching, complete exponent
 kernels, lattice reduction, sampling and all algorithmic costs outside
 these algebraic statements.
 
-The library now has 268 theorem-bearing modules
+## Literal supported-exponent interpolation
+
+[SupportedExponentInterpolation](Wimmelbilder/SupportedExponentInterpolation.lean)
+derives the values of an actual finite-product polynomial at its base
+quadratic root and every shifted quadratic root. The root equation
+supplies the inverse and power cancellation; the initialized coefficient
+product supplies the base value. All six identities hold in an arbitrary
+commutative ring, including rings with zero divisors. The
+[scope](../notes/supported-exponent-interpolation-formalization.md)
+keeps monic remainder compression, source acquisition, root distributions,
+signature restrictions and complete costs outside these finite claims.
+
+The library now has 269 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

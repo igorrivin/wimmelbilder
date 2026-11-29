@@ -73,6 +73,15 @@ while preserving the original conditional root law. The present
 children have bit sizes proportional to $n$ and do not satisfy the
 bounded-$g$ condition.
 
+The [shared-work budget](expected-shared-bootstrap-budget.md)
+gives an alternative in expectation, without a worst-case child-size
+bound. Conditional local work plus newly scheduled potential must
+fit within the current state's potential. Exact reuse can remove
+duplicate evaluations, but all lookups, failed attempts and continuations
+remain charged. Its consequence is a total mean at most $P(n)V_0$;
+constructing a tensor procedure with polynomial $P(n)V_0$ and the
+correct output law would complete this alternative.
+
 The fixed-degree field branch now has an acquired
 [unit basis and bounded-height search](cubic-unit-saturation.md).
 With the supplied full-rank short units, it enumerates all admissible
@@ -230,6 +239,34 @@ Numerically small periods and rejection sampling of completion lifts
 are no longer required. The dimension/diagonal terms in the
 short-vector bound remain charged. No smaller-child recurrence is
 inferred from these operations.
+
+The [joint supported source](adaptive-supported-exponent-source.md)
+now acquires the private-root images and a short noncommon exponent
+together, in polynomial expected work and without a period. Its one
+coordinate helper is automatically non-torsion. However, the
+[canonical-shift theorem](supported-source-central-obstruction.md)
+excludes the whole no-real target for every $0\le b\le s+1$ when
+$s\ge11$. Continuing this branch requires a changed lift or relative
+pattern, a shift outside the range, or direct admission of a smaller
+eligible component. It cannot rest on a positive probability for the
+excluded family.
+
+The selected [two-direction source](two-supported-exponent-source.md)
+now makes that change concretely. Its simultaneous CRT acquires
+$e_1,e_2$ and the common direction with polynomial heights. A
+polynomial cap on $(b,\kappa_1,\kappa_2)$ gives a polynomial expected search
+over their actual interpolants and complete no-real lift families.
+The next theorem must bound the chance of a proper factor or at
+least one nonempty acquired family. Smaller components outside that
+target need a separate paid selection rule. This is a specified admission
+event, not a request for another coefficient-search algorithm.
+
+For more helpers, the
+[exact rank-exception catalogue](helper-rank-exception-catalogue.md)
+removes deficient parameters from the acquired signature family in
+$\mathcal L^{O(m^2+1)}$ work. This yields an exact retained-family
+sampler; nonemptiness remains the source condition. It is polynomial
+for fixed $m$ and is not needed for the automatic one-helper rank.
 
 There is now a second way to finish the represented rows:
 [pool their residual ideals](gcd-free-ideal-refinement.md). Saturation

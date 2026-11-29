@@ -279,6 +279,7 @@ MODULES = (
     'ExponentComponentDigits',
     'PrincipalUnitFiltration',
     'ConductorUnitDescent',
+    'SupportedExponentInterpolation',
 )
 
 
