@@ -71,6 +71,15 @@ For odd $a_0$, [determinants](notes/odd-fiber-determinant-readout.md)
 give public roots directly. The remaining source task is to acquire
 the global roots and a nonfull fiber at a proved paid rate.
 
+A [public trace reader](notes/order-fiber-fourier-readout.md) now
+acquires public roots for the Fourier-support span before using any
+saved private signs. On a nonfull fiber, at most $2a_0-1$ masks
+suffice for one root or a factor. A larger
+shared list of at most $(k+1)a_0^2$ traces acquires the entire
+Fourier-span root basis. Its rank $r$ gives comparison failure
+$2^{-r}$, with $r\ge k-v_2(a_0)$. This is deterministic polynomial
+readout of the acquired fiber; its source cost remains included.
+
 ## The construction
 
 The starting construction samples factored ideals, squares their classes,

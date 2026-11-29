@@ -17,6 +17,17 @@ This gives $2\mu/\rho$ expected work. For odd $a_0$, the
 [determinant reader](odd-fiber-determinant-readout.md) supplies public
 roots directly and gives failure $2^{-k}$. Both operations retain the
 full cost of acquiring their global roots.
+
+The [trace projection](order-fiber-fourier-readout.md) makes the
+readout public and deterministic. The $v_2(a_0)+1$ coordinate
+subcube has at most $2a_0-1$ nonzero masks and must contain a
+nonzero trace. Its bounded integer coefficient yields a root
+or factor by gcd tests. A monomial basis and a shared Gram-trace
+list then acquire the entire Fourier-span root basis using at most
+$(k+1)a_0^2$ masks. The rank is computed, not supplied as an
+oracle, and gives exact failure $2^{-r}$ on the final private
+comparisons. This completes the parity projection from an acquired
+nonfull fiber; the source still has to produce that fiber and roots.
 The [fixed-curve cover proof](simultaneous-square-cover-degree.md)
 rules out one rational-pencil constructor below degree $2^k$;
 varying coefficients, isolated points and small actual $a_0$ remain

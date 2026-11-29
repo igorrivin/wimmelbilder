@@ -2179,7 +2179,16 @@ derive rational bounds and prove that the least natural comparison
 constant is $116918$. All analytic range checks, source costs,
 recursive calls and expected-work conclusions remain ordinary.
 
-The library now has 299 theorem-bearing modules
+[BinaryTraceMask](Wimmelbilder/BinaryTraceMask.lean)
+defines the actual integer Walsh coefficients on every binary cube.
+It proves character orthogonality, inversion at zero, divisibility
+of the total when all nonzero coefficients vanish, and existence of
+a nonzero mask when that divisibility fails. The four
+[checked statements](../notes/binary-trace-mask-formalization.md)
+leave the algebra-trace interpretation, bounded gcd scan, Gram
+full-span acquisition and expected work ordinary.
+
+The library now has 300 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

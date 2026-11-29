@@ -310,6 +310,7 @@ MODULES = (
     'DescentLedgerThreshold',
     'SupportTranslationFibers',
     'RetunedShapeLedger',
+    'BinaryTraceMask',
 )
 
 

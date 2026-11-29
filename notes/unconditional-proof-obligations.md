@@ -25,6 +25,17 @@ The actual translation-fiber and stabilizer counts are also
 Order acquisition, the occupied tree and probability interpretation
 remain ordinary.
 
+The [public trace theorem](order-fiber-fourier-readout.md) strengthens
+this interface further. On a nonfull fiber it deterministically acquires
+a public root from at most $2a_0-1$ masks, or the entire Fourier-support span from at
+most $(k+1)a_0^2$ shared traces, with all magnitude scans charged.
+Its computed rank $r$ gives exact private-comparison failure
+$2^{-r}$ and satisfies $r\ge k-v_2(a_0)$.
+Public parity-root projection is therefore polynomial for the supplied
+package. A scalar retraction of the whole quotient is not required
+or acquired. Producing the package at a useful paid rate remains
+the source obligation.
+
 The immediate controlled-source obligation is a uniform lower bound on
 
 $$

@@ -22,6 +22,17 @@ Odd $a_0$ also permits a
 [public determinant readout](odd-fiber-determinant-readout.md).
 Reusing parities after a failed full tree cannot change its equal
 normalized supports; it supplies no fresh trial.
+
+The [public trace construction](order-fiber-fourier-readout.md)
+now acquires the entire Fourier-support span of public roots before any private
+comparison. A shared list of at most $(k+1)a_0^2$ traces gives the
+exact Fourier span, with computed rank $r\ge k-v_2(a_0)$.
+The resulting independent public roots give failure $2^{-r}$.
+A smaller deterministic list of at most $2a_0-1$ masks already
+guarantees one root on a nonfull fiber. Thus there is no remaining
+separator or private-retraction search inside this readout.
+The arithmetic constructor still must acquire its global-root
+package and a nonfull fiber with a proved complete expected cost.
 The [simultaneous-cover theorem](simultaneous-square-cover-degree.md)
 excludes a fixed-coefficient rational pencil in the degree-only
 sufficient range, while leaving isolated points, changing coefficients
