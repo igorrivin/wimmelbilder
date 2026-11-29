@@ -229,3 +229,4 @@ import Wimmelbilder.ProductWindowCandidates
 import Wimmelbilder.EndpointTangentCollars
 import Wimmelbilder.CollarLineReadout
 import Wimmelbilder.CollarGramVolume
+import Wimmelbilder.FixedSlabGram

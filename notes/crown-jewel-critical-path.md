@@ -810,3 +810,55 @@ that resolves multiple noncollinear pieces or produces a verified
 factor without completing a false root. Its construction and total
 fixed-input work must be proved before it can replace the current
 cube-root upper bound or yield polynomial expected complexity.
+
+## 16. Acquire a slab family jointly, then connect its law to the target
+
+For a fixed rational parent polygon, the
+[common-index Gram construction](fixed-slab-gram-acquisition.md)
+now acquires $A(l,r)=\sum_{l\le j<r}\Gamma(S_j)$ for equal-width
+slabs in polynomial complete binary-input work. Its seven-variable
+triple representation and degree-four weight lift use only a constant
+number of unweighted lattice counts in dimension at most eleven.
+The signed quotient and finite fiber/aggregate identities are
+Lean-checked; the actual count acquisition is an ordinary proof.
+
+This permits exact range skipping, enumeration of the $H$ positive
+slabs in $O(1+H\log(K+1))$ acquired calls, and an exact sampler with
+$\Pr(j)=\Gamma(S_j)/A(0,K)$, when $A(0,K)>0$, in polynomial expected
+work. The binary slab count does not force a numerical-$K$ preparation loop. These are
+completed collective operations, with their input and output bits paid.
+
+The next arithmetic task is to connect a collective operation to factor
+progress. Zero-Gram slabs may contain the factor, so the range-skipping
+test cannot discard them from a factor search. A sampler supported only
+on positive-Gram slabs may miss the target entirely. Separately, the
+new tangent at $a+jw$ contains $j^2Q$; it is not a linear constraint
+in the shared integer variables. Thus the present count does not yet
+acquire the correlated mean for the changing collar family.
+
+The two concrete options are a joint resolver for the retained affine
+slabs, or an acquired extension that incorporates the indexed collar
+geometry and proves a useful search law. Any randomized extension must
+bound expected total charged work for each fixed $N$. Merely drawing
+from the acquired geometric weight does not supply that bound.
+
+A concrete candidate for the first option is recorded in the
+[algebraic leaf working note](algebraic-collar-leaf-search.md).
+Moments through degree $2D$ acquire a vanishing polynomial of degree
+at most $D$ whenever one exists, with polynomial work in the numerical
+$D$ and input bits. Stripping the known factor $PQ-N$, a weighted
+target readout and univariate root isolation then resolve that whole
+candidate set. When every singleton slab admits a degree-$D$ relation,
+applying this operation to consecutive slab unions costs
+$O(1+B_D\log(K+1))$ calls, where $B_D$ is the minimum number
+of consecutive blocks admitting such relations. The algorithm does not
+need that partition as input. This is an ordinary working proof;
+the new algebraic resolver is not Lean-formalized.
+
+For a public family that retains the target, polynomial degree and
+description bounds together with polynomial expected preparation and
+$\mathbb E B_D\le\mathrm{poly}(n)$ would suffice. The small-cover
+estimate is not established. Merely adding polynomial-degree tests to
+the old per-piece collar search still leaves the proved coarse-grid
+obstruction. The useful next theorem must concern a shared
+family and its actual relation-cover cost.

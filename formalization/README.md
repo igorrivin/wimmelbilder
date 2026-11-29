@@ -1446,7 +1446,19 @@ remain ordinary proofs, as does the separate
 No useful mean-progress or expected factoring bound is asserted by this
 module.
 
-The library now has 231 theorem-bearing modules
+[FixedSlabGram](Wimmelbilder/FixedSlabGram.lean) checks signed integer
+division as the actual half-open slab test, then derives the fiber Gram
+identity, common-index aggregation and its linear-inequality encoding.
+The [scope](../notes/fixed-slab-gram-formalization.md) retains repeated
+labels, empty fibers and all denominator guards. The ordinary
+[joint acquisition](../notes/fixed-slab-gram-acquisition.md) lifts the
+degree-four weight to a constant number of fixed-dimensional unweighted
+lattice counts. Its range queries, sparse listing and exact Gram-weighted
+sampler do not require an initial loop over every slab. These acquisition
+and complexity claims, and rational parameter conversion, remain
+ordinary; the module does not resolve factors in zero-Gram slabs.
+
+The library now has 232 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

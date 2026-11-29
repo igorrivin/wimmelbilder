@@ -72,6 +72,12 @@ It also acquires an exact Gram statistic and derives a correlated
 three-point refinement law. A faster construction must use additional
 collective resolution or a different verified search law.
 
+Section 233 acquires the aggregate Gram mass over any binary index
+range of equal-width slabs in one fixed polygon. It gives an exact
+Gram-weighted sampler with polynomial expected work, without first
+visiting every slab. Indexed nonlinear collars and collective factor
+resolution in zero-Gram slabs remain separate arithmetic tasks.
+
 One route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
 A sufficient bounded-attempt interface is polynomial cost and inverse-polynomial success probability. More generally, fresh restarts require a polynomial ratio of mean trial cost to success probability; individual trials may be expensive. Section 24 proves this distinction and a truncation criterion. Efficient arithmetic alone does not establish the success bound.
@@ -17262,3 +17268,85 @@ and the same affine-only exit rule, the modified finite offset policy
 still has the stated lower bound. The next faster construction needs
 an operation that resolves or combines such noncollinear regions
 without paying for their complete separate exploration.
+
+## 233. Joint Gram acquisition across a fixed polygon
+
+The Gram statistic can be acquired across many pieces at once when
+they share a fixed rational polygon. Let $S$ be its integer points with
+$1\le P,Q<T=2^n$ and $P$ odd. Supply a rational $a$, a rational $w>0$ and a positive
+integer $K$ in binary, and define
+
+$$
+ S_j=\{(P,Q)\in S:a+jw\le P<a+(j+1)w\},\qquad 0\le j<K.
+$$
+
+For every integer range $0\le l\le r\le K$, we can compute
+
+$$
+                         A(l,r)=\sum_{j=l}^{r-1}\Gamma(S_j)
+$$
+
+in polynomial bit work in the complete binary input, including the
+polygon facets and $T$. In particular the cost is polynomial in
+$\log(K+1)$, without an initial loop through the numerical $K$ slabs.
+
+To prove this, use seven integer variables
+$(u_1,Q_1,u_2,Q_2,u_3,Q_3,j)$ and put $P_i=2u_i+1$.
+Require each point to lie in the original polygon and box, impose
+$l\le j<r$, and impose the same slab inequalities on all three points.
+These constraints are affine because the polygon, $a$ and $w$ are
+fixed. Clear positive denominators and decrease strict integer upper
+bounds by one. The resulting bounded rational polytope $\mathcal P$
+has the exact integer-point identity
+
+$$
+ 6A(l,r)=\sum_{z\in\mathcal P\cap\mathbb Z^7}
+ \big((P_2-P_1)(Q_3-Q_1)-(Q_2-Q_1)(P_3-P_1)\big)^2.
+$$
+
+Every admitted ordered triple has one common slab index. Repeated
+points contribute zero. Signed integer division, the actual fiber Gram
+sum, common-index aggregation and the linear slab encoding are
+[Lean-checked](../notes/fixed-slab-gram-formalization.md).
+
+The square has at most 36 terms before combining, each a signed
+coefficient times a degree-four monomial in positive physical
+coordinates. For each coordinate occurrence $x$ in a monomial,
+introduce an independent integer $z_x$ satisfying $0\le z_x<x$.
+The number of these auxiliary choices is exactly that monomial.
+Thus a constant number of unweighted rational-polytope counts in
+dimension at most eleven acquires the whole sum. Fixed-dimensional
+lattice counting has polynomial binary-input cost; the
+[full acquisition proof](../notes/fixed-slab-gram-acquisition.md)
+gives the precise external ingredient and accounts for the construction.
+There are fewer than $T^6$ base triples, each weight is less than
+$T^4$, and each triple has at most one slab index. Output and
+returned lifted-count lengths are therefore $O(n)$. The lattice
+counter's internal rational data have polynomial length in the full input.
+
+Nonnegativity now supports two joint operations. If $H$ slabs have
+positive Gram value, bisecting index ranges and discarding zero totals
+lists all of them in $O(1+H\log(K+1))$ polynomial-cost queries.
+This is a bound in terms of the actual number of outputs, not an upper
+bound on that number. Alternatively, when $A=A(0,K)>0$, draw an
+exact uniform rank $R\in\{0,\ldots,A-1\}$ and descend by cumulative
+left-range masses. This uses at most $\lceil\log_2K\rceil$ queries
+and returns
+
+$$
+                            \Pr(j)=\frac{\Gamma(S_j)}{A}.
+$$
+
+Since $A\le\Gamma(S)<4T^{10}$, rank generation uses $O(n)$ bits
+per draw and fewer than two draws in expectation. Hence this sampler
+has polynomial expected total bit work for every fixed input.
+
+This acquired probability law measures noncollinearity. A factor may
+lie in a zero-Gram slab: width-one vertical slabs all have zero Gram
+value, even when their union contains the factor pair. Skipping a zero
+range therefore does not resolve the product equation there. Nor does
+the linear encoding cover the changing indexed collars. For example,
+the tangent at $c_j=a+jw$ requires
+$Qc_j^2\ge N(2c_j-P)$, with a surviving $j^2Q$ term. A collective
+factor readout must handle these remaining arithmetic constraints;
+the fixed-polygon sampler alone supplies no success bound for it.

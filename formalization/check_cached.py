@@ -242,6 +242,7 @@ MODULES = (
     'EndpointTangentCollars',
     'CollarLineReadout',
     'CollarGramVolume',
+    'FixedSlabGram',
 )
 
 

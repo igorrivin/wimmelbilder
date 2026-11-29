@@ -213,6 +213,18 @@ by a useful collective progress law. Polynomial expected work for a
 constructed complete readout remains sufficient; the new task must
 resolve or combine noncollinear regions beyond the ruled-out policy.
 
+One such joint operation is now acquired for
+[equal-width slabs of a fixed polygon](fixed-slab-gram-acquisition.md).
+Their range Gram sum is one shared-index lattice count, reducible to
+constant-dimensional unweighted counts with a degree-four monomial
+lift. It supports exact Gram-weighted sampling in polynomial expected
+work, even when the numerical slab count is exponential. This removes
+separate slab enumeration for that statistic. It does not resolve the
+factor equation in the zero-Gram slabs, and new indexed tangent/secant
+constraints are nonlinear in the shared index. Either a collective
+target readout or a useful fixed-input progress law must still address
+those constraints.
+
 Reprioritize when a construction reduces the proved joint readout cost
 or establishes a useful new progress law. An arithmetic control needs
 its acquired mean and a quantified residual or progress bound;
