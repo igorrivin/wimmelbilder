@@ -16208,3 +16208,127 @@ Nor does the approximation proved at one root embedding automatically
 remain valid at all its conjugates. The entry theorem removes one
 arithmetic acquisition cost; a polynomial total-work coefficient
 construction remains to be proved.
+
+## 225. What importance weighting must remove from the Fourier readout
+
+Polynomial entry acquisition makes frequency sampling concrete. Its
+expected-work analysis must still account for the arithmetic mass away
+from the queried coefficient. This mass cannot in general be removed
+by changing the single-frequency sampling probabilities.
+
+For a retained rectangle, let $a_s$ count its pairs with integer
+product $s$, and choose $M$ larger than every product and the target
+$N$. Put
+
+$$
+ K(\tau)=\sum_s a_s\chi_M(s\tau),\qquad
+ X_\tau=\mathrm{Re}\bigl(\chi_M(-N\tau)K(\tau)\bigr),\qquad
+ C=a_N=\frac1M\sum_\tau X_\tau.
+$$
+
+For any positive proposal probabilities $q_\tau$ summing to one,
+the importance sample $Y=X_\tau/(Mq_\tau)$ satisfies
+
+$$
+ \mathbb E_qY=C,\qquad
+ \mathbb E_qY^2\ge\left(\frac1M\sum_\tau|X_\tau|\right)^2,
+ \qquad
+ \mathrm{Var}_q(Y)\ge
+ \left(\frac1M\sum_\tau|X_\tau|\right)^2-C^2.
+$$
+
+The bound follows from finite Cauchy--Schwarz and is sharp when the
+proposal is proportional to $|X|$ on its nonzero support.
+[FourierImportance.lean](../formalization/Wimmelbilder/FourierImportance.lean)
+checks the actual estimator's mean, second moment and variance
+identities and inequalities for positive proposals. The arithmetic
+application and zero-support extension are ordinary; see the
+[formal scope](../notes/fourier-importance-formalization.md).
+
+A large non-target product coefficient gives an actual lower bound
+on that absolute mean. Character orthogonality gives
+
+$$
+ \widehat X(m-N)=\frac{a_m+a_{[2N-m]_M}}2\ge\frac{a_m}2,
+ \qquad
+ \frac1M\sum_\tau|X_\tau|\ge\frac{a_m}2.
+$$
+
+Such a coefficient exists even in broad odd factor boxes. Take odd
+$P\in[A,2A)$ and $Q\in[B,2B)$, with
+$\min(A,B)\ge2^{\eta n}$ for a fixed $\eta>0$ and
+$A,B\le N$. Bertrand's theorem supplies an odd squarefree
+$m_0\le\min(A,B)/64$ with $k=\Omega(\sqrt n)$ distinct primes.
+Some multiplicative bin $[a,9a/8)$ contains at least
+$2^k/O(\log m_0)$ of its divisors. Let $L$ and $R$ be the least
+odd integers at least $5A/(4a)$ and $5Ba/(4m_0)$.
+For every divisor $d$ in that bin,
+
+$$
+                    P=Ld,\qquad Q=R m_0/d
+$$
+
+lies in the stated box. Indeed the rounding increments are less than
+two, so
+
+$$
+ \frac{5A}{4}\le P<\frac{369A}{256}<2A,
+ \qquad \frac{10B}{9}<Q<\frac{41B}{32}<2B.
+$$
+
+All these distinct pairs have product $m=LRm_0$. For $k\ge3$
+this product is not the queried semiprime. Thus $a_m$ and the
+uniform absolute mean grow as $2^{\Omega(\sqrt n)}$ up to
+polynomial factors, while $C\le4$. Every single-frequency importance
+proposal consequently has superpolynomial variance on this family.
+The [full readout argument](../notes/fourier-readout-acquisition.md)
+also covers polynomial small-row removal and polynomial-size dyadic
+coset batches. It keeps the actual intervals and the fixed target $N$.
+
+This is a moment bound for the specified estimators. It is not a
+factoring-time lower bound or a statement about arbitrary correlated,
+biased or nonlinear readouts. An acquired control $V_\tau$, with
+acquired mean $\mu$, has the more precise obligation
+
+$$
+ \mathrm{Var}\left(\mu+
+       \frac{X_\tau-V_\tau}{Mq_\tau}\right)
+ \ge |\widehat X(d)-\widehat V(d)|^2-(C-\mu)^2.
+$$
+
+If the residual mean and desired variance are polynomially bounded,
+the control must match the large witness coefficient to polynomial
+additive error. Its values, mean and proposal normalization must all
+be acquired; a formula for pointwise entries alone supplies none of
+these averages.
+
+One part of the final trace does have an exact closed form. For
+$[s]_M\in[0,M)$,
+
+$$
+ F_M(s)=\frac1M\sum_{t=1}^{M-1}
+          \frac{\chi_M(-st)}{1-\chi_M(t)}
+       =\frac{M-1-2[s]_M}{2M}.
+$$
+
+Pairing opposite frequencies gives the value at zero; successive
+differences are $-1/M$ until the wrap. For a unit $P$ and
+$s=[NP^{-1}]_M$, this yields
+
+$$
+ \frac TM+F_M(s)-F_M(s-T)=[s<T],\qquad 0<T<M.
+$$
+
+Choosing $T=2^n>N$ and $M=T^2$ makes every odd input a unit.
+For odd $N$, even inputs cannot contribute, and $PQ<M$ prevents
+aliasing. The raw all-divisor prefix count is therefore the existing dyadic
+inverse-window count
+
+$$
+ \#\{P\in I:P\text{ odd},\ [NP^{-1}]_{2^{2n}}<2^n\},
+ \qquad I\subseteq[1,2^n).
+$$
+
+The trace has removed its reciprocal denominator. Acquiring the sum
+of these inverse-window indicators with polynomial total expected
+work is still required.

@@ -404,6 +404,32 @@ useful fixed-input sampling law. The
 [correlated modulus calculation](native-arithmetic-gate-compiler.md)
 supplies the exact product and prefix identities needed for that readout.
 
+Exact reciprocal tracing now identifies the remaining scalar condition.
+With $T=2^n>N$ and $M=T^2$, intersect the requested prefix with
+$[1,T)$ and call the result $I$. Oddness makes the relevant inputs
+units, and the raw all-divisor count is precisely
+
+$$
+ \#\{P\in I:P\text{ odd},\ [NP^{-1}]_{2^{2n}}<2^n\}.
+$$
+
+This reconnects the native route to the existing dyadic inverse-window
+problem. The trace itself is evaluated; the sum of those indicators is
+still unacquired.
+
+The [actual readout analysis](fourier-readout-acquisition.md) also shows
+that ordinary importance weighting cannot supply a polynomial variance
+bound on broad factor boxes. A non-target product has exponentially many
+in $\sqrt n$ retained divisor pairs, forcing a large uniform absolute
+mean, even on odd boxes and after polynomial-size dyadic coset batches.
+This is a lower bound on the stated estimators' moments, not on arbitrary
+readout time. An arithmetic control that achieves polynomial variance
+and has polynomially bounded residual mean must match these large
+non-target coefficients; its values, mean
+and proposal normalization must all be acquired. The next native result
+must price that additional arithmetic, another useful joint contraction,
+or a different progress law.
+
 **A useful randomized contraction.** The present native independent-edge
 sampler has polynomial acquisition cost but exponentially large variance,
 even after the exact inverse-transform elimination. The translated-crossing

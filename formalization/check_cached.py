@@ -232,6 +232,7 @@ MODULES = (
     'BilinearCharacterSum',
     'CompletePeriodCharacterJoin',
     'CharacterBandKernel',
+    'FourierImportance',
 )
 
 

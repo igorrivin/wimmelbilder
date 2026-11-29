@@ -1359,7 +1359,14 @@ band estimates, lattice generating functions, precision and polynomial
 bit-cost theorem remain ordinary; see
 [the scope](../notes/character-band-kernel-formalization.md).
 
-The library now has 221 theorem-bearing modules
+[FourierImportance](Wimmelbilder/FourierImportance.lean)
+derives the actual finite importance sample's normalized mean, second
+moment, Cauchy bound and centered variance. Positive proposal weights
+and the original index count are explicit. The Fourier coefficient
+witnesses, arithmetic constructions and readout implications remain
+ordinary; see [the scope](../notes/fourier-importance-formalization.md).
+
+The library now has 222 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
