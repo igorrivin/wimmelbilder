@@ -281,6 +281,7 @@ MODULES = (
     'ConductorUnitDescent',
     'SupportedExponentInterpolation',
     'SupportedCrossCoprimality',
+    'ReciprocalQuadraticProduct',
 )
 
 

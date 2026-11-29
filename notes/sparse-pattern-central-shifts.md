@@ -163,3 +163,10 @@ component-selection rule outside the whole nonnegative target.
 All statements in this note are ordinary algebraic and real-variable
 proofs. They do not assert a new Lean theorem, a source rate, or a
 complete factoring bound.
+
+For the actual clustered two-supported source, the later
+[nonnegative exclusion](two-supported-nonnegative-obstruction.md)
+is stronger: the entire natural shift range is empty for $s\ge12$.
+The generic sparse-pattern theorem above remains valid for its broader
+coefficient hypotheses; its five-candidate bound is no longer an open
+admission target for that particular source.

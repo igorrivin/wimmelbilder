@@ -23171,8 +23171,9 @@ except for the first inverse, whose constant term is
 $\sum_{i\ge3}C_i>1$. Nonnegative powers below $d$ are monomials
 and cannot have both the required degree and constant term.
 The [exact remainder proof](../notes/two-supported-square-obstruction.md)
-covers every signed $b$. Other repeated-factor parameters and
-nonnegative polynomials that are not squares remain possible.
+covers every signed $b$. This argument alone does not exclude other
+repeated factors. Section 295 supplies the stronger actual-source
+degree argument and rules them out as well.
 
 The fully acquired admission event is now a proper-factor exit,
 a nonempty labeled nonnegative completion family, or a usable
@@ -23219,11 +23220,293 @@ $$
                                s-4<2b<s+6.
 $$
 
-Thus the nonnegative search inside the natural common-shift range
-needs at most $5(2E_*+1)^2$ labeled candidates. This does not
+Thus these generic estimates leave at most $5(2E_*+1)^2$ labeled
+candidates. The actual clustered source admits the stronger exclusion
+in Section 294. Neither argument can
 prune the critical-component branch: a sign-changing completion
 may have an eligible smaller factor even when nonnegativity
 is impossible. Nor does it exclude shifts outside $[0,s+1]$.
 All interval, critical-component and central-shift conclusions
 in these sections are ordinary proofs; the finite Lean scopes
 remain those explicitly linked above.
+
+## 294. The clustered source excludes the whole natural nonnegative range
+
+For the actual two-supported CRT source, assume $s\ge12$ and
+$0\le b\le s+1$. There is no globally nonnegative completion for
+any integer pair $(\kappa_1,\kappa_2)$. This holds before imposing
+the modular completion congruence.
+
+Write $m=s-2$, $u=aN$ and $C=C_1=aBT$. The successful source
+has $N>256s^2$ and
+
+$$
+ C\ge(6u)^m,\qquad C\le C_i\le C+3su\le3C/2.
+$$
+
+Common coefficient gaps are at least $u$. Their positive quadratic
+roots lie in $[1/(3C),1/C]$ and are separated by at least
+$u/(9C^2)$; their negative roots have absolute values in $[C,2C]$
+and separation at least $u/2$. An exceptional positive root $x$
+is within $3su/C^2$ of every common positive root.
+
+If $F\ge0$, complex conjugate factorization writes $F=U^2+V^2$
+with real $U,V$ of degrees at most $s+1=m+3$. Interpolate this
+vector at the $m$ common positive roots and four common negative
+roots. At every such node $\xi$, its norm is
+$\sqrt{F(\xi)}=|\xi|^b$. The actual Lagrange weights give
+
+$$
+ \sqrt{F(x)}
+ \le81m(27s)^{m-1}C^{-b}
+    +2048(3s)^m3^b u^{m-3}C^{b+3-3m}.
+$$
+
+If $\kappa_i\le-1$ at this exceptional slot, the prescribed value
+instead gives
+
+$$
+ \sqrt{F(x)}=x^{b+\kappa_i}
+       \ge x^{b-1}\ge3^{-b}C^{1-b}=:M.
+$$
+
+This estimate also holds at $b=0$. Dividing the two interpolation
+terms by $M$ bounds them respectively by
+
+$$
+ 81\left(\frac{81s}{6N}\right)^m<2^{-63},
+ \qquad
+ 2^{21}\left(\frac{27s}{6N}\right)^m<2^{-69}.
+$$
+
+Their sum is less than one, a contradiction. Thus both exceptional
+increments are nonnegative. The reciprocal
+$Y^{2s+2}F(-1/Y)$ has common shift $s+1-b$ and opposite
+exceptional increments, in the same geometry. Applying the argument
+again forces $\kappa_1=\kappa_2=0$.
+
+It remains to exclude the diagonal. The zero-exception integer-node
+argument gives $s-2<2b<s+4$. After reciprocation, the cases are
+$2b=s$ for even $s$, and $2b=s-1$ or $s+1$ for odd $s$.
+Set
+
+$$
+ z=Y-Y^{-1},\qquad w=Y+Y^{-1},\qquad
+ \Pi(z)=\prod_i(z+C_i).
+$$
+
+The literal identity $H(Y)=Y^s\Pi(z)$ gives
+$F=Y^{2b}+H(Y^2+tY+(-1)^s)$. The branches $Y>0$ and
+$-Y^{-1}$ have the same $z$ and opposite $w$.
+
+For odd $s$, both surviving shifts require
+$1+(z+t)\Pi(z)\ge0$ for every real $z$. At $z=-C_4+1$
+and $z=-C_5+1$, the integer products have signs minus and plus
+and magnitudes at least one. They force
+
+$$
+ t\le C_4-1+|\Pi(-C_4+1)|^{-1},
+ \qquad
+ t\ge C_5-1-\Pi(-C_5+1)^{-1},
+$$
+
+contradicting $C_5-C_4>2$. For even $s$, the branches require
+$1+Y(w+t)\Pi(z)\ge0$ and
+$1+Y^{-1}(w-t)\Pi(z)\ge0$. At $z=-C_4+1$, write
+$\Pi(z)=-A$ with $A\ge1$. Weighting the inequalities by
+$Y^{-1}$ and $Y$ and adding gives $w(1-2A)\ge0$, impossible
+because $w>0$.
+
+The [full proof](../notes/two-supported-nonnegative-obstruction.md)
+derives the root and interpolation estimates and all boundary cases.
+The [reciprocal finite core](../notes/reciprocal-quadratic-product-formalization.md)
+is Lean-checked: it proves the actual products, even normalization
+and scalar even/odd bracket consequences. The source geometry,
+sum-of-squares interpolation and whole exclusion remain ordinary
+proofs.
+
+The nonnegative admission event therefore has probability zero
+throughout this natural range. Increasing the exceptional-exponent
+cap or reseeding does not change that conclusion. Shifts outside
+the range and different coefficient geometries are not excluded.
+The next section separately settles the critical family and acquires
+a search for squarefree reducible completions.
+
+## 295. Component norms acquire the remaining reducibility parameter
+
+For $s\ge4$, every irreducible factor of an actual two-supported
+completion has degree at least $s$. To see this, all coefficient gaps exceed two:
+the source's ordered cross-pair lcm contains $w_4-w_3+1\ge N+2$,
+so even the smallest gap $C_2-C_1=a$ exceeds two.
+
+For a monic irreducible factor $f$ of degree $d$, its constant term
+is $\pm1$. Define
+
+$$
+ R_f(Z)=\mathrm{Res}_Y(f(Y),Y^2+ZY-1).
+$$
+
+This is an integer polynomial of degree $d$, with leading coefficient
+$(-1)^d f(0)=\pm1$. Its values at all $C_i$ are $\pm1$, because
+the full completion has resultant one with every quadratic. Two
+opposite signs would force $C_i-C_j$ to divide two. Thus all values
+have one sign $\epsilon$, and $R_f-\epsilon$ has $s$ distinct roots.
+Hence $d\ge s$.
+
+For $s\ge6$, three factors counted with multiplicity would exceed
+degree $2s+2$. A repeated factor would therefore make the whole
+completion a square, already excluded. Every actual completion is
+squarefree, for every signed exponent triple and integer parameter.
+In particular its integer critical-parameter family is empty. Any
+reducible completion has two distinct factors of degrees
+$(s,s+2)$ or $(s+1,s+1)$. Components of degree at most $s+1$
+are eligible automatically; a degree-$s+2$ component is eligible
+unless it is totally real. The actual modular-root gcd tests still
+determine which component may be used.
+
+There is now a finite selector for reducibility. Put
+
+$$
+ M(Z)=\prod_i(Z-C_i),\qquad
+ R_F(Z,T)=\mathrm{Res}_Y(F_T(Y),Y^2+ZY-1),\qquad
+ Q_T=\frac{R_F-1}{M}.
+$$
+
+The quotient is integral since $R_F(C_i,T)=1$ identically.
+At a root $y$ of $Y^2+ZY-1$,
+$J(y)=(-1)^s M(Z)y^{s+1}$. Therefore
+$[T^2]R_F=(-1)^{s+1}M^2$, and
+
+$$
+ \mathrm{rem}_M Q_T=A^{(0)}(Z)+T A^{(1)}(Z)
+$$
+
+is affine in $T$. If $F_t=fg$ is reducible, its two component
+norm polynomials have the form
+$R_f=\epsilon+MU$ and $R_g=\epsilon+MV$, where
+$\deg U+\deg V=2$. Consequently
+
+$$
+ Q_t=\epsilon(U+V)+MUV,\qquad
+ [Z^j](A^{(0)}+tA^{(1)})=0\quad(3\le j<s).
+$$
+
+A nonzero slope fixes at most one rational value $t$. Its remaining
+equations, integrality, prescribed congruence and actual polynomial
+factorization are all checked in polynomial expanded work. Zero slopes
+and a nonzero constant exclude every parameter. It remains to understand
+when all slope coefficients above degree two vanish.
+
+For this purpose write $r_i=s+1-2e_i$ and
+$T_r(C)=y^r+(-1/y)^r$ in the quadratic order with coefficient $C$.
+The actual slope has values
+
+$$
+                      A^{(1)}(C_i)=(-1)^s T_{r_i}(C_i).
+$$
+
+For positive $r$, $(-1)^rT_r$ has nonnegative coefficients and degree
+$r$; also $T_{-r}=(-1)^rT_r$. When $|r|\ge3$, its third
+derivative has a fixed nonzero sign on the positive real line.
+The $s-2\ge4$ common slots therefore prevent a quadratic slope
+from agreeing with $T_{s+1-2b}$, by Rolle's theorem. Zero high
+slopes require $|s+1-2b|\le2$. Within the fixed parity, strict
+monotonicity of trace magnitudes then determines the two exceptional
+exponents.
+
+For even $s$, the only possibilities are
+
+$$
+ (b,\kappa_1,\kappa_2)=(s/2,0,0)
+       \quad\text{or}\quad((s+2)/2,0,0).
+$$
+
+Both pencils are irreducible for every integer parameter. For the
+first one,
+$F_t=Y^s+H(Y^2+tY+1)$, and its exact norm is
+
+$$
+ R_F=1+(Z^2-Zt+4)M+(Z^2+4-t^2)M^2.
+$$
+
+If it factored, $\epsilon(U+V)=Z^2-Zt+4$ and
+$UV=Z^2+4-t^2$. The degree-two sum forces one quotient to be a
+constant $\delta=\pm1$, and the other is
+$\delta(Z^2+4-t^2)$. Comparing leading coefficients gives
+$\epsilon\delta=1$, comparing linear coefficients gives $t=0$,
+and comparing constants gives $5=4$. The reciprocal maps the
+second pencil to the first with parameter $-t$.
+
+Thus, with even $s\ge6$, every exponent triple has at most one
+reducible integer completion, and the selector acquires it or proves
+its absence. For even $s\ge12$ in the natural common-shift range,
+Section 294 excludes irreducible no-real completions; irreducible
+completions with real roots fail the current sufficient rank bound.
+The finite reducibility selector therefore exhausts the remaining
+component possibilities for that bound.
+
+The [complete degree and selector proof](../notes/two-supported-component-degree.md)
+includes the nine possible zero-slope patterns for odd $s$, the
+coefficient bounds and all public-selection guards. Choosing even $s$
+avoids those residual pencils. These are ordinary proofs; the existing
+finite norm compiler does not by itself formalize their consequences.
+No useful admission rate is inferred from a complete search.
+
+For completeness, the
+[quadratic-order unit proof](../notes/two-supported-perfect-power-obstruction.md)
+also strengthens the common-slot obstruction to every proper perfect
+power. In the actual order $\mathbb Z[y]$, every unit is $\pm y^k$:
+the two embeddings show that no positive unit lies strictly between
+one and $y^{-1}$, and multiplication by powers of $y^{-1}$ gives
+the classification. A power $F=K^r$ would then force one common
+integer exponent and sign for $K$ in all common slots, contradicting
+the same remainder bound. This stronger common-slot result is
+independent of the full-slot component-degree argument.
+
+## 296. The logarithmic-depth target for expected work
+
+The next requested scale is $n^{O(\log^*n)}$. For the polynomial-cost
+source and selector, a uniform conditional admission rate
+$n^{-O(\log^*n)}$ would suffice through the existing readout. The
+finite parameter selector does not yet give that rate.
+
+A second sufficient route is a shared recursion on an active integer
+parameter $a$, while all arithmetic still uses the original $n$-bit
+input. Suppose $a_0\le n^\kappa$ and every child has
+$2\le a'\le\lceil\log_2 a\rceil$, with no children at $a=2$.
+Define $h(2)=0$ and $h(a)=1+h(\lceil\log_2 a\rceil)$.
+The exact tower thresholds give $h(a)=\log_2^*a-1$.
+
+Assume that at every reached history both the conditional mean paid
+work and the conditional mean number of scheduled children are at
+most $B=n^C$, for one fixed $C\ge1$. With
+
+$$
+ v(a)=\sum_{j=0}^{h(a)}B^j,
+$$
+
+the actual queue obeys
+
+$$
+ \mathbb E\left[W/B+\sum_{\rm children}v(a')
+           \,\middle|\,\mathcal H\right]\le v(a).
+$$
+
+The conditional work-budget theorem therefore gives
+
+$$
+ \mathbb E W_{\rm total}
+       \le B\sum_{j=0}^{h(a_0)}B^j
+       \le2n^{C(h(a_0)+1)}
+       =n^{O(\log^*n)}.
+$$
+
+All retries, lookups and continuations remain charged; no independence
+is assumed. If the whole child bit length instead decreases
+logarithmically and costs are polynomial in each child's own length,
+the stronger recurrence already closes polynomially. The
+[full log-star budget](../notes/log-star-shared-bootstrap.md)
+separates these cases and includes termination and output-law guards.
+It is a sufficient recurrence, not an acquired arithmetic reduction.
+Neither this argument nor an earlier conditional logarithmic exponent
+establishes a new complete factoring bound.

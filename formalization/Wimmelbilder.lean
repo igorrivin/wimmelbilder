@@ -268,3 +268,4 @@ import Wimmelbilder.PrincipalUnitFiltration
 import Wimmelbilder.ConductorUnitDescent
 import Wimmelbilder.SupportedExponentInterpolation
 import Wimmelbilder.SupportedCrossCoprimality
+import Wimmelbilder.ReciprocalQuadraticProduct

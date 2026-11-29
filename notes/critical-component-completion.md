@@ -13,6 +13,14 @@ It includes possible eligible components outside the nonnegative family.
 It does not search arbitrary noncritical parameters, and it does not
 prove that either acquired family is nonempty at a useful rate.
 
+The later [component-degree theorem](two-supported-component-degree.md)
+proves that every actual two-supported completion is squarefree for
+$s\ge6$, for all signed exponent triples and integer parameters.
+Thus the algorithm below returns an empty critical list for that source
+in this range. Its generic resultant construction remains valid.
+The later affine selector acquires noncritical reducible parameters;
+with even $s$, that search has no unresolved exceptional pencil.
+
 ## 1. The actual input family
 
 Use the notation and public data of the two-supported source, with
@@ -212,6 +220,14 @@ For polynomial $s,E_*$, a uniform history-conditional lower bound
 $n^{-g(n)}$ for this union would give
 $n^{g(n)+O(1)}$ expected whole work through the polynomial one-helper
 readout. The critical search itself proves no such lower bound.
+For this actual source, $s\ge12$ and $0\le b\le s+1$ make the
+second alternative [identically empty](two-supported-nonnegative-obstruction.md),
+for every integer exceptional pair. The separate component-degree
+theorem also makes the third alternative empty for $s\ge6$, even
+outside that common-shift range. These empty events cannot supply
+a positive admission rate. The acquired noncritical affine selector
+is the subsequent source-specific continuation.
+
 Arbitrary noncritical component admission remains outside this
 finite exhaustive extension, and no smaller recursive parameter is
 supplied by it.

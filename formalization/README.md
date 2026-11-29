@@ -1888,7 +1888,19 @@ as an oracle. The
 separates these identities from source generation, CRT heights,
 positivity, component admission and complete costs.
 
-The library now has 270 theorem-bearing modules
+## Reciprocal quadratic products and diagonal brackets
+
+[ReciprocalQuadraticProduct](Wimmelbilder/ReciprocalQuadraticProduct.lean)
+derives the literal quadratic products on the two reciprocal branches,
+their actual inverse coordinates and the even diagonal normalization.
+Its ordered-field consequences rule out the two even brackets when
+the shared product is at most minus one, and derive the common scalar
+inequality from the two odd brackets. The six statements and their
+[scope](../notes/reciprocal-quadratic-product-formalization.md)
+do not formalize the sum-of-squares interpolation, CRT geometry or
+whole nonnegative-completion exclusion.
+
+The library now has 271 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

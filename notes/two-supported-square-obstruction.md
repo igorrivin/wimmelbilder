@@ -178,3 +178,10 @@ Every integer common shift has been covered. Thus $F$ is never
 a perfect square under the stated hypotheses. This is an ordinary
 exact algebraic obstruction, independent of the source probabilities
 and numerical exponent cap. It adds no Lean or experimental claim.
+
+The [quadratic-order unit argument](two-supported-perfect-power-obstruction.md)
+extends these common-slot hypotheses to exclusion of all proper perfect
+powers. For the actual source, the independent
+[full-slot degree bound](two-supported-component-degree.md) combines
+with the square case already proved here to exclude every repeated
+factor. Its remaining completion search concerns squarefree factors.

@@ -232,18 +232,29 @@ polynomial expected search of all bounded triples $(b,\kappa_1,\kappa_2)$.
 For each triple, the
 [nonnegative completion family](notes/no-real-completion-interval.md)
 is one exactly acquired closed interval; its endpoints and singletons
-also supply eligible components. For $s\ge16$, at most five common
-shifts in $0\le b\le s+1$ can meet this target, independently of
-the two exceptional exponents.
+also supply eligible components. For this source, however, the
+[whole natural shift range is empty](notes/two-supported-nonnegative-obstruction.md):
+when $s\ge12$ and $0\le b\le s+1$, nonnegative interpolation forces
+both exceptional increments to vanish, and a reciprocal sign argument
+excludes the diagonal case. This holds for arbitrary exceptional
+increments, not only those below the search cap.
 
-The [critical-component extension](notes/critical-component-completion.md)
-also acquires all repeated-factor parameters and tests their actual
-components in polynomial work per triple. This includes sign-changing
-completions outside the interval. The next rate concerns a proper factor,
-a nonempty congruent closed interval, or an accepted critical component.
-It is not yet bounded below. Perfect-square completions are excluded
-for this source when $s\ge6$; other repeated-factor completions remain
-in the acquired search.
+For $s\ge6$, an
+[integer norm-polynomial argument](notes/two-supported-component-degree.md)
+proves that every irreducible component has degree at least $s$.
+All actual completions are squarefree for $s\ge6$, so the acquired
+critical-parameter search is empty for this source. A reducible
+completion has exactly two components, of degrees $(s,s+2)$ or
+$(s+1,s+1)$.
+
+The same norm identity gives an actual search for noncritical
+reducibility. With even $s$, each exponent triple has at most one
+rational completion parameter to test. The only two patterns where
+the linear coefficient equations vanish are proved irreducible for
+every parameter. Integrality, the prescribed congruence and actual
+components are tested in polynomial expanded work. Thus the search
+exhausts reducible completions without scanning their heights.
+The next rate concerns useful admission of these computed candidates.
 
 For several helpers, an
 [exact exceptional-parameter catalogue](notes/helper-rank-exception-catalogue.md)
@@ -257,7 +268,13 @@ allows expensive child states when their conditional total weight
 is controlled. It charges every retry and lookup while counting
 genuinely shared computations once. A polynomial initial budget
 would prove polynomial expected work; the arithmetic construction
-still has to satisfy that inequality.
+still has to satisfy that inequality. The
+[log-star specialization](notes/log-star-shared-bootstrap.md)
+gives $n^{O(\log^* n)}$ when a polynomially bounded active parameter
+shrinks by a logarithm at each level and conditional work and branching
+stay polynomial in the original $n$. The same intermediate target
+would follow from a useful candidate rate $n^{-O(\log^* n)}$.
+These are the next arithmetic bounds to establish.
 
 An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples
 factored smooth integers in polynomial expected work in the stated

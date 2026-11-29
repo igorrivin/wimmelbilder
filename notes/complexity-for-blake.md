@@ -155,10 +155,12 @@ condition.
 | [All signature-eligible completion lifts](signature-conditioned-monic-completion.md) | $\mathrm{poly}(q,L_P,n)$ deterministic preprocessing and expected uniform sampling | Expanded degree-$q$ product and interpolant of coefficient bits $L_P$; empty families and actual component/helper ranks remain tested |
 | [Readout with $h$ independent helpers](several-kernel-unit-readout.md) | $n^{O(h+1)}$ for polynomial explicit data, times conditional model-acquisition cost | Actual generated rank at most $s+h-1$ and preserved private-root fibers |
 | [Square images with a supported exponent](adaptive-supported-exponent-source.md) | $\mathrm{poly}(n,s)$ expected work, then $\mathrm{poly}(n,s,|b|)$ for a common shift | Acquires $E=1$ and preserves all private fibers; canonical shifts $0\le b\le s+1$ have no whole no-real completion for $s\ge11$ |
-| [Two supported directions and all bounded triples](two-supported-exponent-source.md) | $\mathrm{poly}(n,s,E_*)$ expected source and complete family search; at most $(2E_*+1)^3$ triples | Simultaneous CRT keeps polynomial heights; the exact nonnegative interval and critical-component extensions below enlarge the acquired admission event |
-| [Closed nonnegative completion interval](no-real-completion-interval.md) | Polynomial deterministic endpoints/count and expected exact uniform sampling in the expanded input | Every source component is eligible, including boundary models; congruent nonemptiness remains to be bounded |
-| [All critical parameters and their components](critical-component-completion.md) | At most $(4s+2)(2E_*+1)^3$ parameter-label pairs; polynomial expanded work per pair | Exact integer parameters, actual factorization and component tests; no scan of arbitrary noncritical components |
-| [Sparse-pattern common-shift restriction](sparse-pattern-central-shifts.md) | At most $5(2E_*+1)^2$ nonnegative-family candidates for $s\ge16$, within $0\le b\le s+1$ | Uniform in both exceptional exponents; other triples must still be kept for critical-component tests |
+| [Two supported directions and all bounded triples](two-supported-exponent-source.md) | $\mathrm{poly}(n,s,E_*)$ expected source and complete family search; at most $(2E_*+1)^3$ triples | Simultaneous CRT keeps polynomial heights; the source exclusions and complete even-source reducibility selector below determine the remaining admission event |
+| [Closed nonnegative completion interval](no-real-completion-interval.md) | Polynomial deterministic endpoints/count and expected exact uniform sampling in the expanded input | Every source component is eligible when the interval is nonempty; the actual clustered source has no such completion in its natural common-shift range for $s\ge12$ |
+| [All critical parameters and their components](critical-component-completion.md) | At most $(4s+2)(2E_*+1)^3$ parameter-label pairs; polynomial expanded work per pair | The generic algorithm is exact, but the actual two-supported source has no integer critical parameters for $s\ge6$ |
+| [Clustered-source nonnegative exclusion](two-supported-nonnegative-obstruction.md) | Zero nonnegative-family candidates for $s\ge12$ and $0\le b\le s+1$, for all integer exceptional increments | Ordinary sum-of-squares interpolation forces both increments to vanish; reciprocal identities exclude the diagonal. The finite reciprocal identities and bracket inequalities are Lean-checked |
+| [Component degrees and complete even-source reducibility selector](two-supported-component-degree.md) | For even $s\ge6$, at most one rational parameter per signed triple; complete polynomial expanded acquisition and tests | Every component has degree at least $s$, all completions are squarefree, and the two zero-slope patterns are irreducible for every parameter. This exhausts reducible completions; their useful admission rate remains unproved |
+| [Log-star shared-work budget](log-star-shared-bootstrap.md) | Conditional bound $2n^{C(h_0+1)}=n^{O(\log^* n)}$ | Actual active parameter must shrink to at most its ceiling logarithm; all conditional paid work and child counts are bounded by one fixed $n^C$. This arithmetic recursion is not yet acquired |
 | [Exact helper-rank exception catalogue](helper-rank-exception-catalogue.md) | $\mathcal L^{O(m^2+1)}$ deterministic work, then exact uniform sampling on the retained signature family | Fixed $m$ is polynomial; the retained set can be empty; the one-helper supported source already has automatic rank one |
 
 For the completed polynomial the sufficient component condition is
@@ -180,15 +182,19 @@ $\rho'$ the rate of a proper factor or a nonempty retained family.
 The cheaper rank-testing route remains available when it has a proved
 admission rate.
 
-For the selected two-supported source, the paid union is now a proper
-factor, a nonempty congruent nonnegative interval, or an eligible
-full-root component at a critical parameter. With polynomial $s,E_*$,
-a history-conditional lower bound $n^{-g(n)}$ for this union gives
-$n^{g(n)+O(1)}$ expected whole work. The interval can be empty or miss
-its correlated residue class. Perfect-square completions are
-[excluded for this source](two-supported-square-obstruction.md) at
-$s\ge6$, while other repeated-factor cases remain in the finite search.
-No complete-algorithm row is changed by these local results.
+For the selected two-supported source, all critical parameters are
+[excluded](two-supported-component-degree.md) for $s\ge6$; the
+nonnegative interval is also empty in the natural range for $s\ge12$.
+The new acquired event is a proper-factor exit or an eligible component
+at the affine selector's sole candidate. Choosing even $s$ removes
+its exceptional pencils by the irreducibility theorem. Outside the
+natural shift range, the exact nonnegative
+selector remains a separate paid event. With polynomial $s,E_*$,
+a history-conditional rate $n^{-g(n)}$ for an actual acquired union
+would give $n^{g(n)+O(1)}$ expected whole work. The new target is
+$g(n)=O(\log^* n)$; neither that rate nor a preceding
+$g(n)=O(\log n)$ rate is established by these local results.
+No complete-algorithm row is changed.
 
 More explicitly, assume compact acquisition and all seed/lift/helper
 generation have uniform history-conditional expected work polynomial

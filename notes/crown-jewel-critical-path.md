@@ -259,20 +259,37 @@ over their actual interpolants. The
 [closed nonnegative interval](no-real-completion-interval.md) now
 includes all boundary models, with every component eligible.
 The [critical search](critical-component-completion.md) separately
-tests every repeated-factor parameter and its components. Both are
-complete polynomial-cost acquired families. The next theorem must
-bound the rate of their union with proper-factor exits. Components
-at arbitrary noncritical, sign-changing parameters still require a
-different paid rule.
+tests every repeated-factor parameter and its components. Both
+algorithms are polynomial in the expanded data, but the later
+[component-degree theorem](two-supported-component-degree.md) proves
+that every actual-source completion is squarefree for $s\ge6$.
+Thus the critical family is empty and cannot supply the required rate.
 
-The [central-strip theorem](sparse-pattern-central-shifts.md) narrows
-the nonnegative branch to at most five common shifts in
-$[0,s+1]$ once $s\ge16$, irrespective of the exceptional exponents.
-It does not prune the critical branch. Nor can that branch rely
-on a perfect-square shortcut: the
-[remainder obstruction](two-supported-square-obstruction.md) excludes
-whole squares in this source at $s\ge6$, for every signed common shift.
-Other repeated-factor components remain available for the exact tests.
+The [clustered-source theorem](two-supported-nonnegative-obstruction.md)
+now excludes the entire nonnegative branch in $[0,s+1]$ for
+$s\ge12$, irrespective of the integer exceptional increments.
+It uses the source's actual large common offset, sum-of-squares
+interpolation and a reciprocal diagonal contradiction. Thus the rate
+inside that range must come from proper factors or sign-changing
+squarefree components. It does not settle nonnegative shifts outside
+the range.
+
+The component-degree proof also supplies the next actual selector.
+For $M(Z)=\prod_i(Z-C_i)$, the remainder modulo $M$ of
+$(\mathrm{Res}(F_t,Y^2+ZY-1)-1)/M$ is affine in $t$.
+Reducibility forces its degree in $Z$ to be at most two.
+Unless all high coefficient equations vanish identically, there is
+at most one rational candidate, acquired and fully tested in polynomial
+expanded work. For even $s$, the only two identically vanishing
+slope patterns are irreducible for every parameter. Choosing even
+$s\ge12$ therefore exhausts all reducible completions and, in the
+natural shift range, every component meeting the current rank bound.
+The next target is useful admission of these actual candidates at
+rate $n^{-O(\log^* n)}$. A separate
+[log-star queue theorem](log-star-shared-bootstrap.md) gives the same
+scale from a paid shared recursion with a logarithmically decreasing
+active parameter. Neither arithmetic conclusion follows from the
+finite selector alone.
 
 For more helpers, the
 [exact rank-exception catalogue](helper-rank-exception-catalogue.md)

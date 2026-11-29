@@ -358,8 +358,10 @@ The acquired source changes two inputs used by the earlier
 one-supported central obstruction: its relative pattern can have
 two exceptions, and its differences are the new simultaneous CRT
 lifts rather than the earlier canonical intervals. That obstruction
-therefore does not settle this source's signature. This is not a
-positive signature theorem either.
+therefore does not by itself settle this source's signature. The
+later [clustered-source proof](two-supported-nonnegative-obstruction.md)
+does settle the natural common-shift range: no nonnegative completion
+exists there for $s\ge12$, for any integer exceptional increments.
 
 For this one-zero-helper completion, the coordinate helper is again
 automatically non-torsion in every component: all $C_i\ge2$ and
@@ -394,12 +396,25 @@ whole bounded triple family. The enlarged admission event is a proper
 factor, a nonempty acquired nonnegative family, or an eligible full-root
 component at one of those critical parameters.
 
-For $s\ge16$, the
-[sparse-pattern theorem](sparse-pattern-central-shifts.md) reduces
-the nonnegative search inside $0\le b\le s+1$ to at most five
-common shifts. It does not remove other triples from the critical
-search. The [square obstruction](two-supported-square-obstruction.md)
+The [clustered-source exclusion](two-supported-nonnegative-obstruction.md)
+now removes the entire nonnegative search inside $0\le b\le s+1$
+for $s\ge12$, uniformly in both exceptional increments. Thus the
+nonnegative alternative in the preceding union is empty throughout
+that range. It does not by itself settle the critical search or shifts
+outside the range.
+The [square obstruction](two-supported-square-obstruction.md)
 excludes whole perfect squares at $s\ge6$, for every integer common
-shift, but does not exclude other repeated factors. These extensions
-acquire a larger precise event; they supply no lower bound on its
-probability.
+shift. The later [component-degree theorem](two-supported-component-degree.md)
+proves that every irreducible factor has degree at least $s$.
+Consequently every actual completion is squarefree, and the critical
+family is empty.
+
+The same theorem supplies a different finite operation: high
+coefficients of an actual affine norm remainder determine at most one
+rational parameter for reducibility. With even $s\ge6$, its only two
+exceptional exponent patterns are proved irreducible for every
+parameter, so the selector exhausts every reducible integer completion.
+It tests the acquired parameter's integrality, source congruence and
+actual components in polynomial expanded work. This replaces the
+empty critical branch by a noncritical search. The useful fixed-input
+admission rate of this finite search remains to be proved.

@@ -2139,18 +2139,25 @@ outside-interval rule previously missing from the source summary;
 it includes sign-changing repeated-factor completions. Arbitrary
 noncritical component selection is still outside the exhausted family.
 
-The source's nonnegative branch, for $s\ge16$ and
-$0\le b\le s+1$, needs only the at most five common shifts
-with $s-4<2b<s+6$. The
-[general sparse-pattern proof](sparse-pattern-central-shifts.md)
-is independent of both exceptional exponents. Critical-component
-tests retain the other original triples. Perfect-square completions,
+The source's nonnegative branch is now
+[excluded throughout](two-supported-nonnegative-obstruction.md)
+$0\le b\le s+1$ when $s\ge12$, uniformly in both integer exceptional
+increments. In the actual clustered geometry, interpolation of a real
+sum of two squares forces both increments to vanish. Reciprocal
+quadratic products then exclude the diagonal case. This strengthens
+the earlier five-candidate restriction for this source. Its finite
+reciprocal identities and bracket consequences are Lean-checked;
+the interpolation and source estimates are ordinary proofs.
+Critical-component tests retain their original triples in the generic
+algorithm. Perfect-square completions,
 although generically sufficient, are
 [impossible for this source](two-supported-square-obstruction.md)
-at $s\ge6$ for all signed common shifts; other repeated-factor
-parameters are not excluded.
+at $s\ge6$ for all signed common shifts. The later
+[component-degree proof](two-supported-component-degree.md) strengthens
+this to squarefreeness of every actual-source completion; its integer
+critical family is therefore empty.
 
-The next quantitative event is now exactly
+Before these source exclusions, the acquired union was
 
 $$
  \{\text{proper factor}\}\ \cup\
@@ -2164,3 +2171,44 @@ $n^{-g(n)}$ would give $n^{g(n)+O(1)}$ expected whole work through
 the existing one-helper readout. The endpoint extrema and the
 completion residue depend on the same source; an independent
 uniform-residue formula cannot be used to infer this rate.
+
+For the actual natural range at $s\ge12$, both completion events
+in that displayed union are empty. The closed-interval procedure
+remains available outside the range and for other acquired geometries.
+
+## 38. Acquire the noncritical reducibility candidate
+
+The [component-degree and selector proof](two-supported-component-degree.md)
+uses the actual integer polynomial
+$R_f(Z)=\mathrm{Res}_Y(f,Y^2+ZY-1)$. Its values at the separated
+$C_i$ have one common sign. Hence every component has degree at least
+$s$, and any reducible completion has exactly two components.
+
+Put $M(Z)=\prod_i(Z-C_i)$ and
+$Q_t=(R_{F_t}-1)/M$. The two component norm polynomials would be
+$\epsilon+A M$ and $\epsilon+B M$, where
+$\deg A+\deg B=2$. Therefore the remainder of $Q_t$ modulo $M$
+must have degree at most two. Its coefficients are affine in $t$:
+the quadratic coefficient of $R_{F_t}$ is
+$(-1)^{s+1}M^2$ and vanishes after this division and remainder.
+
+Every coefficient above degree two gives an explicit linear equation
+for $t$. A nonzero slope gives at most one rational candidate; all
+consistency, integrality, congruence and actual component tests are
+polynomial in the expanded input. A nonzero constant with zero slopes
+excludes every reducible completion. The case where all high
+coefficients vanish identically is detected explicitly. Its slope
+condition has only nine patterns for odd $s$ and two for even $s$.
+For even $s$, both are diagonal pencils proved irreducible for every
+parameter by their exact norm identities. Thus choosing even $s\ge6$
+leaves no unresolved pencil: the affine selector exhausts every
+reducible integer completion for each signed exponent triple.
+
+This supplies an actual noncritical search, rather than assuming
+component selection at arbitrary parameters. For polynomial $s,E_*$,
+the next desired rate of a proper factor or an admitted candidate is
+$n^{-O(\log^* n)}$. Alternatively the [log-star queue bound](log-star-shared-bootstrap.md)
+applies if a shared recursion reduces an active parameter by a logarithm
+at each level, with uniformly polynomial conditional work and child
+count. Both need an arithmetic theorem for the actual source;
+the previous conditional rate formulas do not prove either one.

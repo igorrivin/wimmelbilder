@@ -287,12 +287,19 @@ Thus that canonical closed family is empty for $s\ge11$ and
 $0\le b\le s+1$. This does not concern the changed two-supported
 lift geometry or sign-changing critical components.
 
-For the two-supported source the next arithmetic question is now an
-exact one: prove that the acquired closed interval meets its acquired
-residue class with a useful fixed-input probability, or prove useful
-admission in the separately acquired critical family. A sufficiently
-large width is one possible mechanism, but no such source-dependent
-width lower bound or independent-residue law has been established.
+For the changed two-supported geometry, a separate
+[clustered interpolation proof](two-supported-nonnegative-obstruction.md)
+now also excludes the closed family throughout $0\le b\le s+1$
+when $s\ge12$, for all integer exceptional increments. The interval
+algorithm remains valid, but its success probability is zero there.
+The later [component-degree theorem](two-supported-component-degree.md)
+also excludes every integer critical parameter and acquires an affine
+selector for squarefree reducible completions. Inside the natural range,
+these sign-changing components replace the exhausted whole-signature
+target. Outside the range, nonempty congruent intervals remain a
+possible admission event without a proved rate.
+No source-dependent width lower bound or independent-residue law is
+being inferred.
 
 These are ordinary real-algebraic, component and cost proofs. The
 existing finite interpolation and cross-coprimality Lean statements
