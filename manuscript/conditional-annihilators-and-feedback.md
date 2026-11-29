@@ -28835,3 +28835,93 @@ The central-word identity and the
 are Lean-checked. The prime populations, product count,
 probability composition and complete recursive complexity
 are ordinary proofs in the linked notes.
+
+## 356. A sharper smoothness bound for the same source
+
+The Dickman integral identity gives a second improvement without
+changing the field or point distribution. Let $\rho_D(u)=1$
+for $0\le u\le1$. For $u>1$ and an integer $h\ge2$,
+positivity and monotonicity give
+
+$$
+ u\rho_D(u)=\int_{u-1}^u\rho_D(v)\,dv
+ \ge\frac1h\rho_D(u-1+1/h).
+$$
+
+Fix $u_0\ge1$ and put $J=\lceil hu_0/(h-1)\rceil$.
+Iterating until the argument first reaches $(0,1]$ proves
+
+$$
+             \rho_D(u)\ge(hu_0)^{-J}
+                  \qquad(0\le u\le u_0).
+$$
+
+There are at most $J$ steps, every denominator is at most
+$hu_0$, and the final argument remains positive because
+the step is less than one. This finite estimate supplies
+the required uniformity.
+
+The retained source has $u\le U_*d$, where $U_*=24582$.
+Take $u_0=U_*d$ and $h=\mathrm{bitlength}(d)+1$.
+Then $J=(1+o(1))U_*d$ and
+$\log(hu_0)=\log d+O(\log\log d)$. Consequently
+
+$$
+ -\log\rho_D(u)\le
+       \left(\frac{U_*}{3}+o(1)\right)\Lambda_b.
+$$
+
+The [density proof](../notes/elementary-smoothness-density-retuning.md)
+applies this at the same global and direct-interval comparison
+steps used previously. Their ranges and conditional laws
+do not change. Combining the algebraic density with the
+rational and denominator conditions gives
+
+$$
+ \frac{\tau_\ell}{|\Omega_\ell|}
+       \ge\exp(-(8195+o(1))\Lambda_b).
+$$
+
+Thus the fixed executable lower bound can be
+$p_{\rm den}=2^{-8204dm_b}$, with positive slack.
+Here $\tau_\ell$ is the conditional reference mean;
+concentration still supplies the counts in the fields
+used by the search. A pointwise assertion for every
+sampled field is unnecessary and is not made.
+
+The program recomputes the raw proposal cap and every
+dependent sampler and recursive-call ceiling using this
+$p_{\rm den}$. It retains the same pool, child opportunity
+limit, stored successful trees and reconstruction precision.
+Failed attempts remain charged. The resulting coefficients are
+
+$$
+ r=101,\qquad s=\frac{9341}{3},\qquad v=8204,\qquad
+ (a_0,a_1,a_2)=
+       \left(\frac{34562}{3},\frac{9344}{3},\frac{33956}{3}\right).
+$$
+
+Coordinate recursion now determines the complete threshold:
+
+$$
+ C_{\rm smooth}=\frac{9344/3}{1-2^{-1/3}},
+ \qquad15097<C_{\rm smooth}<15098.
+$$
+
+The other thresholds are smaller. In particular
+$1471^{-1/3}<1/11$ makes the raw-value threshold less
+than $186758/15<15097$. The
+[finite Lean extension](../notes/broad-band-ledger-formalization.md)
+checks the dominating threshold and the equivalence of all
+three strict comparisons to the natural-number condition
+$C\ge15098$. The same-program endpoint argument gives
+$L_N[1/3,C_{\rm smooth}]$ expected work.
+The Dickman estimate, its application to the actual density,
+and the complete cost proof are ordinary mathematics.
+
+This lowers another acquisition coefficient while retaining the
+one-third exponent. Further improvement of this point-search
+cap alone would leave the coordinate-recursion threshold
+unchanged. A better shape source, cheaper coordinate recognition
+or smaller paid column count can lower that term. Each must
+still account for the field construction, raw values and base.

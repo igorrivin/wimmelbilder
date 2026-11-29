@@ -243,6 +243,51 @@ no longer binds. Private attempts still contribute to the
 raw-value term through its coefficient $s+v+1$, so a further
 shape improvement would reduce that term as well.
 
+The [elementary density refinement](elementary-smoothness-density-retuning.md)
+now reduces that raw-search coefficient from 24592 to 8204.
+It iterates the existing Dickman integral identity and keeps
+the field distribution and every concentration premise.
+The complete bound becomes
+$L_N[1/3,(9344/3)/(1-2^{-1/3})]$, with constant below 15098.
+Coordinate recursion again binds. A better shape source,
+cheaper coordinate recognition or a smaller paid column count
+can reduce it while retaining the raw-value and base costs; further
+reduction of only the point-search cap would leave this
+coordinate threshold unchanged.
+
+The concrete tensor target is an acquired count-and-select operation
+for the actual relation candidates, returning verified factor lists
+without individually factoring every rejected point. Its prefix
+counts must be constructed from the polynomial, box and root
+congruence, with the factor-base preparation included and the
+proved conditional candidate law preserved. At a fixed
+field and point, the condition $|F(P)|/\ell$ being $y$-smooth
+with $\ell>y$ determines the active parent $\ell$ uniquely.
+Thus merely caching a successful point across parent requests
+does not remove the acquisition loss. This restriction concerns
+that reuse mechanism, not general tensor evaluation.
+
+For an exponent improvement, the retained base rule
+$\log B\asymp d\log n$ and value scale $\log M\asymp n/d$
+must also be addressed. Even their optimistic comparison budget
+
+$$
+ \max\{d\log n,\ v\log(2+v)\},\qquad
+                 v=\frac{n}{d^2\log n},
+$$
+
+balances at order $n^{1/3}(\log n)^{2/3}$.
+To see the order, put $d_*=(n/\log n)^{1/3}$.
+For $d\ge d_*$ the first term supplies the bound; for
+$d\le d_*$, one has $v\ge d_*$ and the second term
+supplies it. Taking $d=d_*$ supplies the matching upper bound.
+This is a statement
+about the retained cap recipe. It does not give a lower bound
+on actual expected factoring work. A new joint representation
+should avoid writing the full base, reduce the value scale,
+or replace the corresponding acquisition estimate, while also
+paying the private-shape and coordinate operations.
+
 The current dense-block refinement is the
 [interleaved gcd-repair source](interleaved-gcd-repair-source.md).
 Its full $2k$ private-root law and polynomial expected source cost

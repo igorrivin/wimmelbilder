@@ -457,6 +457,19 @@ This completed source improvement retains the one-third exponent;
 the separate matrix-source target above remains an alternative
 route to a smaller growth rate.
 
+The next raw-search improvement is also complete. The
+[refined Dickman bound](elementary-smoothness-density-retuning.md)
+gives the executable density cap $2^{-8204dm_b}$, replacing
+$2^{-24592dm_b}$ under the same distributions.
+The new coefficients $(34562/3,9344/3,33956/3)$ close at
+$C_{\rm smooth}=(9344/3)/(1-2^{-1/3})<15098$.
+Coordinate recursion again binds. A lower growth exponent
+requires a changed acquisition estimate, not a further
+constant reduction in that now nonbinding raw-search term.
+For the broader shapes, any new variable-degree analysis must
+use their actual $d\log d$ and band-width losses; the earlier
+$d\log n$ budget was for the original narrow family.
+
 The [shared-atom S-unit construction](s-unit-relation-readout.md)
 now replaces square certification and avoids expanding signed row
 products. Literal cancellation gives a finite rank bound; the actual

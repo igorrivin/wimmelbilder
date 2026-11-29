@@ -3,7 +3,8 @@
 The checked source is
 [BroadBandLedger.lean](../formalization/Wimmelbilder/BroadBandLedger.lean).
 It certifies the exact finite comparisons in the
-[complete broad-band cost proof](broad-band-descent-ledger.md).
+[complete broad-band cost proof](broad-band-descent-ledger.md) and its
+[refined density continuation](elementary-smoothness-density-retuning.md).
 The source construction, analytic estimates, recursive work accounting
 and endpoint expected-cost theorem remain ordinary mathematics.
 
@@ -29,7 +30,7 @@ $$
  C_{\rm field}=\frac{83120/3}{1-\lambda}.
 $$
 
-There are three exported theorems.
+The first three exported theorems certify this ledger.
 
 1. `broad_band_cube_brackets` derives
    $\theta<4/5$ and
@@ -67,7 +68,52 @@ one fixed recursive program at the limiting real threshold are not
 formalized here. This is not an algorithmic lower bound or an
 optimality theorem over different source parameters.
 
-## Validation
+## The refined density ledger
+
+Two further exports retain the same nonnegative parameters and cube
+equations. They use the actual new predicate
+
+$$
+ \frac{34562}{3}<C,\qquad
+ \frac{9344}{3}+\theta C<C,\qquad
+ \frac{33956}{3}+\lambda C<C
+$$
+
+and define
+
+$$
+ C_{\rm sharp}=\frac{9344/3}{1-\theta}.
+$$
+
+4. `refined_density_coordinate_threshold` proves
+   $15097<C_{\rm sharp}<15098$ and strict domination of
+   $34562/3$ and $(33956/3)/(1-\lambda)$.
+   Private cube comparisons derive
+   $35947/45291<\theta<35950/45294$. The earlier checked
+   bound for $\lambda$ gives $\lambda<1/11$, hence the field
+   threshold is less than $186758/15<15097$. The necessary
+   positive denominators are derived in the proof.
+5. `refined_density_ledger_integer_iff` proves that the new
+   three-comparison predicate holds for natural $C$ exactly
+   when $15098\le C$. Its necessity uses the coordinate
+   inequality; its sufficiency proves all three comparisons.
+
+A private integer certificate verifies
+
+$$
+ \begin{aligned}
+ 2(3\cdot15097-9344)^3-(3\cdot15097)^3&=-3803130925,\\
+ 2(3\cdot15098-9344)^3-(3\cdot15098)^3&=995477816.
+ \end{aligned}
+$$
+
+The original three exported statements and their proofs are unchanged.
+The Dickman integral, its iteration and smooth-number comparison,
+the executable proposal bound, conditional search guarantees, complete
+cost repricing and same-program limiting argument remain ordinary.
+No density or runtime claim is among the five finite exports.
+
+## Original validation
 
 After the target check below, registration as the 304th theorem-bearing
 module passed umbrella-only session `4182`. The checked target was not
@@ -99,7 +145,7 @@ There are no admissions, custom axioms or `native_decide` calls.
 No dependency was built or downloaded, no numerical observation was
 run, and the registry was unchanged for these checks.
 
-Source SHA-256:
+Source SHA-256 before the refined density extension:
 
 `0ba10f40cfee77363f33b6bd859e875c49e68c0a15b72f5e838990a5823b8acf`.
 
@@ -116,3 +162,34 @@ Final successful log:
 Final log SHA-256:
 
 `e7021a65f9b736dba4422cd84b51c024a241bff7a88c52ff4ba3ec29c80a0848`.
+
+## Refined extension validation
+
+First cached session `50211` for the extension exited zero on the
+changed `BroadBandLedger` target and the unchanged 304-module umbrella.
+It required no repair or second check. All five exports printed the
+standard report `[propext, Classical.choice, Quot.sound]`:
+
+```
+SemiprimeDiscussion.broad_band_cube_brackets
+SemiprimeDiscussion.broad_band_field_threshold
+SemiprimeDiscussion.broad_band_ledger_integer_iff
+SemiprimeDiscussion.refined_density_coordinate_threshold
+SemiprimeDiscussion.refined_density_ledger_integer_iff
+```
+
+The saved log has no warnings. The extension adds no imports and
+uses the same pinned compiler and cached dependencies. No dependency
+build, download or numerical observation occurred. No module or
+registry entry was added.
+
+Current source SHA-256:
+
+`305d553a370c2db04b4e97f0d877cae45a2777b38d863c5e11df36962d2d5595`.
+
+Extension log:
+`/private/tmp/wimmelbilder-refined-density-ledger-check.log`.
+
+Extension log SHA-256:
+
+`bc8b6bcbecc501beb9fa94d1a1e9a6d56637f54d0c3c5f4c9a5c81fc397669f0`.

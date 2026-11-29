@@ -114,32 +114,19 @@ retries and a corrected intermediate tail estimate; the Lean scope is
 the finite algebraic components. This is an asymptotic bound, with no
 finite-size efficiency claim.
 
-The [top-count second moment](notes/top-pool-second-moment.md) reduces
-the field pool to $2^{(\mathrm{bitlength}\,n)^2}$ slots. Retuning the
-fixed descent and private-shape constants, with every affected analytic
-range checked, gives the [retuned construction](notes/retuned-descent-parameters.md).
-Closing its same ledger at the
-[exact threshold](notes/closed-descent-ledger-constant.md) first gave
-$L_N[1/3,C_*]$, where $C_*=32880/(1-2^{-1/3})<159380$.
-A further [private-shape retuning](notes/minimal-shape-parameter-retuning.md)
-sets $\kappa=12004$ and pays the changed child cap $N^{1/3922}$,
-giving $L_N[1/3,C_{12004}]$ with
-$C_{12004}=24120/(1-2^{-1/3})<116918$.
-The [separate character estimates](notes/rational-character-range-retuning.md)
-permit $\kappa=4504$ and descent ratio $4097$. Repricing the
-changed raw child cap $N^{1/1471}$ gives
-$L_N[1/3,C_{4504}]$, where
-$C_{4504}=9120/(1-2^{-1/3})<44208$.
-The [broader private-shape construction](notes/broad-band-descent-ledger.md)
-then lowers the complete bound to $L_N[1/3,C_{\rm broad}]$, where
-$C_{\rm broad}=(83120/3)/(1-1471^{-1/3})<30378$.
-One shared field pool supports the enlarged prime ranges, and a
-proved product-count bound reduces the number of private attempts.
-The original certificate and readout are fully
-charged, together with all field acquisition, failed searches and
-recursive calls. This lowers the explicit leading constant; the
-one-third growth exponent remains the same. Raw-value acquisition
-now determines the largest term in this bound.
+The current [complete cost proof](notes/elementary-smoothness-density-retuning.md)
+gives $L_N[1/3,C_{\rm smooth}]$, where
+$C_{\rm smooth}=(9344/3)/(1-2^{-1/3})$ and
+$15097<C_{\rm smooth}<15098$.
+One shared field pool supports broader prime ranges; a product-count
+bound reduces the private attempts, and an elementary Dickman
+inequality reduces the point-search cap. The original certificate,
+failed searches and every recursive call remain charged.
+The one-third exponent is unchanged. The coordinate-recursion term
+now determines the largest comparison, while raw-value work remains
+part of the complete bound. The
+[complexity table](notes/complexity-for-blake.md) records the preceding
+bounds and the separate conditional targets.
 
 Square certification now has a [shared-atom replacement](notes/s-unit-relation-readout.md).
 Signed descent cancels all good large ideal valuations exactly. An acquired

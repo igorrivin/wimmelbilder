@@ -2213,11 +2213,12 @@ leave prime populations, distinct-product counting, private-shape
 probability and recursive work to the ordinary proofs.
 
 [BroadBandLedger](Wimmelbilder/BroadBandLedger.lean)
-derives the child-parameter cube brackets, proves that the
-raw-value threshold dominates both other comparisons, and
-identifies 30378 as the least natural strict comparison constant.
-Its three [checked statements](../notes/broad-band-ledger-formalization.md)
-concern the supplied finite ledger. The acquired source,
+derives the child-parameter cube brackets and checks both the
+broad-shape and refined-density ledgers. The former has binding
+raw-value threshold and least natural comparison 30378; the latter
+has binding coordinate threshold and least natural comparison 15098.
+Its five [checked statements](../notes/broad-band-ledger-formalization.md)
+concern those supplied finite ledgers. The acquired source,
 probability and complete expected-work proof remain ordinary.
 
 The library now has 304 theorem-bearing modules
