@@ -64,6 +64,12 @@ of already acquired vertex representations have an exact forest
 compression. A faster shared search must acquire additional arithmetic
 representations and increase the visible parity rank.
 
+A [joint field and point construction](notes/prescribed-norm-seed-family.md)
+now prescribes prime polynomial values in polynomial work. Its exact
+unit rank accounts for all the seed directions, so it supplies no
+factor relation. The resulting signature theorem directs the next
+construction toward nonlinear atoms with a surplus of seed directions.
+
 An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples
 factored smooth integers in polynomial expected work in the stated
 range, without enumerating the prime base. Using this marginal source

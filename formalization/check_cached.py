@@ -261,6 +261,7 @@ MODULES = (
     'PooledValuationKernel',
     'TopCountSecondMoment',
     'QuotientStarCompression',
+    'CubicIntegerEndpoints',
 )
 
 

@@ -20002,7 +20002,7 @@ $$
 $$
 
 Hence $q\le2V^2$. For a short patch $P_{u,v}=uP_0+vQ_0$,
-$|u|,|v|\le T$, every shared good prime-ideal label divides
+$|u|,|v|\le T$, with $\det(P_0,Q_0)\ne0$, every shared good prime-ideal label divides
 $\det(P_0,Q_0)(uv'-u'v)$. After removing the support of the first
 determinant and all primes up to $2T^2$, distinct normalized patch
 atoms have pairwise coprime residual ideals. Every nonunit residual
@@ -20014,7 +20014,7 @@ their index needs care. For $h(T)=\sum_{j=0}^t c_jT^j$,
 $1\le t<d$, the map $c\mapsto A^th(\alpha)\bmod J$ has image
 order $q_t\le\mathcal N(J)$, which is acquired by integer lattice
 arithmetic. Only when it is onto may one replace $q_t$ by
-$q=\mathcal N(J)$. If the box $|c_j|\le V$ contains $t+1$
+$q=\mathcal N(J)$. Under this surjectivity condition, if the box $|c_j|\le V$ contains $t+1$
 independent vectors in this lattice, Hadamard's inequality gives
 
 $$
@@ -20039,3 +20039,148 @@ includes the exact integral normalization, a sufficient surjectivity
 condition and the two degree ranges. This is an ordinary arithmetic
 and acquisition proof. It supplies a geometric conditional operation
 for the shared search; the complete factoring bound is unchanged.
+
+## 255. Prescribing prime values while retaining independent seed squares
+
+The field and its points can be constructed jointly, avoiding a
+smoothness search for one explicit family. Take odd $d\ge3$, handle
+$3\mid N$ by a gcd, and draw $d$ independent uniform unit seeds
+with exposed squares $\sigma_i=h_i^2$. CRT gives distinct increasing
+integers $0<a_i<3Nd$ with
+
+$$
+                 a_i\equiv\sigma_i\pmod N,
+                 \qquad a_i\equiv0\pmod3.
+$$
+
+Choose $3<A<6N$ with $A\equiv1\pmod3$ and
+$A\prod_i\sigma_i\equiv3\pmod N$. The polynomial
+
+$$
+                        f(T)=A\prod_{i=1}^d(T-a_i)+3
+$$
+
+is primitive and Eisenstein at $3$, has $f(0)=0\bmod N$, and
+satisfies $f(a_i)=3$ for every $i$. All choices use only the exposed
+squares. The coefficients have $O(d(n+\log d))$ bits, so the actual
+construction after exposing the seeds is polynomial in $n,d$; including
+their acquisition gives polynomial expected work. There is no claim that the
+coefficient $A$ has been factored.
+
+For $K=\mathbb Q(\alpha)$, $f(\alpha)=0$, put
+$\zeta_i=a_i-\alpha$. Then
+
+$$
+           \mathrm N(\zeta_i)=3/A,
+           \qquad \prod_i\zeta_i=3/A,
+           \qquad \zeta_i\longmapsto\sigma_i\pmod N.
+$$
+
+The last map is acquired using the monic integral model
+$\beta=A\alpha\mapsto0$ and localizing only at known modular
+units. All principal fractional ideals $(\zeta_i)$ are equal.
+Away from $3A$, the atoms are locally integral and their product
+has valuation zero. Above a prime dividing $A$, a negative valuation
+forces $v(\alpha)<0$, and every $v(a_i-\alpha)$ is then equal.
+Above $3$, the product identity and $3\mid a_i$ give the common
+valuation $v(3)/d$. These cases prove the equality without factoring
+$A$ or computing the maximal order. Thus the quotients
+$\zeta_i/\zeta_d$, $i<d$, are genuine norm-one units.
+
+The exact relation rank can be computed from the same construction.
+Because the $a_i$ are separated by at least three, the polynomial
+has one real root $\alpha_j$ in each interval $(a_j-1,a_j+1)$.
+At its endpoints the product term has magnitude at least
+$2^{d-1}>3/A$, and the two signs differ. For
+
+$$
+                         M_{ji}=\log|a_i-\alpha_j|,
+$$
+
+every off-diagonal entry is positive, while each row sum is
+$\log(3/A)<0$. Therefore
+$|M_{jj}|>\sum_{i\ne j}|M_{ji}|$. If $Me=0$, a coordinate of
+largest absolute value contradicts this strict diagonal dominance
+unless $e=0$. The $d$ atoms are multiplicatively independent, and
+their $d-1$ unit quotients are independent as well. A graph relation
+among their reused quotients consequently has integer seed exponent
+$Be=0$ and yields identical roots in Section 253's readout.
+
+Adding the scalar $3/A$ does not change this conclusion. Its sole
+relation with these atoms is $(1,\ldots,1,-1)$; its available private
+root is $\prod_i h_i$. The actual seed matrix $[I\mid\mathbf1]$
+kills the relation. An independent root of that fixed residue would
+require another acquisition.
+
+Changing the constants in this linear family cannot freely change
+the signature. More generally, suppose
+$f(T)=A\prod_i(T-a_i)+c$ is irreducible, the distinct $a_i$ are
+integers, and all $(a_i-\alpha)$ equal one fractional ideal $J$.
+Let $g>0$ be the gcd of the differences $a_i-a_1$. Since $g\in J$,
+
+$$
+           |c/A|=\mathrm N(J)\le g^d,
+           \qquad b_i=(a_i-a_1)/g\in\mathbb Z,
+           \qquad |t|=|(c/A)/g^d|\le1.
+$$
+
+The normalized polynomial is $\prod_i(T-b_i)+t$. If $d\ge5$,
+its product at every $b_i\pm1/2$ has magnitude at least
+
+$$
+                  \frac12\frac12\frac32\frac32\frac52
+                         =\frac{45}{32}>1.
+$$
+
+These are the five smallest possible distances to distinct integer
+centers; further distances exceed one. The perturbation $t$ preserves
+the opposite endpoint signs, giving $d$ real roots. Every field in
+this equal-norm, common-ideal integer-linear family is therefore
+totally real for $d\ge5$.
+
+For a cubic, sort and shift the normalized centers to $0<u<v$.
+If $v\ge5$, the six half-unit endpoint magnitudes are at least
+$9/8$, so the field is again totally real. A complex pair requires
+$0<u<v\le4$. After preprocessing $\gcd(N,6)=1$, each of the at
+most $36$ labeled patterns imposes
+
+$$
+ v(\sigma_{\rm middle}-\sigma_{\rm left})
+       =u(\sigma_{\rm right}-\sigma_{\rm left})\pmod N.
+$$
+
+Given two independent square residues, it determines at most one
+value of the third. The probability is at most $36/|G|$, where
+$G=(\mathbb Z/N\mathbb Z)^{\times2}$; selecting triples of distinct
+indices from a pool of $s$ independent seeds gives the bound
+$36\binom{s}{3}/|G|$. This permits public
+selection of the polynomial and CRT representatives after the seeds
+are exposed. It concerns this signature construction, not other
+possible factor exits. For distinct odd semiprimes, $|G|=\Theta(N)$.
+
+The [full construction and proof](../notes/prescribed-norm-seed-family.md)
+separate prescribed prime polynomial values from the unfactored norm
+denominator. The rank, ideal and probability arguments are ordinary.
+The [cubic Lean companion](../notes/cubic-integer-endpoints-formalization.md)
+checks the actual six signed endpoint values and their margins after
+the shift. The real-root and higher-degree arguments remain ordinary.
+This construction supplies cheap units with an exactly determined
+rank, rather than a smaller complete factoring bound.
+
+It also identifies a different arithmetic target. In any odd-degree
+field with $r_2\ge1$ complex pairs, $d$ atoms with positive norms
+whose principal fractional ideals are equal generate a group of rank at most
+$d-r_2$. Its torsion is trivial: the field's only possible roots of
+unity are $\pm1$, and the positive norm condition excludes $-1$.
+The exact relation lattice is therefore saturated and has rank at
+least $r_2$. If those atoms represent $d$ independent seed squares,
+it supplies at least $r_2$ independent visible parity relations.
+Section 253 then gives failure at most $2^{-r_2}$.
+
+The theorem applies to nonlinear atoms as well. What is required is
+an actual constructor using only the exposed squares and public coins,
+preserving those independent seed images and having polynomial expected
+total work, with the common-ideal and signature properties proved.
+The linear construction above cannot provide it. A generic larger
+coefficient box retains Section 254's cost, so the next attempt must
+construct the needed resultants and ideal equalities directly.

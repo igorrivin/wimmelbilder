@@ -1182,3 +1182,54 @@ Higher-degree coefficient lattices are acquired too, while their
 full-rank determinant and retained resultant budgets still have the
 old growth order. A gain therefore needs additional arithmetic in the
 field/point source, with actual visible-rank growth and total work paid.
+
+## 21. Construct the field and its norm values together
+
+The [prescribed-value construction](prescribed-norm-seed-family.md)
+now acquires an actual family in polynomial expected work; the
+construction after exposing the seeds is deterministic polynomial.
+For odd $d\ge3$,
+CRT gives $a_i\equiv\sigma_i\pmod N$, $3\mid a_i$ and a public
+$A>3$ with $A\prod_i\sigma_i\equiv3\pmod N$. Then
+
+$$
+           f(T)=A\prod_i(T-a_i)+3,
+           \qquad f(0)=0\pmod N,
+           \qquad f(a_i)=3.
+$$
+
+Eisenstein certifies irreducibility. The atoms $a_i-\alpha$ have
+one common fractional ideal, so their quotients are actual norm-one
+units. This removes random-value rejection for this family without
+factoring the norm denominator $A$. The exact logarithm matrix,
+however, proves all $d$ atoms independent. Its $d-1$ independent
+unit quotients fill the totally real unit rank; their acquired exact
+relation image has zero seed parity.
+
+The next attempt must change that rank comparison. In odd degree,
+$d$ positive-norm atoms whose principal fractional ideals are equal have torsion-free
+generated group of rank at most $d-r_2$, where $r_2$ counts complex
+pairs. If $r_2\ge1$ and the $d$ images retain independent seed
+squares through public construction, the exact relation kernel supplies
+at least $r_2$ independent visible tests. This is a sufficient
+arithmetic design condition, not an acquired constructor.
+
+There is now an exact reason not to seek the signature change by
+retuning the same integer-linear family. Its common ideal implies
+$|c/A|\le g^d$, where $g$ is the gcd of the integer-point differences.
+After normalization the constant shift has magnitude at most one.
+For $d\ge5$, half-unit endpoint products have magnitude at least
+$45/32$, forcing total reality. The cubic exception needs a normalized
+span at most four and has probability at most
+$36\binom{s}{3}/|G|$ for any pool of $s$ independent seed squares.
+
+The next concrete family to test uses nonlinear atoms, for example
+$h_i(T)=T^2+b_iT+c_i$ with public evaluations
+$h_i(m)\equiv\sigma_i\pmod N$. The task is to construct their
+common ideal and positive equal norms directly in one mixed-signature
+field, with complete expected work and description sizes paid. The
+generic quadratic box from Section 20 does not achieve that. Principal
+ideal equality in a supplied order gives a polynomially checkable
+sufficient certificate; no unpriced maximal-order computation is
+assumed. The future construction must also preserve the original
+seed-fiber law rather than manufacture dependent private roots.

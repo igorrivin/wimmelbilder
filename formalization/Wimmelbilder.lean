@@ -248,3 +248,4 @@ import Wimmelbilder.SUnitRelationReadout
 import Wimmelbilder.PooledValuationKernel
 import Wimmelbilder.TopCountSecondMoment
 import Wimmelbilder.QuotientStarCompression
+import Wimmelbilder.CubicIntegerEndpoints

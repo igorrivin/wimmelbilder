@@ -85,6 +85,18 @@ attainable seed exponents. The next acquisition must therefore find
 additional arithmetic representations, with an actual bound on cost
 per increase of $\eta$; a dense list of reused quotients is insufficient.
 
+The [joint field/point construction](prescribed-norm-seed-family.md)
+has now made prescribed prime values cheap, but its exact unit rank
+uses all the independent seed directions. A signature change within
+that same common-ideal integer-linear family is ruled out for degree
+at least five; its cubic exception has the explicit rare-pattern bound.
+The next [arithmetic candidate](polynomial-critical-step.md#21-construct-the-field-and-its-norm-values-together)
+uses nonlinear atoms with directly constructed ideal and norm
+identities. Positive norms, equal principal ideals and a complex pair would
+force a visible relation in odd degree, provided their images retain
+independent seed squares. Acquiring such a family and paying its total
+expected work are the next construction, not assumptions already met.
+
 The [tilted smooth source](tilted-smooth-shell-source.md) acquires the
 smooth marginal exactly in polynomial expected work. Its next joint
 condition is the [short modular window](smooth-value-modular-window.md)

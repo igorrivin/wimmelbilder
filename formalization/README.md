@@ -1667,7 +1667,17 @@ separates these eight checked statements from acquiring arithmetic
 representations, finding a forest in an arbitrary graph, visible-rank
 bounds, root probabilities and bit-work estimates.
 
-The library now has 250 theorem-bearing modules
+## Integer-centered cubic endpoints
+
+[CubicIntegerEndpoints](Wimmelbilder/CubicIntegerEndpoints.lean)
+derives the six signed values of the actual doubled cubic and transfers
+them to half-unit endpoints in any linearly ordered field. Every shift
+of magnitude at most one retains a margin of at least one eighth.
+The [scope record](../notes/cubic-integer-endpoints-formalization.md)
+separates these four checked statements from real-root existence,
+number-field signatures, ideals, seed probabilities and acquisition.
+
+The library now has 251 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
