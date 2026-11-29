@@ -243,6 +243,8 @@ MODULES = (
     'CollarLineReadout',
     'CollarGramVolume',
     'FixedSlabGram',
+    'GridPolynomialCover',
+    'FiniteFeatureLeverage',
 )
 
 

@@ -1458,7 +1458,29 @@ sampler do not require an initial loop over every slab. These acquisition
 and complexity claims, and rational parameter conversion, remain
 ordinary; the module does not resolve factors in zero-Gram slabs.
 
-The library now has 232 theorem-bearing modules
+[GridPolynomialCover](Wimmelbilder/GridPolynomialCover.lean) checks
+actual nested-polynomial evaluation on Cartesian grids, separate and
+total coefficient-degree bounds, multiplication of those bounds, and
+the complete-cover inequalities $m\le BD$ and $m\le\sum_i d_i$.
+The root-count argument is proved from linear factors. Its
+[scope](../notes/grid-polynomial-cover-formalization.md) separates this
+finite algebra from the ordinary placement of a large nontarget grid
+in a [fixed root collar](../notes/fixed-root-algebraic-cover-budget.md).
+This is a degree budget for complete zero-covers, not a factoring bound.
+
+[FiniteFeatureLeverage](Wimmelbilder/FiniteFeatureLeverage.lean) defines
+the actual finite feature Gram and kernel. From a left-inverse equation
+verified against that Gram, it derives feature reproduction, kernel-row
+squared norm, total leverage mass, nonnegativity and squared-feature
+domination. The [scope](../notes/finite-feature-leverage-formalization.md)
+states the positive-denominator guard and the distinction between field
+identities and ordered-field inequalities. The ordinary
+[moment sampler](../notes/polynomial-moment-sampling.md) constructs the
+basis, inverse and integer adjugate weight and pays for exact unranking;
+those algorithms and their bit costs are not encoded in this module.
+No target concentration or expected factoring bound is assumed proved.
+
+The library now has 234 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

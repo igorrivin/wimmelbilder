@@ -78,6 +78,13 @@ Gram-weighted sampler with polynomial expected work, without first
 visiting every slab. Indexed nonlinear collars and collective factor
 resolution in zero-Gram slabs remain separate arithmetic tasks.
 
+Section 234 tests complete polynomial covers against a large integer
+grid in a fixed root, then acquires exact polynomial-weighted samplers.
+The multivariate sampler competes simultaneously with every squared
+polynomial of the chosen degree. A concentration theorem on a useful
+fraction of public seeds would give a polynomial expected-work bound
+without constructing the witnessing polynomials.
+
 One route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
 A sufficient bounded-attempt interface is polynomial cost and inverse-polynomial success probability. More generally, fresh restarts require a polynomial ratio of mean trial cost to success probability; individual trials may be expensive. Section 24 proves this distinction and a truncation criterion. Efficient arithmetic alone does not establish the success bound.
@@ -17350,3 +17357,121 @@ the tangent at $c_j=a+jw$ requires
 $Qc_j^2\ge N(2c_j-P)$, with a surviving $j^2Q$ term. A collective
 factor readout must handle these remaining arithmetic constraints;
 the fixed-polygon sampler alone supplies no success bound for it.
+
+## 234. From complete covers to polynomial-weighted sampling
+
+A complete low-degree cover of an unchanged root collar has a large
+degree budget. In a full band $[A,2A)$, with $A\ge512$ and
+$2A\le\lfloor\sqrt N\rfloor$, put $m=\lfloor A/256\rfloor$.
+The retained upper cap contains an explicit $m\times m$ odd-source
+integer grid. Its bottom ordinate can be chosen as
+$\lceil N/P_0\rceil+1$, so every point of its bounding rectangle has
+product greater than $N$.
+
+Suppose nonzero polynomials $F_i$ of degrees $d_i$ vanish on pieces
+covering the entire unchanged candidate set. Their nonzero product
+vanishes on this grid. Applying the univariate root bound first in
+one coordinate and then in the other gives
+
+$$
+                              \sum_i d_i\ge m.
+$$
+
+This actual polynomial argument is
+[Lean-checked](../notes/grid-polynomial-cover-formalization.md).
+The [geometric proof](../notes/fixed-root-algebraic-cover-budget.md)
+places the grid in the retained cap and shows that one balanced root
+has $m>\sqrt N/2048$. Thus any complete cover there by degree-$D$
+relations requires more than $\sqrt N/(2048D)$ pieces, regardless
+of grouping or invertible affine coordinates. The bound holds on each
+seed that covers the unchanged root. It does not cover an algorithm
+that first deletes target-free regions, or one that finds the factor
+without completing such a cover. The displayed grid itself has a
+public target-free rectangle certificate.
+
+Weighted sampling offers a different use of the acquired moments.
+Let $S$ be the physical integer candidates in a supplied rational
+polygon or a disjoint list of polynomially many such polygons. For
+an acquired nonnegative integer polynomial weight $W$, exact moment
+sums on coordinate cuts supply an exact sampler with probability
+$W(x)/\sum_S W$. The weight stays fixed throughout the cuts. Its
+degree, coefficient bits, all moments, rank draws and failed branches
+are charged. This has polynomial expected per-draw work in the full
+input length and numerical degree.
+
+There is a public choice that competes with every squared polynomial
+of a selected degree $D$. Acquire the Gram matrix of all monomials
+of total degree at most $D$, using moments through degree $2D$.
+Exact elimination selects a basis for their restrictions to $S$,
+including the constant function. Write its feature vector as $v(x)$
+and its size as $r\le(D+1)(D+2)/2$. For nonempty $S$, the matrix
+
+$$
+                G=\sum_{x\in S}v(x)v(x)^{\mathsf T}
+$$
+
+is positive definite. Define the rational leverage and integer weight
+
+$$
+ \ell(x)=v(x)^{\mathsf T}G^{-1}v(x),\qquad
+ W(x)=v(x)^{\mathsf T}\,\mathrm{adj}(G)\,v(x).
+$$
+
+Exact finite sums give $\sum_S\ell=r$ and
+$\sum_S W=r\det G$. For every degree-$D$ polynomial $g$ with
+nonzero squared norm,
+
+$$
+                       \frac{g(x)^2}{\sum_Sg^2}\le\ell(x).
+$$
+
+Indeed $g_x(y)=v(y)^{\mathsf T}G^{-1}v(x)$ represents evaluation
+at $x$ in the squared-sum inner product, and its norm squared is
+$\ell(x)$. Cauchy's inequality proves the displayed comparison;
+$g_x$ attains equality. Thus the acquired sampler has
+
+$$
+                 \Pr(x)=\frac{\ell(x)}r
+                    \ge\frac1r\frac{g(x)^2}{\sum_Sg^2}
+$$
+
+for all candidates and all these polynomials simultaneously. The
+[actual finite identities](../notes/finite-feature-leverage-formalization.md)
+for reproduction, squared norm, mass and domination are Lean-checked
+from a verified left inverse of the actual feature Gram. The
+[complete construction](../notes/polynomial-moment-sampling.md)
+bounds all minors and weights by polynomial bit lengths and accounts
+for the fixed-weight unranking. No individual evaluation rows of the
+large set $S$ are enumerated to construct $G$.
+
+This turns the next step into a concentration question. If a family
+contains the target $x_*=(p,q)$ and some real degree-$D$ polynomial
+has $g(x_*)=1$ and $\sum_Sg^2\le R$, then the public sampler
+succeeds with probability at least $1/(rR)$. It needs neither the
+factor nor the coefficients of this witnessing polynomial. The same
+comparison holds for sums of squared degree-$D$ polynomials.
+
+Fresh random families give a weaker expected-time sufficient condition.
+Each trial constructs its family, draws once and checks $PQ=N$;
+empty families fail immediately. If a set of public seeds of probability
+at least $\eta$ admits the preceding witness, all feature ranks are at
+most $r_{\max}$, and the mean complete trial cost is $\mu_N$, then
+
+$$
+                      \mathbb E W_N\le
+                            \frac{\mu_N r_{\max}R}{\eta}.
+$$
+
+All expectations are over seeds for each fixed $N$. Target retention
+on every seed is unnecessary. What remains is a public family with a
+proved useful ratio $\eta/R$ and paid preparation.
+
+The simplest defect-only specialization does not give that estimate
+on the old coarse collars. The same note acquires the exact minimizer
+of $\sum_S F(PQ-N)^2$ subject to $F(0)=1$ and $\deg F\le D$.
+An elementary polynomial derivative bound on shifted integer grids
+gives normalization greater than $N/(2^{18}D^3)$ when the candidate
+set contains a sufficiently wide balanced cap. This bounds its exact
+target-pair acceptance probability by $2^{18}D^3/N$. It does not
+bound the larger bivariate feature space, changed candidate families,
+or additional factor-producing exits.

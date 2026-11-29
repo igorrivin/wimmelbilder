@@ -296,3 +296,11 @@ are polynomial in $n$, and the family covers every possible target
 source. These conditions are not proved for the current coarse caps.
 The acquired range operation is available now; a useful arithmetic
 bound on its actual relation-cover size remains separate work.
+
+The [fixed-root degree budget](fixed-root-algebraic-cover-budget.md)
+now rules out a polynomial expected cover size when this family covers
+the entire unchanged balanced root: even arbitrary grouping requires
+$B_D>\sqrt N/(2048D)$. This does not apply automatically after new
+target-preserving masks delete old nuisance candidates. The collective
+resolver remains valid; a useful family must change that premise or
+avoid completing the cover.

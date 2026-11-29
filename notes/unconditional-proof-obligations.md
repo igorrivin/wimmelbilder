@@ -225,6 +225,26 @@ constraints are nonlinear in the shared index. Either a collective
 target readout or a useful fixed-input progress law must still address
 those constraints.
 
+The [complete fixed-root cover budget](fixed-root-algebraic-cover-budget.md)
+now rules out one possible shortcut: covering the unchanged balanced
+root by degree-$D$ zero sets needs more than $\sqrt N/(2048D)$
+pieces on every seed. The actual grid-polynomial argument is
+Lean-checked. Target-preserving deletion or a weighted readout may
+change this premise.
+
+An acquired [polynomial moment sampler](polynomial-moment-sampling.md)
+provides such a different readout. Its public leverage distribution is
+within the feature rank of the best squared polynomial weight at every
+candidate, without knowing the target or the witnessing polynomial.
+For fresh public families, if a fraction $\eta$ admits a degree-$D$
+witness of squared mass at most $R$ and target value one, then exact
+target acceptance has expected total work at most
+$\mu_N r_{\max}R/\eta$, with $\mu_N$ the paid mean trial cost.
+The new arithmetic target is a useful ratio $\eta/R$ for an actual
+family constructor. The defect-only polynomial specialization has a
+proved large normalization on the old coarse collars; the larger
+bivariate sampler and changed families require their own analysis.
+
 Reprioritize when a construction reduces the proved joint readout cost
 or establishes a useful new progress law. An arithmetic control needs
 its acquired mean and a quantified residual or progress bound;

@@ -862,3 +862,46 @@ estimate is not established. Merely adding polynomial-degree tests to
 the old per-piece collar search still leaves the proved coarse-grid
 obstruction. The useful next theorem must concern a shared
 family and its actual relation-cover cost.
+
+## 17. Replace complete low-degree covers by an acquired weighted draw
+
+The [fixed-root cover argument](fixed-root-algebraic-cover-budget.md)
+settles the old family's cover-size question. One unchanged balanced
+root contains an explicit $m\times m$ integer grid with
+$m>\sqrt N/2048$. Every complete cover by nonzero polynomial zero
+sets pays total degree at least $m$, even with arbitrary grouping and
+different invertible affine coordinates per piece. The finite grid
+argument is Lean-checked. Random regrouping alone therefore cannot
+make the degree-$D$ cover size polynomial when $D$ is polynomial.
+The witness grid is target-free and has a public rectangle certificate;
+deleting it changes the premise, but a small complete deletion scheme
+has not been constructed.
+
+A different acquired operation is the
+[polynomial moment sampler](polynomial-moment-sampling.md). On a
+supplied polygon family, its actual monomial Gram matrix yields the
+integer weight $v(x)^{\mathsf T}\mathrm{adj}(G)v(x)$, normalized by
+$r\det G$. All moments, coefficients and prefix weights have polynomial
+acquisition cost in the input length and numerical degree. Its law is
+$\ell(x)/r$, where $\ell(x)=v(x)^{\mathsf T}G^{-1}v(x)$.
+For every degree-$D$ polynomial $g$, this is at least
+$g(x)^2/(r\sum_Sg^2)$ simultaneously at every candidate. Thus a
+concentration theorem can suffice without acquiring its witness.
+
+The next constructive theorem should give a public random family and
+bound its mean preparation plus the ratio $\eta/R$: on at least an
+$\eta$ fraction of seeds, the family contains the target and admits a
+degree-$D$ polynomial with target value one and squared mass at most
+$R$. One draw per fresh family then has expected total factoring work
+at most $\mu_N r_{\max}R/\eta$. The trial mean $\mu_N$ includes all
+failed families, Gram work, sampling and verification. This permits
+bad seeds and does not require every family to retain the factor.
+
+The simplest candidate has already been tested mathematically. The
+optimal polynomial in the single defect $PQ-N$ is acquired by a moment
+matrix solve, but its squared mass is greater than $N/(2^{18}D^3)$
+on sufficiently wide old balanced caps. Optimizing that weight alone
+cannot supply the needed concentration. The full bivariate feature
+space is larger; target-free controls or a different family may also
+change the candidate set. A useful proof must establish concentration
+or a newly priced readout in one of those actual constructions.

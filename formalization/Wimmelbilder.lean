@@ -230,3 +230,5 @@ import Wimmelbilder.EndpointTangentCollars
 import Wimmelbilder.CollarLineReadout
 import Wimmelbilder.CollarGramVolume
 import Wimmelbilder.FixedSlabGram
+import Wimmelbilder.GridPolynomialCover
+import Wimmelbilder.FiniteFeatureLeverage
