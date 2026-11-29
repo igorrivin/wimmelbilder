@@ -159,3 +159,24 @@ log-star bound is established by these recurrence criteria. The
 reviewed one-third-scale bound. All arguments in this note are ordinary
 mathematics. No new Lean theorem, numerical experiment, arithmetic
 constructor or unconditional factoring improvement is asserted.
+
+## 5. The newer dense source makes the direct trial explicit
+
+The [growing block constructor](growing-block-square-source.md)
+now supplies arbitrarily many independent private-root directions
+and one dense exponent direction in polynomial expected work.
+For $s=2k$ with $k$ polynomial in $n$, this source stage remains
+polynomial; there is no requirement that $k$ itself be log-star.
+The [dense-block completion trial](growing-block-critical-path.md)
+also has polynomial mean cost for a polynomial numerical exponent
+cap. It processes a complete finite list of reducible candidates
+and the acquired nonnegative interval.
+
+Its actual useful probability $\rho_N$ is the next arithmetic
+quantity to bound. More generally than the log-star example, any
+proved uniform $\rho_N\ge n^{-g(n)}$ gives
+$n^{g(n)+O(1)}$ expected total work with the one-helper readout.
+One should choose $g$ from a proved cost-and-rate estimate, not
+substitute a desired function for that estimate. In particular,
+the constructor's at-least-one-half batch acceptance concerns
+only its gcd gates and does not prove a useful completion rate.

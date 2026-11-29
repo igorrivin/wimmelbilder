@@ -283,6 +283,7 @@ MODULES = (
     'SupportedCrossCoprimality',
     'ReciprocalQuadraticProduct',
     'AffineNormSelector',
+    'RectangleBlockCompiler',
 )
 
 

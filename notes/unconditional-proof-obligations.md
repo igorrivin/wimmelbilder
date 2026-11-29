@@ -7,6 +7,20 @@ derivations. **The unconditional polynomial-time theorem is not proved.**
 The missing acquisition theorem below can contain the full unresolved
 difficulty; calling it one obligation does not make it a routine step.
 
+The active dense-block branch now has an
+[acquired growing source](growing-block-square-source.md): arbitrary
+$2k$ independent square images are retained through a compatible
+integer CRT and a general block ideal certificate, in polynomial
+expected work. Its [completion trial](growing-block-critical-path.md)
+also has a complete finite reducibility search, with at most one
+parameter per exponent pair, and a separate nonnegative-interval test.
+No extra kernel helpers are inferred from the two exponent parameters.
+For polynomial parameter caps the next quantitative obligation is a
+uniform useful-trial rate $\rho_N\ge n^{-g(n)}$, yielding
+$n^{g(n)+O(1)}$ expected whole work. We seek a very slowly growing
+$g$ as an intermediate bound; source construction alone does not
+establish the admission rate.
+
 The starting [class-square route](class-square-relation-acquisition.md)
 now has complete expected bound
 $\exp((1+o(1))\sqrt{\log N\log\log N})$.
@@ -180,7 +194,8 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 | Free CRT offset → polynomial compatibility equations → finite complete search | Every potentially admissible positive integer offset is acquired within each nonzero-equation branch; source residue data remain invariant | Resolve any retained polynomial-identity branches or prove useful admission in the acquired finite branches; offset variation cannot repair a failed residue vector |
 | Sparse common pattern → Laurent zero count → irreducibility | For even $s$, $s\ge7h+4d+11$ excludes all reducible completions, for arbitrary exceptional exponents and $d=\max(0,-b,b-s-1)$ | Use at least $7h+4d\ge s-10$, or change the remainder family. Two-supported natural-window admission is impossible for even $s\ge26$ |
 | Outside common shift → integer-node signs → no nonnegative completion | For $d>0$, $s\ge5h+4d+6$ excludes nonnegativity. With the clustered natural case, the actual two-supported source has no currently eligible component throughout even $s\ge25+4d$ | Early factor exits and stronger generated-rank tests are not excluded; a component-source rate must use a remaining range or changed construction |
-| Dense block identity → integral block exponent and correlated square source | The compiler from $P_S-P_T=\pm X$ is paid; the rectangle acquires four atoms with exactly three independent root directions under one product constraint | Acquire growing blocks with the literal integral certificate and enough actual root directions; ordinary tensoring loses both requirements |
+| General block ideal → growing source with independent square roots | A compatible star CRT forces $X\in(P_A,P_B)$, retains all $2k$ private directions and pays polynomial expected source work; coefficient integers have $O(k^8(n+\log k))$ bits | Bound useful field admission for this acquired source; the source-gate acceptance bound does not imply a completion rate |
+| Dense block exponents → complete reducibility selector and nonnegative interval | At $k\ge4$, each exponent pair has at most one reducible completion candidate; repeated factors and an optional low-degree square-root interpolant remain available | Prove a useful full-trial rate $n^{-g(n)}$ for a slowly growing $g$, or acquire a different completion family with a better charged mean |
 | Actual clustered source → nonnegative interpolation → empty natural range | For $s\ge12$ and $0\le b\le s+1$, every integer exceptional pair is excluded; reciprocal product identities and the scalar bracket consequences are Lean-checked | Use the noncritical reducibility selector, shifts outside this range or a changed acquired source; increasing the exceptional-exponent cap or reseeding cannot revive the excluded event |
 | Shared recursive states → conditional work-and-potential budget → total expectation | If conditional local work divided by $P(n)$ plus newly scheduled potential is at most removed potential, expected total is at most $P(n)V_0$ | Acquire an actual arithmetic recursion obeying the budget with all retries and lookups paid, and prove its output law |
 | Logarithmically shrinking active states → log-star depth | At fixed ambient $n$, uniform conditional work and child means at most $n^C$ give $n^{O(\log^* n)}$ when every child parameter is at most the ceiling logarithm of its parent | Acquire this active-parameter reduction and preserve the actual output law; no existing source step supplies it automatically |

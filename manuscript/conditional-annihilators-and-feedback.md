@@ -23779,12 +23779,220 @@ only to the rectangle. The
 [complete block proof](../notes/dense-block-exponent-source.md)
 gives the exact fibers, integer lifts and finite algebra.
 
-The growing target is a literal integral block certificate together
-with the joint law retaining $2k-1$ directions under its one
-block-product constraint. That constraint matters: equality of the
-block coefficient products would already give a fresh square root of
-one if all $2k$ private roots were independent. The rectangle consumes
-exactly this direction. A larger certificate and retained joint law
-must be acquired together before applying any rank/readout or log-star
-work argument. No growing constructor or admission rate is asserted
-by this prototype.
+The rectangle's literal polynomial identities and its actual
+prescribed-square preimage equivalence are
+[Lean-checked](../notes/rectangle-block-compiler-formalization.md).
+The modular sampling law, source costs and growing construction
+below remain ordinary proofs.
+
+For this prototype, a growing target would retain $2k-1$ directions
+under its block-product constraint. Equality of the block coefficient
+products would already give a fresh square root of one if all $2k$
+private roots were independent; the rectangle consumes exactly this
+direction. The next construction changes the integral certificate,
+removes the product constraint and retains all $2k$ directions.
+
+## 301. The exact integral condition for a block direction
+
+Let $A,B$ be disjoint lists of $k$ distinct positive integers.
+Keep the split coefficient polynomials $P_A,P_B$ and the quadratic
+products $H_A,H_B$ from Section 300. Put
+
+$$
+ K=\prod_{i,j}|A_i-B_j|,\qquad
+ c=\gcd\left(\prod_i A_i,\prod_j B_j\right).
+$$
+
+Then the following conditions are equivalent:
+
+$$
+ Y^2-1\in(H_A,H_B),\qquad
+ X\in(P_A,P_B),\qquad K=c.
+$$
+
+The first two ideals are taken over the integers. To compare them,
+substitute $X=Y-Y^{-1}$. The Laurent ring is free of rank two over
+$\mathbb Z[X]$, with basis $1,Y$, and $H_A=Y^kP_A(X)$.
+Since $Y$ is already a unit modulo either quadratic product,
+localization does not alter the desired membership. Extracting the
+coefficient of $1$ in the free basis descends it back to
+$\mathbb Z[X]$.
+
+For the second equivalence, the finite additive group
+$T=\mathbb Z[X]/(P_A,P_B)$ has order $K$: it is the cokernel
+of multiplication by $P_B$ on the free group $\mathbb Z[X]/P_A$.
+Evaluation at zero surjects onto $\mathbb Z/c\mathbb Z$.
+This map is an isomorphism exactly when the class of $X$ vanishes.
+Its order therefore proves the equivalence.
+
+There is a useful form with no ideal notation:
+
+$$
+ \prod_j(B_j-A_i)\mid A_i\quad\hbox{for every }i,
+ \qquad
+ \prod_i(A_i-B_j)\mid B_j\quad\hbox{for every }j.
+$$
+
+Membership of $X$ implies these divisibilities by evaluation.
+Conversely they give $K\mid c$, while the surjection always gives
+$c\mid K$.
+
+An actual certificate is acquired by the nonsingular Sylvester system
+$UH_A+VH_B=Y^2-1$, with both multiplier degrees less than $2k$.
+The unique rational solution is integral: reduce the multipliers in
+any integral identity by monic division. Determinant bounds give
+polynomial bit lengths and exact linear algebra gives polynomial work.
+The polynomial $W=1+VH_B$ then has remainder $Y^2$ on the
+$A$ block and one on the $B$ block. Its multiplication determinant
+modulo $H_AH_B$ is one, so an adjugate also acquires its integral
+inverse. This supplies every signed pattern
+$e=b\mathbf1+\kappa\mathbf1_A$, with cost polynomial in the
+numerical exponents and expanded coefficient data.
+
+The [full certificate proof](../notes/growing-block-square-source.md)
+does not require $P_A-P_B=\pm X$ or equality of their constant
+terms. This distinction permits growing blocks with independent
+private roots.
+
+## 302. Construct growing blocks while retaining all private roots
+
+Fix $k\ge2$. Trial division through $16k^4+1$ either returns a
+factor or leaves both prime factors larger than this cutoff.
+Draw $2k$ independent private units, and publish their squares
+$r_i,s_j$. Require every pair difference and every
+$s_\ell r_i-s_jr_h$, for $i\ne h$ and $j\ne\ell$, to be a
+unit modulo $N$. Each gate is a gcd; a proper divisor ends the
+factor search, and a zero residue discards the batch.
+
+Choose distinct positive lifts $w_i\equiv r_i-1$ and
+$q_j\equiv s_j\pmod N$. Let
+$L=\prod_{i<h}|w_i-w_h|$. Acquire a positive $a>\max q_j$
+with $L\mid a$ and $a\equiv1\pmod N$, and set
+$d_i=1+aw_i$. The $d_i$ are pairwise coprime: any common
+divisor divides $w_i-w_h$ and is coprime to $a$, although
+$w_i-w_h$ divides $a$.
+
+Next acquire $G\equiv1\pmod N$ divisible by
+
+$$
+ \prod_i d_i
+ \prod_{\substack{i\ne h\\j\ne\ell}}|q_\ell d_i-q_jd_h|.
+$$
+
+All factors are nonzero and coprime to $N$, by the size choices
+and public gates. Write $E_{ij}=Gq_j-d_i>0$. Edges with no
+common endpoint have coprime values:
+a common divisor of $E_{ij},E_{h\ell}$ divides
+$q_\ell d_i-q_jd_h$, hence $G$, and then both $d_i,d_h$.
+
+Consequently the edges divisible by any one prime form a row or
+column star. This proves compatibility of the full product congruences
+
+$$
+ M\equiv-d_i\pmod{\prod_jE_{ij}},
+ \qquad
+ M\equiv-Gq_j\pmod{\prod_iE_{ij}}.
+$$
+
+At a row star the center modulus contains the sum of all edge
+valuations; each incident column modulus contains its individual
+edge valuation. The difference of the two prescribed residues is
+that edge itself. The column case is the same. These observations
+are exactly the generalized CRT compatibility tests.
+Every $E_{ij}$ is also a unit modulo $N$, so add
+$M\equiv0\pmod N$ and take a positive solution.
+
+Now set $A_i=M+d_i$ and $B_j=M+Gq_j$.
+They satisfy all divisibilities of Section 301, are distinct and
+positive, and have precisely the prescribed square images
+$r_i,s_j$. All selections use public images only. Conditional
+on the full public transcript, all $4^{2k}$ private root tuples
+therefore remain equally likely.
+
+There are at most $2k^4$ gates. Each vanishes modulo a fixed
+prime $\ell$ with probability $2/(\ell-1)$; the four entries
+in a bilinear gate are distinct independent seeds. A union bound
+over both primes gives failure probability less than one half.
+Thus rejected batches have constant expected overhead. The explicit
+CRT construction gives coefficient integers with
+$O(k^8(n+\log k))$ bits; products, gcds and certificate linear
+algebra all have polynomial bit cost in $n,k$.
+The [complete source proof](../notes/growing-block-square-source.md)
+includes every lift, valuation and height bound.
+
+This is a polynomial expected-cost source of a dense exponent
+direction on arbitrarily many independent seeds. Its acceptance
+probability concerns the source gates. The field-completion event
+still requires its own probability estimate.
+
+## 303. The dense-block completion trial and its expected cost
+
+Put $s=2k$, take $k\ge4$, and use the acquired pattern
+$e=b\mathbf1+\kappa\mathbf1_A$.
+Normalize its integral representative to $P(0)=1$, and form
+
+$$
+ F_t=(Y+t)YH_AH_B+P,\qquad
+ t\equiv-1-P(1)(H_A(1)H_B(1))^{-1}\pmod N.
+$$
+
+Every component has degree at least $s$. Indeed its integer norm
+polynomial takes values $1$ or $-1$ at the distinct coefficients;
+the extreme-gap argument forces a common sign, leaving $s$
+distinct zeros after subtracting that sign.
+Any reducible $F_t$ therefore has exactly two factors, counted
+with multiplicity. No squarefreeness assumption is needed.
+
+The affine norm remainder from Section 295 must again have degree
+at most two. If a high coefficient has nonzero slope in $t$,
+there is only one rational parameter to test. If all high slopes
+vanish, the $k\ge4$ points in one block force the common trace
+index $s+1-2b$ to be $1$ or $-1$. This follows because a
+trace of larger odd index has a nonvanishing third derivative
+on the positive axis. The other block then forces $\kappa=0$.
+These are precisely the two diagonal families whose norm identities
+already rule out reducibility.
+
+Thus every exponent pair has at most one reducible completion
+candidate. Integrality, the public congruence, actual factors and
+their ranks are exact polynomial-cost tests. Repeated factors are
+retained; unlike the earlier sparse source, this family has no
+proved squarefreeness restriction. The exact nonnegative interval
+also remains available and supplies eligible components whenever
+it contains a congruent integer.
+The [full dense-block argument](../notes/growing-block-critical-path.md)
+states these tests and their scopes.
+
+There is also a direct sufficient construction. Acquire
+$K=\mathrm{rem}_H(Y^bW^v)$ and test whether it has degree at most
+$s+1$, leading coefficient $\pm1$, constant term $\pm1$ and
+$K(1)=0\pmod N$. Its quadratic norms are units. A passing
+nonconstant $K$ therefore supplies a factor or an eligible component
+without a separate signature restriction. The component-degree
+argument makes $K$ irreducible of degree $s$ or $s+1$.
+In the latter case $K^2$ is literally a completion with block
+increment $2v$. The bounded square-root menu is polynomially paid;
+the probability that any representative passes these tests is
+not yet bounded below.
+
+For fixed caps $k,E$, a whole trial processes all
+$(2E+1)^2$ exponent pairs with $|b|,|\kappa|\le E$.
+It returns a proper factor, a verified usable model, or failure.
+Let $\rho_N$ be the probability of either useful output. The
+mean trial cost is polynomial in $n,k,E$, including source
+rejections, expanded powers and failed component tests.
+When $\rho_N>0$, the existing one-helper readout and its bounded
+key pool give
+
+$$
+                  \mathbb E W_N
+                     \le\frac{\mathrm{poly}(n,k,E)}{\rho_N}.
+$$
+
+For polynomial parameter caps, a uniform lower bound
+$\rho_N\ge n^{-g(n)}$ would therefore give
+$n^{g(n)+O(1)}$ expected total work on every fixed input.
+This makes a very slowly growing $g$ the next quantitative target.
+The new construction proves the numerator bound and preserves the
+root law needed for readout; its source acceptance of at least one
+half does not yet lower-bound $\rho_N$.

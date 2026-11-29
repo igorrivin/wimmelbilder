@@ -2268,11 +2268,60 @@ $\pm X$ provide that identity. The rectangle acquires four public
 square images with a uniform joint root law on three directions
 subject to one product constraint.
 
-Growing blocks must retain an acquired integral certificate and a
-useful joint root law. The precise target has $2k-1$ directions
-on $2k$ atoms under its one block-product constraint. Ordinary
-tensoring currently gives only $\ell+1$ directions on $2^\ell$
-atoms and replaces the linear coefficient-polynomial difference by
-one of degree $2^{\ell-1}-1$. Those are the two arithmetic
-interfaces the next tensor construction must improve before a
-log-star work budget can apply.
+For that product-constrained prototype, the target retained $2k-1$
+directions. The next section changes the certificate and acquires
+all $2k$ directions without imposing a block-product equality.
+Ordinary conic tensoring still gives only $\ell+1$ directions on
+$2^\ell$ atoms; it is no longer the sole growing construction.
+
+## 41. A growing dense source and a fully paid admission trial
+
+The [general block certificate](growing-block-square-source.md) is
+equivalent to
+
+$$
+ X\in(P_A,P_B)
+ \quad\Longleftrightarrow\quad
+ \prod_{i,j}|A_i-B_j|=\gcd\left(\prod_iA_i,\prod_jB_j\right).
+$$
+
+The source constructs this equality by a compatible row-and-column
+CRT. Cross differences attached to disjoint edges are coprime, so
+each prime occurs in a star. Its valuations prove simultaneous
+compatibility of the full row and column product congruences.
+All CRT moduli are units modulo $N$ after explicit public gates.
+The construction retains every sampled square image and all its
+independent private roots. Its coefficient integers have
+$O(k^8(n+\log k))$ bits, and all acquisition has polynomial expected
+cost, including the constant-probability rejected batches.
+
+This supplies $s=2k$ independent seeds and the exponent family
+$e=b\mathbf1+\kappa\mathbf1_A$. It supplies two exponent parameters;
+these must not be counted as extra kernel helpers.
+For $k\ge4$, the [dense-block affine selector](growing-block-critical-path.md)
+gives at most one reducible completion parameter per label, including
+possible repeated factors. Its only two zero-slope labels are diagonal
+families already proved irreducible. The nonnegative-interval selector
+remains available for irreducible completions.
+
+Fix public caps $k,E$. One whole trial draws fresh seeds, constructs
+the source, processes all $(2E+1)^2$ labels with $|b|,|\kappa|\le E$,
+and returns a proper factor, a verified usable component, or failure.
+Let $\mu_N$ be its mean charged cost and $\rho_N$ the probability
+of either useful output. Both refer to this whole trial. The
+one-helper readout adds only a polynomial model-pooling factor
+when $\rho_N>0$:
+
+$$
+ \mathbb E W_N\le
+       \frac{\mathrm{poly}(n,k,E)}{\rho_N}.
+$$
+
+For polynomial $k,E$, the next desired arithmetic theorem is
+$\rho_N\ge n^{-g(n)}$ with a very slowly growing $g$, uniformly
+for every fixed input. A log-star rate would suffice, but it is not
+the only useful intermediate result. The source's batch-acceptance
+bound of one half is proved; it is not a field-admission bound.
+The next work is to lower-bound the latter for the actual dense
+completion family, or change that family in a way whose complete
+expected cost is still controlled.

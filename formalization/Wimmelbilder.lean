@@ -270,3 +270,4 @@ import Wimmelbilder.SupportedExponentInterpolation
 import Wimmelbilder.SupportedCrossCoprimality
 import Wimmelbilder.ReciprocalQuadraticProduct
 import Wimmelbilder.AffineNormSelector
+import Wimmelbilder.RectangleBlockCompiler

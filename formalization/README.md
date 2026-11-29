@@ -1912,7 +1912,20 @@ uniqueness. The six statements and their
 the source degree theorem, trace classification, sparse irreducibility,
 admission probability or bit-cost bound.
 
-The library now has 272 theorem-bearing modules
+## Rectangle interpolation and the actual square-root fibers
+
+[RectangleBlockCompiler](Wimmelbilder/RectangleBlockCompiler.lean)
+derives the literal rectangle coefficient identities, quadratic-product
+difference and both integral interpolation quotients. It constructs
+the product-root homomorphism, identifies its kernel, and gives an
+explicit equivalence between a prescribed-square preimage and one
+latent square-root fiber. The cardinality follows from that equivalence.
+The six statements and their
+[scope](../notes/rectangle-block-compiler-formalization.md)
+do not formalize the conic sampling probabilities, semiprime CRT,
+growing general block source, field admission or expected costs.
+
+The library now has 273 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

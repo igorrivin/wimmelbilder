@@ -12,7 +12,10 @@ coefficient polynomials to a dense block direction. The rectangle
 instantiates it at size four. Ordinary tensoring of the same source
 does give larger public families, but it loses that linear difference
 and has only logarithmically many independent private-root directions.
-No growing block constructor or field-admission rate is claimed.
+This note records the rectangle prototype. The later
+[general block source](growing-block-square-source.md) acquires growing
+blocks with all private directions, using a different ideal certificate.
+Neither construction has a proved field-admission rate.
 
 ## 1. The integral block compiler
 
@@ -269,7 +272,7 @@ $\ell$ it is $X$ times a nonconstant polynomial; that extra factor
 has not been proved invertible in the block quotient. The compiler
 of Section 1 therefore does not apply merely by tensoring rectangles.
 
-## 6. The precise remaining construction
+## 6. The product-constrained target and its general replacement
 
 The rectangle is an acquired prototype, not a growing source with
 enough fresh directions for a field-rank argument. A useful extension
@@ -308,9 +311,18 @@ with any additional known constraints; field-rank accounting must
 allow for the lost direction. No claim is made that other relations
 in a proposed source could not themselves provide a direct factor.
 
-Such a construction must charge its expanded coefficient bit lengths,
-all source retries, integral interpolation and later field/component
-tests. This note does not acquire that extension, a useful field
-signature, or an admission probability, and supplies no improved
-complete factoring bound. All claims are ordinary algebra and finite
-source-law arguments; no Lean or numerical claim is made.
+The later [general ideal criterion](growing-block-square-source.md)
+removes the equality of block products and acquires a growing source
+with all $2k$ independent directions in polynomial expected work.
+The [linear-difference restriction](growing-block-critical-path.md#6-why-the-old-linear-split-certificate-cannot-grow)
+also proves that split polynomials differing by $\pm X$ have degree
+at most three, so that particular sufficient certificate cannot scale.
+The general source uses the full ideal condition instead.
+
+The rectangle's literal polynomial identities, actual root map and
+prescribed-square fiber bijection are now
+[Lean-checked](rectangle-block-compiler-formalization.md).
+Its conic sampling law, positivity, modular CRT application and costs
+remain ordinary proofs. Field/component admission and its expected
+cost remain separate for both constructions; no improved complete
+factoring bound or numerical claim follows from this note.

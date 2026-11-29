@@ -8,6 +8,23 @@ The endpoint is one public classical algorithm that, for **every fixed
 semiprime** $N$, returns a verified proper divisor almost surely with
 expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Only internal
 randomness is averaged. A deterministic polynomial bound also suffices.
+
+The current intermediate target is $n^{g(n)}$ expected work with
+a proved very slowly growing $g$. The
+[growing block source](growing-block-square-source.md) now constructs
+$s=2k$ independent square-root directions and a dense integral
+exponent pattern in polynomial expected work in $n,k$. Thus choosing
+$s$ polynomial in $n$ is paid at this source stage; its growth is
+not itself an extra superpolynomial exponent.
+The [complete dense-block trial](growing-block-critical-path.md)
+processes polynomially bounded exponent menus and acquires every
+reducible completion candidate, alongside the nonnegative interval.
+The next theorem must bound the useful rate $\rho_N$ of this actual
+trial. For polynomial caps, $\rho_N\ge n^{-g(n)}$ gives
+$n^{g(n)+O(1)}$ total expected work. A log-star rate would be useful,
+but a different proved slowly growing rate also advances the target.
+The source's constant batch-acceptance rate is a different event.
+
 The starting constructive branch uses
 [class squares](class-square-relation-acquisition.md). A raw ideal
 source spreads controlled mass across all classes, without computing
@@ -314,20 +331,24 @@ Together these statements exclude every component meeting the current
 rank condition throughout even $s\ge25+4d$. This does not exclude
 early proper-factor exits or stronger generated-rank criteria.
 
-The constructive continuation is now a
-[dense block certificate](dense-block-exponent-source.md).
-An acquired identity $U H_S+V H_T=Y^2-1$ supplies one integral
-direction changing every exponent in $S$. Split coefficient polynomials
-differing by $\pm X$ suffice. The rectangle provides an actual
-four-atom source with three private directions. Growing blocks must
-retain the joint law with $2k-1$ directions under one block-product
-constraint; ordinary tensoring currently retains only $\ell+1$ on
-$2^\ell$ atoms and loses the linear certificate.
-The next proof must acquire the growing certificate and root law
-together, or establish useful admission outside the excluded shift
-band. Its total admission or progress cost must then meet the
-log-star budget. These are concrete arithmetic obligations rather
-than a recurrence inferred from the number of tensor levels.
+The constructive continuation now has a
+[growing dense block certificate](growing-block-square-source.md).
+The general condition $X\in(P_A,P_B)$ replaces the earlier
+linear-difference identity and is forced by a compatible star CRT.
+It supplies an integral direction changing an entire block, while
+retaining all $2k$ independent private-root directions. Neither the
+rectangle's product constraint nor its lost direction is imposed.
+Complete source acquisition has polynomial expected work.
+
+The [dense-block selector](growing-block-critical-path.md) further
+acquires every reducible completion with at most one parameter per
+exponent pair; repeated factors remain possible and useful.
+Together with the exact nonnegative interval, this makes the next
+trial explicit. Its useful fixed-input probability must now be
+bounded, with a very slowly growing effective exponent as an
+intermediate target. The same note gives a concrete low-degree
+square-root interpolant whose successful acquisition would bypass
+signature selection. Its construction rate is not yet proved.
 
 For more helpers, the
 [exact rank-exception catalogue](helper-rank-exception-catalogue.md)

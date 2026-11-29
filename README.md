@@ -276,15 +276,24 @@ completion in its natural range for even $s\ge26$, at any CRT offset.
 Useful admission must come from a sufficiently displaced common shift
 or a denser relative pattern.
 
-An [integral block compiler](notes/dense-block-exponent-source.md)
-gives a concrete direction for the latter. Split coefficient
-polynomials differing by $X$ supply one exponent direction on an
-entire block. A symbolic rectangle acquires four square images and
-this certificate in polynomial expected work, with three independent
-private-root directions under one product constraint. The growing
-target is larger blocks retaining all but that one direction.
-Ordinary tensoring of rectangles does not yet supply the required
-integral identity or that joint law.
+The [growing block source](notes/growing-block-square-source.md)
+now acquires a dense exponent direction on arbitrarily many atoms.
+For $2k$ independently sampled square images, a compatible system
+of integer congruences constructs positive coefficients and an integral
+block unit. All $2k$ private-root directions survive. Coefficient
+bit lengths are $O(k^8(n+\log k))$, and complete source acquisition,
+including rejected batches, has polynomial expected work in $n,k$.
+This uses a general integer ideal certificate; it no longer requires
+the rectangle's equality of block products.
+
+The [dense-block selector](notes/growing-block-critical-path.md)
+then acquires every reducible completion using at most one candidate
+per pair of block exponents, alongside the exact nonnegative interval.
+The next arithmetic target is the useful admission probability of
+this fully paid trial. For polynomial parameter caps, a rate
+$n^{-g(n)}$ gives $n^{g(n)+O(1)}$ expected total work through the
+existing one-helper readout. A slowly growing proved $g$ is the
+intermediate target; no particular iterated logarithm is assumed.
 
 For several helpers, an
 [exact exceptional-parameter catalogue](notes/helper-rank-exception-catalogue.md)
