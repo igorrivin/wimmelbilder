@@ -127,6 +127,11 @@ top-count second moment permits a smaller field pool, giving complete
 expected work $L_N[1/3,27\,000\,000\,000]$ with the original readout.
 Section 19 retunes the descent with all analytic ranges rechecked and
 improves this complete bound to $L_N[1/3,200000]$.
+The [exact ledger closure](closed-descent-ledger-constant.md) further
+gives $L_N[1/3,C_*]$ for that same fixed program, with
+$C_*=32880/(1-2^{-1/3})<159380$. Its binding term is the charged
+rational-coordinate call count, not the root readout. A smaller
+growth exponent still requires a paid improvement of acquisition.
 
 The current dense-block refinement is the
 [interleaved gcd-repair source](interleaved-gcd-repair-source.md).
@@ -1307,6 +1312,18 @@ constant; it does not infer a smaller exponent from parameter tuning.
 The next growth reduction remains the actual joint relation source or
 a paid fresh-row rank-defect bound from Section 17.
 
+The later [threshold proof](closed-descent-ledger-constant.md)
+optimizes these three comparisons without changing the program.
+Every $C>C_*=32880/(1-2^{-1/3})$ has strict slack. Applying the
+same-program bound for each fixed such $C$ gives the endpoint
+$L_N[1/3,C_*]$ by a limit-superior argument. The least integer
+comparison is $159380$, verified by
+$2(159380-32880)^3>159380^3$ and failure at $159379$.
+The rational-child comparison is binding; lowering its actual
+private-shape attempt coefficient or its proved child scale is a
+specific route to a further constant improvement. Reducing the
+growth exponent requires changing the charged acquisition scale.
+
 ## 20. Shared roots require progress at the original seeds
 
 The [shared-root construction](shared-root-quotient-readout.md)
@@ -1562,8 +1579,8 @@ seed law with a proved useful rate. Enlarging the numerical search box
 alone is not an acquired operation. Simply adjoining the desired root
 does not suffice: the displayed double-cover example forces a multiple
 public root modulo both factors. The constructor must provide a usable map and
-retain the private-root law. The complete bound remains
-$L_N[1/3,200000]$.
+retain the private-root law. This branch does not improve the complete
+bound; the subsequent ledger closure gives $L_N[1/3,C_*]$ above.
 
 For this branch the concrete construction equation can be written
 
@@ -1656,7 +1673,8 @@ the present proof does not make it polynomial in $n$. Factoring a
 polynomial over $\mathbb Q$ does not supply modular roots, and
 constructing $\sigma$ from a previously chosen $Y$ does not supply
 an independent private root of that square. The complete factoring
-bound remains $L_N[1/3,200000]$.
+bound is unaffected by this branch; the subsequent exact ledger
+closure gives $L_N[1/3,C_*]$ above.
 
 The [source-transport checks](square-source-transport-checks.md)
 record why rescaling and bounded conic reweighting do not provide

@@ -2153,7 +2153,15 @@ dimension, so the rational average is at most half. The three
 leave order acquisition, ideal indices, the private-sign law, iteration
 and bit complexity ordinary.
 
-The library now has 296 theorem-bearing modules
+[DescentLedgerThreshold](Wimmelbilder/DescentLedgerThreshold.lean)
+uses a nonnegative ordered-field element satisfying $2\theta^3=1$.
+It proves an exact rational bracket and that all three stated ledger
+comparisons hold for a natural constant $C$ exactly when $159380\le C$.
+The two [checked statements](../notes/descent-ledger-threshold-formalization.md)
+leave the acquired recurrence, real asymptotics, same-program endpoint
+and expected bit complexity ordinary.
+
+The library now has 297 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

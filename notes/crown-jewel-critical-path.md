@@ -341,9 +341,14 @@ the complete bound to $L_N[1/3,200000]$. It uses $q_*=8192$,
 $\kappa=16384$ and a larger analytic moment order, with all affected
 character, density, proxy and propagation estimates reverified.
 The actual raw-value cap becomes $N^{1/4096}$. All three complete
-recurrence inequalities retain strict slack. This is the current
-strongest complete bound in this construction; the one-third growth
-exponent still requires a different acquisition improvement.
+recurrence inequalities retain strict slack. The subsequent
+[exact closure](closed-descent-ledger-constant.md) tightens this
+same program to $L_N[1/3,C_*]$, where
+$C_*=32880/(1-2^{-1/3})<159380$. The rational-coordinate
+recursive term is binding. Reducing its charged private-shape
+attempt count or child scale would improve this constant.
+The one-third growth exponent still requires a paid acquisition
+improvement; the new order reader alone does not supply it.
 
 The [shared-atom S-unit construction](s-unit-relation-readout.md)
 now replaces square certification and avoids expanding signed row

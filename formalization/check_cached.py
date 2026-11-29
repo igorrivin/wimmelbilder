@@ -307,6 +307,7 @@ MODULES = (
     'PrescribedCharacterSource',
     'NormCertificateReadout',
     'OrderFiberPotential',
+    'DescentLedgerThreshold',
 )
 
 

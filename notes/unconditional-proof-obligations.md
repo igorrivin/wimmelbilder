@@ -244,6 +244,13 @@ The [retuned parameter proof](retuned-descent-parameters.md) lowers
 this further to $L_N[1/3,200000]$, rechecking every affected analytic
 range and the changed recursive operand cap. It retains the original
 certificate and readout with explicit cost bounds.
+Closing the same ledger at its
+[exact threshold](closed-descent-ledger-constant.md) now gives
+$L_N[1/3,C_*]$, $C_*=32880/(1-2^{-1/3})<159380$.
+All fixed comparison constants above $C_*$ bound the same program,
+so the endpoint follows without a zero-slack induction. This is an
+improvement of the complete leading constant, independent of the
+new root reader and without a change in the exponent.
 
 The [uniform-bootstrap criterion](uniform-exponent-bootstrap.md)
 now makes one stronger recurrence explicit. Polynomial multiplicity
@@ -403,7 +410,7 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 | Shared recursive states → conditional work-and-potential budget → total expectation | If conditional local work divided by $P(n)$ plus newly scheduled potential is at most removed potential, expected total is at most $P(n)V_0$ | Acquire an actual arithmetic recursion obeying the budget with all retries and lookups paid, and prove its output law |
 | Logarithmically shrinking active states → log-star depth | At fixed ambient $n$, uniform conditional work and child means at most $n^C$ give $n^{O(\log^* n)}$ when every child parameter is at most the ceiling logarithm of its parent | Acquire this active-parameter reduction and preserve the actual output law; no existing source step supplies it automatically |
 | Independent square images → growing-degree norm-one units → exact relation | The rank requirement is $\Omega(\sqrt{n/\log n})$ at polynomial expanded height. Local candidates and full joint selection are polynomial for a canonical base, distinct images and one shared endpoint window. Exact relation readout is polynomial also in growing degree. | Independent-base field admission is at most $(20(s-1)+1)/\lvert\mathrm{QR}_N\rvert$ for $s>43$. Acquire a useful joint base-and-target source or a changed family, preserving a private-root direction and charging all work |
-| Retuned ranges → changed auxiliary cap → complete recursion | $q_*=8192$, $\kappa=16384$ and moment order $\lceil1000A\rceil$ preserve the unconditional arithmetic estimates; the complete bound is $L_N[1/3,200000]$ | Lower the growth order of the remaining acquisition; this is a leading-constant improvement |
+| Retuned ranges → changed auxiliary cap → exact recurrence closure | $q_*=8192$, $\kappa=16384$ and moment order $\lceil1000A\rceil$ preserve the arithmetic estimates; exact closure gives $L_N[1/3,C_*]$, $C_*=32880/(1-2^{-1/3})<159380$ | The rational-coordinate call term is binding for this ledger; a growth-exponent improvement needs lower acquisition cost |
 | Actual top pair law → smaller pool → complete recurrence | The normalized top-count second moment is polynomial; an explicit subleading pool retains dense-parent coverage and closes at $L_N[1/3,27\,000\,000\,000]$ with all original readout costs | Lower the remaining complete parent and acquisition growth; the one-third exponent is unchanged |
 | Shared roots → visible relation parities → independent factor tests | The exact atom kernel acquires every seed-visible relation. A visible rank surplus of $r$ gives failure at most $2^{-r}$; reused vertex quotients have an exact forest compression. | Acquire additional arithmetic rows with a paid growth law for the seed-visible rank; repeating selected quotients requires their changed public distribution to be analyzed |
 | Public seed squares → mixed-signature atoms → compatible extra row | The quadratic family is acquired in polynomial expected work with signature $(1,m)$ and exact norm/ideal identities. A two-coordinate contraction verifies the next quadratic; degree-seven unit images cover every square with probability greater than $2/5$, with short binary-exponent descriptions. | Acquire a compatible extra independent row or useful representation, charging failed searches and noncoverage; coverage and short descriptions do not compute the exponents |

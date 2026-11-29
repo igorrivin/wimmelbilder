@@ -27681,3 +27681,90 @@ excludes this fixed-curve rational-pencil construction in the
 sufficient range $2^k\ge2d$. It does not exclude individual
 low-degree points, varying coefficients, or the separate advantage
 of an actual fiber dimension $a_0$ much smaller than $d$.
+
+## 346. Closing the complete recurrence at its exact threshold
+
+The retuned descent already permits a sharper complete bound than
+the displayed constant $200000$. This follows by closing the same
+cost recurrence more tightly. The executable parameters, field law,
+certificate, recursive calls and root reconstruction are unchanged.
+In particular this improvement does not use the reader of Section 345.
+
+Write $\Lambda(N)=(\log N)^{1/3}(\log\log N)^{2/3}$ and use the
+same nondecreasing comparison scale $\phi(N)\sim\Lambda(N)$.
+The proved complete ledger has coefficients
+
+$$
+ (a_0,a_1,a_2)=(82244,32880,82042),
+$$
+
+for direct work, rational-coordinate calls, and field-value calls.
+Its actual child caps are $\lceil\sqrt{2N}\rceil$ and
+$\lceil N^{1/4096}\rceil$, whose $\phi$-ratios tend to
+$2^{-1/3}$ and $1/16$. The uniform strong induction closes whenever
+
+$$
+ 82244<C,\qquad 32880+2^{-1/3}C<C,\qquad 82042+C/16<C.
+$$
+
+The middle comparison is binding. Put
+
+$$
+ C_*=\frac{32880}{1-2^{-1/3}}.
+$$
+
+For $C>32880$ its strict comparison is equivalent to
+$P(C)=2(C-32880)^3-C^3>0$. Exact integer arithmetic gives
+
+$$
+ \begin{aligned}
+ P(159379)&=-18\,830\,937\,941,\\
+ P(159380)&=976\,328\,000.
+ \end{aligned}
+$$
+
+Thus $159379<C_*<159380$. The two other thresholds are smaller
+than $159379$, and their margins at $159380$ are
+$159380-82244=77136$ and
+$15\cdot159380-16\cdot82042=1078028$. The least integer
+comparison constant is therefore $159380$.
+The [finite Lean theorem](../notes/descent-ledger-threshold-formalization.md)
+proves this least-integer equivalence for the three literal comparisons,
+using a nonnegative ordered-field element $\theta$ with $2\theta^3=1$.
+It does not assume the desired rational bracket: that bracket is proved
+by exact comparison of cubes.
+
+The endpoint $C_*$ also bounds this same fixed algorithm.
+For each fixed $\varepsilon>0$, take $C=C_*+\varepsilon$.
+All three comparisons then have positive slack. Beyond a fixed
+analysis threshold, that slack absorbs the uniform lower-order
+terms, epoch factors and polynomial worklist overhead. A finite
+multiplier handles the remaining inputs using the algorithm's
+existing total backup. Neither the threshold nor the multiplier
+changes an executed instruction. Consequently, for every such
+$\varepsilon$, there is a finite $A_\varepsilon$ with
+
+$$
+ \mathbb E T_N\le
+ A_\varepsilon\exp((C_*+\varepsilon)\phi(N)).
+$$
+
+Taking the limit superior of logarithms divided by $\Lambda(N)$
+and then taking the infimum over fixed positive $\varepsilon$
+proves
+
+$$
+                 \mathbb E T_N
+                    \le \exp((C_*+o(1))\Lambda(N)).
+$$
+
+There is no zero-slack induction at $C_*$ and no substitution of an
+input-dependent tolerance into the program. The
+[complete ledger note](../notes/closed-descent-ledger-constant.md)
+traces the charged terms and the fixed-algorithm dependence.
+This is the least closure threshold of the stated ledger, not a
+lower bound on running time. Its binding coefficient $32880$
+contains the actual private-shape attempt count and rational
+recursive calls. A further constant improvement should reduce
+that coefficient or its child scale. A smaller growth exponent
+still requires a paid improvement of arithmetic acquisition.

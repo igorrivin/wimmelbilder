@@ -9,6 +9,13 @@ $$
                          L_N[1/3,200000].
 $$
 
+The later [exact ledger closure](closed-descent-ledger-constant.md)
+sharpens this to $L_N[1/3,C_*]$ for the same fixed algorithm, where
+$C_*=32880/(1-2^{-1/3})$ and $159379<C_*<159380$.
+The executable construction and all analytic estimates below are
+unchanged; the earlier $200000$ comparison remains a convenient
+strict-slack proof.
+
 This is an asymptotic leading-constant improvement within the reviewed
 one-third-scale construction. It is neither an improved growth exponent
 nor a numerical prediction for any particular input size. It does not

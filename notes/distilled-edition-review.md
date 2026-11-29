@@ -7,6 +7,13 @@ The edition in `clean/` selects the historical snapshot `a4af522`,
 through reference-manuscript Section 237. It is a selected publication
 of those routes, not the current mathematical critical path.
 
+The audit below records the state at integration. Subsequent results
+include the [order-fiber reader](order-fiber-square-readout.md) and
+the [exact recurrence threshold](closed-descent-ledger-constant.md).
+They were developed after this PR and are not gains supplied by its
+reorganization. The [current roadmap](crown-jewel-critical-path.md)
+records their effect on acquisition and readout.
+
 ## Lean refactor: checked
 
 The checker, toolchain, Lake configuration and manifest were read
