@@ -319,6 +319,7 @@ MODULES = (
     'TwoPointCoefficientKernel',
     'ParentRootGate',
     'PointPairArithmetic',
+    'CommonValueBinaryForm',
 )
 
 

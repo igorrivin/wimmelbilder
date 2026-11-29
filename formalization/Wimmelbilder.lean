@@ -306,3 +306,4 @@ import Wimmelbilder.PaddedCoefficientFiber
 import Wimmelbilder.TwoPointCoefficientKernel
 import Wimmelbilder.ParentRootGate
 import Wimmelbilder.PointPairArithmetic
+import Wimmelbilder.CommonValueBinaryForm

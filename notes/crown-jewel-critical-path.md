@@ -4,6 +4,27 @@ The [proof-obligation map](unconditional-proof-obligations.md) gives the
 quantified endpoint, the current dependencies and the acceptance tests
 for the next construction. This note supplies their detailed derivations.
 
+The latest source refinement is the
+[common-value global-unit theorem](common-value-global-unit-source.md).
+The acquired distinct-top pair has $F(P_1)=F(P_2)=D^2$ and
+$F(P_1-ZP_2)/D^2\in\mathbb Z[Z]$, with unit endpoint
+coefficients. Its ratio is a global unit with explicit inverse.
+The paired field rank is now at most $d-1$, and its saved-seed
+incidence is preserved by an explicit public square correction.
+The selected internal ratios need only support above $3$.
+
+The next source theorem must acquire enough such units in shared
+fields, control the remaining rational cofactors, and pay the
+complete point and coefficient work under the new joint law.
+For supplied compatible targets satisfying stronger center guards,
+[count-weighted sampling](strong-center-fiber-mixture.md) now
+acquires their approximate mixture law in polynomial expected work
+and inverse error. Thus that guarded weighting operation is
+completed; compatible-target generation and shared-field surplus
+are still the constructive steps. These component improvements
+do not yet alter the complete bound of the
+[smoothness refinement](elementary-smoothness-density-retuning.md).
+
 The [distilled-edition review](distilled-edition-review.md) verifies the
 selected earlier routes and their reorganized Lean library. The shorter
 exposition simplifies access to those proofs. The subsequent two-reference
@@ -542,10 +563,13 @@ point under verified mesh and center guards in polynomial input
 size and inverse error. The actual homogeneous kernel satisfies
 the mesh guard for a growing number of points in sufficiently
 small boxes, and a separated-slope interpolant supplies the center.
-These are input-specific guarantees. A complete source still needs
-compatible targets, correct weights between fibers, and a total
+These are input-specific guarantees. The
+[strong-center count theorem](strong-center-fiber-mixture.md)
+now acquires approximate cardinality weights for a supplied uniform
+compatible-target family. A complete source must still acquire
+that family, meet the joint multiplier guards, and choose a total
 error budget that preserves its useful event. No new shared-field
-relation count follows from the geometric sampler alone.
+relation count follows from these geometric operations alone.
 
 The [shared-atom S-unit construction](s-unit-relation-readout.md)
 now replaces square certification and avoids expanding signed row

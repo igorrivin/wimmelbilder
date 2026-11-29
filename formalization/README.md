@@ -2257,7 +2257,17 @@ injection. Its four
 leave smooth-number estimates, common-environment probabilities,
 uniform sampling and runtime to the ordinary point-source proof.
 
-The library now has 308 theorem-bearing modules
+[CommonValueBinaryForm](Wimmelbilder/CommonValueBinaryForm.lean)
+derives the missing linear-coefficient divisibility from two actual
+homogeneous values, constructs their transformed integral quotient
+with its degree and endpoint coefficients, and gives a signed monic
+polynomial and explicit inverse in the equal-value case. Its three
+[checked statements](../notes/common-value-binary-form-formalization.md)
+leave unimodular coordinate acquisition, the number-field
+interpretation, group ranks, source laws and costs to the ordinary
+proof. The unit conclusion at an actual ring root is formalized.
+
+The library now has 309 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

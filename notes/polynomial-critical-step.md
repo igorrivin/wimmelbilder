@@ -1,5 +1,39 @@
 # The polynomial critical step: joint acquisition
 
+The latest acquired refinement is the
+[common-value unit construction](common-value-global-unit-source.md).
+Equal top targets $F(P_1)=F(P_2)=D^2$ give a global unit, with a
+degree-$d$ integral polynomial and explicit inverse. Its actual
+prime incidence differs from the original pair only by an acquired
+public square and the known rational cofactors. The field rank is
+at most $d-1$, without a discriminant-support term.
+
+The next construction must put enough seed-bearing units into
+shared fields and bound or cancel the rational cofactor rank.
+Measure the surplus after applying the incidence matrix of the
+complete saved-seed rows. Pair units do not come with additional
+independent saved roots.
+It must pay for the point searches and the new joint field law.
+The [strong-center mixture theorem](strong-center-fiber-mixture.md)
+now supplies the correct approximate fiber weights for a supplied
+compatible target family under its verified guards. Constructing
+that family, meeting the joint multiplier mesh bound, and proving
+relation surplus remain the actual source tasks. The complete
+factoring bound remains that of the
+[smoothness refinement](elementary-smoothness-density-retuning.md).
+
+A specific next target is a degree-$d$ field with one real embedding.
+Its unit rank is $(d-1)/2$, so $(d+1)/2$ pair units exceed that rank.
+Producing them from $d+1$ prescribed point values uses the full
+varying-multiplier coefficient dimension. Distinct projective points then give
+a unique rational interpolant. It must belong to the actual affine
+integer source lattice, meet all coefficient and signature guards,
+and preserve the required law. The positive-dimensional fiber
+sampler supplies no acceptance estimate for this unique tuple.
+Even a field-unit relation must still pass through the complete
+seed-incidence matrix and cancel the rational cofactor parities.
+These are the explicit checks for this proposed construction.
+
 The [reviewed thematic edition](distilled-edition-review.md) consolidates
 earlier reductions. The later two-reference construction below removes
 derivative rejection from the current source.
@@ -369,9 +403,12 @@ guards. It is an approximate-uniform sampler with work polynomial
 in inverse error. Separated slopes construct the center, and the
 retained windows meet the mesh bound for growing point counts in
 sufficiently small boxes. The top boxes do not automatically satisfy
-that bound. Target compatibility and the cardinality weights between
-different fibers remain distinct acquisition requirements; this
-sampler does not fill them by normalizing each fiber separately.
+that bound. Target compatibility remains an acquisition requirement.
+Under stronger center bounds, the
+[count-weighted mixture](strong-center-fiber-mixture.md) now supplies
+the cardinality weights in polynomial expected work and inverse
+accuracy. It refreshes its estimates after every rejection and
+charges the accumulated public-law error.
 
 The current dense-block refinement is the
 [interleaved gcd-repair source](interleaved-gcd-repair-source.md).
@@ -2595,8 +2632,8 @@ critical family is therefore empty.
 Before these source exclusions, the acquired union was
 
 $$
- \{\text{proper factor}\}\ \cup\
- \{\text{nonempty acquired congruent nonnegative family}\}\ \cup\
+ \{\text{proper factor}\}\ \cup
+ \{\text{nonempty acquired congruent nonnegative family}\}\ \cup
  \{\text{eligible full-root component at a critical parameter}\}.
 $$
 

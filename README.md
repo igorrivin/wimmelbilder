@@ -141,13 +141,21 @@ This removes the small-prime base from that algebraic parity support.
 The [compatible internal point pairs](notes/square-target-point-pair-source.md)
 are now acquired at the retained rational-point rate, without factoring
 their determinant.
-The next estimates concern enough compatible atoms in a shared field,
-their global square relations, and their connection to the saved seeds.
+The [distinct-top construction](notes/planted-top-square-unit-source.md)
+also retains the saved seeds' actual prime incidence. Its equal targets
+now give [global units](notes/common-value-global-unit-source.md):
+$F(P_1-ZP_2)/D^2$ is an integral polynomial with unit constant and
+leading coefficients. This removes discriminant support from the
+paired field rank, leaving at most $d-1$ free directions per field.
+The next construction must acquire enough units in shared fields
+and control the rational cofactors.
 A [dense-fiber sampler](notes/affine-coefficient-fiber-sampling.md)
 now handles a growing number of supplied coefficient constraints under
 explicit mesh and center bounds. It approximates the uniform law with
-polynomial work in input size and inverse error; acquiring the compatible
-target family and its mixture weights remains separate.
+polynomial work in input size and inverse error. Under stronger center
+bounds, [fiber counting](notes/strong-center-fiber-mixture.md) also
+acquires the correct approximate mixture weights with constant expected
+rejection overhead. Compatible target acquisition remains separate.
 
 Square certification now has a [shared-atom replacement](notes/s-unit-relation-readout.md).
 Signed descent cancels all good large ideal valuations exactly. An acquired

@@ -29800,3 +29800,278 @@ fiber. The next source construction must still acquire its target
 family and its correct mixture weights, preserve useful incidence,
 and produce enough relations in the same field. These probability,
 convex-geometry and bit-cost arguments are ordinary proofs.
+
+## 363. Paired targets give global units with saved-seed incidence
+
+The square-target source admits a stronger conclusion than an ideal
+square outside bad primes. Equal targets give a global algebraic
+unit. The proof uses an integral change of two coordinates and
+polynomial division by a known integer; no factorization of a
+discriminant or determinant is required.
+
+Let $F(X,Y)$ be an integral homogeneous form of degree $d\ge2$.
+Let $P_1,P_2$ be primitive integer vectors, with nonzero determinant
+$D$. Suppose
+
+$$
+ F(P_1)=av,\qquad F(P_2)=bv,\qquad
+ a,b,v\ne0,\qquad v\mid D^2.
+$$
+
+Then
+
+$$
+ \Phi(Z)=\frac{F(P_1-ZP_2)}{v}\in\mathbb Z[Z],
+ \qquad
+ \Phi(0)=a,\qquad [Z^d]\Phi=(-1)^d b.
+$$
+
+To prove integrality, complete $P_1$ to an integral unimodular
+basis $(P_1,Q_0)$. Write $P_2=uP_1+DQ_0$. Primitivity of $P_2$
+gives $\gcd(u,D)=1$, and hence $\gcd(u,v)=1$. In these coordinates
+write
+
+$$
+ H(X,Y)=F(XP_1+YQ_0)
+       =\sum_{j=0}^d h_jX^{d-j}Y^j.
+$$
+
+Here $h_0=av$ and $H(u,D)=bv$. Terms with $j\ge2$ are divisible
+by $v$, since $v\mid D^2$. Subtracting them and the constant term
+shows that $v\mid h_1u^{d-1}D$. The inverse of $u$ modulo $v$
+therefore gives $v\mid h_1D$. In
+
+$$
+ F(P_1-ZP_2)
+   =H(1-uZ,-DZ)
+   =\sum_{j=0}^d h_j(1-uZ)^{d-j}(-DZ)^j,
+$$
+
+every summand has all coefficients divisible by $v$. Evaluation at
+zero and the leading coefficient give the other assertions.
+Euclid's algorithm, polynomial expansion and exact integer division
+acquire this entire certificate in polynomial bit work.
+
+The [Lean core](../notes/common-value-binary-form-formalization.md)
+derives the linear divisibility, the actual integral quotient and
+both endpoint coefficients from the two homogeneous values and an
+integer inverse certificate. For equal normalized values, it also
+derives signed monicity and an explicit multiplicative inverse at
+every root in a commutative ring. Acquiring the unimodular coordinates
+and interpreting the ratio in a number field remain ordinary steps;
+the source probabilities, group ranks and costs below are not claims
+of this finite formalization.
+
+Now suppose $f(X)=F(X,1)$ is irreducible of degree $d$, with root
+$\alpha$, and write $P_i=(a_i,b_i)$. The element
+
+$$
+ \eta=\frac{a_1-b_1\alpha}{a_2-b_2\alpha}
+$$
+
+is a root of $\Phi$. Indeed
+$b_1-\eta b_2=-D/(a_2-b_2\alpha)\ne0$, and the corresponding
+first coordinate is $\alpha$ times the second. Conversely,
+
+$$
+                  \alpha=\frac{a_1-\eta a_2}{b_1-\eta b_2},
+$$
+
+so $\eta$ generates the same degree-$d$ field.
+If $a=b=1$, the polynomial $(-1)^d\Phi$ is monic with unit
+constant coefficient. Thus $\eta$ is a global algebraic unit,
+with norm one. Writing $\Phi=1+\sum_{j=1}^d q_jZ^j$ gives the
+explicit inverse
+
+$$
+                    \eta^{-1}=-\sum_{j=1}^d q_j\eta^{j-1}.
+$$
+
+More generally, dividing the leading coefficient by the unit $b$
+and reversing the polynomial shows that both $\eta$ and its inverse
+are integral over $\mathbb Z[1/(ab)]$. Its only possible nonzero
+finite valuations lie over primes dividing $ab$. The
+[complete coefficient and unit proof](../notes/common-value-global-unit-source.md)
+also records the actual polynomial encodings and modular maps.
+
+This applies to both acquired square-target sources. For an
+internal parent, set $D=\ell\delta$ and choose
+
+$$
+ F(P_1)=\ell\delta^2,\qquad
+ F(P_2)=z^2\ell\delta^2,\qquad z\in\{1,3\}.
+$$
+
+Here $v=\ell\delta^2$ divides $D^2$, and the ratio is an
+$S_{\{3\}}$-unit: only primes above $3$ are needed. Its free-rank
+bound is at most $2d-1$. The two target choices retain the
+simple-parent acceptance bound of Section 360. Their complete
+source, including the small-target bounds and exact conditioned
+law, is in the
+[internal source proof](../notes/planted-determinant-s-unit-source.md).
+The determinant's other prime factors no longer enter the ratio's
+rank bound.
+
+For the top source, choose two distinct top primes $p_1,p_2$ and
+their acquired primitive points, with
+
+$$
+ G(P_i)=-p_i n_i,\qquad n_i>0\text{ and }B\text{-smooth}.
+$$
+
+The separated rectangles and opposite numerator parities of
+Section 361 also apply to these top points. The individual top
+convolution proof gives their paid acquisition at the retained
+rational scale, on the enlarged common good event. Since
+$QD=G(P_1)b_2-G(P_2)b_1$, neither top prime divides $D$.
+The singleton targets $F(P_1)=F(P_2)=D^2$ are therefore compatible
+with the two-value sampler and remain units at both top primes.
+Their central bounds hold in the retained windows.
+
+The [top-source proof](../notes/planted-top-square-unit-source.md)
+includes the point caps, primitive-field test, modular-unit tests
+and their costs. For supplied points, the coefficient procedure
+returns a field or factor with probability at least $p_{\rm acc}/2$ per
+trial, where $p_{\rm acc}=67584^{-128}/4$. It retains the actual conditioned
+coefficient law. These are not draws from the old unconditioned
+field pool, and their point acquisition still has the retained
+rational exponential cost.
+
+On the continuing branch $D,Q,G(P_i)$ are units modulo $N$.
+The quotient polynomial gives a legal map from the acquired order
+$\mathbb Z[\eta]$ with
+
+$$
+                        \psi(\eta)=G(P_1)/G(P_2).
+$$
+
+It follows directly that for $c_1,c_2\in\{1,-1\}$,
+
+$$
+ p_1^{c_1}p_2^{c_2}
+  =\left((-G(P_2))^{(c_1+c_2)/2}\right)^2
+       \frac{\psi(\eta)^{c_1}}{n_1^{c_1}n_2^{c_2}}
+       \pmod N.
+$$
+
+The square correction is public and explicitly computed. Dividing
+the released square and its saved root by that square and its
+displayed root preserves the complete conditional private-root
+fiber. The counted private shapes permit the required pairing.
+This supplies genuine seed incidence for the global units; an
+unrelated internal ratio would not suffice.
+
+For an acquired collection in $J$ shared fields, the field part now
+has free rank at most
+
+$$
+               \sum_{j=1}^J(r_{1,j}+r_{2,j}-1)
+                       \le\sum_{j=1}^J(d_j-1).
+$$
+
+The remaining rational factors are known $B$-smooth cofactors.
+The corresponding total free-rank bound is
+$r_*=\pi(B)+\sum_j(d_j-1)$. At the retained odd degrees,
+the only field roots of unity are $\pm1$. All these ratios have
+positive norm, so their field subgroups are torsion free. For the
+subgroup $H$ generated by the actual supplied rows, only the
+rational sign can contribute torsion, and
+$\dim_{\mathbb F_2}(H/H^2)\le r_*+1$. More than $r_*+1$
+rows carrying independent saved-root fibers consequently force an exact relation
+with an odd coefficient. This removes both bad-prime
+support and the class-group term from this paired representation.
+The exact relation reader applies to the acquired unit and incidence
+data without expanding large row products.
+
+The next construction must acquire enough such rows in shared
+fields and bound or cancel their rational cofactor rank, with all
+point searches and failed attempts paid. A fresh field for each
+pair does not force a relation. The rank improvement alone does
+not change the complete bound of Section 356.
+
+## 364. Acquiring the weights between strongly centered fibers
+
+Section 362 can also supply approximate cardinality weights for
+a family of compatible fibers. This closes its mixture-weight
+step under a stronger center bound. The exact uniform sampler
+for the compatible target family remains an input.
+
+Let the distinct targets $t$ have disjoint fibers
+
+$$
+ \mathcal F_t=\{c_t+Bz:z\in\mathbb Z^r,\quad
+                            \|c_t+Bz\|_\infty\le H\},
+ \qquad r\ge1,
+$$
+
+with the same complete full-column-rank integer kernel $B$.
+Acquire a rational center $z_t^*$ for every sampled target.
+Suppose, uniformly in $t$,
+
+$$
+ \rho=\tfrac12\max_i\sum_j|B_{ij}|\le H/(16r),
+ \qquad \|c_t+Bz_t^*\|_\infty\le H/(16r).
+$$
+
+Put $K_0=\{u:\|Bu\|_\infty\le H\}$ and
+$V_0=\mathrm{vol}_r(K_0)$. The disjoint unit rounding cells
+centered at admissible integers have total volume
+$N_t=|\mathcal F_t|$. Their union lies between translates of
+$(1-1/(8r))K_0$ and $(1+1/(8r))K_0$. Consequently
+
+$$
+                         \frac78V_0\le N_t<\frac87V_0.
+$$
+
+This is an exact cardinality comparison. Rounding changes each
+coefficient by at most $\rho$; the remaining displacement is the
+acquired center's coefficient vector. Bernoulli's inequality gives
+the lower constant, and $e^{1/8}<8/7$ gives the upper one.
+
+To estimate $N_t$, let $K_t^+$ be the expanded body from Section
+362. A rounded uniform point passes the exact coefficient test
+with probability
+
+$$
+ q_t=N_t/\mathrm{vol}(K_t^+)\ge5/6.
+$$
+
+A relative-volume estimate and independent finite cell samples
+therefore estimate $N_t$ to relative error $\eta$ with failure
+probability $\beta$, in expected work polynomial in the input
+encoding, $1/\eta$ and $\log(1/\beta)$. The cell samples have
+paid total variation error; no random-real sampler is assumed.
+
+An ideal trial would draw a uniform target and accept it with
+probability $N_t/(2V_0)$, then draw uniformly from its fiber.
+Every point of the union receives the same mass. The actual
+algorithm replaces both counts and volumes by their estimates,
+uses the exact rational clipped acceptance probability, and calls
+the approximate fiber sampler. It refreshes the estimates after
+every rejection, so a rare inaccurate estimate is not retained
+through an unbounded retry sequence.
+
+The [full error calculation](../notes/strong-center-fiber-mixture.md)
+gives acceptance greater than $1/4$, fewer than four trials on
+average, and output supported on the exact union within
+$\varepsilon$ of its uniform law. Its expected cost is
+$\mathrm{poly}(\text{input size},1/\varepsilon)$, including the
+supplied target sampler's uniformly polynomial expected work.
+The target sampler must also have uniformly polynomial encoding
+bounds for its output data.
+The public approximation leaves conditional private-root fibers
+exact, but any subsequent rare-event estimate must pay the public
+total variation error.
+
+Separated slopes supply the stronger center by the same Lagrange
+interpolation, using the cap
+$T_{\rm strong}=16rm(2/\sigma)^{m-1}$. The small-box mesh range of
+Section 362 remains valid. Including the source multiplier requires
+the full joint kernel and the actual rectangular row-width guards;
+one cannot mix independently normalized fixed-multiplier outputs.
+
+Thus compatible-target sampling, enough units in shared fields
+and the rational cofactor estimate are the next source tasks.
+Fiber weights no longer require a separate oracle in the strongly
+centered regime. This does not extend the mesh guarantee to the
+retained top boxes or change the complete factoring exponent.
