@@ -1406,3 +1406,85 @@ of that root. All coefficient bit lengths and the work to find them
 must be bounded; factoring a supplied $X^2-U_S$ already handles the
 verification and root acquisition. This equation is a concrete target
 for a changed constructor, not an algorithm for finding its parameters.
+
+## 24. An explicit exceptional cubic with a counted solvability law
+
+The [cubic construction](cubic-square-construction.md) realizes a
+square-producing family directly. For an irreducible cubic
+$X^3+cX-a$, with $a,c>0$, its unit candidate
+$U=(\gamma^2+c)/\gamma^2$ is a square exactly when rational
+$r,s$ satisfy
+
+$$
+                         r^2=2as,\qquad c=s^2-2r.
+$$
+
+The constructive direction is the actual polynomial identity
+
+$$
+ (X^2+c+r)^2-(X^2+c)(X+s)^2
+                    =-2s(X^3+cX-a).
+$$
+
+Choose $a=3/A$, $r=6T$, $s=6AT^2$, and
+$c=36A^2T^4-12T$. Positive integer $T$ and $A>6$ coprime to
+three give an Eisenstein cubic with signature $(1,1)$, the old norm
+and ideal identities, and this forced global square. It is a new
+choice of square class, not a rescaling of the old septic units.
+
+For the actual source take the public $u=1$, or any fixed public
+unit, and one uniform unit square $\sigma=h^2$. Choose the public
+CRT lift $3N<A<6N$ with $A u\sigma=3\pmod N$ and
+$A=1\pmod3$. The required computation is now precisely
+
+$$
+                36A^2T^4-12T=\sigma-u^2\pmod N.
+$$
+
+A supplied root has a representative $1\le T\le N$, giving
+$c<1296N^6$ and $O(n)$ coefficient bits. Constructing and checking
+the field and the explicit root then takes polynomial work. The
+public guard $\gcd(\sigma+2u^2,N)=1$ makes $u+s$ a unit for
+every compatible solution, and
+
+$$
+                         Y=(r+\sigma)/(u+s)\pmod N
+$$
+
+is a square root of $\sigma$. Proper gcds already finish the factor
+task. Any root finder used here must depend only on public data to
+retain the stated private-root readout law.
+
+Existence now has an exact fixed-input bound. At a prime
+$\ell\ge5$, put $d=\chi_\ell(-1)$ and $e=\chi_\ell(-2)$.
+The number of nonzero squares $\sigma/u^2$ with a compatible
+quartic root and nonzero derivative is
+
+$$
+                   B_\ell=(3\ell-4-6e-d)/8
+                                   \ge(\ell-1)/4.
+$$
+
+The two prime coordinates are independent, so the joint event has
+probability at least $1/4$ for every fixed admitted semiprime. On
+that event a publicly acquired quartic root gives a factor with
+conditional probability $1/2$ by comparison with the fresh $h$.
+The [Lean core](cubic-square-construction-formalization.md) checks
+the literal factorization, parameter initialization, root identities
+and denominator implication. The field classification, finite-field
+count and all work estimates are ordinary.
+
+This completes the exceptional-family existence and coefficient-size
+parts. The critical acquisition is a root of this particular modular
+quartic, with its full expected work on both soluble and insoluble
+instances included. An $N$-residue scan is an available procedure;
+the present proof does not make it polynomial in $n$. Factoring a
+polynomial over $\mathbb Q$ does not supply modular roots, and
+constructing $\sigma$ from a previously chosen $Y$ does not supply
+an independent private root of that square. The complete factoring
+bound remains $L_N[1/3,200000]$.
+
+The [source-transport checks](square-source-transport-checks.md)
+record why rescaling and bounded conic reweighting do not provide
+this acquisition. They remain working notes; the active arithmetic
+target is the cubic congruence above.

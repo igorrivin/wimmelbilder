@@ -78,9 +78,15 @@ modulo $N$, retaining factor probability $1/2$. Public CRT choices
 can [remove the obstruction at two](notes/mixed-unit-square-classes.md).
 However, the [actual seed count](notes/mixed-unit-square-density.md)
 bounds square-product probability by $O(N^{-1/2}\log N)$ for every
-compatible choice of parameters of numerical size $O(N)$. The next
-construction must acquire exceptional square-producing parameters at
-a larger controlled bit height, or change the family or source law.
+compatible choice of parameters of numerical size $O(N)$. This limits
+ordinary reseeding in that family.
+
+An [explicit cubic construction](notes/cubic-square-construction.md)
+now forces a global square by setting $c=36A^2T^4-12T$. For each
+fixed admitted semiprime, at least one quarter of fresh uniform unit squares
+admit compatible parameters with a usable modular map and $O(n)$-bit
+coefficients. Their acquisition is one explicit quartic congruence
+modulo $N$; its polynomial expected solution cost remains to be proved.
 The complete bound above is unchanged.
 
 An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples

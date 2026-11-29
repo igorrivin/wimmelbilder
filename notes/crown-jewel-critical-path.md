@@ -127,6 +127,19 @@ or change the atom family or seed law. It must retain the simple
 modular map and full conditional private-root fibers; those operations
 are what make a constructed square useful.
 
+There is now a [constructed exceptional cubic family](cubic-square-construction.md).
+The two rational parameter equations $r^2=2as$ and $c=s^2-2r$
+force a square in $\mathbb Q(\gamma)$, where
+$\gamma^3+c\gamma=a$. The integer choice
+$a=3/A$, $r=6T$, $s=6AT^2$ gives an Eisenstein cubic with
+$c=36A^2T^4-12T$. Matching one fresh square requires the quartic
+congruence in [the current acquisition target](polynomial-critical-step.md#24-an-explicit-exceptional-cubic-with-a-counted-solvability-law).
+Its solvability together with a usable map has probability at least
+$1/4$, with $O(n)$-bit parameters. This completes the existence
+and description-size parts for this family. The next cost to reduce
+is the public modular root search, including unsuccessful instances;
+polynomial verification of a proposed root is already acquired.
+
 The [tilted smooth source](tilted-smooth-shell-source.md) acquires the
 smooth marginal exactly in polynomial expected work. Its next joint
 condition is the [short modular window](smooth-value-modular-window.md)

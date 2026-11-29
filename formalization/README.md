@@ -1706,7 +1706,18 @@ The [scope record](../notes/mixed-unit-square-classes-formalization.md)
 separates these ten finite statements from local orders, number fields,
 square acquisition, density theorems and expected bit-work arguments.
 
-The library now has 254 theorem-bearing modules
+## An explicit cubic square construction
+
+[CubicSquareConstruction](Wimmelbilder/CubicSquareConstruction.lean)
+checks the literal cubic factors, polynomial square defect, initialized
+integer coefficients, guarded square roots and bad-denominator
+implication. It also checks the actual one-parameter map used in the
+solvability count. The
+[scope record](../notes/cubic-square-construction-formalization.md)
+separates its ten identities from field classification, irreducibility,
+character counts, modular root acquisition and expected complexity.
+
+The library now has 255 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

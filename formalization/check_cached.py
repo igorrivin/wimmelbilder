@@ -265,6 +265,7 @@ MODULES = (
     'MixedQuadraticNorm',
     'ConicRootSource',
     'MixedUnitSquareClasses',
+    'CubicSquareConstruction',
 )
 
 

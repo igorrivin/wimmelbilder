@@ -20636,3 +20636,128 @@ directly at larger controlled bit height, or to change the atom
 family or source law. Polynomial bit height allows $N^C$, so it is
 not ruled out by the numerical-$O(N)$ theorem. Neither a larger box
 nor a formal root adjunction supplies its search or modular map.
+
+## 262. An explicit family in which the algebraic square is forced
+
+The cubic case admits an exact parameterization of the square
+condition. Let $a,c>0$ be rational, suppose $X^3+cX-a$ is
+irreducible, and let $\gamma$ be its root. Then
+$U=(\gamma^2+c)/\gamma^2=a/\gamma^3$ is a square in
+$\mathbb Q(\gamma)$ if and only if rational $r,s$ satisfy
+
+$$
+                          r^2=2as,\qquad c=s^2-2r.
+$$
+
+For necessity, a square root of $U$ gives a primitive element
+$w$ with $w^2=\gamma/a$. Choose its sign so that its norm is
+$-1/a$. Its minimal polynomial, multiplied by $a$, has the form
+$G(W)=aW^3+rW^2+sW+1$. The distinct cubic factors of
+$a^2W^6+cW^2-1$ are $G(W)$ and $G(-W)$, up to the leading
+sign. Comparing their product gives the two displayed equations.
+Conversely those equations give the literal identity
+
+$$
+ (X^2+c+r)^2-(X^2+c)(X+s)^2=-2s(X^3+cX-a).
+$$
+
+It supplies the square root $(\gamma^2+c+r)/(\gamma+s)$ of
+$\gamma^2+c$. The denominator is nonzero because $\gamma$ is
+irrational. These identities and their guarded readout are checked
+in the [finite Lean core](../notes/cubic-square-construction-formalization.md).
+The classification and field arguments remain ordinary proofs.
+
+An integer subfamily is immediate:
+
+$$
+ a=3/A,\qquad r=6T,\qquad s=6AT^2,\qquad
+                         c=36A^2T^4-12T.
+$$
+
+For $A>6$ coprime to three and $T\ge1$, the polynomial
+$A(X^3+cX)-3$ is Eisenstein at three. Its derivative is positive
+on the real line, so the field has signature $(1,1)$. The same
+valuation argument as before gives
+$(\gamma^2+c)=(\gamma)^2$, while their norms are $a^2$ and
+$a$. Thus $U$ is a global norm-one unit and an algebraic square.
+
+To match a fresh square, fix a public unit $u\pmod N$; $u=1$
+suffices. Sample a uniform unit $h$, retain it privately, and expose
+$\sigma=h^2$. Choose $3N<A<6N$ by the public congruences
+$A u\sigma=3\pmod N$ and $A=1\pmod3$. The remaining
+acquisition is
+
+$$
+                  36A^2T^4-12T=\sigma-u^2\pmod N.
+$$
+
+A root has a representative $1\le T\le N$, so the constructed
+$c$ is below $1296N^6$ and every coefficient has $O(n)$ bits.
+The integral defining polynomial $X^3+A^2cX-3A^2$ has public
+root $Au$. The identities give
+$(r+\sigma)^2=\sigma(u+s)^2$. If either $u+s$ or
+$r+\sigma$ vanishes modulo a prime factor, both vanish, and
+$r^2=2u\sigma s$ then forces $\sigma=-2u^2$ there. Therefore
+the public guard $\gcd(\sigma+2u^2,N)=1$ makes the readout
+
+$$
+                        Y=(r+\sigma)(u+s)^{-1}\pmod N
+$$
+
+valid for every compatible solution. A proper guard gcd is already
+a factor. The [complete construction](../notes/cubic-square-construction.md)
+includes all denominator and integer-lift arguments.
+
+## 263. A constant solvability rate for the exceptional congruence
+
+The new family has a counted existence law. Fix a prime
+$\ell\ge5$ and nonzero $u$. Write
+$R=\sigma/u^2$, $v=s/u$, and $w=r/u^2$. The two parameter
+equations become
+
+$$
+                       w^2=2Rv,\qquad R=v^2-2w+1.
+$$
+
+They imply $(w+2v)^2=2v(v+1)^2$. Away from $R=-2$,
+putting $t=(w+2v)/(v+1)$ gives
+
+$$
+ v=t^2/2,\qquad w=t((t-1)^2+1)/2,\qquad
+                         R=((t-1)^2+1)^2/4.
+$$
+
+These formulas also prove the converse. Hence a nonzero square
+$R=y^2$ occurs exactly when at least one of $2y-1$ and
+$-2y-1$ is a square, with zero allowed. Let
+$d=\chi_\ell(-1)$ and $e=\chi_\ell(-2)$. Summing the product
+$(1-\chi_\ell(2y-1))(1-\chi_\ell(-2y-1))$ and removing
+$y=0,\pm1/2$ counts the failures. The two linear character sums
+vanish, and the quadratic sum is $-d$, by the elementary count
+of $(x-z)(x+z)=1$. After identifying $y$ and $-y$, the image
+contains $(3\ell-2e-d)/8$ nonzero squares.
+
+The excluded value $R=-2$ belongs to this image whenever it is a
+square, since $y^2=-2$ gives $2y-1=(y+1)^2$ and
+$-2y-1=(y-1)^2$. The exact good count is therefore
+
+$$
+                  B_\ell=(3\ell-4-6e-d)/8.
+$$
+
+For $\ell\ge11$, this is at least $(\ell-1)/4$; at five and
+seven every nonzero square is good. The two CRT coordinates of a
+uniform unit square are independent. Thus for every fixed admitted
+semiprime the quartic is soluble with a unit readout denominator
+with probability at least $1/4$. Once a root is found using public
+data, comparison with the private $h$ gives a factor with probability
+$1/2$. Public selection and rejection preserve its complete root
+fiber; a failed private comparison requires a fresh seed.
+
+This proves the constant existence rate and short coefficient
+descriptions. Finding the quartic root is still a separate modular
+computation. A scan of all $N$ residues is finite but exponential in
+the bit length. Characteristic-zero polynomial factorization does not
+replace that search. A faster root finder must charge unsuccessful
+instances as well as successful ones; the present stage does not
+change the complete factoring bound.
