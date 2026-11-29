@@ -349,6 +349,14 @@ count also lowers its attempt budget. The finite threshold
 is Lean-checked; no full analytic complexity formalization
 is inferred from it.
 
+The [bottom-prime recognizer](implicit-base-recognition.md)
+is now available without an explicit list of primes at most $B$.
+Its verified factor records and adaptive coupling give the needed
+predicates at per-query cost $\exp(o(\Lambda))$ in this regime.
+The remaining base obligation concerns the retained columns
+and relation count as well as any other consumer of that base;
+the recognizer alone does not remove those costs.
+
 The [uniform-bootstrap criterion](uniform-exponent-bootstrap.md)
 now makes one stronger recurrence explicit. Polynomial multiplicity
 with children of at most the square root of the current **bit length**

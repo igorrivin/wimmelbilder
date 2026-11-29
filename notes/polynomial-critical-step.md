@@ -288,6 +288,18 @@ should avoid writing the full base, reduce the value scale,
 or replace the corresponding acquisition estimate, while also
 paying the private-shape and coordinate operations.
 
+One part of this base work is now acquired implicitly:
+[bounded small-prime recognition](implicit-base-recognition.md)
+returns verified factors without listing all primes through $B$.
+At the retained cutoff its per-query cost is $\exp(o(\Lambda))$.
+Independent repetition makes the entire capped epoch agree with
+exact bottom-prime predicates except with probability below
+$2^{-n}/128$, while private-root fibers remain exact on every tape.
+This removes full-base enumeration from these predicate tests.
+The $O(JdB)$ column ceiling and broad-coordinate rejection remain;
+the next shared construction must reduce their paid contribution
+rather than count this predicate improvement twice.
+
 The current dense-block refinement is the
 [interleaved gcd-repair source](interleaved-gcd-repair-source.md).
 Its full $2k$ private-root law and polynomial expected source cost

@@ -470,6 +470,16 @@ For the broader shapes, any new variable-degree analysis must
 use their actual $d\log d$ and band-width losses; the earlier
 $d\log n$ budget was for the original narrow family.
 
+The [implicit bottom-base recognizer](implicit-base-recognition.md)
+now removes explicit prime enumeration from the $B$-smoothness
+and roughness predicates. It returns verified factor lists in
+$\exp(o(\Lambda))$ work per call and couples the capped epoch
+to the exact predicates with error below $2^{-n}/128$.
+This is an acquired component, not a smaller relation-rank
+bound: the guaranteed columns and private-coordinate tests
+remain charged. A useful next combination must reduce those
+costs while using the new predicate implementation.
+
 The [shared-atom S-unit construction](s-unit-relation-readout.md)
 now replaces square certification and avoids expanding signed row
 products. Literal cancellation gives a finite rank bound; the actual

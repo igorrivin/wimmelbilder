@@ -28925,3 +28925,77 @@ cap alone would leave the coordinate-recursion threshold
 unchanged. A better shape source, cheaper coordinate recognition
 or smaller paid column count can lower that term. Each must
 still account for the field construction, raw values and base.
+
+## 357. Bottom-prime predicates without enumerating the base
+
+The tests involving primes at most $B$ can be acquired without
+constructing their full product. This removes that enumeration
+from those tests, although the retained column bound still
+depends on $B$.
+
+The unconditional algorithm of
+[Lenstra, Pila and Pomerance, Corollary 1.2](https://math.dartmouth.edu/~carlp/hyperI.pdf)
+finds all prime factors of an integer $x$ at most $B$ with
+probability at least $1/2$, in bounded time
+$L_B[2/3,c_1](\log x)^3$. Its fixed small cases are effective.
+Run it independently $L$ times, verify every reported prime
+and divisibility, retain only primes at most $B$, and divide
+out the full multiplicities of the verified union. This acquires
+
+$$
+             x=gc,\qquad \gcd(g,c)=1,
+$$
+
+with a complete factorization of the $B$-smooth divisor $g$.
+The probability that $g$ omits a prime factor at most $B$
+is at most $2^{-L}$.
+
+Accepting smoothness only when $c=1$ is always correct.
+Reporting roughness when $g=1$ can be wrong only on the
+completeness-failure event. These different guarantees
+must be retained when replacing the exact predicates.
+
+For a public ceiling $K$ on an epoch's calls, take
+$L=\mathrm{bitlength}(128K)+n$. Each next input is fixed
+conditional on its history, and each call uses fresh coins.
+An exact-path coupling therefore gives
+
+$$
+ \Pr(\text{any predicate disagreement})
+                 \le K2^{-L}<2^{-n}/128.
+$$
+
+Unused positions and the corresponding random blocks are
+reserved in the cap. There is no independence assumption
+between the epoch's work and its success. The private-root
+law remains exact even on disagreement tapes: the new
+operations see only public operands and public randomness.
+Final factors are verified by exact division.
+
+For the rational smoothness tests, denominator roughness
+tests and optional coordinate screens, a sufficient ceiling is
+$K=1+2R_{\rm broad}+2P_{\rm raw}$. The
+[complete recognition proof](../notes/implicit-base-recognition.md)
+gives an executable per-call cap
+
+$$
+ L\,2^{Ct_B}n^C,\qquad
+ t_B=\left\lceil
+    \sqrt[3]{b_B^2\,\mathrm{bitlength}(b_B)}
+                    \right\rceil,\quad
+ b_B=\mathrm{bitlength}(B),
+$$
+
+for a fixed integer $C$. At the retained bottom cutoff,
+$t_B=O(n^{2/9}(\log n)^{7/9})=o(\Lambda)$.
+Thus all $K$ tests cost $K\exp(o(\Lambda))$ and retain
+the constant epoch-success bound after the stated coupling loss.
+
+This implements the bottom-prime predicates and supplies
+verified rational correction factors. It does not reduce
+the guaranteed $O(JdB)$ column count or recognize broad
+private coordinates at the same cost. The complete bound
+of Section 356 remains the one currently proved.
+The existing Lean first-disagreement and smooth-part
+identities apply within their finite scopes; the imported
+recognizer, amplification and cost analysis are ordinary proofs.

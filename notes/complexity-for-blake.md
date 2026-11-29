@@ -67,6 +67,7 @@ conditional targets:
 
 | Acquired data or mean estimate | Readout or expected-work bound |
 |---|---|
+| [Implicit bottom-prime recognition](implicit-base-recognition.md) | Verified small-prime lists without enumerating the base; per call $L_B[2/3,O(1)]\mathrm{poly}(n)L=\exp(o(\Lambda))$, with completeness error at most $2^{-L}$. A padded $K$-call epoch has disagreement probability at most $K2^{-L}$; the column bound and complete exponent are unchanged |
 | [Controlled real and dyadic candidate span](adjacent-seed-square-candidates.md), $h=0$, $s=2k+1\ge3$ | Polynomial expected source work, no extra rejection; all $k$ pair parities and their products pass both necessary local tests |
 | [Two reference powers](reference-power-gate.md), $r\in\{1,2\}$ | Polynomial acquisition; public derivatives differ by $-4$, giving a factor or a unit derivative with no rejection; field degree increases by at most two |
 | [Global square query](canonical-global-square-readout.md) in the selected field | Polynomial work in growing degree and expanded inputs; every returned square root has a legal modular readout, with conditional factor probability $1/2$ |
