@@ -1,5 +1,10 @@
 # Complexity briefing for Blake
 
+The [proof-obligation map](unconditional-proof-obligations.md) separates
+the arithmetic theorem still needed from the established reductions.
+All polynomial bounds sought there are uniform in the fixed input $N$;
+only the algorithm's randomness is averaged.
+
 The active binary selector route now has one continuing chain per public
 root, at most $O(n)$ states per chain and $O(n)$ roots. If a public
 selector has proved conditional mean bit cost $T(n)$ on every reached
@@ -101,6 +106,7 @@ output bits. These symbols are local to that row.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
+| [Public separating-root pool](public-even-root-cover-formalization.md) | At most $n$ even cutoffs; $O(n^3)$ schoolbook bit work for initialization and $O(n^2)$ output bits. | The actual pool depends only on $N$. Its size, evenness, thin-band coverage and a factor-bearing numerator request are Lean-checked. The bit-cost argument is ordinary; acquiring the numerator or selector remains open. |
 | [Fourier readout after entry acquisition](fourier-readout-acquisition.md) | On broad odd factor boxes with both scales exponential in $n$, every single-frequency importance proposal has variance at least $2^{\Omega(\sqrt n)}$. The bound survives polynomial-size dyadic coset batches. | A moment bound for these explicit unbiased readouts, not a factoring-time lower bound. Actual divisor-multiplicity coefficients give the uniform L1 witness; the finite importance identities and Cauchy inequality are Lean-checked. Exact reciprocal tracing reduces the target to a dyadic inverse-window count. Arbitrary controls, correlations and other readouts remain open; an acquired control must pay its mean as well as its pointwise values. |
 | [Bounded bilinear character entry](bounded-bilinear-character-acquisition.md) | Deterministic $\mathrm{poly}(L+b)$ bit work and storage for absolute error $2^{-b}$, where $L$ is the binary length of the modulus, affine phase coefficients and two interval endpoints per input. Every requested frequency is covered. | Unconditional ordinary acquisition theorem: narrow residue bands, constructed two-dimensional lattice generating functions, exact pole classification and polynomial guard precision. The finite kernel, residual and polynomial dataflow are Lean-checked. This acquires each correlated $T-1,T+1$ entry; its final target Fourier coefficient remains unacquired. |
 | [Correlated modular entries and affine offsets](native-arithmetic-gate-compiler.md) | If every supplied modulus divides $T-1$, the joint entry is acquired in polynomial bit work in the list and $\log T$; affine offsets admit polynomial work to precision $2^{-b}$. The same two inputs are retained in every character. | The labelled-period affine core is Lean-checked; CRT, interval acquisition and costs are ordinary. On a coprime target the unweighted joint count is independent of the particular $N$. The two moduli $T-1,T+1$ together enforce exact multiplication, and their correlated bounded entry now has the polynomial approximation constructor above; its final target Fourier contraction remains unacquired. |

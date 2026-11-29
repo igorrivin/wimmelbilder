@@ -1,5 +1,9 @@
 # Critical path to unconditional classical semiprime factoring
 
+The [proof-obligation map](unconditional-proof-obligations.md) gives the
+quantified endpoint, the current dependencies and the acceptance tests
+for the next construction. This note supplies their detailed derivations.
+
 The endpoint is one public classical algorithm that, for **every fixed
 semiprime** $N$, returns a verified proper divisor almost surely with
 expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Only internal
@@ -33,6 +37,13 @@ Call such a proper-gcd state of length below $p$ **separating**.
 It has exactly one vanishing factor in one prime component and none
 in the other. This is a proof property, never a supplied test or a
 hidden parameter of the algorithm.
+
+The actual $N$-only cutoff pool, its cardinal bound and thin-band
+coverage are now [Lean-checked](public-even-root-cover-formalization.md),
+including a factor-bearing numerator request. Binary-search square root
+and repeated doubling construct the public list in $O(n^3)$ schoolbook
+bit work. This initialization bound does not evaluate the requested
+progression product or selector.
 
 ## 2. The exact scalar to acquire
 

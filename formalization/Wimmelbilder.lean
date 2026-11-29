@@ -209,6 +209,7 @@ import Wimmelbilder.SemiprimeSingularStride
 import Wimmelbilder.CyclicTraceNormalization
 import Wimmelbilder.SparseJetEvaluation
 import Wimmelbilder.HalfExponentBinomialReadout
+import Wimmelbilder.PublicEvenRootCover
 import Wimmelbilder.ProgressionPrefixBlocks
 import Wimmelbilder.ProgressionCofactorChildren
 import Wimmelbilder.NormalizedProgressionSelector

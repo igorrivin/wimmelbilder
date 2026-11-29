@@ -33,6 +33,18 @@ removes an exact second-moment factor and closes one geometric-frequency
 family of the bounded input join. The general carry-constrained
 contraction remains to be acquired.
 
+Sections 223–225 retain both interval boundaries while combining modular
+product tests. Every requested bounded bilinear character entry now has
+a deterministic polynomial-precision constructor. The remaining target
+is its separating Fourier coefficient, equivalently an exact dyadic
+inverse-window count. The importance-sampling calculation rules out a
+polynomial variance bound for the specified readouts on broad boxes;
+it does not exclude other contractions. The
+[proof-obligation map](../notes/unconditional-proof-obligations.md)
+states how this route and the shorter selector route would each imply
+the unconditional theorem, and identifies the arithmetic construction
+and cost bound still required.
+
 One route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
 A sufficient bounded-attempt interface is polynomial cost and inverse-polynomial success probability. More generally, fresh restarts require a polynomial ratio of mean trial cost to success probability; individual trials may be expensive. Section 24 proves this distinction and a truncation criterion. Efficient arithmetic alone does not establish the success bound.
@@ -15178,6 +15190,14 @@ target. A faster acquisition theorem is still required.
 
 
 ## 217. Binary selection leaves one continuing child
+
+The [public cutoff cover](../notes/public-even-root-cover-formalization.md)
+is now Lean-checked: the pool computed from $N$ alone has at most $n$
+even members and contains $B$ with $p\le B<\min(2p,q)$, together
+with the corresponding factor-bearing numerator request. Integer square
+root by binary search and repeated doubling acquire this list in
+$O(n^3)$ schoolbook bit work. The finite cover proof does not evaluate
+the numerator or supply the selector below.
 
 The binary case simplifies the complete descent. Retain the same public
 pool of initial states $(2^{-1},b)$. At a state $(a,L)$ with $L\ge2$,

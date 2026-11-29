@@ -222,6 +222,7 @@ MODULES = (
     'CyclicTraceNormalization',
     'SparseJetEvaluation',
     'HalfExponentBinomialReadout',
+    'PublicEvenRootCover',
     'ProgressionPrefixBlocks',
     'ProgressionCofactorChildren',
     'NormalizedProgressionSelector',

@@ -1366,7 +1366,14 @@ and the original index count are explicit. The Fourier coefficient
 witnesses, arithmetic constructions and readout implications remain
 ordinary; see [the scope](../notes/fourier-importance-formalization.md).
 
-The library now has 222 theorem-bearing modules
+[PublicEvenRootCover](Wimmelbilder/PublicEvenRootCover.lean) defines the
+even cutoff pool using only `N`. It proves the pool's cardinal bound,
+evenness, thin-band coverage and existence of a factor-bearing numerator
+request. The numerator's acquisition, composite selector execution and
+expected work remain outside this finite theorem; see
+[the scope](../notes/public-even-root-cover-formalization.md).
+
+The library now has 223 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

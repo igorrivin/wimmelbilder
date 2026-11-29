@@ -1,0 +1,181 @@
+# The remaining proof obligations for unconditional factoring
+
+This map combines the arithmetic results at `e558dbf` with the
+[checked public cutoff cover](public-even-root-cover-formalization.md).
+The [detailed critical path](crown-jewel-critical-path.md) contains the
+derivations. **The unconditional polynomial-time theorem is not proved.**
+The missing acquisition theorem below can contain the full unresolved
+difficulty; calling it one obligation does not make it a routine step.
+
+## 1. The endpoint and the dependency graph
+
+Prove that there exist **one finite public classical program** $A$ and
+constants $C,k$, independent of $N$, such that for every semiprime $N$,
+
+$$
+ \Pr[A(N)\text{ returns }d\text{ with }1<d<N,\ d\mid N]=1,
+ \qquad \mathbb E[W_A(N)]\le C\,\mathrm{bitlength}(N)^k.
+$$
+
+The expectation is over internal randomness for that fixed input.
+Every returned factor is verified. A deterministic polynomial bound
+also suffices; polynomial work on every random seed is not required.
+Parity and exact-square tests handle even semiprimes and prime squares.
+The remaining case is $N=pq$, with distinct odd primes $p<q$.
+
+| Route edge | What is already proved | What still needs a proof |
+|---|---|---|
+| Public initialization → separating root | $O(n)$ public even cutoffs contain a good root; no factor is supplied to the algorithm | Nothing arithmetic is missing from this reduction |
+| Correct digit readout → factor | Gcd tests and one continuing child preserve the good root; at most $O(n)$ states | Acquire that readout with a polynomial total mean |
+| Good-chain mean → unconditional algorithm | Whole-chain caps pay every other root; fresh verified passes give expected $O(nG(n))$ | A uniform public bound $G$ derived from the actual construction |
+| Native entries → target coefficient | Every supplied bounded bilinear entry has a polynomial-bit approximation algorithm | Acquire the original coefficient or inverse-window count jointly |
+| Tensor description → cheaper readout | Exact local tensors, shared recurrences and several finite identities are available | Construct and bound the entire requested contraction, including intermediate data |
+
+Thus the shortest current chain is
+**public roots → acquired digit or factor → one-child descent → capped passes → endpoint**.
+Its acquisition edge is open. The native inverse-window route is an
+alternative at that edge, not an additional mandatory stage.
+
+## 2. The primary open arithmetic statement
+
+Put $n=\mathrm{bitlength}(N)$, $S=\lfloor\sqrt N\rfloor$, and use
+the distinct cutoffs $B_j=\min(2^j,2\lceil S/2\rceil)$, $j\ge1$, up to the
+clipped endpoint. One satisfies $p\le B<\min(2p,q)$.
+Its public root is $(a,L)=(2^{-1}\bmod N,B/2)$.
+The progression $a+i$, $0\le i<L$, has exactly one zero modulo $p$
+and none modulo $q$, with $L<p$. This is a proof property, not input data.
+
+On a reached state, test the last factor if $L$ is odd, then put
+$\ell=2\lfloor L/2\rfloor$. A surviving good state has one zero
+at $i_*<\ell$. The concrete public finite sum is
+
+$$
+ S_\ell(a)=\sum_{j<\ell}(-2)^j\binom{-a}{j}\pmod N,
+ \qquad S_\ell(a)\equiv(-1)^{i_*}\pmod p.
+$$
+
+The factorial denominators are units because $\ell<p$.
+Only the reached family is needed:
+
+$$
+ D=2^{t+1},\quad a=cD^{-1}\pmod N,\quad
+ c\text{ odd},\ 1\le c<D,\quad L=\lfloor B/D\rfloor.
+$$
+
+On the good chain $c=p\bmod D$. The algorithm is given only public
+$N,B,D,c,L$, never $p$, $q$ or $i_*$.
+
+**Open construction obligation.** Give a public, resumable arithmetic
+procedure that returns a verified factor or an $n$-bit residue
+$\delta\equiv(-1)^{i_*}\pmod p$ on the good chain. Exact evaluation
+of $S_\ell(a)$ is sufficient, but stronger than necessary. Prove
+almost-sure correctness and a uniform polynomial bound $G(n)$ on the
+complete good chain's mean charged work, including initialization and
+shared acquisition. It suffices to establish this for one proof-selected
+root per fixed $N$, independent of the trial coins; the program need not
+identify that root in advance.
+
+This is a specified scalar construction problem. Its initialized
+recurrence, with $y_j=j!\sum_{k\le j}(-2)^k\binom{-a}{k}$, is
+
+$$
+ y_{j+1}=(3j+2a+1)y_j-2j(j+a)y_{j-1},
+ \qquad y_{-1}=0,\quad y_0=1.
+$$
+
+Track $j!$ alongside it and read $y_{\ell-1}/(\ell-1)!$.
+The paid block algorithm costs $\widetilde O(\sqrt\ell)$ ring
+operations. The recurrence has three scalar coordinates but can require
+exponentially many iterations in $n$. This differs from the $O(n)$-state
+selector chain; neither fact supplies polynomial acquisition.
+The [binary proof](binary-digit-selector-descent.md) and
+[shared-tail contraction](initialized-shared-tail-contraction.md)
+give exact interfaces for a replacement. Preserve the truncation and
+the coupled cross terms; full-binomial evaluation changes the readout.
+
+## 3. How a proved acquisition bound completes the algorithm
+
+For a promise-correct $\delta$, the gcds of $\delta-1$ and $\delta+1$
+return a proper factor or establish $\delta=1$ or $-1$ modulo $N$.
+In the latter case set $b=0$ or $1$, respectively, and keep only
+$((a+b)/2,\lfloor L/2\rfloor)$.
+The good prime's zero survives and the other prime remains nonzero.
+Length one finishes by gcd. There are $O(n)$ states and $O(n)$ roots.
+An output giving neither a factor nor a global sign ends only that root.
+
+Reset each root chain's state and coins; cap its **whole work** at $\lceil2G(n)\rceil$ charged steps.
+The good chain finishes with probability at least $1/2$ by Markov;
+every off-promise chain is paid and cannot delay the rest. Fresh complete
+passes therefore cost expected $O(nG(n))$ and terminate almost surely.
+Conditional per-call mean $T(n)$ is a sufficient stronger theorem:
+$G(n)=O(n(T(n)+\mathrm{poly}(n)))$ gives $O(n^2(T(n)+\mathrm{poly}(n)))$.
+Within-chain shared work belongs in $G$ once, not once per use.
+
+A weaker probabilistic construction is admissible: a concrete public
+capped attempt may fail, provided its fixed-input success probability
+$s_N>0$ and expected paid work $\mu_N$ satisfy
+$\mu_N/s_N\le\mathrm{poly}(n)$ uniformly. Fresh repetitions and factor
+verification then suffice. Cost and success within an attempt may be
+correlated. This law must be proved from the arithmetic procedure;
+quick guesses or a conditional-success description do not establish it.
+
+## 4. When to switch to the inverse-window route
+
+With $T=2^n$, the alternative exact target is
+
+$$
+ F_N(I)=\#\{x\in I:x\text{ odd},\ [Nx^{-1}]_{2^{2n}}<T\},
+ \qquad I\subseteq[2,\lfloor\sqrt N\rfloor+1).
+$$
+
+No wrap is possible: $x,y<T$ implies $xy<T^2$. Thus $F_N(I)$ is
+zero or one, recording whether $p\in I$. Original-prefix bisection
+uses $O(n)$ such queries. Exact parity suffices; a rigorously accurate
+aggregate approximation that can be rounded also suffices. The needed
+bound is on total acquisition along the visited queries, with caches,
+failures and any error-control procedure included.
+
+The [bounded-entry theorem](bounded-bilinear-character-acquisition.md)
+already approximates each supplied $K_I(\tau)=\sum_{x\in I,y<T}
+\chi_{T^2}(\tau xy)$ in $\mathrm{poly}(n+b)$ bit operations to error $2^{-b}$.
+What remains is its target Fourier coefficient, not another entry.
+The exact trace returns the inverse-window indicators above; summing
+them is still open. Frequency-dependent bands cannot be conjugated or
+summed for free. See the [readout analysis](fourier-readout-acquisition.md).
+
+Reprioritize when a construction reduces the proved joint readout cost
+or establishes a useful new progress law. An arithmetic control needs
+its acquired mean and a quantified residual or progress bound;
+pointwise acquisition alone is insufficient. Closing this route requires
+polynomial total work. The current single-frequency importance
+and stated dyadic batches have large moments on broad boxes; this does
+not exclude other statistics. A cheaper pointwise formula alone does
+not meet the switch criterion.
+
+## 5. Acceptance tests for a tensor or randomized construction
+
+1. **Public construction:** specify the actual state, update, initialization
+   and readout from the public inputs. A rank promise or a descriptor
+   whose entries still require the desired scalar is not acquisition.
+2. **Original-query identity:** prove that every update preserves the
+   requested scalar or a proved useful sign/factor output. Shared child
+   descriptions retain their distinct coupled indices, prefix pins,
+   tails and weights; see the [shared-query interface](binomial-shared-query-interface.md).
+3. **Complete work:** charge every reached state, repeated lookup,
+   coefficient bit, entry construction, elimination, random draw,
+   failed proposal, memory access and final readout. Bound their joint
+   total mean for each fixed $N$, not separate marginal averages.
+4. **Closed arithmetic:** prove that the actual joins remain in the
+   acquired representation. Constant local dimension, low output rank,
+   a sparse final answer or polynomial cost per supplied entry is insufficient.
+5. **Usable completion bound:** supply a uniform public cap and prove
+   the good-chain mean or the capped-attempt cost/success law above.
+   Off-promise outputs must be bounded and parsed within charged steps.
+
+The public cutoff cover and finite interpolation, progression, recurrence
+and estimator identities have Lean proofs within their linked scopes.
+Composite-ring descent, the relevant probability composition and the
+stated baseline work bounds remain ordinary proofs.
+Neither finite algebra nor a compiler's local correctness proves the
+open acquisition bound. The acquisition bound must therefore be proved
+before composing the unconditional endpoint.
