@@ -46,6 +46,17 @@ multiplicities, or satisfy that sufficient dimension test, at
 a proved paid rate. Its matrix identities are verified directly.
 The universal quadratic tensor has constant multiplicities and
 zero acquired rank; writing it does not discharge this step.
+
+The [conic source audit](conic-commuting-source-scope.md) now
+tests a specific proposed compression. It preserves both private
+directions, but its small matrices fail commutation. Generic
+rational commuting formulas and monomial amalgamation do not
+lower the represented dimension below the actual retained sign
+rank threshold. Publishing the squared coordinate of a multiplied
+conic parameter consumes the apparent new parity. A modulus-dependent rank drop
+or a different arithmetic constructor remains to be acquired;
+these restricted statements do not bound all modular algorithms.
+
 The [simultaneous-cover theorem](simultaneous-square-cover-degree.md)
 excludes a fixed-coefficient rational pencil in the degree-only
 sufficient range, while leaving isolated points, changing coefficients

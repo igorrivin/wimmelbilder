@@ -43,6 +43,17 @@ The universal tensor has constant sign multiplicities and zero
 root rank. The remaining constructor must change that multiplicity
 function at a proved paid rate, preserving the private-root law.
 
+The [conic source audit](conic-commuting-source-scope.md) checks
+one concrete tensor proposal. Its two private directions are
+preserved by the sampler, but the small square matrices do not
+commute. Generic rational commuting formulas have uniform weights
+at every good specialization. Monomial degree savings match a
+loss of private sign rank, and publishing the new squared coordinate
+after multiplying conic parameters reveals one latent parity.
+The next attempt must therefore use
+an additional arithmetic operation, such as a modulus-dependent
+rank drop, with its acquisition probability and work proved.
+
 The [trace projection](order-fiber-fourier-readout.md) makes the
 readout public and deterministic. The $v_2(a_0)+1$ coordinate
 subcube has at most $2a_0-1$ nonzero masks and must contain a

@@ -28420,3 +28420,84 @@ supplied ledger comparisons hold exactly for integers $C\ge44208$.
 The analytic construction, its probability estimates and complete
 expected cost remain ordinary mathematics. This lowers the complete
 leading constant while retaining the one-third growth exponent.
+
+## 352. What the conic source preserves under tensor amalgamation
+
+The conic source gives a concrete test of the matrix construction
+from Section 350. For a private uniform unit $\lambda$, put
+
+$$
+ u=(\lambda-\lambda^{-1})/2,\qquad
+ v=(\lambda+\lambda^{-1})/2,\qquad r=u^2.
+$$
+
+After retaining the unit gates, publish $r$ and $r+1=v^2$.
+Every pair of unit roots of these images has the unique parameter
+$\lambda=v+u$, since $(v+u)(v-u)=1$. Thus all sixteen root pairs
+modulo $N$ remain equally likely conditional on the public image.
+After trial division through five, acceptance of the conic gates
+has probability at least $4/9$ conditional on a unit parameter.
+The sampler therefore has polynomial expected work and supplies
+two actual independent private directions.
+
+There are small matrices with the required squares:
+
+$$
+ X=\begin{pmatrix}0&r\\1&0\end{pmatrix},\qquad
+ J=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad Y=X+J.
+$$
+
+They satisfy $X^2=rI$ and $Y^2=(r+1)I$. Their commutator,
+however, is $XY-YX=2XJ$, an invertible matrix. These matrices
+cannot be passed to the commuting reader. In the universal
+commuting algebra, the corresponding easy cuts also vanish:
+$(x+y)(y-x)=1$, so both multiplication kernels are zero.
+
+The generic calculation explains the difference. Over
+$K=F(r_1,\ldots,r_j)$, with independent parameters and
+$\mathrm{char}(F)\ne2$, the $2j$ classes $r_i,r_i+1$ are
+independent modulo squares. Valuation at the distinct prime
+polynomials proves this directly. Their simultaneous root
+algebra is consequently a field of degree $4^j$. Any positive
+dimensional commuting representation over $K$ is a vector
+space over that field. Its dimension is a multiple of $4^j$,
+and all joint sign multiplicities are equal.
+
+For a fixed rational-formula family whose identities hold
+generically, this conclusion persists at every specialization
+where its denominators are units and $p,q$ exceed the written
+matrix dimension. Indeed all nonempty squarefree-product traces
+are identically zero. They remain zero after specialization,
+and Walsh inversion forces equal multiplicities modulo each
+prime. Their integer sizes are smaller than that prime, so the
+equality is exact. Such a family supplies rank zero to Section
+350's reader. This statement concerns generic rational
+identities; it leaves modulus-dependent rank drops and other
+arithmetic constructions outside its hypotheses.
+
+Monomial amalgamation has a matching count. If $B$ is its
+exponent-incidence matrix, the output private signs span
+$\mathrm{im}(B\bmod2)$ at each prime. If its rank is $r$,
+the generic root field has degree $2^r$, and the conditional
+private law has $r$ independent directions. Reducing the
+generic degree by making rows dependent therefore reduces
+the available private rank by the same amount.
+
+There is a particularly explicit loss when two private conic
+parameters are multiplied. The new squared coordinate is
+$r_{12}=(u_1v_2+v_1u_2)^2$. Publishing it also publishes
+
+$$
+ \frac{r_{12}-r_1-r_2-2r_1r_2}{2}
+                         =u_1v_1u_2v_2.
+$$
+
+This fixes one independent parity among the four latent signs at each prime:
+the conditional tuple count falls from $256$ to $64$ modulo
+$N$. Its displayed public root is already the saved monomial,
+so their comparison supplies no fresh trial. The
+[complete source and specialization proof](../notes/conic-commuting-source-scope.md)
+tracks these fibers and the unit gates. The resulting source
+choice is precise: a further conic tensor construction must
+acquire new arithmetic information while accounting for every
+private direction consumed by its public output.

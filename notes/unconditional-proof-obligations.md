@@ -47,6 +47,15 @@ The missing theorem concerns acquisition of those matrices with
 nonconstant weighted sign data. No global number-field square
 roots are premises of this broader interface.
 
+For the [tested conic construction](conic-commuting-source-scope.md),
+the sampler's full conditional law is proved, but the proposed
+small matrices do not commute. Generic rational commuting
+representations have uniform sign weights, and a monomial
+change reduces generic degree only by losing private sign rank.
+Publishing the squared coordinate of a multiplied conic parameter
+also publishes its associated parity. The missing operation is an additional
+arithmetic acquisition, not a consequence of the conic identity.
+
 The immediate controlled-source obligation is a uniform lower bound on
 
 $$
