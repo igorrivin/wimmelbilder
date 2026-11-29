@@ -535,6 +535,18 @@ shared-field rows, their readout and their rational/private incidence;
 the smooth-determinant count belongs only to the earlier smooth-target
 variant.
 
+The [dense affine-fiber sampler](affine-coefficient-fiber-sampling.md)
+now removes an exponential degree loss from one conditional
+coefficient operation. It acquires an approximately uniform integer
+point under verified mesh and center guards in polynomial input
+size and inverse error. The actual homogeneous kernel satisfies
+the mesh guard for a growing number of points in sufficiently
+small boxes, and a separated-slope interpolant supplies the center.
+These are input-specific guarantees. A complete source still needs
+compatible targets, correct weights between fibers, and a total
+error budget that preserves its useful event. No new shared-field
+relation count follows from the geometric sampler alone.
+
 The [shared-atom S-unit construction](s-unit-relation-readout.md)
 now replaces square certification and avoids expanding signed row
 products. Literal cancellation gives a finite rank bound; the actual

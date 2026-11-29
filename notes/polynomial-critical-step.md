@@ -362,6 +362,17 @@ $\exp((1+o(1))\Lambda_b)$ with exact rational tests. This closes the
 point-pair input at that scale. It does not make the new field law
 equal to the old pool law or supply a shared relation surplus.
 
+The [dense-fiber operation](affine-coefficient-fiber-sampling.md)
+also gives polynomial dependence on a growing number of supplied
+compatible coefficient constraints, under acquired center and mesh
+guards. It is an approximate-uniform sampler with work polynomial
+in inverse error. Separated slopes construct the center, and the
+retained windows meet the mesh bound for growing point counts in
+sufficiently small boxes. The top boxes do not automatically satisfy
+that bound. Target compatibility and the cardinality weights between
+different fibers remain distinct acquisition requirements; this
+sampler does not fill them by normalizing each fiber separately.
+
 The current dense-block refinement is the
 [interleaved gcd-repair source](interleaved-gcd-repair-source.md).
 Its full $2k$ private-root law and polynomial expected source cost

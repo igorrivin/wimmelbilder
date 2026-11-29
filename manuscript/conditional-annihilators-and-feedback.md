@@ -3191,7 +3191,7 @@ Over $\mathbb F_2$, the zero set also has the exact disjoint affine
 decomposition
 $$
  \{g=0\}=
- \{x=y=0\}\ \sqcup\ \{x=y=z=1\}\ \sqcup\
+ \{x=y=0\}\ \sqcup\ \{x=y=z=1\}\ \sqcup
  \{x+y=1,\ z+w=0\}.
 $$
 The identities, vanishing implication and this decomposition are checked
@@ -5582,7 +5582,7 @@ All these operations precede the next split.
 
 For $h=\lceil m/2\rceil$, the number of leaves is at most
 $$
- L=\min\{2^{h-1},\ \#\{a\in I:a\text{ odd}\},\
+ L=\min\{2^{h-1},\ \#\{a\in I:a\text{ odd}\},
                       \#\{b\in J:b\text{ odd}\}\},
 $$
 apart from an empty root. Indeed, a split occurs only when each masked
@@ -15735,7 +15735,7 @@ All additions inside words in this section are modulo two. Define
 
 $$
  F(p_1,p_2,p_3)=
- (p_1+p_2p_3,\ p_1+p_2+p_1p_3,\
+ (p_1+p_2p_3,\ p_1+p_2+p_1p_3,
  p_1+p_2+p_3+p_1p_2),
  \qquad \sigma(p,q)=(-1)^{F(p)\cdot q}.
 $$
@@ -28512,7 +28512,7 @@ the retained proof budgets
 
 $$
  \mathcal B_c(n;d,b)=
- \max\left\{b,\ d\lambda,\
+ \max\left\{b,\ d\lambda,
        \frac{cn}{db}\log\left(2+\frac{cn}{db}\right)\right\},
  \qquad c>0.
 $$
@@ -29665,3 +29665,138 @@ ideal certificates. The old common-field pool law is not thereby
 inherited. Enough useful atoms in one field, their relation
 acquisition and their saved-seed incidence remain the next
 requirements for a complete bound.
+
+## 362. Sampling a dense coefficient fiber with growing dimension
+
+There is also a polynomial algorithm for approximate uniform
+sampling in a supplied affine coefficient fiber, under two explicit
+geometric guards. Unlike the exact two-point sampler, this result
+allows the number of prescribed values to grow. It does not generate
+the compatible targets or assign the correct weights to different
+target fibers.
+
+Suppose integer normal form has acquired the complete fiber
+
+$$
+ \mathcal F=\{c^{(0)}+Bz:z\in\mathbb Z^r,
+                         \|c^{(0)}+Bz\|_\infty\le H\},
+$$
+
+where $B$ has full column rank and is a basis of the entire integer
+kernel. The case $r=0$ is a direct test. For $r\ge1$, put
+
+$$
+ \rho=\frac12\max_i\sum_j|B_{ij}|.
+$$
+
+Require
+
+$$
+ H\ge16r\rho,\qquad
+ \|c^{(0)}+Bz_*\|_\infty\le H/4
+                   \quad\text{for an acquired }z_*\in\mathbb Q^r.
+$$
+
+Rational linear programming tests the second guard. Define
+
+$$
+ K^+=\{x\in\mathbb R^r:
+                       \|c^{(0)}+Bx\|_\infty\le H+\rho\}.
+$$
+
+Every acceptable integer point has its complete unit rounding
+cell inside $K^+$. All these cells have volume one. Moreover,
+the homothety about $z_*$ with ratio $1-\eta$, where
+
+$$
+                    \eta=\frac{2\rho}{3H/4+\rho},
+$$
+
+maps $K^+$ into the region whose rounded points are acceptable.
+Since $\eta\le1/(6r)$, this region has at least
+$(1-\eta)^r\ge5/6$ of the volume of $K^+$.
+Thus ideal continuous uniform sampling followed by rounding and
+rejection would give exact uniformity on $\mathcal F$ with
+constant acceptance.
+
+The [finite implementation](../notes/affine-coefficient-fiber-sampling.md)
+does not assume real-number sampling. It bounds $K^+$ inside an
+integer-centered box and recursively bisects the ranges of cell
+indices. A path has polynomial length in the input encoding.
+At each cut, relative-volume estimates determine a rational branch
+probability. Zero-volume children are recognized by rational linear
+programming; positive-volume children receive computed inner and
+outer ball bounds. The classical rational-polytope volume algorithm
+therefore applies to every reached child.
+
+For requested error $0<\varepsilon\le1/4$, the accumulated
+branch and estimation errors are at most $\varepsilon/8$
+in total variation. The selected cell passes the exact coefficient
+test with probability greater than $3/4$. Repeating after rejection
+gives an output supported entirely on $\mathcal F$, within
+$\varepsilon$ of its uniform law, in expected work
+
+$$
+                       \mathrm{poly}(\text{input size},1/\varepsilon).
+$$
+
+All equations and output bounds are exact; only the probabilities
+are approximate. This bound has $1/\varepsilon$, not
+$\log(1/\varepsilon)$, as an argument. Adapted uses must charge
+their total variation errors as well as their costs.
+
+For the actual correction polynomial of degree $d-1$, fix a
+compatible multiplier and $1\le m<d$ distinct primitive projective points.
+The complete integer kernel consists of multiples of
+
+$$
+                       L(X,Y)=\prod_{i=1}^m(b_iX-a_iY).
+$$
+
+Its shifted coefficient vectors form an explicit basis, with
+$r=d-m$ and
+
+$$
+             2\rho\le\prod_{i=1}^m(|a_i|+|b_i|).
+$$
+
+Consequently
+$H\ge8(d-m)\prod_i(|a_i|+|b_i|)$ suffices for the mesh guard.
+For points of size at most $V$ with
+$\log_2V\le A_0 d m_b$, the retained bound
+$H\ge2^{4d^2m_b}$ permits $m\le d/(A_0+1)$ eventually.
+This is a growing number of points in sufficiently small boxes.
+The top boxes have $\log V=\Theta(d^2m_b)$, and their same-band
+denominators already force kernel mesh at least
+$\tfrac12\prod_i b_i$. The same sufficient guard does not cover
+unbounded $m$ there.
+
+Separated slopes also give a constructive center. Suppose
+$0<a_i/b_i\le11/12$ and distinct slopes differ by at least
+$\sigma>0$. Put
+
+$$
+                     T=4m(2/\sigma)^{m-1}.
+$$
+
+When the normalized residual values have magnitude at most $H/T$,
+the degree-$(m-1)$ Lagrange interpolant has every coefficient at
+most $H/4$ in magnitude. Place these in the last $m$ correction
+coefficients. This gives the required rational center, and rational
+linear algebra finds its kernel coordinates. The linked proof
+verifies the residual bound from the actual source offset and
+smaller target caps, with the finite guard $T\le E^4$.
+
+The statement first fixes the target vector and multiplier.
+Different fibers need not have equal cardinality. Uniform target
+draws followed by separate normalized fiber samplers do not in
+general reproduce the original law conditioned on a union of
+target events. A version in the joint multiplier and coefficient
+variables is valid when its corresponding rectangular mesh and
+center guards are verified.
+
+This supplies polynomial degree dependence for a dense compatible
+fiber. The next source construction must still acquire its target
+family and its correct mixture weights, preserve useful incidence,
+and produce enough relations in the same field. These probability,
+convex-geometry and bit-cost arguments are ordinary proofs.

@@ -399,6 +399,16 @@ with finite proposal caps. It does not assert a uniform environment
 marginal after successful completion. Shared-field atom surplus,
 useful seed incidence and a paid relation reader remain required.
 
+For a growing number of supplied constraints, a
+[dense coefficient fiber](affine-coefficient-fiber-sampling.md)
+now has an acquired approximate-uniform sampler under explicit
+center and mesh conditions. The cost is polynomial in inverse
+total variation error, so repeated uses must charge both work and
+the cumulative error. The next source theorem must acquire
+compatible values and their correct fiber weights; the geometric
+sampler does not assert either. Its growing-point scope covers
+sufficiently small source boxes under the stated guards.
+
 The [uniform-bootstrap criterion](uniform-exponent-bootstrap.md)
 now makes one stronger recurrence explicit. Polynomial multiplicity
 with children of at most the square root of the current **bit length**

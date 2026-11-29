@@ -143,6 +143,11 @@ are now acquired at the retained rational-point rate, without factoring
 their determinant.
 The next estimates concern enough compatible atoms in a shared field,
 their global square relations, and their connection to the saved seeds.
+A [dense-fiber sampler](notes/affine-coefficient-fiber-sampling.md)
+now handles a growing number of supplied coefficient constraints under
+explicit mesh and center bounds. It approximates the uniform law with
+polynomial work in input size and inverse error; acquiring the compatible
+target family and its mixture weights remains separate.
 
 Square certification now has a [shared-atom replacement](notes/s-unit-relation-readout.md).
 Signed descent cancels all good large ideal valuations exactly. An acquired
