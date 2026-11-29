@@ -35,6 +35,7 @@ conditional targets:
 | [Two reference powers](reference-power-gate.md), $r\in\{1,2\}$ | Polynomial acquisition; public derivatives differ by $-4$, giving a factor or a unit derivative with no rejection; field degree increases by at most two |
 | [Global square query](canonical-global-square-readout.md) in the selected field | Polynomial work in growing degree and expanded inputs; every returned square root has a legal modular readout, with conditional factor probability $1/2$ |
 | [Finite local-character filter](local-square-character-filter.md) of acquired rank $r$ | Polynomial expected work for a polynomial-size charged prime menu; every row annihilates global squares and is evaluated from degree-four pair numerators |
+| [Specialization norm-resultant](generic-pair-squareclasses.md) for one nonempty selected set $J$ | Polynomial construction; degree at most $4\lvert J\rvert$ in the completion parameter and $2d$ in the root variable; an odd-degree rational factor at an acquired specialization is exactly a global square certificate |
 | Uniform nonzero vector in the local-row kernel | Exact square rate $(2^{k-c_*}-1)/(2^{k-r}-1)$; if the remaining space is zero, there is no nonzero global relation |
 | Reaching a query with $c_*-r\le C<k-r$ with probability at least $\rho$ | Expected work at most $2^{C+2}\mu/\rho$; full filter cost is included and no extra derivative condition remains |
 | Conditional work at most $B$ per expected verified dimension decrease; probability of a nonzero global square kernel $\rho$ | Adaptive expected bound $2(\mu_0+kB)/\rho$; the new-row cost/progress law and frequency of a nonzero global square kernel still need proof |
@@ -54,6 +55,10 @@ runtime or equal rank distributions. In the adaptive row, $\mu_0$
 also reserves final readout work and $B$ is a uniform conditional
 cost/progress bound, not an observed average. For the augmented relation
 rank rows, an early proper-factor exit is assigned score $s$.
+The resultant row concerns one selected product, not enumeration of
+all $2^k$ products or a bound on useful specializations. The generic
+pair rank is exactly $k$; its proof does not give the rank at the
+actual prescribed integer parameter.
 The cost and mean-score bounds are uniform conditional bounds over
 reached histories, with fresh full root fibers in each batch.
 Relations are projected to

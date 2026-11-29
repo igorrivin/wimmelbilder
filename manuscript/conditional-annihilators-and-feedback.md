@@ -26991,3 +26991,138 @@ character, selected-product identity and fourth-power cancellation
 are [checked in Lean](../notes/local-square-character-formalization.md).
 The field acquisition, matrix counts, probability and expected-work
 arguments remain ordinary.
+
+## 341. Generic independence and a polynomial family for specialization
+
+The preceding filter separates two arithmetic tasks: finding a field
+with a nonzero square kernel, and locating a vector in that kernel.
+The generic source already distinguishes them.
+
+Fix the controlled integers $N,C_1,\ldots,C_s$ and one reference
+choice $r\in\{1,2\}$. Leave only the completion parameter
+transcendental:
+
+$$
+ P=L^{2r}\prod_iq_i,\qquad F_T=2+P(Y)(Y+T),\qquad
+ d=2s+2r+1.
+$$
+
+As a polynomial in $T$ over $\mathbb Q[Y]$, its coefficients are
+$P$ and $2+YP$, which are coprime. Gauss's lemma first proves
+irreducibility in $\mathbb Q[Y,T]$ and then, since $F_T$ is monic
+in $Y$, in $\mathbb Q(T)[Y]$. The generic root field is
+$\mathbb Q(Y)$, with
+
+$$
+                         T=-Y-\frac2{P(Y)}.
+$$
+
+This rational function is nonconstant, so it defines the required
+embedding of the parameter field. The quotient map is an isomorphism
+because its image contains $Y$ and the constants.
+
+For a nonempty set $J$ of designated pairs, write
+
+$$
+ m=|J|,\qquad Q_J=\prod_{j\in J}q_{2j}q_{2j+1},
+ \qquad A_J=Q_J/L^{4m}.
+$$
+
+Each $q_i=Y^2+C_iY-1$ is irreducible over $\mathbb Q$: a rational
+root would be $1$ or $-1$, forcing $C_i=0$. Distinct quadratics
+are coprime. At a selected factor $q_{2j}$, the valuation of $Q_J$
+is one. Hence $Q_J$, and therefore $A_J$, is not a square in
+$\mathbb Q(Y)$. The same argument at a simple root of $q_{2j}$
+works over $\overline{\mathbb Q}(Y)$. Thus the generic pair rank
+is exactly $k$, including after extension of the constant field.
+
+At an actual irreducible specialization $F_t$, this argument gives
+no rank conclusion. Instead there is an exact certificate:
+
+$$
+ A_J(\alpha)\text{ is square in }K_t
+ \quad\Longleftrightarrow\quad
+ \exists B\in\mathbb Q[Y],\quad
+ \deg B<d,\quad F_t\mid B^2-Q_J.
+$$
+
+Multiply a normalized square root by $L(\alpha)^{2m}$ and write
+it in the power basis to prove the forward direction; division by
+the same nonzero element proves the converse. Since $Q_J$ is
+squarefree and $4m<d$, the nonzero difference $B^2-Q_J$ can be
+divisible by $F_t$ only if $\deg B\ge\lceil d/2\rceil$.
+This is a linear degree requirement, not a superpolynomial work bound.
+
+The parameter dependence can also be retained without choosing $t$.
+Define the explicit resultant
+
+$$
+ R_J(T,Z)=16^{-m}\,
+   \mathrm{Res}_Y\bigl(F_T(Y),\,L(Y)^{4m}Z^2-Q_J(Y)\bigr).
+$$
+
+The literal integral-unit compiler makes $A_J$ an element of the
+free algebra $\mathbb Z[T,Y]/(F_T)$. Its multiplication matrix
+shows that $R_J$ is a monic polynomial in $\mathbb Z[T,Z]$:
+it is the characteristic norm of $Z^2-A_J$. The normalization
+uses $\mathrm{Norm}(L)=-2$. The resultant degree bound gives
+
+$$
+                       \deg_Z R_J=2d,\qquad
+                       \deg_T R_J\le4m.
+$$
+
+For one selected $J$, the entire bivariate polynomial is constructed
+in polynomial work in the expanded source. This represents all
+parameter values, but does not find or count their useful factorizations.
+
+Here is the exact factorization test at an acquired specialization.
+Put $A=A_J(\alpha)$, $E=\mathbb Q(A)$, $f=[E:\mathbb Q]$ and
+$e=[K_t:E]$. Both $e$ and $f$ are odd, since $ef=d$ is odd.
+If $M_A$ is the minimal polynomial of $A$, then
+
+$$
+                           R_J(t,Z)=M_A(Z^2)^e.
+$$
+
+An element of $E$ cannot become square in the odd-degree extension
+$K_t/E$ unless it was square already: taking the norm of a square
+root and dividing by $A^{(e-1)/2}$ produces a root in $E$.
+If $A$ is nonsquare, $M_A(Z^2)$ is irreducible of degree $2f$.
+If $A=\beta^2$ in $E$, then $\beta$ generates $E$, and the minimal
+polynomials of $\beta$ and $-\beta$ are distinct of odd degree $f$.
+They cannot coincide, since a nonzero odd-sized root set cannot be
+invariant under negation. These are the two irreducible factors of
+$M_A(Z^2)$.
+
+Consequently $A_J(\alpha)$ is square exactly when $R_J(t,Z)$ has
+two distinct rational irreducible factors, equivalently an odd-degree
+factor. Counting distinct factors matters: a nonsquare can give a
+proper power when $e>1$.
+
+The odd-degree factor also supplies the root. Write it as
+$P_\beta(Z)=P_0(Z^2)+ZP_1(Z^2)$. Its monic odd degree gives
+$P_1\ne0$ and $\deg P_1=(f-1)/2<f$, hence $P_1(A)\ne0$.
+Then
+
+$$
+                            \beta=-\frac{P_0(A)}{P_1(A)}.
+$$
+
+Rational polynomial factorization and one inverse in $K_t$ therefore
+acquire a square root in polynomial work. The existing derivative
+multiplier supplies its legal modular readout. This is an explicit
+alternative implementation of the square query; its probability is
+unchanged.
+
+The [full proof](../notes/generic-pair-squareclasses.md) also records
+the scope of the polynomial square obstruction. The actual $t$ and
+$C_i$ are correlated public functions of the original images.
+Generic independence supplies neither a favorable nor an unfavorable
+density for those specializations. The next source estimate concerns
+the factorization event in this explicit family under that actual law.
+The [Lean companion](../notes/generic-square-obstruction-formalization.md)
+checks prime-division descent, the selected polynomial-product
+obstruction and actual fraction clearing. The generic-field
+identification, specialization certificate, resultant construction
+and factorization criterion remain ordinary proofs.

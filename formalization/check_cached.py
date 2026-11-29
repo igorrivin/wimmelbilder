@@ -303,6 +303,7 @@ MODULES = (
     'NormalizedSquareCandidates',
     'ReferencePowerGate',
     'LocalSquareCharacter',
+    'GenericSquareObstruction',
 )
 
 

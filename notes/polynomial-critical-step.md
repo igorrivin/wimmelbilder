@@ -30,7 +30,7 @@ The new sufficient event is reaching a query with
 $c_*-r\le C<k-r$. Probability at least $\rho$ for this event gives
 $2^{C+2}\mu/\rho$ expected work, with all source, row acquisition,
 matrix and query work in $\mu$. Thus the rank to control is the
-residual $c_*-r$, together with nonemptiness of the actual global kernel.
+residual $c_*-r$, together with a nonzero actual global kernel.
 No derivative condition or independence of prime rows is required.
 
 The adaptive learner has another precise target. If every active
@@ -41,6 +41,18 @@ $\rho$ give $2(\mu_0+kB)/\rho$ expected factoring work. A work cap
 also pays bad fields when the progress bound holds only on a favorable
 initial public-state event. The required new-row progress law is not
 established; resampling rows already acquired gives zero progress.
+
+The [generic-family calculation](generic-pair-squareclasses.md) makes
+the source-frequency question explicit. For fixed coefficients and
+transcendental completion parameter $T$, the root field is
+$\mathbb Q(Y)$ and the $k$ pair classes are independent, even over
+algebraically closed constants. This does not determine their rank at
+the prescribed integer $t$. For a selected nonempty set $J$, the
+norm-resultant has degree at most $4|J|$ in $T$ and degree $2d$ in its
+root variable. An odd-degree rational factor at $t$ is exactly a
+global square certificate. The next source estimate must concern
+these actual specializations; acquiring all local rows in a field
+with zero square kernel only certifies that a restart is needed.
 
 The [whole-catalogue square-correction test](catalogue-square-correction.md)
 remains a separate acquired operation. It acquires the exact relation

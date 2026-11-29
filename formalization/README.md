@@ -2118,7 +2118,15 @@ the fourth-power pair denominator. Its four
 leave residue-field acquisition and cardinalities, binary-character
 interpretation, the matrix sampling law and all learner costs ordinary.
 
-The library now has 292 theorem-bearing modules
+[GenericSquareObstruction](Wimmelbilder/GenericSquareObstruction.lean)
+proves actual prime-division descent, a strict denominator-degree
+contradiction, the finite selected-product obstruction and literal
+fraction clearing under an injective polynomial embedding. Its four
+[checked statements](../notes/generic-square-obstruction-formalization.md)
+leave generic-field identification, the quadratic primality checks,
+specialization, the norm-resultant test and all source rates ordinary.
+
+The library now has 293 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

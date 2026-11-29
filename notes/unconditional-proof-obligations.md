@@ -47,6 +47,15 @@ The local witness cost and that source frequency remain explicit
 unproved estimates. Failed prime searches are included in the work;
 already acquired rows supply no further dimension decrease.
 
+The [generic pair calculation](generic-pair-squareclasses.md) proves
+that the square kernel is zero before specializing the completion
+parameter. It makes no density assertion for the actual source.
+For one chosen product, a polynomial-size norm-resultant of parameter
+degree at most $4|J|$ detects the specialized square by an odd-degree
+rational factor. Thus the source obligation can be studied through
+explicit polynomial families, while still charging the choice of
+product and the actual distribution of coefficients and parameter.
+
 The alternative catalogue obligation is
 $\mathbb E r_{\square}\ge n^{-g(n)}$ for the actual
 [even-auxiliary relation test](catalogue-square-correction.md), with a

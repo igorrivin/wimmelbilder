@@ -35,6 +35,16 @@ can instead use a proved expected cost per new dimension; failed prime
 searches remain charged. The catalogue relation reader and
 common-component compiler remain alternative acquired operations.
 
+The [specialization analysis](notes/generic-pair-squareclasses.md)
+now identifies the source question more precisely. With the completion
+parameter left transcendental, all $k$ pair squareclasses are independent.
+A useful relation must therefore arise at the actual integer
+specialization. For one selected product, an explicit resultant has
+degree at most $4|J|$ in that parameter; at an acquired odd-degree field,
+an odd-degree rational factor detects exactly a global square.
+This gives a polynomial-size family to study. Its useful-specialization
+probability under the actual source law remains to be estimated.
+
 ## The construction
 
 The starting construction samples factored ideals, squares their classes,

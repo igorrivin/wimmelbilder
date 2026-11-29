@@ -50,6 +50,19 @@ are actual new-character progress and nonzero global kernels; neither
 follows from the finite query count. The linked proof also gives caps
 when the progress law holds only on favorable initial public states.
 
+The [generic-family proof](generic-pair-squareclasses.md) distinguishes
+these two estimates. Its pair squareclasses have rank $k$ over
+$\mathbb Q(Y)$, so generic identities do not force useful relations.
+At an actual odd-degree specialization, a compiled norm-resultant
+has an odd-degree rational factor exactly when the selected product
+is square. Its degree in the completion parameter is at most $4|J|$.
+This is a concrete family for the source-frequency calculation, with
+polynomial acquisition for one selected $J$. No rank or density
+conclusion for the prescribed integer specialization follows from
+generic independence. The next arithmetic priority is a useful
+specialization estimate or a source construction that supplies it;
+faster local-character acquisition alone cannot create that event.
+
 The catalogue path remains a second acquired route. First acquire all
 normalized quadratic units and their exact relation lattice; this is
 already polynomial in the expanded source. Next acquire the seed-parity
