@@ -4,6 +4,17 @@ The [reviewed thematic edition](distilled-edition-review.md) consolidates
 earlier reductions. The later two-reference construction below removes
 derivative rejection from the current source.
 
+PR 1 has been merged and its preserved Lean proofs checked. Its
+reorganization adds no acquisition theorem. The present acceptance
+criterion is a public constructor with complete conditional mean
+work $\mu$ and useful-representation probability at least $\rho$,
+uniformly over reached histories, satisfying
+$\mu/\rho\le n^{O(1)}$. The existing reader then gives
+$\mathbb E T_N\le2\mu/\rho$. More generally,
+$\mu/\rho\le n^{g(n)+O(1)}$ gives the corresponding expected bound.
+The matrix construction and precise useful event are given below;
+the cost includes every failed proposal and the final readout.
+
 The [order-fiber reader](order-fiber-square-readout.md) also handles
 sources with a nonunit derivative. Its actual generated quotient
 is split and reduced at both primes. The

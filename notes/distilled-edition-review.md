@@ -14,6 +14,25 @@ They were developed after this PR and are not gains supplied by its
 reorganization. The [current roadmap](crown-jewel-critical-path.md)
 records their effect on acquisition and readout.
 
+The follow-up GitHub check found PR 1 merged at
+`7d05ab89a5c81e0e4023cd803867616eb1c8ed31`, contained in the current
+main branch, and no open pull request. The retained Lean log still
+matches the SHA-256 recorded below. The unchanged proof library was
+not recompiled for this follow-up.
+
+For the present critical path, the later
+[commuting-square matrix reader](commuting-square-representation-readout.md)
+already acquires the full weighted Fourier-span root basis in
+deterministic polynomial work on its written input. A source must
+produce verified matrices from the public seed squares, preserve
+the conditional independent private signs, and reach positive
+computed root rank at a proved rate. If complete conditional mean
+work is at most $\mu$ and that event has conditional probability at
+least $\rho$, uniformly over reached histories, the bound is
+$\mathbb E T_N\le 2\mu/\rho$. Controlling this ratio is the current
+arithmetic task. The PR shortens access to earlier proofs; these
+later readout reductions are separate mathematical developments.
+
 ## Lean refactor: checked
 
 The checker, toolchain, Lake configuration and manifest were read
@@ -95,7 +114,10 @@ $O(N^{1/3}\mathrm{poly}(n))$ result was already present before the PR
 in [the refinement proof](adaptive-collar-refinement.md) and reference
 Section 231; publishing it is not a new current complexity exponent.
 
-## Current complexity statement is unchanged
+## Complexity statement at integration
+
+This section preserves the integration snapshot. The current reader
+and source target are described above and in the linked roadmap.
 
 The current [controlled-source reader](canonical-global-square-readout.md)
 has $k=(s-1)/2$ pair parities and actual global squareclass rank $c$.
