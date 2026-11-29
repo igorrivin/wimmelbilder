@@ -314,6 +314,17 @@ $2\mu_N/\pi_N=n^{g(n)+O(1)}$. The next probability theorem must
 concern the source offsets and scale, or a changed block geometry;
 repeatedly increasing the common shift cannot improve this branch.
 
+The [interleaved source](notes/interleaved-gcd-repair-source.md)
+now keeps paired coefficients $B_i=A_i+1$ and all $2k$
+independent private roots. A deterministic gcd-repair loop replaces
+the full slope lcm: every failed pass adds fresh prime support,
+so the complete source still costs polynomial expected work.
+Its complementary nonnegative branch requires $n=O(k\log k)$.
+Those block sizes are affordable; a useful admission rate for the
+repaired source remains the next estimate. For $k\ge4$, its
+[square-product selector](notes/repaired-block-square-selector.md)
+also reduces every positive translation to one canonical square test.
+
 For several helpers, an
 [exact exceptional-parameter catalogue](notes/helper-rank-exception-catalogue.md)
 removes helper-rank failures from the signature selector in

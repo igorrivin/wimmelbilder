@@ -1949,7 +1949,29 @@ leave the analytic tail bound, residual degree and nonvanishing,
 root acquisition, source period comparison and expected costs as
 ordinary proofs.
 
-The library now has 275 theorem-bearing modules
+## Interleaved block gcds and CRT compatibility
+
+[InterleavedBlockCRT](Wimmelbilder/InterleavedBlockCRT.lean)
+derives explicit affine-edge Bezout coefficients from the actual
+slope-divisibility witness. It then proves the exact gcds of the
+row and column products and all pairwise compatibility conditions
+for their prescribed residues. The five claims and their
+[scope](../notes/interleaved-block-crt-formalization.md)
+leave source sampling, the conic fiber law, CRT solution acquisition,
+the integral block certificate and expected costs as ordinary proofs.
+
+## Gcd repair without the full slope lcm
+
+[GcdRepairMultiplier](Wimmelbilder/GcdRepairMultiplier.lean)
+derives the new slope divisor, its coprimality with the current
+accumulator, and preservation of the product-divisor invariant.
+It proves doubling at every failed pass and the finite trace bound
+$2^t\le C_t\le\Delta$. The five claims and their
+[scope](../notes/gcd-repair-multiplier-formalization.md)
+leave the loop, logarithmic iteration count, bit costs, sampler,
+private-root law and final CRT acquisition as ordinary proofs.
+
+The library now has 277 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

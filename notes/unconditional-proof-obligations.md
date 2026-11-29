@@ -32,6 +32,19 @@ trial. The separated complementary signature families have their
 own quantitative exclusions; neither those exclusions nor the finite
 candidate count proves a positive rate.
 
+The [repaired interleaved source](interleaved-gcd-repair-source.md)
+supplies a more flexible actual source: paired gaps one, $2k$
+independent private roots, and polynomial deterministic repair of
+the edge gcds without imposing the full slope lcm. Its ordinary
+source and bit-cost proofs preserve the conditional root law.
+For complementary nonnegative admission, the necessary span bound
+still forces $k=\Omega(n/\log n)$; these source sizes are affordable.
+The old lcm-specific absolute exclusion does not transfer.
+For $k\ge4$ the [translation selector](repaired-block-square-selector.md)
+again leaves exactly the canonical square test. The next obligation
+is a useful rate for the acquired source itself, including any chosen
+multiplier sampling law and all failed proposals.
+
 The starting [class-square route](class-square-relation-acquisition.md)
 now has complete expected bound
 $\exp((1+o(1))\sqrt{\log N\log\log N})$.

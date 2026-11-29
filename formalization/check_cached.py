@@ -286,6 +286,8 @@ MODULES = (
     'RectangleBlockCompiler',
     'GrowingBlockCrossCoprimality',
     'SquareProductSelector',
+    'InterleavedBlockCRT',
+    'GcdRepairMultiplier',
 )
 
 

@@ -273,3 +273,5 @@ import Wimmelbilder.AffineNormSelector
 import Wimmelbilder.RectangleBlockCompiler
 import Wimmelbilder.GrowingBlockCrossCoprimality
 import Wimmelbilder.SquareProductSelector
+import Wimmelbilder.InterleavedBlockCRT
+import Wimmelbilder.GcdRepairMultiplier

@@ -24319,3 +24319,233 @@ unit rank are also not excluded. Increasing the required exponent
 displacement with $s$ is still affordable when it is polynomial in
 $n$; the useful-event probability, rather than that parameter count
 alone, determines the remaining expected complexity.
+
+## 309. Interleaved blocks preserve every private root direction
+
+A new source acquires
+
+$$
+ A_1<B_1=A_1+1<\cdots<A_k<B_k=A_k+1
+$$
+
+with the same integral block certificate and all $2k$ independent
+private square-root fibers. Its coefficient bit lengths are
+$O(k^6(n+\log k))$, and its complete expected construction cost
+is polynomial in $n,k$.
+
+For one pair, sample a private uniform unit $\lambda$ and put
+
+$$
+ u=(\lambda-\lambda^{-1})/2,\qquad
+ v=(\lambda+\lambda^{-1})/2.
+$$
+
+Then $v^2-u^2=1$. Retain unit $u,v$ and publish only
+$r=u^2$. The inverse $\lambda=v+u$ bijection makes every
+root pair of $r,r+1$ equally likely conditional on $r$.
+Independent accepted pairs retain $2k$ independent four-root fibers.
+Their public square values remain correlated within each pair.
+
+The integer ruler
+
+$$
+ v_i=i+(2k+1)i^2,\qquad w_i=\widetilde r_i+4Nv_i
+$$
+
+has distinct ordered off-diagonal slopes $h_{ij}=w_j-w_i$.
+Here $\widetilde r_i$ is the canonical public lift. If a positive
+$a\equiv1\pmod N$ makes the edge absolute values
+$|ah_{ij}+1|$ pairwise coprime and units modulo $N$, the
+row and column CRT acquires
+
+$$
+ A_i=M+aw_i,\quad B_i=A_i+1,\quad M\equiv0\pmod N.
+$$
+
+Its least modulus is $NK$, where
+$K=\prod_{i\ne j}|ah_{ij}+1|$. The row products divide
+their $A_i$, and the column products divide their $B_j$.
+The general ideal criterion supplies the integral block unit.
+
+One choice makes $a$ divisible by the lcm of all nonzero slope
+differences, using public slope gates to ensure its invertibility
+modulo $N$. Its edge Bezout identities, exact product gcds and
+residue compatibility are
+[Lean-checked](../notes/interleaved-block-crt-formalization.md).
+The [source proof](../notes/interleaved-conic-block-source.md)
+supplies the sampling law, constant batch acceptance, heights and
+complete expected work.
+
+## 310. The completion restrictions in the interleaved geometry
+
+Put $s=2k$, $\ell=A_1$ and
+$\mathcal M(Z)=\prod_i(Z-A_i)(Z-B_i)$.
+For odd $1\le r\le s-3$, let $R_r$ be the acquired integer
+interpolant with values zero on $A$ and $V_r$ on $B$.
+Interleaving makes every $\mathcal M'(B_i)$ positive, so
+
+$$
+ c_r=[Z^{s-1}]R_r
+       =\sum_i\frac{V_r(B_i)}{\mathcal M'(B_i)}>0.
+$$
+
+The integer $c_1$ is at least one. Since
+$V_r(B_i)\ge\ell^{r-1}B_i$, also $c_r\ge\ell^{r-1}c_1$.
+The norm identity forces $t=0$ at a reducible completion.
+For $r\le s-5$ its degree-$s-2$ term cannot cancel.
+At $r=s-3$, cancellation would require $c_r^2=1$, while
+$c_r>1$. Thus every integer completion in this interior
+complementary range is irreducible for all $k\ge3$.
+
+A separate necessary condition for global nonnegativity is
+
+$$
+             D<T_k,\qquad
+ D=B_k-A_1,\qquad T_k=96k^4(45k^4)^k.
+$$
+
+For the adjacent labels the sign contradiction is immediate.
+For the other natural complementary labels, the Laurent envelope
+gives a polynomial whose values across each unit pair differ by
+at least $2\ell^r$. A Chebyshev derivative estimate implies
+$\ell\le\sqrt{24k^3}\,5^kD^{k-1/2}$.
+The actual integer certificate gives
+
+$$
+ \left(\frac{3D}{4k^2}\right)^{k(k-1)}
+ <K\le\prod_i B_i-\prod_i A_i
+ \le k(\ell+D)^{k-1}.
+$$
+
+Combining these inequalities yields $D<T_k$.
+The [full proof](../notes/interleaved-complementary-nonnegative-bound.md)
+includes the endpoint label with exponent zero.
+
+For the lcm multiplier, the $m=k(k-1)$ distinct slopes imply,
+by pigeonhole modulo each integer below $m$,
+
+$$
+ \mathrm{lcm}(1,\ldots,m-1)\mid a,\qquad
+ a\ge 2^{m-2}/(m-1).
+$$
+
+The lower bound follows from the binomial coefficients of order
+$m-2$. It contradicts $D<T_k$ for $k\ge64$.
+For the finitely many smaller block sizes, $D>N$ excludes
+$N\ge T_k$. These statements concern the specified lcm source
+and complementary signature test.
+
+## 311. Repairing only the edge gcds that occur
+
+The full lcm is unnecessary. Start with $C=1$. Take the least
+positive $a\equiv0\pmod C$, $a\equiv1\pmod N$, and
+compute the gcds of the actual distinct edges $ah+1$.
+If every pair has gcd one, the multiplier is ready.
+Otherwise choose one gcd $d>1$ and replace $C$ by $Cd$.
+
+Every repair satisfies
+
+$$
+                         d\mid h-h',\qquad \gcd(d,C)=1.
+$$
+
+The first follows from a linear combination of the two edges.
+For the second, a common divisor of $d,C$ divides both $a$
+and $ah+1$, hence divides one. All edges are units modulo
+$N$, so the repaired modulus $Cd$ remains invertible modulo $N$.
+
+Let $\Delta$ be the product of the absolute nonzero slope
+differences. Successive repair factors have disjoint prime support,
+and their product divides $\Delta$. Every failed pass doubles
+$C$ at least. There are at most $\lfloor\log_2\Delta\rfloor$
+repairs, with polynomial bit lengths throughout. This gives a
+deterministic polynomial repair algorithm without factoring $\Delta$.
+
+The divisor, coprimality and update identities, together with the
+finite trace inequality $2^t\le C_t\le\Delta$, are
+[Lean-checked](../notes/gcd-repair-multiplier-formalization.md).
+The loop, bit-cost analysis and full source law remain ordinary proofs.
+
+The multiplier can also be reseeded during repair. If $z$ is
+the least positive inverse of $C$ modulo $N$, choose
+$a=C(z+Nt)$ with $0\le t\le H$ by a public rule or fresh
+public coins. All invariants hold for every such sequence, and
+$a<CN(H+1)$. The complete source cost is polynomial in
+$n,k,\log(H+1)$, with coefficient bits
+$O(k^6(n+\log k)+k^2\log(H+1))$. The terminal multiplier
+is not asserted to be uniformly distributed.
+
+Only the public cross-edge unit gates are needed for this variant;
+same-side public image coincidences are allowed.
+The [repaired source](../notes/interleaved-gcd-repair-source.md)
+pays for these gates, every rejected draw and the full repair loop.
+It retains the polynomial expected source cost and all $2k$
+independent private directions. Its multiplier need not contain
+the full slope lcm, so the absolute large-block exclusion above
+does not follow. The leading-coefficient restriction and the
+necessary span bound $D<T_k$ still apply.
+
+Since $D>N$, a nonnegative complementary completion now requires
+
+$$
+                 \log N=O(k\log k),\qquad k=\Omega(n/\log n).
+$$
+
+These block sizes are affordable at the source stage. With
+polynomial $k(n)$ and $\log(H+1)$, the one-helper completion and polynomial
+numerical exponent cap, the complete trial has polynomial mean
+cost $\mu_N$. A useful-event probability
+$\rho_N\ge n^{-g(n)}$, uniform over surviving public histories,
+would therefore give
+$n^{g(n)+O(1)}$ expected total work through the existing readout.
+The repair theorem removes a forced height obstruction; it does
+not establish this event rate.
+
+## 312. One square test exhausts the repaired translation family
+
+For every fixed positive repaired multiplier and $k\ge4$, the
+canonical CRT shift is the only positive shift that can have square
+total coefficient product. This follows from the earlier analytic
+selector with a new period comparison.
+
+Put $X=M+aw_1$, $D=a(w_k-w_1)+1$, and
+
+$$
+ P(X)=\prod_i\bigl(X+a(w_i-w_1)\bigr)
+                 \bigl(X+a(w_i-w_1)+1\bigr).
+$$
+
+Its distinct offsets lie in $[0,D]$. The residual for the
+polynomial part of $\sqrt P$ has coefficients bounded by
+$C_*=(k+2)256^kD^{2k}$. Every positive integer square point
+therefore satisfies $X\le1+C_*$, including the points below
+the analytic threshold.
+
+The actual period $\Lambda=NK$ satisfies
+
+$$
+ \frac{\Lambda}{C_*}>
+ \frac{N}{k+2}
+ \left[
+   \frac{27}{1024}\frac{aN}{k^3}(12aNk)^{k-4}
+ \right]^k>3.
+$$
+
+The last inequality uses $k\ge4$, $a\ge1$ and the repaired
+source cutoff, which gives $N>256k^4$.
+Thus a square point must have $0<M<X<\Lambda$, forcing
+the least positive CRT representative.
+The [complete comparison](../notes/repaired-block-square-selector.md)
+applies to every multiplier selected by the repair algorithm,
+including its public reseeding variant.
+
+The algorithm needs only the canonical product and an integer
+square root; the residual certifies completeness without being
+expanded during the test. On a passing product, comparison with
+the saved private product root returns a factor with probability
+one half. A fresh-proposal event rate at least $\pi_N$ and
+conditional mean proposal cost at most $\mu_N$ give
+$2\mu_N/\pi_N$ expected total work. For polynomial $k$
+and $\log(H+1)$, $\mu_N$ is polynomial.
+The remaining square-event estimate concerns the public conic
+batch and repaired multiplier, not an unsearched translation.

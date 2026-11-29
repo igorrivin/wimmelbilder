@@ -37,6 +37,22 @@ mean trial cost $\mu_N$. A different block geometry is also available
 as a construction target; changing the common shift alone cannot
 increase this event.
 
+The [interleaved repair source](interleaved-gcd-repair-source.md)
+now changes the coefficient geometry and the multiplier acquisition.
+It retains $2k$ independent private roots with $B_i=A_i+1$.
+Each failed edge-gcd pass adds prime support disjoint from the
+current multiplier modulus, giving polynomial deterministic repair
+and polynomial expected source work. The full slope lcm is no longer
+required. The [signature bound](interleaved-complementary-nonnegative-bound.md)
+still requires $D<T_k=96k^4(45k^4)^k$, hence $k=\Omega(n/\log n)$;
+the absolute large-$k$ exclusion applies only to the older lcm rule.
+At these polynomial block sizes, the next quantitative task is a
+fixed-input rate for the actual repaired output and its paid selectors.
+The [square selector](repaired-block-square-selector.md) already
+exhausts all positive shifts by the canonical test for $k\ge4$.
+Neither the number of private directions nor repeated translations
+can substitute for that useful-event estimate.
+
 The starting constructive branch uses
 [class squares](class-square-relation-acquisition.md). A raw ideal
 source spreads controlled mass across all classes, without computing

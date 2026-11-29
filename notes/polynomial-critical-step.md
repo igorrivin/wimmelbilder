@@ -8,6 +8,20 @@ expected work $L_N[1/3,27\,000\,000\,000]$ with the original readout.
 Section 19 retunes the descent with all analytic ranges rechecked and
 improves this complete bound to $L_N[1/3,200000]$.
 
+The current dense-block refinement is the
+[interleaved gcd-repair source](interleaved-gcd-repair-source.md).
+Its full $2k$ private-root law and polynomial expected source cost
+are acquired. Repairing only actual edge gcds removes the forced
+full-lcm multiplier; every repair adds new prime support and the
+loop has a polynomial bound. The complementary signature condition
+still requires $n=O(k\log k)$, and the exact square-product branch
+has only one possible positive CRT translation for $k\ge4$.
+The next improvement must bound a useful event under this actual
+source law or construct a different paid admission rule. A rate
+$n^{-g(n)}$ with polynomial trial cost gives expected
+$n^{g(n)+O(1)}$; no such slowly growing rate is supplied by
+the repair alone.
+
 The endpoint is one finite public classical program and universal constants $C,k$ such that, for **every fixed semiprime** $N$, it returns a verified proper divisor almost surely with expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Expectation uses only internal randomness. Even inputs and perfect squares are handled first by elementary polynomial work. This endpoint is still open.
 
 ## 1. Isolation is proved; numerical family acquisition is the bottleneck
