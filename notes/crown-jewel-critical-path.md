@@ -9,7 +9,24 @@ semiprime** $N$, returns a verified proper divisor almost surely with
 expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Only internal
 randomness is averaged. A deterministic polynomial bound also suffices.
 
-The current catalogue path has three precise steps. First acquire all
+The current controlled source acquires $k$ independent seed parities
+which are totally positive and dyadic squares. The remaining
+[global-square query](canonical-global-square-readout.md) is polynomial
+per sampled nonzero combination, and a derivative gate makes every
+returned root safe to specialize. If $c$ is the actual rank of these
+classes in $K^\times/K^{\times2}$, the square-hit probability is exactly
+$(2^{k-c}-1)/(2^k-1)$.
+
+The next arithmetic theorem must bound that probability jointly with
+the unit-derivative event. A uniform joint event $c\le C<k$ of
+probability at least $\rho$ gives total expected work
+$2^{C+2}\mu/\rho$. With polynomial $\mu$, the target
+$C+\log_2(1/\rho)\le g(n)\log_2n+O(\log n)$ gives
+$n^{g(n)+O(1)}$. Neither $c$ nor a favorable bound on it is assumed
+to be available to the algorithm. It draws and tests one actual product;
+the $2^k$ span is never enumerated.
+
+The catalogue path remains a second acquired route. First acquire all
 normalized quadratic units and their exact relation lattice; this is
 already polynomial in the expanded source. Next acquire the seed-parity
 image of relations whose unmatched-unit exponents are even; this is
@@ -21,8 +38,8 @@ No monomial-image match or auxiliary private root is required.
 
 The [fixed-monomial theorem](monomial-catalogue-density.md) now gives
 an upper bound on the matching-only route, including proper gcds.
-This is why the next arithmetic question concerns the acquired relation
-lattice itself. Large binary exponents, adaptive pools and selected
+This is why the next arithmetic questions concern actual global squares
+or the acquired relation lattice itself. Large binary exponents, adaptive pools and selected
 common components have separate possible routes; their rates do not
 follow from the count $k\asymp n/\log n$. The development below records
 the preceding constructions and their individual limitations.

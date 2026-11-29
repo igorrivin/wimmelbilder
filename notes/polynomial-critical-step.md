@@ -1,21 +1,39 @@
 # The polynomial critical step: joint acquisition
 
-The current focused acquisition is the
-[whole-catalogue square-correction test](catalogue-square-correction.md).
-Acquire the exact relation lattice on the original units, kernel helpers
+The current focused source is the
+[multiple-of-four lift construction](adjacent-seed-square-candidates.md).
+For $s=2k+1$ and no helpers, it acquires $k$ independent pair parities
+which are totally positive and dyadic squares, without source rejection.
+The [global-square reader](canonical-global-square-readout.md) has a
+polynomial-cost test and derivative-safe modular readout in variable
+field degree. Its factor-or-simple-root gate has probability at least
+one third under the fresh source law.
+
+Sample one uniform nonzero combination from the whole pair span.
+If its global squareclass rank is $c$, the exact square probability is
+$(2^{k-c}-1)/(2^k-1)$. The next bound concerns the expectation of this
+quantity multiplied by the actual unit-derivative indicator.
+A uniform lower bound $\theta_0>0$ gives $2\mu/\theta_0$ expected
+work. In particular, a joint event $c\le C<k$ and unit derivative
+of probability at least $\rho$ gives $2^{C+2}\mu/\rho$.
+All source, gate, product and square-test work belongs to $\mu$.
+
+The [whole-catalogue square-correction test](catalogue-square-correction.md)
+remains a separate acquired operation. It acquires the exact relation
+lattice on the original units, kernel helpers
 and all additional catalogue units. Restrict auxiliary exponents to be
 even, then project seed exponents modulo two. Its acquired rank $r$
 gives factor probability $1-2^{-r}$. For complete conditional mean work
 $\mu$ and a uniform lower bound $\mathbb E r\ge\eta>0$, the total
 expected work is at most $2s\mu/\eta$.
-The next theorem must lower-bound this actual parity event.
+Its own quantitative target remains a lower bound on that parity event.
 
 The [fixed-pool density proof](monomial-catalogue-density.md) rules out
 using a prescribed polynomial-size, polynomial-numerical-degree matching
 pool to obtain the desired rate on balanced inputs in the canonical
 source. The completion ratio also adds no seed direction. These results
-make the unmatched-unit square correction the immediate catalogue
-question; common-component mismatch or a nonzero representation image
+make direct square tests and unmatched-unit corrections the relevant
+alternatives to those matches; common-component mismatch or a nonzero representation image
 remains a separate acquired route. The earlier constructions below retain
 their stated scopes and do not supply the new parity estimate.
 

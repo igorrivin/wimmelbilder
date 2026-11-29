@@ -300,6 +300,7 @@ MODULES = (
     'FullTensorRelationCoordinates',
     'CatalogueTraceFilter',
     'CatalogueSquareCorrection',
+    'NormalizedSquareCandidates',
 )
 
 

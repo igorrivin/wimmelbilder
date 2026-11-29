@@ -4,25 +4,23 @@ Exact algebraic methods for semiprime factorization, developed through mathemati
 
 The aim is an unconditional classical algorithm that recovers the factors of every semiprime $N=pq$ in polynomial expected bit work, measured in $n=\lceil\log_2 N\rceil$. A deterministic polynomial bound would also meet the aim; no unproved acquisition or progress assumption may remain in the final theorem.
 
-The latest [quadratic catalogue](notes/complete-normalized-quadratic-atoms.md)
-acquires every atom $Y^2+CY-1$ with integer $C$ and norm $4$ or $-4$ in the
-constructed field, with normalized integral units, their acquired inverses,
-and complete matching
-against a supplied pool of original seed monomials. Its total work is
-polynomial in the expanded field and pool. This tests a complete candidate
-enlargement of the original list, whose zero relation rank is now proved
-for every seed vector.
-A [two-model compiler](notes/two-model-common-component.md) also acquires
-compatible tensor components after explicit discriminant guards and
-tests the actual new seed relations.
-The matching probability now has an explicit bound for every prescribed
-monomial pool of bounded numerical degree. We are therefore testing
-the catalogue's exact relations directly: even exponents on unmatched
-units supply a public square correction without acquiring their roots.
-A nonzero seed parity then gives a factor with probability one half.
-The next estimate is how often that parity occurs in the acquired
-relation lattice. A useful mean of at least $n^{-g(n)}$ with polynomial
-complete proposal work would give $n^{g(n)+O(1)}$ expected work.
+The latest [controlled source](notes/adjacent-seed-square-candidates.md)
+acquires $k=(s-1)/2$ independent seed parities whose unit products are
+positive at every real embedding and squares in the completion above two.
+A public choice of coefficient lifts enforces these conditions without
+rejecting any seed images. A
+[global-square reader](notes/canonical-global-square-readout.md)
+tests any sampled combination in polynomial work and safely specializes
+a returned root through an explicit derivative gate.
+
+The whole $2^k$ family can be sampled without enumeration. If its products
+span $c$ independent classes in $K^\times/K^{\times2}$, a uniform nonzero
+combination is a global square with probability
+$(2^{k-c}-1)/(2^k-1)$. A usable square gives a factor with probability
+one half. The next theorem must bound this actual global rank jointly
+with the readout gate; the local conditions alone do not supply that
+estimate. The catalogue relation reader and common-component compiler
+remain alternative acquired operations.
 
 ## The construction
 

@@ -2091,7 +2091,16 @@ root of one. Its three
 assume no roots of unmatched units. Relation acquisition, binary-image
 completeness, conditional success and expected work remain ordinary.
 
-The library now has 289 theorem-bearing modules
+[NormalizedSquareCandidates](Wimmelbilder/NormalizedSquareCandidates.lean)
+checks the cleared quadratic square approximation, its error bracket,
+the Newton residual and the actual inverse-clearing formula for the
+source derivative. Its six
+[checked statements](../notes/normalized-square-candidates-formalization.md)
+also derive the filter's degree two and finite root count. Local
+valuations and convergence, the real-sign kernel, global factorization,
+legal specialization, source probability and complexity remain ordinary.
+
+The library now has 290 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

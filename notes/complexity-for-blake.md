@@ -31,6 +31,10 @@ changes the conditional acquisition targets:
 
 | Acquired data or mean estimate | Readout or expected-work bound |
 |---|---|
+| [Controlled real and dyadic candidate span](adjacent-seed-square-candidates.md), $h=0$, $s=2k+1\ge3$ | Polynomial expected source work, no extra rejection; all $k$ pair parities and their products pass both necessary local tests |
+| [Derivative-safe global square query](canonical-global-square-readout.md) | Polynomial work in growing field degree and expanded inputs; gate rejection probability at most $4/\lvert\mathrm{QR}_N\rvert$; a usable nonzero square parity gives factor probability $1/2$ |
+| Uniform nonzero combination of all $k$ pair parities | Exact conditional square rate $(2^{k-c}-1)/(2^k-1)$, where $c$ is their global squareclass rank; one sampled query has polynomial expected work and does not enumerate the span |
+| Unit derivative and $c\le C<k$ jointly with probability at least $\rho$ | Expected work at most $2^{C+2}\mu/\rho$; the required rank/event estimate is not yet proved |
 | [Even-auxiliary relation test](catalogue-square-correction.md) on the whole catalogue | Polynomial processing of the acquired exact relation lattice; seed parity rank $r$ gives success $1-2^{-r}$, with no roots of unmatched units supplied |
 | Conditional mean of that parity rank at least $\eta>0$ | Expected work at most $2s\mu/\eta$; establishing $\eta$ is the next source theorem |
 | [Complete normalized quadratic catalogue](complete-normalized-quadratic-atoms.md) | At most $d-s$ additional atoms for $s\ge3$ ($2d$ total in general), all normalizing to integral units with acquired inverses; complete matching and relation tests in polynomial expanded work; useful rank not yet bounded |
@@ -39,14 +43,18 @@ changes the conditional acquisition targets:
 | Conditional mean rank at least $\eta>0$ on $s$ seeds | At most $(n+2)s\mu/\eta$ using the single-relation state |
 | Conditional mean rank at least $1+\delta$, $\delta>0$ | At most $2(s-1)\mu/\delta$ using one batch per attempt |
 
-Here $\mu$ charges a complete proposal and readout, and an early
-proper-factor exit is assigned the augmented rank score $s$.
+Here $\mu$ charges a complete proposal and readout. The global-square
+rows use the actual joint derivative-and-square event; they do not
+multiply unrelated marginal probabilities. For the augmented relation
+rank rows, an early proper-factor exit is assigned score $s$.
 The cost and mean-score bounds are uniform conditional bounds over
 reached histories, with fresh full root fibers in each batch.
 Relations are projected to
 the original seed coordinates and saturated with explicit annihilator
-witnesses. Rational rank, rather than the parity of the supplied
-exponents, controls the recovered independent root fibers. The
+witnesses. For the saturated relation reader, rational rank, rather
+than the parity of the supplied exponents, controls the recovered
+independent root fibers. The direct global-square reader instead uses
+the actual nonzero seed parity of each acquired square root. The
 mean-rank estimates are sufficient hypotheses, not established source
 rates or additional complete factoring bounds. Polynomial $s,\mu$
 and $\eta\ge n^{-g(n)}$ would give $n^{g(n)+O(1)}$ expected work.

@@ -26466,3 +26466,253 @@ auxiliary units are retained. Its frequency is not a consequence
 of the number of directions, and is not bounded by the preceding
 matching-only theorem. A lower bound on its mean would now
 translate directly into an expected complexity bound.
+
+## 336. Acquire the exact real-sign kernel
+
+The next construction controls necessary square conditions before
+asking for global roots. Take no helpers and an odd seed count
+$s=2k+1\ge3$. Choose the unique multiple $c_i$ of four in
+$[0,4N)$ with $c_i\equiv R_i\pmod N$, and set
+
+$$
+ C_i=c_i+4N(i-1),\qquad
+ F=2+(Y+N)^2\left(\prod_i(Y^2+C_iY-1)\right)(Y+t).
+$$
+
+Keep the public odd lift
+$t\equiv-1-2(\prod_iR_i)^{-1}\pmod N$, with $0<t<2N$.
+The actual source now has
+
+$$
+ 4N(i-1)+4\le C_i\le4Ni-4,\qquad
+ C_{i+1}-C_i\ge8,\qquad C_2>t.
+$$
+
+The translated polynomial is again Eisenstein at two, now of
+degree $d=2s+3=4k+5$. Its public root remains one, and the
+literal integral-unit inverses remain valid. All choices use only
+the original square images; no rejection or conditioning is added.
+The expanded field and units have polynomial bit size in $n,s$.
+
+For the resulting units $U_i$, the kernel of the real-sign map
+on seed parities is exactly
+
+$$
+ \mathrm{span}_{\mathbb F_2}
+   \{\mathbf e_2+\mathbf e_3,\mathbf e_4+\mathbf e_5,
+                         \ldots,\mathbf e_{s-1}+\mathbf e_s\}.
+$$
+
+To prove inclusion, write the roots of $Y^2+C_iY-1$ as
+$-X_i<0<y_i$. The $X_i$ increase and the $y_i$ decrease.
+For even $i$, the product of the $i$th and $(i+1)$st quadratics
+is negative only between their two negative roots or between
+their two positive roots. In the positive interval, $H$ has
+$i$ negative factors and is positive. In the negative interval,
+it has $s-i$ negative factors and is negative, while $Y+t<0$.
+Thus $F\ge2$ in both intervals. Neither contains a real
+embedding, and $U_iU_{i+1}$ is positive at every real embedding.
+
+For the converse, $F(0)=2-N^2t<0$ and $F(y_s)=2$ give
+a positive root where all seed units are negative. The negative
+embedding argument of Section 330 also applies to these lifts:
+it needs even positive coefficients, gaps at least four and two
+seed factors, rather than the old upper bounds. At the root
+$\beta_{2j}\in(-C_{2j}-1/2,-C_{2j})$, exactly the suffix
+$\{2j,\ldots,s\}$ of seed units is negative.
+The resulting equations on a totally positive seed parity are
+
+$$
+ \sum_{i=1}^s e_i=0,\qquad
+ \sum_{i=2j}^s e_i=0\quad(1\le j\le k).
+$$
+
+They give $e_1=0$ and $e_{2j}=e_{2j+1}$, proving equality
+and dimension $k$. The
+[complete sign proof](../notes/adjacent-seed-square-candidates.md)
+contains the embedding bounds and an even-seed counterexample
+showing why sign independence cannot be inferred from parity of
+$s$ alone. No global square is inferred from positivity.
+
+## 337. Control the dyadic classes by the coefficient modulo four
+
+Put $\pi=\alpha+N$. The Eisenstein polynomial gives a totally
+ramified completion $L/\mathbb Q_2$ of degree $d$, with
+$v(\pi)=1$, $v(2)=d$ and residue field $\mathbb F_2$.
+The element $\alpha=\pi-N$ is a unit.
+For every even integer $C$, including coefficients outside the
+global catalogue, the literal normalization gives
+
+$$
+ U_C=\frac{\alpha^2+C\alpha-1}{\pi^2}=1-D_CA,\qquad
+ \pi^2A=-2,\qquad v(U_C-1)\ge d-2.
+$$
+
+Here $D_C$ is integral. Thus each $U_C$ is a local unit.
+If $C'=C+4a$, compare $U_{C'}/U_C$ with the actual square
+$(1+2a/\pi)^2$. Their difference is
+
+$$
+ \frac{U_{C'}}{U_C}-\left(1+\frac{2a}{\pi}\right)^2
+ =
+ \frac4{\pi^2}
+ \left[
+   a\left(\frac{\alpha}{U_C}-\pi-1\right)+a-a^2
+ \right].
+$$
+
+The bracket has valuation at least $d-2$:
+$\alpha/U_C-\pi-1=(\alpha/U_C-\alpha)-(N+1)$,
+and both $N+1$ and $a-a^2$ are even. The difference therefore
+has valuation at least $3d-4>2d$.
+
+A unit differing from one at valuation greater than $2d$ is
+a square in $L$. Indeed, Newton iteration starting at one has
+error valuation $m_{r+1}=2m_r-2d$ and correction valuation
+$m_r-d$. These tend to infinity, proving convergence to a root.
+Dividing the preceding comparison by its square unit and applying
+this criterion proves
+
+$$
+ C'\equiv C\pmod4\quad\Longrightarrow\quad
+ U_{C'}/U_C\in L^{\times2}.
+$$
+
+In odd degree the converse holds for the two even residue classes.
+If $C'-C=2a$ with $a$ odd, the ratio differs from one at
+exact odd valuation $d-2<2d$. A unit square cannot do this:
+for $x=1+z$, the valuation of $2z+z^2$ below $2d$ is even.
+Consequently, for the no-helper family,
+
+$$
+                U_CU_{C'}\in L^{\times2}
+                    \quad\Longleftrightarrow\quad
+                C\equiv C'\pmod4.
+$$
+
+All coefficients in Section 336 are divisible by four. Every
+designated adjacent pair, and every product of those pairs, is
+therefore both totally positive and a dyadic square. These
+conditions are acquired uniformly; they do not assert a square
+root in $K$.
+The [local proof](../notes/dyadic-quadratic-squareclasses.md)
+also describes helper classes. The cleared comparison, bracket
+and Newton residual identities are
+[checked in Lean](../notes/normalized-square-candidates-formalization.md);
+valuation and convergence arguments remain ordinary.
+
+## 338. Test global squares and sample the entire pair span
+
+The global query has polynomial cost in the growing field degree
+and full coefficient size. For a supplied binary seed product
+$V=U^e$, $e\ne0$, factor $Z^2-V$ over the acquired field
+$K$. A linear factor exists exactly when $V$ is a square there.
+Number-field polynomial factorization is polynomial in this
+expanded input; the query uses at most $s$ unit factors.
+This reuses the earlier square reader, without assuming cheap
+expansion of arbitrary large numerical powers.
+
+A returned square root $\beta$ is an algebraic integer.
+The integral multiplier lemma gives
+
+$$
+                    F'(\alpha)\beta=B(\alpha),
+                    \qquad B\in\mathbb Z[Y],\quad\deg B<d.
+$$
+
+Acquire $B$ from the returned coordinates by multiplication
+and reduction. Compute $\delta_N=\gcd(F'(1),N)$.
+A proper gcd is a factor; $\delta_N=N$ rejects this field
+for this reader. If $\delta_N=1$, then
+
+$$
+                    b=B(1)F'(1)^{-1}\pmod N,\qquad b^2=R^e.
+$$
+
+The identity follows by evaluating the literal integer divisibility
+$F\mid B^2-F'^2V$, rather than assuming a map on the whole field.
+The saved root product $x^e$ then gives a factor with conditional
+probability exactly one half.
+
+The derivative gate has an explicit source law. More generally
+with $h$ helpers, put $P=\prod_iR_i$ and $m=s+h+2$.
+Differentiating the actual source product at one gives
+
+$$
+                    F'(1)\equiv P-2m-4\sum_iR_i^{-1}\pmod N.
+$$
+
+Fixing the other images and multiplying by $X=R_i$ gives the
+nonzero quadratic
+
+$$
+              P_{-i}X^2-2(m+2S_{-i})X-4,
+ \qquad P_{-i}=\prod_{j\ne i}R_j,\quad
+ S_{-i}=\sum_{j\ne i}R_j^{-1}.
+$$
+
+Its leading coefficient is a unit. The root bound at each prime
+and CRT independence imply
+
+$$
+ \Pr(\delta_N=N)\le\frac{16}{(p-1)(q-1)}
+                 =\frac4{|\mathrm{QR}_N|}\le\frac23
+$$
+
+after trial division by three. Thus the gate alone reaches a
+simple root or a factor within three fresh proposals in expectation.
+The actual quadratic degree and root count are Lean-checked;
+the source distribution and probability composition are ordinary.
+This gate law is not independent of global square existence.
+
+Now let $A_j=U_{2j}U_{2j+1}$ for $1\le j\le k$.
+There is no need to enumerate their $2^k$ products.
+Draw $k$ fair bits, reject the zero vector, and test the one
+resulting product $A^b$. The draw needs at most two trials in
+expectation; its unit product and square test have polynomial
+work. Every nonzero $b$ uses a nonzero original seed parity.
+
+For a fixed acquired field, write $c$ for the rank of these
+classes in $K^\times/K^{\times2}$. This is an analysis parameter,
+not an assumed computed rank. The homomorphism from
+$\mathbb F_2^k$ has kernel of size $2^{k-c}$. Hence
+
+$$
+             \Pr(A^b\text{ is a square in }K\mid K,A)
+                       =\frac{2^{k-c}-1}{2^k-1}.
+$$
+
+This reader can find a square product even when no individual
+pair is a square. It makes one query per fresh source, so a field
+with $c=k$ cannot trap the algorithm in an indefinite inner loop.
+The actual joint score is
+
+$$
+ \theta=\mathbb E\left[
+     \mathbf1_{\delta_N=1}\frac{2^{k-c}-1}{2^k-1}
+                       \right],
+$$
+
+with integrand zero on an earlier factor exit where no field
+was acquired. A uniform reached-history lower bound
+$\theta\ge\theta_0>0$ and full conditional mean trial work
+at most $\mu$ give $\mathbb E T_N\le2\mu/\theta_0$.
+All rejected fields and nonsquare queries are charged.
+
+For an integer $0\le C<k$, a joint event $\delta_N=1,\ c\le C$
+of conditional probability at least $\rho>0$ implies the concrete
+bound
+
+$$
+                         \mathbb E T_N
+                              \le\frac{2^{C+2}\mu}{\rho}.
+$$
+
+Indeed the kernel proportion on that event is at least
+$2^{-c-1}\ge2^{-C-1}$. With polynomial $\mu$, the estimate
+$C+\log_2(1/\rho)\le g(n)\log_2n+O(\log n)$ would give
+$n^{g(n)+O(1)}$. The
+[complete global reader](../notes/canonical-global-square-readout.md)
+includes the finite pair menu and this whole-span sampler.
+The next arithmetic bound concerns $c$ and the joint gate,
+not the already controlled real or dyadic classes.
