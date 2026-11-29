@@ -248,6 +248,7 @@ MODULES = (
     'IndexedCollarSlack',
     'UniqueTensorImportance',
     'SquareZeroMarkedMoment',
+    'UnitDifferenceInterpolation',
 )
 
 

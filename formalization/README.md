@@ -1513,7 +1513,18 @@ half-rate cost proof ordinary. The resulting
 integer evaluator, with no assumption that its internal divisions
 work over a quotient ring.
 
-The library now has 237 theorem-bearing modules
+[UnitDifferenceInterpolation](Wimmelbilder/UnitDifferenceInterpolation.lean)
+proves the polynomial factor theorem, a root bound and interpolation
+uniqueness when distinct evaluation nodes differ by units. These hold
+over a nontrivial commutative ring with zero divisors. An actual finite
+geometric sum also certifies the unit differences used in dyadic
+transforms. The [scope](../notes/unit-difference-interpolation-formalization.md)
+leaves the concrete source modulus, Fourier inverse and complete
+[row reconstruction](../notes/interpolated-top-row-acquisition.md)
+ordinary. No factoring or contraction runtime is asserted by these
+five finite algebraic statements.
+
+The library now has 238 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

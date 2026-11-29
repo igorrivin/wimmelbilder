@@ -17752,3 +17752,111 @@ residue, so the positive approximation theorem cannot replace this
 exact call without a further readout argument. The remaining goal is
 a proved polynomial total cost, or polynomial complete-attempt ratio
 $\mu_N/s_N$, for an actual improved construction.
+
+## 238. Interpolation acquires the grouped rows and survives raw merging
+
+The marked constructor can avoid its local-state enumeration. Use the
+actual source parameters
+
+$$
+ A=2^{s+1},\qquad h=A/2,\qquad L=A^2/2,\qquad
+ M=2^{4L}+1,\qquad w=4L+1.
+$$
+
+The public choice of $s$ gives $n\le L^2\le\max(4,16n)$.
+Choose a power of two $P\mid A$, with $P\ge2$. Color FA-P,
+FA-Q, MID and IB gate $i$ by $i\bmod P$, and carry gate
+$j_1+Aj_2$ by $j_2\bmod P$. This grouping requires no search.
+For $d=A/P$, two distinct groups share $6d^2$ fields between
+the three complete adjacent layer pairs, $2d^2$ IB-to-carry fields,
+and at most $2d$ carry-chain fields. Thus
+
+$$
+                       \lambda=10d^2w
+$$
+
+is a sufficient uniform edge width. The fields are literal message
+values, with unused padding fixed to zero.
+
+An FA gate of index $r$ has only $h$ input digits. Its message to
+MID gate $k$ is
+
+$$
+ y_k=\omega^{rk}\sum_{i<h}u_i\zeta^{ik},
+           \qquad \omega=16,\quad\zeta=\omega^A\pmod M.
+$$
+
+For a group of color $\gamma$, choose $\epsilon\in\{0,1\}$
+of opposite parity. All $h$ indices $k=\epsilon+2j$ lie outside
+the group, so their messages are supplied by its boundary row. With
+$\eta=\zeta^2$ and
+$v_j=\omega^{-r(\epsilon+2j)}y_{\epsilon+2j}$, recover
+
+$$
+                  u_i=h^{-1}\zeta^{-\epsilon i}
+                       \sum_{j<h}v_j\eta^{-ij}.
+$$
+
+This is an exact Fourier inverse in the composite ring. The source
+has $\omega^L=-1$, the transform length is a power of two, and
+$2$ is a unit modulo the odd integer $M$. These facts give the
+principal-root sums and the inverse of $h$. More generally, any
+$h$ exposed coordinates suffice because their node differences are
+units. The [finite root-count and uniqueness proof](../notes/unit-difference-interpolation-formalization.md)
+checks this algebra over a commutative ring with zero divisors; it
+does not assume a field. The actual modulus, Fourier inverse and
+source reconstruction are established in the ordinary
+[row-construction proof](../notes/interpolated-top-row-acquisition.md).
+
+Reject recovered coefficients outside $[0,2^L)$. The remaining
+internal MID inputs are then fixed by decoded FA outputs or supplied
+boundary values. IB states follow in the same way. Each internal
+carry run starts at its supplied incoming boundary carry, or at zero
+if it begins at index zero, and is determined in increasing order.
+Check every original weight, internal equality, boundary message,
+range and padding bit. A passing row has exactly one compatible
+local state. Its unmarked value is one, and its marked value is
+$[1+R d_\gamma]_{R^2}$; a failing row is zero. All these operations
+take polynomial bit work, including arbitrary invalid rows.
+
+This representation has an exact closure property. For $P\ge4$,
+merge colors $\gamma$ and $\gamma+P/2$. The result is precisely
+the construction with $P/2$ groups, and still has enough exposed
+MID coordinates for the same reconstruction. The parent row therefore
+evaluates the sum over its children's shared labels without enumerating
+them. The unmarked equality holds over the integers; marked values
+are reduced modulo $R^2$, using
+$(1+Rd_0)(1+Rd_1)\equiv1+R(d_0+d_1)$.
+
+Repeated merging reaches two groups. For the unconditioned query
+$k=L^2$, $y=0$, their polynomial-time row procedures give predicates
+$a_0(z),a_1(z)$ and decoded contributions $d_0(z),d_1(z)$.
+Set a contribution to zero on an invalid row. The remaining sum is
+
+$$
+            \sum_z a_0(z)a_1(z)(d_0(z)+d_1(z))=1+N+p+q.
+$$
+
+Exactly four labels satisfy both predicates, by local reconstruction
+uniqueness and the source's four valid global settings. The common
+boundary has $(2A^2+A-1)w=\Theta(n)$ actual bits. The final merge
+to one group exposes no evaluations, so the interpolation argument
+does not evaluate this last sum.
+
+The new row procedure can still feed the external exact evaluator
+by writing its required table. Choose the largest scheduled
+$P=K_x(\ell)\le A$ and put $r_\ell=2^{\lfloor\ell/2\rfloor}$.
+Its schedule gives $r_\ell=\Omega(\sqrt{\log n})$ and
+$P^2\lambda=O(n)$. The written table costs
+$P2^{(P-1)\lambda}\mathrm{poly}(n)$, while the evaluator's pad
+exponent is $O(n/r_\ell+P^2\log n)=O(n/r_\ell)$.
+The same half-rate follows with no state enumeration or grouping
+search. All fixed smaller lengths are handled separately.
+
+The next improvement must contract the acquired row procedures
+without expanding their full boundary set. For this explicit grouping,
+the written table alone has $2^{\Omega(n^{3/4})}$ entries, and the
+specified unary pad has length $2^{\Omega(n/\sqrt{\log n})}$.
+These are costs of this implementation, not lower bounds on the
+scalar or on factoring. The raw merging invariant has not been
+extended to the external evaluator's signed piece tensors.

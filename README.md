@@ -22,6 +22,12 @@ factor readout in one evaluation, with the same subexponential bound.
 The construction and cost argument are ordinary proofs; its finite
 square-zero identities are checked separately in Lean.
 
+An explicit grouping and Fourier interpolation now reconstruct each
+marked table row in polynomial work, eliminating its internal-state
+enumeration and the grouping search. This representation survives
+successive merges down to two groups. Their remaining common-label
+sum is the [next contraction target](notes/interpolated-top-row-acquisition.md).
+
 A separate factor-only route has one continuing child at each step.
 A normalized interpolation polynomial identifies the parity of the
 unique vanishing factor in a separating progression; its normalization

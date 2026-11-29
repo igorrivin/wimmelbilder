@@ -18,6 +18,13 @@ The [finite marking and digit identities](square-zero-marked-moment-formalizatio
 are locally Lean-checked. The source network, modified table
 construction and cost argument below remain ordinary proofs.
 
+A subsequent [direct row constructor](interpolated-top-row-acquisition.md)
+removes the internal-state enumeration and grouping search used in
+this first adapter. Its explicit coloring and Fourier inverse acquire
+each marked row in polynomial work, preserving the same residue and
+half-rate bound. The original state-loop argument below remains a
+valid baseline.
+
 ## 1. A public first-moment marking of the actual source
 
 Preprocess even inputs and perfect squares. Write $N=pq$ for distinct

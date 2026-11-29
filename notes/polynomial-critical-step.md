@@ -161,3 +161,47 @@ approximation of the marked integer does not recover its residue.
 For a randomized replacement the complete verified-attempt ratio
 $\mu_N/s_N$ is still the required bound; no useful arithmetic law
 for that ratio has yet been established.
+
+## 7. Row acquisition and repeated raw merging are now constructive
+
+The [direct row construction](interpolated-top-row-acquisition.md)
+removes the marked adapter's two preliminary searches. Write the
+source parameters as $A=2^{s+1}$, $h=A/2$, $L=A^2/2$ and
+$M=2^{4L}+1$. For a power of two $P\mid A$, color the four
+ordinary gate layers by their index modulo $P$, and the carry gate
+$j_1+Aj_2$ by $j_2\bmod P$. Each pair of groups has at most
+$10(A/P)^2$ original message fields. The grouping is explicit.
+
+Each FA gate in a group has all opposite-parity MID neighbors outside
+that group. Their boundary messages form a complete $h$-point
+Fourier transform of its input digits, after known unit rescaling.
+Inverting this transform over the actual composite modulus recovers
+the digits; the remaining gates and carries then follow in order.
+Checking every original predicate and message gives the exact row,
+zero or one, in polynomial bit work. Its marked value is zero or
+$[1+R d_\gamma]_{R^2}$. No internal state enumeration remains.
+
+Merging colors modulo $P/2$ preserves this representation while
+$P/2\ge2$. The merged row directly evaluates the child contraction
+over its internal labels, with marked arithmetic reduced modulo
+$R^2$. Thus the row procedures remain acquired through every raw
+merge down to two groups.
+
+For the unconditioned query, the final two polynomial-time procedures
+have a common label $z$ of $\Theta(n)$ bits and must evaluate
+
+$$
+ \sum_z a_0(z)a_1(z)(d_0(z)+d_1(z))=1+N+p+q.
+$$
+
+Exactly four labels satisfy both predicates. Their number does not
+give their positions or marked sum. The last merge exposes no
+interpolation values, so the row algorithm does not evaluate this
+scalar by itself.
+
+The written-table adapter still achieves the external half-rate. Its
+table and unary pad are explicitly superpolynomial for this particular
+implementation. The next proof target is therefore to contract the
+acquired row procedures without expanding their common label set,
+with all expected work and failures charged. Later signed tensors
+are not yet proved to preserve the raw interpolation invariant.

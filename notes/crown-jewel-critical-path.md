@@ -41,6 +41,15 @@ public square, with construction and bit work still within the same
 half-rate. This gives one concrete shared contraction to compress;
 it does not alter the polynomial endpoint or average away its cost.
 
+The [direct row theorem](interpolated-top-row-acquisition.md) now
+removes local-state enumeration and grouping search. Its explicit
+coloring and modular Fourier inverse acquire every boundary row in
+polynomial work, and the same representation survives raw merges down
+to two groups. The final shared label still has $\Theta(n)$ bits.
+The next task is its weighted common-label contraction; neither
+writing its full table nor the existing unary-pad evaluator is a
+polynomial implementation.
+
 ## 1. Public initialization
 
 Parity and exact-square tests settle even semiprimes and prime squares.
