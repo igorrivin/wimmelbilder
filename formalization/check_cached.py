@@ -290,6 +290,7 @@ MODULES = (
     'GcdRepairMultiplier',
     'PrimeSupportCollisions',
     'TranslatedHelperUnit',
+    'PairedHelperIntegerRange',
 )
 
 

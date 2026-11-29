@@ -59,15 +59,22 @@ nonnegative branch.
 
 The [fixed sieve family](interleaved-wheel-multiplier.md) and its
 [source-averaged height gate](interleaved-wheel-average-height.md)
-now have proved constant acceptance bounds. The next admission
-operation is the [complete congruent-shift unit menu](translated-completion-helper.md),
-which supplies a potential second independent image-one helper.
-It permits a two-real-root field profile when independence is
-verified. The remaining obligation is a useful fixed-input rate
-for the actual complete public trial, including the resultant
-prefilter, integer-root menu, helper-rank and signature tests.
-Its source-height gates are paid; their acceptance alone supplies
-no eligible-model rate.
+now have proved constant acceptance bounds. The
+[real-root theorem](paired-helper-signature-profile.md) shows that
+the natural complementary field criterion needs at least $k$
+helpers, and $k+1$ at adjacent labels. Two helpers do not suffice.
+The already finite congruent-shift menu can acquire longer stacks;
+all actual independence and signature tests are charged.
+
+The remaining construction must admit a useful stack, a different
+label, or a smaller actual generated rank. For helper cap $h$,
+its uniform reached-history rate $\rho_N\ge n^{-a(n)}$ would
+give $n^{a(n)+O(h)+O(1)}$ complete expected work. The
+[integer-range theorem](paired-helper-integer-range.md) and
+[quotient-discriminant lift](paired-helper-residue-condition.md)
+sharpen the necessary tests without assuming that the recovered
+parameters are uniformly distributed. The source-height gates
+are paid; their acceptance alone supplies no eligible-model rate.
 
 The starting [class-square route](class-square-relation-acquisition.md)
 now has complete expected bound

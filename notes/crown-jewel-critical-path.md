@@ -78,24 +78,32 @@ $O(n+L/\log(L+1))$. The
 has proved acceptance at least one half and gives coefficient bits
 $O(k^2n+k^6\log(n+k))$. These are acquired source operations.
 
-The active admission target is the
-[complete congruent-shift helper menu](translated-completion-helper.md).
-One nonzero polynomial of degree $4s+2$ acquires every pair of
-integer shifts separated by exactly $N$ with the two full-polynomial
-norms equal to one. Their ratio
-specializes to one automatically. Check actual helper independence
-and the two-real-root profile, or the actual generated rank.
-A resultant/gcd prefilter either rejects the entire menu, factors
-$N$, or retains its finite search.
+The [real-root count](paired-helper-signature-profile.md) closes
+the two-helper field criterion on these labels too. Every adjacent
+completion has at least $2k$ real roots; every other natural
+complementary completion has at least $2(k-1)$. The sufficient
+field condition therefore requires helper rank at least $k+1$ or
+$k$, respectively. A smaller actual generated rank remains separate.
 
-For polynomial block and exponent caps, all successful multipliers
-and all these helper candidates can be processed in polynomial
-expected work. Select an eligible model using public data before
-its private-root readout. The remaining quantitative target is a
-uniform reached-history rate $\rho_N\ge n^{-g(n)}$ for a factor
-exit or eligible model in this complete trial, yielding
-$n^{g(n)+O(1)}$ expected work with two helpers. No such slowly
-growing rate is supplied by the finite menus.
+The same [finite eliminant](translated-completion-helper.md)
+acquires every full-norm-one pair of integer shifts exactly $N$
+apart. Testing further shifts acquires complete stacks at polynomial
+expanded cost. Measure their actual helper rank and signature; the
+number of shifts is not a rank certificate. On interior labels the
+[integer range](paired-helper-integer-range.md) forces $j>\ell/2$.
+The [quotient discriminant](paired-helper-residue-condition.md)
+also acquires every necessary completion class modulo $N^2$ using
+two discriminants and gcd operations.
+
+The next construction must supply either a useful larger-helper
+stack, a useful label outside the complementary line, or a smaller
+actual generated rank. All are tested publicly before private
+readout. With polynomial complete-proposal work, helper cap $h$ and
+uniform reached-history useful rate $\rho_N\ge n^{-a(n)}$, the
+complete expected bound is $n^{a(n)+O(h)+O(1)}$. Taking both
+$h$ and $a(n)$ of order $\log^*n$ would meet the intermediate
+target. The source gates and finite menus prove neither of those
+admission assertions.
 
 The starting constructive branch uses
 [class squares](class-square-relation-acquisition.md). A raw ideal

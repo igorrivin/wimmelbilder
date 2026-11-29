@@ -340,12 +340,17 @@ with constant mean retries.
 The integral-coefficient bound and endpoint irreducibility together
 exclude the entire natural complementary one-helper field-signature
 branch, even after repair.
-The next [additional-helper search](notes/translated-completion-helper.md)
-acquires all pairs of integer shifts separated by exactly $N$
-whose full-polynomial norms are one.
-Their ratio supplies an image-one helper; actual independence and a
-two-real-root profile remain explicit tests. A uniform useful-trial
-rate for this enlarged event is the next expected-complexity estimate.
+The [real-root count](notes/paired-helper-signature-profile.md) now
+shows that the natural complementary field criterion requires at
+least $k$ independent helpers, and at least $k+1$ for adjacent labels.
+Two helpers cannot pass that criterion when $k\ge3$.
+The finite translated-unit search also acquires longer stacks of
+shifts separated by $N$, with polynomial search cost and explicit
+rank tests. Under polynomial data and complete-proposal work caps,
+with helper-rank cap $h$ and a uniform conditional useful-trial rate
+at least $n^{-a(n)}$, its complete expected bound is
+$n^{a(n)+O(h)+O(1)}$. A small helper budget and a useful rate must
+both be obtained; neither follows from the source sieve.
 
 For several helpers, an
 [exact exceptional-parameter catalogue](notes/helper-rank-exception-catalogue.md)

@@ -24964,3 +24964,215 @@ The [complete helper acquisition](../notes/translated-completion-helper.md)
 separates that public finite search from its still-unproved useful
 admission rate. All public selection preserves the source's private
 root fibers.
+
+## 320. Integer ranges and an acquired discriminant lift
+
+The interior natural labels give a more precise necessary test.
+Their low block has $1\le e\le k$ and
+
+$$
+ H_B(Y)=\prod_{i\in B}(Y^2+C_iY-1)\mid F_t(Y)-Y^{2e}
+                         \quad\hbox{in }\mathbb Z[Y].
+$$
+
+For every integer $a\ge2$, each factor at $a$ exceeds $a^2$.
+At $-a$, the same holds for its absolute value when
+$2a\le\ell=\min_i C_i$. Thus a value $F_t(\pm a)=1$
+in these ranges would make an integer larger than $a^{2k}$
+divide $a^{2e}-1>0$, which is impossible.
+The modular-root condition excludes the remaining positive argument
+$a=1$. Since the source has $\ell>2(N+1)$, a paired solution
+must satisfy
+
+$$
+                              j>\ell/2.
+$$
+
+In particular its three roots of $F_t-1$ at $0,-j,-j-N$
+are distinct. Successive monic division over the integers gives
+
+$$
+              F_t(Y)-1=Y(Y+j)(Y+j+N)S_t(Y),
+ \qquad
+                       j(j+N)\mid t-\sum_i C_i.
+$$
+
+The [range proof](../notes/paired-helper-integer-range.md)
+includes exchanged labels and the exceptional arguments. It excludes
+the endpoint whose low-block exponent is zero.
+The quadratic inequalities, finite-product nondivisibility and
+evaluation of the actual polynomial divisor are
+[Lean-checked](../notes/paired-helper-integer-range-formalization.md).
+The source-specific shift range and the discriminant argument below
+remain ordinary proofs.
+
+Now put $Q_t=(F_t-1)/Y$ and
+$\mathcal D(t)=\mathrm{Disc}(Q_t)$. The exact factorization
+above and the discriminant product formula imply
+
+$$
+                          N^2\mid\mathcal D(t).
+$$
+
+This removes the fixed root at zero from the earlier resultant
+condition. The coefficients of $Q_t$ are affine in $t$, so
+$\mathcal D$ is an integer polynomial in that parameter.
+Its degree is at most $2\deg Q_t-2$; it may be identically zero.
+
+Let $\bar t$ be the prescribed residue modulo $N$. Compute
+
+$$
+ d_0=\mathcal D(\bar t),\qquad d_+=\mathcal D(\bar t+N),
+ \qquad q=(d_+-d_0)/N.
+$$
+
+The last quotient is an integer. A proper gcd of $d_0$ with
+$N$ returns a factor, while gcd one rejects the whole paired menu.
+On the remaining branch $N\mid d_0$, put $c=d_0/N$.
+Integer Taylor expansion proves the exact equivalence
+
+$$
+ N^2\mid\mathcal D(\bar t+Nu)
+       \quad\Longleftrightarrow\quad c+uq\equiv0\pmod N.
+$$
+
+If $q$ is a unit modulo $N$, this acquires one completion
+class modulo $N^2$. A proper gcd of $q$ with $N$ returns
+a factor. If $N\mid q$, all lifts pass precisely when
+$N\mid c$, and otherwise no lift passes.
+Two discriminants, exact divisions and gcd operations therefore
+acquire the entire necessary lift condition in polynomial expanded
+work. The [full proof](../notes/paired-helper-residue-condition.md)
+includes repeated factors and the zero discriminant polynomial.
+The eliminant still determines the actual parameter; counting its
+possible congruence classes supplies no probability law for it.
+
+## 321. Each long gap forces two real roots
+
+The two-helper field condition needs at most two real roots.
+The interleaved geometry gives a stronger obstruction than failure
+of nonnegativity. Every natural complementary completion satisfies
+
+$$
+ r_{\mathbb R}(F_t)\ge
+ \begin{cases}
+ 2k,&r=1,\\
+ 2(k-1),&3\le r\le2k+1,\quad r\text{ odd}.
+ \end{cases}
+$$
+
+The count is uniform over real completion parameters and positive
+repaired or prime-filtered multipliers. Here are the estimates that
+make the count independent of the parameter.
+
+Set $\alpha=12aNQk$ and $\delta=\alpha/(8k)$. Section 315's
+integral coefficient gives
+$\ell>\alpha^{2k-2}/(2k)$, hence $\ell>D$ and
+$\ell>4k\alpha$. The trace interpolant has the exact expansion
+
+$$
+ S_r(z):=\frac{R_r(z)}{M(z)}
+       =\sum_i\frac{c_i}{z-B_i},
+ \qquad c_i=\frac{V_r(B_i)}{M'(B_i)}>0.
+$$
+
+In every long gap $(B_i,A_{i+1})$, take
+$z_L=B_i+\delta$ and $z_R=B_i+2\delta$.
+Its decrease obeys
+
+$$
+                 S_r(z_L)-S_r(z_R)\ge d_i:=c_i/(2\delta).
+$$
+
+The literal product ratios give
+$M(z_L)>(3/4)\delta^2M'(B_i)$ and
+$M(z_R)>2\delta^2M'(B_i)$.
+For $y(z)=(\sqrt{z^2+4}-z)/2$, these estimates bound the
+two positive baseline terms by
+
+$$
+ \frac{y(z_L)^{-r}}{M(z_L)}
+      +\frac{y(z_R)^r}{M(z_R)}<\frac14d_i.
+$$
+
+For $r\ge3$, the same source heights give $d_i>2048\ell$.
+Writing $w=y+y^{-1}$, one also has
+$w(z_L)+w(z_R)<5\ell$. If both branch values
+$F_t(y(z_R))$ and $F_t(-1/y(z_L))$ were nonnegative,
+their exact formulas would require simultaneously
+
+$$
+ \begin{aligned}
+ t&\ge-w(z_R)-S_r(z_R)-y(z_R)^r/M(z_R),\\
+ t&\le w(z_L)-S_r(z_L)+y(z_L)^{-r}/M(z_L).
+ \end{aligned}
+$$
+
+The lower bound exceeds the upper bound by more than
+$3d_i/4-5\ell>0$. At the endpoint label, the two drift terms
+are smaller and the same contradiction applies.
+
+Each gap therefore has a negative branch value between two
+quadratic-root endpoints where the completion is positive.
+The intermediate value theorem gives two distinct real roots.
+The intervals from different gaps are disjoint. For $r=1$,
+the trace $2M+1$ is negative at every paired midpoint; the
+same argument uses all $k$ short gaps instead.
+The [complete real-root proof](../notes/paired-helper-signature-profile.md)
+checks the constants, endpoint normalization and exchanged labels.
+
+These integer completions are irreducible. Their field unit rank
+is $s+r_{\mathbb R}/2$, and the sufficient criterion with
+$h$ independent kernel helpers requires
+$r_{\mathbb R}\le2h-2$. Consequently it needs $h\ge k$
+for $r\ge3$, and $h\ge k+1$ for $r=1$.
+Two helpers do not pass this field criterion when $k\ge3$.
+A smaller rank of the actual supplied unit group is not excluded.
+
+## 322. Complete helper stacks and the two contributions to the exponent
+
+The same finite acquisition handles more helpers. Fix a stack
+length $m\ge2$. For every candidate $(t,j)$ from Section 319,
+test
+
+$$
+                    F_t(-j-vN)=1\qquad(2\le v<m).
+$$
+
+This acquires every full-norm-one stack with spacing exactly $N$:
+each contains the first pair already covered by the eliminant.
+The $m-1$ consecutive ratios have public image one. Together
+with the coordinate unit, they give $m$ supplied helper candidates.
+The nonzero degree-$2s+2$ polynomial $F_t-1$ also bounds the
+number of distinct shifts, so longer impossible stacks can be
+rejected immediately.
+
+Acquire the actual helper rank $h\le m$ by the existing exact
+relation procedure, retaining an independent subset of the original
+helpers. Recheck the field signature or actual generated rank with
+that subset. This uses polynomial expanded work in the supplied
+stack length; it does not enumerate the exceptional-parameter
+catalogue or assume that truncating a helper basis preserves admission.
+
+Under uniform polynomial data caps, a helper-rank cap
+$h_{\rm cap}$ gives readout work $n^{O(h_{\rm cap})}$.
+If every complete reached-history proposal has polynomial conditional
+expected work and useful-model or factor probability at least
+$n^{-a(n)}$, the complete expected bound becomes
+
+$$
+                      n^{a(n)+O(h_{\rm cap})+O(1)}.
+$$
+
+All failed source, eliminant, stack, rank and signature tests are
+included. Select one model using public data before its private
+readout. The [stack and cost proof](../notes/paired-helper-signature-profile.md#6-a-paid-larger-helper-menu-and-the-remaining-choice)
+states the rank-cap handling explicitly.
+
+Thus the target $n^{O(\log^*n)}$ calls for both
+$h_{\rm cap}=O(\log^*n)$ and $a(n)=O(\log^*n)$.
+The natural complementary family additionally requires a suitable
+block size compatible with its lower helper bound. Moving outside
+that label line changes the real-root problem and is already allowed
+by the block compiler. Neither an eligible stack nor the required
+useful rate is established by the finite acquisition alone.

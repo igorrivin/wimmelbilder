@@ -10,6 +10,15 @@ in the full-degree field. The intrinsic translate $\alpha+t$ gives
 a smaller complete menu as well. No nonempty family or useful
 admission rate is asserted.
 
+The later [real-root theorem](paired-helper-signature-profile.md)
+excludes the two-helper field criterion on the natural complementary
+labels for every $k\ge3$. The finite search below remains valid.
+Its uses now include longer unit-shift stacks, other labels, and
+directly measured smaller generated ranks. For interior labels,
+the [integer range](paired-helper-integer-range.md) and
+[quotient-discriminant lift](paired-helper-residue-condition.md)
+give stronger necessary tests.
+
 The polynomial quotient, explicit unit inverse and image-one
 normalization are [Lean-checked](translated-helper-unit-formalization.md).
 The eliminant, resultant prefilter, integer-root acquisition,

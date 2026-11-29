@@ -38,14 +38,24 @@ The new [fixed sieve](interleaved-wheel-multiplier.md) acquires
 the whole successful finite multiplier family with density at least
 $5/8$. Its [source-averaged gate](interleaved-wheel-average-height.md)
 gives coefficient bits $O(k^2n+k^6\log(n+k))$ with constant
-mean retries. The next paid
-[helper search](translated-completion-helper.md) uses two congruent
-global-unit shifts to supply an image-one ratio and tests its actual
-independence. A second independent helper permits two real roots.
-One exact eliminant acquires every candidate pair; a resultant/gcd
-prefilter handles empty and immediate-factor cases. The next
-arithmetic theorem must bound the useful rate of this complete
-trial, not just its source or gcd acceptance.
+mean retries. The [real-root count](paired-helper-signature-profile.md)
+now excludes the two-helper field criterion throughout the natural
+complementary family: it needs at least $k$ helpers, or $k+1$
+for adjacent labels. The exact translated-helper eliminant also
+acquires complete longer stacks with polynomial search cost.
+Their actual rank and field profile remain explicit tests.
+
+The next useful-model construction must change the label, acquire
+enough independent helpers, or establish a smaller actual generated
+rank. Under polynomial data and complete-proposal work caps,
+with helper cap $h$ and a uniform conditional useful-trial rate at
+least $n^{-a(n)}$, the charged expected bound is
+$n^{a(n)+O(h)+O(1)}$. The target $n^{O(\log^*n)}$ requires
+both exponents to be controlled. The new
+[integer range](paired-helper-integer-range.md) and
+[modulus-squared discriminant lift](paired-helper-residue-condition.md)
+are paid necessary tests; their acceptance is not a useful-model
+probability estimate.
 
 The endpoint is one finite public classical program and universal constants $C,k$ such that, for **every fixed semiprime** $N$, it returns a verified proper divisor almost surely with expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Expectation uses only internal randomness. Even inputs and perfect squares are handled first by elementary polynomial work. This endpoint is still open.
 

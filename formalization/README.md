@@ -1997,7 +1997,17 @@ leave the eliminant, complete integer-parameter acquisition,
 number-field interpretation, helper independence, signatures and
 admission probability as ordinary arguments.
 
-The library now has 279 theorem-bearing modules
+[PairedHelperIntegerRange](Wimmelbilder/PairedHelperIntegerRange.lean)
+derives the actual positive and bounded-negative quadratic margins,
+their strict finite-product bounds, integer nondivisibility, and
+value-one exclusions from the literal polynomial divisor. Its five
+claims use a positive exponent no larger than the number of factors;
+the zero-exponent endpoint is deliberately outside the exclusion.
+The [scope record](../notes/paired-helper-integer-range-formalization.md)
+keeps the source acquisition, final shift-range deduction,
+discriminant lift, real-root count, and admission probability ordinary.
+
+The library now has 280 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
