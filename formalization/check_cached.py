@@ -278,6 +278,7 @@ MODULES = (
     'NormMarginCells',
     'ExponentComponentDigits',
     'PrincipalUnitFiltration',
+    'ConductorUnitDescent',
 )
 
 

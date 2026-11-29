@@ -1986,3 +1986,71 @@ operations; they do not prove either target rate. More helpers
 simultaneously ease the rank inequality and impose additional
 period conditions, so reducing this expression requires an
 arithmetic source construction.
+
+## 35. Replace period expansion and signature rejection by acquired operations
+
+The [smooth-period kernel](smooth-integral-exponent-periods.md)
+extends full integral acquisition to a supplied small-prime support.
+It finds the least supported period or certifies its absence.
+A smooth supported-coordinate annihilator gives an explicit period,
+without requiring helper-helper differences to be smooth. All
+compact work is polynomial in the numerical prime cutoff and
+the input/period bit lengths.
+
+The [short-exponent construction](short-integral-exponents.md)
+now changes the expansion cost. Signed powers are integral because
+$y_i^{-1}=y_i+C_i$. Given the full lattice of index $I$, lattice
+reduction supplies a nonzero tuple of numerical size at most
+$2^{(s-1)/4}I^{1/s}$. For a noncommon tuple with $s\ge2$, compute the diagonal
+step $\tau$ and reduce the difference lattice of index $I/\tau$.
+The acquired bound is
+
+$$
+             E\le\tau/2+
+                        2^{(s-2)/4}(I/\tau)^{1/(s-1)}.
+$$
+
+When $\tau=1$, normalize the first coordinate to zero and omit
+the additive term. The exponential dimension factor is charged,
+and an over-cap reduced vector is not a certificate that no
+shorter vector exists. The explicit family
+$(2^a+1,2^a+2,2^{a+1}+2)$, for $a\ge2$, has full period $2^{a-1}$ but an
+integral tuple of size one, so a small numerical period is not
+necessary for this route.
+
+Next, fix the expanded interpolant $P$ and product $H$, and vary
+the actual coefficient $t\equiv t_0\pmod N$ in
+$F_t=(Y+t)H+P$. The
+[signature-conditioned selector](signature-conditioned-monic-completion.md)
+uses the degree-$2\deg H$ critical resultant from
+$HF_t'-H'F_t=H^2+P'H-PH'$.
+It acquires all arithmetic progressions and endpoints meeting a
+chosen whole real-root bound. Both tails are totally real, so a
+strictly smaller root bound gives a finite exactly counted set.
+Uniform sampling uses its actual counts, with polynomial expected
+work in the expanded input. An empty set is certified.
+
+For the full-helper target use at most $m-1$ real roots. Actual
+component factorization and helper rank may vary within a cell;
+they are tested after sampling the parameter. Thus the updated
+critical path is a source of short integral tuples whose eligible
+lift family is nonempty and whose sampled component passes its
+measured rank condition.
+
+With initial proposal generation and compact acquisition uniformly
+polynomial in conditional expectation, expansion cap $E_*\ge1$,
+and all later tests and rejections paid in $\mathrm{poly}(n,E_*)$,
+the price is now
+
+$$
+                       \mathbb E W_N
+                          \le\rho^{-1}(nE_*)^{O(h+1)}.
+$$
+
+Here $\rho>0$ is a history-conditional lower bound including every
+remaining admission and early factor exit. The source may have a
+large numerical period; it must pay the actual compact algorithm
+and selected exponent instead. A polynomial $E_*$ and rate
+$n^{-O(h+1)}$ would reach $n^{O(h+1)}$. The finite lattice and
+signature algorithms have been acquired; the joint source rate is
+the next arithmetic theorem, not an assumption discharged by them.

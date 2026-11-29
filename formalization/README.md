@@ -1850,7 +1850,20 @@ uniform sampling proved in the ordinary
 [integral exponent theorem](../notes/integral-exponent-period-kernel.md).
 No total algorithmic cost or admission probability is attributed to Lean.
 
-The library now has 267 theorem-bearing modules
+## Conductor descent and computed coprime powers
+
+[ConductorUnitDescent](Wimmelbilder/ConductorUnitDescent.lean)
+derives subring membership of a principal unit and its inverse from
+literal conductor containment. Iterated carries then derive a power
+of a unit that matches a subring unit modulo the base. Lean's computed
+extended-gcd coefficients combine this power with a verified coprime
+power to recover the original unit in the subring. Six claims are
+checked. The [scope](../notes/conductor-unit-descent-formalization.md)
+keeps local-order construction, residue matching, complete exponent
+kernels, lattice reduction, sampling and all algorithmic costs outside
+these algebraic statements.
+
+The library now has 268 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

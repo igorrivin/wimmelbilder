@@ -174,16 +174,21 @@ tuples; noncommon tuples, when present in this family, cost at most
 two expected draws. Common shifts reuse one integral interpolation.
 Full completion and its admission rate remain separate.
 
-The [full integral kernel](notes/integral-exponent-period-kernel.md)
-now acquires every integral exponent tuple in a prime-power period
-whose full coordinate periods pass public tests. Finite unit tables
-and successive additive digits give an integer presentation, exact
-count and uniform sampler. For a fixed small prime, preprocessing
-finds the least such period or certifies that none exists.
-The compact work is polynomial in the
-small prime and the period's bit length; expanding the interpolant
-still charges the numerical period. Ten principal-unit identities
-are Lean-checked.
+The [smooth-period kernel](notes/smooth-integral-exponent-periods.md)
+finds the least period on a supplied small-prime support or certifies
+its absence. When a supported period exists, it acquires the full
+integral exponent lattice, exact count and uniform period-box sampler.
+A verified smooth supported-coordinate annihilator supplies one
+explicitly, without imposing smoothness on helper-helper differences.
+Compact work is polynomial in the numerical prime cutoff and period
+bit length. Principal-unit identities and the actual conductor/Bezout
+descent are Lean-checked.
+
+[Short signed exponents](notes/short-integral-exponents.md) separate
+expansion cost from that period. Lattice reduction acquires nonzero
+and noncommon tuples with explicit determinant and diagonal-step
+bounds. An infinite quadratic family has exponential least period
+but a constant-size exponent and polynomial-bit interpolant.
 
 A [known unit with public value one](notes/kernel-unit-rank-readout.md)
 also raises the sufficient free-rank bound from $s-1$ to $s$ for
@@ -199,10 +204,16 @@ permits $h$ independent helpers and prices the readout at $n^{O(h+1)}$
 under polynomial explicit-data bounds. Its
 [monic completion](notes/integral-period-monic-completion.md) acquires
 the modular root directly from a simultaneous integral interpolant.
-A budget $h=O(\log\log n)$ gives a concrete intermediate target:
-bound the useful period and rank/signature admission costs at the
-same scale. The helper tradeoff alone does not lower the complete
-factoring exponent.
+For each expanded interpolant, an
+[exact signature selector](notes/signature-conditioned-monic-completion.md)
+counts and uniformly samples all congruent completion lifts meeting
+the chosen whole real-root bound, or certifies that none exists.
+The next source estimate concerns short tuples with nonempty eligible
+lift families and sufficient actual component/helper rank.
+With exponent cap $E_*$, the conditional whole-work bound is
+$\rho^{-1}(nE_*)^{O(h+1)}$, including complete proposal costs.
+Polynomial $E_*$ and rate $\rho\ge n^{-O(h+1)}$ would make
+$h=O(\log\log n)$ a slowly growing intermediate exponent.
 
 An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples
 factored smooth integers in polynomial expected work in the stated

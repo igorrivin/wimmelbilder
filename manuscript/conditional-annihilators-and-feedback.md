@@ -22431,3 +22431,240 @@ modular completion are acquired. The arithmetic step still needed
 for this tradeoff is a useful small-period source with sufficient
 helper rank and component admission; neither rate follows merely
 from the ability to count its integral tuples.
+
+## 284. Smooth periods and the full integral kernel
+
+The kernel construction extends from a prime-power period to a period
+with a supplied small-prime factorization
+$M=\prod_{p\in\mathcal P}p^{a_p}$. Verify all full coordinate periods
+in the enlarged interpolation order, including the linear helpers.
+Pair orders divide $M$ and are acquired by prime removal. The exact
+lattice is then
+
+$$
+             \Lambda=\Lambda_{\mathrm{pair}}
+                            \cap\bigcap_{p\in\mathcal P}\Lambda_p.
+$$
+
+At a prime $\ell$ outside $\mathcal P$, pair compatibility matches the
+tuple by a unit of the smaller local order. Principal-unit powering
+puts its quotient into the conductor. The obstruction is killed by
+an $\ell$-power and by $M$, so their Bezout combination removes it.
+At each supplied prime, the already acquired residue tables and
+principal digits give the full local kernel. This proves completeness
+without factoring the conductor.
+
+For component rank $n_S=2s+m$, input coefficient bits $L$ and index
+$\Delta$, preprocessing and expected compact sampling are polynomial
+in
+
+$$
+          n_S,\ L,\ \log(2M),\ 1+\sum_{p\in\mathcal P}p^4.
+$$
+
+The least supported period is also acquired or its absence certified.
+The coordinate classes have orders at most $\Delta^{n_S}$.
+Choose $A_p$ by integer comparison so $p^{A_p}\ge\Delta^{n_S}$.
+The full tests at $\prod_{p\in\mathcal P}p^{A_p}$ decide whether
+all orders have the allowed support. On success, prime removal gives
+their actual least common multiple. Empty support and period one are
+handled directly.
+
+There is a sufficient period constructor which avoids irrelevant
+helper-helper differences. Put
+
+$$
+ D_i=\prod_{j\ne i}(C_j-C_i),\qquad
+ J_i=\left|D_i\prod_j k_i(a_j)\right|,\qquad
+ \delta=\mathrm{lcm}_i J_i.
+$$
+
+Then $\delta S_{\mathrm{seed}}\subset R$, where
+$S_{\mathrm{seed}}$ is the additive subgroup supported on quadratic
+coordinates. To see this, a polynomial supported at coordinate $i$
+is divisible by the product of all other component polynomials.
+Its value there is $D_i y_i^{s-1}\prod_j(y_i-a_j)$.
+The first power is a unit, and multiplying the last factor by its
+conjugate gives $\prod_j k_i(a_j)$. This constructs every required
+supported multiple of $J_i$.
+
+If division by primes through a numerical bound $B$ verifies
+$\delta=\prod_\ell\ell^{b_\ell}$, then an explicit full period is
+
+$$
+                   M_0=\prod_{\ell\mid\delta}
+                              \ell^{b_\ell}(\ell^2-1).
+$$
+
+Modulo $\ell$, a quadratic algebra is a field, a split product, or
+a dual-number algebra. Its units are killed by $\ell(\ell^2-1)$;
+the principal filtration supplies the remaining $\ell^{b_\ell-1}$.
+Thus $g_i^{M_0}-1\in\delta S_{\mathrm{seed}}\subset R$.
+All prime factors of $M_0$ are at most $B+1$, and its factored
+binary description is acquired in polynomial work. This gives a
+period on the verified smooth subfamily without requiring
+helper-helper differences to be smooth.
+
+The [complete smooth-period proof](../notes/smooth-integral-exponent-periods.md)
+prices the local presentations, least-period tests and exact sampler.
+[ConductorUnitDescent](../formalization/Wimmelbilder/ConductorUnitDescent.lean)
+checks six algebraic claims: inverse correction, conductor membership,
+the derived matched power, and reconstruction by computed Bezout
+coefficients. Localization, residue matching, full kernels and their
+algorithmic costs remain ordinary proofs.
+
+## 285. Expand a short exponent, not the whole period
+
+A large coordinate period need not force a large interpolant.
+Once the full lattice $\Lambda$ is acquired, signed exponents are
+available: $y_i^{-1}=y_i+C_i$ is integral. For a selected tuple,
+expansion costs polynomial work in
+$E=\max_i|e_i|$, the component counts and input bits. The
+positive remainder $y_i^{2e_i}$ still has norm one when $e_i<0$.
+The monic completion and saved-root law are unchanged.
+
+Let $I=[\mathbb Z^s:\Lambda]$. Lattice reduction acquires a
+nonzero vector with
+
+$$
+                         \|e\|_\infty
+                              \le2^{(s-1)/4}I^{1/s}
+$$
+
+in polynomial bit work in the acquired basis. For a noncommon
+vector, assume $s\ge2$ and acquire
+
+$$
+ \Lambda\cap\mathbb Z\mathbf1=\tau\mathbb Z\mathbf1,\qquad
+ \Gamma=\{(e_2-e_1,\ldots,e_s-e_1):e\in\Lambda\}.
+$$
+
+The quotient sequence with kernel $\mathbb Z/\tau\mathbb Z$ gives
+$[\mathbb Z^{s-1}:\Gamma]=I/\tau$. Reduce $\Gamma$, lift the
+resulting nonzero vector, and subtract a nearest multiple of
+$\tau\mathbf1$. The actual noncommon signed tuple satisfies
+
+$$
+          E\le\tau/2+
+                      2^{(s-2)/4}(I/\tau)^{1/(s-1)}.
+$$
+
+Without helpers, or with just the value-one helper at zero,
+$\tau=1$ and the lift may have first coordinate exactly zero.
+The bound is then $E\le2^{(s-2)/4}I^{1/(s-1)}$.
+Arbitrary pinned helpers retain the measured $\tau$ term.
+The [short-exponent construction](../notes/short-integral-exponents.md)
+gives the exact quotient and lifting proof, with the determinant
+and bit-cost guarantees of
+[Lenstra--Lenstra--Lovász, Propositions 1.6 and 1.26](https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1982f/art.pdf).
+No bounded-box uniform sampler or shortest-vector oracle is assumed.
+
+The distinction is present in an explicit infinite family. For
+$a\ge2$, let $d=2^a+1$ and $(C_1,C_2,C_3)=(d,d+1,2d)$.
+The supported moduli have magnitudes $d,2^a,d2^a$. The first
+coordinate has period one; the other two have exact period
+$2^{a-1}$. For the latter assertion, when $C\equiv2\pmod4$ and
+$u=y^2$, one has $u^2-1=4w$ with $w\equiv1+y\pmod2$.
+Further squaring increases the exact coefficient valuation by one.
+The odd $d$ part in the third coordinate is already trivial.
+Thus the least full period is $2^{a-1}$.
+
+Nevertheless $e=(1,0,0)$ has the literal interpolant
+
+$$
+                         P(Y)=1-k_2(Y)k_3(Y)(Y+d).
+$$
+
+It has remainders $(y_1^2,1,1)$. Replacing it by $P-dH$ adds
+the value-one helper at zero. These fixed-degree polynomials have
+$O(a)$-bit coefficients while the least period is exponential in
+$a$. This proves that a polynomial numerical period is an
+unnecessary requirement for short interpolation. It does not
+construct the required private square roots modulo arbitrary $N$
+or assert an eligible field component.
+
+## 286. Count and sample every signature-eligible completion lift
+
+Fix the expanded integral interpolant $P$ and write $\widetilde H$
+as $H$ in this section. It is monic, squarefree, totally real,
+of degree $q=2s+m$, and $\gcd(H,P)=1$. Every signed seed
+remainder is positive at the real quadratic roots, and every
+helper value is one. For the previously acquired residue $t_0$,
+all integers $t\equiv t_0\pmod N$ give
+
+$$
+                         F_t=(Y+t)H+P
+$$
+
+with the same modular root and unit certificates.
+
+The whole real-root condition can now be imposed over all these
+lifts. Define
+
+$$
+ W=H^2+P'H-PH',\qquad
+ R(T)=\mathrm{Res}_Y(W,F_T).
+$$
+
+The identity $HF_t'-H'F_t=W$ shows that $R(t)=0$ exactly at
+parameters with a multiple complex root. The polynomial $W$ is
+monic of degree $2q$, and $W(z)=-P(z)H'(z)\ne0$ at each root
+of $H$. Hence $R$ has exact degree $2q$, with nonzero leading
+coefficient $\mathrm{Res}(W,H)$.
+
+Isolate the distinct real roots of $R$. On every complementary
+open interval, $F_t$ is squarefree and its number of real roots
+is constant. Exact algebraic floors and ceilings intersect that
+interval with $t_0+N\mathbb Z$; one representative decides its
+real-root count. Integer critical endpoints are counted separately
+using the squarefree part of their actual $F_t$.
+At most $4q+1$ counts suffice.
+
+For either sign of sufficiently large $t$, the polynomial has
+$q$ real roots near the roots of $H$ and one additional real root.
+Beyond all critical parameters they are simple. Therefore, for
+any requested $r_{\max}<q+1$, the eligible congruent lifts form
+a finite union of the acquired progressions and endpoints.
+Resultant coefficient bounds and exact root isolation give their
+entire description in polynomial bit work in the expanded input
+and $n$. No numerical scan or guessed height cutoff is needed.
+
+Sum the progression counts and singleton weights. Zero certifies
+that this whole-polynomial signature target has no lift. Otherwise,
+one uniform integer below their sum indexes an exact uniform
+eligible parameter, in polynomial expected work. This samples
+the actual parameter; helper rank and component factorization
+need not be constant within its root-count interval.
+The [complete signature selector](../notes/signature-conditioned-monic-completion.md)
+includes integer-boundary separation, tail and output-height proofs.
+
+For the several-helper construction, choose $r_{\max}=m-1$.
+The resulting whole signature is sufficient at full helper rank
+in a full-degree component; every selected component still uses
+its actual inequality $d_j+r_j\le2s+2h_j$, or its measured
+generated-rank condition. An empty lift family does not rule out
+usable smaller components outside this chosen signature target.
+
+The revised source target now charges a short exponent cap
+$E_*\ge1$ instead of the full numerical period. Assume all seed,
+lift, helper and small-prime generation and compact lattice acquisition,
+including their failures, have uniformly polynomial history-conditional
+expected cost in $n$ per proposal. Expanding selected exponents below
+$E_*$, acquiring and sampling their eligible lifts, and all subsequent
+tests and rejections cost polynomial expected work in $n,E_*$.
+With a uniform conditional admission
+probability $\rho>0$ and helper-rank cap $h$, the readout gives
+
+$$
+                         \mathbb E W_N
+                              \le\rho^{-1}(nE_*)^{O(h+1)}.
+$$
+
+Here admission includes a supported period, a selected short
+tuple, a nonempty signature-eligible lift family and the actual
+component rank test, or an earlier factor. Small-prime support
+acquisition, exponent expansion and helper rank remain charged.
+The theorem no longer requires a polynomial numerical period or
+rejection sampling of the completion parameter. The next arithmetic
+bound is a sufficiently frequent joint short-tuple and component
+source, with these acquired operations included in its cost.

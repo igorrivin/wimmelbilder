@@ -129,13 +129,25 @@ for polynomial explicit data. Appended linear helper values are
 included in the full integral kernel. A
 [paid monic completion](integral-period-monic-completion.md) then
 enforces the modular root with one explicitly chosen coefficient.
-The immediate obligations for this branch are a useful small full
-period and sufficiently frequent eligible component ranks/signatures.
-For polynomial numerical period, a conditional admission rate
-$n^{-O(h+1)}$ would give $n^{O(h+1)}$ expected work. Neither that rate
-nor a small-period bound follows from the exact integral sampler.
-The finite principal-unit identities are checked in Lean; the full
-lattice and helper-index algorithms remain ordinary.
+The [smooth-period kernel](smooth-integral-exponent-periods.md)
+now handles a whole supplied small-prime support, with a sufficient
+period constructor from a smooth supported-coordinate annihilator.
+The [short signed exponent construction](short-integral-exponents.md)
+removes numerical period size from the necessary expansion bound.
+It supplies explicit determinant and diagonal-step bounds for the
+selected tuple. The [signature selector](signature-conditioned-monic-completion.md)
+then acquires every eligible congruent completion lift, with exact
+counting and uniform sampling when that set is nonempty.
+
+The remaining source estimate concerns compact acquisition, short
+exponent size, nonempty lift families and actual component/helper
+rank. Under polynomial exponent cap and complete proposal cost,
+conditional rate $n^{-O(h+1)}$ would give $n^{O(h+1)}$ expected
+work. Neither that rate nor the required short-vector bounds are
+asserted uniformly for the input source. Principal-unit identities
+and actual conductor/Bezout descent are checked in Lean; the full
+lattice, reduction, signature-selector and helper-index algorithms
+remain ordinary.
 
 An alternative task is to acquire the same factored-ideal annulus restricted
 to smooth reduced squares more cheaply, preserving the full squaring

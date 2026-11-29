@@ -205,15 +205,31 @@ $F_t=(Y+t)\widetilde H+P_e$. It preserves all seed and helper
 units. At full helper rank $m$, its degree $2s+m+1$ permits
 at most $m-1$ real roots; selected components use their actual ranks.
 
-The next step is now a specific joint source bound: acquire a small
-useful period, then enough rank/signature admissions under the
-exact integral law. With polynomial numerical period, rate
-$n^{-O(h+1)}$ suffices for $n^{O(h+1)}$ expected work. A slowly growing
-$h$, such as $\log\log n$, gives an intermediate target.
-Adding helpers relaxes the signature but adds period congruences;
-the proof must control this tradeoff rather than assume smaller
-$h$ remains admissible. No smaller-child recurrence has yet been
-derived from this construction.
+The [smooth-period extension](smooth-integral-exponent-periods.md)
+now permits several small primes and supplies a full period when
+an explicit supported-coordinate annihilator is smooth. It excludes
+irrelevant helper-helper differences. The
+[short-exponent construction](short-integral-exponents.md) then
+reduces the acquired lattice and expands its selected signed tuple,
+paying its actual numerical size $E$ rather than the whole period.
+An infinite family proves these sizes can differ exponentially.
+
+For each expanded interpolant, the
+[signature-conditioned selector](signature-conditioned-monic-completion.md)
+counts and uniformly samples all congruent completion lifts with
+the desired whole real-root bound. Its finite interval description
+is acquired in polynomial work; component factorization and helper
+rank are tested on the actual sampled parameter.
+
+The next joint source theorem must therefore bound compact acquisition,
+the selected short tuple, nonemptiness of the signature-eligible
+lift family and measured component admission. For polynomial exponent
+cap $E_*$, a uniform conditional rate $n^{-O(h+1)}$ and paid
+polynomial complete proposals give $n^{O(h+1)}$ expected work.
+Numerically small periods and rejection sampling of completion lifts
+are no longer required. The dimension/diagonal terms in the
+short-vector bound remain charged. No smaller-child recurrence is
+inferred from these operations.
 
 There is now a second way to finish the represented rows:
 [pool their residual ideals](gcd-free-ideal-refinement.md). Saturation

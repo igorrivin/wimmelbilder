@@ -137,40 +137,59 @@ constant residues divided by $|\mathrm{QR}_N|$. The remaining improvement
 must acquire the anchor and targets jointly; no new complete-algorithm
 row follows from this local theorem.
 
-The latest operations separate integral interpolation from the choice
-of a useful period and signature.
+The latest operations separate compact period acquisition from actual
+exponent expansion, and acquire the entire completion-lift signature
+condition.
 
 | Acquired operation | Charged bound | Input or remaining condition |
 |---|---|---|
-| [Full integral exponent lattice and uniform sampler](integral-exponent-period-kernel.md) | $\mathrm{poly}(s+m,p,a,L)$ for $M=p^a$ | All full coordinate periods pass; fixed-$p$ preprocessing acquires the least one or certifies none exists |
-| Expanded interpolant and [monic modular-root completion](integral-period-monic-completion.md) | $\mathrm{poly}(n,s,m,M,L)$ | Supplied admitted exponent tuple; numerical $M$ is charged |
+| [Smooth-period integral kernel and uniform sampler](smooth-integral-exponent-periods.md) | $\mathrm{poly}(s+m,L,\log(2M),1+\sum_{p\in\mathcal P}p^4)$ | Acquires the least period on supplied support $\mathcal P$ or certifies absence; supported-coordinate smoothness supplies a sufficient explicit constructor |
+| [Short signed exponent and expanded completion](short-integral-exponents.md) | Polynomial basis-reduction work, then $\mathrm{poly}(n,s,m,E,L)$ for $E=\max|e_i|$ | Actual determinant/diagonal-step bound; no assertion of uniformly small $E$ |
+| [All signature-eligible completion lifts](signature-conditioned-monic-completion.md) | $\mathrm{poly}(q,L_P,n)$ deterministic preprocessing and expected uniform sampling | Expanded degree-$q$ product and interpolant of coefficient bits $L_P$; empty families and actual component/helper ranks remain tested |
 | [Readout with $h$ independent helpers](several-kernel-unit-readout.md) | $n^{O(h+1)}$ for polynomial explicit data, times conditional model-acquisition cost | Actual generated rank at most $s+h-1$ and preserved private-root fibers |
 
 For the completed polynomial the sufficient component condition is
 $d_j+r_j\le2s+2h_j$, with helper rank measured in that component.
 With $m$ independent helpers and full degree $2s+m+1$, this is
 $r_j\le m-1$. The modular-root condition and monicity are acquired;
-the useful period size and rank/signature admission are the next
-arithmetic costs. The one-helper case retains its sharper order cap
-$8D^3B$.
+the signature selector now imposes the whole real-root condition
+over all congruent lifts. Nonemptiness and actual component/helper
+rank remain separate. The one-helper case retains its sharper
+order cap $8D^3B$.
 
-More explicitly, with polynomial $s,m,L$, numerical period cap $M\ge2$,
-uniform history-conditional expected complete-proposal work
-polynomial in $n,M$, and a uniform conditional success probability
-$\rho$ for the remaining public tests, the bound is
+More explicitly, assume compact acquisition and all seed/lift/helper
+generation have uniform history-conditional expected work polynomial
+in $n$ per complete proposal, with polynomial component counts and
+input-bit bounds. This allows a polynomial small-prime cutoff and
+polynomial-bit periods of large numerical size. For an exponent cap
+$E_*\ge1$ and uniform conditional admission rate $\rho>0$, expansion,
+the signature selector and readout give
 
 $$
- \rho^{-1}n^{O(h+1)}M^{O(h+1)}
-   =n^{\,\log_n(1/\rho)+O((h+1)(1+\log_n M))}.
+ \rho^{-1}(nE_*)^{O(h+1)}
+   =n^{\,\log_n(1/\rho)+O((h+1)(1+\log_n E_*))}.
 $$
 
-All proposals, failed periods, expanded coefficients and repeated
-models are charged. Thus polynomial $M$ and $\rho\ge n^{-O(h+1)}$
+All proposals, failed periods, selected exponents, empty signature
+families and repeated models are charged. Thus polynomial $E_*$
+and $\rho\ge n^{-O(h+1)}$
 would give $n^{O(h+1)}$: $h=O(\log\log n)$ would reach a slowly
 growing exponent, and fixed $h$ would give polynomial work.
 These are target rates for this source, not a new complete-algorithm
 row. Additional helpers tighten the period constraints even as
 they relax the rank/signature condition.
+
+The new short-exponent bound is explicit. For index
+$I=[\mathbb Z^s:\Lambda]$ and acquired diagonal intersection
+$\Lambda\cap\mathbb Z\mathbf1=\tau\mathbb Z\mathbf1$,
+a noncommon signed tuple has acquired bound
+$E\le\tau/2+2^{(s-2)/4}(I/\tau)^{1/(s-1)}$ for $s\ge2$.
+When the full diagonal survives, the $\tau/2$ term disappears.
+The dimension dependence is charged. The actual family
+$(C_1,C_2,C_3)=(2^a+1,2^a+2,2^{a+1}+2)$, for $a\ge2$, has least period
+$2^{a-1}$ but an explicit integral tuple with $E=1$.
+This establishes that small numerical period is unnecessary for
+short interpolation; it does not provide the source admission rate.
 
 With shared private roots, the relevant acquired quantity is instead
 $\eta=\mathrm{rank}_{\mathbb F_2}(BQ\bmod2)$, where $B$ records
