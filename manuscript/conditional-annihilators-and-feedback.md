@@ -44,6 +44,9 @@ it does not exclude other contractions. The
 states how this route and the shorter selector route would each imply
 the unconditional theorem, and identifies the arithmetic construction
 and cost bound still required.
+Section 226 extends the acquired domains to diamonds and unshifted
+triangles through quadratic character sums, retaining the lattice parity
+and the numerical residue cost of weighted triangles.
 
 One route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
@@ -16352,3 +16355,106 @@ $$
 The trace has removed its reciprocal denominator. Acquiring the sum
 of these inverse-window indicators with polynomial total expected
 work is still required.
+
+## 226. Quadratic sums acquire diamonds and triangular boundaries
+
+Straight boundaries other than the original coordinate intervals can
+also be retained at polynomial cost. Write
+$\chi_M(t)=\exp(2\pi it/M)$. The one-dimensional input to this
+construction is the polynomial-precision algorithm for finite quadratic
+sums in [Hiary, Theorem 1.1](https://annals.math.princeton.edu/wp-content/uploads/annals-v174-n2-p03-p.pdf).
+At fixed weight degree zero, its work is polynomial in the binary input
+length and requested accuracy. The stated polynomial error prefactor
+is absorbed by increasing the internal precision. This is an existing
+unconditional theorem; the following reductions specify its use here.
+
+First consider the integer points satisfying
+
+$$
+ U_0\le P+Q\le U_1,\qquad V_0\le P-Q\le V_1.
+$$
+
+Set $u=P+Q$, $v=P-Q$. The inverse map gives integer $P,Q$ exactly
+when $u,v$ have the same parity. Moreover,
+
+$$
+ 4(\alpha PQ+\beta P+\gamma Q+\delta)
+ =\alpha u^2+2(\beta+\gamma)u
+  -\alpha v^2+2(\beta-\gamma)v+4\delta.
+$$
+
+For each of the two parities, the character sum therefore factors into
+one sum over the supplied $u$ interval and one over the supplied $v$
+interval, using modulus $4M$. Four quadratic sums acquire the full
+complex entry. Each factor is bounded by its interval length; the
+extra precision needed for the two products is linear in the endpoint
+bit lengths. No enumeration of the diamond's points is needed. Further
+intersection with an arbitrary prefix is a different operation.
+
+A triangular domain has a separate exact real-part contraction. For
+$C\ge0$ put
+
+$$
+ T_C^+(\tau)=\sum_{\substack{P,Q\ge1\\P+Q\le C}}
+                   \chi_M(\tau PQ),\qquad
+ A_C=\sum_{k=0}^{\lfloor C/2\rfloor}\chi_M(\tau k^2),\qquad
+ B_C=\sum_{k=0}^{\lfloor(C-1)/2\rfloor}
+                         \chi_{4M}(\tau(2k+1)^2).
+$$
+
+The last sum is empty at $C=0$. Then
+
+$$
+                 \Re T_C^+=|A_C|^2+|B_C|^2-\Re A_C-C.
+$$
+
+To see this, the same coordinate map turns the nonnegative triangle
+into $0\le u\le C$, $-u\le v\le u$, with equal parity. For each
+parity class $E$, writing $z_u=\chi_{4M}(\tau u^2)$ gives
+
+$$
+ 2\Re\sum_{\substack{u,v\in E\\v\le u}}z_u\overline{z_v}
+       =\left|\sum_{u\in E}z_u\right|^2+|E|.
+$$
+
+The positive and negative $v$ values pair. The even class counts
+$v=0$ twice and requires subtracting $\Re A_C$. The nonnegative
+triangle consequently has constant term $C+1$ in this formula.
+Removing its $2C+1$ axis points gives the displayed positive-triangle
+identity. Approximating $A_C,B_C$ with
+$b+O(\log(C+2))$ guard precision acquires this real entry to error
+$2^{-b}$ in polynomial bit work. Subtraction acquires a supplied
+diagonal strip $C_0<P+Q\le C_1$ at the same polynomial scale.
+
+The [finite triangle identity](../notes/quadratic-triangle-character-formalization.md)
+is Lean-checked in its division-free, opposite-frequency form, including
+the actual index equivalence and even/odd layer reindexing. Complex
+specialization and the analytic acquisition and precision bounds above
+remain ordinary proofs.
+
+The [complete polygon derivation](../notes/quadratic-polygon-character-acquisition.md)
+also treats $aP+bQ\le C$ for positive coprime integer weights. The
+coordinate map $u=aP+bQ$, $v=aP-bQ$ retains an involution on
+$2ab$ residue classes. Acquiring and pairing those progression sums
+costs $O(ab)$ times a polynomial in the binary input and accuracy.
+This gives a polynomial bound for polynomially bounded $ab$; the
+residue count is not removed by writing the weights in binary.
+
+The coefficient needed for factoring is still a separate aggregate.
+If $M>N+\lfloor C^2/4\rfloor$, character orthogonality gives
+
+$$
+ \frac2M\sum_{\tau=0}^{M-1}
+       \cos(2\pi\tau N/M)\,\Re T_C^+(\tau)
+ =\#\{(P,Q):P,Q\ge1,\ P+Q\le C,\ PQ=N\}.
+$$
+
+The factor two removes the half introduced by taking real parts, and
+the modulus guard excludes the reflected coefficient at $-N$.
+For distinct primes $N=pq$, subtracting the two known trivial-pair indicators leaves
+$2[p+q\le C]$. Its exact evaluation would locate $p+q$ by binary
+search and then recover the factors from $X^2-(p+q)X+N$.
+Weighted triangles give the corresponding threshold for
+$\min(ap+bq,aq+bp)$ after subtracting their known trivial terms.
+The construction above acquires each frequency entry. A polynomial
+bound for the complete threshold evaluation remains to be proved.

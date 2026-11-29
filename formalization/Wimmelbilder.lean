@@ -221,3 +221,4 @@ import Wimmelbilder.BilinearCharacterSum
 import Wimmelbilder.CompletePeriodCharacterJoin
 import Wimmelbilder.CharacterBandKernel
 import Wimmelbilder.FourierImportance
+import Wimmelbilder.QuadraticTriangleCharacter

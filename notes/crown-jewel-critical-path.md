@@ -415,6 +415,18 @@ useful fixed-input sampling law. The
 [correlated modulus calculation](native-arithmetic-gate-compiler.md)
 supplies the exact product and prefix identities needed for that readout.
 
+There are now additional [acquired polygon entries](quadratic-polygon-character-acquisition.md).
+Four quadratic sums give the full complex entry on a rectangle in
+$(P+Q,P-Q)$, with its lattice parity retained. Two such sums give the
+real entry on an unshifted triangle $P+Q\le C$; differences give sharp
+diagonal strips. Weighted triangles $aP+bQ\le C$ retain $2ab$ residue
+classes and pay that numerical cost. These operations permit slanted
+domains without rectangular tiling. The remaining coefficient still
+requires a joint acquisition or a proved useful sampling law. A proposed
+shared cover must bound its complete list and coefficient costs, and
+preserve every required intersection; a polygon description alone does
+not make those intersections part of the acquired family.
+
 Exact reciprocal tracing now identifies the remaining scalar condition.
 With $T=2^n>N$ and $M=T^2$, intersect the requested prefix with
 $[1,T)$ and call the result $I$. Oddness makes the relevant inputs

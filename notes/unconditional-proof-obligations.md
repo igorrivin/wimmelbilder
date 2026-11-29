@@ -1,7 +1,7 @@
 # The remaining proof obligations for unconditional factoring
 
-This map combines the arithmetic results at `e558dbf` with the
-[checked public cutoff cover](public-even-root-cover-formalization.md).
+This map records the current reductions and their proof scope, including
+the [checked public cutoff cover](public-even-root-cover-formalization.md).
 The [detailed critical path](crown-jewel-critical-path.md) contains the
 derivations. **The unconditional polynomial-time theorem is not proved.**
 The missing acquisition theorem below can contain the full unresolved
@@ -142,6 +142,11 @@ What remains is its target Fourier coefficient, not another entry.
 The exact trace returns the inverse-window indicators above; summing
 them is still open. Frequency-dependent bands cannot be conjugated or
 summed for free. See the [readout analysis](fourier-readout-acquisition.md).
+
+[Quadratic polygon entries](quadratic-polygon-character-acquisition.md)
+now acquire diamonds and unshifted triangular strips at polynomial cost.
+Weighted triangles retain a numerical $O(ab)$ cost. Their target
+coefficient and arbitrary prefix intersections remain separate operations.
 
 Reprioritize when a construction reduces the proved joint readout cost
 or establishes a useful new progress law. An arithmetic control needs

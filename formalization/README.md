@@ -1373,7 +1373,14 @@ request. The numerator's acquisition, composite selector execution and
 expected work remain outside this finite theorem; see
 [the scope](../notes/public-even-root-cover-formalization.md).
 
-The library now has 223 theorem-bearing modules
+[QuadraticTriangleCharacter](Wimmelbilder/QuadraticTriangleCharacter.lean)
+checks the actual triangle-index equivalence, product phases, even and
+odd layers, and the opposite-frequency contraction into two quadratic
+prefix products. The division-free identity holds in a commutative ring;
+complex specialization and acquisition costs remain ordinary. See
+[the scope](../notes/quadratic-triangle-character-formalization.md).
+
+The library now has 224 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

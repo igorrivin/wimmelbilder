@@ -234,6 +234,7 @@ MODULES = (
     'CompletePeriodCharacterJoin',
     'CharacterBandKernel',
     'FourierImportance',
+    'QuadraticTriangleCharacter',
 )
 
 
