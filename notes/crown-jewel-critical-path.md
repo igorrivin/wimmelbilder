@@ -197,7 +197,7 @@ eligible families. The theorem does not acquire the models or
 count the helper as another private root.
 
 The [several-helper theorem](several-kernel-unit-readout.md)
-prices the enlarged allowance at $n^{O(h)}$ for polynomial explicit
+prices the enlarged allowance at $n^{O(h+1)}$ for polynomial explicit
 data. The [monic completion](integral-period-monic-completion.md)
 also removes the modular gate: with an integral $P_e$, choose
 $t=-1-P_e(1)/\widetilde H(1)\pmod N$ and use
@@ -208,7 +208,7 @@ at most $m-1$ real roots; selected components use their actual ranks.
 The next step is now a specific joint source bound: acquire a small
 useful period, then enough rank/signature admissions under the
 exact integral law. With polynomial numerical period, rate
-$n^{-O(h)}$ suffices for $n^{O(h)}$ expected work. A slowly growing
+$n^{-O(h+1)}$ suffices for $n^{O(h+1)}$ expected work. A slowly growing
 $h$, such as $\log\log n$, gives an intermediate target.
 Adding helpers relaxes the signature but adds period congruences;
 the proof must control this tradeoff rather than assume smaller

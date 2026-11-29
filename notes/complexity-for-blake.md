@@ -144,7 +144,7 @@ of a useful period and signature.
 |---|---|---|
 | [Full integral exponent lattice and uniform sampler](integral-exponent-period-kernel.md) | $\mathrm{poly}(s+m,p,a,L)$ for $M=p^a$ | All full coordinate periods pass; fixed-$p$ preprocessing acquires the least one or certifies none exists |
 | Expanded interpolant and [monic modular-root completion](integral-period-monic-completion.md) | $\mathrm{poly}(n,s,m,M,L)$ | Supplied admitted exponent tuple; numerical $M$ is charged |
-| [Readout with $h$ independent helpers](several-kernel-unit-readout.md) | $n^{O(h)}$ for polynomial explicit data, times conditional model-acquisition cost | Actual generated rank at most $s+h-1$ and preserved private-root fibers |
+| [Readout with $h$ independent helpers](several-kernel-unit-readout.md) | $n^{O(h+1)}$ for polynomial explicit data, times conditional model-acquisition cost | Actual generated rank at most $s+h-1$ and preserved private-root fibers |
 
 For the completed polynomial the sufficient component condition is
 $d_j+r_j\le2s+2h_j$, with helper rank measured in that component.
@@ -155,8 +155,9 @@ arithmetic costs. The one-helper case retains its sharper order cap
 $8D^3B$.
 
 More explicitly, with polynomial $s,m,L$, numerical period cap $M\ge2$,
-polynomial proposal work in $n,M$, and a uniform conditional
-success probability $\rho$ for the remaining public tests, the bound is
+uniform history-conditional expected complete-proposal work
+polynomial in $n,M$, and a uniform conditional success probability
+$\rho$ for the remaining public tests, the bound is
 
 $$
  \rho^{-1}n^{O(h+1)}M^{O(h+1)}
@@ -164,8 +165,8 @@ $$
 $$
 
 All proposals, failed periods, expanded coefficients and repeated
-models are charged. Thus polynomial $M$ and $\rho\ge n^{-O(h)}$
-would give $n^{O(h)}$: $h=O(\log\log n)$ would reach a slowly
+models are charged. Thus polynomial $M$ and $\rho\ge n^{-O(h+1)}$
+would give $n^{O(h+1)}$: $h=O(\log\log n)$ would reach a slowly
 growing exponent, and fixed $h$ would give polynomial work.
 These are target rates for this source, not a new complete-algorithm
 row. Additional helpers tighten the period constraints even as

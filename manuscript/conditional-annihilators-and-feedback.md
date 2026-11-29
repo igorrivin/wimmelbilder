@@ -22361,14 +22361,15 @@ $$
 $$
 
 Under polynomial degree, height and input-size bounds,
-$\log T_h=O(h\log n)$. Thus a source costing $n^{a(n)}$ gives total
+$\log T_h=O((h+1)\log n)$. Thus a source costing $n^{a(n)}$ gives total
 work $n^{a(n)+O(h)+O(1)}$. In particular $h=O(\log\log n)$ permits
 $n^{O(\log\log n)}$ when acquisition meets that scale. A fixed helper
 rank permits polynomial readout. This prices an intermediate target;
 it does not yet supply a transformation that reduces $a(n)$.
 
 There is a literal helper block for the interpolation source. Choose
-distinct $a_j\equiv0\pmod N$ and impose
+distinct $a_j\equiv0\pmod N$ and a monic integral polynomial $G$
+of positive degree. Impose
 
 $$
  F=1+\prod_j(Y-a_j)G,\qquad G(1)=-1\pmod N.
@@ -22411,9 +22412,10 @@ smaller components are tested with their own degrees and ranks.
 There is no asserted typical signature.
 
 For polynomially many atoms and helpers, polynomial input-bit bounds,
-a common numerical period cap $M$, and complete proposal work
-polynomial in $n,M$, let $\rho$ be a uniform history-conditional
-lower bound for admission or an earlier factor. The conservative
+a common numerical period cap $M$, and uniform history-conditional
+expected complete-proposal work polynomial in $n,M$, let $\rho$ be
+a uniform history-conditional lower bound for admission or an earlier
+factor. The conservative
 whole-work bound is
 
 $$

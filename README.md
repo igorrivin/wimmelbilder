@@ -195,7 +195,7 @@ provided its constant term is $1$ or $-1$ and the other source
 conditions hold. The added unit supplies no additional private root.
 
 The [several-unit extension](notes/several-kernel-unit-readout.md)
-permits $h$ independent helpers and prices the readout at $n^{O(h)}$
+permits $h$ independent helpers and prices the readout at $n^{O(h+1)}$
 under polynomial explicit-data bounds. Its
 [monic completion](notes/integral-period-monic-completion.md) acquires
 the modular root directly from a simultaneous integral interpolant.

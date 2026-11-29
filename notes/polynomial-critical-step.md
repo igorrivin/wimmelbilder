@@ -1968,8 +1968,8 @@ Suppose $s,m,L$ are polynomial in $n$, the numerical period is capped
 by $M$, and $\rho$ lower-bounds, conditional on every reached history,
 the probability that a fully charged proposal gives a factor or a
 model with the verified period and required rank/signature.
-Polynomial proposal work in $n,M$ and a uniform helper-rank cap $h$
-then give
+Uniform history-conditional expected complete-proposal work polynomial
+in $n,M$ and a uniform helper-rank cap $h$ then give
 
 $$
  \mathbb E W_N\le
@@ -1978,7 +1978,7 @@ $$
 
 Thus the exponent to reduce is
 $\log_n(1/\rho)+O((h+1)(1+\log_n M))$. With polynomial $M$,
-the rate $\rho\ge n^{-O(h)}$ would reach $n^{O(h)}$.
+the rate $\rho\ge n^{-O(h+1)}$ would reach $n^{O(h+1)}$.
 Choosing $h=O(\log\log n)$ makes this an intermediate target.
 A fixed helper budget would close polynomially if the same source
 rate held. The current kernel and completion prove the proposal

@@ -124,7 +124,7 @@ while retaining the full conditional private-root law and charging
 all model acquisition.
 
 With [several independent helpers](several-kernel-unit-readout.md),
-the sufficient free rank is $s+h-1$ and readout costs $n^{O(h)}$
+the sufficient free rank is $s+h-1$ and readout costs $n^{O(h+1)}$
 for polynomial explicit data. Appended linear helper values are
 included in the full integral kernel. A
 [paid monic completion](integral-period-monic-completion.md) then
@@ -132,7 +132,7 @@ enforces the modular root with one explicitly chosen coefficient.
 The immediate obligations for this branch are a useful small full
 period and sufficiently frequent eligible component ranks/signatures.
 For polynomial numerical period, a conditional admission rate
-$n^{-O(h)}$ would give $n^{O(h)}$ expected work. Neither that rate
+$n^{-O(h+1)}$ would give $n^{O(h+1)}$ expected work. Neither that rate
 nor a small-period bound follows from the exact integral sampler.
 The finite principal-unit identities are checked in Lean; the full
 lattice and helper-index algorithms remain ordinary.
