@@ -2514,7 +2514,12 @@ by $N$; primality is unnecessary for the selector or rank theorem.
 The already acquired middle-coefficient gcd and residue filter can
 exclude a source or return a factor before constructing its candidate.
 
-## 45. Change the interpolant and acquire its single candidate
+## 45. The supplied-interpolant selector and its subsequent exclusion
+
+The [component target count](component-unit-seed-count.md) now
+proves that the reducible inputs considered in this section cannot
+occur. The selector remains valid conditional algebra; its stated
+source-frequency target is retired.
 
 The $S=1$ boundary has no reducible completions. The
 [changed-input theorem](boundary-helper-source-design.md) instead
@@ -2542,7 +2547,7 @@ $3/4$. At $s=2$ the rank is two and the probability at least
 $1/2$. These conclusions include whichever component is selected
 by the modular-root gcds.
 
-The remaining input constructor must acquire a compatible
+The original input proposal was to acquire a compatible
 nonconstant $S$ at controlled total cost and useful candidate rate.
 The literal one-step block does not suffice: at a helper $-a$,
 its $Y^2$ remainder requires $a^2-aC-1\mid a^2-1$, forcing
@@ -2550,5 +2555,32 @@ $C\in\{a-1,a,a+1\}$. Two separated helper centers exclude
 that pattern. Existing period, HNF and short-exponent methods
 retain their actual period tests and expanded-exponent charges.
 With full conditional proposal mean $\mu$ and useful rate $\rho$,
-the changed operation gives $4\mu/(3\rho)$ expected work for
-$s\ge4$; the proof supplies this reduction, not the needed rate.
+the changed operation would give $4\mu/(3\rho)$ expected work for
+$s\ge4$. The later count proves that this reducible event has
+probability zero; a useful rate would need a separate early-exit
+estimate or a different source.
+
+## 46. Bound actual projected rank in an acquired normalized source
+
+For $f=\epsilon+BU$, separated helper centers leave at least
+$h-u$ roots close to their prescribed nodes. The transformation
+$\beta=\alpha^{-1}-\alpha$ rewrites the quadratic resultant
+as a monic polynomial up to sign. Unit values at integer targets
+must lie within strict distance $1/2$ of one of at most $2u+1$
+remaining roots when $h\ge2u+2$. This proves the complete target
+count and excludes all the preceding $h\ge s+1$ reducers,
+independently of the interpolant or signed parameter.
+
+The [normalized source](normalized-helper-ratio-source.md) acquires
+units through literal inverse identities instead. Its anchored
+Eisenstein variant retains all original seed fibers and has polynomial
+expected source cost. Acquiring its exact relation lattice is already an
+available operation; a useful lower bound on its projected rank is
+not implied by the unit construction. The helper matrix proves
+$h_0=h$, so the rank is exactly $s+h-g$; the field has too many
+real embeddings for the ambient-rank surplus to force it positive.
+Pooling across public models
+must increase this actual rank. If its conditional mean is at least
+$\eta>0$, the complete expected-work transfer is
+$(n+2)s\mu/\eta$, with all proposal and readout costs in $\mu$.
+The next theorem must bound this mean for the actual source law.

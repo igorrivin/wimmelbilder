@@ -25695,6 +25695,11 @@ irreducible completion or the changed interpolants below.
 
 ## 327. A supplied nonconstant interpolant with one extra helper
 
+The selector in this section is a conditional algebraic statement.
+Section 328 proves that its reducible input is empty, including
+for nonconstant interpolants. We retain the derivation because the
+factor-linked coefficient identities apply independently of this source.
+
 Retain the seed quadratics and full private-root law, but take
 
 $$
@@ -25758,9 +25763,218 @@ independence between cost and success.
 
 The [complete supplied-input proof](../notes/boundary-helper-source-design.md)
 specifies the existing HNF, period and short-exponent interfaces
-with their charges. A useful construction and rate for nonconstant
-$S$ remain the next arithmetic theorem. The
+with their charges. The next section rules out a positive reducible
+rate in this family, irrespective of how $S$ is acquired. The
 [extended Lean core](../notes/prime-helper-selector-formalization.md)
 checks the actual offset factorization, affine remainder and
 candidate, while these source, rank and expected-cost arguments
 remain ordinary proofs.
+
+## 328. A component supports few integer quadratic-unit targets
+
+Let
+
+$$
+ B(Y)=Y\prod_{j=1}^h(Y+a_j),\qquad
+ f(Y)=\epsilon+B(Y)U(Y),
+$$
+
+where $\epsilon=\pm1$, $U$ is monic of degree $u$, and the
+nonzero integer centers satisfy $|a_j|\ge9$ and
+$|a_i-a_j|\ge9$ for $i\ne j$. If $h\ge2u+2$, then
+
+$$
+ \#\{C\in\mathbb Z\setminus\{a_1,\ldots,a_h\}:
+           |\mathrm{Res}(f,Y^2+CY-1)|=1\}\le2u+1.
+$$
+
+The signs of the centers and targets are unrestricted.
+
+At most $u$ of the disjoint radius-two disks around $-a_j$
+contain a root of $U$. At every remaining center, $BU$ has
+opposite signs of magnitude greater than one at the endpoints
+of the radius-one-half interval. It therefore gives a real root
+$\alpha_j$ of $f$ there. At that root, $|BU|=1$, while all
+the other factors of $B$ have magnitude greater than $17/2$.
+Consequently
+
+$$
+ |\alpha_j+a_j|<(2/17)^h<1/32,\qquad
+ |\alpha_j^{-1}-\alpha_j-a_j|<1/4.
+$$
+
+There are $m\ge h-u$ such roots.
+
+List all $D=h+u+1$ roots of $f$ with multiplicity and put
+$\beta_i=\alpha_i^{-1}-\alpha_i$. The actual norm identity is
+
+$$
+ \mathrm{Res}(f,Y^2+CY-1)
+       =(-1)^D\epsilon\prod_{i=1}^D(C-\beta_i).
+$$
+
+For an integer $C$ outside the centers, every good factor has
+magnitude greater than $3/4$. Their centers are more than
+$17/2$ apart, so all but at most one have magnitude at least
+four. Their product exceeds $(3/4)4^{m-1}$.
+
+There remain $d=D-m\le2u+1$ exceptional roots. If every
+exceptional distance were at least $1/2$, the full norm would
+exceed
+
+$$
+             \frac34\,2^{2m-2-d}\ge\frac32,
+$$
+
+since $2m-d\ge3$. Every unit target must therefore be within
+strict distance $1/2$ of an exceptional root. One such disk
+contains at most one integer, proving the count. The squared-distance
+product and finite injection in this last step are
+[checked in Lean](../notes/component-unit-seed-count-formalization.md).
+The root construction and resultant identity are ordinary proofs.
+
+This count settles the proposed many-helper source. Suppose $s$
+is even, $h\ge s+1$, the centers are distinct nonzero multiples
+of an odd semiprime $N$, and the $s$ distinct integer targets
+are units modulo $N$. Every nonconstant monic $F$ with
+
+$$
+ \deg F\le2s+h+2,\qquad F(0)=F(-a_j)=1,\qquad
+ |\mathrm{Res}(F,Y^2+C_iY-1)|=1
+$$
+
+is irreducible. Indeed, an irreducible monic factor has one
+common sign at the helper nodes and hence equals $\epsilon+BU$.
+If two factors are possible, the smaller quotient degree obeys
+$2u\le2s-h\le s-1$. Evenness of $s$ gives $2u+1<s$, while
+$h\ge2u+2$. All $s$ seed resultants of this factor are units,
+contradicting the count. If $h>2s$, the two-factor degree bound
+alone is impossible.
+
+Thus changing the interpolant in Section 327 does not produce
+a reducible member at the stated degree. The
+[full count and finite catalogue](../notes/component-unit-seed-count.md)
+also acquire every eligible integer target of an explicit component
+in polynomial work. They impose no bound on all factoring methods.
+
+## 329. Explicit normalized units in an acquired Eisenstein field
+
+There is a different way to construct integral units while retaining
+the original square images. For polynomial factors satisfying
+
+$$
+ L_i-L_0=\ell D,\qquad F=\ell+L_0L_iA,
+$$
+
+define $U=1-DL_iA$ and $V=1+DL_0A$. Direct multiplication gives
+
+$$
+                   UV=1-D^2AF,\qquad UL_0=L_i-DF.
+$$
+
+At a root of $F$, these are mutual inverses in the integral
+power order, with $U=L_i/L_0$. The unit assertion and its
+specialization are [checked in Lean](../notes/normalized-ratio-units-formalization.md).
+
+Here is an explicit growing family. Expose independent uniform unit
+squares $R_i=x_i^2\pmod N$, and choose distinct positive even
+lifts $C_i<2Ns$. Set
+
+$$
+ \begin{aligned}
+ k_i(Y)&=Y^2+C_iY-1,& H&=\prod_{i=1}^s k_i,\\
+ a_0&=N,& a_j&=N(2j+1)\quad(1\le j\le h),\\
+ L_j(Y)&=Y+a_j,& J&=\prod_{j=1}^hL_j.
+ \end{aligned}
+$$
+
+Choose the odd $t\in[0,2N)$ satisfying
+$t\equiv-1-2H(1)^{-1}\pmod N$, and construct
+
+$$
+                       F(Y)=2+L_0(Y)^2J(Y)H(Y)(Y+t).
+$$
+
+Its degree is $d=2s+h+3$, and $F(1)\equiv0\pmod N$.
+After replacing $Y$ by $X-a_0$, the polynomial reduces to
+$X^d$ modulo two and has constant coefficient exactly two.
+Eisenstein's criterion proves irreducibility without a search.
+
+Both $k_i-L_0^2$ and $L_j-L_0$ are divisible by two in
+$\mathbb Z[Y]$. The inverse identity above therefore constructs
+actual integral units
+
+$$
+                u_i=\frac{k_i(\alpha)}{L_0(\alpha)^2},
+                \qquad w_j=\frac{L_j(\alpha)}{L_0(\alpha)}.
+$$
+
+Under $\alpha\mapsto1\pmod N$, their images are $R_i$ and
+one respectively. All original saved roots $x_i$ are retained.
+The construction depends only on their public squares, so it
+preserves their full conditional product of four-element fibers.
+
+All expanded degrees and coefficient lengths are polynomial in
+$n,s,h$. In particular the coefficient lengths are
+$O(d(n+\log(d+1)))$. The
+[complete construction](../notes/normalized-helper-ratio-source.md)
+charges sampling, expansions, inverses and exact relation acquisition.
+
+Let $h_0$ be the actual free rank of the supplied helpers and
+$g$ the actual free rank of all supplied units together. The
+projected seed-relation rank is exactly
+
+$$
+                              r=s+h_0-g.
+$$
+
+This rank is acquired from the exact relation lattice. The
+helpers in this family have full rank $h_0=h$. To prove it,
+first handle $N\le4h$ by trial division, in polynomial work
+in $h$. Otherwise use the real embedding near each $-a_j$.
+For $\ell\ne j$ the helper ratios obey
+
+$$
+             \frac1{2h}\le|w_\ell(\alpha_j)|\le2h.
+$$
+
+The defining product $F(\alpha_j)-2=-2$ gives
+
+$$
+ -\log|w_j(\alpha_j)|
+    >(h+2)\log(N-1/2)-\log2
+    >(h-1)\log(2h).
+$$
+
+Thus the helper logarithm matrix is strictly diagonally dominant
+and has zero kernel. A relation modulo torsion would lie in that
+kernel, proving independence. For $h=0$ the claim is immediate.
+Consequently $r=s+h-g$. The construction still does not imply
+$r>0$: the next arithmetic question concerns dependence among
+the seed and helper units together, including every zero-rank attempt.
+
+In fact the field's full unit-rank bound cannot force a relation
+in this source. Each of the $h$ intervals of radius $1/2$ around
+$-a_j$ contains a real root: only $L_j$ changes sign, and the
+product in $F-2$ has endpoint magnitude greater than two.
+The even seed coefficients keep every quadratic away from zero
+on these intervals, while $t<2N<a_j$. Parity of $d$ then gives
+at least $h+1$ real embeddings. The field's unit rank is therefore
+at least $s+h+1$, exceeding the $s+h$ supplied units. Any useful
+relation must follow from a smaller actual generated rank, not
+from this ambient count.
+
+If the augmented rank score has conditional mean at least
+$\eta>0$ and complete proposal work has conditional mean at
+most $\mu$, the existing reduction gives
+
+$$
+                         \mathbb E T_N\le(n+2)\frac{s\mu}{\eta}.
+$$
+
+Polynomial $s,\mu$ and $\eta\ge n^{-O(\log^* n)}$ would
+give the intermediate expected-work target. A count of available
+labels or units is not that estimate. In particular, the older
+$k\asymp n/\log n$ threshold arose from inverting
+$\log_2[96k^4(45k^4)^k]=4k\log_2k+O(k)$ in a family now
+excluded; it supplies no prime-density or useful-rank bound.

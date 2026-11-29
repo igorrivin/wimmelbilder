@@ -1,5 +1,13 @@
 # One extra helper gives a complete selector for a supplied interpolant
 
+**Source status.** The subsequent
+[component target-count theorem](component-unit-seed-count.md) proves
+that every completion satisfying this note's input conditions is
+irreducible. This includes all nonconstant interpolants. The factor-linked
+selector and rank implications below are retained as conditional algebra;
+their reducible input is empty here, so no useful candidate rate is sought
+for this family.
+
 A changed, nonconstant seed interpolant can be handled without searching
 an unbounded completion parameter. For even $s\ge2$, use
 $h=3s/2+1$ separated linear helper constraints. Every supplied integral
@@ -12,8 +20,9 @@ Every selected modular-root component of a retained reducible candidate
 supplies at least three independent seed directions when $s\ge4$,
 or two when $s=2$. The shared-batch readout therefore succeeds with
 probability at least $3/4$, respectively $1/2$. These are conditional
-readout probabilities, not source-admission estimates. Acquiring the
-interpolant and a useful candidate remains charged arithmetic work.
+readout probabilities, not source-admission estimates. The later
+target count excludes every such candidate for these inputs; the
+selector's conditional algebra remains available for other applications.
 
 The [extended Lean core](prime-helper-selector-formalization.md)
 checks the actual offset factorization, affine remainder and
@@ -227,8 +236,9 @@ helper count exceeds $3s/2$, where the
 [constant-interpolant family](prime-helper-component-selector.md)
 is irreducible for every parameter. The
 [sharper boundary exclusion](boundary-helper-factor-geometry.md)
-also closes the preceding helper count. Thus a successful input
-here must be genuinely nonconstant.
+also closes the preceding helper count. The later component count
+closes all compatible nonconstant interpolants as well. The following
+one-step calculation remains a separate explicit compatibility lemma.
 
 The existing integral block direction has literal remainders $Y^2$
 on one nonempty seed block and $1$ on its complement. It does not
@@ -265,7 +275,7 @@ remainders, or a different simultaneous interpolation source.
 It identifies why the already acquired one-step block certificate
 alone is not an input constructor for Sections 1--4.
 
-## 6. Charged acquisition and the remaining source theorem
+## 6. Charged acquisition and scope of the conditional transfer
 
 For supplied explicit $S,H,B$, every remainder, affine coefficient,
 candidate, congruence, rational factorization, relation and readout
@@ -296,7 +306,9 @@ $4\mu/(3\rho)$ for $s\ge4$, or $2\mu/\rho$ for $s=2$.
 This follows from the actual batch success probability and charges
 all failures without assuming independence between work and success.
 
-A useful arithmetic lower bound on $\rho$, together with a paid
-source for the full input, is still required. The selector is a
-complete acquired operation on supplied compatible data; it is not
-an assertion that those data or a successful candidate are common.
+The later component count proves that the retained-candidate event
+is empty here. Any positive $\rho$ in this conditional transfer
+would therefore have to come from independently proved early factor
+exits; this selector supplies no such estimate. It remains a complete
+acquired operation on the supplied data, with no successful reducible
+candidate under the stated source conditions.

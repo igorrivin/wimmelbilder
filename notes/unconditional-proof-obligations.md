@@ -87,23 +87,28 @@ $(n+2)s\mu/\eta$. This needs no surplus above one. The rank is
 acquired by integer linear algebra; a useful mean lower bound
 still needs an arithmetic proof for a specified source.
 
-The [complete boundary classification](boundary-helper-factor-geometry.md)
-now proves the constant-interpolant reducible event empty. It is
-no longer a source-frequency target. The
-[changed-interpolant operation](boundary-helper-source-design.md)
-uses one extra helper and an actually acquired integral $S$ with
-the prescribed helper values and unit seed resultants. It acquires
-at most one reducible parameter and proves at least three seed
-directions in every selected component for $s\ge4$.
+The [component target-count theorem](component-unit-seed-count.md)
+proves that every stated unit-resultant completion with even $s$,
+$h\ge s+1$ and degree at most $2s+h+2$ is irreducible. This
+also retires the proposed nonconstant-interpolant source. Its
+factor-linked identities do not yield a useful rate for an empty
+event.
 
-The quantitative obligation is to construct such nonconstant
-interpolants and obtain retained candidates at a useful rate,
-charging every source search, failed period and exponent expansion.
-The supplied-input operation has batch success at least $3/4$
-and yields $4\mu/(3\rho)$ under uniform complete-proposal
-mean cost $\mu$ and useful rate $\rho$. For $s=2$ the bound
-is $2\mu/\rho$. Neither the input construction nor its rate
-is supplied by the selector itself.
+The [normalized-unit construction](normalized-helper-ratio-source.md)
+has a different acquired input: explicit polynomial inverse pairs,
+an Eisenstein field and all original square-root fibers. The next
+obligation is a lower bound on the actual projected relation rank
+under a specified public law. All field and relation processing,
+failed attempts and shared-row acquisition belong to the proposal
+cost. The existing mean-rank transfer above applies if this new
+arithmetic estimate is proved. Neither the number of units nor
+the $n/\log n$ direction-count scale supplies it.
+
+The supplied helpers are independent after the paid small-input
+case, giving the exact formula $r=s+h-g$. At least $h+1$ real
+embeddings rule out forcing this relation by an ambient unit-rank
+surplus. The required improvement must concern the smaller actual
+generated group or a changed source; the signature count is settled.
 
 The remaining construction must admit a useful stack, a different
 label, or a smaller actual generated rank. Under polynomial data

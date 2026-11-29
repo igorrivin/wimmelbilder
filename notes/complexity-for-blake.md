@@ -31,7 +31,7 @@ changes the conditional acquisition targets:
 
 | Acquired data or mean estimate | Readout or expected-work bound |
 |---|---|
-| [Supplied nonconstant interpolant, $h=3s/2+1$](boundary-helper-source-design.md) | At most one reducible parameter; each selected component gives rank at least three and batch success at least $3/4$ for $s\ge4$; rank two and success at least $1/2$ for $s=2$ |
+| [Normalized seed and helper units](normalized-helper-ratio-source.md) | Polynomial expected source work, explicit integral inverses, an Eisenstein field and independent helpers; all original square-root fibers retained; actual seed-relation rank $r=s+h-g$ still to be bounded |
 | A rank-$r\ge2$ relation matrix on one batch | Success at least $1-2^{-(r-1)}$, polynomial processing |
 | Conditional mean rank at least $\eta>0$ on $s$ seeds | At most $(n+2)s\mu/\eta$ using the single-relation state |
 | Conditional mean rank at least $1+\delta$, $\delta>0$ | At most $2(s-1)\mu/\delta$ using one batch per attempt |
@@ -48,25 +48,25 @@ mean-rank estimates are sufficient hypotheses, not established source
 rates or additional complete factoring bounds. Polynomial $s,\mu$
 and $\eta\ge n^{-g(n)}$ would give $n^{g(n)+O(1)}$ expected work.
 
-The new [component rank theorem](prime-helper-relation-acquisition.md)
-proves the helper independence needed by that first row. If a component
+The [component rank theorem](prime-helper-relation-acquisition.md)
+remains a valid conditional statement. If a component
 is $f=\epsilon+BU$ with $h+1$ separated helper nodes and $u=\deg U$,
 its helper rank is at least $h+1-u$ for $u>0$, and $h$ for $u=0$.
 Hence its projected seed-relation rank is at least $s+1-2u$, or
-$s$ when $u=0$. With one extra helper the quotient degrees sum to
-$s/2-1$, giving the first row's stronger rank and readout bounds.
-The compatible integral interpolant must actually be acquired;
-its construction, failed trials and numerical exponent expansions
-belong to the complete proposal. Conditional mean work $\mu$
-and useful probability $\rho$ give $4\mu/(3\rho)$ expected work
-for $s\ge4$, or $2\mu/\rho$ for $s=2$. No useful source rate
-has been supplied by this reduction.
+$s$ when $u=0$. However, the stronger
+[integer-target count](component-unit-seed-count.md) gives at most
+$2u+1$ distinct quadratic-unit targets when $h\ge2u+2$.
+It proves irreducibility of every compatible degree-at-most-$2s+h+2$
+completion with even $s$ and $h\ge s+1$. This includes the
+nonconstant-interpolant proposal: its reducible event has probability
+zero, and its conditional readout bound is not a source improvement.
 
-The earlier constant-interpolant boundary family has now been
-[proved irreducible for every integer parameter](boundary-helper-factor-geometry.md).
-Its reducible-candidate event has probability zero, so it is no
-longer an acquisition target. The generic component-rank and
-factor-linked selector identities remain valid.
+The scale $k\asymp n/\log n$ comes from a previous coefficient-height
+threshold, as derived in the
+[direction-count note](direction-count-and-useful-rank.md).
+It neither supplies a useful completion probability nor lowers the
+complete algorithm bounds above. The normalized construction changes
+the unit acquisition, but still needs a bound on the actual mean rank.
 
 The [uniform-bootstrap criterion](uniform-exponent-bootstrap.md)
 distinguishes that operation from a stronger reduction. A complete

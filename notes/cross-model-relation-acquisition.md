@@ -296,7 +296,10 @@ For the constant specialization at $h=3s/2$, the
 [complete classification](boundary-helper-factor-geometry.md) now
 proves irreducibility for every integer parameter; the reducible
 event is empty. The supplied-group rank in an irreducible model
-is a separate question. The continuing component construction uses
-an [actually acquired nonconstant interpolant](boundary-helper-source-design.md)
-and one extra helper, with its source work and candidate rate
-still charged.
+is a separate question. The
+[component target count](component-unit-seed-count.md) now excludes
+the proposed nonconstant-interpolant continuation too, for even $s$,
+$h\ge s+1$ and degree at most $2s+h+2$. The
+[normalized construction](normalized-helper-ratio-source.md)
+acquires a different integral unit family; its actual projected
+seed rank must still be assessed.

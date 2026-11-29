@@ -6,14 +6,12 @@ integer root spacing and the factor identity prove the independence,
 so a favorable signature or a successful independence test is not
 an additional admission assumption.
 
-Applied to the [nonconstant-interpolant selector](boundary-helper-source-design.md),
-every selected modular-root component supplies at least three seed
-directions when $s\ge4$, and two when $s=2$. The theorem applies
-to actual factors of the stated form; it does not acquire a useful
-interpolant. The earlier constant-interpolant boundary family is now
-[proved irreducible](boundary-helper-factor-geometry.md). Its
-conditional factor statements below remain valid, but that family
-does not produce their input.
+The theorem applies to actual factors of the stated form. The later
+[component target-count theorem](component-unit-seed-count.md) proves
+that neither the constant nor the nonconstant-interpolant completion
+with $h\ge s+1$ and the stated degree can supply such a reducible
+model. This rank proof remains valid; those source applications have
+empty input.
 
 ## 1. A factor and its separated helper nodes
 
@@ -253,8 +251,10 @@ factorization and the gcds $\gcd(f(1),N)$ either give a proper
 factor immediately or identify a component with $N\mid f(1)$.
 Such a component always supplies the required seed relation by
 the present theorem. The constant-interpolant selector's candidate event is now
-[proved empty](boundary-helper-factor-geometry.md). The changed
-nonconstant-interpolant source is the continuing application.
+[proved empty](boundary-helper-factor-geometry.md). The more general
+[target-count theorem](component-unit-seed-count.md) also excludes
+the proposed nonconstant-interpolant application. This does not
+change the factor-conditional rank proof.
 
 ## 6. Exact acquisition and charged cost
 

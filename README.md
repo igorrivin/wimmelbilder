@@ -4,17 +4,15 @@ Exact algebraic methods for semiprime factorization, developed through mathemati
 
 The aim is an unconditional classical algorithm that recovers the factors of every semiprime $N=pq$ in polynomial expected bit work, measured in $n=\lceil\log_2 N\rceil$. A deterministic polynomial bound would also meet the aim; no unproved acquisition or progress assumption may remain in the final theorem.
 
-The latest [completion theorem](notes/boundary-helper-source-design.md)
-handles an actually supplied integral seed interpolant with one
-additional helper. It acquires at most one reducible parameter and
-proves at least three independent seed relations in every selected
-component when $s\ge4$, giving batch success at least $3/4$.
-All processing is polynomial in the explicit data. The constant
-interpolant's preceding boundary family is now proved irreducible
-for every parameter. The next construction must acquire compatible
-nonconstant interpolants and bound their useful rate, including
-failed searches and exponent expansion. Polynomial complete-proposal
-work and rate $n^{-g(n)}$ would give $n^{g(n)+O(1)}$ expected work.
+The latest [component count](notes/component-unit-seed-count.md)
+rules out the proposed reducible family with at least $s+1$ helpers,
+including every compatible nonconstant interpolant at the stated degree.
+A new [normalized-unit construction](notes/normalized-helper-ratio-source.md)
+acquires units by explicit polynomial inverses, proves helper independence,
+and preserves all original square-root fibers. Its actual projected relation rank is the next
+quantity to bound. Polynomial complete-proposal work and a mean rank
+of at least $n^{-g(n)}$ would give $n^{g(n)+O(1)}$ expected work;
+the construction alone does not establish that mean.
 
 ## The construction
 

@@ -11,8 +11,10 @@ useful for relation readout. The subsequent
 [complete classification](boundary-helper-factor-geometry.md) proves
 that this constant-interpolant family is in fact irreducible for
 every integer parameter, so its reducible-candidate event is empty.
-The identities below are retained for the
-[nonconstant-interpolant extension](boundary-helper-source-design.md).
+The identities below also hold in the
+[nonconstant-interpolant extension](boundary-helper-source-design.md),
+whose reducible input is now excluded by the more general
+[component target count](component-unit-seed-count.md).
 
 The [Lean companion](prime-helper-selector-formalization.md)
 checks the factor expansion, quotient cancellation, affine remainder,
@@ -275,9 +277,9 @@ readout. Thus the complete original root-fiber law is retained.
 The [subsequent irreducibility proof](boundary-helper-factor-geometry.md)
 shows that this exact constant-interpolant event is empty, for all
 integer parameters and all stated sources. A frequency estimate is
-therefore no longer sought for it. The nonconstant-interpolant
-extension changes the input family and retains the component
-rank theorem.
+therefore no longer sought for it. The later component target count
+also excludes the nonconstant-interpolant extension at its stated
+degree and helper count. The generic component-rank theorem remains.
 
 ## 6. A cheap necessary modular filter
 

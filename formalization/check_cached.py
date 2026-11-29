@@ -294,6 +294,8 @@ MODULES = (
     'BinaryPowerRelationReadout',
     'UnimodularRootFibers',
     'PrimeHelperSelector',
+    'ComponentUnitSeedCount',
+    'NormalizedRatioUnits',
 )
 
 

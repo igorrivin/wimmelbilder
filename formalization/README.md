@@ -2039,7 +2039,24 @@ The source-specific Descartes argument, irreducibility classification,
 real embeddings, helper rank, relation acquisition, bit costs and
 event frequency remain ordinary mathematics.
 
-The library now has 283 theorem-bearing modules
+[ComponentUnitSeedCount](Wimmelbilder/ComponentUnitSeedCount.lean)
+derives exceptional-root proximity from a literal finite unit product,
+proves uniqueness of an integer in an open half-unit disk, and bounds
+the resulting integer-target set by an actual injection. Its four
+[checked statements](../notes/component-unit-seed-count-formalization.md)
+use squared distances over an ordered field. The helper-root geometry,
+resultant identification, finite target acquisition and completion
+irreducibility are ordinary proofs.
+
+[NormalizedRatioUnits](Wimmelbilder/NormalizedRatioUnits.lean)
+derives explicit polynomial inverse and ratio identities, constructs
+the corresponding unit at a zero of the completion, and proves its
+specialization. Its four
+[checked statements](../notes/normalized-ratio-units-formalization.md)
+work over any commutative ring. The acquired Eisenstein source,
+conditional root law, generated rank and bit costs remain ordinary.
+
+The library now has 285 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
