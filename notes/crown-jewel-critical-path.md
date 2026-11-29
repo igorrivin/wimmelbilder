@@ -53,6 +53,25 @@ exhausts all positive shifts by the canonical test for $k\ge4$.
 Neither the number of private directions nor repeated translations
 can substitute for that useful-event estimate.
 
+The [prime-support refinement](interleaved-prime-support-budget.md)
+now gives an acquired score for this rate question. Structured lifts
+remove primes up to a chosen cutoff, while a finite prime-power
+histogram bounds the actual adaptive mean $\mathbb E\log_2C$.
+The clipped public bound $U$ yields a guaranteed
+$\log_2C\le\lceil2U\rceil$ in at most two repair runs in
+expectation. A qualifying span budget means an integer $b\ge1$
+with $16QN^2(H+1)k^3\,2^b\le T_k$ and $U\le b/2$.
+This fixed slack gives a paid span sampler within two runs in
+expectation.
+The next two estimates are the fixed-input frequency $\eta_N$
+of a qualifying public budget and the conditional useful-completion
+rate $\sigma_N$ after that sampling. Uniform conditional bounds
+$\eta_N\ge n^{-g_1(n)}$ and $\sigma_N\ge n^{-g_2(n)}$
+would give $n^{g_1(n)+g_2(n)+O(1)}$ expected work under
+polynomial parameter caps. Neither rate is currently supplied.
+The span sampler itself contributes only a constant expected
+number of repair runs.
+
 The starting constructive branch uses
 [class squares](class-square-relation-acquisition.md). A raw ideal
 source spreads controlled mass across all classes, without computing

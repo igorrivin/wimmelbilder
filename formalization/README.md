@@ -1971,7 +1971,20 @@ $2^t\le C_t\le\Delta$. The five claims and their
 leave the loop, logarithmic iteration count, bit costs, sampler,
 private-root law and final CRT acquisition as ordinary proofs.
 
-The library now has 277 theorem-bearing modules
+## Exact prime-power collision counts
+
+[PrimeSupportCollisions](Wimmelbilder/PrimeSupportCollisions.lean)
+derives the unique zero-edge slope from a literal inverse.
+It identifies repeated unit slope values as the image of actual
+unordered collision pairs and bounds their number by the pair
+count. Negative inversion then gives the exact number of bad unit
+multipliers in a finite commutative ring. The five claims and their
+[scope](../notes/prime-support-collisions-formalization.md)
+leave the integer prime-power interpretation, adaptive sampling,
+weighted tail, expected support budget and height-conditioned
+sampler as ordinary proofs.
+
+The library now has 278 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

@@ -24397,7 +24397,8 @@ At $r=s-3$, cancellation would require $c_r^2=1$, while
 $c_r>1$. Thus every integer completion in this interior
 complementary range is irreducible for all $k\ge3$.
 
-A separate necessary condition for global nonnegativity is
+For $k\ge3$ and natural complementary labels with odd
+$1\le r\le s+1$, a separate necessary condition for global nonnegativity is
 
 $$
              D<T_k,\qquad
@@ -24431,7 +24432,7 @@ $$
 
 The lower bound follows from the binomial coefficients of order
 $m-2$. It contradicts $D<T_k$ for $k\ge64$.
-For the finitely many smaller block sizes, $D>N$ excludes
+For $3\le k<64$, $D>N$ excludes
 $N\ge T_k$. These statements concern the specified lcm source
 and complementary signature test.
 
@@ -24549,3 +24550,140 @@ $2\mu_N/\pi_N$ expected total work. For polynomial $k$
 and $\log(H+1)$, $\mu_N$ is polynomial.
 The remaining square-event estimate concerns the public conic
 batch and repaired multiplier, not an unsearched translation.
+
+## 313. Small-prime support can be removed before repair
+
+The scale $k\log k$ suggests controlling the logarithmic weight
+of the primes added by repair. Let $P$ be a public integer cutoff
+and let $Q$ be the product of the primes at most $P$.
+Trial division either finds a factor of $N$ or makes $Q$ a
+unit modulo $N$. For the same accepted public square images,
+choose canonical $r_i'\equiv Q^{-1}r_i\pmod N$ and set
+
+$$
+ w_i=Q\bigl(r_i'+4N[i+(2k+1)i^2]\bigr).
+$$
+
+These lifts still have image $r_i$ and distinct ordered slopes.
+Every cross edge is one modulo $Q$, for every multiplier:
+
+$$
+                         a(w_j-w_i)+1\equiv1\pmod Q.
+$$
+
+Consequently no prime at most $P$ can enter a repair divisor.
+This is a deterministic exclusion of that support, without a
+distribution assumption on the multiplier.
+
+The extra height is affordable at a linear cutoff. The product of
+the primes in $(m,2m]$ divides $\binom{2m}{m}<4^m$.
+Summing over dyadic intervals gives $\log_2Q\le4P$.
+Thus $P=O(n)$ adds only $O(n)$ bits. The prime-counting
+scale $P/\log P$ describes how many primes this removes;
+the logarithmic product bound is the quantity used in the cost.
+
+Write $g_{ij}=(w_j-w_i)/Q$ and let $\Delta_0$ be the
+product of all nonzero differences between distinct ordered
+$g_{ij}$. Each repair divisor is coprime to $Q$ and divides
+some $Q(g-g')$, hence divides $g-g'$. The accumulator
+therefore satisfies $C\mid\Delta_0$.
+Its fixed bit budget remains $O(k^4(n+\log k))$;
+the factor $Q$ does not inflate this repair budget.
+Its actual contribution to the final span is still charged.
+
+## 314. A computable expected support budget for adaptive repair
+
+Fix the accepted public batch and the prime filter.
+For a prime power $q=\ell^v$, let $\nu_q$ count the unit
+slope residues modulo $q$ occurring at least twice.
+For a unit multiplier modulo $q$, two edges vanish exactly when
+their common slope residue is $-a^{-1}$. There are precisely
+$\nu_q$ such multiplier residues.
+
+The inverse identity, collision-pair image, pair-count bound and
+exact forbidden-unit count are
+[Lean-checked](../notes/prime-support-collisions-formalization.md).
+Their prime-power interpretation and the probabilities below
+remain ordinary proofs.
+
+In each repair pass choose fresh uniform $t\in\{0,\ldots,H\}$
+in $a=C(z+Nt)$. Conditional on all preceding choices, if
+$\ell\nmid CN$ the coefficient $CN$ is invertible modulo $q$.
+Let $\mathcal F$ denote the preceding public history. Counting
+this arithmetic progression gives
+
+$$
+ \Pr(d\equiv0\pmod q\mid\mathcal F)
+ \le \frac{\nu_q}{q}+\frac{\nu_q}{H+1}.
+$$
+
+Here $d$ is the selected repair divisor. If $\ell\mid C$,
+all edges are one modulo $\ell$; if $\ell\mid N$ or
+$\ell\mid Q$, the retained gates or prime filter exclude
+the event as well.
+
+Let $L=\mathrm{bitlength}(\Delta_0)$. There are at most $L$
+passes including the final successful pass, and each prime enters
+the accumulator during at most one pass. Thus
+
+$$
+ \Pr(q\mid C_{\rm final})
+ \le \min\left(1,\frac{L\nu_q}{q}\right)
+                         +\frac{L\nu_q}{H+1}.
+$$
+
+A repeated residue class contains a colliding pair of slopes.
+Counting these pairs over all prime powers gives the exact budget
+
+$$
+                 \sum_{\ell,v}\nu_{\ell^v}\log_2\ell
+                       \le\log_2\Delta_0\le L.
+$$
+
+No prime factorization is required to use this bound. For an
+integer cutoff $B\ge1$, compute the rational number
+
+$$
+ S_B=\sum_{\substack{\ell\ {\rm prime},\ v\ge1\\\ell^v\le B}}
+ \lceil\log_2\ell\rceil
+       \min\left(1,\frac{L\nu_{\ell^v}}{\ell^v}\right).
+$$
+
+The prime powers up to $B$ and their actual slope histograms
+are acquired in polynomial work in the supplied data and numerical
+$B$. Exact logarithmic weights in the remaining tail give
+
+$$
+ \mathbb E[\log_2 C_{\rm final}]
+       \le W:=S_B+\frac{L^2}{B}+\frac{L^2}{H+1}.
+$$
+
+Only the finite head uses ceiling weights. The tail and rounding
+error use the exact weighted collision budget, so no extra factor
+is hidden in the two error terms. The estimate holds for the
+adaptive repair process; the terminal multiplier need not be uniform.
+The [complete support proof](../notes/interleaved-prime-support-budget.md)
+records the sampler, conditioning and bit costs.
+
+Put $U=\min(L,W)$. A height-conditioned repair sampler now has
+an explicit expected bound: repeat fresh public repair runs until
+$C\le2^{\lceil2U\rceil}$. For $U>0$, Markov's inequality
+gives acceptance probability at least one half, hence at most two
+repair runs in expectation. If $U=0$, then $C=1$ almost
+surely. All selection uses public data and preserves the private
+root fibers; repeating it does not refresh those roots.
+
+The span can also be certified directly. If an integer $b\ge1$
+satisfies
+
+$$
+                  16QN^2(H+1)k^3\,2^b\le T_k,
+$$
+
+then $\log_2C<b$ implies $D<T_k$. The probability of
+meeting that span is at least $\max(0,1-U/b)$.
+This is a proved probability estimate for a necessary geometric
+condition. The useful next source estimate is how often its
+computed budget is small enough and whether the resulting
+completion is admitted; the span certificate alone does not
+supply a field-signature or square-product event.

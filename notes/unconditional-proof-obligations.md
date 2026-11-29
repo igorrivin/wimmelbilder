@@ -45,6 +45,17 @@ again leaves exactly the canonical square test. The next obligation
 is a useful rate for the acquired source itself, including any chosen
 multiplier sampling law and all failed proposals.
 
+The [computed support certificate](interleaved-prime-support-budget.md)
+now controls one intermediate probability without an assumed final
+multiplier law. It bounds $\mathbb E\log_2 C$ from the actual
+prime-power slope multiplicities and gives a height-conditioned
+output in at most two public repair runs in expectation. Sufficiently
+small certificates, with $U\le b/2$ for a valid integer span
+budget $b$, acquire the necessary span within two repair runs in
+expectation. The remaining arithmetic obligations are the useful frequency
+of those certificates and admission of a completion after that
+sampling; the certificate is not itself a factor-bearing event.
+
 The starting [class-square route](class-square-relation-acquisition.md)
 now has complete expected bound
 $\exp((1+o(1))\sqrt{\log N\log\log N})$.

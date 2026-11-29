@@ -275,3 +275,4 @@ import Wimmelbilder.GrowingBlockCrossCoprimality
 import Wimmelbilder.SquareProductSelector
 import Wimmelbilder.InterleavedBlockCRT
 import Wimmelbilder.GcdRepairMultiplier
+import Wimmelbilder.PrimeSupportCollisions

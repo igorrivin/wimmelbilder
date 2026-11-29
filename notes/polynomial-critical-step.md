@@ -22,6 +22,17 @@ $n^{-g(n)}$ with polynomial trial cost gives expected
 $n^{g(n)+O(1)}$; no such slowly growing rate is supplied by
 the repair alone.
 
+The [support-budget theorem](interleaved-prime-support-budget.md)
+now acquires a rational upper bound $U$ for the complete repair's
+conditional expected logarithmic weight. A public rejection sampler
+returns $\log_2C\le\lceil2U\rceil$ within two repair runs in
+expectation. If $U\le b/2$ for a valid integer span budget $b$,
+the small-span sampler also needs at most two runs in expectation.
+To lower the complete factoring exponent, the
+next source argument must make this budget sufficiently small at
+a useful rate and supply useful completion admission; all prime
+filtering and finite-table costs remain charged.
+
 The endpoint is one finite public classical program and universal constants $C,k$ such that, for **every fixed semiprime** $N$, it returns a verified proper divisor almost surely with expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Expectation uses only internal randomness. Even inputs and perfect squares are handled first by elementary polynomial work. This endpoint is still open.
 
 ## 1. Isolation is proved; numerical family acquisition is the bottleneck

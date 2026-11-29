@@ -325,6 +325,15 @@ repaired source remains the next estimate. For $k\ge4$, its
 [square-product selector](notes/repaired-block-square-selector.md)
 also reduces every positive translation to one canonical square test.
 
+An [explicit prime-support budget](notes/interleaved-prime-support-budget.md)
+now bounds the complete repair's expected logarithmic weight from
+finite residue counts. A public prime filter removes selected support,
+and the acquired bound $U$ gives an output with
+$\log_2 C\le\lceil2U\rceil$ in at most two repair runs in
+expectation. This preserves the private roots. The next estimate is
+the frequency of sufficiently small budgets together with useful
+completion admission.
+
 For several helpers, an
 [exact exceptional-parameter catalogue](notes/helper-rank-exception-catalogue.md)
 removes helper-rank failures from the signature selector in

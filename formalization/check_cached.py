@@ -288,6 +288,7 @@ MODULES = (
     'SquareProductSelector',
     'InterleavedBlockCRT',
     'GcdRepairMultiplier',
+    'PrimeSupportCollisions',
 )
 
 
