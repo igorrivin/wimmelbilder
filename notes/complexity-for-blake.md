@@ -37,6 +37,15 @@ better base-processing, private-shape or joint smoothness
 bound. This concerns the present sufficient cost proof,
 not a lower bound on actual expected factoring work.
 
+For distinct-odd-prime semiprimes in the retained parameter regime,
+the existing uniform-unit source's
+[prescribed narrow-shape event](private-shape-density-sharpness.md)
+has the sharper two-sided rate
+$\log\Pr(\mathcal E_{\rm shape})^{-1}=2k\log n+O(k)$.
+The improved count removes a $k^2$ prefactor, with no change
+to the complete leading constant. Broadening that family
+requires a new count and a compatible parent-pool estimate.
+
 The acquired source and readout operations give the following
 conditional targets:
 

@@ -216,6 +216,19 @@ smoothness-search budget. Improving propagation alone does not
 change this minimum. These are retained sufficient cost estimates,
 not a lower bound on actual expected factoring work.
 
+For distinct-odd-prime semiprimes in the retained parameter regime,
+the [two-sided source count](private-shape-density-sharpness.md)
+gives the original narrow-prime shapes a logarithmic
+loss $2k\log n+O(k)$ under the uniform-unit law.
+Removing the dyadic bucket saves $k^2$ but leaves that leading
+loss unchanged. The next source change can enlarge the prime
+ranges and accepted factor counts.
+[Public square-part removal](private-shape-square-part-transport.md)
+already preserves the full root law after the two paid coordinate
+factorizations, so repeated prime powers need not force rejection.
+A useful enlarged-family density and compatible common parent pool
+must still be proved together.
+
 The current dense-block refinement is the
 [interleaved gcd-repair source](interleaved-gcd-repair-source.md).
 Its full $2k$ private-root law and polynomial expected source cost

@@ -316,6 +316,17 @@ acquisitions. This is not a necessary cost for factoring:
 the shape and density inputs here are sufficient estimates,
 and a better estimate or changed source may replace them.
 
+For distinct-odd-prime semiprimes in the retained regime, the
+[two-sided count](private-shape-density-sharpness.md) for the
+original narrow-prime shape event gives
+$\log\Pr(\mathcal E_{\rm shape})^{-1}=2k\log n+O(k)$.
+Its bucket-free lower bound saves $k^2$ but leaves the leading
+loss. A larger accepted family must come with both a density
+proof and a paid common-pool theorem for its rational parents.
+[Removing acquired square parts](private-shape-square-part-transport.md)
+preserves all private root fibers, but does not discharge either
+of those estimates.
+
 The [uniform-bootstrap criterion](uniform-exponent-bootstrap.md)
 now makes one stronger recurrence explicit. Polynomial multiplicity
 with children of at most the square root of the current **bit length**

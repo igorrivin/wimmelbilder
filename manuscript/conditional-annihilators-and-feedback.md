@@ -28587,3 +28587,96 @@ the displayed choice attains it. Existence of the logarithmic
 fixed point, its asymptotics, and the source cost interpretation
 are ordinary arguments above. The result concerns this retained
 proof of cost; it does not bound all factoring algorithms.
+
+## 354. The narrow private-shape loss and an exact enlargement operation
+
+For the prescribed private shapes, the leading probability loss can
+be determined from both sides. Let $N=pq$ have distinct odd prime
+factors, let $n=\mathrm{bitlength}(N)$, and retain
+
+$$
+ e_0=\left\lfloor\frac{n-5}{2k}\right\rfloor-1,\qquad Y=2^{e_0}.
+$$
+
+The exact floor bounds are
+
+$$
+                 16(2Y)^{2k}\le N,\qquad
+                 Y^{2k}>\frac{N}{16\cdot16^k}.
+$$
+
+The second follows by keeping the integer remainder of $n-5$
+on division by $2k$. Let the fixed public pool supply $L$ good
+unit primes in $(Y,2Y]$, with $L\ge Y/(10\log Y)$ and
+$L\ge8k^2$. Take all their $k$-prime products, a set of size
+$S=\binom Lk$. Four-class counting gives at least $S^2/4$
+ordered pairs in the same square class. A specified prime
+occurs in exactly $kS/L$ products, so pairs sharing a prime
+number at most $k^2S^2/L\le S^2/8$.
+
+Each remaining pair has a square quotient, is primitive,
+and has squared norm at most $N/8$. Distinct pairs give
+distinct modular quotients: a nonzero cross-difference
+would be divisible by $N$ and smaller than $N$.
+The same determinant argument makes each pair the unique
+shortest vector of its modular lattice up to sign.
+Thus the uniform private-unit source reaches a counted
+shape with probability at least $S^2/(2N)$, and hence
+
+$$
+          \Pr(\mathcal E_{\rm shape})
+             >\frac1{32(40k\log Y)^{2k}}.
+$$
+
+No dyadic bucket of products is needed. This removes its
+$k^2$ loss from the previous count without changing the
+private-root law or the subsequent searches.
+
+An upper count includes the whole accepted family, with
+at most $k$ prime factors per absolute coordinate. If
+$L_{\rm all}$ counts every prime in $(Y,2Y]$, the central
+binomial coefficient gives $L_{\rm all}\le2Y/\log Y$.
+The number of positive allowed coordinates is at most
+$2(\exp(1)L_{\rm all}/k)^k$. Counting signed quotients and using
+the first height bound therefore gives
+
+$$
+          \Pr(\mathcal E_{\rm shape})
+             \le\frac92\left(\frac{\exp(1)}{k\log Y}\right)^{2k}.
+$$
+
+The [full count](../notes/private-shape-density-sharpness.md)
+tracks the absolute-coordinate convention and each finite constant.
+Since $k\log Y=(1/2+o(1))n\log2$ when $k=o(n)$, the bounds imply
+
+$$
+           \log\Pr(\mathcal E_{\rm shape})^{-1}
+                         =2k\log n+O(k).
+$$
+
+This is the underlying nonfactor shape event for the stated
+source. It does not bound other factor exits or the completion
+probability of later recursive searches. A larger accepted
+family or a changed joint source can escape it.
+
+There is also an exact way to enlarge acceptance after the
+existing coordinate factorizations. Write
+$u=\epsilon_u a^2U$ and $v=\epsilon_v b^2V$, with $U,V$
+positive and squarefree. The acquired public unit $c=b/a$
+gives
+
+$$
+ H_0=cH,\qquad
+ H_0^2=(\epsilon_u\epsilon_v)\,U/V\pmod N.
+$$
+
+Multiplication by $c$ bijects the full root fibers, conditional
+on the entire public transcript. It removes even valuations
+without increasing either coordinate. Only odd-valuation primes
+above the base cutoff need parent requests; their number is at
+most $2\log\lceil\sqrt{2N}\rceil/\log B$. A public root can be
+transported back by $c^{-1}$, preserving the final gcd.
+The [transport proof](../notes/private-shape-square-part-transport.md)
+reuses the checked squaring-fiber equivalence. Both coordinate
+factorizations remain charged, and no new source rate follows
+from the transport alone.

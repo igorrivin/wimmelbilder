@@ -426,6 +426,19 @@ the actual relation and private-root laws. The statement is a
 restriction on this comparison argument, not a lower bound on
 the actual algorithm or other factoring methods.
 
+The [sharp private-shape count](private-shape-density-sharpness.md)
+now identifies a genuine source restriction within that budget:
+for distinct-odd-prime semiprimes in the retained regime,
+uniform private units meet the original narrow-prime shapes at
+rate $\exp(-2k\log n+O(k))$. Removing the product bucket improves
+only a $k^2$ prefactor. Enlarging the accepted prime ranges is
+therefore a concrete next construction. Its common public pool
+must support the new rational parents, with every request charged.
+The [square-part transport](private-shape-square-part-transport.md)
+removes repeated even valuations at polynomial cost after the
+existing coordinate factorizations and preserves the conditional
+root law; it supplies no density or parent-pool estimate by itself.
+
 The [shared-atom S-unit construction](s-unit-relation-readout.md)
 now replaces square certification and avoids expanding signed row
 products. Literal cancellation gives a finite rank bound; the actual
