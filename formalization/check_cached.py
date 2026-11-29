@@ -260,6 +260,7 @@ MODULES = (
     'SUnitRelationReadout',
     'PooledValuationKernel',
     'TopCountSecondMoment',
+    'QuotientStarCompression',
 )
 
 

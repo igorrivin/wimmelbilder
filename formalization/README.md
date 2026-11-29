@@ -1655,7 +1655,19 @@ the finite deviation bound. The
 distinguishes these eight checked statements from the arithmetic pair
 estimates, independent field-pool coverage and complete runtime proof.
 
-The library now has 249 theorem-bearing modules
+## Exact compression of quotient rows
+
+[QuotientStarCompression](Wimmelbilder/QuotientStarCompression.lean)
+defines the signed edge incidence, proves component-sum conservation,
+and constructs an explicit star lift. It preserves both the integer
+seed exponents and the actual quotient product, and derives the exact
+relation image of the star. The
+[scope record](../notes/quotient-star-compression-formalization.md)
+separates these eight checked statements from acquiring arithmetic
+representations, finding a forest in an arbitrary graph, visible-rank
+bounds, root probabilities and bit-work estimates.
+
+The library now has 250 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

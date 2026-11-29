@@ -1132,3 +1132,53 @@ factorization caps are paid. This result improves the complete leading
 constant; it does not infer a smaller exponent from parameter tuning.
 The next growth reduction remains the actual joint relation source or
 a paid fresh-row rank-defect bound from Section 17.
+
+## 20. Shared roots require progress at the original seeds
+
+The [shared-root construction](shared-root-quotient-readout.md)
+now permits quotient rows without treating them as independent roots.
+Let $B$ contain their original seed exponents and let $Q$ be an integer
+basis of $\ker(VC)$. The acquired statistic is
+
+$$
+ \eta=\mathrm{rank}_{\mathbb F_2}(BQ\bmod2),\qquad
+ r_{\rm vis}\ge\eta-(r_*+J+1).
+$$
+
+Independent visible relation parities give independent factor tests;
+failure of all $r$ tests has probability at most $2^{-r}$. The
+complete quotient family of already acquired vertex representations
+compresses to a forest with exactly the same attainable seed exponents.
+Its literal star specialization is
+[Lean-checked](quotient-star-compression-formalization.md).
+
+There is a precise probabilistic gain to seek in a new edge detector.
+For a fixed public eligible subset of square-group density $\rho$,
+select one eligible earlier neighbor per vertex when available. Its
+forest has expected size
+
+$$
+          \mathbb EF=s-\frac{1-(1-\rho)^s}{\rho}.
+$$
+
+The sparse-regime pair estimate gives a constant probability of
+acquiring order $s^2\rho$ independent contrasts. The actual fixed-order
+search still uses $\mathbb EF/\rho$ expected membership tests. Thus
+the next detector must share the arithmetic tests, including acquiring
+the represented rows; merely sharing the seed draws does not lower
+that cost. A partial shape predicate does not by itself give
+$\eta=F$. Iterating selected quotient values also changes their public
+law, which must be proved for the next round.
+
+One new geometric operation is available:
+[condition directly on a composite ideal](composite-ideal-conditioned-atoms.md).
+For an ideal $J$ dividing a primitive linear atom, its norm $q$ and
+the original point acquire the full congruence $a\equiv rb\pmod q$.
+Exact polygon counts then sample this fiber without a $q$-fold
+rejection. But two distinct primitive points in a box of radius $V$
+force $q\le2V^2$. A short coordinate patch has no cross-atom residual
+cancellation after its determinant support and small primes are removed.
+Higher-degree coefficient lattices are acquired too, while their
+full-rank determinant and retained resultant budgets still have the
+old growth order. A gain therefore needs additional arithmetic in the
+field/point source, with actual visible-rank growth and total work paid.

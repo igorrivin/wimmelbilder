@@ -19832,3 +19832,210 @@ This proof changes the complete leading constant while preserving
 the one-third growth exponent. It is an ordinary analytic and
 complexity proof; the finite count identities used in the field-pool
 step remain the Lean scope of Section 251.
+
+## 253. Reusing private roots through their actual relation space
+
+The shared-atom construction extends to rows that reuse private roots.
+Let $h_1,\ldots,h_s$ be independent uniform units modulo an odd
+semiprime $N=pq$, $p\ne q$, and expose only $\sigma_v=h_v^2$.
+For a public integer matrix $B$, the represented row squares are
+
+$$
+ R_i=\prod_v\sigma_v^{B_{vi}},\qquad
+ p_i=\prod_vh_v^{B_{vi}},\qquad p_i^2=R_i.
+$$
+
+Suppose the acquired atom columns $C_i$ represent these rows, and let
+$\mathcal L=\ker(A\circ C)$ be their exact integer relation lattice.
+Section 247 acquires this lattice in polynomial work in the full field,
+atom and binary exponent descriptions. For $e\in\mathcal L$, write
+$e=\epsilon+2w$ coordinatewise, with $\epsilon_i\in\{0,1\}$.
+The computed roots
+
+$$
+ X=\prod_i p_i^{\epsilon_i},\qquad Y=\prod_iR_i^{-w_i}
+$$
+
+satisfy $X^2=Y^2$ and
+
+$$
+                         XY^{-1}=\prod_vh_v^{(Be)_v}.
+$$
+
+Thus $Be\bmod2$ is the parity that matters for the private-root
+argument. Conditional on the entire public acquisition, the $h_v$
+remain independent uniform points in their four-element square fibers.
+A nonzero seed parity makes $XY^{-1}$ uniform among the four roots
+of one, giving a proper factor with probability $1/2$.
+
+More is available from the same roots. Select relations whose seed
+parities form a binary basis of rank $r$. The induced map from the
+product of the seed fibers onto $r$ root-of-one coordinates is
+surjective, with equal fibers. The $r$ readouts are therefore jointly
+independent, and their failure probability is exactly $2^{-r}$.
+Earlier failures do not spoil the next test outside their parity span.
+All relation selection must use the public data; additional exposure
+of private roots is outside this conditional law. If $Be=0$ over the
+integers then $X=Y$ identically. If $Be$ is even but nonzero, the ratio
+is public and may yield a factor, but it has no fresh-root guarantee.
+
+This gives a sharper stopping test for unfinished rows. With the exact
+outside-support matrix $V$ from Section 249, acquire an integer basis
+$Q$ of $\mathcal K_S=\ker_{\mathbb Z}(VC)$ and compute
+
+$$
+                   \eta=\mathrm{rank}_{\mathbb F_2}(BQ\bmod2).
+$$
+
+The image $H_S=A(C\mathcal K_S)$ consists of S-units and obeys
+$\dim(H_S/H_S^2)\le t_*=r_*+J+1$. The kernel of
+$\mathcal K_S/2\mathcal K_S\to H_S/H_S^2$ is
+$(\mathcal L+2\mathcal K_S)/2\mathcal K_S$: a square in the
+generated subgroup has a preimage there, so its exponent differs from
+twice another preimage by an exact relation. Applying the seed map
+can lose at most $t_*$ dimensions. Consequently
+
+$$
+ \mathrm{rank}_{\mathbb F_2}(B\mathcal L\bmod2)\ge\eta-t_*.
+$$
+
+An acquired surplus of $r$ therefore forces at least $r$ independent
+tests. With fixed seeds, fields and support, each new row increases
+$\eta$ by zero or one. Taking $B=I$ recovers the previous rank defect.
+
+There is also an exact compression of the complete quotient family.
+Suppose each vertex square has an acquired atom column $D_v$, and
+edge representations are obtained by taking these vertex quotients.
+Then $C=DB$, where $B$ is the oriented incidence matrix, and
+
+$$
+ B\mathcal L_{\rm edge}
+       =\ker(A\circ D)\cap\mathrm{im}_{\mathbb Z}B.
+$$
+
+The integer incidence image consists of vectors with coordinate sum
+zero in each connected component. A spanning forest has exactly the
+same image. Orienting its edges toward the component roots gives an
+explicit lift: the coefficient on an edge is the sum of the desired
+vertex coefficients in the subtree below it. These sums add only
+$O(\log s)$ exponent bits. Intersecting the vertex relation lattice
+with the component-sum constraints and lifting its generators therefore
+preserves all attainable seed exponents. For an implicitly specified
+complete quotient family, no quadratic edge list is needed. A supplied
+arbitrary graph still requires reading its actual edge list.
+
+Extra edges can matter when they acquire new arithmetic representations,
+so that $C$ no longer factors as $DB$. The probability of finding such
+edges has a useful exact form. Fix a public subset $S$ of the square
+group with density $\rho>0$. At vertex $i$, retain one edge to an
+earlier vertex if any quotient lies in $S$. The selected graph is a
+forest. Its size $F_s$ satisfies
+
+$$
+ \mathbb E F_s=\sum_{i=1}^s\bigl(1-(1-\rho)^{i-1}\bigr)
+             =s-\frac{1-(1-\rho)^s}{\rho}.
+$$
+
+Condition on the square at vertex $i$: its quotients with the earlier
+independent squares are independent uniform group elements. This proves
+the formula without assuming independence of all pair tests. In the
+sparse range it gives $\mathbb E F_s\sim\rho s(s-1)/2$.
+For $\mu=\binom{s}{2}\rho\ge16$ and $(s-2)\rho\le1/16$,
+the finite pair-count argument gives
+$\Pr(F_s\ge\mu/4)\ge1/2$.
+
+The work of finding the forest is separate. Scanning each vertex's
+earlier neighbors in a fixed order until the first hit uses exactly
+$\mathbb E F_s/\rho$ membership tests in expectation. Thus the
+quadratic growth in candidate pairs saves seed draws but does not by
+itself save the arithmetic tests. The selected quotient squares also
+have a conditioned distribution; they cannot be substituted as fresh
+uniform seeds in another round without a new proof.
+
+The [full construction](../notes/shared-root-quotient-readout.md)
+includes the exact kernel acquisition, the finite pair-count estimate
+and the conditional-history guard. The
+[Lean companion](../notes/quotient-star-compression-formalization.md)
+checks the concrete incidence, component sums, star lift and quotient
+product identities for the complete within-component family. The rank,
+probability and complexity arguments in this section are ordinary
+proofs. They improve the representation and readout of shared rows;
+they leave the complete bound of Section 252 unchanged. The next
+operation is an arithmetic search that raises the acquired seed-visible
+rank at lower total cost.
+
+## 254. Conditioning on a composite ideal before sampling a point
+
+There is an acquired way to impose a whole residual ideal on the next
+linear atom. Write $\beta=A\alpha$ and $\mathcal O=\mathbb Z[\beta]$,
+where $A$ is the leading coefficient of the supplied polynomial.
+Let $J$ divide the saturated ideal of $Aa_0-b_0\beta$ for a primitive
+point $(a_0,b_0)$, and put $q=[\mathcal O:J]$. Its support is away
+from $A\,\mathrm{disc}(f)$. If $q>1$, primitiveness gives
+$\gcd(b_0,q)=1$. Thus $r=a_0b_0^{-1}\bmod q$ is computable.
+
+The quotient $\mathcal O/J$ is killed by $q$, and its atom relation
+gives $\beta=Ar$. It is therefore generated additively by one and
+is isomorphic to $\mathbb Z/q\mathbb Z$. In particular,
+
+$$
+ J=(q,\beta-Ar),\qquad
+ Aa-b\beta\in J\quad\Longleftrightarrow\quad a\equiv rb\pmod q.
+$$
+
+Substituting $a=rb+qz$ converts any bounded rational point polygon
+with a fixed number of facets into a two-dimensional integer polygon.
+The earlier Euclidean counter supplies its exact count and, through
+coordinate cuts and integer unranking, a uniform geometric sample.
+The count is polynomial in the supplied binary data; sampling has
+polynomial expected work. No factorization of $q$ or enumeration of
+its residue classes is needed. Primitive, rough and smooth predicates
+are subsequent conditions whose acceptance has not been estimated by
+this geometric construction.
+
+The amount of reusable norm has an exact restriction. Two different
+primitive points, normalized by positive second coordinate, in the
+box $|a|,b\le V$ satisfy
+
+$$
+               q\mid ab'-a'b,\qquad 0<|ab'-a'b|\le2V^2.
+$$
+
+Hence $q\le2V^2$. For a short patch $P_{u,v}=uP_0+vQ_0$,
+$|u|,|v|\le T$, every shared good prime-ideal label divides
+$\det(P_0,Q_0)(uv'-u'v)$. After removing the support of the first
+determinant and all primes up to $2T^2$, distinct normalized patch
+atoms have pairwise coprime residual ideals. Every nonunit residual
+then has a private valuation coordinate. Enlarging the terminal
+support to obtain this statement must be charged in its rank bound.
+
+Higher-degree atoms give a larger acquired coefficient lattice, but
+their index needs care. For $h(T)=\sum_{j=0}^t c_jT^j$,
+$1\le t<d$, the map $c\mapsto A^th(\alpha)\bmod J$ has image
+order $q_t\le\mathcal N(J)$, which is acquired by integer lattice
+arithmetic. Only when it is onto may one replace $q_t$ by
+$q=\mathcal N(J)$. If the box $|c_j|\le V$ contains $t+1$
+independent vectors in this lattice, Hadamard's inequality gives
+
+$$
+                  q\le(t+1)^{(t+1)/2}V^{t+1}.
+$$
+
+The retained resultant bound is
+$|\mathrm{Res}(f,h)|\le\|f\|_2^t\|h\|_2^d$.
+After the largest norm removal permitted by that full-rank budget,
+its logarithmic reference still contains
+$t\log C_f+(d-t-1)\log V$, where $C_f=8MH$ is the source's
+coefficient envelope. For $t\le(d-1)/2$ the old one-third balance
+remains; for larger $t$, the coefficient-height contribution alone
+is at least a constant times $\log N$. These are statements about
+the retained reference bounds, not lower bounds on actual resultants.
+Lower-dimensional fibers and specially small-resultant families need
+their own analysis. Neither uniform sampling in variable dimension
+nor a cheaper relation source follows merely from an acquired HNF.
+
+The [full proof](../notes/composite-ideal-conditioned-atoms.md)
+includes the exact integral normalization, a sufficient surjectivity
+condition and the two degree ranges. This is an ordinary arithmetic
+and acquisition proof. It supplies a geometric conditional operation
+for the shared search; the complete factoring bound is unchanged.

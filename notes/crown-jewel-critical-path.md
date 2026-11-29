@@ -74,6 +74,17 @@ is a paid fresh-row source with sufficiently fast growth of this
 statistic. Manufacturing dependent products of old rows does not
 supply independent private roots.
 
+Shared roots are now included explicitly. The
+[quotient-row construction](shared-root-quotient-readout.md) replaces
+$\nu$ by $\eta=\mathrm{rank}_{\mathbb F_2}(BQ\bmod2)$, with
+$Q$ a basis of the exact residual kernel and $B$ the seed-incidence
+matrix. A surplus $\eta-(r_*+J+1)\ge r$ supplies $r$ independent
+factor tests with failure at most $2^{-r}$. All quotients of acquired
+vertex representations compress to a forest, preserving exactly the
+attainable seed exponents. The next acquisition must therefore find
+additional arithmetic representations, with an actual bound on cost
+per increase of $\eta$; a dense list of reused quotients is insufficient.
+
 The [tilted smooth source](tilted-smooth-shell-source.md) acquires the
 smooth marginal exactly in polynomial expected work. Its next joint
 condition is the [short modular window](smooth-value-modular-window.md)

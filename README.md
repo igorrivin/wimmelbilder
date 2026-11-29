@@ -56,6 +56,14 @@ $m-\mathrm{rank}_{\mathbb Q}(VC)$ measures independent combinations
 that cancel the remaining valuations. Its growth under genuine fresh
 rows is the next probability estimate to establish.
 
+For [rows sharing private roots](notes/shared-root-quotient-readout.md),
+the progress measure now follows the original seeds. Independent
+seed parities give independent factor tests, so roots can be reused
+without assuming that every quotient is a fresh sample. All quotients
+of already acquired vertex representations have an exact forest
+compression. A faster shared search must acquire additional arithmetic
+representations and increase the visible parity rank.
+
 An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples
 factored smooth integers in polynomial expected work in the stated
 range, without enumerating the prime base. Using this marginal source
