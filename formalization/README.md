@@ -2051,12 +2051,32 @@ irreducibility are ordinary proofs.
 [NormalizedRatioUnits](Wimmelbilder/NormalizedRatioUnits.lean)
 derives explicit polynomial inverse and ratio identities, constructs
 the corresponding unit at a zero of the completion, and proves its
-specialization. Its four
+specialization. Its seven
 [checked statements](../notes/normalized-ratio-units-formalization.md)
-work over any commutative ring. The acquired Eisenstein source,
-conditional root law, generated rank and bit costs remain ordinary.
+work over any commutative ring, including the new normalization of a
+numerator outside the original factor list and construction of an inverse
+from actual integer multiplication coordinates. Norms, the acquired
+Eisenstein source, the complete quadratic catalogue, conditional root law,
+generated rank and bit costs remain ordinary.
 
-The library now has 285 theorem-bearing modules
+[WeightedRelationExtrema](Wimmelbilder/WeightedRelationExtrema.lean)
+checks actual finite recentering and weighted balance, excludes linear
+maximum and minimum coordinates, and bounds a seed row with one possible
+negative off-diagonal term. Its five
+[checked statements](../notes/weighted-relation-extrema-formalization.md)
+support the ordinary independence proof; embeddings, logarithms, the
+canonical source classification and retry consequences remain ordinary.
+
+[FullTensorRelationCoordinates](Wimmelbilder/FullTensorRelationCoordinates.lean)
+derives constant factors from literal outer-product coordinates,
+reconstructs their scalar values and inverses, and constructs the
+common-image fiber equivalence. Its four
+[checked statements](../notes/full-tensor-relation-coordinates-formalization.md)
+do not assume the desired support or equivalence conclusion.
+The tensor basis interpretation, field intersection, projected relation
+rank, component compiler and total costs remain ordinary.
+
+The library now has 287 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

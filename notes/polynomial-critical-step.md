@@ -2572,15 +2572,34 @@ count and excludes all the preceding $h\ge s+1$ reducers,
 independently of the interpolant or signed parameter.
 
 The [normalized source](normalized-helper-ratio-source.md) acquires
-units through literal inverse identities instead. Its anchored
-Eisenstein variant retains all original seed fibers and has polynomial
-expected source cost. Acquiring its exact relation lattice is already an
-available operation; a useful lower bound on its projected rank is
-not implied by the unit construction. The helper matrix proves
-$h_0=h$, so the rank is exactly $s+h-g$; the field has too many
-real embeddings for the ambient-rank surplus to force it positive.
-Pooling across public models
-must increase this actual rank. If its conditional mean is at least
-$\eta>0$, the complete expected-work transfer is
-$(n+2)s\mu/\eta$, with all proposal and readout costs in $\mu$.
-The next theorem must bound this mean for the actual source law.
+an Eisenstein field and integral units in polynomial expected work.
+The [complete rank calculation](normalized-seed-relation-rank.md)
+now proves that its original list has $g=s+h$ and $r=0$ for every
+public seed vector. The unit acquisition remains valid, but the
+positive-mean target for that list is retired.
+
+## 47. Complete the atom list before extending the field
+
+The [quadratic catalogue](complete-normalized-quadratic-atoms.md)
+acquires all integer roots of $R_F(C)-4$ and $R_F(C)+4$, where
+$R_F(C)=\mathrm{Res}(F,Y^2+CY-1)$. It needs no height cutoff.
+Every target is even and has a literal integral normalization
+$U_C=1-D_CA$, with norm $\pm1$ and a computed integral inverse.
+A supplied polynomial-size monomial pool gives a complete public
+matching test and the actual seed-incidence columns. Proper matching
+gcds are factor exits. The enlarged relation lattice is acquired
+with all target and pool costs included.
+
+For two fields, the [common-component compiler](two-model-common-component.md)
+also acquires the actual transports and selected component, using
+polynomial work in their product degree. Its exact novelty test is
+the seed-image quotient of the joint relation kernel by the old
+pooled lattice. A component mismatch between the two prime
+specializations is a separate proper-factor event. Full unselected
+tensor pooling supplies neither a new rational relation direction
+nor a bound on growing tensor dimensions.
+
+The next theorem must bound useful mean rank or a factor event
+for these fully charged operations. For conditional mean rank
+$\eta>0$, the existing transfer is $(n+2)s\mu/\eta$, with all
+source, guard, matching and readout work in $\mu$.

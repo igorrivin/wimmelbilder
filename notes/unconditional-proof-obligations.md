@@ -94,24 +94,30 @@ also retires the proposed nonconstant-interpolant source. Its
 factor-linked identities do not yield a useful rate for an empty
 event.
 
-The [normalized-unit construction](normalized-helper-ratio-source.md)
-has a different acquired input: explicit polynomial inverse pairs,
-an Eisenstein field and all original square-root fibers. The next
-obligation is a lower bound on the actual projected relation rank
-under a specified public law. All field and relation processing,
-failed attempts and shared-row acquisition belong to the proposal
-cost. The existing mean-rank transfer above applies if this new
-arithmetic estimate is proved. Neither the number of units nor
-the $n/\log n$ direction-count scale supplies it.
+The canonical normalized list is now [proved independent](normalized-seed-relation-rank.md),
+with $g=s+h$ and $r=0$ for every public seed vector. Repeated
+acquisition of that same list supplies no positive mean rank.
 
-The supplied helpers are independent after the paid small-input
-case, giving the exact formula $r=s+h-g$. At least $h+1$ real
-embeddings rule out forcing this relation by an ambient unit-rank
-surplus. The required improvement must concern the smaller actual
-generated group or a changed source; the signature count is settled.
+The [complete quadratic catalogue](complete-normalized-quadratic-atoms.md)
+acquires all integer norm-$\pm4$ atoms in its field, including
+integral normalized inverses and complete matching to a specified
+pool of original seed monomials. The next source event is a proper
+matching gcd or a useful relation in the enlarged list. Its complete
+work is polynomial; no new atom, match or relation rate is supplied.
 
-The remaining construction must admit a useful stack, a different
-label, or a smaller actual generated rank. Under polynomial data
+The [two-model common-component operation](two-model-common-component.md)
+is a separate paid extension. It retains discriminant rejections,
+proper gcd exits and actual denominator-safe transports. Its new
+seed directions are exactly the common-group representation image
+modulo the old seed lattice. A full tensor alone supplies no new
+rational span, and matching abstract field ranks is insufficient.
+The required estimate is a uniform useful-event or mean-rank bound
+for an actual source using these completed operations, with every
+failed attempt charged. The conditional expected-work transfers
+above then apply without treating correlated rows as independent.
+
+The remaining theorem must bound a useful factor or acquired
+seed-rank event for one of these complete operations. Under polynomial data
 and complete-proposal work caps, its uniform reached-history rate
 $\rho_N\ge n^{-a(n)}$ would now give
 $n^{a(n)+O(1)}$ complete expected work. The

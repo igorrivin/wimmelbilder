@@ -25949,9 +25949,10 @@ $$
 Thus the helper logarithm matrix is strictly diagonally dominant
 and has zero kernel. A relation modulo torsion would lie in that
 kernel, proving independence. For $h=0$ the claim is immediate.
-Consequently $r=s+h-g$. The construction still does not imply
-$r>0$: the next arithmetic question concerns dependence among
-the seed and helper units together, including every zero-rank attempt.
+Consequently $r=s+h-g$. This calculation alone does not settle
+the full generated rank. Section 330 proves that the original
+list has $g=s+h$; Section 331 acquires additional possible atoms
+in the same field.
 
 In fact the field's full unit-rank bound cannot force a relation
 in this source. Each of the $h$ intervals of radius $1/2$ around
@@ -25978,3 +25979,262 @@ labels or units is not that estimate. In particular, the older
 $k\asymp n/\log n$ threshold arose from inverting
 $\log_2[96k^4(45k^4)^k]=4k\log_2k+O(k)$ in a family now
 excluded; it supplies no prime-density or useful-rank bound.
+
+## 330. The canonical normalized units are independent
+
+The construction in Section 329 has exact generated rank $g=s+h$.
+Thus its original projected seed-relation rank is zero for every
+admitted seed vector. The field and the integral unit inverses remain
+valid; the new assertion concerns relations among that original list.
+
+Write $P=F-2=L_0^2JHG$. Use its distinct linear and quadratic
+atoms, with multiplicities $m_a$ and degrees $\delta_a$. If $G=L_0$,
+merge them and give the reference multiplicity three. Otherwise $G$
+has multiplicity one. A torsion relation among the supplied units
+has raw exponents
+
+$$
+ e_{k_i}=u_i,\qquad e_{L_j}=w_j,\qquad
+ e_{L_0}=-2\sum_i u_i-\sum_jw_j,\qquad e_G=0
+$$
+
+when $G$ is distinct. Consequently
+
+$$
+ \sum_a\delta_a e_a=0,\qquad
+ q_a=e_a/m_a,\qquad \sum_am_a\delta_a=d.
+$$
+
+A nonzero relation has a positive maximum $q_+$ and a negative
+minimum $q_-$. At every embedding $z$, the torsion relation and
+$P(z)=-2$ give the two literal identities
+
+$$
+ 0=q_j\log2+\sum_{a\ne j}m_a(q_a-q_j)\log|a(z)|,\qquad
+ \sum_{a\ne j}m_a\delta_a(q_a-q_j)=-dq_j.
+$$
+
+Each helper has the real embedding constructed in Section 329.
+There is also an embedding within distance $1/2$ of $-N$.
+On that complex circle every quadratic has magnitude at least
+$25/4$, and every other linear factor at least $3/2$.
+These bounds give $|P|>2$ for $s\ge2$, and also for $s=1$
+unless $t=N$. In that last case the defining congruence forces
+$C_1=2N-2$, giving the stronger quadratic lower bound
+$(N-1/2)(N-5/2)-1>16$. Rouché's theorem therefore supplies
+the required reference embedding in every case.
+
+At any of these linear-atom embeddings, every other atom has
+magnitude greater than $3/2$. Since $d\ge5$,
+
+$$
+ \frac{\log|a(z)|}{\delta_a}
+       >\frac12\log(3/2)>\frac{\log2}{d}.
+$$
+
+The two exact sum identities exclude a positive maximum or negative
+minimum at that linear atom. The distinct $G$ has exponent zero,
+so cannot attain either extremum. Both extrema must be seed atoms.
+This already proves the result for $s=1$.
+
+For $s\ge2$, each interval $(-C_i-1/2,-C_i)$ contains a real
+root $\beta_i$ of $F$. The other factors have fixed nonzero
+sign there, while $k_i$ changes sign and both endpoint products
+have magnitude greater than two. The
+[complete embedding bounds](../notes/normalized-seed-relation-rank.md)
+include the reference-coincidence and smallest-coefficient cases.
+
+Choose seed $i$ attaining $q_+$ and seed $j$ attaining $q_-$,
+and put $\Delta=q_+-q_->q_+$. At $\beta_i$, all other
+quadratics have magnitude greater than seven. Every linear
+magnitude exceeds one except possibly the factor centered at
+$C_i+1$, whose magnitude exceeds $1/2$. Let $m_*$ be its
+multiplicity, or zero if absent. The maximum-row identity gives
+
+$$
+ 0\le q_+\log2-\Delta\log|k_j(\beta_i)|
+                                  +m_*\Delta\log2<0.
+$$
+
+Indeed, if $m_*\le1$, then $|k_j(\beta_i)|>7>2^{m_*+1}$.
+If $m_*\ge2$, the exceptional center is the reference
+$N=C_i+1$, so $C_i\ge14$, $m_*\le3$, and
+$|k_j(\beta_i)|>48>16$. These bounds justify the last strict
+inequality. The contradiction proves independence modulo torsion.
+
+The actual finite recentering, weighted balance and extremum
+arguments are [checked in Lean](../notes/weighted-relation-extrema-formalization.md).
+The embeddings and logarithm bounds are ordinary proofs. Because
+the conclusion holds for every canonical seed vector, public
+reseeding cannot produce a relation on this original list.
+Early factor exits and additional supplied atoms are separate.
+
+## 331. Acquire the complete quadratic atom list in the same field
+
+Retain the acquired field but enlarge its unit list. Put
+$A=JH(Y)(Y+t)$, so $F=2+L_0^2A$, and acquire the integer norm
+polynomial
+
+$$
+ R_F(C)=\mathrm{Res}_Y(F,Y^2+CY-1).
+$$
+
+It has degree $d$ and leading coefficient $(-1)^dF(0)\ne0$.
+Complete integer-root acquisition for $R_F-4$ and $R_F+4$
+therefore gives every integer target with norm $4$ or $-4$,
+without a height cutoff, in polynomial work. There are at most
+$2d$ targets. No additional target beyond the original $C_i$
+is assumed to exist.
+
+Every listed target is even. Indeed, reducing the resultant
+modulo two gives $R_F(C)\equiv C^d$, because
+$F(Y)\equiv(Y+1)^d$. Hence
+
+$$
+ D_C=\frac{Y^2+CY-1-L_0^2}{2}\in\mathbb Z[Y],\qquad
+ U_C=1-D_CA\in\mathbb Z[Y].
+$$
+
+The literal identity
+
+$$
+                   L_0^2U_C=(Y^2+CY-1)-D_CF
+$$
+
+proves integrality of the normalized quotient. Its norm is
+$R_F(C)/4=\pm1$. Multiplication by $U_C(\alpha)$ on the
+integer power basis has determinant $\pm1$, so an integer
+adjugate column acquires its inverse. Its modular image is
+$C$, since $L_0(1)\equiv1$ and $F(1)\equiv0$.
+The offset identity and the construction of an actual inverse
+from the integer coordinate column are
+[checked in Lean](../notes/normalized-ratio-units-formalization.md).
+The norm and determinant arguments remain ordinary.
+
+For $s\ge3$ the negative norm branch is empty. The integral
+polynomial $R_F(C)-4$ is divisible by
+$M(C)=\prod_i(C-C_i)$. At an additional even integer target,
+the factors are nonzero even integers; among three centers
+separated by at least four, one distance is at least six.
+Thus $|M(C)|\ge24$, whereas norm $-4$ would require
+$M(C)\mid-8$. Consequently there are at most $d$ total
+targets, and all additional ones are integer roots of the
+acquired quotient $(R_F-4)/M$, of degree $d-s$.
+
+A further sign restriction is useful, without claiming that it
+settles those roots. There is no target with $C\le0$. For
+positive even $C$ outside the original list, the negative root
+$z$ of $Y^2+CY-1$ satisfies $|F(z)|>2$. At its positive root
+$y$, one has
+
+$$
+ H(y)=y^s\prod_i(C_i-C),\qquad L_0(y)^2J(y)(y+t)>0.
+$$
+
+Norm magnitude four forces $|F(y)|<2$, and therefore
+$\prod_i(C_i-C)<0$. The
+[full catalogue proof](../notes/complete-normalized-quadratic-atoms.md)
+gives the endpoint bounds. Additional positive-norm targets in
+these remaining sign intervals are not classified.
+
+Supply a polynomial-size pool of public monomials
+$T_\nu=R^{b_\nu}$ in the original square images. Testing
+$\gcd(C-T_\nu,N)$ for every catalogue target and pool entry
+returns a proper factor or a full image match when present.
+Each matched unit retains the literal incidence column $b_\nu$.
+Its root expression uses the original saved roots; different
+representations are not assigned fresh independent roots.
+
+Acquire the enlarged unit-relation lattice and project it through
+these columns before saturation. Every catalogue, inverse and
+matching cost is polynomial in the expanded input and pool.
+The arithmetic target is a useful mean projected rank or a
+factor event for this complete operation. The original-list
+independence theorem does not settle the additional atoms.
+
+## 332. Acquire and compare actual common tensor components
+
+Full tensor pooling and selection of a common field component have
+different relation spaces. In a full rational tensor product,
+
+$$
+                    a_1\otimes\cdots\otimes a_m=1
+$$
+
+forces every $a_j$ to be rational. Choose bases beginning with
+one: the constant coordinates have product one, and every
+off-constant coordinate must vanish. For global units the
+rational factors are signs. Squaring a tensor relation therefore
+gives individual relations in all models. Its projected rational
+seed span is exactly the already pooled span. Diagonal copies
+instead give an intersection of the individual extendible spaces;
+their actual tensor seed incidence is $mI$.
+
+The [finite coordinate proof](../notes/full-tensor-relation-coordinates-formalization.md)
+checks this separation and the common-image kernel equivalence.
+Field bases, integrality and rational-rank consequences are ordinary.
+A full tensor of many fields also has its actual product dimension,
+which must be charged.
+
+For two acquired monic irreducible models $F_1,F_2$, with public
+roots $\rho_1,\rho_2$ modulo $N$, the common-component operation
+is polynomial in the two full descriptions. Put $D=d_1d_2$
+and $M=D(D-1)$. Trial division through $M+1$ handles small
+prime factors. Discriminant gcds return a factor or an explicit
+rejection unless both discriminants are units modulo $N$.
+
+In the integral tensor order, form $\gamma_c=\alpha+c\beta$
+for $c=0,\ldots,M$. Let $\Delta_c$ be the determinant of the
+coordinate matrix of $1,\gamma_c,\ldots,\gamma_c^{D-1}$.
+Over either prime residue field, two different tensor embeddings
+can collide at at most one value of $c$. There are at most
+$D(D-1)/2$ bad values per prime. Hence the menu gives a proper
+determinant gcd or a $\Delta_c$ coprime to $N$.
+
+The acquired adjugate gives literal transports
+$\Delta\alpha=A_1(\gamma)$ and
+$\Delta\beta=A_2(\gamma)$. Factor the degree-$D$ characteristic
+polynomial of $\gamma$ and evaluate its factors at
+$z=\rho_1+c\rho_2$. Squarefreeness in both residue characteristics
+makes the factor containing $z$ unique at each prime. Different
+indices give a proper gcd. Otherwise one common factor defines
+an acquired field containing both models, with transports
+$A_i(\theta)/\Delta$. All denominators are units modulo $N$,
+and all original atom images are preserved.
+
+There is an exact measure of the new relations in this selected
+field. Let $G_i$ be the two generated groups, with exponent maps
+$\Psi_i:\mathbb Z^{m_i}\to G_i$, actual relation lattices
+$\mathcal L_i=\ker\Psi_i$, and original-seed incidence maps $B_i$.
+Put $S=B_1\mathcal L_1+B_2\mathcal L_2$.
+For a common element $g=\Psi_1(v_1)=\Psi_2(v_2)$, define
+
+$$
+                         \chi(g)=B_1v_1-B_2v_2\pmod S.
+$$
+
+Changing representations changes this class by an old relation.
+Every common element supplies the joint relation $(v_1,-v_2)$,
+and every joint relation arises this way. Thus
+
+$$
+ \mathrm{im}(\chi)
+       =B\mathcal L_{\mathrm{joint}}/S.
+$$
+
+Its free rank is exactly the new rational seed rank. Even a large
+common unit group can have zero image here. For global unit rows,
+the new rank is at most the unit rank of the field intersection,
+and therefore at most $\gcd(d_1,d_2)-1$. Coprime model degrees
+also force the full tensor to have only one rational component;
+the earlier gcd exits remain separate.
+
+The [complete pair compiler](../notes/two-model-common-component.md)
+charges the finite primitive search, transports, relation acquisition
+and rejected guards. All choices are public and preserve the
+original conditional root fibers. A useful frequency of component
+mismatch or nonzero image of $\chi$ remains an arithmetic question.
+For either this operation or the catalogue in Section 331, the
+existing conditional mean-rank transfer still charges all work:
+$\mathbb E T_N\le(n+2)s\mu/\eta$. No estimate for $\eta$ follows
+merely from the tensor representation.

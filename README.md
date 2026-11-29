@@ -4,15 +4,20 @@ Exact algebraic methods for semiprime factorization, developed through mathemati
 
 The aim is an unconditional classical algorithm that recovers the factors of every semiprime $N=pq$ in polynomial expected bit work, measured in $n=\lceil\log_2 N\rceil$. A deterministic polynomial bound would also meet the aim; no unproved acquisition or progress assumption may remain in the final theorem.
 
-The latest [component count](notes/component-unit-seed-count.md)
-rules out the proposed reducible family with at least $s+1$ helpers,
-including every compatible nonconstant interpolant at the stated degree.
-A new [normalized-unit construction](notes/normalized-helper-ratio-source.md)
-acquires units by explicit polynomial inverses, proves helper independence,
-and preserves all original square-root fibers. Its actual projected relation rank is the next
-quantity to bound. Polynomial complete-proposal work and a mean rank
-of at least $n^{-g(n)}$ would give $n^{g(n)+O(1)}$ expected work;
-the construction alone does not establish that mean.
+The latest [quadratic catalogue](notes/complete-normalized-quadratic-atoms.md)
+acquires every atom $Y^2+CY-1$ with integer $C$ and norm $4$ or $-4$ in the
+constructed field, with normalized integral units, their acquired inverses,
+and complete matching
+against a supplied pool of original seed monomials. Its total work is
+polynomial in the expanded field and pool. This tests a complete candidate
+enlargement of the original list, whose zero relation rank is now proved
+for every seed vector.
+A [two-model compiler](notes/two-model-common-component.md) also acquires
+compatible tensor components after explicit discriminant guards and
+tests the actual new seed relations.
+The next estimate concerns useful mean rank from these completed
+operations. A mean of at least $n^{-g(n)}$ with polynomial complete
+proposal work would give $n^{g(n)+O(1)}$ expected work.
 
 ## The construction
 

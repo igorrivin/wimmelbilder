@@ -296,6 +296,8 @@ MODULES = (
     'PrimeHelperSelector',
     'ComponentUnitSeedCount',
     'NormalizedRatioUnits',
+    'WeightedRelationExtrema',
+    'FullTensorRelationCoordinates',
 )
 
 

@@ -12,6 +12,13 @@ It does not assert a useful relation rank or an improved factoring
 bound. The relevant output is an acquired field and a supplied unit
 list on which the exact relation algorithm can be run.
 
+The subsequent [complete rank proof](normalized-seed-relation-rank.md)
+shows that this original list has $g=s+h$ and zero seed-relation
+rank for every canonical seed vector. The field and unit compiler
+remain valid. The [complete quadratic catalogue](complete-normalized-quadratic-atoms.md)
+acquires possible additional atoms in this same field; their useful
+rank is a separate question.
+
 ## 1. A literal shared-factor unit compiler
 
 Let $L_0,L_1,A,D\in\mathbb Z[Y]$ and let $c$ be a nonzero integer.
@@ -368,20 +375,16 @@ approximates their logarithms.
 The acquired projected relation rank consequently simplifies to
 $r=s+h-g$. The full supplied group can still have rank $s+h$;
 helper independence does not establish a seed relation.
-Its actual generated rank can also be smaller than the full
-field unit rank, and the exact projected relation computation
-decides that remaining arithmetic question.
+The later independence theorem proves $g=s+h$ for this original
+list, strictly below the available full field unit rank but with
+no surplus among the supplied units themselves.
 
 This construction supplies an actual irreducible field and integral
-normalized units with the original seed fibers and independent
-helpers. It does not inherit the old automatic component-rank
-conclusion: compute the full generated-group rank on these supplied units, project
-the exact relation lattice to the original seeds, and charge all
-zero-rank trials. The next arithmetic estimate is a uniform positive
-mean for that acquired rank, or an arithmetic dependence mechanism
-among the supplied units implying it. The ambient-signature route
-just considered is closed for this construction. No helper count
-or normalization identity alone supplies the estimate.
+normalized units with the original seed fibers. The later weighted
+extremum argument proves that all the original seed and helper units
+are independent, so their projected relation rank is zero pointwise.
+No positive mean is sought for this original list. Additional atoms
+or genuinely new representations require their own relation analysis.
 
 ## 6. Relation to earlier equal-norm constructions
 
@@ -417,6 +420,7 @@ $$
 As before, at most $2u+1$ integer seed targets can be supported.
 Choosing the smaller component rules out that family's reducible
 event for even $s$ and $h\ge s+1$. The anchored construction in
-Sections 2--5 is presented directly as an irreducible-field source,
-with its actual projected-rank problem still explicit. Neither
-construction establishes a complete factoring-time improvement.
+Sections 2--5 is an acquired irreducible-field source. Its original
+projected rank is now settled by the independence theorem; the
+complete quadratic catalogue tests a larger list in that field.
+Neither construction establishes a complete factoring-time improvement.

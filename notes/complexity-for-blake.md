@@ -31,7 +31,8 @@ changes the conditional acquisition targets:
 
 | Acquired data or mean estimate | Readout or expected-work bound |
 |---|---|
-| [Normalized seed and helper units](normalized-helper-ratio-source.md) | Polynomial expected source work, explicit integral inverses, an Eisenstein field and independent helpers; all original square-root fibers retained; actual seed-relation rank $r=s+h-g$ still to be bounded |
+| [Complete normalized quadratic catalogue](complete-normalized-quadratic-atoms.md) | At most $d-s$ additional atoms for $s\ge3$ ($2d$ total in general), all normalizing to integral units with acquired inverses; complete matching and relation tests in polynomial expanded work; useful rank not yet bounded |
+| [Two acquired models in a common component](two-model-common-component.md) | Polynomial work with tensor dimension $D=d_1d_2$ and $D(D-1)+1$ primitive candidates; explicit discriminant rejection, factor exits and actual new seed-rank test |
 | A rank-$r\ge2$ relation matrix on one batch | Success at least $1-2^{-(r-1)}$, polynomial processing |
 | Conditional mean rank at least $\eta>0$ on $s$ seeds | At most $(n+2)s\mu/\eta$ using the single-relation state |
 | Conditional mean rank at least $1+\delta$, $\delta>0$ | At most $2(s-1)\mu/\delta$ using one batch per attempt |
@@ -65,8 +66,20 @@ The scale $k\asymp n/\log n$ comes from a previous coefficient-height
 threshold, as derived in the
 [direction-count note](direction-count-and-useful-rank.md).
 It neither supplies a useful completion probability nor lowers the
-complete algorithm bounds above. The normalized construction changes
-the unit acquisition, but still needs a bound on the actual mean rank.
+complete algorithm bounds above. The canonical normalized list now has
+[exactly zero seed-relation rank](normalized-seed-relation-rank.md):
+all $s+h$ supplied units are independent modulo torsion. This holds
+pointwise under every public retry law. Additional quadratic atoms and
+selected common components have their own acquired operations above.
+Neither their output count nor a shared field proves a useful rate.
+
+The [full-tensor calculation](full-tensor-relation-scope.md) shows that
+unselected tensor pooling gives only the already acquired rational
+seed span. In a selected common field, the new span is measured by
+the actual intersection representations modulo old seed relations.
+For global units its dimension is at most $\gcd(d_1,d_2)-1$.
+Coprime degrees also leave only one rational tensor component;
+earlier discriminant and determinant factor exits remain separate.
 
 The [uniform-bootstrap criterion](uniform-exponent-bootstrap.md)
 distinguishes that operation from a stronger reduction. A complete
