@@ -5,7 +5,26 @@ the arithmetic theorem still needed from the established reductions.
 All polynomial bounds sought there are uniform in the fixed input $N$;
 only the algorithm's randomness is averaged.
 
-The current [class-square construction](class-square-relation-acquisition.md)
+The [recursive bootstrap](recursive-factorization-bootstrap.md) now gives
+the reviewed external multilevel-descent bound below. Write
+$L_N[\alpha,c]=\exp((c+o(1))(\log N)^\alpha(\log\log N)^{1-\alpha})$.
+
+| Complete algorithm | Expected bit work for each fixed input | Effective degree in bit length $n$ |
+|---|---|---|
+| Local class-square factorer, extended to all integers | $L_N[1/2,1]$ | $O(\sqrt{n/\log n})$ |
+| $r$ fixed applications of the acquired recursive epoch | $L_N[1/2,2^{-r/2}]$ | Same square-root growth, smaller constant |
+| One uniformly closed recursive program | $L_N[1/3,10^{13}]$ | $O((n/\log n)^{1/3})$ |
+| Endpoint sought | $n^{O(1)}$ | A constant |
+
+The one-third bound uses the external arithmetic construction, with the
+recorded local normalization repair; it is not a new bound originating
+in this repository. Fixed-round asymptotics are not substituted at a
+growing round count: a separate strong induction pays the whole
+recursive tree. The displayed constant is conservative and does not
+give a practical finite-size estimate. Further recursive substitution
+alone retains the parent epoch's one-third scale.
+
+The starting [class-square construction](class-square-relation-acquisition.md)
 has complete expected cost
 $T_{\mathrm{base}}+\mathrm{poly}(n)(h/\rho+h^2)$.
 A raw factored-ideal source gives every class mass at least
@@ -194,6 +213,8 @@ output bits. These symbols are local to that row.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
+| [Uniform recursive bootstrap](recursive-factorization-bootstrap.md) | $L_N[1/3,10^{13}]$ expected bit work for every fixed integer input; each fixed preliminary round sends coefficient $c$ at scale $1/2$ to $c/\sqrt2$. | Reviewed external multilevel-descent construction, with its arithmetic inputs and a recorded tail normalization repair. Complete child calls, failed epochs and outer work are charged. This is an ordinary asymptotic proof, not a locally formalized complexity theorem or a practical finite-size bound. |
+| [General-input class-square factorer](quadratic-order-general-inputs.md) | $L_N[1/2,1]$ complete expected work, with termination on every random tape. | Proper invertible ideals in possibly nonfundamental quadratic orders preserve the source and ambiguous-form readout. The literal primitive ideal-product identity is Lean-checked; the order, counting, probability and runtime arguments are ordinary. |
 | [Raw ideal classes and smooth squares](class-square-relation-acquisition.md) | $\exp((1+o(1))\sqrt{\log N\log\log N})$ complete expected bit work for every fixed semiprime. More explicitly, $T_{\mathrm{base}}+\mathrm{poly}(n)(h/\rho+h^2)$. | Exact raw ideal weights, a uniform ellipse-annulus count, publicly certified split bins and cancellation of the square-class index give the density. Conditional full squaring fibers give success at least $1/3$ per fresh block. Acquisition, rejected proposals and sparse elimination are charged. The ordinary proof matches the established comparison coefficient; the finite class-square cancellation is checked separately in Lean. |
 | [Factored drawers for a thinner window](thin-window-factored-drawers.md) | $\mathrm{poly}(n)(1+\sqrt N/H^{3/4})$ expected acquisition for $C\sqrt N\log N\le H<N/2$. With separated bins, total factoring work is this factor times $\exp((\sqrt2+o(1))\sqrt{\log H\log\log H})$. | Factored-denominator proposals, indexed CRT roots, exact progression counts and all rejections are charged. Nonunit denominators return a factor and dominate a virtual complete reference draw. Integer-square residues are removed; the remaining reference has full four-root fibers and constant distortion. The finite two-root and dyadic-divisibility bounds are Lean-checked. The complete construction and cost are ordinary; its optimized leading factoring bound is unchanged. |
 | [Sparse square-relation kernel](sparse-square-relation-kernel.md) | $T_{\mathcal F}+\widetilde O(h(A_H+\mathrm{poly}(n))/\rho_H+h^2\mathrm{poly}(n))$ complete expected work; the retuned classical window gives $\exp((2/\sqrt3+o(1))\sqrt{\log N\log\log N})$. | Save actual matrix powers and compute coordinate recurrences over $\mathbb F_2$. A zero-row extension forces a vector outside the image and yields a verified nonzero kernel vector. Collect $h+1$ independent accepted relations per trial and discard the block after failure, preserving success $1/2$. Matrix access, full exponent acquisition, rejected proposals and retries are charged. Algorithm and cost proof are ordinary; the finite padded-operator kernel is checked separately in Lean. |

@@ -8,7 +8,7 @@ The endpoint is one public classical algorithm that, for **every fixed
 semiprime** $N$, returns a verified proper divisor almost surely with
 expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Only internal
 randomness is averaged. A deterministic polynomial bound also suffices.
-The current constructive branch uses
+The starting constructive branch uses
 [class squares](class-square-relation-acquisition.md). A raw ideal
 source spreads controlled mass across all classes, without computing
 or normalizing by the class number. Pairing oriented prime words within
@@ -21,7 +21,22 @@ The fresh dependency produces a factor with probability at least $1/3$.
 These stages have ordinary proofs with all acquisition charged; the
 finite group cancellation is separately formalized.
 
-The next critical step is the
+The [acquired recursive bootstrap](recursive-factorization-bootstrap.md)
+now uses this factorer on arbitrary integer inputs inside the reviewed
+external multilevel-descent construction. Its fully charged recurrence
+closes at $L_N[1/3,10^{13}]$ for one fixed program; fixed rounds first
+reduce the $L_N[1/2,c]$ coefficient by $1/\sqrt2$ each time. The external
+arithmetic proof has the recorded local normalization repair. Lean
+checks the finite ideal-product and group identities, not that analytic
+theorem or the complete complexity bound.
+
+The next scale improvement must reduce the whole parent epoch,
+including its base, field pool, columns and square certification.
+Recursive substitution alone retains the current one-third scale.
+The [focused recurrence](polynomial-critical-step.md#15-an-acquired-bootstrap-and-the-parent-cost)
+states the paid child bounds and the precise next work.
+
+A separate critical step is the
 [restricted ideal-annulus contraction](polynomial-critical-step.md#14-class-squares-and-the-next-integer-contraction).
 Its input is the canonical ideal pair $(q,b)$, and its predicate tests
 smoothness of the reduced square. Exact integer prefix counts would
@@ -31,10 +46,12 @@ on the complete acquisition of those counts, including their shared
 representation and all failures. With a polynomial base, polynomial
 expected acquisition would complete this chain.
 
-Simply lowering the accepted norm cutoff introduces a factor
-$\sqrt{|D|}/H$ in the present source. Repeated form reduction preserves
-$D$, and this $D$ is already fundamental, so removing a conductor does
-not reduce it. The bootstrap must alter the restricted acquisition.
+Within the class-square alternative, simply lowering the accepted norm
+cutoff introduces a factor $\sqrt{|D|}/H$ in the present source.
+Repeated form reduction preserves $D$. On the original squarefree
+semiprime inputs, this $D$ is already fundamental, so removing a
+conductor does not reduce it. This alternative must alter the
+restricted acquisition.
 The [earlier window-refinement ledger](polynomial-critical-step.md#12-what-a-repeatable-window-refinement-would-have-to-achieve)
 remains a priced alternative. Its acquired factored-drawer proposal
 improves thin-window sampling, but still optimizes at the two-thirds

@@ -1,6 +1,6 @@
 # The polynomial critical step: joint acquisition
 
-**The current construction targets square relations with a preserved conditional root law.** Section 11 records its paid batch construction and the next tensor target. The original collar route remains a separate exact representation: fine collars isolate the unique factor pair, and the reviewed divisor-prefix engine acquires their prefix counts in $2^{O(n/\sqrt{\log n})}$ bit work without enumerating the pieces. Its remaining task is joint acquisition. Small final candidate mass alone does not give it.
+**The current construction targets square relations with a preserved conditional root law.** The acquired recursive bootstrap in Section 15 lowers its effective degree to $O((n/\log n)^{1/3})$, using the reviewed external multilevel construction. Improving that scale now requires a cheaper complete parent epoch. Section 14's restricted class-square count remains an alternative. The original collar route retains its separate exact representation and the reviewed $2^{O(n/\sqrt{\log n})}$ joint prefix evaluator.
 
 The endpoint is one finite public classical program and universal constants $C,k$ such that, for **every fixed semiprime** $N$, it returns a verified proper divisor almost surely with expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Expectation uses only internal randomness. Even inputs and perfect squares are handled first by elementary polynomial work. This endpoint is still open.
 
@@ -853,3 +853,62 @@ predicate at one supplied pair is only a local operation. This
 restricted arithmetic sum is the next construction to improve. The
 older two-interval refinement in Section 12 remains a separate route
 to the same endpoint.
+
+## 15. An acquired bootstrap and the parent cost
+
+The [general-input extension](quadratic-order-general-inputs.md) supplies
+a complete factorer with expected work $L_N[1/2,1]$, even when recursive
+inputs are not semiprimes. Primitive ideals in nonmaximal quadratic
+orders obey the same inverse identity and unramified norm count. The
+finite product identity is Lean-checked; the probability and complete
+cost proof are ordinary.
+
+The reviewed [external multilevel construction](https://crypto.sjtu.edu.cn/factoring.pdf)
+now gives an actual operation $\mathcal B$ on that factorer. With
+$\Lambda(N)=(\log N)^{1/3}(\log\log N)^{2/3}$, its complete recurrence is
+
+$$
+ \overline T_{\mathcal B(A)}(N)\le\mathrm{poly}(n)
+ \left[f_0(N)+f_1(N)\overline T_A(\lceil\sqrt{2N}\rceil)
+       +f_2(N)\overline T_A(\lceil N^{10^{-6}}\rceil)\right],
+ \qquad \log f_i\le(a_i+o(1))\Lambda(N).
+$$
+
+Here $\overline T_A$ is the maximum fixed-input mean over smaller
+integers. The exact $a_i$, arithmetic input review and local tail repair
+are in the [bootstrap proof](recursive-factorization-bootstrap.md).
+Every auxiliary call runs to completion with fresh coins. Conditional
+expectations charge its actual input and duration. Failed epochs,
+reconstruction and the outer factor tree are included.
+
+One round sends $L_N[1/2,c]$ to $L_N[1/2,c/\sqrt2]$.
+For one recursively closed program, strong induction instead uses
+
+$$
+ C>\max\left\{a_0,\frac{a_1}{1-2^{-1/3}},
+                         \frac{a_2}{1-10^{-2}}\right\}.
+$$
+
+The source's $C=10^{13}$ satisfies this with slack. This establishes
+its $L_N[1/3,10^{13}]$ bound in the present composition. No
+input-dependent substitution into a fixed-round error term is used.
+
+The next improvement has a concrete acceptance test: change the parent
+construction so that direct work and recursive call multiplicities
+are $\exp(o(\Lambda(N)))$, while retaining the actual prescribed-parent
+and requested-child success law. This includes the factor base, field
+pool, column dimension and square certification. Reducing only the
+cost of one supplied relation search leaves other terms at the current
+scale. The positive profiles in the probability proof do not yet
+constitute an executable shared evaluator. The canonical class-square
+contraction in Section 14 remains an alternative to changing this epoch.
+
+The [parent-scale calculation](multilevel-parent-scale.md) makes the
+parameter issue explicit. Writing $L=\log N$ and $b=\log B$, the
+retained operations charge the maximum of $b$, $d\log(d+1)$ and
+$(L/(db))\log(2+L/(db))$. Its infimum is
+$\Theta(L^{1/3}(\log L)^{2/3})$. These terms respectively price the
+written base, the current unconditional certificate prime, and rational
+smoothness rejection. One must change an operation before parameter
+optimization can lower that scale; the calculation does not constrain
+all algorithms or all early factor exits.

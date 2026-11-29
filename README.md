@@ -6,7 +6,7 @@ The aim is an unconditional classical algorithm that recovers the factors of eve
 
 ## The construction
 
-The current construction samples factored ideals, squares their classes,
+The starting construction samples factored ideals, squares their classes,
 and tests the reduced leading coefficients for smoothness. An elementary
 annulus count gives every class a controlled raw probability. Pairing
 prime words within square classes loses a factor that cancels exactly
@@ -18,11 +18,23 @@ prices the multiplier, ideal source, rejected proposals and factor readout.
 This improves our preceding coefficient $2/\sqrt3$ to $1$, matching
 the established Lenstra–Pomerance comparison.
 
-The next bootstrap target is to acquire smooth reduced squares directly
-by counting canonical ideal pairs $(q,b)$, while preserving their full
-squaring fibers. The current raw source and its factor probability are
-proved; evaluating that restricted integer count more cheaply is the
-[next contraction](notes/polynomial-critical-step.md#14-class-squares-and-the-next-integer-contraction).
+An actual [recursive bootstrap](notes/recursive-factorization-bootstrap.md)
+now composes that general-input factorer with the reviewed external
+multilevel-descent construction. One round changes the square-root-scale
+coefficient $c$ to $c/\sqrt2$. Uniform recursive closure gives the
+external bound
+$\exp((10^{13}+o(1))(\log N)^{1/3}(\log\log N)^{2/3})$.
+Its effective degree is $O((n/\log n)^{1/3})$ instead of
+$O(\sqrt{n/\log n})$. The ordinary proof includes the auxiliary calls,
+retries and a corrected intermediate tail estimate; the Lean scope is
+the finite algebraic components. This is an asymptotic bound, with no
+finite-size efficiency claim.
+
+The next scale improvement must reduce the complete parent epoch,
+including relation acquisition, base and column dimensions, and square
+certification. The
+[restricted ideal-pair count](notes/polynomial-critical-step.md#14-class-squares-and-the-next-integer-contraction)
+remains an alternative that preserves full squaring fibers.
 The thinner-window and tensor constructions below remain alternative
 routes to the same polynomial expected-work endpoint.
 

@@ -8,15 +8,20 @@ Thanksgiving, 2026
 
 Let `N = pq`, where `p` and `q` are distinct odd primes, and let `n = bitlength(N)`. We consider public computations using `N` and auxiliary parameters, without being given either factor.
 
-Sections 241–245 develop the current square-relation construction.
+Sections 241–246 develop the current square-relation construction.
 Shared smoothness tests and a sparse dependency computation first
 compose with the classical small-square sampler. Section 245 changes
 the source to factored ideals and reduced class squares. A uniform
 annulus count and cancellation of the square-class index give complete
 expected work
 $\exp((1+o(1))\sqrt{\log N\log\log N})$.
-The next acquisition target is the ideal annulus restricted by
-smoothness of its reduced square, with its full squaring fibers retained.
+Section 246 extends the starting factorer to all recursive integer
+inputs and composes it with the reviewed external multilevel-descent
+construction. One round sends $L_N[1/2,c]$ to $L_N[1/2,c/\sqrt2]$;
+uniform closure gives its $L_N[1/3,10^{13}]$ bound. The next scale
+improvement must reduce the whole parent epoch. The ideal annulus
+restricted by smoothness of its reduced square, with its full squaring
+fibers retained, remains a separate acquisition target.
 The thinner-window construction and the earlier routes below remain
 alternative arithmetic representations.
 
@@ -18908,3 +18913,186 @@ the factor law. Acquiring these counts with a polynomial base and
 polynomial expected total work would complete this route. The present
 proof acquires the raw source and prices its rejection; the restricted
 count is the next arithmetic sum to evaluate more cheaply.
+
+## 246. A complete recursive bootstrap
+
+Write
+
+$$
+ L_N[\alpha,c]=\exp\!\left((c+o(1))
+                 (\log N)^\alpha(\log\log N)^{1-\alpha}\right).
+$$
+
+The class-square factorer supplies the starting bound $L_N[1/2,1]$.
+To use it recursively, we first need the same statement for arbitrary
+integer inputs. We can then compose it with the actual multilevel epoch
+in [*Provable Integer Factorization via Multilevel Descent: Approaching
+Heuristic Bounds*](https://crypto.sjtu.edu.cn/factoring.pdf), dated
+26 November 2026. The resulting $L_N[1/3,10^{13}]$ bound is supplied by
+that external construction. We give the composition and cost argument
+here; the [input review](../notes/recursive-factorization-bootstrap.md)
+records the arithmetic checks and a local normalization repair.
+
+First let $N$ be any odd composite which is not a perfect power. With
+the known multiplier from Section 245, $D=-cN$ or $-4cN$ is a negative
+discriminant, possibly nonfundamental. Work in the group of proper
+invertible ideals of $\mathcal O_D$. For a primitive form $(a,b,c_0)$,
+put $x=(-b+\sqrt D)/2$ and $I=(a,x)$. Since
+$x^2+bx+ac_0=0$, the literal product $I\overline I$ is contained in
+$a\mathcal O_D$ and contains $a^2,ab,ac_0$. A Bézout equation for
+$\gcd(a,b,c_0)=1$ gives
+
+$$
+                  I\overline I=a\mathcal O_D.
+$$
+
+The [Lean proof](../formalization/Wimmelbilder/PrimitiveOrderIdeal.lean)
+derives both inclusions and the integer Bézout equation, without an
+invertibility premise. Fractional-ideal invertibility follows in the
+ordinary application. Ideals of norm coprime to $D$ still have the same
+primitive-vector parametrization, local orientations and annulus count.
+The small-norm injection and square-map cancellation from Section 245
+therefore apply. The ambiguous-form theorem for arbitrary negative
+discriminants maps the two-torsion group with equal fibers onto the
+coprime factorizations of the odd part of $D$. Half separate any chosen
+two distinct primes of $N$. The ratio-two conditional law thus retains
+factor probability at least $1/3$.
+
+Primality, powers and even factors are handled first. Interleave each
+remaining class split, one bit-machine step at a time, with trial
+division. This ensures termination on every random tape while at most
+doubling its expected work. Recursive splitting produces at most
+$2\,\mathrm{bitlength}(N)-1$ outer calls, so the coefficient-one bound
+survives complete factorization. The
+[general-input proof](../notes/quadratic-order-general-inputs.md)
+gives the nonfundamental-order count, readout and stopping details.
+
+Now let $A$ be any correct complete factorer with every-tape termination.
+The external epoch uses $A$ only for exact prime lists of auxiliary
+integers. Give each call fresh coins and canonicalize its output. Its
+two input types have sizes at most
+
+$$
+       b_s(N)=\lceil\sqrt{2N}\rceil,
+       \qquad b_v(N)=\lceil N^{10^{-6}}\rceil,
+       \qquad 2\le m<N.
+$$
+
+Let $\Lambda(N)=(\log N)^{1/3}(\log\log N)^{2/3}$.
+The direct work and call-count bounds satisfy
+$\log f_i(N)\le(a_i+o(1))\Lambda(N)$, where
+
+$$
+ a_0=1\,030\,992\,164\,870,\qquad
+ a_1=25\,789\,803\,908,\qquad
+ a_2=51\,559\,607\,694.
+$$
+
+All field acquisition, failed trees, columns, precision and square
+reconstruction are included. For every sufficiently large admitted
+input, each fresh epoch has conditional success probability at least
+$1/128$. Writing
+$\overline T_A(x)=\max_{2\le m\le x}\mathbb E T_A(m)$, condition
+immediately before each call. Its input is then fixed. Summing the
+conditional means over the capped call positions and over the
+geometrically decreasing probabilities of reaching successive epochs
+gives
+
+$$
+ \overline T_{\mathcal B(A)}(N)\le\mathrm{poly}(n)
+ \left[f_0(N)+f_1(N)\overline T_A(b_s(N))
+                 +f_2(N)\overline T_A(b_v(N))\right].
+$$
+
+Duration and success need not be independent. The functions $f_i$ may
+be replaced by nondecreasing upper envelopes when bounding the outer
+factor tree, without changing their leading coefficients.
+
+For $\Psi(N)=\sqrt{\log N\log\log N}$, we have
+$\Lambda=o(\Psi)$, $\Psi(b_s)/\Psi\to1/\sqrt2$ and
+$\Psi(b_v)/\Psi\to10^{-3}$. One application therefore sends
+$L_N[1/2,c]$ to $L_N[1/2,c/\sqrt2]$. This proves the improvement
+for each fixed number of rounds. Uniform closure requires a separate
+argument.
+
+Use the same procedure on every strictly smaller auxiliary input.
+The source's finite integer guards eventually pass; only their finitely
+many failing sizes use the starting factorer. Large even, perfect-power
+and small-factor cases use preprocessing and this same recursive
+procedure on the smaller factors or base. A persistent trial-divisor
+counter advances after failed finite epochs. Direct routine caps include
+finite-interval fair-bit sampling; a timeout rejects the epoch. Coupling
+to the ideal draws pays this failure without conditioning their law on
+completion. Induction on the input gives every-tape termination.
+
+For the expectation, choose a nondecreasing comparison
+$\phi(N)\sim\Lambda(N)$. Since
+$\phi(b_s)/\phi\to2^{-1/3}$ and
+$\phi(b_v)/\phi\to10^{-2}$, the recurrence closes whenever
+
+$$
+ C>\max\left\{a_0,\frac{a_1}{1-2^{-1/3}},
+                         \frac{a_2}{1-10^{-2}}\right\}.
+$$
+
+The choice $C=10^{13}$ has positive slack. Fix the slack and a large
+threshold before choosing the induction multiplier. Enlarge that
+multiplier to cover the complete costs and local split costs of the
+finite smaller set. Each local split includes its complete auxiliary
+factorizations, whose inputs satisfy the strong-induction hypothesis.
+The subsequent outer proper-factor calls form a tree with at most
+$2n-1$ nodes. Its polynomial overhead is absorbed by the slack.
+This proves the stated expected bound for one fixed program.
+
+The arithmetic concentration input needs one explicit correction.
+In the source's display (C.34), a crude bound on discarded values is
+absolute; normalization by the smooth density needs an additional
+$c_{\min}^{-1}$. With its notation, a sufficient replacement is
+
+$$
+ \frac{|\mathbb Ef_P-\mathbb ED_P^U|}{c_P}
+ \ll dD^{C_0}\eta+
+ \frac{Cd}{c_{\min}}
+       \left(z^CU^{-1/\log z}+Uz/X_P+y^{-C_X}\right)
+       +\frac{2\epsilon_1}{c_{\min}}.
+$$
+
+Here $D=\log N/\log\log N$ is the source's size parameter.
+Its bound $c_{\min}\ge e^{-C_\rho\Lambda}$, the choice
+$C_U>C_\rho+2$ and its existing $b_0C_X>2C_\rho+20$ absorb this
+factor. The [termwise estimate](../notes/multilevel-concentration-input-review.md)
+preserves the required concentration and cost exponents.
+
+In bit length, the bootstrap changes the effective degree from
+$O(\sqrt{n/\log n})$ to $O((n/\log n)^{1/3})$.
+The next change must reduce the complete parent epoch: relation
+acquisition, factor base, field pool, columns and square certification.
+The same recursion alone retains their one-third scale. This conclusion
+concerns the acquired bound, and is not a lower bound against other
+constructions. The analytic descent and complete complexity proof in
+this section are ordinary; the new Lean result is precisely the finite
+ideal-product identity above.
+
+The retained parent operations also explain why parameter tuning alone
+does not lower this scale. Set $L=\log N$ and $b=\log B$.
+Writing the base costs $\exp(\Omega(b))$. The current unconditional
+certificate uses a prime of at least $(2d)!$ bits. Uniform geometric
+proposals must pass the rational $B$-smoothness test with parameter
+$u\ge L/(db)+5-O(1/b)$ (and $+6$ at internal levels); within the reviewed smooth-number range,
+$\log(1/\rho)=(1+o(1))u\log u$. These retained charges give the ledger
+
+$$
+ \Phi_L(d,b)=\max\left\{b,d\log(d+1),
+           \frac{L}{db}\log\left(2+\frac{L}{db}\right)\right\}.
+$$
+
+Its infimum is $\Theta(\Lambda)$, where
+$\Lambda=L^{1/3}(\log L)^{2/3}$. Indeed suppose
+$E=\Phi_L(d,b)\le\Lambda$. If $d<L^{1/4}$, the third term exceeds
+$\Lambda$ eventually. Otherwise $d\le4E/\log L$, so
+$u=L/(db)\ge L\log L/(4E^2)\ge L^{1/4}$ eventually. Thus
+$E\ge L(\log L)^2/(16E^2)$. Conversely
+$d\asymp(L/\log L)^{1/3}$ and $b\asymp\Lambda$ make every term
+$O(\Lambda)$. The [operation-level derivation](../notes/multilevel-parent-scale.md)
+specifies the proposal and certificate scope. It guides the next change
+to those operations and asserts no lower bound for general factoring.

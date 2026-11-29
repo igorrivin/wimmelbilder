@@ -1609,7 +1609,19 @@ prime-density, factor-readout and complexity proofs. In particular,
 the arithmetic bound $B=2^J$ remains an explicit input to this finite
 group theorem.
 
-The library now has 245 theorem-bearing modules
+## Primitive ideals in an arbitrary quadratic order
+
+[PrimitiveOrderIdeal](Wimmelbilder/PrimitiveOrderIdeal.lean) derives
+the literal product identity
+$\langle a,x\rangle\langle a,-b-x\rangle=\langle a\rangle$
+from $x^2+bx+ac=0$ and an integer gcd condition. Both product inclusions
+and the three-term Bézout equation are proved. The
+[scope record](../notes/primitive-order-ideal-formalization.md)
+separates these six checked algebraic statements from the ordinary
+quadratic-order construction, general-input factorer and recursive
+complexity proof. No invertibility premise is supplied.
+
+The library now has 246 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

@@ -7,12 +7,20 @@ derivations. **The unconditional polynomial-time theorem is not proved.**
 The missing acquisition theorem below can contain the full unresolved
 difficulty; calling it one obligation does not make it a routine step.
 
-The active [class-square route](class-square-relation-acquisition.md)
+The starting [class-square route](class-square-relation-acquisition.md)
 now has complete expected bound
 $\exp((1+o(1))\sqrt{\log N\log\log N})$.
 Its raw ideal source, split-bin multiplier test, smooth-square density,
 conditional factor law and sparse dependency all have paid constructions.
-The next task is to acquire the same factored-ideal annulus restricted
+The [recursive bootstrap](recursive-factorization-bootstrap.md) extends
+it to arbitrary recursive inputs and uses the reviewed external epoch
+to reach $L_N[1/3,10^{13}]$. The next scale improvement must reduce
+that epoch's complete parent work and call multiplicities, including
+base, pool, column and certification costs. The external arithmetic
+estimates and their local normalization repair are ordinary proofs;
+the full algorithm is not Lean-certified.
+
+An alternative task is to acquire the same factored-ideal annulus restricted
 to smooth reduced squares more cheaply, preserving the full squaring
 fibers. The [specific integer count](polynomial-critical-step.md#14-class-squares-and-the-next-integer-contraction)
 identifies its input and predicate. The earlier window refinement,
@@ -36,6 +44,7 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 
 | Route edge | What is already proved | What still needs a proof |
 |---|---|---|
+| Complete auxiliary factorer → acquired recursive epoch → uniform closure | Child inputs are at most $\lceil\sqrt{2N}\rceil$ or $\lceil N^{10^{-6}}\rceil$; all direct work, calls and retries are charged. The reviewed external construction closes at $L_N[1/3,10^{13}]$. | Lower the whole parent scale, preserving its actual conditional success law; repeating the same recursion does not remove that cost |
 | Raw ideal class → smooth reduced square → factor | Equal raw ideal weights and a uniform annulus count give controlled mass in every class; same-genus word loss cancels against square-map preimages. A paid multiplier test supplies split bins, and sparse dependencies have factor probability at least $1/3$. Complete coefficient: $1$. | Acquire the restricted canonical ideal-pair count more cheaply, retaining full squaring fibers; for a polynomial base, polynomial total acquisition would suffice |
 | Fresh square roots → verified factor | Shared smoothness testing, the separated-bin density estimate and deterministic sparse kernel give complete cost $T_{\mathcal F}+\widetilde O(h(A_H+\mathrm{poly}(n))/\rho_H+h^2\mathrm{poly}(n))$; each fresh exact-uniform block splits with probability $1/2$ | Improve the next row's acquired window cost while preserving its factor-or-reference law |
 | Factored drawers → thinner-window reference | Exact indexed-root and progression proposals give expected $\mathrm{poly}(n)(1+\sqrt N/H^{3/4})$ acquisition above $C\sqrt N\log N$; direct raw smooth acceptance gives complete factoring cost $\mathrm{poly}(n)(h\mathcal W/G+h^2)$ without a population hypothesis | Reduce the capacity to $\mathcal W\le H\,\mathrm{poly}(n)$ at the terminal width, with all proposal costs and the factor-or-reference coupling retained; the present bound still optimizes at the two-thirds scale |
@@ -54,9 +63,13 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 | Native entries → target coefficient | Every supplied rational quadratic entry on a bounded rational polygon has a polynomial-bit approximation algorithm | Acquire the original coefficient or inverse-window count jointly |
 | Tensor description → cheaper readout | Exact local tensors, shared recurrences and several finite identities are available | Construct and bound the entire requested contraction, including intermediate data |
 
-The active chain is **factored ideal source → smooth reduced squares
-→ sparse dependency → ambiguous form → verified factor**. Its
-restricted source acquisition is the next contraction to improve.
+The active continuation is **complete general-input factorer → acquired
+recursive epoch → uniform closure**. Its next target is the complete
+parent cost, with the retained operations priced by the
+[parent-scale balance](multilevel-parent-scale.md).
+The underlying **factored ideal source → smooth reduced squares
+→ sparse dependency → ambiguous form → verified factor** remains
+available; improving its restricted source acquisition is an alternative.
 The alternative **paid window refinement → square relations → factor**
 and **fine public collars → separating interval queries → unranking**
 retain their separate complete bounds. The earlier **public roots →
