@@ -33,6 +33,14 @@ yet give a smaller complete exponent or explicit leading constant.
 The [remaining value balance](algebraic-value-acquisition-scale.md)
 comes from the algebraic smoothness search itself.
 
+The [pooled residual kernel](gcd-free-ideal-refinement.md) is now also
+acquired in polynomial work in the supplied field and atom data, with
+no norm or determinant factorization. Its actual rank defect
+$m-\mathrm{rank}_{\mathbb Q}(VC)$ gives a sufficient stopping test
+for an odd relation. A fixed-input growth bound under fresh row
+acquisition remains to be proved; the complete-algorithm table above
+is unchanged.
+
 The starting [class-square construction](class-square-relation-acquisition.md)
 has complete expected cost
 $T_{\mathrm{base}}+\mathrm{poly}(n)(h/\rho+h^2)$.
@@ -222,6 +230,8 @@ output bits. These symbols are local to that row.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
+| [Pooled residual-ideal kernel](gcd-free-ideal-refinement.md) | Deterministic polynomial bit work in the supplied fields, atoms, row exponents and written terminal support | Integral saturation and coprime ideal refinement acquire the exact outside-support kernel without integer factorization. The acquired rank defect is monotone under genuine fresh rows; no positive expected drift is claimed. Eight finite kernel identities are Lean-checked; ideal acquisition and costs are ordinary. |
+| [Divisor-block modular transition](divisor-block-modular-kernel.md) | Expected $\exp(O(L^{2/9}(\log L)^{7/9}))=\exp(o(\Lambda))$ per rational transition at the current parameters, where $L=\log N$ and $\Lambda=L^{1/3}(\log L)^{2/3}$ | Exact geometric counts, smaller-operand factorizations and a divisor-count correction give a uniform invariant law. Initialization, improved mixing and the fixed-field predicate remain; a full joint step can retain $\exp(O(\Lambda))$ norm-factor work. Ordinary proof; no complete-bound improvement. |
 | [Shared-atom S-unit readout](s-unit-relation-readout.md) | Deterministic polynomial work in the complete atom descriptions, direct-product algebra and binary row exponents; an odd relation gives factor probability at least $1/2$ under the retained fresh private-root law. | Literal signed descent makes the represented rows S-units. Lenstra–Silverberg acquires the atom relation lattice; an integer-kernel projection gives the full row lattice. No factorial-size character primes or expanded row powers. Acquisition, rank and probability proofs are ordinary; finite product and root identities are Lean-checked. |
 | [Exact tilted smooth-shell source](tilted-smooth-shell-source.md) | Expected $\mathrm{poly}(k)$ bit work for a uniform factored smooth integer in $(X,2X]$, where $X,B\ge2$, $k=\mathrm{bitlength}(X)$, $k^4\le B$ and $B^{\mathrm{bitlength}(k)}\le X$. | Poisson thinning over integer marks avoids enumerating primes; a finite tilt grid and unconditional saddle-point estimates give inverse-polynomial acceptance. Complete fair-bit and precision costs are charged. This is a marginal sampler; the modular-window and fixed-field conditions remain. Ordinary proof. |
 | [Uniform recursive bootstrap](recursive-factorization-bootstrap.md) | $L_N[1/3,10^{13}]$ expected bit work for every fixed integer input; each fixed preliminary round sends coefficient $c$ at scale $1/2$ to $c/\sqrt2$. | Reviewed external multilevel-descent construction, with its arithmetic inputs and a recorded tail normalization repair. Complete child calls, failed epochs and outer work are charged. This is an ordinary asymptotic proof, not a locally formalized complexity theorem or a practical finite-size bound. |

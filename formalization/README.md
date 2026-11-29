@@ -1633,7 +1633,18 @@ $\mathbb Z/N\mathbb Z$. The
 distinguishes these eleven checked identities from literal ideal descent,
 S-unit rank, relation-lattice acquisition, probability and bit complexity.
 
-The library now has 247 theorem-bearing modules
+## Exact kernels for pooled valuations
+
+[PooledValuationKernel](Wimmelbilder/PooledValuationKernel.lean)
+derives the exact kernel of retained valuation rows and opaque singleton
+coordinates, then preserves it through the saved row-exponent matrix.
+It also proves $\ker(WE)=\ker(E)$ when each basis column of $W$ has
+a nonzero private label, the finite identity used after coprime ideal
+refinement. The [scope record](../notes/pooled-valuation-kernel-formalization.md)
+separates these eight checked statements from ideal saturation,
+refinement, integer-kernel acquisition, rank, probability and costs.
+
+The library now has 248 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

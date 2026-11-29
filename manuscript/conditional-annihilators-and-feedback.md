@@ -8,7 +8,7 @@ Thanksgiving, 2026
 
 Let `N = pq`, where `p` and `q` are distinct odd primes, and let `n = bitlength(N)`. We consider public computations using `N` and auxiliary parameters, without being given either factor.
 
-Sections 241–248 develop the current square-relation construction.
+Sections 241–250 develop the current square-relation construction.
 Shared smoothness tests and a sparse dependency computation first
 compose with the classical small-square sampler. Section 245 changes
 the source to factored ideals and reduced class squares. A uniform
@@ -32,6 +32,12 @@ Section 248 acquires an exact smooth marginal in polynomial expected
 work and identifies its remaining joint modular and field-value
 conditions. The complete one-third bound remains available; the next
 scale improvement requires cheaper joint acquisition.
+Section 249 acquires the exact residual kernel of unfinished rows by
+coprime ideal refinement and gives a public rank-defect stopping test.
+Section 250 constructs a reversible divisor-block transition for the
+rational modular window. Their next probability questions are the
+growth of the rank defect and, on the alternative sampler route,
+joint initialization and mixing with all work charged.
 
 Sections 202–209 give a binomial contraction route. A public cutoff law
 produces a factor with probability at least $1/4$ when its one boundary
@@ -19339,3 +19345,201 @@ acts: fields, rows, atoms, binary exponents and failed attempts. An
 expected bound on data length alone is insufficient for a polynomial
 of that random length; the resulting expected total work is the
 quantity to bound.
+
+## 249. Cancel partial rows before completing them
+
+The preceding readout does not require every row to finish its descent
+separately. We can acquire all combinations that cancel the remaining
+ideal valuations across a supplied pool. The acquisition is polynomial
+in the full written pool, without factoring either atom norms or
+pairwise point determinants. It uses classical ideal refinement,
+specialized to the terminal support already present in the construction.
+
+Work first in one field. If $f$ has leading coefficient $A$ and
+root $\alpha$, use $\beta=A\alpha$ and the explicit order
+$\mathcal O=\mathbb Z[\beta]$. Its defining polynomial
+$A^{d-1}f(T/A)$ is monic integral. An original atom
+$\xi_P=a-b\alpha$ gives the integral ideal
+
+$$
+ I_P=(Aa-b\beta)\mathcal O,
+ \qquad \mathcal N(I_P)=[\mathcal O:I_P]
+                  =|A|^{d-1}|F(P)|.
+$$
+
+Let $T_S=|D|\prod_{p\le B}p$, where $D=eA\mathrm{disc}(f)$.
+This written integer contains every prime dividing the order
+discriminant. The base and this product are charged at their actual
+sizes. No maximal order is computed.
+
+For $M=\mathrm{bitlength}(\mathcal N(I_P))$, form the integral
+saturation
+
+$$
+ J_P=\{x\in\mathcal O:T_S^Mx\in I_P\}
+                  =\mathcal O\cap T_S^{-M}I_P.
+$$
+
+In the finite additive group $\mathcal O/I_P$, every strict increase
+in the kernel of multiplication by $T_S^k$ at least doubles its
+size. Equality at one step forces stabilization. Thus step $M$ has
+removed exactly the primary components at primes dividing $T_S$.
+The norm of $J_P$ is coprime to $T_S$, and its other valuations
+are unchanged. Outside this support the order agrees with the
+maximal order, so $J_P$ is invertible and has exactly the original
+atom's nonterminal valuations.
+
+Keep the nonunit $J_P$ in a list with their individual exponent rows.
+Whenever $I+J=G\ne\mathcal O$, replace the pair by
+
+$$
+                 G,\quad IG^{-1},\quad JG^{-1},
+$$
+
+omitting unit ideals. Replace the corresponding exponent rows $u,v$
+by $u+v,u,v$. Each original ideal retains its exact factorization.
+All resulting ideals are integral and invertible. The potential
+
+$$
+        \Phi=\sum_{I\text{ in the list}}\log_2\mathcal N(I)
+$$
+
+drops by $\log_2\mathcal N(G)\ge1$ at each split. The number of
+splits and the list length are therefore bounded by the sum of the
+input norm bit lengths. At termination the nonunit ideals
+$B_1,\ldots,B_r$ are pairwise coprime, and an acquired integer
+matrix $E$ records $J_P=\prod_kB_k^{E_{kP}}$.
+
+Each $B_k$ has a prime-ideal divisor that occurs in no other basis
+ideal. It follows that, for every signed integer vector $u$,
+
+$$
+       \prod_P\xi_P^{u_P}\in\mathcal O_{K,S}^{\times}
+                     \quad\Longleftrightarrow\quad Eu=0.
+$$
+
+These prime ideals are used only to prove the equivalence; they are
+not factored or listed. HNF ideal sums, products, intersections and
+inverses acquire the entire construction. For an ideal of norm $q$,
+its inverse lies in $q^{-1}\mathcal O$ and is found by integer linear
+congruences. All refined norms stay below the largest original norm,
+so all HNF heights and denominators stay polynomial in the supplied
+input length. The exponent rows have polynomial bit lengths as well.
+The [full proof](../notes/gcd-free-ideal-refinement.md) gives these
+operations and bounds. The underlying refinement is the classical
+algorithm of [Ge, §§2 and 5](https://cr.yp.to/bib/1994/ge.pdf), applied
+here without changing the order.
+
+For several fields, combine the matrices in blocks. Let $C$ be the
+saved signed row matrix and $m$ the number of genuine partial rows.
+Their rational corrections must already have the declared terminal
+support; otherwise rational residual valuations must also be included.
+The acquired statistic is
+
+$$
+       r_V=\mathrm{rank}_{\mathbb Q}(EC),\qquad \nu=m-r_V.
+$$
+
+The row group's valuation image has free rank $r_V$, while its kernel
+lies in the terminal S-unit group of free rank at most $r_*$. Thus
+its total free rank is at most $r_V+r_*$. Its torsion contributes
+at most $J+1$ dimensions modulo squares. Consequently
+
+$$
+                         \nu>r_*+J+1
+$$
+
+forces an odd exact relation among the original rows. Section 247
+acquires that relation and reads the factor. The valuation kernel is
+saturated, since its quotient embeds in a free abelian group; there
+is no finite-index parity loss.
+
+With fields and support fixed, adding one row increases the true
+valuation rank by zero or one. Hence $\nu$ is nondecreasing and
+increases by one exactly on a dependent new valuation column.
+Recomputing the coprime basis changes its representation, but not
+this true rank. The [pooled rank proof](../notes/pooled-ideal-valuation-kernel.md)
+also gives an elementary alternative based on point determinants.
+
+Only genuine fresh rows carry the independent private roots required
+by the readout. Appending products of old rows and their saved roots
+does not create factor progress. The new acquired kernel permits
+shared cancellation and supplies a public stopping test; a positive
+expected growth bound for $\nu$ under a paid fresh-row source is
+still needed. The [Lean companion](../notes/pooled-valuation-kernel-formalization.md)
+checks the finite kernel identities, including $\ker(WE)=\ker(E)$
+when each basis column of $W$ has a nonzero private label. Ideal
+refinement, rank, probability and bit complexity are ordinary proofs.
+
+## 250. A divisor-block transition inside the modular window
+
+There is also an acquired transition for the rational window in
+Section 248. Let $E$ denote its eligible smooth numerators and retain
+their factorizations. For a divisor $c$ of a current $t\in E$, put
+
+$$
+ \Omega_c=\{(u,b):T_-\le cu\le T_+,\ b_-\le b\le b_+,
+                   \ cu\equiv\kappa b\pmod C\},
+ \qquad K_c=|\Omega_c|,
+$$
+
+where $C=Q\ell$, $\kappa=r-Qs\pmod C$, and the integer endpoints
+are the rounded source intervals. Since $c$ is smooth, it is a unit
+modulo $C$. With $\sigma_c=\kappa c^{-1}\pmod C$ and
+$u_-=\lceil T_-/c\rceil$, $u_+=\lfloor T_+/c\rfloor$,
+
+$$
+ K_c=\sum_{b=b_-}^{b_+}
+ \left(\left\lfloor\frac{u_+-\sigma_cb}{C}\right\rfloor
+       -\left\lfloor\frac{u_--1-\sigma_cb}{C}\right\rfloor\right).
+$$
+
+Euclidean floor-sum recurrences evaluate this count and every
+denominator prefix in polynomial bit work. Uniform rank selection
+and bisection then sample $\Omega_c$ exactly. No modulus-sized table
+or smooth-fiber count is used.
+
+Choose $c\mid t$ uniformly from its known factorization, draw a
+uniform point of $\Omega_c$, and put $t'=cu$. Factor the smaller
+integers $u,b$ with the available complete factorer. Reject unless
+$t'$ is smooth and $b$ is rough. Otherwise accept with probability
+$\min\{1,\tau(t)/\tau(t')\}$. For distinct eligible states the
+actual transition is
+
+$$
+ P_{\rm div}(t,t')=
+ \frac1{\max\{\tau(t),\tau(t')\}}
+       \sum_{c\mid\gcd(t,t')}\frac1{K_c}.
+$$
+
+This is symmetric, so the uniform law on $E$ is invariant. The sum
+describes the transition; the algorithm samples one divisor and
+does not enumerate the sum. Mixing this transition with a direct
+uniform proposal from $\Omega_1$ and a holding step retains the
+original minorization $\asymp\rho/\log B$. It gives no improved
+mixing estimate by itself.
+
+At the current source parameters the proposed rational integers
+have logarithm $O(L^{2/3}(\log L)^{1/3})$, where $L=\log N$.
+The complete smaller-input factorer therefore charges each rational
+transition expected work
+
+$$
+ \exp\bigl(O(L^{2/9}(\log L)^{7/9})\bigr)
+                   =\exp(o(\Lambda)).
+$$
+
+This includes rejected proposals and is a fixed-input conditional
+mean bound. The [transition proof](../notes/divisor-block-modular-kernel.md)
+derives the floor recurrence, detailed balance and full costs.
+
+A chain still needs an acquired starting state and a bound on its
+conditional mixing or regeneration. Uniform marginal stationarity
+alone does not give fresh uniform draws after conditioning on past
+failures. Moreover the fixed field's smoothness predicate is still
+required. Restricting this symmetric transition to that joint state
+set preserves symmetry, but its norm factorization can cost
+$\exp(O(\Lambda))$ at the source's permitted operand cap, and its
+mixing need not match the rational chain. These are the acquisition
+quantities to improve; no smaller complete exponent is inferred from
+one cheap rational transition.

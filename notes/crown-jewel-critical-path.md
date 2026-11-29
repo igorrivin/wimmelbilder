@@ -40,7 +40,19 @@ with the base, field pool and all atom data charged. The
 shows why the retained smoothness rejection still has the one-third
 scale even after removing the old certificate.
 The [focused recurrence](polynomial-critical-step.md#15-an-acquired-bootstrap-and-the-parent-cost)
-states the paid child bounds and the precise next work.
+states the paid child bounds.
+
+There is now a second way to finish the represented rows:
+[pool their residual ideals](gcd-free-ideal-refinement.md). Saturation
+and coprime ideal refinement acquire the exact valuation kernel in
+polynomial work in the supplied data, without factoring any norm or
+point determinant. With fixed fields and support, the acquired
+$\nu=m-\mathrm{rank}_{\mathbb Q}(VC)$ increases by zero or one per
+genuine new row; $\nu>r_*+J+1$ forces an odd exact relation. The
+[next probability target](polynomial-critical-step.md#17-pool-unfinished-rows-and-measure-their-actual-progress)
+is a paid fresh-row source with sufficiently fast growth of this
+statistic. Manufacturing dependent products of old rows does not
+supply independent private roots.
 
 The [tilted smooth source](tilted-smooth-shell-source.md) acquires the
 smooth marginal exactly in polynomial expected work. Its next joint
@@ -49,6 +61,14 @@ and the same field's algebraic smoothness predicate. The required bound
 must cover total acquisition and subsequent polynomial processing of
 the actual atom data, not merely its expected length. Rare expensive
 seeds remain allowed when their full work has polynomial expectation.
+
+The [divisor-block transition](divisor-block-modular-kernel.md) acquires
+the geometric conditional proposal and proves its uniform invariant
+law. Its rational step costs $\exp(o(\Lambda))$ at current parameters.
+The route still needs cheaper initialization and a joint cut-flow
+bound, including the fixed field's predicate and norm-factor work.
+These are an alternative to rank-defect growth, not extra prerequisites
+for the pooled-row route.
 
 A separate critical step is the
 [restricted ideal-annulus contraction](polynomial-critical-step.md#14-class-squares-and-the-next-integer-contraction).

@@ -258,6 +258,7 @@ MODULES = (
     'ClassSquareCancellation',
     'PrimitiveOrderIdeal',
     'SUnitRelationReadout',
+    'PooledValuationKernel',
 )
 
 

@@ -39,12 +39,24 @@ removes the factorial-size certificate primes and expansion of row
 products. Its cost is polynomial in the full acquired atom data;
 the previously stated complete bound remains available.
 
+Unfinished rows can now be pooled as well. A
+[coprime ideal refinement](notes/gcd-free-ideal-refinement.md) acquires
+their exact residual-valuation kernel in polynomial work in the supplied
+data, without factoring their norms. The public rank defect
+$m-\mathrm{rank}_{\mathbb Q}(VC)$ measures independent combinations
+that cancel the remaining valuations. Its growth under genuine fresh
+rows is the next probability estimate to establish.
+
 An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples
 factored smooth integers in polynomial expected work in the stated
-range, without enumerating the prime base. The next scale improvement
-requires their joint acquisition under the short modular window and
+range, without enumerating the prime base. Using this marginal source
+requires joint acquisition under the short modular window and
 the fixed polynomial's smoothness condition. Merely rejecting the
 window after generating a smooth value is expensive. The
+[divisor-block transition](notes/divisor-block-modular-kernel.md)
+instead samples its geometric fiber exactly before testing smoothness;
+its uniform invariant law is proved, while initialization and improved
+mixing still require a bound. The
 [restricted ideal-pair count](notes/polynomial-critical-step.md#14-class-squares-and-the-next-integer-contraction)
 remains an alternative that preserves full squaring fibers.
 The thinner-window and tensor constructions below remain alternative

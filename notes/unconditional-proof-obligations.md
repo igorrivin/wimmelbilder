@@ -45,6 +45,8 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 
 | Route edge | What is already proved | What still needs a proof |
 |---|---|---|
+| Partial rows → residual kernel → acquired rank defect | Integral saturation and coprime ideal refinement acquire the exact outside-support kernel in polynomial input work, without norm or determinant factorization. The true rank defect is monotone and its stated threshold forces an odd relation. | Bound the complete fresh-row acquisition and growth of that defect, preserving independent private roots and paying data-dependent processing |
+| Factored numerator → divisor-block geometric proposal → reversible rational chain | Exact floor sums acquire the proposal; the explicit acceptance ratio proves symmetry. Each rational step has expected work $\exp(o(\Lambda))$ at current parameters. | Acquire initialization and improved conditional mixing or regeneration; include the same field's smoothness predicate and its actual operand costs |
 | Literal S-unit rows → shared atom relations → modular root | All good large ideal valuations are canceled over the integers. A polynomial-time relation lattice on the original atoms, followed by an integer preimage, produces an odd row relation. Its modular powers give a public root with the retained factor law. | Acquire enough such rows with polynomial expected total work, including the polynomial processing of their actual data sizes; binary exponent lengths suffice and expanded row products are unnecessary |
 | Tilted prime products → exact smooth marginal | A Poisson construction and finite tilt grid give an exact uniform factored smooth-shell sampler in polynomial expected bit work in the stated range | Acquire its joint modular-window and algebraic-value conditions at the fixed environment; marginal rejection and small prime updates do not achieve this |
 | Complete auxiliary factorer → acquired recursive epoch → uniform closure | Child inputs are at most $\lceil\sqrt{2N}\rceil$ or $\lceil N^{10^{-6}}\rceil$; all direct work, calls and retries are charged. The reviewed external construction closes at $L_N[1/3,10^{13}]$. | Lower the whole parent scale, preserving its actual conditional success law; repeating the same recursion does not remove that cost |
@@ -69,8 +71,12 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 The active continuation is **complete general-input factorer → acquired
 recursive epoch → uniform closure**. Its next target is the complete
 parent cost. The square certificate has been replaced by an acquired
-shared-atom relation lattice; the retained smoothness search is priced
-by the [algebraic-value balance](algebraic-value-acquisition-scale.md).
+shared-atom relation lattice. The
+[pooled ideal kernel](gcd-free-ideal-refinement.md) now permits shared
+completion of partial rows; a paid rank-defect growth bound would
+replace separate per-row completion. If that old acquisition is
+retained, its smoothness search is still priced by the
+[algebraic-value balance](algebraic-value-acquisition-scale.md).
 The underlying **factored ideal source → smooth reduced squares
 → sparse dependency → ambiguous form → verified factor** remains
 available; improving its restricted source acquisition is an alternative.

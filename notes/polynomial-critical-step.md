@@ -1,6 +1,6 @@
 # The polynomial critical step: joint acquisition
 
-**The current construction targets square relations with a preserved conditional root law.** The acquired recursive bootstrap in Section 15 lowers its effective degree to $O((n/\log n)^{1/3})$, using the reviewed external multilevel construction. Section 16 replaces square certification by shared-atom relations and acquires an exact smooth marginal. The next scale reduction requires cheaper joint relation acquisition, with its full data and processing cost. Section 14's restricted class-square count remains an alternative. The original collar route retains its separate exact representation and the reviewed $2^{O(n/\sqrt{\log n})}$ joint prefix evaluator.
+**The current construction targets square relations with a preserved conditional root law.** The acquired recursive bootstrap in Section 15 lowers its effective degree to $O((n/\log n)^{1/3})$, using the reviewed external multilevel construction. Section 16 replaces square certification by shared-atom relations and acquires an exact smooth marginal. Section 17 pools unfinished rows through an acquired residual kernel and gives a paid transition for the modular window. The next scale reduction requires a probability bound for this acquisition, with its full data and processing cost. Section 14's restricted class-square count remains an alternative. The original collar route retains its separate exact representation and the reviewed $2^{O(n/\sqrt{\log n})}$ joint prefix evaluator.
 
 The endpoint is one finite public classical program and universal constants $C,k$ such that, for **every fixed semiprime** $N$, it returns a verified proper divisor almost surely with expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Expectation uses only internal randomness. Even inputs and perfect squares are handled first by elementary polynomial work. This endpoint is still open.
 
@@ -908,10 +908,11 @@ parameter issue explicit. Writing $L=\log N$ and $b=\log B$, the
 retained operations charge the maximum of $b$, $d\log(d+1)$ and
 $(L/(db))\log(2+L/(db))$. Its infimum is
 $\Theta(L^{1/3}(\log L)^{2/3})$. These terms respectively price the
-written base, the current unconditional certificate prime, and rational
+written base, the original unconditional certificate prime, and rational
 smoothness rejection. One must change an operation before parameter
 optimization can lower that scale; the calculation does not constrain
-all algorithms or all early factor exits.
+all algorithms or all early factor exits. Section 16 replaces that
+certificate and identifies the remaining algebraic-value balance.
 
 ## 16. Shared-atom readout and the next joint source
 
@@ -988,3 +989,59 @@ polynomial expectation for data length does not alone bound its
 higher processing moments. Rare expensive seeds are permitted; their
 contribution to expected **total work** is included. No smaller
 complete exponent follows from the marginal sampler or readout alone.
+
+## 17. Pool unfinished rows and measure their actual progress
+
+The [coprime ideal construction](gcd-free-ideal-refinement.md) now
+acquires the residual-valuation kernel of any supplied partial row pool
+in deterministic polynomial work in its full descriptions and written
+terminal base. It factors neither the norms nor the point determinants.
+Saturation removes terminal support; ideal sums and exact quotients
+refine the remaining ideals into pairwise coprime factors. The sum of
+their logarithmic norms drops by at least one at every refinement,
+which bounds the actual computation. The resulting integer exponent
+matrix $V$ has exactly the true outside-support valuation kernel.
+
+For saved row exponents $C$, compute
+
+$$
+       \nu=m-\mathrm{rank}_{\mathbb Q}(VC).
+$$
+
+With fixed fields and support, one new genuine row increases $\nu$
+by zero or one. If $\nu>r_*+J+1$, the S-unit rank bound forces an
+odd exact relation among the original rows, and the shared-atom
+algorithm acquires it. No separate completion of each row is required.
+The [rank argument](pooled-ideal-valuation-kernel.md#5-an-acquired-monotone-rank-defect)
+preserves the fresh conditional private-root law; appending products
+of old rows does not create new independent roots. The
+[finite Lean statements](pooled-valuation-kernel-formalization.md)
+check exact kernel preservation, including $\ker(WE)=\ker(E)$ for
+the coprime basis. Ideal acquisition, rank and complexity are ordinary.
+
+The next concrete probability target is the growth of this acquired
+$\nu$ under an actual fresh-row source. All acquisition, rejected
+attempts and recomputation are charged. A bound must also pay the
+size-dependent relation processing and the terminal-rank threshold;
+positive drift by itself is not a polynomial total-work theorem.
+
+For the other route through a joint modular sampler, the
+[divisor-block kernel](divisor-block-modular-kernel.md) supplies an
+actual transition. A uniformly chosen divisor $c$ of the current
+factored numerator defines a linear congruence fiber, whose exact
+count $K_c$ and uniform sampler use Euclidean floor sums. The accepted
+off-diagonal transition is
+
+$$
+ P_{\rm div}(t,t')=
+ \frac{\sum_{c\mid\gcd(t,t')}K_c^{-1}}
+      {\max\{\tau(t),\tau(t')\}}.
+$$
+
+It is symmetric and preserves the uniform eligible law. A lazy
+mixture with direct geometric proposals retains the old minorization.
+Each rational transition uses expected $\exp(o(\Lambda))$ work at
+the present parameters, including complete smaller-input factorization.
+An improved initialization and cut-flow bound have not been supplied.
+The same field's smoothness predicate and its actual norm-factorization
+cost must be included before this becomes a joint descent source.
