@@ -20939,8 +20939,110 @@ independently seeded atom, if found, supplies a unit relation and the
 existing private-root readout.
 
 The remaining construction must make such an additional atom exist
-with sufficient probability at polynomial expanded height. Binary
+with sufficient probability at polynomial expanded height. The next
+section shows why allowing only fixed degree cannot supply this rate
+for independent uniform images, even under joint field choice. Binary
 exponents with only polynomially many bits can describe units of
 exponentially large expanded height; the earlier modular coverage
 result does not bound that height. The new algorithm closes the
 bounded-height search, without changing the complete factoring bound.
+
+## 267. Short relations constrain the degree of an independent-image construction
+
+Let $s=r+1$ positive units in a field of signature $(1,r)$ have
+weighted complex logarithms bounded by a public integer $H\ge1$. Their field may be
+chosen after their prescribed independent uniform images
+$R_1,\ldots,R_s$ in a finite abelian group $G$ are known.
+The elementary separation bound from Section 265 already gives a
+restriction uniform over all these field choices. A sharper bound
+follows from [Dimitrov's Theorem 1](https://arxiv.org/pdf/1912.12545):
+a nonidentity positive unit of degree at most $d=2r+1$ has a
+conjugate of absolute value at least $2^{1/(4d)}$. Thus its weighted
+log vector has sup norm at least
+
+$$
+                              \eta=\frac1{8dr}.
+$$
+
+Put $C=2+32dr(r+1)H$ and $M=C^r$. The $(M+1)^s$ products with
+exponents in $[0,M]^s$ have log vectors in $[-sMH,sMH]^r$.
+Cubes of side $\eta/2$ cover that box using at most
+$(MC)^r=M^s$ cells. Two products therefore agree. Dividing their
+exponent difference by its gcd preserves the relation because the
+positive unit group is torsion-free. Every admitted tuple consequently
+has a primitive relation $e$ with $|e_i|\le M$.
+
+For a fixed primitive $e$, Bézout coefficients $a_i$ give a section
+$g\mapsto(g^{a_i})_i$ of the monomial $\Phi_e(x)=\prod_i x_i^{e_i}$.
+Every fiber has $|G|^{s-1}$ elements. Taking a union over the bounded
+relation family yields
+
+$$
+ \Pr[\text{admission}]
+ \le\min\left(1,\frac{(2M+1)^s-1}{|G|}\right),
+ \qquad
+ \log((2M+1)^s)=O(r^2\log((r+1)(H+2))).
+$$
+
+This proof needs no union over number fields. Every successful field
+choice supplies a relation in the same public box. For
+$G=\mathrm{QR}_N$, distinct primes $p,q\ge5$ give
+$|G|\ge6N/35$. With polynomial expanded height,
+$r=o(\sqrt{n/\log n})$ therefore gives admission probability at
+most $N^{-1+o(1)}$. An inverse-polynomial rate requires
+$r=\Omega(\sqrt{n/\log n})$. Selecting from a polynomial raw pool
+does not change this conclusion.
+
+This restricts the independent-image positive-unit construction, not
+all factoring algorithms. Large compressed powers can have expanded
+heights outside its premise. The
+[complete admission proof](../notes/short-unit-relation-admission.md)
+also gives a self-contained separation bound and a direct search for
+the short modular relation at fixed rank. The actual monomial section,
+fiber cardinalities and finite union bound are Lean-checked; the
+number-field height and probability arguments are ordinary proofs.
+
+## 268. A growing-degree interpolation problem with polynomial readout
+
+The rank restriction still permits polynomial degree. Draw $s=r+1$
+independent uniform unit seeds $z_i$ and expose their squares
+$R_i=z_i^2\pmod N$. All parameter choices and acceptance decisions
+use only these public images and independent public coins. Seek integer parameters
+and a monic irreducible polynomial $F$ of degree $2s-1$ with exactly
+one real root such that
+
+$$
+\begin{aligned}
+ h_i(T)&=(T+v_i)(T+w_i)+1,&1+v_iw_i&\equiv R_i\pmod N,\\
+ F&\equiv T+v_i\pmod{h_i},&F(0)&\equiv0\pmod N.
+\end{aligned}
+$$
+
+For $F(\alpha)=0$, the units $U_i=h_i(\alpha)$ have norm
+$\mathrm{Res}(h_i,T+v_i)=1$. Their inverses belong to
+$\mathbb Z[\alpha]$ by the integer adjugate of multiplication.
+Evaluation $\alpha\mapsto0$ is therefore valid on these units and
+sends them to $R_i$. The single real place makes all $U_i$ positive.
+There are $r+1$ such units in a torsion-free group of rank $r$.
+
+The exact multiplicative-relation algorithm used earlier is polynomial
+in the full supplied algebra and atom data even when the degree grows.
+It obtains a nonzero relation, whose exponent gcd can be divided out.
+For the resulting primitive $e$, the private product
+$Z=\prod_i z_i^{e_i}$ is a uniform root of one, conditional on the
+publicly selected field and relation. Hence $\gcd(Z-1,N)$ is a proper
+factor with probability $1/2$. This uses neither a growing-degree
+full unit basis nor enumeration of all square products.
+
+For supplied $v_i,w_i$, every remainder equation is integer linear
+in the coefficients of $F$; adding $F(0)=Nt$ keeps it so. Integer
+normal forms decide feasibility in polynomial bit work. When the
+$h_i$ are pairwise coprime over $\mathbb Q$, the candidate of degree
+below $2s$ is unique. Its irreducibility and signature then have
+polynomial verification cost. Choosing the parameters so that this
+candidate passes, with polynomial expected total acquisition work,
+remains the arithmetic target. The
+[interpolation derivation](../notes/growing-degree-unit-interpolation.md)
+gives the exact pair compatibility condition and separates the paid
+completion from this parameter choice. No improved complete factoring
+bound is inferred from the interpolation equations alone.

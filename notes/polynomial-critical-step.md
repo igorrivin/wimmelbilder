@@ -1556,10 +1556,62 @@ requirement.
 
 The remaining arithmetic target is now a field-and-source construction
 which admits an additional independently rooted image at polynomial
-expanded height with sufficient fixed-input probability. A field
+expanded height with sufficient fixed-input probability. Section 27
+below restricts the degree of that construction even under joint field
+choice. A field
 fixed before an independent target has only polynomially many
 bounded-height candidate images, so ordinary fresh-target rejection
 does not provide that theorem. Correlated public images require their
 actual private-root incidence law. The existing short binary-power
 coverage result permits exponential expanded height and does not
 close this remaining target.
+
+## 27. The independent-image constructor needs growing rank
+
+The [short-relation theorem](short-unit-relation-admission.md) is
+uniform over fields selected after all the square images are known.
+For $s=r+1$ positive units of signature $(1,r)$ and logarithmic
+height at most a public integer $H\ge1$, set
+
+$$
+ C=2+32(2r+1)r(r+1)H,\qquad M=C^r.
+$$
+
+Packing their log vectors gives a primitive exact relation with
+$|e_i|\le M$. Each such relation holds on independent uniform
+images in $G$ with probability exactly $1/|G|$. Thus
+
+$$
+ \Pr[\text{admission}]
+ \le\min\left(1,\frac{(2M+1)^{r+1}-1}{|G|}\right).
+$$
+
+The height separation uses Dimitrov's explicit theorem; the finite
+monomial count is separately Lean-checked. For $G=\mathrm{QR}_N$
+and polynomial expanded descriptions, an inverse-polynomial admission
+rate requires $r=\Omega(\sqrt{n/\log n})$. A polynomial raw seed
+pool does not change that conclusion. This is a restriction on this
+constructor, not on the general factoring endpoint.
+
+The next [interpolation problem](growing-degree-unit-interpolation.md)
+allows that growing degree. With $d=2s-1$, seek
+
+$$
+ h_i=(T+v_i)(T+w_i)+1,\quad
+ h_i(0)\equiv R_i\pmod N,\quad
+ F\bmod h_i=T+v_i,\quad N\mid F(0).
+$$
+
+A monic irreducible $F$ of degree $d$ with one real root gives $s$
+positive global units in rank $s-1$, all with the prescribed images.
+Their exact integer relation is acquired in polynomial work in the
+expanded field and atom data even when $d$ grows. Its primitive
+exponents retain the conditional factor probability $1/2$.
+
+For supplied pairwise-coprime $h_i$, integer linear algebra obtains or
+rejects the unique degree-bounded candidate; irreducibility and signature
+are polynomial checks. The immediate arithmetic task is selection of
+the compatible $v_i,w_i$. A complete attempt of mean cost $\mu_N$
+and admission probability $a_N$ gives total expected work at most
+$2\mu_N/a_N$. Neither $a_N\ge1/\mathrm{poly}(n)$ nor a
+polynomial bound on that ratio has yet been proved for these equations.

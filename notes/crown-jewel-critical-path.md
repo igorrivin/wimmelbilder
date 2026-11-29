@@ -77,11 +77,17 @@ The fixed-degree field branch now has an acquired
 [unit basis and bounded-height search](cubic-unit-saturation.md).
 With the supplied full-rank short units, it enumerates all admissible
 quadratic atoms in a prescribed coefficient-bit budget in polynomial
-work in that budget and the field data. The next theorem must give
-a sufficient probability of an additional prescribed image under
-joint field choice, while keeping expanded height polynomial.
-The fixed-field search itself is no longer an unpaid operation in
-this range.
+work in that budget and the field data. The
+[field-adaptive admission bound](short-unit-relation-admission.md)
+now shows that polynomial expanded height and independent uniform
+images require rank $\Omega(\sqrt{n/\log n})$ for an
+inverse-polynomial rate. Joint field choice does not remove this
+restriction. The next [growing-degree interpolation](growing-degree-unit-interpolation.md)
+forces the desired units by remainder identities. Its supplied-parameter
+linear completion and exact relation readout are polynomial, including
+variable degree. Selecting compatible parameters with a useful
+fixed-input probability is the remaining construction; the fixed-rank
+enumeration is not used as a growing-degree algorithm.
 
 There is now a second way to finish the represented rows:
 [pool their residual ideals](gcd-free-ideal-refinement.md). Saturation

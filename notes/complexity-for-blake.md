@@ -82,6 +82,16 @@ not the probability of admitting a fresh prescribed image or the
 lookup for arbitrarily large shared powers. The complete table is
 unchanged.
 
+The [field-adaptive admission theorem](short-unit-relation-admission.md)
+now quantifies the degree needed by the independent-image construction.
+At polynomial expanded height it requires
+$r=\Omega(\sqrt{n/\log n})$ for inverse-polynomial admission,
+even when the field is chosen after the seeds. Growing degree is
+compatible with polynomial exact relation readout. The proposed
+[quadratic interpolation](growing-degree-unit-interpolation.md) has
+polynomial completion for supplied pairwise-coprime parameters;
+acquiring suitable parameters with a useful probability is still open.
+
 The [pooled residual kernel](gcd-free-ideal-refinement.md) is now also
 acquired in polynomial work in the supplied field and atom data, with
 no norm or determinant factorization. Its actual rank defect
@@ -288,6 +298,8 @@ output bits. These symbols are local to that row.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
+| [Adaptive field admission for independent images](short-unit-relation-admission.md) | For one independently drawn tuple and integer logarithmic-height cap $H\ge1$, admission is at most $\min(1,((2M+1)^{r+1}-1)/\lvert G\rvert)$, where $M=(2+32(2r+1)r(r+1)H)^r$. Polynomial expanded height and inverse-polynomial admission require $r=\Omega(\sqrt{n/\log n})$. | Uniform over fields chosen after independent uniform square images are seen. Selection from a raw pool of $T$ seeds multiplies the numerator by at most $T^{r+1}$, or $T^{r+2}$ with a distinct normalizing seed; polynomial $T$ preserves the asymptotic rank conclusion. Finite monomial fibers and union count are Lean-checked; height, number-field and probability arguments are ordinary. No general factoring lower bound. |
+| [Growing-degree quadratic interpolation](growing-degree-unit-interpolation.md) | Polynomial completion and verification for supplied pairwise-coprime quadratic parameters; polynomial exact relation readout in the full expanded data. Complete expected work would be at most $2\mu_N/a_N$. | Remainder identities force $s$ positive units in rank $s-1$ and their prescribed images. A primitive relation has conditional factor probability $1/2$. The whole-attempt mean $\mu_N$ and admission rate $a_N$ include parameter acquisition, which remains unproved. Ordinary proof; no new complete bound. |
 | [Retuned complete descent](retuned-descent-parameters.md) | $L_N[1/3,200000]$ expected total bit work for every fixed input | All changed analytic and operand ranges are reverified with $q_*=8192$, $\kappa=16384$ and larger proof moment order. The original certificate/readout and all recursive calls are charged. Ordinary proof; the one-third exponent is unchanged. |
 | [Top-count field pool](top-pool-second-moment.md) | $J=2^{(\mathrm{bitlength}\,n)^2}$ slots, with the same asymptotic dense-parent coverage | The actual unconditioned pair law gives a polynomial normalized second moment. Rejected-field losses retain their separate deterministic bound. All slots and dependent caps are charged; full cost is $L_N[1/3,27\,000\,000\,000]$ with the original readout. Arithmetic and complexity proofs are ordinary. |
 | [Pooled residual-ideal kernel](gcd-free-ideal-refinement.md) | Deterministic polynomial bit work in the supplied fields, atoms, row exponents and written terminal support | Integral saturation and coprime ideal refinement acquire the exact outside-support kernel without integer factorization. The acquired rank defect is monotone under genuine fresh rows; no positive expected drift is claimed. Eight finite kernel identities are Lean-checked; ideal acquisition and costs are ordinary. |

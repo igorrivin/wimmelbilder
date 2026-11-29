@@ -94,10 +94,16 @@ full positive unit group from a supplied full-rank family of short units
 in fixed degree. It also enumerates every quadratic atom with the
 required common ideal and norm within a prescribed coefficient-bit
 bound, in polynomial work in that bound and the field description.
-This closes the bounded-height search in
-the fixed field. The next field construction must make an additional
-prescribed image occur with sufficient probability; short binary
-exponents alone do not bound the expanded coefficient height.
+This closes the bounded-height search in the fixed field.
+A [short-relation bound](notes/short-unit-relation-admission.md) now
+also treats fields chosen after seeing all independent square seeds.
+At polynomial expanded height, useful admission in this construction
+requires rank at least of order $\sqrt{n/\log n}$. Growing degree
+remains compatible with polynomial exact relation readout. The next
+[interpolation problem](notes/growing-degree-unit-interpolation.md)
+forces the required units; integer linear algebra completes supplied
+compatible parameters, while their useful-rate acquisition remains
+the target.
 
 An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples
 factored smooth integers in polynomial expected work in the stated

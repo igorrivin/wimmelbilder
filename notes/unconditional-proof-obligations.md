@@ -44,11 +44,14 @@ the stronger arithmetic reduction remains to be constructed.
 On the fixed-degree field branch, [unit saturation and enumeration](cubic-unit-saturation.md)
 now supply the complete bounded-height candidate search with the
 required common ideal and norm, from a supplied full-rank family
-of short units. The remaining probability theorem
-must concern joint field choice and admission of an additional
-prescribed image at polynomial expanded height. Neither arbitrary
-binary-power coverage nor fresh rejection in one fixed field supplies
-that admission bound.
+of short units. A new [short-relation count](short-unit-relation-admission.md)
+also covers joint field choice: for independent uniform images and
+polynomial expanded height, an inverse-polynomial admission rate
+requires rank $\Omega(\sqrt{n/\log n})$. The next
+[growing-degree equations](growing-degree-unit-interpolation.md)
+have polynomial supplied-parameter completion and relation readout.
+Their compatible parameter acquisition remains unproved; arbitrary
+binary-power coverage does not acquire those parameters.
 
 An alternative task is to acquire the same factored-ideal annulus restricted
 to smooth reduced squares more cheaply, preserving the full squaring
@@ -74,6 +77,7 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 
 | Route edge | What is already proved | What still needs a proof |
 |---|---|---|
+| Independent square images → growing-degree norm-one units → exact relation | A bounded primitive-relation count requires rank $\Omega(\sqrt{n/\log n})$ at polynomial expanded height. The proposed quadratic remainder identities force actual units; supplied pairwise-coprime parameters have polynomial linear completion and verification. Exact relation readout is polynomial also in growing degree. | Acquire compatible parameters and an irreducible one-real-place field with polynomial expected total work, using only the public images and preserving the private-root law |
 | Retuned ranges → changed auxiliary cap → complete recursion | $q_*=8192$, $\kappa=16384$ and moment order $\lceil1000A\rceil$ preserve the unconditional arithmetic estimates; the complete bound is $L_N[1/3,200000]$ | Lower the growth order of the remaining acquisition; this is a leading-constant improvement |
 | Actual top pair law → smaller pool → complete recurrence | The normalized top-count second moment is polynomial; an explicit subleading pool retains dense-parent coverage and closes at $L_N[1/3,27\,000\,000\,000]$ with all original readout costs | Lower the remaining complete parent and acquisition growth; the one-third exponent is unchanged |
 | Shared roots → visible relation parities → independent factor tests | The exact atom kernel acquires every seed-visible relation. A visible rank surplus of $r$ gives failure at most $2^{-r}$; reused vertex quotients have an exact forest compression. | Acquire additional arithmetic rows with a paid growth law for the seed-visible rank; repeating selected quotients requires their changed public distribution to be analyzed |

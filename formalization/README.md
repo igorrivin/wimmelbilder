@@ -1739,7 +1739,17 @@ The [scope record](../notes/cubic-unit-saturation-formalization.md)
 separates these six claims from number-field unit acquisition,
 fixed-rank packing, bounded-height enumeration and bit complexity.
 
-The library now has 257 theorem-bearing modules
+## Exact primitive-monomial fibers
+
+[PrimitiveMonomialFibers](Wimmelbilder/PrimitiveMonomialFibers.lean)
+constructs the Bézout section and explicit kernel and fiber equivalences
+for the actual integer monomial on a commutative group. It derives
+equal finite fiber cardinalities and the finite relation-union bound.
+The [scope record](../notes/primitive-monomial-fibers-formalization.md)
+separates its nine statements from unit-height bounds, field selection,
+source probabilities and arithmetic acquisition costs.
+
+The library now has 258 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

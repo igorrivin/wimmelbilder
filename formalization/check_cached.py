@@ -268,6 +268,7 @@ MODULES = (
     'CubicSquareConstruction',
     'BootstrapCostFloor',
     'CubicUnitSaturation',
+    'PrimitiveMonomialFibers',
 )
 
 
