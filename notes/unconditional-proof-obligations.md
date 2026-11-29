@@ -58,6 +58,16 @@ at most $(20(s-1)+1)/|\mathrm{QR}_N|$ when $s>43$.
 The remaining task for this route is a different joint source, with
 all acquisition charged and a surviving private-root direction.
 
+The [odd-power extension](odd-power-quadratic-norm-search.md) supplies
+a complete local norm search polynomial in $k,\log\ell,H$, for
+odd prime $\ell$, odd $k$ and supplied coefficient-bit bound $H$.
+The distinct-target non-common-coordinate neighbor search is also
+polynomial when $Q+2<N$, where $Q=\ell^k$.
+The [constant-term check](scaled-base-constant-term.md) rules out
+one proposed positive base in the changed global model. Thus local
+scale enumeration is paid; compatible global construction and its
+admission law still have to be supplied.
+
 An alternative task is to acquire the same factored-ideal annulus restricted
 to smooth reduced squares more cheaply, preserving the full squaring
 fibers. The [specific integer count](polynomial-critical-step.md#14-class-squares-and-the-next-integer-contraction)

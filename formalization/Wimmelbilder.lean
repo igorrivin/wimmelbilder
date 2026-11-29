@@ -258,3 +258,4 @@ import Wimmelbilder.CubicUnitSaturation
 import Wimmelbilder.PrimitiveMonomialFibers
 import Wimmelbilder.QuadraticUnitNeighbors
 import Wimmelbilder.TwoStarSelection
+import Wimmelbilder.OddPowerQuadraticNorm

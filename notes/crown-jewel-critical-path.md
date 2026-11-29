@@ -96,6 +96,19 @@ by joint base-and-target choice, or change the family, with a retained
 useful private-root direction. The fixed-rank enumeration is not used
 as a growing-degree algorithm.
 
+The next scaled local operation is now acquired by the
+[odd-power norm search](odd-power-quadratic-norm-search.md).
+For $Q=\ell^k$ with $\ell$ an odd prime and $k$ odd, it costs polynomial work in
+$k,\log\ell$ and the supplied coefficient-bit budget, including
+the exact order generator. For a distinct target and $Q+2<N$,
+the non-common-coordinate neighbor search and every interpolation
+test are also paid. The global model is the next construction: the original
+constant-$-\ell$ family cannot use $k>1$, and the proposed positive
+constant-$-Q$ base fails its
+[constant-term test](scaled-base-constant-term.md).
+Checking those literal congruences precedes any rank or signature
+argument. The complete one-third bound is unchanged.
+
 There is now a second way to finish the represented rows:
 [pool their residual ideals](gcd-free-ideal-refinement.md). Saturation
 and coprime ideal refinement acquire the exact valuation kernel in

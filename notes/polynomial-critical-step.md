@@ -1667,3 +1667,33 @@ base under its stated window guards; its proof does not assume that
 base is independent. A changed public source needs its own admission
 and retained-root analysis. No improved complete factoring bound is
 inferred from the polynomial selector alone.
+
+## 29. The local prime-power scale no longer requires numerical enumeration
+
+The [odd-power norm algorithm](odd-power-quadratic-norm-search.md)
+sets $Q=\ell^{2j+1}$ and $C=Q+2$. Its explicit auxiliary generator
+$\beta=(\alpha-1)/\ell^j$ satisfies
+$\beta^2-\ell^{j+1}\beta-\ell=0$. Exact denominator clearing
+identifies every norm-$\pm\ell^e$ direction with a power of
+$\beta$ times an actual order unit. The positive unit generator
+is acquired by a polynomial root scan over the supplied quadratic
+field. Height bounds then give a polynomial list in the bit length
+of $Q$, not in its numerical size.
+
+This list gives a complete non-common-coordinate local search for a
+distinct prescribed image when $C<N$; common-coordinate rays retain
+their linear congruences under unit endpoint guards.
+Gcd tests and at most two lifts determine the offset gcd; an integer
+quadratic and both interpolation divisibilities finish recovery.
+No modular square root or fundamental unit is supplied for free.
+
+The next global construction must pass a stronger early test. The
+old constant-$-\ell$ model forces scale exponent one. In the
+constant-$Q$ magnitude prototype, the actual constant term $-Q$
+and the proposed positive base force
+$x^2+Qx-Q\mid Qx$, hence $x=1$ for odd $k$.
+The [proof](scaled-base-constant-term.md) excludes its positive
+CRT lift before any signature or rank calculation. Thus the acquired
+local algorithm should be reused with a different compatible global
+model, rather than attached to this failed prototype. Its family
+acquisition and preserved-root law are the next proof targets.

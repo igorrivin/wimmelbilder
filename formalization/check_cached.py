@@ -271,6 +271,7 @@ MODULES = (
     'PrimitiveMonomialFibers',
     'QuadraticUnitNeighbors',
     'TwoStarSelection',
+    'OddPowerQuadraticNorm',
 )
 
 

@@ -21239,3 +21239,96 @@ law. The next construction must obtain the exceptional arithmetic
 relation deliberately or change the interpolation family, while
 retaining a useful private-root direction. Independent-base rejection
 does not provide the required field-admission rate.
+
+## 271. Polynomial search at an odd prime-power scale
+
+The local quadratic search admits a larger scale without enumeration
+up to that scale. Let $\ell$ be a supplied odd prime, $k=2j+1\ge1$,
+$Q=\ell^k$, and $C=Q+2$. Put $h(X)=X^2+CX+1$.
+All directions $UX+V$ of norm $\pm\ell^e$, $0\le e\le2k$,
+within a supplied coefficient-bit bound $H$ can be acquired in work
+polynomial in $k,\log\ell,H$.
+
+Let $\alpha>1$ satisfy $\alpha^2-C\alpha+1=0$, and set
+
+$$
+ \beta=(\alpha-1)/\ell^j,\qquad S=\ell^{j+1}.
+$$
+
+Then $\beta^2-S\beta-\ell=0$ and $\mathrm N(\beta)=-\ell$.
+Work in the explicit order $B=\mathbb Z[\beta]$; no maximal order
+is needed. A primitive numerator $a+b\beta$ has norm
+$a^2+Sab-\ell b^2$ of $\ell$-valuation zero if $\ell\nmid a$,
+and one otherwise. Thus norm $\pm1$ forces every $\ell$-denominator
+to cancel in both coordinates. Since
+$\mathbb Z[\alpha][1/\ell]=B[1/\ell]$, every target has the form
+
+$$
+                  UX+V=\pm\varepsilon^t\beta^e,
+                  \qquad X=-\alpha,\quad t\in\mathbb Z,
+$$
+
+where $\varepsilon>1$ generates the positive units of $B$.
+
+This generator is acquired. Positive units in a compact interval
+contained in $(0,\infty)$ form a finite set, and the known unit
+$\alpha$ proves cyclicity by
+choosing the least unit in $(1,\alpha]$. Integral trace and norm
+$\pm1$ give $\varepsilon^2>2$. Hence $\alpha=\varepsilon^m$
+with $m<2\,\mathrm{bitlength}(C)$. Factor $Z^r-\alpha$ over the
+supplied quadratic field for every $r$ in this polynomial range.
+Retain only positive roots with integral $\beta$-coordinates, and
+verify their norms and powers. The largest successful $r$ yields
+$\varepsilon$. Polynomial factorization over the explicit number
+field and exact coordinate tests pay for this entire scan.
+
+For $|U|,|V|<2^H$, both embeddings have absolute value below
+$M=(C+2)2^H$. The nonzero integral norm bounds either embedding
+away from zero by $1/M$. Since $1<\beta<C$, putting
+$J=\mathrm{bitlength}(MC^{2k})$ gives $|t|<2J$.
+Enumerating these powers, both signs and $0\le e\le2k$ uses
+$O(k(H+k\log C))$ candidates. If a product is $a+b\beta$,
+membership in $\mathbb Z[\alpha]$ is the exact test $\ell^j\mid b$;
+then $U=-b/\ell^j$ and $V=a+U$. All expanded coordinates have
+polynomial bit length.
+
+Apply this to scaled pair interpolation
+
+$$
+ F\equiv QX\pmod h,\qquad
+ F\equiv Q(X+a)\pmod{(X+a)(X+C+b)+1}.
+$$
+
+For $ab\ne0$, write $a=gA,b=gB_1$, $g>0$ their gcd, and set
+$U=A+B_1$, $V=A(C+gB_1)$.
+The resultant and primitivity force
+$\delta=V^2-CUV+U^2\mid Q^2$.
+The integer tail argument gives $|U|\le2C$, $|V|\le2C^2+Q$
+and $g\le C+Q$. Thus the preceding norm list covers every genuine
+direction with polynomial cost in the bit length of $Q$.
+
+At a public evaluation point $m$, a distinct prescribed target gives
+$\Delta=g(Um+V)\pmod N$. If $C<N$, gcd testing either factors
+$N$, rejects the direction, or determines $g\pmod N$.
+There are at most two lifts in $1\le g\le C+Q<2N$.
+The equation $gA^2-(C+gU)A+V=0$ gives at most two integer
+candidates per lift. The final exact interpolation tests are
+
+$$
+ \delta\mid QAU,\qquad
+ \delta\mid QA\bigl(U(C+gU)-V\bigr).
+$$
+
+Norm divisibility alone would omit these necessary tests. The
+common-coordinate rays retain their separate linear congruences.
+
+The [complete local proof](../notes/odd-power-quadratic-norm-search.md)
+includes every height, sign and recovery case. Seven finite arithmetic
+claims are Lean-checked, including the actual denominator induction.
+The global polynomial must be constructed separately: an original
+constant-$-\ell$ Eisenstein model cannot have these scaled norms
+when $k>1$. A proposed constant-$-Q$ positive base also fails its
+[literal constant-term test](../notes/scaled-base-constant-term.md).
+The acquired improvement is polynomial local search in $\log Q$;
+a growing admissible family and its source probability remain the
+next arithmetic construction.

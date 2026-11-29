@@ -1770,7 +1770,17 @@ is at most $D$. Larger selections use one side only. The
 separates these five finite statements from the arithmetic degree
 bound $D=21$, the complete selector and its source probability.
 
-The library now has 260 theorem-bearing modules
+## Odd-power quadratic norm arithmetic
+
+[OddPowerQuadraticNorm](Wimmelbilder/OddPowerQuadraticNorm.lean)
+checks the initialized quadratic generator, its explicit inverse and
+square identity, and the actual integer implication
+$p^{2r}\mid(a^2+ptab-pb^2)\Rightarrow p^r\mid a,b$.
+The [scope record](../notes/odd-power-quadratic-norm-formalization.md)
+separates these seven claims from the ordinary unit-generator algorithm,
+complete norm enumeration, interpolation tests and bit costs.
+
+The library now has 261 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

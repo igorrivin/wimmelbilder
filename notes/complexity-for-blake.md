@@ -96,6 +96,16 @@ $(20(s-1)+1)/|\mathrm{QR}_N|$ for $s>43$. The next construction
 must change the joint source or family; faster rejection sampling of
 that same law does not give inverse-polynomial field admission.
 
+The [odd-power norm search](odd-power-quadratic-norm-search.md) now
+handles scale $Q=\ell^k$, with $\ell$ an odd prime and $k$ odd,
+in polynomial work in $k,\log\ell$ and the coefficient-bit bound.
+An exact positive generator of a supplied quadratic order replaces
+enumeration up to $Q$. The distinct-target neighbor search is also
+polynomial when $Q+2<N$, including the full interpolation tests.
+This is a local complexity improvement; a compatible growing global
+family has not been acquired. The constant-$-Q$ positive-base
+prototype fails its literal constant-term divisibility.
+
 The [pooled residual kernel](gcd-free-ideal-refinement.md) is now also
 acquired in polynomial work in the supplied field and atom data, with
 no norm or determinant factorization. Its actual rank defect
@@ -302,6 +312,7 @@ output bits. These symbols are local to that row.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
+| [Odd-power quadratic norm search](odd-power-quadratic-norm-search.md) | Polynomial bit work in $k,\log\ell,H$ for scale $Q=\ell^k$, with $O(k(H+k\log(Q+2)))$ prefilter directions; polynomial distinct-target neighbor search | Requires odd prime $\ell$, odd $k\ge1$ and $Q+2<N$ for target recovery. Lists all non-common-coordinate neighbors or returns a factor; common-coordinate rays remain exact progressions under unit endpoint guards. Acquires the actual order generator and retains both interpolation divisibilities. Seven finite arithmetic claims are Lean-checked. Global family construction and admission are separate; the complete factoring bound is unchanged. |
 | [Complete quadratic neighbor acquisition](quadratic-unit-neighbor-search.md) | Polynomial target-image search with at most 12 candidates for base gap $\lvert c\rvert\ge4$, or 16 for $\lvert c\rvert=3$, in endpoint windows of at most $N$ integers; canonical raw-base acceptance at least $1/24$ | Requires $3\le\lvert c\rvert<N$ and unit base endpoints, acquired by the stated raw-square sampler. Four divisor families reduce to one modular candidate each, without factoring the gap. Ten finite algebraic identities are Lean-checked; the complete order-unit classification, source law and bit cost are ordinary. |
 | [Two-star global selector](two-star-global-selection.md) | At most $16^{62}+(4s+2)16^{20}$ fully verified assignments; deterministic polynomial work in the supplied description | Uses one shared endpoint interval with at most $N$ integers and distinct target images. At most 20 special indices and opposite degree 21 reduce large selections to one star; real-root cells determine orientations. The finite $2D$ selection bound is Lean-checked. Full arithmetic selection is ordinary. Independent-base field admission is at most $(20(s-1)+1)/\lvert\mathrm{QR}_N\rvert$ for $s>43$, so this does not improve the complete factoring bound. |
 | [Adaptive field admission for independent images](short-unit-relation-admission.md) | For one independently drawn tuple and integer logarithmic-height cap $H\ge1$, admission is at most $\min(1,((2M+1)^{r+1}-1)/\lvert G\rvert)$, where $M=(2+32(2r+1)r(r+1)H)^r$. Polynomial expanded height and inverse-polynomial admission require $r=\Omega(\sqrt{n/\log n})$. | Uniform over fields chosen after independent uniform square images are seen. Selection from a raw pool of $T$ seeds multiplies the numerator by at most $T^{r+1}$, or $T^{r+2}$ with a distinct normalizing seed; polynomial $T$ preserves the asymptotic rank conclusion. Finite monomial fibers and union count are Lean-checked; height, number-field and probability arguments are ordinary. No general factoring lower bound. |

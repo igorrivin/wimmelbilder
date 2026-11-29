@@ -116,6 +116,17 @@ with probability at most $(20(s-1)+1)/|\mathrm{QR}_N|$ for $s>43$.
 The next construction must couple the base and targets or change the
 interpolation family, preserving a useful private-root direction.
 
+The [scaled local search](notes/odd-power-quadratic-norm-search.md)
+now replaces enumeration up to $Q=\ell^k$ by polynomial work in
+$k$, $\log\ell$ and the supplied coefficient-bit bound when both $\ell$ and $k$ are odd and $\ell$
+is prime. It acquires the actual quadratic-order generator and every
+bounded norm direction. For a distinct target with $Q+2<N$, it
+also acquires the complete non-common-coordinate neighbor list;
+common-coordinate solutions remain progressions under unit endpoint
+guards. Seven arithmetic identities and denominator-clearing statements
+are Lean-checked. The next construction must place these local pairs
+in a growing admissible field family.
+
 An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples
 factored smooth integers in polynomial expected work in the stated
 range, without enumerating the prime base. Using this marginal source
