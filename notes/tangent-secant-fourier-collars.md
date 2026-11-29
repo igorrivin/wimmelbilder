@@ -19,6 +19,13 @@ bound in the input length or an improved global factoring bound. These
 are ordinary arithmetic and acquisition arguments; no implementation or
 new Lean complexity theorem is asserted.
 
+The subsequent [candidate readout](collar-candidate-readout.md) uses these
+same pieces without their Fourier grid. Exact lattice counts support
+enumeration or sampling in $O((K+M)\,\mathrm{poly}(n+\log(K+1)))$ work,
+where $M$ is the retained point count. Its divisor-window bound gives
+$N^{1/3+o(1)}$ work. The list-by-grid calculation below remains the bound
+for the Fourier implementation, rather than the best use of this family.
+
 ## 1. A disjoint public family
 
 Let $N=pq$ for distinct odd primes $p<q$, let $n$ be the bit length of

@@ -55,6 +55,10 @@ The remaining correlated averages require a joint work bound.
 Section 229 constructs a zero-target product-band control with a proved
 variance reduction, and a tangent–secant collar with an explicit joint
 polygon/grid tradeoff. Neither bound improves the best factoring bound.
+Section 230 reuses exact collar counts to enumerate or sample their
+integer candidates. This improves that collar construction to
+$N^{1/3+o(1)}$ work, with a deterministic version using polynomial space.
+It remains slower than the existing selector bound.
 
 One route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
@@ -16884,5 +16888,98 @@ pays for all pieces, frequencies, boundary conventions and precision.
 Optimizing this certified tradeoff gives $\sqrt N\,\mathrm{poly}(n)$,
 which also does not improve the existing factoring bound. It identifies
 the work that a further tensor or FFT construction must share: the
-Cartesian product of the polygon list and the frequency grid. A short
-description of either axis alone does not reduce that joint work.
+Cartesian product of the polygon list and the frequency grid in this
+Fourier implementation. The next section gives a cheaper readout by
+counting and selecting the retained lattice points directly.
+
+## 230. Reusing collar counts to select integer candidates
+
+The collars from Section 229 also admit an exact count at frequency zero.
+Let $\mathcal C_K(I)$ be their disjoint union and put
+$M=|\mathcal C_K(I)|$. Each piece is a rational polygon with a constant
+number of facets. Its lattice-point count, including any further
+coordinate-interval restrictions, is computable in polynomial bit work.
+An elementary construction splits the source interval at the intersections
+of the affine bounds and sums the resulting rational floors by the
+Euclidean algorithm. No Fourier grid is required for this operation.
+
+For each piece, bisect its integer coordinate ranges and count the two
+children. Discard children of count zero. After $O(n)$ cuts along a path,
+a nonempty leaf is a single physical pair $(P,Q)$, whose product can be
+checked exactly. At any depth, distinct nonempty nodes contain distinct
+candidate points. Consequently all visited nodes number
+$O(nK+nM)$, including the original piece list and empty-child tests.
+Generate the pieces sequentially and discard each emitted pair after its
+test. The resulting deterministic work and storage bounds are
+
+$$
+ W(N,I,K)=O\bigl((K+M)\,\mathrm{poly}(n+\log(K+1))\bigr),
+ \qquad
+ S(N,I,K)=\mathrm{poly}(n+\log(K+1)).
+$$
+
+For any prefix this enumerates all its possible target pairs, so it also
+decides a zero count. For the full interval
+$I=[2,\lfloor\sqrt N\rfloor]$, it must find the unique pair $(p,q)$.
+The counts used to prune the search are acquired by the explicit polygon
+routine; no factor-prefix oracle is assumed.
+
+The number of retained points has a useful arithmetic bound. Write
+$h=\lfloor N/(4K^2)\rfloor$. The map
+
+$$
+                  (P,Q)\longmapsto(PQ,P)
+$$
+
+is injective on positive pairs: from $(m,d)$ its inverse is $(d,m/d)$.
+Every image has $N-h\le m\le N+h$ and $d\mid m$. Thus, writing
+$\tau(m)$ for the number of positive divisors of $m$,
+
+$$
+ M\le\sum_{m=N-h}^{N+h}\tau(m)
+   \le(2h+1)\max_{1\le m\le2N}\tau(m).
+$$
+
+The [actual divisor encoding and finite cardinality bound](../notes/product-window-candidates-formalization.md)
+are Lean-checked. The divisor sets are used in this proof; the algorithm
+does not construct them or factor the neighboring integers.
+
+For every fixed $\varepsilon>0$, the elementary divisor bound is
+$\tau(m)\le C_\varepsilon m^\varepsilon$. To see this, split the prime
+factors at $2^{2/\varepsilon}$. The exponents at larger primes contribute
+at most $m^{\varepsilon/2}$, since $a+1\le2^a$. There are only a fixed
+number of smaller primes; their contribution is a fixed power of
+$1+\log m$, bounded by another constant times $m^{\varepsilon/2}$.
+It follows uniformly for the present candidates that
+
+$$
+ W(N,I,K)
+ =O\left(\left[K+\left(1+\frac{N}{K^2}\right)N^{o(1)}\right]
+                   \mathrm{poly}(n+\log(K+1))\right).
+$$
+
+Taking the public integer $K=\lceil N^{1/3}\rceil$ gives
+$N^{1/3+o(1)}$ work. This improves the previous
+$\sqrt N\,\mathrm{poly}(n)$ collar readout, but does not improve the
+existing selector or global factoring bounds. It remains exponential
+in the input length.
+
+The same counts support an expected-work version. Order the $M$ points
+first by piece and then lexicographically. A uniform rank can be decoded
+by count-guided coordinate bisections. On the full interval, the exact
+test $PQ=N$ succeeds with probability $1/M$, so independent draws need
+mean $M$ trials. Preparation is retained between draws. To pay for access
+to a large piece list even on a sequential machine, draw and sort a batch
+of $M$ ranks, then merge it with the stored prefix counts in one scan.
+A batch succeeds with probability
+$1-(1-1/M)^M\ge1-e^{-1}$ and costs
+$O((K+M)\,\mathrm{poly}(n+\log(K+1)))$ in expectation, including
+uniform-rank rejection sampling. Fresh batches preserve the same expected
+bound. The [complete counting and sampling proof](../notes/collar-candidate-readout.md)
+contains the floor-sum algorithm and the access accounting.
+
+The remaining polynomial-time construction must reduce this total
+acquisition or select useful candidates more efficiently. The displayed
+bound alone cannot do so by adjusting $K$; its two numerical scales
+balance at the cube-root scale. This is a statement about the proved
+construction, not a lower bound against other ways to share its data.

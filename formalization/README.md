@@ -1403,7 +1403,18 @@ finite cardinality bound by positive four-factor tuples. The harmonic
 estimate, Fourier variance and algorithmic cost remain ordinary;
 see [the scope](../notes/product-collision-parameters-formalization.md).
 
-The library now has 227 theorem-bearing modules
+[ProductWindowCandidates](Wimmelbilder/ProductWindowCandidates.lean)
+checks the actual encoding $(P,Q)\mapsto(PQ,P)$, its natural-division
+decoder, injectivity on positive first coordinates, forward and reverse
+membership in a positive product window, and the finite candidate bound
+by the sum of divisor cardinalities. The finite divisor sets are counting
+objects, not an acquired list or a factoring procedure. Exact polygon
+counting, candidate enumeration, the divisor growth estimate, sampling
+and bit complexity remain ordinary arguments in the
+[candidate readout](../notes/collar-candidate-readout.md); see the
+[formalization scope](../notes/product-window-candidates-formalization.md).
+
+The library now has 228 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

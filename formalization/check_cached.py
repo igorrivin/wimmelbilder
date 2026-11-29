@@ -238,6 +238,7 @@ MODULES = (
     'FiniteMaskProductError',
     'FourierAliasRefinement',
     'ProductCollisionParameters',
+    'ProductWindowCandidates',
 )
 
 

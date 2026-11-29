@@ -178,6 +178,16 @@ charged. These are numerical-$N$ bounds; the next construction must
 improve their joint evaluation, not merely choose another $K$ or inherit
 the earlier full-period cancellations after clipping the domain.
 
+The [candidate readout](collar-candidate-readout.md) now gives a cheaper
+use of those collars: exact piece counts guide sequential enumeration,
+or batches of uniform candidate ranks. Its fully paid bound is
+$O((K+M)\,\mathrm{poly}(n+\log(K+1)))$, where the actual positive-pair
+injection gives $M\le\sum_{|d|\le\lfloor N/(4K^2)\rfloor}\tau(N+d)$.
+The elementary divisor estimate and $K=\lceil N^{1/3}\rceil$ yield
+$N^{1/3+o(1)}$ work, still slower than the selector baseline. A polynomial
+bound for a constructed complete readout would finish the endpoint;
+this new candidate/list balance is not yet such a bound.
+
 Reprioritize when a construction reduces the proved joint readout cost
 or establishes a useful new progress law. An arithmetic control needs
 its acquired mean and a quantified residual or progress bound;

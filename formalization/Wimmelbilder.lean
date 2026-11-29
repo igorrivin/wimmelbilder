@@ -225,3 +225,4 @@ import Wimmelbilder.QuadraticTriangleCharacter
 import Wimmelbilder.FiniteMaskProductError
 import Wimmelbilder.FourierAliasRefinement
 import Wimmelbilder.ProductCollisionParameters
+import Wimmelbilder.ProductWindowCandidates

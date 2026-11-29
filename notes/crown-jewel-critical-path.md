@@ -668,7 +668,7 @@ $O((K+N/K)\,\mathrm{poly}(n+\log K))$; their construction, scalar
 approximation and rounding are all paid. This certificate optimizes
 at the numerical $\sqrt N$ scale, not at a polynomial in $n$.
 
-The concrete next sharing problem is therefore the sum over this
+For this Fourier implementation, the sharing problem is the sum over this
 particular polygon list and its Fourier grid, with their common target
 phase and retained prefix. A binary description of $K$ does not acquire
 the $K$ pieces, and fast evaluation of one piece does not acquire all
@@ -684,3 +684,42 @@ reused for these controls without acquiring the correction packets.
 Likewise the discarded region's mean is zero on the original no-alias
 grid, not necessarily on the smaller residual grid. These distinctions
 must survive any shared implementation or formal composition.
+
+## 13. Reusing exact collar counts
+
+The next construction bypasses the Fourier grid. Each constant-facet
+collar piece and each coordinate restriction has an exact integer count
+acquired through rational floor sums and Euclidean reciprocity. Count
+zero removes a branch; otherwise coordinate bisection enumerates its
+points. With $M$ actual retained pairs, the complete sequential work is
+$O((K+M)\,\mathrm{poly}(n+\log(K+1)))$. Pieces can be generated and
+discarded in order, giving polynomial working space. This is an actual
+acquisition algorithm, not a supplied count oracle.
+
+The positive-pair encoding $(P,Q)\mapsto(PQ,P)$ gives
+
+$$
+ M\le\sum_{|d|\le\lfloor N/(4K^2)\rfloor}\tau(N+d)
+   \le\left(1+\frac{N}{2K^2}\right)N^{o(1)}.
+$$
+
+The finite encoding and cardinality bound are Lean-checked. An elementary
+prime-exponent argument proves the ordinary uniform divisor estimate;
+the divisor sets themselves are never acquired. Choosing
+$K=\lceil N^{1/3}\rceil$ gives $N^{1/3+o(1)}$ deterministic work. Stored
+counts also support uniform candidate sampling with the same expected
+bound; sorted rank batches pay for list access on a sequential machine.
+See the [complete construction](collar-candidate-readout.md).
+
+This reduces the collar route's bound from the square-root to the
+cube-root scale. It does not change the stronger selector or global
+factoring baseline. In particular, no polynomial expected-work theorem
+has been obtained merely by allowing random seeds.
+
+The next substantive target for this construction is to acquire or sample
+the useful part of a thin collar without paying for every explicit piece
+or every retained nuisance point. A theorem proving polynomial expected
+total work and verified success for that public construction would finish
+the endpoint. The current balance in $K$ does not establish it. Further
+sharing must reduce that actual total; another per-piece speed estimate
+would leave both numerical scales in place.
