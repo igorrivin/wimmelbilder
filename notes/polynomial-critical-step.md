@@ -370,3 +370,120 @@ retained. Its matrix entries still depend on the same shared input
 digits. The next theorem must contract that dependence together
 with the remaining IB agreement, or otherwise give a complete
 verified-attempt cost-to-success bound.
+
+## 10. The present total-cost gap
+
+The recent polynomial row, support and partial-join constructions have
+not improved the complete $2^{O(n/\sqrt{\log n})}$ factoring bound
+of this route. Reaching polynomial work would require a complete
+bound $2^{O(\log n)}$. Stating the remaining work as one scalar
+contraction does not estimate how difficult that change is.
+
+The following audit concerns the actual acquired constructions. It
+is not a lower bound against other factoring algorithms.
+
+### The current uniform sampler has exponential expected full-match work
+
+Use the smaller-box partial join of Section 9. Its count is $KD$,
+and it retains exactly four fully matched settings. Consequently
+
+$$
+ \Pr[\text{full match}]=\frac4{KD},\qquad
+ \mathbb E[\text{fresh trials until a full match}]=\frac{KD}{4}.
+$$
+
+Here $Z=B^{L-h}(hB-h+1)\ge B^{L-h+1}$, so
+
+$$
+ K=\frac{Z^2}{2B}\ge\frac{B^{2L-A+1}}2\ge\frac{B^L}2
+                              =2^{W-1}.
+$$
+
+Since $D\ge1$ and $W\ge n$, even reaching a full match takes at
+least $2^{n-3}$ trials in expectation under this law. Two full
+settings have the trivial first inputs $1,N$; requiring a proper
+factor does not improve this lower bound. The separate inclusive-law
+acceptance estimate $1/4$ prices generation of a partial state. It
+is not a factor-success estimate.
+
+Direct gcd exits on the sampled inputs also do not rescue this
+particular uniform proposal on balanced semiprimes. For each fixed
+$P$, its lowest partner digit $q_0$ is determined by
+$p_0q_0\equiv N\pmod B$, leaving at most $B^{L-1}$ partners.
+Because every admitted input pair has the same carry-fiber size,
+
+$$
+        \max_a\Pr[P=a]\le\frac{B^{L-1}}K
+                               \le2B^{-L+A-2}.
+$$
+
+The common mask is symmetric in the two inputs, so the same bound
+holds for $Q$. Counting multiples of $p$ and $q$ in $[0,B^L)$ and
+taking a union bound gives
+
+$$
+ \Pr[\gcd(P,N)>1\text{ or }\gcd(Q,N)>1]
+    \le4B^{A-2}\left(\frac1p+\frac1q+\frac2{B^L}\right).
+$$
+
+This even counts the unusable gcd value $N$. For balanced inputs
+$p<q<2p$, both primes are at least $2^{n/2-O(1)}$, while
+$(A-2)\log_2B=O(n^{3/4})$. The displayed upper bound is therefore
+$2^{-n/2+O(n^{3/4})}$. Independent repetition with only these gcd
+exits has exponential expected work too. This statement concerns
+the specified proposal and exit tests; it says nothing about a
+different conditional sampler, additional arithmetic relations or
+an adaptive progress algorithm.
+
+### The acquired partial laws do not replace the existing evaluator
+
+Section 7 already charges the external evaluator's written tables
+and its literal unary pad. The new positive partial-join law is not
+an entry procedure for its signed recursive descendants. It neither
+changes the paid pad exponent nor proves a smaller number of signed
+pieces. Enumerating the auxiliary carry cube would also leave the
+shared input digits unsummed. Thus its
+$O(n^{3/4}+\sqrt n\log n)$ dimension does not yield a complete
+$2^{O(n^{3/4})}$ factoring algorithm.
+
+### The factor-only arithmetic query remains explicit
+
+It is unnecessary to preserve all four ordered divisor settings to
+recover a factor. Let $S=\lfloor\sqrt N\rfloor$, choose the public
+power of two $T=2^n>N$, and for odd $a\in[2,S]$ acquire
+
+$$
+                         q(a)=[Na^{-1}]_T.
+$$
+
+This modular inverse takes polynomial bit work for each supplied
+$a$. Since $a q(a)\equiv N\pmod T$ and $0<N<T$,
+
+$$
+             a q(a)<T\quad\Longleftrightarrow\quad a q(a)=N.
+$$
+
+On the distinct-semiprime promise, only $a=p$ satisfies this test.
+The actual separating query for an interval $I\subseteq[2,S]$ is
+therefore
+
+$$
+ C_N(I)=\sum_{\substack{a\in I\\a\ \mathrm{odd}}}
+                              [a q(a)<T]=[p\in I].
+$$
+
+This is the same fine-collar count as Section 1. Computing each
+inverse separately does not acquire the sum. In particular, a
+failed free-digit pivot in one terminal-box representation is not
+an unavoidable barrier: factor-only restrictions can bypass that
+box. The remaining inverse-window aggregate still needs its own
+total-work theorem.
+
+The next construction is judged on this correlated readout, or on
+a complete verified-factor attempt with a proved cost-to-success or
+adaptive progress bound. A smaller local state space, a polynomial
+partial normalization, or a new formalization is supporting work
+when it supplies a required operation in that construction. None
+alone establishes that the unconditional polynomial endpoint is
+close. No estimate of the remaining proof effort follows from the
+current reductions.

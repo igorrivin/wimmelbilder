@@ -18159,3 +18159,10 @@ that contraction and its marked moment have not yet been acquired
 in polynomial work. The input mask is still exponentially large,
 so the bound on the auxiliary carry cube is not a total factoring
 bound.
+
+For the acquired uniform partial law, full matching has probability
+exactly $4/(KD)$. Since $K\ge B^L/2$ and $D\ge1$, independent
+repetition takes at least $2^{n-3}$ trials in expectation even to
+reach a full match. The separate $1/4$ rejection bound above
+concerns generation of the partial law. Neither it nor its exact
+first moment provides a factor-success bound.

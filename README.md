@@ -43,6 +43,14 @@ $O(n^{3/4}+\sqrt n\log n)$ bits. The inverse-transform outputs and
 crossing carries still have to agree; their joint contraction is
 the next theorem to establish.
 
+These recent partial joins do not improve the complete
+$2^{O(n/\sqrt{\log n})}$ bound supplied by this route. The
+[total-cost audit](notes/polynomial-critical-step.md#10-the-present-total-cost-gap)
+shows that repeated samples from the acquired partial law still
+take exponential expected work to reach a full match. The next
+advance must improve the actual factor-location query or prove
+useful factor progress with all work charged.
+
 A separate factor-only route has one continuing child at each step.
 A normalized interpolation polynomial identifies the parity of the
 unique vanishing factor in a separating progression; its normalization

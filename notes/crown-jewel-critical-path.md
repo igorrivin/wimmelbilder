@@ -76,6 +76,17 @@ These equalities have not been folded into the acquired partial-join
 count. The input mask is still exponentially large, so the reduced
 carry dimension does not itself improve the overall factoring bound.
 
+The [total-cost audit](polynomial-critical-step.md#10-the-present-total-cost-gap)
+is the current test for the next construction. The acquired uniform
+law has exponentially small full-match probability, and direct gcd
+tests on its sampled inputs still have exponentially small success
+on balanced semiprimes. The existing evaluator's dominant cost also
+remains unchanged. Thus the number of local lemmas completed is not
+a measure of proximity to polynomial factoring. The next mathematical
+result must improve the complete correlated readout or establish a
+useful fixed-input factor/progress law; further local results are
+developed when they discharge a specific step of that construction.
+
 ## 1. Public initialization
 
 Parity and exact-square tests settle even semiprimes and prime squares.

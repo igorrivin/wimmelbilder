@@ -13,6 +13,14 @@ external Lean verification and the stronger schedule. This improves
 the earlier tensor bound in the table; it is not a claim of the best
 general factoring bound or of polynomial expected work.
 
+The recent polynomial partial-join counts and samplers do not improve
+that complete bound. Their full-match probability is exactly $4/(KD)$,
+exponentially small in $n$. The
+[total-cost audit](polynomial-critical-step.md#10-the-present-total-cost-gap)
+also covers direct gcd tests on the sampled inputs for balanced
+semiprimes. The $1/4$ acceptance bound in the table concerns sampling
+a partial distribution, not finding a factor.
+
 A separate binary selector route now has one continuing chain per public
 root, at most $O(n)$ states per chain and $O(n)$ roots. If a public
 selector has proved conditional mean bit cost $T(n)$ on every reached
