@@ -4,6 +4,11 @@ The [proof-obligation map](unconditional-proof-obligations.md) gives the
 quantified endpoint, the current dependencies and the acceptance tests
 for the next construction. This note supplies their detailed derivations.
 
+The [distilled-edition review](distilled-edition-review.md) verifies the
+selected earlier routes and their reorganized Lean library. The shorter
+exposition simplifies access to those proofs; the current quantitative
+target below is unchanged.
+
 The endpoint is one public classical algorithm that, for **every fixed
 semiprime** $N$, returns a verified proper divisor almost surely with
 expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Only internal

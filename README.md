@@ -4,6 +4,9 @@ Exact algebraic methods for semiprime factorization, developed through mathemati
 
 The aim is an unconditional classical algorithm that recovers the factors of every semiprime $N=pq$ in polynomial expected bit work, measured in $n=\lceil\log_2 N\rceil$. A deterministic polynomial bound would also meet the aim; no unproved acquisition or progress assumption may remain in the final theorem.
 
+A [shorter thematic edition](clean/README.md) collects the earlier collar,
+binomial and tensor constructions, with a separate checked Lean library.
+
 The latest [controlled source](notes/adjacent-seed-square-candidates.md)
 acquires $k=(s-1)/2$ independent seed parities whose unit products are
 positive at every real embedding and squares in the completion above two.

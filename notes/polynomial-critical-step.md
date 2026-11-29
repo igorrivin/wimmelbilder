@@ -1,5 +1,9 @@
 # The polynomial critical step: joint acquisition
 
+The [reviewed thematic edition](distilled-edition-review.md) consolidates
+earlier reductions. Its verified reorganization leaves the following
+global-square probability target and expected-work bound unchanged.
+
 The current focused source is the
 [multiple-of-four lift construction](adjacent-seed-square-candidates.md).
 For $s=2k+1$ and no helpers, it acquires $k$ independent pair parities
