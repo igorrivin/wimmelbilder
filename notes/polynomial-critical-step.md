@@ -2473,5 +2473,42 @@ mean sum suffice without multiplying completion probabilities.
 The [prime-indexed helper specialization](cross-model-relation-acquisition.md)
 records an explicit completion with prescribed image-one units,
 alongside the full integral interpolation test for other labels.
-Its next arithmetic question is the actual helper and seed-relation
-rank. The count of available primes does not replace that test.
+Section 44 now certifies the component helper and seed-relation
+rank at a fixed helper count and acquires every reducible parameter.
+The count of available primes alone supplies neither conclusion.
+
+## 44. A complete parameter selector with certified useful components
+
+For even $s\ge2$, set $h=3s/2$ and
+$B=Y\prod_{j=1}^h(Y+a_j)$, with distinct positive multiples
+$a_j$ of $N$. The [complete selector](prime-helper-component-selector.md)
+handles every integer $t$ in $F_t=1+BH(Y+t)$.
+If $F_t$ is reducible, its two factors must be
+$\epsilon+BU$ and $\epsilon+BV$, with
+$\deg U+\deg V=s/2$. Taking remainders modulo $B$ gives a
+scalar affine system in $t$. Coefficient sign variations prove
+that this system is nonzero. It therefore has at most one
+rational candidate, acquired and checked in polynomial work.
+
+The [component theorem](prime-helper-relation-acquisition.md)
+also removes the subsequent rank-admission condition. A factor
+$\epsilon+BU$ of quotient degree $u>0$ has helper rank at least
+$h+1-u$, proved using real roots near the separated helper nodes
+and a strictly dominant logarithm matrix. Its projected seed rank
+is at least $s+1-2u$; for $u=0$ it is $s$. At the boundary
+every factor has $u\le s/2$, hence every selected modular-root
+factor supplies an acquired nonzero seed relation.
+
+The complete candidate test includes its exact integer value,
+the root congruence and rational polynomial factorization. A proper
+component-evaluation gcd exits immediately; otherwise a component
+with the full modular root is available and has the proved rank.
+Repeated factors are included. All choices precede private readout.
+
+Thus this branch has a single explicit source event, with polynomial
+processing and no further signature or helper-independence premise.
+Its uniform conditional probability is the next quantity to bound.
+The helper labels may be any distinct positive integers multiplied
+by $N$; primality is unnecessary for the selector or rank theorem.
+The already acquired middle-coefficient gcd and residue filter can
+exclude a source or return a factor before constructing its candidate.

@@ -4,16 +4,17 @@ Exact algebraic methods for semiprime factorization, developed through mathemati
 
 The aim is an unconditional classical algorithm that recovers the factors of every semiprime $N=pq$ in polynomial expected bit work, measured in $n=\lceil\log_2 N\rceil$. A deterministic polynomial bound would also meet the aim; no unproved acquisition or progress assumption may remain in the final theorem.
 
-The latest [shared-batch readout](notes/saturated-seed-relation-basis.md)
-uses the rational rank of acquired relations on the original seeds.
-Two independent relations suffice for success probability at least
-one half, even when their supplied exponents are all even. Integer
-normal forms recover the independent root directions with explicit
-annihilators. The [single-relation procedure](notes/two-primary-relation-readout.md)
-also remains available, with at most $n+2$ fresh admitted calls in
-expectation. Both process polynomially many helpers in polynomial
-work in the explicit data. Under polynomial complete-proposal costs,
-a useful rate $n^{-g(n)}$ gives $n^{g(n)+O(1)}$ expected work.
+The latest [completion theorem](notes/prime-helper-component-selector.md)
+tests an entire integer-parameter family through at most one rational
+candidate. At the specified helper count, every compatible reducible
+completion supplies a nonzero seed relation: the needed helper rank
+is proved from its actual real embeddings. Parameter acquisition,
+component selection and relation extraction have polynomial work
+in the explicit data. The existing shared-root procedures then
+process those relations in polynomial expected work. Under polynomial
+complete-proposal costs, a useful candidate rate $n^{-g(n)}$ would
+give $n^{g(n)+O(1)}$ expected work; that source rate remains the
+next arithmetic estimate.
 
 ## The construction
 

@@ -87,6 +87,20 @@ $(n+2)s\mu/\eta$. This needs no surplus above one. The rank is
 acquired by integer linear algebra; a useful mean lower bound
 still needs an arithmetic proof for a specified source.
 
+The [boundary helper selector](prime-helper-component-selector.md)
+now acquires every reducible parameter of its family through at
+most one rational candidate. At $h=3s/2$, the accompanying
+[component rank proof](prime-helper-relation-acquisition.md)
+guarantees a nonzero seed relation from every compatible reducible
+candidate. Actual helper independence is derived from separated
+real embeddings, and no favorable signature is required.
+For this branch the remaining admission event is exactly the
+candidate's integrality, modular-root compatibility and reducibility,
+together with consistency of the acquired affine equations.
+Its frequency under a paid source, rather than an unbounded
+parameter search or a second rank-admission test, is the next
+quantitative obligation.
+
 The remaining construction must admit a useful stack, a different
 label, or a smaller actual generated rank. Under polynomial data
 and complete-proposal work caps, its uniform reached-history rate

@@ -131,6 +131,25 @@ $\mu$. Thus a positive mean surplus is sufficient for the sharper
 one-batch bound, but is not necessary for the expected-complexity
 target. The arithmetic estimate concerns actual acquired rank.
 
+One admission branch is now an exact finite operation. In the
+[prescribed-helper family](prime-helper-component-selector.md), take
+even $s$ and $h=3s/2$. The complete set of reducible integer
+parameters is acquired through at most one rational candidate.
+The [component rank theorem](prime-helper-relation-acquisition.md)
+guarantees a nonzero seed relation in every factor selectable by
+the modular root. Its helper rank follows from actual real
+embeddings and a dominant logarithm matrix; it is no longer an
+additional admission assumption.
+
+The next estimate for this branch is the frequency of the precise
+candidate event: the affine equations are consistent, their candidate
+is integral and has the required residue, and its completion is
+reducible. All these tests have polynomial bit cost. Sampling more
+lifts of the same parameter cannot enlarge this event. Helper
+positions and seed images can vary publicly with the source law
+retained; their effect on this acquired event is the arithmetic
+question to pursue.
+
 The next construction must therefore supply a useful larger-helper
 stack, a useful label outside the complementary line, or a smaller
 actual generated rank. All are tested publicly before private

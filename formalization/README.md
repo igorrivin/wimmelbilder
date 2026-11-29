@@ -2027,7 +2027,17 @@ Coordinatewise odd powers preserve this equivalence. The five
 leave normal-form acquisition, rational seed rank, joint finite
 uniformity and expected-work estimates as ordinary proofs.
 
-The library now has 282 theorem-bearing modules
+[PrimeHelperSelector](Wimmelbilder/PrimeHelperSelector.lean)
+derives the common-helper quotient identity from actual polynomial
+factors. Exact division certificates then construct the affine
+remainder and force its high coefficients to vanish. A nontrivial
+coefficient pair supplies the explicit rational candidate. Its five
+[checked statements](../notes/prime-helper-selector-formalization.md)
+leave the source-specific Descartes argument, real embeddings,
+helper rank, relation acquisition, bit costs and event frequency
+as ordinary mathematics.
+
+The library now has 283 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

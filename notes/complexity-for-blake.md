@@ -31,6 +31,7 @@ changes the conditional acquisition targets:
 
 | Acquired data or mean estimate | Readout or expected-work bound |
 |---|---|
+| [Prescribed-helper family at $h=3s/2$](prime-helper-component-selector.md) | At most one possible reducible parameter, acquired in polynomial bit work; every compatible reducible candidate supplies a nonzero seed relation |
 | A rank-$r\ge2$ relation matrix on one batch | Success at least $1-2^{-(r-1)}$, polynomial processing |
 | Conditional mean rank at least $\eta>0$ on $s$ seeds | At most $(n+2)s\mu/\eta$ using the single-relation state |
 | Conditional mean rank at least $1+\delta$, $\delta>0$ | At most $2(s-1)\mu/\delta$ using one batch per attempt |
@@ -46,6 +47,17 @@ exponents, controls the recovered independent root fibers. The
 mean-rank estimates are sufficient hypotheses, not established source
 rates or additional complete factoring bounds. Polynomial $s,\mu$
 and $\eta\ge n^{-g(n)}$ would give $n^{g(n)+O(1)}$ expected work.
+
+The new [component rank theorem](prime-helper-relation-acquisition.md)
+proves the helper independence needed by that first row. If a component
+is $f=\epsilon+BU$ with $h+1$ separated helper nodes and $u=\deg U$,
+its helper rank is at least $h+1-u$ for $u>0$, and $h$ for $u=0$.
+Hence its projected seed-relation rank is at least $s+1-2u$, or
+$s$ when $u=0$. At the boundary the two quotient degrees sum to
+$s/2$, so every selectable component is useful. There is no further
+signature or helper-rank rejection. The candidate's integer,
+modular-root and reducibility tests still need a source-frequency
+bound before this changes the complete algorithm table.
 
 The [uniform-bootstrap criterion](uniform-exponent-bootstrap.md)
 distinguishes that operation from a stronger reduction. A complete

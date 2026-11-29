@@ -280,3 +280,4 @@ import Wimmelbilder.TranslatedHelperUnit
 import Wimmelbilder.PairedHelperIntegerRange
 import Wimmelbilder.BinaryPowerRelationReadout
 import Wimmelbilder.UnimodularRootFibers
+import Wimmelbilder.PrimeHelperSelector

@@ -293,6 +293,7 @@ MODULES = (
     'PairedHelperIntegerRange',
     'BinaryPowerRelationReadout',
     'UnimodularRootFibers',
+    'PrimeHelperSelector',
 )
 
 
