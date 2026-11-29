@@ -9,6 +9,21 @@ selected earlier routes and their reorganized Lean library. The shorter
 exposition simplifies access to those proofs. The subsequent two-reference
 construction below closes derivative rejection for the current source.
 
+The [order-fiber extension](order-fiber-square-readout.md) removes a
+different readout restriction: it accepts a nonunit public derivative.
+Polynomial order and quotient computations acquire either a factor or
+the actual common dimension $a_0\le d$. With $k$ independent supplied
+roots, failure is at most $a_0/2^k$. This leaves the constructor free
+to use singular reduction, provided it pays for enough global roots
+and preserves the private-sign law. The quantitative target is
+$k\ge\lceil\log_2(2a_0)\rceil$ at complete mean cost $\mu$ and
+probability $\rho$, giving $2\mu/\rho$ expected work.
+The [simultaneous-cover theorem](simultaneous-square-cover-degree.md)
+excludes a fixed-coefficient rational pencil in the degree-only
+sufficient range, while leaving isolated points, changing coefficients
+and small actual $a_0$ available. These are specific constructor
+choices to investigate, not an acquired success probability.
+
 The endpoint is one public classical algorithm that, for **every fixed
 semiprime** $N$, returns a verified proper divisor almost surely with
 expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Only internal

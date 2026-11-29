@@ -59,6 +59,16 @@ $\langle b_*\rangle$ leaves one possible nonzero square parity, decided
 by one query. These are new coefficient lifts: their useful-square
 probability must be estimated under the changed distribution.
 
+A [finite-order reader](notes/order-fiber-square-readout.md) now handles
+acquired global roots even when the public derivative is not invertible.
+Integer normal forms construct their common order and its quotient at
+the public root. Unequal prime-fiber dimensions give a factor; otherwise
+the common dimension $a_0\le d$ is computed. Each independent private
+root halves the expected failure potential, giving failure at most
+$a_0/2^k$ after $k$ comparisons. The remaining source task is to acquire
+enough independent global roots in one polynomial-size field, with their
+complete expected acquisition cost included.
+
 ## The construction
 
 The starting construction samples factored ideals, squares their classes,

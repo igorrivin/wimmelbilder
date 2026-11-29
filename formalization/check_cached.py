@@ -306,6 +306,7 @@ MODULES = (
     'GenericSquareObstruction',
     'PrescribedCharacterSource',
     'NormCertificateReadout',
+    'OrderFiberPotential',
 )
 
 

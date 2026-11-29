@@ -27527,3 +27527,157 @@ target is now explicit: acquire such a norm identity with the
 required source-shaped quotient and public coefficient residues.
 The bounded witness theorem does not supply that acquisition or
 improve the complete expected exponent.
+
+## 345. Reading global roots through finite order quotients
+
+A unit derivative is sufficient for specialization, but it is not
+necessary when several independent global roots are available.
+Let $N=pq$ with distinct odd primes. Let $F\in\mathbb Z[Y]$ be monic
+irreducible of degree $d$, with $F(1)=0\bmod N$, and write
+$K=\mathbb Q(\alpha)$.
+Suppose actual rational coordinates of $\beta_1,\ldots,\beta_k$ are
+supplied, with verified identities
+
+$$
+ \beta_i^2=A_i(\alpha),\qquad A_i\in\mathbb Z[Y],\qquad
+ X_i^2=A_i(1)\in(\mathbb Z/N\mathbb Z)^\times.
+$$
+
+Conditional on the entire public construction, require the private
+$p$-signs and $q$-signs of the $X_i$ to be independent uniform
+vectors. Public exponent rows of full rank modulo two on the original
+independent seed roots supply this law. All roots, rows and their
+ordering are chosen before private comparisons. We do not assume
+that $F'(1)$ or its discriminant is a unit modulo $N$.
+
+First acquire the order
+$\mathcal O=\mathbb Z[\alpha,\beta_1,\ldots,\beta_k]$.
+Each $\beta_i$ is integral. Put $\mathcal A=\mathbb Z[\alpha]$ and
+$D=|\mathrm{disc}(F)|$. For any integral $\gamma\in K$, the trace
+equations in the power basis have integer right-hand sides and
+determinant $\mathrm{disc}(F)$. The adjugate identity gives
+$D\gamma\in\mathcal A$. Thus every lattice generated during closure
+lies between $\mathcal A$ and $D^{-1}\mathcal A$.
+
+Starting from $\mathcal A$, repeatedly adjoin its current basis
+multiplied by $\alpha$ and by each $\beta_i$, taking Hermite normal
+form after each pass. Every strict enlargement increases the index
+over $\mathcal A$ by at least two; the index is at most $D^d$.
+After at most $\lfloor d\log_2D\rfloor$ strict enlargements and one
+stability check, the lattice is precisely $\mathcal O$.
+Multiplication of its basis elements gives its integer multiplication
+table. Scaling coordinates by $D$ keeps the lattices inside
+$\mathbb Z^d$ and containing $D\mathbb Z^d$, so their Hermite bases
+and all intermediate arithmetic have polynomial bit length.
+This constructs the order in polynomial expanded input work without
+factoring the discriminant or listing subset products of the roots.
+
+For any ideal $I$ containing $N\mathcal O$, compute its integer
+Hermite basis and the exact index
+
+$$
+                 J(I)=|\mathcal O/I|=p^{a_p}q^{a_q},
+                 \qquad 0\le a_p,a_q\le d.
+$$
+
+The exponents are the dimensions of its two residue algebras.
+Repeatedly divide $J(I)$ by $N$ while possible. If the remainder
+is larger than one, its gcd with $N$ is a proper factor. Otherwise
+the number of divisions acquires the common dimension $a_p=a_q$.
+There are at most $d$ divisions, on integers of at most
+$d\log_2N+1$ bits.
+
+Begin with $I_0=(N,\alpha-1)\mathcal O$. Multiplication by
+$\alpha-1$ has determinant $(-1)^dF(1)$, so both prime fibers
+are nonzero. The index operation therefore returns either a factor
+or a common dimension $1\le a_0\le d$.
+If $a_0=1$, the quotient has characteristic and cardinality $N$,
+and hence is canonically $\mathbb Z/N\mathbb Z$. Integer normal
+forms solve $\beta_i-u_i\cdot1\in I_0$, acquiring a public scalar
+root $u_i$ directly. This requires no search through possible residues.
+
+For the general reader, maintain an ideal with common positive
+dimension $a$. At the next unused coordinate, form
+
+$$
+                         I'=I+(\beta_i-X_i)\mathcal O.
+$$
+
+Unequal dimensions give a factor. Equal positive dimensions give
+the new ideal. If both dimensions vanish, keep the old ideal.
+This last rule is justified inside $\mathcal O/I$ by
+
+$$
+                (\beta_i-X_i)(\beta_i+X_i)=0.
+$$
+
+The two factors differ by the unit $2X_i$, so their principal
+ideals are comaximal and the ring is their product of sign quotients.
+If the chosen quotient is zero, the opposite constraint already
+holds in the whole old ring. Keeping the old ideal implements that
+constraint without a second draw. Nilpotents do not affect this
+product decomposition or its additive dimensions.
+
+Given the full past, let the sign dimensions at $p$ be $b,a-b$
+and those at $q$ be $c,a-c$. The next two private signs are still
+independent fair bits. The four possible dimension pairs are
+$(b,c)$, $(b,a-c)$, $(a-b,c)$ and $(a-b,a-c)$.
+Define the actual failure potential by
+
+$$
+ f_a(x,y)=
+ \begin{cases}
+ 0,&x\ne y,\\
+ a,&x=y=0,\\
+ x,&x=y>0.
+ \end{cases}
+$$
+
+Its four-outcome sum is at most $2a$. Indeed unequal unordered
+profiles have no matches. Balanced profiles contribute $2a$.
+An equal unbalanced profile with both entries positive contributes
+$a$, and the profile $\{0,a\}$ contributes $2a$.
+Thus conditional expected failure potential is at most $a/2$.
+With potential zero after a factor exit, iteration gives
+
+$$
+ \mathbb E Z_k\le\frac{a_0}{2^k},\qquad
+ \Pr(\text{failure after }k\text{ coordinates})
+       \le\min\left(1,\frac{a_0}{2^k}\right),
+$$
+
+because every surviving state has positive integer potential.
+The [Lean companion](../notes/order-fiber-potential-formalization.md)
+proves the literal branch bound, the four-outcome inequality and its
+rational average. The ring decomposition, private-sign law and
+conditional iteration are the ordinary arguments just given.
+
+Each private step uses a $d$-row integer matrix with at most $2d$
+columns. Preserve the old ideal basis, including the initial
+$N$-identity columns; only newly appended columns are reduced
+modulo $N$. The entire reader has polynomial bit cost in the
+expanded field, root, polynomial and exponent data. The
+[detailed proof](../notes/order-fiber-square-readout.md) includes
+the coordinate and Hermite bounds. If a complete proposal supplies
+$k\ge\lceil\log_2(2a_0)\rceil$ independent roots with probability
+at least $\rho$, at mean total work $\mu$, fresh batches give
+expected work at most $2\mu/\rho$. The cost includes acquiring
+the roots; the reader does not establish their source frequency.
+
+There is a useful restriction on one proposed source. Fix distinct
+quadratics $q_i=Y^2+C_iY-1$ with rational $C_i$, and let $X_j$
+carry the first $j$ disjoint pair roots. Their simple zeros give
+degree $2^j$ over the $Y$-line, with $4j$ branch points of inertia
+two and no ramification at infinity. Riemann--Hurwitz gives
+$g_j=1+2^j(j-1)$. Induction and Castelnuovo--Severi give
+$\mathrm{gon}(X_j)=2^j$: a map either descends through
+$X_{j-1}$, doubling its degree, or satisfies
+$g_j\le2g_{j-1}+\deg(f)-1$, again forcing $\deg(f)\ge2^j$.
+A nonconstant rational family of effective degree-$d$ divisors
+lies in a single linear system, since its map to the Picard variety
+is constant. It therefore forces $d\ge2^k$.
+The [cover proof](../notes/simultaneous-square-cover-degree.md)
+excludes this fixed-curve rational-pencil construction in the
+sufficient range $2^k\ge2d$. It does not exclude individual
+low-degree points, varying coefficients, or the separate advantage
+of an actual fiber dimension $a_0$ much smaller than $d$.

@@ -2144,7 +2144,16 @@ and cofactor-times-derivative inverses. Its three
 leave certificate acquisition, bounded-cofactor existence and
 uniqueness, rational denominator handling and all source rates ordinary.
 
-The library now has 295 theorem-bearing modules
+[OrderFiberPotential](Wimmelbilder/OrderFiberPotential.lean)
+checks the literal failure-potential rule: unequal dimensions receive
+zero potential, equal positive dimensions are retained, and two zero
+dimensions receive the old dimension. Its four-sign sum is at most twice the old
+dimension, so the rational average is at most half. The three
+[checked statements](../notes/order-fiber-potential-formalization.md)
+leave order acquisition, ideal indices, the private-sign law, iteration
+and bit complexity ordinary.
+
+The library now has 296 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

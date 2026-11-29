@@ -4,6 +4,20 @@ The [reviewed thematic edition](distilled-edition-review.md) consolidates
 earlier reductions. The later two-reference construction below removes
 derivative rejection from the current source.
 
+The [order-fiber reader](order-fiber-square-readout.md) also handles
+sources with a nonunit derivative. Given $k$ global roots with
+independent private parities in one acquired field, it constructs their
+integral order and either finds a factor or computes an initial common
+fiber dimension $a_0\le d$. Failure after the comparisons is at most
+$a_0/2^k$, by a conditional halving argument whose finite inequality is
+Lean-checked. Its next source target is therefore precise: acquire
+$k\ge\lceil\log_2(2a_0)\rceil$ such roots at probability $\rho$ and
+complete mean cost $\mu$. This gives $2\mu/\rho$ expected work.
+The [fixed-curve cover proof](simultaneous-square-cover-degree.md)
+rules out one rational-pencil constructor below degree $2^k$;
+varying coefficients, isolated points and small actual $a_0$ remain
+outside that restriction. No root acquisition rate is supplied by it.
+
 The current focused source is the
 [multiple-of-four lift construction](adjacent-seed-square-candidates.md).
 For $s=2k+1$ and no helpers, it acquires $k$ independent pair parities

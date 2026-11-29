@@ -39,6 +39,8 @@ conditional targets:
 | One designated ratio $U_{2j+1}/U_{2j}$ | It generates every acquired odd-degree field; the norm polynomial has parameter degree exactly two, and rational reducibility is exactly the square test |
 | [Bounded norm certificate](bounded-norm-cofactor.md) for an acquired square on $m$ pairs | Polynomial rational linear algebra with $d$ equations and $d+1$ unknowns gives $EA^2-OB^2=FH$, $\deg H\le2m-1$; one pair has a canonical cofactor of degree at most one under primitive pair normalization |
 | [Direct norm readout](norm-certificate-readout-formalization.md) with acquired inverses of $E(1)$ and $H(1)F'(1)$ | The actual derivative constructs an inverse for $B(1)$ and a residue-ring root; this finite statement is Lean-checked, while cofactor-unit acquisition remains a hypothesis |
+| [Finite-order reader](order-fiber-square-readout.md) on $k$ acquired global roots with independent private parities | Polynomial expanded bit work without a derivative-unit premise; a factor or initial common dimension $1\le a_0\le d$ is acquired, and failure is at most $a_0/2^k$ |
+| Reaching $k\ge\lceil\log_2(2a_0)\rceil$ with probability at least $\rho$ | Expected work at most $2\mu/\rho$, including root acquisition, generated-order construction and quotient computations; no such source rate is inferred from the reader |
 | [Prescribed $a\times k$ character matrix](prescribed-character-source.md) | Polynomial acquisition; coefficient bits $O(n+a\log(n+a)+\log s)$; the actual global square kernel lies in the supplied matrix kernel |
 | Prescribed kernel $\langle b_*\rangle$ | One query decides whether a nonzero global square exists; useful-square probability $\rho_N$ contributes exactly $\rho_N/2$ to success, giving $\mu_N/(\rho_{\mathrm{fac}}+\rho_N/2)$ expected work |
 | Uniform nonzero vector in the local-row kernel | Exact square rate $(2^{k-c_*}-1)/(2^{k-r}-1)$; if the remaining space is zero, there is no nonzero global relation |
@@ -67,6 +69,14 @@ actual prescribed integer parameter.
 The prescribed-matrix rows change the coefficient distribution.
 Their polynomial acquisition cost does not prove a useful-square
 rate or a complete runtime improvement.
+The finite-order row is a distinct reader and does not require a unit
+derivative. Its actual $a_0$, rather than the field degree alone,
+controls the sufficient root count. Global roots and their independent
+public parity descriptions must first be acquired. The
+[fixed-coefficient cover](simultaneous-square-cover-degree.md) has gonality
+$2^k$, excluding a rational pencil of degree below $2^k$ on that fixed
+curve; it does not exclude isolated points, varying coefficients or
+small $a_0$.
 The bounded norm certificate is acquired after the square root;
 its small cofactor does not supply a successful source specialization.
 The cost and mean-score bounds are uniform conditional bounds over
