@@ -1697,3 +1697,69 @@ CRT lift before any signature or rank calculation. Thus the acquired
 local algorithm should be reused with a different compatible global
 model, rather than attached to this failed prototype. Its family
 acquisition and preserved-root law are the next proof targets.
+
+## 30. Pool torsion and allow signed units
+
+The [torsion-image theorem](torsion-image-pooling.md) changes the
+required relation count. In degree at most $D$, more global units
+than their generated free rank give a primitive product whose image
+lies among at most $M_D=\sum_{t=1}^{2D^2}t^2$ residues.
+An actual dictionary and fresh conditional root fibers give expected
+readout after at most $M_D+2$ model-acquisition calls. This permits
+different fields on different calls. With odd-degree fields and an
+ordinary scalar-preserving specialization, only $1,-1$ occur and
+the known root of $1$ reduces the expected count to three.
+
+The next one-real interface can therefore use both signs:
+
+$$
+ \begin{gathered}
+ d=2s-1,\qquad h_i=(T+v_i)(T+w_i)+\epsilon_i,
+ \qquad\epsilon_i\in\{1,-1\},\\
+ F\bmod h_i=T+v_i,\qquad F(u)=0\pmod N.
+ \end{gathered}
+$$
+
+Require $F$ monic and irreducible of degree $d$, with exactly one
+real root. The literal resultant is
+$\mathrm N(h_i(\alpha))=\epsilon_i$, so these are actual global
+units and their inverses lie in $\mathbb Z[\alpha]$. Evaluation
+$\alpha\mapsto u$ is a valid ring map, with no derivative or
+denominator gate. Their free rank is at most $s-1$. Thus $s$
+fresh square images with their retained private roots meet the new
+readout conditions without a positivity requirement.
+
+This is the next construction target, not a claimed source. It must
+acquire the simultaneous integer remainder equations, degree and
+signature, modular root and conditional root fibers with polynomial
+explicit data size and uniform polynomial conditional mean work.
+Mixed signs change the pair compatibility equations; the all-positive
+two-star source bound is not automatically a theorem for this family.
+Conversely, the additional sign choices alone do not supply an
+admission probability. Existing local norm algorithms retain their
+stated sign and scale guards; the signed acquisition needs its own
+proof.
+
+One [signed pair and its source](signed-quadratic-unit-interface.md)
+are now acquired: $h_\pm=Y^2+cY\pm1$ with even $c$ have the
+integer interpolant $F_0=Y+(c/2)h_+$. The conic
+$z_+^2-z_-^2=2$ has a polynomial expected-work source preserving all sixteen
+private root pairs conditional on its public squared images.
+Public congruences choose $c$ and a monic degree-five completion
+with a prescribed modular root. An irreducible completion has only two supplied
+units in minimum unit rank two; adding degree has consumed the surplus.
+The next concrete choice is a compatible growing signed family at
+degree $2s-1$, or the additional condition $a=c/2\pm1$ in this
+degree-five completion, with a fresh root for its extra atom. The latter
+is an explicit joint congruence, not a free choice of integer lift.
+
+With $R=R_+$ and $a=c/2+\sigma$, $\sigma=\pm1$, that
+congruence is exactly
+
+$$
+ (R-1)(R-2)u^2+2\sigma R(R-2)u+R(R-1)^2=0\pmod N.
+$$
+
+Its source must preserve fresh roots for the three unit squares
+$R,R-2,u$. Merely acquiring its two earlier conic coordinates does
+not supply this additional equation.

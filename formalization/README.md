@@ -1780,7 +1780,18 @@ The [scope record](../notes/odd-power-quadratic-norm-formalization.md)
 separates these seven claims from the ordinary unit-generator algorithm,
 complete norm enumeration, interpolation tests and bit costs.
 
-The library now has 261 theorem-bearing modules
+## Torsion image counts and the actual dictionary
+
+[TorsionImagePooling](Wimmelbilder/TorsionImagePooling.lean)
+bounds the actual union of power-root pairs in two fields by
+$\sum_{t=1}^T t^2$. It defines chronological first occurrences and
+repeats, proves their exact partition, and derives the finite repeat
+budget, including a preseeded dictionary. The
+[scope record](../notes/torsion-image-pooling-formalization.md)
+separates these nine statements from cyclotomic degrees, specialization,
+the conditional root law, stopping times and all acquisition costs.
+
+The library now has 262 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

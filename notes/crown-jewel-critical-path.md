@@ -109,6 +109,27 @@ constant-$-Q$ base fails its
 Checking those literal congruences precedes any rank or signature
 argument. The complete one-third bound is unchanged.
 
+[Torsion pooling](torsion-image-pooling.md) changes the next rank
+target: supplied global units need only exceed their free rank.
+A primitive quotient of an exact relation gives a root of unity,
+whose modular image can be retained across fresh models. At degree
+cap $D$, expected readout uses at most $O(D^6)$ admitted models;
+odd degree with ordinary scalar specialization needs at most three.
+Signed units are therefore allowed in the one-real construction,
+and $s$ units in a totally imaginary degree-$2s$ field also suffice.
+The next constructor must supply one of these models with a valid
+specialization, fresh root fibers and a polynomial conditional mean
+acquisition cost. The readout theorem does not supply that cost.
+
+The [signed pair](signed-quadratic-unit-interface.md) supplies a
+first acquired block: two opposite-sign quadratics, an exact
+sixteen-root conic source and a public modular-root completion.
+An irreducible completion has degree five, leaving two supplied units
+in rank at least two. The immediate construction must obtain the
+extra unit condition or assemble compatible blocks without consuming
+the required rank surplus. This gives the signed route a concrete
+arithmetic target rather than an assumed model sampler.
+
 There is now a second way to finish the represented rows:
 [pool their residual ideals](gcd-free-ideal-refinement.md). Saturation
 and coprime ideal refinement acquire the exact valuation kernel in

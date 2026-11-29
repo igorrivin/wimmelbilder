@@ -106,6 +106,14 @@ This is a local complexity improvement; a compatible growing global
 family has not been acquired. The constant-$-Q$ positive-base
 prototype fails its literal constant-term divisibility.
 
+The [torsion-image readout](torsion-image-pooling.md) needs only
+more supplied units than their free rank. With fresh conditional
+four-root fibers, it uses at most $M_D+2$ admitted models in
+expectation, where $M_D=\sum_{t\le2D^2}t^2=O(D^6)$.
+Ordinary scalar-preserving specialization and odd-degree fields
+reduce this to three. Thus torsion no longer requires an extra row;
+the model-acquisition cost remains explicit.
+
 The [pooled residual kernel](gcd-free-ideal-refinement.md) is now also
 acquired in polynomial work in the supplied field and atom data, with
 no norm or determinant factorization. Its actual rank defect
@@ -312,6 +320,8 @@ output bits. These symbols are local to that row.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
+| [Signed quadratic pair and completion](signed-quadratic-unit-interface.md) | Polynomial expected conic-source acquisition, with acceptance at least $9/25$ after fixed small-prime gates; polynomial pair interpolation and degree-five modular-root completion | The two unit square images differ by two and retain sixteen independent conditional root choices. An irreducible completion supplies only two units in minimum rank two; irreducibility, signature, a unit-rank surplus and useful global admission are not acquired. Ordinary proof. |
+| [Torsion-image pooling](torsion-image-pooling.md) | At most $M_D+2$ model-acquisition calls in expectation, $M_D=\sum_{t=1}^{2D^2}t^2=O(D^6)$; at most three in odd degree with scalar-preserving specialization and preseeded root $1$ | Each model has more supplied global units than their generated free rank, an actual multiplicative specialization, and fresh independent conditional four-root fibers. Complete expected work is at most $(M_D+2)(A+P)$ for uniform conditional acquisition cost $A$ and polynomial supplied-data processing cost $P$. No new admission source or complete factoring bound is claimed. |
 | [Odd-power quadratic norm search](odd-power-quadratic-norm-search.md) | Polynomial bit work in $k,\log\ell,H$ for scale $Q=\ell^k$, with $O(k(H+k\log(Q+2)))$ prefilter directions; polynomial distinct-target neighbor search | Requires odd prime $\ell$, odd $k\ge1$ and $Q+2<N$ for target recovery. Lists all non-common-coordinate neighbors or returns a factor; common-coordinate rays remain exact progressions under unit endpoint guards. Acquires the actual order generator and retains both interpolation divisibilities. Seven finite arithmetic claims are Lean-checked. Global family construction and admission are separate; the complete factoring bound is unchanged. |
 | [Complete quadratic neighbor acquisition](quadratic-unit-neighbor-search.md) | Polynomial target-image search with at most 12 candidates for base gap $\lvert c\rvert\ge4$, or 16 for $\lvert c\rvert=3$, in endpoint windows of at most $N$ integers; canonical raw-base acceptance at least $1/24$ | Requires $3\le\lvert c\rvert<N$ and unit base endpoints, acquired by the stated raw-square sampler. Four divisor families reduce to one modular candidate each, without factoring the gap. Ten finite algebraic identities are Lean-checked; the complete order-unit classification, source law and bit cost are ordinary. |
 | [Two-star global selector](two-star-global-selection.md) | At most $16^{62}+(4s+2)16^{20}$ fully verified assignments; deterministic polynomial work in the supplied description | Uses one shared endpoint interval with at most $N$ integers and distinct target images. At most 20 special indices and opposite degree 21 reduce large selections to one star; real-root cells determine orientations. The finite $2D$ selection bound is Lean-checked. Full arithmetic selection is ordinary. Independent-base field admission is at most $(20(s-1)+1)/\lvert\mathrm{QR}_N\rvert$ for $s>43$, so this does not improve the complete factoring bound. |

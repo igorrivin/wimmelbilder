@@ -127,6 +127,22 @@ guards. Seven arithmetic identities and denominator-clearing statements
 are Lean-checked. The next construction must place these local pairs
 in a growing admissible field family.
 
+[Torsion pooling](notes/torsion-image-pooling.md) also removes an
+extra relation requirement. Dividing an exact unit relation by its
+coefficient gcd leaves a root of unity. Its modular image has only
+$O(D^6)$ possibilities for fields of degree at most $D$; repeated
+images permit comparison of fresh square roots. The expected number
+of admitted models is $O(D^6)$, or at most three for odd-degree
+fields under ordinary ring specialization. This permits signed units
+and a totally imaginary alternative. The cost of acquiring the models
+remains charged separately.
+
+A [mixed-sign pair](notes/signed-quadratic-unit-interface.md) now
+has a polynomial expected-work square-image source preserving all sixteen private
+root pairs, and a paid modular-root completion. An irreducible
+completion has no unit-rank surplus. The next construction must preserve
+that surplus while acquiring the remaining signed congruences.
+
 An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples
 factored smooth integers in polynomial expected work in the stated
 range, without enumerating the prime base. Using this marginal source

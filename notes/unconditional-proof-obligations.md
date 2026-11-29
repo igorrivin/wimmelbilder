@@ -68,6 +68,17 @@ one proposed positive base in the changed global model. Thus local
 scale enumeration is paid; compatible global construction and its
 admission law still have to be supplied.
 
+The [torsion-image theorem](torsion-image-pooling.md) removes the
+need to acquire an odd exact relation within one field. More units
+than their generated free rank give a primitive torsion relation;
+pooling its modular images across fresh models needs $O(D^6)$
+admissions in expectation, or three in odd degree with ordinary
+scalar specialization. The sufficient endpoint is now a uniform
+polynomial conditional mean cost for acquiring such a model or a
+factor, with polynomial explicit data size and preserved root fibers.
+Neither that acquisition bound nor a new complete exponent follows
+from the improved readout alone.
+
 An alternative task is to acquire the same factored-ideal annulus restricted
 to smooth reduced squares more cheaply, preserving the full squaring
 fibers. The [specific integer count](polynomial-critical-step.md#14-class-squares-and-the-next-integer-contraction)

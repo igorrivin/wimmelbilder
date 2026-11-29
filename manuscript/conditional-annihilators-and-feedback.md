@@ -21332,3 +21332,164 @@ when $k>1$. A proposed constant-$-Q$ positive base also fails its
 The acquired improvement is polynomial local search in $\log Q$;
 a growing admissible family and its source probability remain the
 next arithmetic construction.
+
+## 272. Torsion images can be pooled across fields
+
+A primitive relation is useful even when its algebraic product is a
+root of unity rather than one. Consider supplied global units
+$U_1,\ldots,U_s$ in a number field of degree $d\le D$, with
+generated free rank less than $s$. An actual multiplicative
+specialization sends them to public residues $R_i=h_i^2\pmod N$.
+Conditional on the entire past and the fresh public model, require
+the saved $h_i$ to be independent and uniform on their four-root
+fibers. Model admission and relation choice use only those public
+images and independent coins.
+
+Polynomial exact relation acquisition gives a nonzero vector $a$
+with $\prod_iU_i^{a_i}=1$. Set $g=\gcd_i|a_i|$ and $e=a/g$.
+Then $e$ is primitive and $\zeta=\prod_iU_i^{e_i}$ is a root
+of unity. Compute the modular products
+
+$$
+                 \omega=\prod_iR_i^{e_i},\qquad
+                 Z=\prod_i h_i^{e_i},\qquad Z^2=\omega.
+$$
+
+Binary exponent lengths suffice; $\zeta$ need not be expanded.
+If its order is $t$, cyclotomic degree gives $\varphi(t)\le d$.
+The elementary inequality $\varphi(t)^2\ge t/2$ implies
+$t\le2D^2$. To see the inequality, use
+$\varphi(t)^2/t=\prod_{\ell\mid t}\ell^{a_\ell-2}(\ell-1)^2$:
+every odd-prime factor exceeds one and the factor at two is at least
+one half.
+
+For fixed $N=pq$, the residues satisfying $w^t=1$ number at most
+$t^2$, by the polynomial root bound in each prime field. Therefore
+all fields of degree at most $D$ share the same image bound
+
+$$
+          |\Omega_D(N)|\le M_D=\sum_{t=1}^{2D^2}t^2=O(D^6).
+$$
+
+Neither this set nor the factors of $N$ are computed. Store one
+root under each encountered key $\omega$. On a repeated key, compare
+the new $Z$ with the stored root $Y$ using $\gcd(Z-Y,N)$.
+
+Primitivity makes at least one $e_i$ odd. Thus the product of the
+independent CRT signs is uniform in $C_2\times C_2$, even after
+conditioning on all earlier failures and the current public key.
+Exactly two of the four possible roots $Z$ agree with $Y$ at one
+prime and disagree at the other. Every repeat therefore succeeds
+with conditional probability $1/2$.
+
+There are at most $M_D$ first occurrences. The number of repeat
+comparisons has tail at most $2^{-j}$ after $j$ failures and mean
+at most two, without independence of the keys or repeat times.
+The expected number of admitted models is at most $M_D+2$.
+If a call returns a model or a factor with uniformly bounded
+conditional expected acquisition work $A(n)$, and the supplied
+data have length at most $L(n)$, total expected work is at most
+
+$$
+                  (M_D+2)\bigl(A(n)+P(n,L(n))\bigr),
+$$
+
+where $P$ pays for relation acquisition and dictionary processing.
+This follows by charging each call on its past-measurable event of
+being reached; call duration and outcome may correlate.
+
+For odd-degree fields, torsion is only $\{1,-1\}$. Under a
+specialization preserving the ordinary scalar $-1$, initialize the
+dictionary with the known root $1$ of $1$. At most one new key then
+occurs, giving expected work for at most three calls. Positivity of
+the individual units is unnecessary. For a totally imaginary field
+of degree $2s$, the free unit rank is $s-1$, so $s$ supplied units
+already suffice; torsion needs no extra unit row.
+
+The [full proof](../notes/torsion-image-pooling.md) states the
+specialization, freshness, stopping and input-size conditions. Its
+finite root-pool count and chronological dictionary budget are
+Lean-checked; the number-field, probability and cost arguments are
+ordinary proofs. Its bound concerns acquired models. The next task is a source satisfying
+those conditions with polynomial expected acquisition work; storing
+torsion images does not increase a sparse admission probability.
+
+## 273. A signed pair with a paid modular-root completion
+
+The preceding readout permits quadratic atoms of either norm sign.
+If a monic irreducible $F$ of degree $2s-1$ has one real root and satisfies
+
+$$
+ h_i=(T+v_i)(T+w_i)+\epsilon_i,
+ \qquad F\bmod h_i=T+v_i,
+ \qquad \epsilon_i\in\{1,-1\},
+$$
+
+then $\mathrm N(h_i(\alpha))=\epsilon_i$. These are integral
+global units, with inverses in $\mathbb Z[\alpha]$ by the
+integer adjugate identity. A public root of $F$ therefore gives a
+valid ring specialization. There are $s$ units in free rank at most
+$s-1$, and the odd-degree pooling theorem applies once their fresh
+private roots and model acquisition are supplied.
+
+Mixed signs give an explicit new compatible pair. For even $c$, put
+
+$$
+ h_\pm(Y)=Y^2+cY\pm1,
+ \qquad F_0(Y)=Y+(c/2)h_+(Y).
+$$
+
+The remainders are $Y$ modulo $h_+$ and $Y+c$ modulo $h_-$.
+The two quadratics have resultant four; the integer interpolant
+exists exactly when $c$ is even.
+
+Their square images have an acquired source. For a uniform unit $t$
+modulo $N$, set
+
+$$
+ z_+=(t+2t^{-1})/2,\qquad z_-=(2t^{-1}-t)/2,
+ \qquad R_\pm=z_\pm^2.
+$$
+
+Then $R_+-R_-=2$, and the inverse is $t=z_+-z_-$.
+Every pair with this squared difference has unit $t$, because
+$(z_+-z_-)(z_++z_-)=2$. Conditional on a public pair of unit
+squares, all sixteen private CRT root pairs occur equally often.
+After division by the fixed small primes through seven, at most four
+unit parameters per prime are excluded by zero roots. The remaining
+source accepts with probability at least $9/25$, or finds a factor
+through a gcd. Its complete expected acquisition cost is polynomial.
+
+Choose a public unit $u$. The congruence
+$c=(R_+-u^2-1)u^{-1}\pmod N$, followed by an even integer lift,
+places both images at $u$ while retaining their private-root law.
+It does not make $F_0(u)$ zero. That condition would additionally
+require
+
+$$
+                 u^2=R_+(R_+-1)/(R_+-2)\pmod N.
+$$
+
+There is instead a paid degree-five completion. Let $H=h_+h_-$
+and choose
+
+$$
+ F=F_0+H(Y+a),\qquad
+ a=-u-F_0(u)(R_+R_-)^{-1}\pmod N.
+$$
+
+An integer lift gives a monic polynomial with both remainders and
+the required public root in polynomial work. Irreducibility and
+signature still have to be checked. Even if the polynomial is
+irreducible with one real root, degree five has unit rank two, equal to the number of
+supplied units. This completion therefore gives no forced relation.
+No degree-three completion exists, since every completion differs
+from $F_0$ by a multiple of the monic degree-four $H$.
+
+The possible extra unit is explicit: $\mathrm N(\alpha)=a-c/2$.
+Making $a=c/2\pm1$ would supply it, but must be reconciled with
+the modular-root congruence and a fresh private root for the image
+$u$. The [full signed-pair proof](../notes/signed-quadratic-unit-interface.md)
+records the general pair divisibilities and these costs. This is an
+acquired pair and completion, not yet a growing family with a unit-rank
+surplus. Its probability and complexity arguments are ordinary proofs.
