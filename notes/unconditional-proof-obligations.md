@@ -357,6 +357,18 @@ The remaining base obligation concerns the retained columns
 and relation count as well as any other consumer of that base;
 the recognizer alone does not remove those costs.
 
+The [exact one-point field source](planted-smooth-value-field-source.md)
+now avoids algebraic smoothness rejection for one supplied rational
+point. It preserves the original conditional coefficient law and
+has polynomial expected cost; a paid eligible-point mixture has a
+proved single-field second-moment comparison. The remaining
+construction must couple several useful values in one field,
+including their determinant congruences and bounded coefficient
+fiber, and retain an adequate shared relation-rank bound.
+The finite digit identities are formalized; no larger source rate
+or complete complexity improvement follows from the one-point
+construction alone.
+
 The [uniform-bootstrap criterion](uniform-exponent-bootstrap.md)
 now makes one stronger recurrence explicit. Polynomial multiplicity
 with children of at most the square root of the current **bit length**

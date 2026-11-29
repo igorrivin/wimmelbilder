@@ -28999,3 +28999,166 @@ of Section 356 remains the one currently proved.
 The existing Lean first-disagreement and smooth-part
 identities apply within their finite scopes; the imported
 recognizer, amplification and cost analysis are ordinary proofs.
+
+## 358. Polynomial expected conditioning on one smooth value
+
+At a supplied primitive rational point, a new field can now be
+sampled with a known smooth value in polynomial expected bit work.
+The output law is exactly the original coefficient law conditioned
+on a central smooth-value event. This changes the construction of
+one relation: the smooth value is chosen first, and the coefficients
+are then recovered without testing unrestricted values for smoothness.
+
+Fix the public environment $g=(r,Q)$ and an admitted point $P=(a,b)$.
+Put $m=d-1$, where $d\ge3$ is the source's odd degree. The source is
+
+$$
+ F=F_0+2w\widehat F+2G R_c,\qquad
+ G(X,Y)=QX-rY,\qquad
+ R_c=\sum_{j=0}^{m}c_jX^{m-j}Y^j,
+$$
+
+with uniform $W<w\le2W$ and $-H\le c_j\le H$.
+Write $A=\widehat F(P)$, $f_0=F_0(P)$ and $g_P=|G(P)|$.
+The [finite construction](../notes/planted-smooth-value-field-source.md)
+uses the explicit guards
+
+$$
+ \gcd(a,b)=1,\quad 0<a/b\le11/12,\quad
+ g_P>0,\quad\gcd(A,g_P)=1,\quad f_0\text{ odd},
+$$
+
+$$
+ W\ge2g_P,\qquad H\ge44(b+1),\qquad
+ K=\left\lceil\frac{2H+1}{b}\right\rceil\ge2m,
+ \qquad |f_0|+4W|A|\le Hg_P b^m/4.
+$$
+
+These hold in the retained source windows and are directly testable.
+Let $\mathcal V$ be the factored odd smooth shell specified in the
+linked proof, with $|v|\le Hg_P b^m/4$ for every $v\in\mathcal V$.
+The existing exact smooth-shell sampler supplies a uniform $v$
+and its factorization in polynomial expected work.
+
+Solve $wA\equiv(v-f_0)/2\pmod {g_P}$. Draw from a padded list
+of $K_w=\lceil W/g_P\rceil$ representatives and reject those
+outside $(W,2W]$. Then set
+
+$$
+                         z_0=\frac{v-f_0-2wA}{2G(P)}.
+$$
+
+For $j<m$, solve $c_ja^{m-j}\equiv z_j\pmod b$.
+Draw from a padded list of exactly $K$ representatives,
+reject those outside $[-H,H]$, and set
+
+$$
+                   z_{j+1}=\frac{z_j-c_ja^{m-j}}b.
+$$
+
+The last coefficient is forced: $c_m=z_m$. Reject if $|c_m|>H$.
+The checked arithmetic statement is
+
+```lean
+theorem homogeneous_coefficient_reconstruction
+    (a b : ℤ) (c z : ℕ → ℤ) (m : ℕ)
+    (hstep : ∀ j < m,
+      b * z (j + 1) + c j * a ^ (m - j) = z j)
+    (hlast : c m = z m) :
+    (∑ j ∈ Finset.range (m + 1),
+      c j * a ^ (m - j) * b ^ j) = z 0
+```
+
+The [finite companion](../notes/padded-coefficient-fiber-formalization.md)
+also constructs the signed padded-window bijection and proves that
+each accepted coefficient vector has exactly one state and index path.
+Consequently every original tuple with $F(P)\in\mathcal V$
+has the same trial mass
+
+$$
+                         \frac1{|\mathcal V|K_wK^m}.
+$$
+
+After restarts, the field law is therefore exactly
+$\nu_g\mid\{F(P)\in\mathcal V\}$. The returned value itself
+has the corresponding fiber-weighted law; it is not asserted
+to remain uniform after coefficient rejection.
+
+The acceptance bound is independent of the degree. Put
+$\rho=a/b$. The final coefficient satisfies
+
+$$
+ c_m=\frac{z_0}{b^m}-\sum_{j<m}c_j\rho^{m-j}.
+$$
+
+The first term has magnitude at most $H/4$. Restrict the last
+$\min(m,48)$ selected coefficients to $|c_j|\le H/44$.
+Their total contribution is at most $H/4$, and the earlier
+terms contribute less than $H/4$, since
+$(11/12)^{48}<1/64$. Each restricted choice has conditional
+probability at least $1/132$. The other coefficient padding
+and the $w$ padding each retain probability at least $1/2$.
+Thus a complete trial succeeds with probability at least
+
+$$
+                             p_0=\frac14\,132^{-48}.
+$$
+
+Every intermediate integer has polynomial bit length.
+If a value draw has expected cost $\mu$, charging all failures
+gives total expected work at most
+$(\mu+\mathrm{poly}(n))/p_0$. This is a theoretical polynomial
+bound; the displayed constant is deliberately conservative.
+All choices use public data and preserve complete private-root
+fibers. The usual initialization checks remain charged.
+
+The derivative gate is controlled under the new law as well.
+Changing the last selected index by one changes the last two
+coefficients by $(b,-a)$, so the derivative at
+$rQ^{-1}\pmod N$ changes by $-2G(P)$.
+Under the source's unit and size guards this is a unit and
+$K<N$. At most one of the $K$ indices therefore gives
+derivative gcd equal to $N$; after conditioning on sampler
+success its probability is at most $1/(Kp_0)$.
+Proper derivative gcds are factor exits.
+
+There is also a useful comparison after averaging over points.
+Fix a top label in the existing common good environment and
+let $\mathcal A$ be its actual rationally eligible points.
+Draw $P$ uniformly from $\mathcal A$, then keep it fixed through
+the coefficient sampler's restarts. For $E_P=\{F(P)\in\mathcal V_P\}$,
+put $p_P=\nu_g(E_P)$, $Z=\sum_P\mathbf1_{E_P}$ and
+$\tau=\mathbb E_{\nu_g}Z$. The resulting field law $\mu_g$ has
+
+$$
+ \frac{d\mu_g}{d\nu_g}(F)
+      =\frac1{|\mathcal A|}
+             \sum_{P\in\mathcal A}\frac{\mathbf1_{E_P}(F)}{p_P}.
+$$
+
+The exact fiber bounds and the retained smooth-number comparisons
+give $p_P\ge\tau/(C|\mathcal A|)$ for a fixed $C$.
+Cauchy--Schwarz then gives, for every bad-field event $\mathcal B$,
+
+$$
+ \mu_g(\mathcal B)\le
+ C\left(\mathbb E_{\nu_g}[(Z/\tau)^2]\,
+                               \nu_g(\mathcal B)\right)^{1/2}.
+$$
+
+The existing top-count theorem bounds the normalized second moment
+by a fixed power of $\log N/\log\log N$. Thus the single-field
+comparison loses only a polynomial factor, rather than the inverse
+probability of one prescribed smooth value. Acquiring the uniform
+rational point still has its separately charged cost.
+
+The next construction is now precise: condition on several useful
+values in the same field. Their equations form an acquired affine
+integer lattice, but its intersection with the coefficient box
+must be sampled with the joint smooth-value constraints. Already
+two points impose the source's determinant congruence; independent
+smooth marginals do not discharge it. The one-field comparison
+above also cannot be multiplied over a growing pool for free.
+The complete bound of Section 356 is unchanged. The new result
+is the acquired one-point source and its exact distribution,
+with the finite arithmetic formalized in Lean.

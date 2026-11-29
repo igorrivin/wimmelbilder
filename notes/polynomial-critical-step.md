@@ -300,6 +300,24 @@ The $O(JdB)$ column ceiling and broad-coordinate rejection remain;
 the next shared construction must reduce their paid contribution
 rather than count this predicate improvement twice.
 
+A [one-point conditioned field source](planted-smooth-value-field-source.md)
+is now acquired in polynomial expected work at a supplied primitive
+point. It samples a factored smooth value, solves the actual coefficient
+congruences with constant padded proposal lengths, and recovers the
+original raw law conditioned on that central-value event.
+The finite coefficient/path identities are Lean-checked. After a paid
+uniform eligible-point draw, the actual top-count second moment
+bounds the new bad-field probability by a polynomial factor
+times the square root of its raw probability.
+
+The next arithmetic checkpoint is several useful values in one field.
+The exact affine coefficient lattice is computable, but its bounded
+fiber and the joint smooth-value distribution still need an acquired
+sampler. A second point already imposes a determinant congruence.
+Sampling a new field for each relation does not automatically retain
+the shared column count or the old pool distribution. This is the
+specific extension to test before any new complete-cost claim.
+
 The current dense-block refinement is the
 [interleaved gcd-repair source](interleaved-gcd-repair-source.md).
 Its full $2k$ private-root law and polynomial expected source cost

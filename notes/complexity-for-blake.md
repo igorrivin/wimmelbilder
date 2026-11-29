@@ -67,6 +67,8 @@ conditional targets:
 
 | Acquired data or mean estimate | Readout or expected-work bound |
 |---|---|
+| [One planted smooth value at a supplied point](planted-smooth-value-field-source.md) | Exact original coefficient law conditioned on a central smooth shell, with its factorization, in polynomial expected expanded-input work; degree-independent acceptance at least $132^{-48}/4$. Point acquisition is separate |
+| Uniform eligible-point mixture for one planted top field | Its exact density and the existing second moment transfer any raw bad event with only a polynomial factor times the square root of its probability; the eligible-point draw is paid, and no whole-pool law is inferred |
 | [Implicit bottom-prime recognition](implicit-base-recognition.md) | Verified small-prime lists without enumerating the base; per call $L_B[2/3,O(1)]\mathrm{poly}(n)L=\exp(o(\Lambda))$, with completeness error at most $2^{-L}$. A padded $K$-call epoch has disagreement probability at most $K2^{-L}$; the column bound and complete exponent are unchanged |
 | [Controlled real and dyadic candidate span](adjacent-seed-square-candidates.md), $h=0$, $s=2k+1\ge3$ | Polynomial expected source work, no extra rejection; all $k$ pair parities and their products pass both necessary local tests |
 | [Two reference powers](reference-power-gate.md), $r\in\{1,2\}$ | Polynomial acquisition; public derivatives differ by $-4$, giving a factor or a unit derivative with no rejection; field degree increases by at most two |

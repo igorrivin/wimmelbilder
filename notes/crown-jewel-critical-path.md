@@ -480,6 +480,18 @@ bound: the guaranteed columns and private-coordinate tests
 remain charged. A useful next combination must reduce those
 costs while using the new predicate implementation.
 
+The [one-point source](planted-smooth-value-field-source.md) supplies
+a second concrete component: exact conditioning of the original
+coefficient window on a factored smooth value, in polynomial expected
+work. Its padded residue choices have a degree-independent acceptance
+bound. The actual point-mixture density and top second moment also
+bound a single planted field's bad-event probability by a polynomial
+factor times the square root of its raw probability.
+The next checkpoint is a joint sampler for several prescribed
+relations in that same field, with the determinant congruences,
+coefficient-box restrictions and full column cost retained.
+The single-field result supplies no whole-pool comparison by itself.
+
 The [shared-atom S-unit construction](s-unit-relation-readout.md)
 now replaces square certification and avoids expanding signed row
 products. Literal cancellation gives a finite rank bound; the actual

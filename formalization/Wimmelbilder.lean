@@ -302,3 +302,4 @@ import Wimmelbilder.SeparateCharacterLedger
 import Wimmelbilder.AcquisitionBudgetMinimax
 import Wimmelbilder.BalancedBandWords
 import Wimmelbilder.BroadBandLedger
+import Wimmelbilder.PaddedCoefficientFiber

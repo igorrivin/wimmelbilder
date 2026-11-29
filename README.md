@@ -128,6 +128,12 @@ part of the complete bound. The
 [complexity table](notes/complexity-for-blake.md) records the preceding
 bounds and the separate conditional targets.
 
+An [exact one-point field sampler](notes/planted-smooth-value-field-source.md)
+now chooses a factored smooth value first and reconstructs the
+coefficients in polynomial expected work, with a proved conditional
+distribution. The next source construction must preserve this control
+for several useful values in the same field.
+
 Square certification now has a [shared-atom replacement](notes/s-unit-relation-readout.md).
 Signed descent cancels all good large ideal valuations exactly. An acquired
 integer relation lattice on the original atoms then gives relations

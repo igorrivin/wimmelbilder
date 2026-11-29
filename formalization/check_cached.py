@@ -315,6 +315,7 @@ MODULES = (
     'AcquisitionBudgetMinimax',
     'BalancedBandWords',
     'BroadBandLedger',
+    'PaddedCoefficientFiber',
 )
 
 

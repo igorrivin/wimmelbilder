@@ -2221,7 +2221,16 @@ Its five [checked statements](../notes/broad-band-ledger-formalization.md)
 concern those supplied finite ledgers. The acquired source,
 probability and complete expected-work proof remain ordinary.
 
-The library now has 304 theorem-bearing modules
+[PaddedCoefficientFiber](Wimmelbilder/PaddedCoefficientFiber.lean)
+constructs the actual bijection between accepted padded indices
+and signed residue windows, the integer coefficient-tail states,
+their exact evaluation identity, and uniqueness of the state/index
+path. Its four [checked statements](../notes/padded-coefficient-fiber-formalization.md)
+support the one-point conditioned source. Sampling probabilities,
+constant acceptance, smooth-value generation and bit costs remain
+ordinary proofs.
+
+The library now has 305 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
