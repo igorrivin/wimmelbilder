@@ -73,6 +73,16 @@ while preserving the original conditional root law. The present
 children have bit sizes proportional to $n$ and do not satisfy the
 bounded-$g$ condition.
 
+The fixed-degree field branch now has an acquired
+[unit basis and bounded-height search](cubic-unit-saturation.md).
+With the supplied full-rank short units, it enumerates all admissible
+quadratic atoms in a prescribed coefficient-bit budget in polynomial
+work in that budget and the field data. The next theorem must give
+a sufficient probability of an additional prescribed image under
+joint field choice, while keeping expanded height polynomial.
+The fixed-field search itself is no longer an unpaid operation in
+this range.
+
 There is now a second way to finish the represented rows:
 [pool their residual ideals](gcd-free-ideal-refinement.md). Saturation
 and coprime ideal refinement acquire the exact valuation kernel in

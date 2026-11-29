@@ -68,6 +68,20 @@ yet give a smaller complete exponent or explicit leading constant.
 The [remaining value balance](algebraic-value-acquisition-scale.md)
 comes from the algebraic smoothness search itself.
 
+The [fixed-degree unit algorithm](cubic-unit-saturation.md) now acquires
+a full positive unit basis from a supplied full-rank family of short units.
+It then finds every monic quadratic atom with the required common ideal
+and norm within coefficient
+bit bound $L$ in polynomial work in the field description and numerical
+$L$. For fixed rank $r$, the normalized-basis exponent box has
+$O_d(n^{r^2})$ entries when its field and target logarithmic bounds
+are $O(n)$; this is a list-size estimate, with each operation still
+charged separately. The cubic and the actual degree-seven modulo-four
+family meet the input conditions. This closes bounded-height search,
+not the probability of admitting a fresh prescribed image or the
+lookup for arbitrarily large shared powers. The complete table is
+unchanged.
+
 The [pooled residual kernel](gcd-free-ideal-refinement.md) is now also
 acquired in polynomial work in the supplied field and atom data, with
 no norm or determinant factorization. Its actual rank defect

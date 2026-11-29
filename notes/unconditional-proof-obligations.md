@@ -41,6 +41,15 @@ full modulus. Its total joint acquisition cost must satisfy the
 corresponding recurrence. The recurrence implication is proved;
 the stronger arithmetic reduction remains to be constructed.
 
+On the fixed-degree field branch, [unit saturation and enumeration](cubic-unit-saturation.md)
+now supply the complete bounded-height candidate search with the
+required common ideal and norm, from a supplied full-rank family
+of short units. The remaining probability theorem
+must concern joint field choice and admission of an additional
+prescribed image at polynomial expanded height. Neither arbitrary
+binary-power coverage nor fresh rejection in one fixed field supplies
+that admission bound.
+
 An alternative task is to acquire the same factored-ideal annulus restricted
 to smooth reduced squares more cheaply, preserving the full squaring
 fibers. The [specific integer count](polynomial-critical-step.md#14-class-squares-and-the-next-integer-contraction)

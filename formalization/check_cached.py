@@ -267,6 +267,7 @@ MODULES = (
     'MixedUnitSquareClasses',
     'CubicSquareConstruction',
     'BootstrapCostFloor',
+    'CubicUnitSaturation',
 )
 
 

@@ -1533,3 +1533,33 @@ probability at most $N^{-1/2+o(1)}$. This source-specific calculation
 does not limit a contraction which processes distinct coordinates
 together; it identifies what a useful shared representation must
 go beyond.
+
+## 26. The bounded-height unit search is acquired
+
+The [unit-group construction](cubic-unit-saturation.md) now acquires
+the entire positive unit group in fixed signature $(1,r)$ from a
+supplied full-rank family of short units. The cubic needs only $O(n)$
+possible root indices. In fixed rank the explicit logarithmic gap
+bounds the initial index polynomially, and finite prime-root tests
+recover a full basis. A paid Hermite normalization keeps its
+logarithmic height comparable to that of the original units.
+
+This also acquires every monic quadratic atom with the required
+common ideal and norm within a supplied coefficient-bit bound $L$,
+in polynomial work in the field data and
+numerical $L$. Enumerate the bounded exponent box, compute
+$q=\gamma^2W$, and apply exact coordinate, height and public-image
+filters. This applies to the complex cubic and the degree-seven
+modulo-four family. Integer quadratic evaluation uses the original
+public root, so this search has no additional derivative-inversion
+requirement.
+
+The remaining arithmetic target is now a field-and-source construction
+which admits an additional independently rooted image at polynomial
+expanded height with sufficient fixed-input probability. A field
+fixed before an independent target has only polynomially many
+bounded-height candidate images, so ordinary fresh-target rejection
+does not provide that theorem. Correlated public images require their
+actual private-root incidence law. The existing short binary-power
+coverage result permits exponential expanded height and does not
+close this remaining target.

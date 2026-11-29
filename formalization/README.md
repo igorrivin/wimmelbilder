@@ -1729,7 +1729,17 @@ $m^{g(n)}\le n^{g(n)-1}$. The
 separates these eleven finite recurrence statements from conditional
 expectations and the arithmetic construction required to apply them.
 
-The library now has 256 theorem-bearing modules
+## Finite bounds for unit saturation
+
+[CubicUnitSaturation](Wimmelbilder/CubicUnitSaturation.lean) proves
+the norm-product gap, its fourth-power consequence and the explicit
+finite root-index bound. Its odd/even root identities hold in a
+commutative ring, with a genuine unit used for the odd-index inverse.
+The [scope record](../notes/cubic-unit-saturation-formalization.md)
+separates these six claims from number-field unit acquisition,
+fixed-rank packing, bounded-height enumeration and bit complexity.
+
+The library now has 257 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

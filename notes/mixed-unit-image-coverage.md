@@ -191,3 +191,13 @@ constant-probability coverage, with uniformly short binary-exponent
 descriptions for all targets. The remaining issue is the paid modular
 representation computation, rather than existence within a monic
 quadratic coefficient box.
+
+The later [unit-basis and bounded-height algorithm](cubic-unit-saturation.md)
+applies to the modulo-four variant of this degree-seven construction,
+or to a separately verified full-rank family of supplied short units.
+It acquires a full global unit basis and searches every fixed expanded
+coefficient-bit bound for the required common-ideal, norm-prescribed
+atoms in polynomial work in that bound. This does
+not solve the lookup above: exponents below $N$ have only $O(n)$
+binary digits, while their expanded unit coordinates can require
+exponentially many bits. The two description sizes remain distinct.

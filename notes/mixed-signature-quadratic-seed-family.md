@@ -12,8 +12,14 @@ The construction also gives a precise next arithmetic problem. A new
 monic quadratic atom is governed by one explicitly evaluable integer
 equation and linear congruences. Negative-discriminant and reducible
 quadratics cannot supply a new row in this family. The remaining
-positive-nonsquare-discriminant equation has not been acquired by a
-polynomial-time search or sampler.
+positive-nonsquare-discriminant equation, with the required common-ideal
+condition, is now searchable within any supplied coefficient-bit bound,
+in fixed degree with a supplied full-rank unit family: the subsequent
+[unit enumeration](cubic-unit-saturation.md#8-enumerating-all-bounded-height-quadratic-atoms)
+replaces a scan of the numerical coefficient box. The complex cubic
+and the degree-seven modulo-four family meet these unit-rank conditions.
+A sufficient probability of acquiring a new prescribed image remains
+to be proved.
 
 All proofs and cost statements here are ordinary mathematics. The
 private-root convention is that of the
@@ -329,12 +335,21 @@ row would exceed the $m+1$ rank ceiling; the exact shared relation
 algorithm could then obtain a seed-visible relation using the
 ordinary torsion-free and private-root arguments.
 
-What is not proved is a polynomial-cost way to find such a new
-solution, or a sufficient fixed-input probability that a fresh
-prescribed square admits one with a polynomial-size description.
-The congruences and trace recurrence make that outstanding operation
-explicit; they do not supply it. Any search must also retain the
-public-data-only seed rule and charge its entire expected work.
+The subsequent [bounded-height unit algorithm](cubic-unit-saturation.md)
+closes the search within a supplied coefficient-bit bound $L$, for fixed
+$m$ when a full-rank family of short units is available. It finds every
+such solution in polynomial work in the field description and numerical
+$L$, by enumerating units and filtering their quadratic coordinates.
+This applies directly to the complex cubic and the degree-seven
+modulo-four construction. It does not enumerate numerical coefficient
+boxes of size $2^L$.
+
+What remains is a sufficient fixed-input probability that a public
+field construction admits a new prescribed image within a polynomial
+coefficient-bit bound. The short shared-power descriptions in the
+[coverage theorem](mixed-unit-image-coverage.md) can have exponentially
+large expanded height and do not imply this stronger property.
+The public-data-only seed rule remains necessary for the factor readout.
 
 ## 7. Why a one-parameter replacement is insufficient
 

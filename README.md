@@ -89,6 +89,16 @@ coefficients. Their acquisition is one explicit quartic congruence
 modulo $N$; its polynomial expected solution cost remains to be proved.
 The complete bound above is unchanged.
 
+A [unit-basis algorithm](notes/cubic-unit-saturation.md) now recovers the
+full positive unit group from a supplied full-rank family of short units
+in fixed degree. It also enumerates every quadratic atom with the
+required common ideal and norm within a prescribed coefficient-bit
+bound, in polynomial work in that bound and the field description.
+This closes the bounded-height search in
+the fixed field. The next field construction must make an additional
+prescribed image occur with sufficient probability; short binary
+exponents alone do not bound the expanded coefficient height.
+
 An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples
 factored smooth integers in polynomial expected work in the stated
 range, without enumerating the prime base. Using this marginal source

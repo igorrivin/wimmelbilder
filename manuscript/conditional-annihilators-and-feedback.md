@@ -20827,3 +20827,120 @@ square-root reduction of $m$ still give polynomial total work.
 The [complete recurrence discussion](../notes/uniform-exponent-bootstrap.md)
 specifies these distinctions and the required joint arithmetic
 acquisition.
+
+## 265. Recovering the full unit group from the supplied units
+
+When the supplied short units have full rank in fixed degree,
+their full positive unit group is accessible by a finite polynomial
+computation. The complex cubic and the modulo-four septic family
+meet this premise. In the complex cubic, write
+$U=(\gamma^2+c)/\gamma^2=\varepsilon^k$, where $\varepsilon>1$
+generates the positive unit group. Its complex conjugates have
+absolute value $\varepsilon^{-1/2}$. Therefore
+
+$$
+ 1\le|\mathrm N(\varepsilon-1)|<4(\varepsilon-1),
+ \qquad \varepsilon>5/4,\qquad \varepsilon^4>2.
+$$
+
+Since $a=3/A$, the cubic equation gives
+$\gamma\ge a/(c+1)$ and
+$U<Z=1+A^2c(c+1)^2$. With $H=\mathrm{bitlength}(Z)$ we have
+$1\le k<4H$. Factoring $X^j-U$ over the supplied field for every
+$1\le j\le4H$ finds $k$ as the largest successful root index;
+the corresponding positive root is $\varepsilon$. Every returned
+root is a global unit, since it and its inverse are integral over
+the ring of algebraic integers. The factorization degrees and
+coefficient bit lengths are polynomial in the original description.
+
+There is also a fixed-rank version. Let the signature be $(1,r)$,
+where $r\ge1$ is fixed, and suppose $r$ independent positive units
+have been supplied. Their weighted complex logarithms are
+$\lambda_j(W)=2\log|\sigma_j(W)|$; the real logarithm is
+$-\sum_j\lambda_j(W)$. Set
+$\delta=(4\cdot3^{2r})^{-1}$ and $\eta=\delta/(2r)$.
+A nonidentity positive unit cannot have all these coordinates
+smaller than $\eta$ in absolute value: otherwise
+
+$$
+ 1\le|\mathrm N(W-1)|
+ \le(e^\delta-1)(e^\delta+1)^{2r}
+ \le2\delta\,3^{2r}=\tfrac12.
+$$
+
+Let $H$ be a public integer bound for the supplied logarithmic
+coordinates, obtained from coefficient bounds. Coset representatives
+in their logarithmic parallelepiped lie in $[-rH,rH]^r$ and are
+separated by at least $\eta$. Thus their subgroup has index at most
+
+$$
+ B=\left(2+\left\lceil4rH/\eta\right\rceil\right)^r.
+$$
+
+Test all primes $p\le B$ and exponent vectors modulo $p$ normalized
+to have first nonzero coordinate one. A root of
+$X^p-\prod_iV_i^{e_i}$ replaces the corresponding basis unit and
+enlarges the subgroup by exactly $p$. A proper subgroup must admit
+one of these roots. At most $\log_2B$ enlargements therefore recover
+the whole positive unit group. All tests have polynomial degree
+and bit size for fixed $r$.
+
+The basis can also be normalized without computing a regulator.
+Track its rational exponent lattice in the original units and the
+known index $D\le B$. Multiplying by $D$ gives an integer lattice
+containing $D\mathbb Z^r$. Its reduced Hermite basis has entries
+bounded by $D$. For each column $h$, factor
+$X^D-\prod_iU_i^{h_i}$ and take its positive root. These guaranteed
+roots form a full basis with logarithmic coordinates bounded by
+$rH$. This pays for reconstruction without expanding a potentially
+large cancellation of basis powers.
+
+The [complete unit-group proof](../notes/cubic-unit-saturation.md)
+includes coefficient bounds, exact membership and sign tests, and
+the guarded modular readout. Its finite cubic index bound and the
+odd/even root-transport identities are separately Lean-checked.
+The degree-seven modulo-four construction supplies the required
+independent units; its initial subgroup has odd index.
+
+## 266. Searching bounded-height quadratic atoms by their units
+
+This unit basis removes the numerical coefficient search from the
+fixed-field quadratic-atom problem. Let $L$ bound the coefficient
+bits of $q(T)=T^2+bT+t$. A candidate with
+$(q(\gamma))=(\gamma)^2$ and norm $a^2$ gives a positive unit
+$W=q(\gamma)/\gamma^2$. Elementary conjugate bounds supply a
+computable logarithmic bound $L'=O_d(n+L)$ for $W$.
+
+Let $V$ be the matrix of logarithmic coordinates of the normalized
+unit basis. Its entries are bounded by $rH$. The lattice separation
+above gives $|\det V|\ge\eta^r$: a smaller covolume would put two
+points of the cube $[0,\eta)^r$ in the same lattice coset, contradicting
+the separation. If $W=\prod_j\varepsilon_j^{e_j}$ and
+$\|\lambda(W)\|_\infty\le L'$, the adjugate formula gives
+
+$$
+                  |e_j|\le
+            \frac{r!\,L'(rH)^{r-1}}{\eta^r}.
+$$
+
+Enumerate this integer exponent box and compute $\gamma^2W$
+exactly. Keep the elements with the required monic quadratic form,
+integer coefficients, bit bound, and public modular image. Additional
+coefficient congruences are exact filters. Every permitted candidate
+appears, and all work is polynomial in the supplied field size and
+numerical $L$ for fixed $r$. When $H,L'=O(n)$, the box has
+$O_d(n^{r^2})$ entries; this counts entries, not the full bit cost
+of processing each one.
+
+This search uses ordinary field coordinates and evaluates the accepted
+integer quadratic at the known public root. It does not require
+modular evaluation of the recovered unit generators. An additional
+independently seeded atom, if found, supplies a unit relation and the
+existing private-root readout.
+
+The remaining construction must make such an additional atom exist
+with sufficient probability at polynomial expanded height. Binary
+exponents with only polynomially many bits can describe units of
+exponentially large expanded height; the earlier modular coverage
+result does not bound that height. The new algorithm closes the
+bounded-height search, without changing the complete factoring bound.
