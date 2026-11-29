@@ -323,3 +323,62 @@ Algebraic root isolation, acquisition of the rational arrangement,
 strict concavity, integer-hull enumeration, the admission estimate,
 and the spectral and cost arguments in this note remain ordinary
 mathematics.
+
+## 7. Monicity of the anchor is unnecessary
+
+The catalogue algorithm extends to any integer anchor of degree
+$g\ge2$ with distinct real roots and nonzero leading coefficient
+$a$. Keep the coefficient bound $2^H$ and the same coefficient box.
+The exact norm is now
+
+$$
+               E(B,C)=a^2\prod_{i=1}^g
+                         (\alpha_i^2+B\alpha_i+C).
+$$
+
+It is still the integer resultant. The Cauchy root bound
+$R=2^H+1$ remains valid because $|a|\ge1$. With $M$ bounding the
+affine factors as before, a nonzero resultant gives the gap
+
+$$
+                         |\ell_i|\ge\frac1{a^2M^{g-1}}.
+$$
+
+Choose a positive dyadic margin below that value and use the same
+quarter-margin root approximation and half-margin inequalities.
+Their precision has polynomial bit length. Alternatively, include
+the constant factor $a^2$ in the literal finite product and bound
+all $g+1$ factors by $M'=\max(M,a^2)$. The already checked finite
+margin theorem then supplies the sufficient gap $(M')^{-g}$.
+This use of the Lean product statement requires no new formal claim.
+
+The concave function is
+
+$$
+                  \log|E|=2\log|a|+\sum_i\log|\ell_i|.
+$$
+
+Its Hessian is unchanged. Integrality still makes its value
+nonnegative at every retained lattice point, and unit points still
+have value zero. Thus the entire integer-hull argument and exact
+filtering apply, with deterministic $\mathrm{poly}(g,H,L)$ work.
+
+Root isolation also remains polynomial. In the explicit separation
+argument, replace the monic discriminant by
+$a^{2g-2}\prod_{i<j}(\alpha_i-\alpha_j)^2$, a nonzero integer.
+This gives minimum separation at least
+
+$$
+ |a|^{-(g-1)}(2R)^{-(g(g-1)/2-1)},
+$$
+
+which adds only polynomially many isolation bits. The arbitrary-
+coefficient Horner compiler already computes the same norm and
+Bezout certificate. If its leading coefficient in $B$ is needed,
+it is $(-1)^g aA(0)$.
+
+This extension retains the distinct-real-root hypothesis. In
+particular, a common-power anchor with a repeated zero is not
+covered merely because its leading coefficient is allowed to be
+negative. The fixed-anchor admission bound also extends with the
+same sampling-order and coefficient-box guards.

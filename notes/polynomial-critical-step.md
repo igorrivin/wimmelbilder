@@ -1874,3 +1874,50 @@ The next proof target is a useful joint tuple choice, with the
 expanded exponent costs, failed tuples and conditional source law
 included. This is more specific than an unspecified norm oracle,
 and does not treat the tuple search as already acquired.
+
+## 33. Sample compatible exponents and use the additional kernel unit
+
+The [period-family sampler](adaptive-exponent-compatibility.md)
+acquires its exact count and uniform exponent law in polynomial
+expected work in the numerical period and explicit lift data.
+Each prime-power digit is shared precisely on the components that
+require it. If the family has any noncommon tuple, rejection of
+the common diagonal costs at most two expected draws. Its component
+test also supplies an explicit noncommon witness. The selected
+family may be smaller than the entire bounded compatible set;
+orders not dividing the chosen period are replaced by equality.
+
+Full integral interpolation has a separate sharing rule. Normalize
+a relative exponent pattern once. If its rational interpolant is
+nonintegral, every common shift is nonintegral. Otherwise reduction
+of $Y^2A$ modulo the common product acquires each next shift.
+The modular, degree and component tests are applied to the actual
+orbit members, with all expanded coefficient costs charged.
+
+The [known-unit readout](kernel-unit-rank-readout.md) changes the
+eligible endpoint for this source. A non-torsion global unit
+$V\mapsto1$ with house at most $2^B$ permits generated free rank
+$s$ for $s$ genuine seed units. Seed-only gcd division yields a
+primitive product whose public order is at most $8D^3B$.
+The resulting bounded-key dictionary uses polynomially many
+admitted models under polynomial uniform degree and height caps.
+The helper unit introduces no private seed.
+
+For monic $F$ with $F(0)=\pm1$ and $F(1)=0\pmod N$, the
+coordinate unit is available in every selected component. Degree
+$2s$ with at most two distinct real roots, or degree $2s+1$ with
+one distinct real root, now suffices for the component alternatives.
+Cyclotomic coordinate components use the old seed-only bound.
+If an acquired anchor has two spare degrees, replacing it by
+$Y^2A$ supplies the constant-term unit condition without changing
+its modular value or atom resultants; its signature is retested.
+
+The next construction should enforce or bound admission to these
+relaxed component conditions under the acquired exponent law.
+Sampling the selected pair-compatible family and processing one
+common-shift orbit require no exponential tuple scan. Neither
+operation supplies a useful
+fraction of integral, modularly valid and eligible completions.
+The [common-power analysis](common-power-completion-signature.md)
+also keeps genuine eligible components that the stricter no-real
+test would discard; its explicit source gates remain charged.

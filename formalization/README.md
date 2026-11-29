@@ -1824,7 +1824,18 @@ combines these ingredients to acquire every bounded quadratic unit
 atom for a simple totally real anchor; its complete complexity
 theorem is not attributed to Lean.
 
-The library now has 265 theorem-bearing modules
+## Independent digits for the compatible exponent source
+
+[ExponentComponentDigits](Wimmelbilder/ExponentComponentDigits.lean)
+defines expansion from actual representative digits and restriction
+back to those representatives. Seven declarations prove both inverse
+laws, the resulting equivalence and its exact cardinal product.
+The [scope](../notes/exponent-component-digits-formalization.md)
+separates these finite statements from the acquired component graphs,
+Lucas tests, prime-power assembly, CRT, uniform sampling and bit costs
+in the [exponent construction](../notes/adaptive-exponent-compatibility.md).
+
+The library now has 266 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

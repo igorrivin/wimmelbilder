@@ -104,6 +104,19 @@ can use the catalogue as a polynomial subroutine; no smaller-child
 recurrence or improved complete exponent follows until the joint
 source is acquired.
 
+There is now an acquired
+[compatible-period exponent law](adaptive-exponent-compatibility.md),
+with its exact normalizing count, noncommon-tuple sampler and shared
+common-shift interpolation. Its full integral and modular completion
+rate is the next source obligation.
+The [known-unit readout](kernel-unit-rank-readout.md) allows a
+verified non-torsion unit mapping to one to raise the sufficient
+free rank to $s$ for $s$ genuine seed rows. Uniform degree and
+logarithmic-house caps bound every public key order by $8D^3B$.
+This admits the relaxed component signatures in the detailed path,
+while retaining the full conditional private-root law and charging
+all model acquisition.
+
 An alternative task is to acquire the same factored-ideal annulus restricted
 to smooth reduced squares more cheaply, preserving the full squaring
 fibers. The [specific integer count](polynomial-critical-step.md#14-class-squares-and-the-next-integer-contraction)

@@ -166,6 +166,23 @@ coefficient lifts. The next construction must choose the anchor and
 square images jointly: fixing the anchor before fresh uniform targets
 leaves only polynomially many available images.
 
+The [adaptive exponent source](notes/adaptive-exponent-compatibility.md)
+now acquires an exact uniform tuple from an explicitly restricted
+compatible family in a publicly chosen period box. Prime-power
+component digits replace enumeration of all
+tuples; noncommon tuples, when present in this family, cost at most
+two expected draws. Common shifts reuse one integral interpolation.
+Full completion and its admission rate remain separate.
+
+A [known unit with public value one](notes/kernel-unit-rank-readout.md)
+also raises the sufficient free-rank bound from $s-1$ to $s$ for
+$s$ genuine private-root rows. The unit must be non-torsion and have
+a polynomial logarithmic house bound. Dividing only the seed part
+of a relation gives a public key of polynomially bounded order.
+This permits a degree-$2s$ completion with at most two real roots,
+provided its constant term is $1$ or $-1$ and the other source
+conditions hold. The added unit supplies no additional private root.
+
 An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples
 factored smooth integers in polynomial expected work in the stated
 range, without enumerating the prime base. Using this marginal source

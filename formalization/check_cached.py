@@ -276,6 +276,7 @@ MODULES = (
     'TridiagonalGramAnchor',
     'QuadraticNormCompiler',
     'NormMarginCells',
+    'ExponentComponentDigits',
 )
 
 

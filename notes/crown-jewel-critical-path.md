@@ -167,6 +167,25 @@ improvement must now price this joint construction and its actual
 smaller parameter; it cannot infer a lower complete exponent from
 the local catalogue alone.
 
+The next joint operation is now partly acquired. The
+[compatible exponent sampler](adaptive-exponent-compatibility.md)
+uses prime-power component digits to draw from an exactly counted
+period family without a tuple scan. It acquires noncommon members
+at constant additional expected cost whenever they exist there,
+and reuses integral interpolation across all common shifts.
+Its later completion and signature admission still need a bound.
+
+The [known-unit theorem](kernel-unit-rank-readout.md) relaxes that
+signature target. One short non-torsion global unit with public
+value one permits free rank at most $s$ with $s$ genuine seed
+rows, through a polynomial bound on the order of the primitive
+seed product's public image. For a supplied constant-term-unit
+completion, degree $2s$ with at most two real roots or degree
+$2s+1$ with one real root suffices for component extraction and
+readout. Thus the next arithmetic source can target these larger
+eligible families. The theorem does not acquire the models or
+count the helper as another private root.
+
 There is now a second way to finish the represented rows:
 [pool their residual ideals](gcd-free-ideal-refinement.md). Saturation
 and coprime ideal refinement acquire the exact valuation kernel in

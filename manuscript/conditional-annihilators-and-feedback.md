@@ -21882,5 +21882,283 @@ work in the expanded data. The
 [adaptive remainder construction](../notes/adaptive-quadratic-remainder-source.md)
 pays that work and the field tests. It leaves a specific next
 choice: acquire the lifts and exponents jointly at a useful rate.
-One common exponent with $2e<2s$ cannot suffice, since its unique
-low-degree anchor would be the nonmonic polynomial $-Y^{2e}$.
+One common exponent with $2e<2s$ cannot supply a monic anchor:
+its unique low-degree interpolant is $-Y^{2e}$. Section 280
+considers the broader construction that permits this nonmonic anchor.
+
+## 279. Compatible exponent tuples without enumerating the box
+
+The pair conditions for the adaptive quadratics have an acquired
+scalar form. Put $D=C_j-C_i$ and let $y^2+C_i y-1=0$ in the
+actual rank-two order. Its integral inverse is $y+C_i$. Define
+
+$$
+ \begin{gathered}
+ F_0=0,\quad F_1=1,\quad F_{k+2}=C_iF_{k+1}+F_k,\\
+ L_0=2,\quad L_1=C_i,\quad L_{k+2}=C_iL_{k+1}+L_k.
+ \end{gathered}
+$$
+
+Conjugation sends $y$ to $-C_i-y$, whose product with $y$ is
+$-1$. Multiplying $y^{2k}-1$ by the known unit $y^{-k}$ therefore
+gives $-L_k$ for odd $k$, and $-F_k(2y+C_i)$ for even $k$.
+For every nonzero integer $D$ and $k>0$,
+
+$$
+ y^{2k}=1\pmod D
+ \quad\Longleftrightarrow\quad
+ \begin{cases}
+ D\mid L_k(C_i),&k\text{ odd},\\
+ D\mid\gcd(C_i,2)F_k(C_i),&k\text{ even}.
+ \end{cases}
+$$
+
+The two coefficients in the basis $1,y$ prove the even case,
+including composite and even $D$. Computing these recurrences
+through a supplied exponent cap $E$ acquires every pair's exact
+order up to $E$ in polynomial work in $s,E$ and the lift bits.
+A pair with no positive hit requires equal exponents in that box.
+
+There is also an exact sampler. Choose a public integer $M\ge2$.
+For each pair, test $y^{2M}=1$. If it holds, acquire the actual
+order $d_{ij}\mid M$ by factoring the small public integer $M$
+and testing prime removals. Otherwise assign $d_{ij}=M$, imposing
+equality of representatives in $[0,M)$. The resulting family is
+
+$$
+ \mathcal E_M=\{e\in\{0,\ldots,M-1\}^s:
+                        e_i\equiv e_j\pmod{d_{ij}}\}.
+$$
+
+Every member satisfies all original pair conditions. The family
+can be smaller than the complete compatible box; orders not
+dividing $M$ are deliberately replaced by equality.
+
+For each $p^a\Vert M$ and $1\le k\le a$, form the graph whose
+edges have $p^k\mid d_{ij}$, and let $c_{p,k}$ be its component
+count. Assign one independent uniform base-$p$ digit to every
+component at that level. Use it as the $(k-1)$st digit of every
+vertex in the component. Assemble the residues and apply CRT.
+Compatibility is equivalent to this digit constancy, so the map
+from the independent digits to the exponent tuples is a bijection.
+In particular,
+
+$$
+                       Z=|\mathcal E_M|
+                         =\prod_{p^a\Vert M}p^{\sum_k c_{p,k}}.
+$$
+
+Thus both the normalizing count and the exact uniform draw are
+acquired without listing the $M^s$ possible tuples. All graphs,
+digit draws and CRT operations have polynomial expected bit work
+in $s,M$ and the lift bits. The numerical parameter $M$ is charged,
+as are the expanded powers used in subsequent anchor completion.
+
+There are exactly $M$ common tuples, and $M\mid Z$. If $Z=M$,
+every tuple in this family is common. Otherwise rejection of
+common tuples takes at most two expected draws and gives the
+exact uniform noncommon law. Existence can also be decided directly:
+for some prime $p\mid M$, the graph whose edges fail
+$y^{2M/p}=1$ must be disconnected. A proper component then gives
+the explicit compatible tuple with exponent $M/p$ on that
+component and zero elsewhere.
+
+All these choices use public data, so they retain the original
+private square-root fibers. They acquire pair compatibility;
+integral multi-polynomial completion, the modular evaluation and
+component eligibility still require their exact subsequent tests.
+The [complete construction](../notes/adaptive-exponent-compatibility.md)
+prices those tests and identifies their remaining admission event.
+Seven finite digit-array declarations are Lean-checked; the Lucas
+identities, graph construction, CRT, sampling interpretation and
+expected bit costs are ordinary proofs.
+
+## 280. Shared shifts and nonmonic anchors
+
+Let $H=\prod_i(Y^2+C_iY-1)$, and let $A_e\in\mathbb Q[Y]$
+be the unique interpolant of degree below $2s$ for a supplied
+exponent tuple. Since $H(0)=(-1)^s$, the class of $Y$ has an
+explicit integral inverse modulo $H$. For $t\ge0$, uniqueness gives
+
+$$
+               A_{e+t\mathbf1}=\mathrm{rem}_H(Y^{2t}A_e).
+$$
+
+Multiplication by this unit and its inverse preserves the integral
+coefficient lattice. Thus integrality is constant along a common-shift
+orbit. One rational interpolation decides it for the entire orbit;
+when integral, the recurrence
+$A\mapsto\mathrm{rem}_H(Y^2A)$ acquires all permitted shifts.
+Within $[0,E]^s$ there are at most $E+1$. Their degree, modular-value
+and component tests have polynomial total work in the supplied
+parameters. Those properties are tested separately; they are not
+asserted to be invariant.
+
+Monicity of $A$ itself is not necessary for field extraction when
+$\deg A<2s$: $H-A$ remains monic. The bounded quadratic catalogue
+also extends to a simple totally real integer anchor with any
+nonzero leading coefficient $a$. Its integer norm is
+$a^2\prod_j(\alpha_j^2+B\alpha_j+C)$. The factor gap becomes
+$1/(a^2M^{g-1})$, and its logarithm differs by the constant
+$2\log|a|$. Rational margins and the same strict-concavity proof
+therefore give the same polynomial bound. The
+[nonmonic corollary](../notes/bounded-quadratic-unit-catalogue.md#7-monicity-of-the-anchor-is-unnecessary)
+accounts for root-isolation precision. Distinct real roots are
+still required.
+
+The literal common-power choice $A=-Y^{2e}$ illustrates why the
+broader scope matters. For distinct positive integer $C_i$ and
+$0\le e<s$, $H+Y^{2e}$ has no real roots exactly when $s=2$,
+$e=1$ and the two constants differ by one. This failure of the
+no-real-root test in larger families does not rule out eligible
+components. For $s=4$, $e=2$ and $C_i=c+i-1$,
+
+$$
+ \begin{gathered}
+ H+Y^4=K(Y)^2,\\
+ K=Y^4+(2c+3)Y^3+(c^2+3c-1)Y^2-(2c+3)Y+1.
+ \end{gathered}
+$$
+
+Here $K$ has four distinct real roots, and every irreducible
+component has unit rank at most three while retaining all four
+atom units. The exact modular gate is $c^2+3c+1=0\pmod N$.
+It implies $(c+1)(c+2)=1\pmod N$, so an honest full-fiber source
+would already give a factor with probability $1/2$ by comparing
+the two corresponding private roots' product with one. Defining
+one root as the inverse of the other would instead fix that
+product and remove the required direction.
+
+The [signature and readout proof](../notes/common-power-completion-signature.md)
+establishes both the classification and this component exception.
+It keeps the source condition explicit. The acquired compatibility
+sampler and shared interpolation now give a precise distribution
+and polynomial processing cost for unequal patterns. The next
+bound concerns their admission to the integral, modular and
+component conditions, or a construction that enforces those
+conditions during the draw.
+
+## 281. A known unit permits one additional rank direction
+
+There is a stronger readout for a model containing a non-torsion
+global unit $V$ with public value one. It uses no private root for
+$V$. Suppose $s\ge1$, the $s$ seed units are $U_i$, and
+
+$$
+ \mathrm{rank}\langle U_1,\ldots,U_s,V\rangle\le s,\qquad
+ [K:\mathbb Q]=d\le D,\qquad \mathrm{house}(V)\le2^B.
+$$
+
+Here $B\ge1$ is a uniform public bound on the logarithmic house.
+The supplied specialization sends $U_i$ to $R_i=h_i^2$ and
+$V$ to one, and the saved $h_i$ retain their complete conditional
+four-root fibers. Every model operation uses only public data.
+
+There is a nonzero exact relation
+
+$$
+                         \prod_iU_i^{a_i}V^b=1.
+$$
+
+It is acquired in polynomial time in the explicit field and unit
+data by [Lenstra--Silverberg, Theorem 1.11(i)](https://arxiv.org/pdf/1509.08843).
+Its seed vector $a$ is nonzero: otherwise non-torsion of $V$
+would force $b=0$. Divide only the seed coordinates by their gcd:
+
+$$
+ q=\gcd_i|a_i|>0,\qquad e_i=a_i/q,\qquad
+ U=\prod_iU_i^{e_i},\qquad U^q=V^{-b}.
+$$
+
+The vector $e$ is primitive. It is not necessary that $q\mid b$,
+nor that $U$ be torsion.
+
+In the free unit lattice modulo roots of unity, saturate the line
+through $V$. There is a non-torsion unit $\varepsilon$ and
+representations
+
+$$
+ V=\zeta_0\varepsilon^k,\qquad
+ U=\zeta_1\varepsilon^l,\qquad k\ge1,\quad l\in\mathbb Z,
+$$
+
+with $\zeta_0,\zeta_1$ roots of unity.
+[Dimitrov's house bound, Theorem 1](https://arxiv.org/pdf/1912.12545)
+gives $\mathrm{house}(\varepsilon)\ge2^{1/(4d)}$. Hence
+
+$$
+          2^{k/(4d)}\le\mathrm{house}(V)\le2^B,
+          \qquad k\le4dB.
+$$
+
+If $w$ is the order of the field's roots-of-unity group, then
+$w\le2d^2$. Killing the torsion factors gives
+
+$$
+                         U^{kw}=V^{lw}.
+$$
+
+Both sides lie in the originally supplied subgroup, so they may
+be specialized even if no image of $\varepsilon$ is defined.
+For the computed public key $\omega=\prod_iR_i^{e_i}$,
+
+$$
+                         \omega^{kw}=1,\qquad kw\le8d^3B.
+$$
+
+Neither the saturated generator nor $k,l,w$ is computed. Only
+the acquired relation, its seed gcd and the binary modular powers
+are needed. The order bound is independent of the numerical size
+of $q$.
+
+With uniform caps $D,B$, all keys lie in the fixed union of roots
+of powers through $T=8D^3B$. There are at most
+$M_T=\sum_{t=1}^Tt^2$ such residues modulo the semiprime.
+Primitivity of $e$ makes the private product
+$Z=\prod_i h_i^{e_i}$ uniform among the four roots of $\omega$,
+conditional on the entire past. A repeated key therefore gives a
+factor with probability $1/2$. The existing dictionary readout
+uses at most $M_T+2$ admitted models in expectation.
+
+This raises the sufficient free-rank bound from $s-1$ to $s$
+under the stated extra-unit condition. It does not add a private
+coordinate. If $V$ is torsion, use the original seed-only bound
+or reject. Odd field degree alone no longer gives the earlier
+three-model bound, since $U$ may be non-torsion.
+
+There is a concrete component consequence. Suppose a monic
+$F\in\mathbb Z[Y]$ has $F(0)=\pm1$, $F(1)=0\pmod N$,
+and unit resultants with the $s$ seed atoms. In every irreducible
+component, $V=Y$ is a global unit. In a selected component with
+$f_j(1)=0\pmod N$, it has the required public value one.
+For a non-torsion component the signature condition is now
+
+$$
+                         d_j+r_j\le2s+2.
+$$
+
+Both a degree-$2s$ polynomial with at most two distinct real
+roots and a degree-$2s+1$ polynomial with exactly one distinct
+real root meet the needed alternatives. If the selected coordinate
+unit is torsion, its component is cyclotomic; in these two profiles
+it satisfies the original rank bound instead. Thus component
+extraction has no extra non-torsion admission condition for those
+profiles. Seed-only fallback keys also lie in the same power-root
+union, since $2D^2\le T$, so both branches share the one dictionary
+and the same total-call bound.
+
+For the adaptive quadratics, a degree allowance can supply the
+coordinate unit directly. If an acquired integral anchor has
+$\deg A\le2s-3$, replace it by $Y^2A$. The unit resultants and
+its value at one are unchanged, while
+$F=\prod_i k_i-Y^2A$ has constant term $(-1)^s$ and degree
+$2s$. Its signature must be tested again.
+
+The [full readout proof](../notes/kernel-unit-rank-readout.md)
+accounts for non-torsion testing, the acquired house cap,
+uniform conditional costs and all source requirements. The line
+and house arguments are ordinary proofs; the finite pooling
+and primitive-root-fiber results retain their existing Lean scope.
+The next model source may use the relaxed signature profiles,
+with the exact compatibility sampler and common-shift acquisition
+already available.
