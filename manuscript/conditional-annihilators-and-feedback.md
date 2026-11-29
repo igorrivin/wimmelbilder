@@ -18166,3 +18166,168 @@ repetition takes at least $2^{n-3}$ trials in expectation even to
 reach a full match. The separate $1/4$ rejection bound above
 concerns generation of the partial law. Neither it nor its exact
 first moment provides a factor-success bound.
+
+## 241. Shared acquisition of square relations
+
+We now apply sharing to square relations themselves. This gives a
+complete expected-work calculation whose acceptance probability can
+be improved independently of the factor readout. The construction
+uses classical product/remainder trees and the random-squares method;
+it is not a new general factoring bound.
+
+Let $N=pq$ with distinct odd primes, and let $\mathcal F$ contain $h\ge1$
+distinct primes below $N$, with construction cost $T_{\mathcal F}$.
+First test their gcds with $N$. If none
+splits $N$, put $Z=\prod_{\ell\in\mathcal F}\ell$. A fresh uniform
+unit $x$ gives $w=[x^2]_N$. Write $\rho_N$ for the probability that
+$w$ has all its prime divisors in $\mathcal F$.
+
+Generate a batch of $h$ independent such pairs. A product tree on
+the $w_i$, followed by a remainder tree, computes all $z_i=Z\bmod w_i$
+in $\widetilde O(hn)$ bit work. The base product is built once.
+Choose $s=\lceil\log_2 n\rceil$ and compute
+
+$$
+                   g_i=\gcd(w_i,z_i^{2^s}\bmod w_i).
+$$
+
+Only $s$ modular squarings are required at each leaf. Every prime
+power dividing $w_i<2^n$ has exponent less than $n$, whereas every
+base prime occurs in $Z^{2^s}$ to exponent at least $n$. Consequently
+$g_i$ is exactly the part of $w_i$ supported on $\mathcal F$.
+The equality $g_i=w_i$ is the exact smoothness test. No large power
+$Z^{2^s}$ is written. The
+[arithmetic formalization](../notes/batched-smooth-part-formalization.md)
+checks support saturation and the residue computation; the tree's
+bit bound and the probabilistic argument here are ordinary proofs.
+
+Process accepted rows in their original order, factoring only those
+rows over the supplied base. Retain independent original exponent
+vectors modulo two. If a new vector is dependent, choose its
+dependency using the new exponent vector and the retained data.
+The new row occurs once. Thus the selected roots and exponent sums
+give $X^2=Y^2\pmod N$, with $Y$ computed modulo $N$ from the even
+exponent sums.
+
+Condition on the full past and on the new residue $w$. Its fresh
+root is still uniform on four possibilities. Multiplying by the
+fixed old-root product and by $Y^{-1}$ carries these bijectively
+to the four roots of one. Exactly two give a proper gcd with $N$.
+Each fresh dependent row therefore succeeds with probability
+$1/2$, including after earlier failed gcds. There are at most $h$
+independent insertions and an expected two dependent trials, so
+the expected number of accepted rows is at most $h+2$.
+
+The final batch may include unused proposals; charging the whole
+batch adds at most $h$ proposals. Accepted trial division, exponent
+storage, ordinary binary elimination and modular readout are all
+included in
+
+$$
+ \mathbb E T_N
+   \le T_{\mathcal F}+\widetilde O\bigl(\mathrm{poly}(n)
+                       (h/\rho_N+h^3)\bigr).
+$$
+
+Testing every proposal separately by trial division instead gives
+the term $h^2/\rho_N$. The shared tree removes one factor $h$
+from that term without changing the root distribution.
+
+For completeness, this calculation has an elementary unconditional
+instantiation. Put $u=\log N$, $t=\sqrt{u\log u}$ and
+$X_0=\lfloor\sqrt{N-1}\rfloor$. Choose
+
+$$
+ k=\max\left(1,\left\lfloor
+       \sqrt{\frac{n}{4\lceil\log_2 n\rceil}}\right\rfloor\right),
+ \qquad b=\lfloor X_0^{1/k}\rfloor,
+ \qquad\mathcal F=\{\ell\le b:\ell\text{ prime}\}.
+$$
+
+All these parameters are obtained by integer arithmetic and integer
+roots; a sieve constructs the base with its full cost charged. For
+large $N$, $k=(1/2+o(1))\sqrt{u/\log u}$ and
+$h=\exp((1+o(1))t)$. Let $a$ count the base-smooth positive integers
+at most $X_0$. Products of exactly $k$ base primes give
+$a\ge h^k/k!$, hence
+
+$$
+                 a\ge\exp(u/2-(1/2+o(1))t).
+$$
+
+The estimate uses only the elementary prime-counting bound
+$\pi(b)\ge c b/\log b$ for large $b$.
+Partition these smooth integers into their four unit square classes
+modulo $N$. Weight an integer $v$ by $1/\tau(v)$. Cauchy's
+inequality, first on the integers and then on the four classes,
+shows that the total weight of ordered same-class pairs is at least
+$a^4/(4V^2)$, where
+$V=\sum\tau(v)\le X_0(1+\log X_0)$.
+Each product is a smooth quadratic residue below $N$. The total
+weight of its representations is at most one, since
+$\tau(v_1v_2)\le\tau(v_1)\tau(v_2)$. Each unit quadratic residue
+has four roots, so
+
+$$
+ \rho_N\ge
+ \frac{a^4}{N X_0^2(1+\log X_0)^2}
+ \ge\exp(-(2+o(1))t).
+$$
+
+Substitution gives the complete fixed-input expected bound
+$\exp((3+o(1))t)$, including base construction.
+
+The acquired small-square sampler improves this calculation further.
+Set $H=4\lceil N^{1/3}\rceil^2$, using an integer cube root, and
+handle the finitely many inputs with $2H\ge N$ separately. The
+Vallée sampler, with Gentry's exact-probability correction, draws
+uniformly from the half-interval representatives whose centered
+squares lie in $[-H,H)$. Reject the representative zero and choose
+an independent sign. The rejection has success at least $1/2$, since
+the representative one is also present. This gives an acquired
+uniform draw from all nonzero roots in the window, in polynomial
+expected bit work. The source constructions and their precise domain
+are recorded in the
+[full acquisition proof](../notes/batched-square-relation-acquisition.md#7-complete-composition-at-the-two-thirds-scale).
+
+There are at most $8H$ such roots, since each of the $2H$ possible
+residues has at most four roots. Accept only positive smooth residues
+in the window. Each batch contains $h$ raw window draws; negative
+residues occupy dummy leaves with an ineligibility flag, rather than
+being replaced by additional uncharged draws. A nonzero nonunit root may return its proper gcd
+immediately; ignoring that exit only increases the analyzed cost.
+With $X_0=\lfloor\sqrt{H-1}\rfloor$, the same weighted-product
+proof now gives
+
+$$
+ \rho_N\ge\frac{a^4}{8H X_0^2(1+\log X_0)^2}.
+$$
+
+Choose the base by the preceding integer schedule with
+$\mathrm{bitlength}(H)$ in place of $n$. Write
+$t_H=\sqrt{\log H\log\log H}$. Then
+$h=\exp((1+o(1))t_H)$ and
+$\rho_N\ge\exp(-(2+o(1))t_H)$, while every draw and every arithmetic
+leaf still has polynomial cost in the original $n$. Batching gives
+
+$$
+ \mathbb E T_N\le\exp((3+o(1))t_H)
+       =\exp((\sqrt6+o(1))\sqrt{\log N\log\log N}).
+$$
+
+This is a complete improvement of the elementary full-range
+calculation through an already acquired sampler. For comparison,
+[Lenstra and Pomerance, Theorem 10.5](https://math.dartmouth.edu/~carlp/PDF/paper85.pdf),
+already establish $\exp((1+o(1))t)$ by a different construction.
+
+Exact uniformity is not essential for continuing this route. If,
+conditional on the past and each new residue, the largest root
+probability is at most $D$ times the smallest, the same dependency
+test succeeds with probability at least $1/(D+1)$. Positive tensor
+weights preserve that ratio when their auxiliary sum is the same
+multiplier $A(w)$ for all four roots of $w$. In particular this holds
+when the witness set and its weights depend on $w$ alone. This identifies what
+the next shared contraction must acquire: useful smooth relations
+with controlled root probabilities and a better complete acquisition
+cost. Sampling a smooth square together with its known integer root
+does not meet this distribution condition.

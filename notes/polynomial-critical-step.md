@@ -1,6 +1,6 @@
-# The polynomial critical step in the original collar route
+# The polynomial critical step: joint acquisition
 
-**The active construction is the original collar route.** Fine collars already isolate the unique factor pair. Their explicit enumeration is expensive; the reviewed divisor-prefix engine acquires the same union's prefix counts in $2^{O(n/\sqrt{\log n})}$ bit work without enumerating its pieces. The remaining goal is a polynomial expected bound for that joint acquisition. Small final candidate mass alone does not give it.
+**The current construction targets square relations with a preserved conditional root law.** Section 11 records its paid batch construction and the next tensor target. The original collar route remains a separate exact representation: fine collars isolate the unique factor pair, and the reviewed divisor-prefix engine acquires their prefix counts in $2^{O(n/\sqrt{\log n})}$ bit work without enumerating the pieces. Its remaining task is joint acquisition. Small final candidate mass alone does not give it.
 
 The endpoint is one finite public classical program and universal constants $C,k$ such that, for **every fixed semiprime** $N$, it returns a verified proper divisor almost surely with expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Expectation uses only internal randomness. Even inputs and perfect squares are handled first by elementary polynomial work. This endpoint is still open.
 
@@ -487,3 +487,85 @@ when it supplies a required operation in that construction. None
 alone establishes that the unconditional polynomial endpoint is
 close. No estimate of the remaining proof effort follows from the
 current reductions.
+
+
+## 11. Square relations: paid sharing and the next arithmetic contraction
+
+The current [square-relation construction](batched-square-relation-acquisition.md)
+shares the smoothness test across each batch. With an acquired base of
+$h\ge1$ primes, preparation cost $T_{\mathcal F}$ and raw-draw
+acceptance probability $\rho_N$, its complete expected bit work is
+
+$$
+T_{\mathcal F}+\widetilde O\bigl(\mathrm{poly}(n)
+                               (h/\rho_N+h^3)\bigr).
+$$
+
+The change from separate trial division is the replacement of
+$h^2/\rho_N$ by $h/\rho_N$. A dependency always includes a fresh
+accepted row, selected from its exponent vector and the full past.
+The four-root calculation gives conditional success exactly $1/2$,
+even after failed earlier dependencies. At most $h+2$ accepted rows
+are needed in expectation. The arithmetic of the shared smooth-part
+test is Lean-checked; probability, tree cost and density are ordinary
+proofs.
+
+This is more useful than merely assigning a constant success probability
+to supplied relations: the proposal stream and every failed proposal
+are acquired and charged. An elementary smooth-product count first
+gives the complete full-range bound
+$\exp((3+o(1))\sqrt{\log N\log\log N})$.
+Composing the already acquired Vallée/Gentry small-square sampler with
+the same batch test improves the constant to $\sqrt6$. Its window is
+$H=4\lceil N^{1/3}\rceil^2$. Every batch contains raw window draws,
+including ineligible negative residues, and the proposal law remains
+uniform on all nonzero root representatives. These are classical
+constructions; the existing Lenstra–Pomerance comparison has constant
+$1+o(1)$ in this exponent.
+
+The architect's next priority is a smaller window with an actually
+acquired shared sampler. For an integer $2\le H<N/2$ and the window $[-H,H)$,
+let $A_H(N)$ be the
+expected bit cost of one fresh uniform nonzero root draw. The same
+finite weighted-product proof and explicit base schedule give, as
+$H\to\infty$,
+
+$$
+ \mathbb E T_N\le
+ (A_H(N)+\mathrm{poly}(n))
+ \exp\bigl((3+o(1))\sqrt{\log H\log\log H}\bigr).
+$$
+
+Base preparation is included in this bound. For
+$H=N^{\alpha+o(1)}$, a sampler costing
+$\exp(o(\sqrt{\log N\log\log N}))$ gives constant $3\sqrt\alpha$.
+Thus a fixed $\alpha<2/3$ with that full cost would strictly improve
+this construction. A polynomial window $H=\mathrm{poly}(n)$ and a
+polynomial expected draw cost would finish the polynomial target.
+For every $H\ge2$, including bounded windows, even the residue $1$ suffices:
+its two mixed roots
+have probability at least $2/(8H)=1/(4H)$, and a gcd reads a factor.
+No prime-base density theorem would be needed for that last implication.
+
+The operation to acquire is **selection of occupied Farey drawers with
+their correct weights**, retaining every root representative. The
+existing proof uses a uniform populated-line margin proportional to
+$H^3/N^2$. Below $N^{2/3}$ that margin disappears. Counting a supplied
+line or polygon exactly is already available; extending that count
+across the jointly indexed drawers is the required improvement. A
+proposal that simply discards most outputs of the wider sampler must
+charge its extra rejection cost. A compact tensor for the constraints
+must likewise charge evaluation or sampling of its shared index.
+
+The parallel Cinna audit explains why its present evaluator is not an
+immediate replacement. Its actual schedule has
+$e_\ell=\Theta(2^{-\ell/2})$ and
+$\log K_\ell=\Theta(2^\ell)$, giving the half-rate exponent. Plane
+entries couple several old rows by signed pair factors; cheap individual
+row sampling does not acquire their joint weighted contraction.
+Invoking that evaluator at its current
+$2^{O(n/\sqrt{\log n})}$ cost is more expensive than the complete
+square-relation bound above. A new tensor contraction should therefore
+be judged against the occupied-drawer cost $A_H(N)$, with all root
+multiplicities and acquisition work preserved, rather than by its
+unexpanded description size.

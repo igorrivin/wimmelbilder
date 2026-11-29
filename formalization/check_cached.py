@@ -251,6 +251,7 @@ MODULES = (
     'UnitDifferenceInterpolation',
     'BoundedCarryRun',
     'BoundedResidueFiber',
+    'BatchedSmoothPart',
 )
 
 

@@ -8,8 +8,22 @@ The endpoint is one public classical algorithm that, for **every fixed
 semiprime** $N$, returns a verified proper divisor almost surely with
 expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Only internal
 randomness is averaged. A deterministic polynomial bound also suffices.
-**This theorem has not been proved.** The active route is the original
-collar count-and-sample construction. Reusing the piece counts gives
+The current constructive branch acquires square relations with a
+controlled conditional root distribution. Its
+[shared smoothness test](batched-square-relation-acquisition.md) removes
+one prime-base-size factor from proposal testing. The next tensor
+operation must improve the complete relation acquisition cost while
+preserving that law; the gcd readout already has constant success.
+The acquired Vallée/Gentry window sampler now composes with batching
+to give the complete expected bound
+$\exp((\sqrt6+o(1))\sqrt{\log N\log\log N})$.
+The next quantitative checkpoint is shared occupied-region sampling
+at a smaller window with a proved total draw cost; the
+[cost transfer](polynomial-critical-step.md#11-square-relations-paid-sharing-and-the-next-arithmetic-contraction)
+specifies exactly which bound would improve the exponent.
+
+The original collar count-and-sample construction remains an alternative.
+Reusing the piece counts gives
 $N^{1/3+o(1)}$ work. At public width $K=2^{\lceil n/2\rceil}$,
 the full disjoint family contains exactly the factor pair, so its
 prefix counts are the proper-divisor prefix counts. The reviewed
@@ -22,7 +36,7 @@ The target is polynomial total acquisition of the separating prefix
 queries, including shared work and failed attempts. Total count one
 is already known and does not locate the point. Sections below retain
 the earlier derivations and alternatives; they do not add mandatory
-stages or replace this active route.
+stages for the square-relation branch.
 
 The external coupling now has a concrete
 [positive layered interface](layered-positive-prefix-contraction.md).

@@ -5,6 +5,20 @@ the arithmetic theorem still needed from the established reductions.
 All polynomial bounds sought there are uniform in the fixed input $N$;
 only the algorithm's randomness is averaged.
 
+The current square-relation calculation shares the smoothness test
+across a batch. For a base of $h$ primes and acceptance probability
+$\rho_N$, its complete expected cost is
+$T_{\mathcal F}+\widetilde O(\mathrm{poly}(n)(h/\rho_N+h^3))$,
+where $T_{\mathcal F}$ pays for constructing the base.
+An elementary fixed-input density proof gives
+$\exp((3+o(1))\sqrt{\log N\log\log N})$ with an explicit base schedule.
+Composing the acquired classical small-square sampler improves the
+constant to $\sqrt6$, with all proposal work and rejected signs paid.
+This is a fully charged classical construction, not a new general
+factoring record: the established Lenstra–Pomerance comparison has
+constant $1+o(1)$ in that exponent. The tensor question is how to
+acquire useful relations more cheaply while retaining their root law.
+
 The complete tensor comparison is now the reviewed external bound
 $2^{O(n/\sqrt{\log n})}$, including a uniform finite-alphabet machine,
 written tables and all padding. The
@@ -97,8 +111,8 @@ by the cost of each query.
 
 Here $n=\mathrm{bitlength}N$, $V$ is the number of Boolean
 variables in the acquired presentation, and $h\le n$ is the number of
-observed factor bits queried, unless a row explicitly uses $h$ for its
-modulus width. Write
+observed factor bits queried, unless a row explicitly defines $h$
+as its modulus width or prime-base size. Write
 $C_D(V)=\sum_{j=0}^{\min(D,V)}\binom Vj$, and let $I$ count supplied
 polynomial rows. For tensor computations, $R$ counts retained separator
 states, while $r_t$ is the joined syndrome row rank at step $t$.
@@ -122,6 +136,9 @@ output bits. These symbols are local to that row.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
+| [Shared square-relation acquisition](batched-square-relation-acquisition.md) | $T_{\mathcal F}+\widetilde O(\mathrm{poly}(n)(h/\rho_N+h^3))$ expected total bit work; $T_{\mathcal F}$ constructs the base, $h\ge1$ is its size, and $\rho_N$ is a fresh uniform unit square's smoothness probability. An explicit schedule gives $\exp((3+o(1))\sqrt{\log N\log\log N})$. | Product/remainder sharing removes one factor $h$ from the naive proposal-testing cost. Every tested dependency contains a fresh accepted row, giving exact success $1/2$ conditional on the full past and its residue. Acquisition, accepted trial divisions, elimination and the final batch are charged. This is a classical construction with an ordinary complexity proof; the linked formalization checks its arithmetic core only. |
+| [Established expected-time comparison](https://math.dartmouth.edu/~carlp/PDF/paper85.pdf) | $\exp((1+o(1))\sqrt{\log N\log\log N})$ expected bit work for every fixed input. | Lenstra–Pomerance, Theorem 10.5. This is an external unconditional comparison, not a result of this repository or a locally checked Lean complexity theorem. It is asymptotically smaller than the complete deterministic tensor bound and the elementary square-relation bound above. |
+| [Acquired small-square sampler composed with batching](batched-square-relation-acquisition.md#7-complete-composition-at-the-two-thirds-scale) | $\exp((\sqrt6+o(1))\sqrt{\log N\log\log N})$ expected total bit work for each fixed semiprime. More generally the draw-cost term is $\widetilde O(h(A_H(N)+\mathrm{poly}(n))/\rho_H)$, plus preparation and elimination. | The Vallée/Gentry sampler supplies the window $[-H,H)$ with $H=4\lceil N^{1/3}\rceil^2$. Reject zero representatives, add a fair sign, and batch raw draws before accepting positive smooth residues. A finite weighted-product bound prices $\rho_H$; no smoothness equidistribution assumption is used. This improves the preceding elementary full-range calculation, not the established general comparison. The sampling and complete complexity proofs are ordinary. |
 | [Coarse-cap test of the current search policy](coarse-collar-noncollinearity.md) | Every completed balanced-band tree has $\Omega(N^{1/4})$ leaves. Uniform random root order gives expected $\Omega(N^{1/4})$ visited pieces for each sufficiently large fixed distinct odd semiprime. | An explicit odd-source integer rectangle survives every retained tangent/secant mask in a wide interval. The expected lower bound assumes roots are completed one at a time and only a verified target $PQ=N$ stops the search. It does not cover additional factor exits, other early-search laws or collective noncollinear resolution. This is an ordinary proof for the stated policy, not a general factoring lower bound. |
 | [Acquired Gram moments and correlated refinement](collar-gram-refinement.md) | Six polygon moments and the exact integer Gram determinant have polynomial bit cost through one ten-coordinate Euclidean recurrence. A $G$-offset mesh with $G\ge32\max(M,\Gamma)$ has conditional mass and Gram reference errors at most $1/16$, using $O(n)$ random bits. | The actual six-moment determinant, ordered-triple square identity, nonnegativity and common-line implication are Lean-checked. Moment acquisition and the correlated triple-retention law are ordinary. Parent and sampled-child statistics are acquired; the weighted triple mean and a useful collective readout are not. The coarse-cap bound still applies under its specified search policy. |
 | [Joint fixed-polygon slab Gram acquisition](fixed-slab-gram-acquisition.md) | Every index-range Gram sum has polynomial bit cost in the complete binary input, including the box bound and $\log(K+1)$. Positive slabs can be listed in $O(1+H\log(K+1))$ acquired queries; exact Gram-weighted sampling takes polynomial expected work without enumerating them. | A shared slab index and a degree-four monomial lift reduce the aggregate to a constant number of lattice counts in dimension at most eleven. The finite quotient/fiber/aggregation bridge is Lean-checked; acquisition and sampling are ordinary. The parent polygon is fixed. A zero Gram profile does not exclude a factor, and indexed nonlinear collars are outside this linear encoding. |

@@ -6,7 +6,20 @@ The aim is an unconditional classical algorithm that recovers the factors of eve
 
 ## The construction
 
-The active collar route reuses exact piece counts for candidate sampling.
+The current calculation targets square relations directly. A shared
+product/remainder tree tests a batch for smoothness without repeating
+the full prime-base scan for every draw. Choosing dependencies from the
+new exponent vector and the past preserves an exact $1/2$ splitting
+probability, even after earlier failures. The
+[complete acquisition calculation](notes/batched-square-relation-acquisition.md)
+charges sampling, the tree, accepted factorizations and elimination.
+Combining it with the classical small-square sampler gives expected
+$\exp((\sqrt6+o(1))\sqrt{\log N\log\log N})$ bit work, improving
+our elementary full-range calculation while remaining above stronger
+classical bounds. The next tensor target is shared sampling of occupied
+lattice regions at a smaller residue window, preserving the root law.
+
+The collar route reuses exact piece counts for candidate sampling.
 Its original balance gives $N^{1/3+o(1)}$ work. At a finer public width,
 the complete collar contains only the factor pair; locating that pair
 requires joint prefix counts without scanning the exponentially many

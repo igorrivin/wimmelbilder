@@ -238,3 +238,4 @@ import Wimmelbilder.SquareZeroMarkedMoment
 import Wimmelbilder.UnitDifferenceInterpolation
 import Wimmelbilder.BoundedCarryRun
 import Wimmelbilder.BoundedResidueFiber
+import Wimmelbilder.BatchedSmoothPart

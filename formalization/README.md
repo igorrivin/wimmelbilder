@@ -1544,7 +1544,20 @@ source-specific pairing, endpoint masks, full partial-join count,
 exact sampling and bit costs ordinary. Nine declarations, including
 the two explicit bijections, are checked.
 
-The library now has 240 theorem-bearing modules
+## Exact batch smooth-part arithmetic
+
+[BatchedSmoothPart](Wimmelbilder/BatchedSmoothPart.lean) proves that
+the actual gcd with a sufficiently powered base product is the greatest
+base-supported divisor of a positive candidate. Its quotient is coprime
+to the base product. A defined residue-squaring recurrence gives the
+same gcd at every divisor of a shared modulus, without coprimality or
+distinctness assumptions on the candidates. The final theorem identifies
+all divisors of the computed smooth part for a finite prime base.
+The [scope record](../notes/batched-smooth-part-formalization.md) separates
+these eight checked arithmetic statements from the ordinary batch-tree,
+probability, density and expected-bit-cost proofs.
+
+The library now has 241 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
