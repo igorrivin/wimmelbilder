@@ -1921,3 +1921,68 @@ fraction of integral, modularly valid and eligible completions.
 The [common-power analysis](common-power-completion-signature.md)
 also keeps genuine eligible components that the stricter no-real
 test would discard; its explicit source gates remain charged.
+
+## 34. Acquire integral tuples, complete the modular root, and price helpers
+
+The [integral exponent kernel](integral-exponent-period-kernel.md)
+acquires all simultaneous integral exponent tuples in a verified
+prime-power period $M=p^a$, including prescribed helper values one
+at distinct linear components. For a chosen small $p$, it also
+acquires the least full $p$-power period or certifies that none exists.
+Its finite abelian presentation and integer kernel replace
+integral-interpolation rejection. Acquisition and compact sampling
+cost $\mathrm{poly}(s+m,p,a,L)$; writing an actual interpolant
+$P_e$ costs $\mathrm{poly}(s+m,M,L)$.
+
+In the quadratic-only case the period test is especially explicit.
+Put $D_i=\prod_{j\ne i}(C_j-C_i)$. The coordinate period passes
+exactly when $y_i^{2M}-1$ is divisible by $D_i$ in its quadratic
+order. The Lucas recurrence tests this in polynomial bit work.
+This does not prove that a favorable small period exists for the
+square-image lifts.
+
+The [monic completion](integral-period-monic-completion.md) uses
+helpers at $a_1=0$ and distinct $a_j\equiv0\pmod N$. For
+$\widetilde H=\prod_i k_i\prod_j(Y-a_j)$, choose
+
+$$
+ t=-1-P_e(1)\widetilde H(1)^{-1}\pmod N,\qquad
+ F_t=(Y+t)\widetilde H+P_e.
+$$
+
+It is monic of degree $2s+m+1$, has constant term one and modular
+root one, and preserves every seed and helper unit certificate.
+Only public data enter this operation, so the conditional private
+root law is retained. There is no modular-root rejection in this
+completion.
+
+The [several-helper readout](several-kernel-unit-readout.md) permits
+generated rank $s+h_j-1$ in a selected component, with sufficient
+condition $d_j+r_j\le2s+2h_j$. The measured helper rank is essential.
+For a full-degree component with all $m$ helpers independent, the
+condition becomes $r_j\le m-1$. The readout's key order is at most
+$2D^2(4hD^2B+1)^h$; one helper retains the sharper $8D^3B$ cap.
+
+Here is the cost target, including the expanded period.
+Suppose $s,m,L$ are polynomial in $n$, the numerical period is capped
+by $M$, and $\rho$ lower-bounds, conditional on every reached history,
+the probability that a fully charged proposal gives a factor or a
+model with the verified period and required rank/signature.
+Polynomial proposal work in $n,M$ and a uniform helper-rank cap $h$
+then give
+
+$$
+ \mathbb E W_N\le
+     \rho^{-1}n^{O(h+1)}M^{O(h+1)}.
+$$
+
+Thus the exponent to reduce is
+$\log_n(1/\rho)+O((h+1)(1+\log_n M))$. With polynomial $M$,
+the rate $\rho\ge n^{-O(h)}$ would reach $n^{O(h)}$.
+Choosing $h=O(\log\log n)$ makes this an intermediate target.
+A fixed helper budget would close polynomially if the same source
+rate held. The current kernel and completion prove the proposal
+operations; they do not prove either target rate. More helpers
+simultaneously ease the rank inequality and impose additional
+period conditions, so reducing this expression requires an
+arithmetic source construction.

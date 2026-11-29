@@ -1835,7 +1835,22 @@ separates these finite statements from the acquired component graphs,
 Lucas tests, prime-power assembly, CRT, uniform sampling and bit costs
 in the [exponent construction](../notes/adaptive-exponent-compatibility.md).
 
-The library now has 266 theorem-bearing modules
+## Principal-unit carries and digit removal
+
+[PrincipalUnitFiltration](Wimmelbilder/PrincipalUnitFiltration.lean)
+derives second-order power and finite-product remainders, the increase
+of divisibility under powering, and removal of a specified leading
+digit by an actual unit inverse. Ten declarations include an explicit
+geometric inverse and annihilation in the concrete prime-power residue
+ring. The identities hold for every natural base in a commutative ring.
+The [scope](../notes/principal-unit-filtration-formalization.md)
+separates these checked identities from the complete finite presentation,
+integer lattice acquisition, local-global argument, exact count and
+uniform sampling proved in the ordinary
+[integral exponent theorem](../notes/integral-exponent-period-kernel.md).
+No total algorithmic cost or admission probability is attributed to Lean.
+
+The library now has 267 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

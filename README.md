@@ -174,6 +174,17 @@ tuples; noncommon tuples, when present in this family, cost at most
 two expected draws. Common shifts reuse one integral interpolation.
 Full completion and its admission rate remain separate.
 
+The [full integral kernel](notes/integral-exponent-period-kernel.md)
+now acquires every integral exponent tuple in a prime-power period
+whose full coordinate periods pass public tests. Finite unit tables
+and successive additive digits give an integer presentation, exact
+count and uniform sampler. For a fixed small prime, preprocessing
+finds the least such period or certifies that none exists.
+The compact work is polynomial in the
+small prime and the period's bit length; expanding the interpolant
+still charges the numerical period. Ten principal-unit identities
+are Lean-checked.
+
 A [known unit with public value one](notes/kernel-unit-rank-readout.md)
 also raises the sufficient free-rank bound from $s-1$ to $s$ for
 $s$ genuine private-root rows. The unit must be non-torsion and have
@@ -182,6 +193,16 @@ of a relation gives a public key of polynomially bounded order.
 This permits a degree-$2s$ completion with at most two real roots,
 provided its constant term is $1$ or $-1$ and the other source
 conditions hold. The added unit supplies no additional private root.
+
+The [several-unit extension](notes/several-kernel-unit-readout.md)
+permits $h$ independent helpers and prices the readout at $n^{O(h)}$
+under polynomial explicit-data bounds. Its
+[monic completion](notes/integral-period-monic-completion.md) acquires
+the modular root directly from a simultaneous integral interpolant.
+A budget $h=O(\log\log n)$ gives a concrete intermediate target:
+bound the useful period and rank/signature admission costs at the
+same scale. The helper tradeoff alone does not lower the complete
+factoring exponent.
 
 An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples
 factored smooth integers in polynomial expected work in the stated

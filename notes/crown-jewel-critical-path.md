@@ -175,6 +175,16 @@ at constant additional expected cost whenever they exist there,
 and reuses integral interpolation across all common shifts.
 Its later completion and signature admission still need a bound.
 
+The [full integral kernel](integral-exponent-period-kernel.md)
+now acquires the entire integral tuple family at a verified full
+coordinate period. For a fixed small prime $p$, compact preprocessing
+acquires the least $p$-power period or certifies that none exists.
+Pair congruences remove all prime-to-$p$ obstructions; explicit
+residue-unit tables and principal digits acquire the remaining local
+kernel. Smith form supplies exact counts and uniform draws, including
+linear helper constraints. Compact acquisition is polynomial
+in $p$ and $\log M$; expanded interpolation still charges $M$.
+
 The [known-unit theorem](kernel-unit-rank-readout.md) relaxes that
 signature target. One short non-torsion global unit with public
 value one permits free rank at most $s$ with $s$ genuine seed
@@ -185,6 +195,25 @@ $2s+1$ with one real root suffices for component extraction and
 readout. Thus the next arithmetic source can target these larger
 eligible families. The theorem does not acquire the models or
 count the helper as another private root.
+
+The [several-helper theorem](several-kernel-unit-readout.md)
+prices the enlarged allowance at $n^{O(h)}$ for polynomial explicit
+data. The [monic completion](integral-period-monic-completion.md)
+also removes the modular gate: with an integral $P_e$, choose
+$t=-1-P_e(1)/\widetilde H(1)\pmod N$ and use
+$F_t=(Y+t)\widetilde H+P_e$. It preserves all seed and helper
+units. At full helper rank $m$, its degree $2s+m+1$ permits
+at most $m-1$ real roots; selected components use their actual ranks.
+
+The next step is now a specific joint source bound: acquire a small
+useful period, then enough rank/signature admissions under the
+exact integral law. With polynomial numerical period, rate
+$n^{-O(h)}$ suffices for $n^{O(h)}$ expected work. A slowly growing
+$h$, such as $\log\log n$, gives an intermediate target.
+Adding helpers relaxes the signature but adds period congruences;
+the proof must control this tradeoff rather than assume smaller
+$h$ remains admissible. No smaller-child recurrence has yet been
+derived from this construction.
 
 There is now a second way to finish the represented rows:
 [pool their residual ideals](gcd-free-ideal-refinement.md). Saturation

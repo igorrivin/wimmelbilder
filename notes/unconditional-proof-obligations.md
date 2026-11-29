@@ -107,8 +107,14 @@ source is acquired.
 There is now an acquired
 [compatible-period exponent law](adaptive-exponent-compatibility.md),
 with its exact normalizing count, noncommon-tuple sampler and shared
-common-shift interpolation. Its full integral and modular completion
-rate is the next source obligation.
+common-shift interpolation. The
+[full integral exponent kernel](integral-exponent-period-kernel.md)
+now removes integral-interpolation rejection inside a verified
+prime-power period. For a chosen small prime, compact preprocessing
+acquires the least such period or certifies that none exists.
+The finite presentation, integer kernel, exact count and uniform
+sampler have polynomial compact acquisition; writing the interpolant
+still costs polynomial work in the numerical period.
 The [known-unit readout](kernel-unit-rank-readout.md) allows a
 verified non-torsion unit mapping to one to raise the sufficient
 free rank to $s$ for $s$ genuine seed rows. Uniform degree and
@@ -116,6 +122,20 @@ logarithmic-house caps bound every public key order by $8D^3B$.
 This admits the relaxed component signatures in the detailed path,
 while retaining the full conditional private-root law and charging
 all model acquisition.
+
+With [several independent helpers](several-kernel-unit-readout.md),
+the sufficient free rank is $s+h-1$ and readout costs $n^{O(h)}$
+for polynomial explicit data. Appended linear helper values are
+included in the full integral kernel. A
+[paid monic completion](integral-period-monic-completion.md) then
+enforces the modular root with one explicitly chosen coefficient.
+The immediate obligations for this branch are a useful small full
+period and sufficiently frequent eligible component ranks/signatures.
+For polynomial numerical period, a conditional admission rate
+$n^{-O(h)}$ would give $n^{O(h)}$ expected work. Neither that rate
+nor a small-period bound follows from the exact integral sampler.
+The finite principal-unit identities are checked in Lean; the full
+lattice and helper-index algorithms remain ordinary.
 
 An alternative task is to acquire the same factored-ideal annulus restricted
 to smooth reduced squares more cheaply, preserving the full squaring

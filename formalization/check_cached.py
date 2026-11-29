@@ -277,6 +277,7 @@ MODULES = (
     'QuadraticNormCompiler',
     'NormMarginCells',
     'ExponentComponentDigits',
+    'PrincipalUnitFiltration',
 )
 
 

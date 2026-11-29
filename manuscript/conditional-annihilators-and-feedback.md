@@ -22162,3 +22162,270 @@ and primitive-root-fiber results retain their existing Lean scope.
 The next model source may use the relaxed signature profiles,
 with the exact compatibility sampler and common-shift acquisition
 already available.
+
+## 282. Acquiring the full integral exponent lattice
+
+Pair compatibility need not give an integral interpolant. We can now
+acquire that extra condition throughout a verified prime-power period.
+For distinct positive integers $C_i$, put
+
+$$
+ k_i=Y^2+C_iY-1,\qquad H=\prod_i k_i,\qquad
+ R=\mathbb Z[Y]/H,\qquad S=\prod_i\mathbb Z[y_i]/k_i.
+$$
+
+The remainder matrix embeds $R$ in $S$, with
+
+$$
+ \Delta=[S:R]=\prod_{i<j}(C_i-C_j)^2,\qquad \Delta S\subset R.
+$$
+
+Let $g_i$ have coordinate $y_i^2$ in component $i$ and one elsewhere.
+Every $g_i$ is a unit of norm one. Define the integer exponent lattice
+
+$$
+ \Lambda=\{e\in\mathbb Z^s:\prod_i g_i^{e_i}\in R\}.
+$$
+
+It is a subgroup: an integral element of norm one has an integral
+inverse by the adjugate of its multiplication matrix.
+
+Supply a prime $p$ and $M=p^a$. Verify $g_i^M\in R$ for every
+coordinate. These are full integral tests, performed by binary
+powering modulo $\Delta$ and integer lattice membership. Pair tests
+alone do not replace them. If they pass, $M\mathbb Z^s\subset\Lambda$.
+
+For a fixed $p$, the least such period is itself acquired compactly,
+or its absence is certified. The coordinate classes in
+$(S/\Delta S)^\times/(R/\Delta S)^\times$ have orders at most
+$\Delta^{2s}$. With $A=2s\,\mathrm{bitlength}(\Delta)$, test
+$g_i^{p^A}\in R$ for all $i$. Failure rules out every $p$-power
+period; success permits successive division by $p$ to find the least
+one. The case $\Delta=1$ is immediate. This procedure bounds the
+period's bit length, without promising a small numerical period.
+
+In the quadratic-only source there is also a scalar exact test.
+For $D_i=\prod_{j\ne i}(C_j-C_i)$, the possible integral tuples
+supported at coordinate $i$ form $D_iO_i$: the other remainders
+force divisibility by $H/k_i$, whose value is $D_i y_i^{s-1}$.
+Thus $g_i^M\in R$ is equivalent to $D_i\mid L_M(C_i)$ for odd
+$M$, or $D_i\mid\gcd(C_i,2)F_M(C_i)$ for even $M$, using the
+Lucas recurrences of the exponent source.
+
+Under this premise, pair compatibility removes every local obstruction
+away from $p$. Indeed, at a prime $\ell\ne p$, group the $C_i$ by
+their residues modulo $\ell$. Pair compatibility makes the values
+agree inside each group. Polynomial CRT then matches the tuple modulo
+$\ell S$ by an element $r\in R$ which is a unit in $R_{(\ell)}$.
+The quotient by $r$ is a principal unit. If $b_\ell=v_\ell(\Delta)>0$,
+raising it to $\ell^{b_\ell-1}$ puts it in
+$1+\ell^{b_\ell}S_{(\ell)}\subset R_{(\ell)}$. Thus the obstruction
+is killed both by an $\ell$-power and by the verified $p$-power.
+Bezout removes it. When $b_\ell=0$, the two local orders already
+coincide. Consequently
+
+$$
+ \Lambda=\Lambda_{\mathrm{pair}}\cap\Lambda_p,\qquad
+ \Lambda_p=\{e:\prod_i g_i^{e_i}\in R_{(p)}\}.
+$$
+
+No factorization of $\Delta$ is used by the algorithm. The other
+primes occur only in this completeness proof.
+
+The remaining kernel is acquired explicitly. Write $b=v_p(\Delta)$.
+Smith form gives $R^{(p)}=R+p^bS=S\cap R_{(p)}$. For $b>0$,
+
+$$
+ \Lambda_p=\ker\left(\mathbb Z^s\longrightarrow
+       (S/p^bS)^\times/(R^{(p)}/p^bS)^\times\right).
+$$
+
+Each quadratic residue ring modulo $p$ has $p^2$ elements. Enumerate
+its unit table, then use the generators $1+p^ke_j$ in the successive
+principal layers. Reading the residue unit and then its additive
+digits gives a unique normal form. Residue multiplication tables and
+the triangular $p$th-power carries give a complete integer
+presentation. Intersections $R^{(p)}\cap p^kS$ acquire the subgroup's
+principal digits, while polynomial CRT acquires its residue units.
+Integer kernel and intersection computations now give the full
+$\Lambda$, rather than only a membership test for it.
+
+If $L_\Lambda$ is an integer basis matrix, then
+$K=L_\Lambda^{-1}MI_s$ is integral. Its Smith form acquires both
+
+$$
+ Z=|\Lambda/M\mathbb Z^s|
+      =\frac{M^s}{[\mathbb Z^s:\Lambda]}
+$$
+
+and a bijection from an explicit independent digit box to the integral
+tuples in $[0,M)^s$. This gives their exact uniform law without
+enumerating $M^s$ possibilities. The common diagonal is a subgroup
+of size $M$. Hence either $Z=M$ and every tuple is common, or
+$1-M/Z\ge1/2$ and uniform noncommon sampling costs at most two expected draws.
+
+For $L$-bit constants, preprocessing is deterministic polynomial work,
+and compact sampling has expected work $\mathrm{poly}(s,p,a,L)$.
+Expanding the integer interpolant costs $\mathrm{poly}(s,M,L)$:
+the expanded remainder coordinates can already have $O(M(L+1))$
+bits, and interpolation adds polynomial overhead in $s,L$.
+This latter charge remains even when the exponent encoding is
+short. A polynomial numerical period gives polynomial expansion;
+the theorem does not supply such a period for arbitrary lifted images.
+
+The same construction permits exact helper values $F(a_j)=1$ at
+distinct integers $a_j$. Append the linear factors $Y-a_j$, their
+fixed residues one, and verify the full periods in the enlarged order.
+Residue primary blocks still have degree at most two. The additional
+pair equations are $a_j^{2e_i}=1\pmod{k_i(a_j)}$. The resulting
+integer kernel acquires all simultaneous integral completions.
+Pinned helper values can remove the common diagonal; its intersection
+is counted separately. A proper intersection still has relative size
+at most one half.
+
+The [complete acquisition proof](../notes/integral-exponent-period-kernel.md)
+includes all finite presentations, quotient maps and bit bounds.
+[PrincipalUnitFiltration](../formalization/Wimmelbilder/PrincipalUnitFiltration.lean)
+checks ten power, product, inverse and layer-removal identities used
+here. The full lattice algorithm and its complexity remain ordinary
+proofs. Modular evaluation, degree and eligible-component conditions
+remain separate from integral interpolation.
+
+## 283. Several kernel units and a slowly growing exponent
+
+Several known units mapping to one give a quantitative tradeoff between
+the allowed rank and the readout cost. Let $s$ genuine seed units
+$U_i$ retain the conditional private-root law, and let
+$V_1,\ldots,V_h$ be independent modulo roots of unity, with public
+images one. Assume
+
+$$
+ d=[K:\mathbb Q]\le D,\qquad
+ \mathrm{house}(V_j)\le2^B,\qquad
+ \mathrm{rank}\langle U_i,V_j\rangle\le s+h-1.
+$$
+
+The exact helper relation lattice selects an independent subset of
+the supplied helpers by rational linear algebra. Thus $h$ is measured
+in the actual selected field, and the retained helpers keep their
+original height bound. Taking powers to manufacture more helpers
+does not increase this rank.
+
+Use all $d$ embeddings in the logarithmic unit lattice. If
+$b_j=\lambda(V_j)$, then every coordinate has absolute value at most
+$dB\log2$. Every nonzero unit-log vector has a positive coordinate at
+least $\eta=\log2/(4d)$ by Dimitrov's house bound. Let $L$ be the
+lattice generated by the $b_j$, and let $\Lambda$ be its saturation
+inside the global-unit lattice. In the half-open parallelepiped of
+$L$, divide each of its $h$ coefficient intervals into
+$4hd^2B+1$ equal parts. Two coset representatives in one resulting
+box would differ by a nonzero unit-log vector of sup norm less than
+$\eta$. Therefore
+
+$$
+                         [\Lambda:L]\le(4hd^2B+1)^h.
+$$
+
+This is a proof of an index bound, without acquiring a saturated
+basis or computing a regulator.
+
+Acquire a nonzero exact relation $\prod_iU_i^{a_i}\prod_jV_j^{b_j}=1$.
+The seed vector is nonzero because the helpers are independent.
+Divide its coordinates by $q=\gcd_i|a_i|$, obtaining primitive $e$,
+and put $U=\prod_iU_i^{e_i}$. Its logarithm belongs to $\Lambda$.
+Multiplication by $I=[\Lambda:L]$, followed by killing at most
+$2d^2$ roots of unity, gives an identity between $U^{Iw}$ and
+products of the original helpers. It can be specialized on the
+supplied subgroup. The public key consequently has order at most
+
+$$
+                         T_h=2D^2(4hD^2B+1)^h.
+$$
+
+For $h=1$, Section 281's sharper $8D^3B$ bound remains available.
+For $h=0$, use the seed-only rank condition. Neither case adds a
+private-root direction.
+
+The union of roots of all powers through $T_h$ has at most
+$\sum_{t\le T_h}t^2$ elements modulo a semiprime. Each repeated key
+compares two roots, with conditional factor probability $1/2$.
+The [several-unit readout](../notes/several-kernel-unit-readout.md)
+therefore uses at most $\sum_{t\le T_h}t^2+2$ admitted models in
+expectation. If $C(n)$ bounds each conditional acquisition cost and
+$P(n)$ the polynomial processing cost, uniformly over the reached
+histories, then
+
+$$
+ \mathbb E W_N
+ \le\left(\sum_{t\le T_h}t^2+2\right)(C(n)+P(n)).
+$$
+
+Under polynomial degree, height and input-size bounds,
+$\log T_h=O(h\log n)$. Thus a source costing $n^{a(n)}$ gives total
+work $n^{a(n)+O(h)+O(1)}$. In particular $h=O(\log\log n)$ permits
+$n^{O(\log\log n)}$ when acquisition meets that scale. A fixed helper
+rank permits polynomial readout. This prices an intermediate target;
+it does not yet supply a transformation that reduces $a(n)$.
+
+There is a literal helper block for the interpolation source. Choose
+distinct $a_j\equiv0\pmod N$ and impose
+
+$$
+ F=1+\prod_j(Y-a_j)G,\qquad G(1)=-1\pmod N.
+$$
+
+Then $\alpha-a_j$ are global units in every field component, with
+public image one in the root-bearing components. The equations
+$F(a_j)=1$ are precisely integral linear interpolation conditions,
+now included in Section 282's exponent kernel when its enlarged
+period tests pass. Their actual independent rank is tested after
+component extraction. A sufficient signature condition becomes
+
+$$
+                              d_j+r_j\le2s+2h_j.
+$$
+
+There is an acquired monic completion which removes the modular-value
+rejection in this branch. Include $a_1=0$, let
+$\widetilde H=H\prod_j(Y-a_j)$, and acquire the positive integral
+interpolant $P_e$ of degree below $2s+m$. Since
+$\widetilde H(1)=\prod_i C_i\pmod N$ is a unit, choose
+
+$$
+ t=-1-P_e(1)\widetilde H(1)^{-1}\pmod N,\qquad
+ F_t=(Y+t)\widetilde H+P_e.
+$$
+
+Then $F_t$ is monic of degree $2s+m+1$, has constant term one,
+and has root one modulo $N$. Its seed remainders and helper
+values are unchanged, so all unit certificates survive. Taking
+$0\le t<N$ adds only $O(n)$ coefficient bits. The
+[completion proof](../notes/integral-period-monic-completion.md)
+also verifies preservation of the private-root fibers and of the
+evaluation map after component extraction.
+
+The extra degree is paid in the rank inequality. A full-degree
+component with all $m$ helpers independent requires $r\le m-1$.
+A rank drop uses the stricter actual inequality $m+1+r\le2h$;
+smaller components are tested with their own degrees and ranks.
+There is no asserted typical signature.
+
+For polynomially many atoms and helpers, polynomial input-bit bounds,
+a common numerical period cap $M$, and complete proposal work
+polynomial in $n,M$, let $\rho$ be a uniform history-conditional
+lower bound for admission or an earlier factor. The conservative
+whole-work bound is
+
+$$
+ \rho^{-1}n^{O(h+1)}M^{O(h+1)}.
+$$
+
+Thus the exponent to reduce is
+$\log_n(1/\rho)+O((h+1)(1+\log_n M))$.
+Polynomial $M$ and $\rho\ge n^{-O(h+1)}$ would give
+$n^{O(h+1)}$: a slowly growing $h$ gives an intermediate target,
+and fixed $h$ gives polynomial work. The integral sampler and
+modular completion are acquired. The arithmetic step still needed
+for this tradeoff is a useful small-period source with sufficient
+helper rank and component admission; neither rate follows merely
+from the ability to count its integral tuples.
