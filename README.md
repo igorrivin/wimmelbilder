@@ -143,6 +143,17 @@ root pairs, and a paid modular-root completion. An irreducible
 completion has no unit-rank surplus. The next construction must preserve
 that surplus while acquiring the remaining signed congruences.
 
+A [Gram anchor](notes/tridiagonal-gram-anchor.md) now supplies a
+monic polynomial of any chosen positive degree and a saved root of its constant
+term modulo $N$, with polynomial expected acquisition work. Splitting
+that root makes the product of the atom images equal the anchor's
+constant term while retaining all conditional private root choices.
+The next equations are the unit resultants and a suitable real-root
+count. [Component extraction](notes/factor-or-field-extraction.md)
+already handles a reducible completed polynomial: it returns a factor
+of $N$ or a field component with the same unit images. Irreducibility
+is no longer a separate admission requirement.
+
 An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples
 factored smooth integers in polynomial expected work in the stated
 range, without enumerating the prime base. Using this marginal source

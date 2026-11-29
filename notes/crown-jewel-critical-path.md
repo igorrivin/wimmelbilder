@@ -130,6 +130,24 @@ extra unit condition or assemble compatible blocks without consuming
 the required rank surplus. This gives the signed route a concrete
 arithmetic target rather than an assumed model sampler.
 
+The [fixed quintic audit](signed-quintic-rank-audit.md) now counts
+four explicit units, but its large-parameter irreducible members are
+totally real of rank four. This does not furnish a growing guaranteed
+surplus. The next source instead uses the
+[growing Gram anchor](tridiagonal-gram-anchor.md): a degree-$g$
+polynomial and its hidden constant-term root are acquired in polynomial
+expected work, then split into $s$ images with full conditional root
+fibers and the exact product constraint.
+
+The remaining construction is monic quadratic atoms with these images,
+unit resultants against the anchor, and a suitable real-root profile
+for their product minus the anchor. The
+[component extraction](factor-or-field-extraction.md) removes a gate:
+irreducibility is not required of that completed polynomial. Rational
+factorization and modular gcds acquire a usable component or a factor
+of $N$. The component ranks, and the acquisition cost of obtaining the
+unit resultants and root profile, still have to meet the stated bounds.
+
 There is now a second way to finish the represented rows:
 [pool their residual ideals](gcd-free-ideal-refinement.md). Saturation
 and coprime ideal refinement acquire the exact valuation kernel in

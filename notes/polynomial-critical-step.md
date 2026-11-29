@@ -1763,3 +1763,61 @@ $$
 Its source must preserve fresh roots for the three unit squares
 $R,R-2,u$. Merely acquiring its two earlier conic coordinates does
 not supply this additional equation.
+
+The subsequent [rank audit](signed-quintic-rank-audit.md) counts
+four directly supplied units, but proves total reality for every
+irreducible large-parameter member of this quintic family. Its rank
+is then four. Thus the extra-unit equation alone does not complete
+the needed surplus; the next section changes the growing anchor.
+
+## 31. Acquire a growing anchor and extract its field component
+
+The [Gram source](tridiagonal-gram-anchor.md) now acquires a monic
+anchor $A$ of any supplied degree $g\ge1$, with coefficients of
+$O(gn)$ bits and a saved uniform root of $A(0)\pmod N$.
+Its initialized tridiagonal recurrence uses only public unit squares.
+The full conditional root fibers survive publication of the diagonal
+and coefficients.
+
+Split the saved root into $s\ge1$ roots by independent unit draws
+and one product quotient. This acquires public squares satisfying
+
+$$
+                     \prod_{i=1}^s R_i=A(0)\pmod N
+$$
+
+with all $4^s$ private tuples equally likely conditional on the
+public data. The expected cost is polynomial in $g+s,n$, including source
+rejections. The saved anchor root equals the product of those private
+roots and is not an additional independent direction.
+
+For $g<2s$, the concrete remaining construction is
+
+$$
+ \begin{gathered}
+ h_i\in\mathbb Z[T]\text{ monic of degree two},\qquad
+ h_i(0)=R_i\pmod N,\qquad \mathrm{Res}(A,h_i)=\pm1,\\
+ F=\prod_i h_i-A\text{ has no real roots}.
+ \end{gathered}
+$$
+
+The modular root $F(0)=0$ is already supplied by the source.
+The [factor-or-field algorithm](factor-or-field-extraction.md)
+then factors $F$ over $\mathbb Q$ and evaluates each component
+modulo $N$. Gcds return a proper factor or a root-bearing component
+whose unit rank is at most $s-1$. Every atom remains a global unit
+in that component because its integer component resultants multiply
+to $\pm1$. Irreducibility is therefore removed from the source
+conditions. This same reduction applies to the earlier degree-$2s-1$
+one-real family, but an even-degree selected factor requires the
+general torsion-pooling bound rather than the odd-degree three-call
+refinement.
+
+The anchor's neighboring continuant has an explicit polynomial
+inverse modulo $A$. That gives one acquired unit atom, not the
+whole list above: earlier prefix norms need not be units, and the
+anchor itself is totally real. The next proof must acquire compatible
+quadratic atoms and the stated real-root profile, with polynomial
+explicit size and a uniform polynomial conditional mean cost.
+The product equation and component extraction no longer need to be
+paid by separate rejection or irreducibility assumptions.

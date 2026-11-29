@@ -79,6 +79,18 @@ factor, with polynomial explicit data size and preserved root fibers.
 Neither that acquisition bound nor a new complete exponent follows
 from the improved readout alone.
 
+The [Gram source](tridiagonal-gram-anchor.md) now acquires an anchor
+of growing degree and its constant-term square root. Splitting the
+hidden root enforces the exact product of the new square images while
+preserving their complete conditional fibers, with polynomial expected
+work. The next atom construction must supply the unit resultants and
+real-root profile for the completed polynomial. Its irreducibility
+is no longer an independent gate: the
+[factor-or-field procedure](factor-or-field-extraction.md) acquires
+a component with the retained images or returns a factor. An odd-degree
+original polynomial does not ensure an odd-degree selected component;
+use the general pooling bound unless that degree is checked separately.
+
 An alternative task is to acquire the same factored-ideal annulus restricted
 to smooth reduced squares more cheaply, preserving the full squaring
 fibers. The [specific integer count](polynomial-critical-step.md#14-class-squares-and-the-next-integer-contraction)

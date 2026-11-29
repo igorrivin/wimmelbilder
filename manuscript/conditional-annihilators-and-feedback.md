@@ -21493,3 +21493,176 @@ $u$. The [full signed-pair proof](../notes/signed-quadratic-unit-interface.md)
 records the general pair divisibilities and these costs. This is an
 acquired pair and completion, not yet a growing family with a unit-rank
 surplus. Its probability and complexity arguments are ordinary proofs.
+
+## 274. A growing Gram anchor with complete square-root fibers
+
+The product of the atom images can be prescribed without fixing their
+private root product. We first acquire a public polynomial whose constant
+term has a saved root with its entire conditional CRT fiber. Its degree
+can grow with the input length.
+
+For positive integers $m,s$, let $x_1,\ldots,x_m$ be independent uniform units modulo the fixed
+odd semiprime $N=pq$, and expose only $r_i=x_i^2$. Set
+
+$$
+ d_1=r_1,\qquad d_i=r_i+r_{i-1}^{-1}\quad(2\le i\le m).
+$$
+
+These are the diagonal entries of $BB^{\mathsf T}$, where $B$ is
+lower bidiagonal with diagonal $x_i$ and subdiagonal $x_{i-1}^{-1}$.
+Its two neighboring diagonals are one. Define the monic continuants
+
+$$
+ K_0(T)=1,\qquad K_1(T)=T+d_1,\qquad
+ K_i(T)=(T+d_i)K_{i-1}(T)-K_{i-2}(T).
+$$
+
+They are the leading-principal characteristic polynomials of the
+tridiagonal matrix, with the sign convention $\det(TI+BB^{\mathsf T})$.
+The initialized recurrence gives
+
+$$
+            K_i(0)=\prod_{j=1}^i r_j
+                  =\left(\prod_{j=1}^i x_j\right)^2\pmod N.
+$$
+
+Lift each $d_i$ publicly to an integer $D_i\in[3,N+2]$ and use
+the same recurrence over $\mathbb Z[T]$. The resulting anchor
+$A=K_m$ has degree $m$ and a saved private root
+$P=\prod_i x_i$ of $A(0)$ modulo $N$. This does not assert that
+the integer $A(0)$ is a square. The coefficient $\ell^1$ norm of
+each prefix is at most $(N+4)^i$, by induction in the recurrence.
+Thus all written coefficients and the complete construction have
+polynomial bit cost in $m,n$, where $n=\mathrm{bitlength}(N)$.
+Unit generation has polynomial expected cost; a proper gcd is an
+earlier factor exit.
+
+The conditioning is exact. The public diagonal recovers
+$r_1=d_1$ and $r_i=d_i-r_{i-1}^{-1}$. Conditional on the entire
+public construction, the $x_i$ therefore remain independent uniform
+choices from their four-root fibers. Prefix multiplication is a
+bijection on these fibers: if $p_i=\prod_{j\le i}x_j$, its
+inverse is $x_1=p_1$, $x_i=p_i/p_{i-1}$. In particular, publishing
+the anchor preserves all four choices of $P$.
+
+Now choose fresh independent uniform units $z_1,\ldots,z_{s-1}$
+and set
+
+$$
+ z_s=P\left(\prod_{i<s}z_i\right)^{-1},
+ \qquad R_i=z_i^2.
+$$
+
+Then $\prod_iR_i=A(0)$ automatically. Conditional on the anchor
+and this public image tuple, every one of the $4^s$ private root
+tuples is equally likely. Indeed, each such tuple determines its
+unique hidden $P=\prod_i z_i$, one of the four allowed roots of
+$A(0)$, and determines the first $s-1$ raw roots. This is a
+bijection of the complete sampling fibers. The public images are
+correlated: conditional on the anchor they are uniform on the product
+fiber $\{(R_i)\in\mathrm{QR}_N^s:\prod_iR_i=A(0)\}$.
+No rejection for that product equation is required.
+
+This source gives a concrete interpolation interface. If $m<2s$,
+monic integer quadratics $h_i$ with $h_i(0)=R_i\pmod N$ and
+$\mathrm{Res}(A,h_i)=\pm1$ would give
+
+$$
+                F=\prod_i h_i-A,\qquad F(0)=0\pmod N.
+$$
+
+The polynomial is monic of degree $2s$. If it has no real roots,
+the factor-or-field procedure below returns a factor of $N$ or a
+totally imaginary component with all $s$ unit images and rank at most
+$s-1$. Irreducibility need not be an additional source condition.
+The source and public root condition are acquired here; the
+simultaneous resultants and real-root condition remain to be acquired.
+
+The anchor does supply one exact unit relation. Define $Q_0=0$,
+$Q_1=1$ and let the $Q_i$ satisfy the same recurrence as the $K_i$.
+Direct induction gives
+
+$$
+                    K_{i-1}Q_i-K_iQ_{i-1}=1.
+$$
+
+Thus $K_{i-1}$ has an explicit inverse modulo $K_i$, and consecutive
+resultants are $\pm1$. This does not make every prefix a unit:
+in a field defined by $K_3$, the norm of $K_1$ is $D_3-D_1$.
+Nor is the anchor itself a field of the desired signature. The lifted
+matrix is real symmetric with simple spectrum, so $K_m$ has $m$
+simple real roots; the positive lifts make them negative.
+
+The [complete source proof](../notes/tridiagonal-gram-anchor.md)
+accounts for the raw draws, integer lifts, coefficients, conditioning
+and product split. It acquires a growing-degree anchor with the needed
+root law, while keeping the compatible-atom and signature requirements
+explicit.
+
+Eight finite recurrence, adjacent inverse and complete square-fiber
+declarations are Lean-checked. The matrix and spectrum interpretation,
+conditional sampling, component extraction and cost bounds remain
+ordinary proofs.
+
+## 275. Extracting a field component is a paid operation
+
+Let $F\in\mathbb Z[T]$ be monic, let $u$ be a public residue with
+$F(u)=0\pmod N$, and let $h_1,\ldots,h_s$ be integer polynomials
+with $\mathrm{Res}(F,h_i)=\pm1$. These are explicit polynomial
+identities and tests. Factor $F$ over $\mathbb Q$ in polynomial
+work in its written description:
+
+$$
+                         F=\prod_j f_j^{e_j}.
+$$
+
+Gauss's lemma makes each monic irreducible factor $f_j$ integral.
+Resultant multiplicativity gives
+
+$$
+              \pm1=\prod_j\mathrm{Res}(f_j,h_i)^{e_j}.
+$$
+
+Every factor on the right is an integer, so each is $1$ or $-1$.
+Thus every $h_i$ becomes an integral global unit in every field
+$\mathbb Q[T]/(f_j)$, with its inverse already in the monogenic
+order. Repeated factors of $F$ do not affect this argument.
+
+Compute $\gcd(f_j(u),N)$ for each component. A proper gcd is the
+desired factor. If none is proper, at least one is $N$: otherwise
+all component values would be units and their product could not be
+zero modulo $N$. Choose such a component. Evaluation at $u$ is a
+valid unital map from its monogenic order to $\mathbb Z/N\mathbb Z$,
+carrying every unit to the original image $h_i(u)$.
+
+Write $d_j=\deg f_j$ and let $r_j$ be its number of real roots.
+Its unit rank is
+
+$$
+                         (d_j+r_j)/2-1.
+$$
+
+If every component satisfies $d_j+r_j\le2s$, the selected field
+therefore has rank at most $s-1$ and retains all $s$ supplied unit
+rows. Two sufficient conditions on the original polynomial are
+degree $2s$ with no real roots, and degree $2s-1$ with exactly one
+real root. In the latter case at most one component has a real
+root; every component still satisfies the same inequality.
+
+Polynomial factorization, real-root counting, gcd tests, polynomial
+reduction and unit inverse computation all have polynomial bit cost
+in the explicit input. Every choice uses public polynomial data, so
+the conditional private square-root law survives. The general
+torsion-image readout then uses the selected field with degree cap
+$\deg F$. An odd-degree original polynomial may have an even-degree
+selected factor, so the three-call refinement applies only when the
+selected degrees are themselves odd. If the global signature
+criterion is unavailable, the same procedure may select an eligible
+component with $N\mid f_j(u)$ or return a factor; otherwise it
+reports that this candidate has not supplied the required rank.
+
+The [complete reduction](../notes/factor-or-field-extraction.md)
+removes irreducibility from the joint source obligations. It does not
+acquire the resultant conditions, a sufficiently small component rank,
+or a successful candidate distribution. These remain the arithmetic
+conditions to establish for the growing anchor construction.

@@ -1791,7 +1791,20 @@ budget, including a preseeded dictionary. The
 separates these nine statements from cyclotomic degrees, specialization,
 the conditional root law, stopping times and all acquisition costs.
 
-The library now has 262 theorem-bearing modules
+## Initialized Gram anchors and complete prefix fibers
+
+[TridiagonalGramAnchor](Wimmelbilder/TridiagonalGramAnchor.lean)
+derives the literal continuant constant terms from the unit pivots,
+proves that the public diagonal determines those pivots, and constructs
+an integer-polynomial Bezout certificate for adjacent continuants.
+It also gives actual cumulative-product equivalences on complete
+prescribed square fibers. The
+[scope record](../notes/tridiagonal-gram-anchor-formalization.md)
+separates these eight declarations from the Gram determinant and
+spectrum interpretation, conditional sampling laws, product split,
+component extraction and bit costs.
+
+The library now has 263 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

@@ -273,6 +273,7 @@ MODULES = (
     'TwoStarSelection',
     'OddPowerQuadraticNorm',
     'TorsionImagePooling',
+    'TridiagonalGramAnchor',
 )
 
 
