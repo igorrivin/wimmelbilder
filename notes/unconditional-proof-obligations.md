@@ -188,6 +188,17 @@ $N^{1/3+o(1)}$ work, still slower than the selector baseline. A polynomial
 bound for a constructed complete readout would finish the endpoint;
 this new candidate/list balance is not yet such a bound.
 
+The [adaptive endpoint collars](adaptive-collar-refinement.md) now stop
+on any collinear integer set: exact line-intersection counts certify it,
+then a quadratic equation resolves every possible target at once. The
+triangle-area bound gives $O(N^{1/3}\,\mathrm{poly}(n))$ deterministic
+work with polynomial space. A [finite random-offset policy](random-offset-collar-refinement.md)
+preserves the target on every seed and has an exact conditional
+one-point survival law. Its remaining expected-time target is the
+actual visited-piece count, particularly the noncollinear pieces that
+need subdivision. A polynomial bound on that expectation would close
+the route; the current mass law has not established that bound.
+
 Reprioritize when a construction reduces the proved joint readout cost
 or establishes a useful new progress law. An arithmetic control needs
 its acquired mean and a quantified residual or progress bound;

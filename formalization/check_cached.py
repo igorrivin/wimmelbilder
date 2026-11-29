@@ -239,6 +239,8 @@ MODULES = (
     'FourierAliasRefinement',
     'ProductCollisionParameters',
     'ProductWindowCandidates',
+    'EndpointTangentCollars',
+    'CollarLineReadout',
 )
 
 

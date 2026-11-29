@@ -226,3 +226,5 @@ import Wimmelbilder.FiniteMaskProductError
 import Wimmelbilder.FourierAliasRefinement
 import Wimmelbilder.ProductCollisionParameters
 import Wimmelbilder.ProductWindowCandidates
+import Wimmelbilder.EndpointTangentCollars
+import Wimmelbilder.CollarLineReadout

@@ -723,3 +723,42 @@ total work and verified success for that public construction would finish
 the endpoint. The current balance in $K$ does not establish it. Further
 sharing must reduce that actual total; another per-piece speed estimate
 would leave both numerical scales in place.
+
+## 14. Adaptive widths and resolution of whole lines
+
+The [adaptive construction](adaptive-collar-refinement.md) now refines
+only pieces whose integer points remain noncollinear. Two acquired
+points determine a line; an exact count of the intersection certifies
+whether it contains the entire candidate set. A target on
+$AP+BQ=C$ satisfies $AP^2-CP+BN=0$. Integer square roots, division and
+verification resolve the whole set in polynomial bit work, however
+many points it contains. Empty and singleton pieces are immediate cases.
+
+Endpoint tangents make the masks nested. Their closed collar is a
+triangle of area $N(b-a)^3/(2ab(a+b))$. Integer noncollinearity requires
+area at least $1/2$, so dyadic refinement reaches resolvable pieces by
+the cube-root scale. This proves
+$O(N^{1/3}\,\mathrm{poly}(n))$ work with polynomial workspace and removes
+the previous divisor-growth factor. The actual boundary, line and
+vertex-area identities are Lean-checked; counting, lattice geometry and
+complexity are ordinary. No new global best factoring bound is claimed.
+
+There is also an actual [random local refinement](random-offset-collar-refinement.md),
+using at most three shifted children per piece. For a retained point
+$(P,Q)$, defect $d=PQ-N\ne0$, and grid width $w\le P/2$, put
+$r=2\sqrt{N|d|}/(Qw)$. Its continuous-shift survival probability is
+$\sqrt{\max\{0,1-r^2\}}$ for positive defect and
+$\max\{0,1-r\}$ for negative defect. Zero defect always survives.
+A public finite offset mesh makes the conditional expected-mass error
+at most $1/16$ with only $O(n)$ random bits. All parent constraints,
+list operations and unsuccessful refinements are paid. The same
+cube-root work bound holds on every seed.
+
+The desired improvement is now precise: bound the **expected total
+number of visited pieces**, including discarded ones, by a polynomial
+for every fixed $N$. Each piece has polynomial bit cost and target
+retention is exact, so this would prove expected polynomial factoring.
+The charged continuations are noncollinear pieces, not individual
+nuisance points. The proved one-point law controls expected mass but
+does not yet control this joint branching. In particular, slow survival
+of small defects cannot simply be omitted from the expectation.

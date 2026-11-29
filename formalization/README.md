@@ -1414,7 +1414,26 @@ and bit complexity remain ordinary arguments in the
 [candidate readout](../notes/collar-candidate-readout.md); see the
 [formalization scope](../notes/product-window-candidates-formalization.md).
 
-The library now has 228 theorem-bearing modules
+[EndpointTangentCollars](Wimmelbilder/EndpointTangentCollars.lean)
+checks the actual rational tangent and secant defects, boundary
+comparisons, both subdivision inclusions, exact-product retention and
+the common defect width. These are closed masks; discrete half-open
+source ownership and adaptive counting remain ordinary. See the
+[geometry scope](../notes/endpoint-tangent-collars-formalization.md).
+
+[CollarLineReadout](Wimmelbilder/CollarLineReadout.lean) checks the
+quadratic and square-discriminant consequences of the actual line and
+product equations, a guarded converse, and the boundary coordinates and
+signed area of the specified collar triangle. The integer-lattice area
+argument, exact line counts, integer-square-root readout and
+$O(N^{1/3}\,\mathrm{poly}(n))$ adaptive complexity remain ordinary
+proofs. The [line/area scope](../notes/collar-line-readout-formalization.md)
+separates those arguments from the seven checked statements. The
+[random refinement law](../notes/random-offset-collar-refinement.md)
+is also an ordinary proof; it does not establish polynomial expected
+tree size.
+
+The library now has 230 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

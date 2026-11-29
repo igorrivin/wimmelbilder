@@ -59,6 +59,11 @@ Section 230 reuses exact collar counts to enumerate or sample their
 integer candidates. This improves that collar construction to
 $N^{1/3+o(1)}$ work, with a deterministic version using polynomial space.
 It remains slower than the existing selector bound.
+Section 231 makes the widths adaptive and resolves every collinear
+candidate set by one quadratic equation. This gives
+$O(N^{1/3}\,\mathrm{poly}(n))$ work, together with an exact random
+refinement law. A polynomial expected bound for the resulting tree
+remains to be proved.
 
 One route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
@@ -16983,3 +16988,128 @@ acquisition or select useful candidates more efficiently. The displayed
 bound alone cannot do so by adjusting $K$; its two numerical scales
 balance at the cube-root scale. This is a statement about the proved
 construction, not a lower bound against other ways to share its data.
+
+## 231. Adaptive collars and collective resolution on a line
+
+Refinement should discard an empty piece as soon as its exact count is
+known. A stronger simplification is available when all its integer points
+are collinear: the whole piece can be resolved without enumerating them.
+We first make the collar family nested. On $[a,b]$, use
+
+$$
+ L_c(P)=\frac{N(2c-P)}{c^2},\qquad
+ U_{a,b}(P)=\frac{N(a+b-P)}{ab},\qquad
+ \max\{L_a(P),L_b(P)\}\le Q\le U_{a,b}(P).
+$$
+
+Every point with $PQ=N$ is retained. For an interior cut $a<m<b$, each
+child collar lies in the parent: on the left, $L_m\ge L_b$ and
+$U_{a,m}\le U_{a,b}$; on the right, $L_m\ge L_a$ and
+$U_{m,b}\le U_{a,b}$. Half-open source intervals assign common integer
+endpoints once. These boundary comparisons, target retention and the
+defect bound $|PQ-N|\le N(b-a)^2/(4ab)$ are
+[Lean-checked](../notes/endpoint-tangent-collars-formalization.md).
+
+Count a piece by the exact floor-sum algorithm of Section 230. If its
+count is zero, discard it. If it is one, recover and test that point.
+Otherwise recover two distinct ranked points and form their integer line
+$AP+BQ=C$, with $(A,B)\ne(0,0)$. Count the intersection of the piece
+with this line. Equality with the original count proves that every
+candidate lies on the line. Both this equality constraint and coordinate
+cuts preserve the acquired rational-polygon counting problem.
+
+When $A$ or $B$ is zero, a coordinate is fixed and exact division resolves
+the target. Otherwise every target point on the line satisfies
+
+$$
+ AP^2-CP+BN=0,
+ \qquad (2AP-C)^2=C^2-4ABN.
+$$
+
+An integer-square-root test and divisibility tests therefore produce at
+most two possible values of $P$. Check their cofactors, original masks
+and products. This either finds the factor or discards the entire
+collinear candidate set. The
+[line equations and vertex-area identity](../notes/collar-line-readout-formalization.md)
+are Lean-checked; the exact counting and square-root algorithm are
+ordinary arithmetic constructions. Only pieces containing noncollinear
+integer points need further subdivision.
+
+The closed endpoint collar is the triangle with vertices
+
+$$
+ (a,N/a),\qquad
+ \left(\frac{2ab}{a+b},\frac{2N}{a+b}\right),\qquad
+ (b,N/b).
+$$
+
+Its area is $N(b-a)^3/(2ab(a+b))$. In a dyadic band $[A,2A)$,
+subintervals of width $A/K$ thus have area at most $N/(4K^3)$.
+Three noncollinear integer points span a triangle of area at least
+$1/2$, since their doubled area is a nonzero integer determinant.
+Consequently every piece is collinear, or empty, once
+$K\ge\lceil N^{1/3}\rceil$. Dyadic refinement reaches this scale after
+$O(n)$ levels and visits at most $O(nN^{1/3})$ pieces. Each piece costs
+polynomial bit work, including the line test and collective resolution.
+Depth-first traversal uses polynomial working space. The resulting
+deterministic bound is
+
+$$
+                         O(N^{1/3}\,\mathrm{poly}(n)).
+$$
+
+The [adaptive construction](../notes/adaptive-collar-refinement.md)
+also records the actual visited-node bound: empty and collinear regions
+stop early, so no global fine grid is constructed. The area argument
+replaces the divisor-growth estimate in this bound. It does not improve
+the stronger selector baseline.
+
+Random local widths admit an exact calculation. Let a current piece
+contain a fixed point $(P,Q)$, put $d=PQ-N$, and choose a shifted grid
+of cell width $w\le P/2$. Intersect each new endpoint collar with the
+old piece. For a continuous uniform shift, write
+
+$$
+ r=\frac{2\sqrt{N|d|}}{Qw}.
+$$
+
+The point's survival probability is
+
+$$
+ \begin{cases}
+ 1,&d=0,\\
+ \sqrt{\max\{0,1-r^2\}},&d>0,\\
+ \max\{0,1-r\},&d<0.
+ \end{cases}
+$$
+
+These formulas follow directly from the secant and the two tangent
+inequalities, under the inherited bound $|d|\le N/4$. A finite equally
+spaced grid of $G$ offsets changes each probability by at most $2/G$.
+Choose a power of two $G\ge32M$, where $M$ is the current acquired
+count. This needs only $O(n)$ random bits and makes the conditional
+expected sum of child counts, before leaf resolution, differ from the sum
+of the displayed survival probabilities by at most $1/16$.
+Correlations between points are retained:
+linearity of expectation is sufficient for this identity.
+
+The [finite random-refinement construction](../notes/random-offset-collar-refinement.md)
+uses $w$ equal to half the current source width, creates at most three
+children, and pays for all old constraints, counts and discarded pieces.
+It preserves the target on every seed. A size-class argument and one
+extra refinement of narrow boundary pieces give the same
+$O(N^{1/3}\,\mathrm{poly}(n))$ bound on every seed.
+
+Let $V_N$ denote its actual number of visited pieces, including empty
+ones. Its exact arithmetic and bounded description lengths give
+
+$$
+             \mathbb E[W_N]\le\mathrm{poly}(n)\,(1+\mathbb E[V_N]).
+$$
+
+Thus the expected-time question is now about the adaptive tree's total
+size, especially the pieces whose integer points remain noncollinear.
+The one-point survival law is proved; a polynomial bound for this
+expected branching has not followed from it. Near-zero defects can
+survive with probability close to one, and reductions in point mass do
+not by themselves count the work needed to resolve all surviving pieces.

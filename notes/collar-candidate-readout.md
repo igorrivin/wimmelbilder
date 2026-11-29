@@ -9,6 +9,12 @@ $N^{1/3+o(1)}$ bound improves this collar route's earlier square-root
 bound; it is slower than the already established blocked-selector route
 and does not improve the best global factoring bound.
 
+The subsequent [adaptive endpoint construction](adaptive-collar-refinement.md)
+resolves all collinear candidate sets together. Its area argument gives
+$O(N^{1/3}\,\mathrm{poly}(n))$ work without the divisor-growth factor.
+The enumeration and sampling results below remain valid for the original
+midpoint-tangent collars.
+
 ## 1. The acquired list and its physical candidates
 
 Handle even semiprimes and prime squares by the usual polynomial-time
