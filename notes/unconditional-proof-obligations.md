@@ -37,9 +37,11 @@ supplies a more flexible actual source: paired gaps one, $2k$
 independent private roots, and polynomial deterministic repair of
 the edge gcds without imposing the full slope lcm. Its ordinary
 source and bit-cost proofs preserve the conditional root law.
-For complementary nonnegative admission, the necessary span bound
-still forces $k=\Omega(n/\log n)$; these source sizes are affordable.
-The old lcm-specific absolute exclusion does not transfer.
+The stronger [integral-coefficient restriction](interleaved-integral-height-exclusion.md)
+now excludes every natural complementary nonnegative completion,
+even after repair. Together with the
+[endpoint irreducibility](interleaved-complementary-endpoints.md),
+it closes that menu's one-helper field-signature criterion.
 For $k\ge4$ the [translation selector](repaired-block-square-selector.md)
 again leaves exactly the canonical square test. The next obligation
 is a useful rate for the acquired source itself, including any chosen
@@ -52,9 +54,20 @@ prime-power slope multiplicities and gives a height-conditioned
 output in at most two public repair runs in expectation. Sufficiently
 small certificates, with $U\le b/2$ for a valid integer span
 budget $b$, acquire the necessary span within two repair runs in
-expectation. The remaining arithmetic obligations are the useful frequency
-of those certificates and admission of a completion after that
-sampling; the certificate is not itself a factor-bearing event.
+expectation. This does not rescue the now-excluded complementary
+nonnegative branch.
+
+The [fixed sieve family](interleaved-wheel-multiplier.md) and its
+[source-averaged height gate](interleaved-wheel-average-height.md)
+now have proved constant acceptance bounds. The next admission
+operation is the [complete congruent-shift unit menu](translated-completion-helper.md),
+which supplies a potential second independent image-one helper.
+It permits a two-real-root field profile when independence is
+verified. The remaining obligation is a useful fixed-input rate
+for the actual complete public trial, including the resultant
+prefilter, integer-root menu, helper-rank and signature tests.
+Its source-height gates are paid; their acceptance alone supplies
+no eligible-model rate.
 
 The starting [class-square route](class-square-relation-acquisition.md)
 now has complete expected bound

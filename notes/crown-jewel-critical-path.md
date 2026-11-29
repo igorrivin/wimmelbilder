@@ -43,11 +43,14 @@ It retains $2k$ independent private roots with $B_i=A_i+1$.
 Each failed edge-gcd pass adds prime support disjoint from the
 current multiplier modulus, giving polynomial deterministic repair
 and polynomial expected source work. The full slope lcm is no longer
-required. The [signature bound](interleaved-complementary-nonnegative-bound.md)
-still requires $D<T_k=96k^4(45k^4)^k$, hence $k=\Omega(n/\log n)$;
-the absolute large-$k$ exclusion applies only to the older lcm rule.
-At these polynomial block sizes, the next quantitative task is a
-fixed-input rate for the actual repaired output and its paid selectors.
+required. A stronger
+[integral-coefficient bound](interleaved-integral-height-exclusion.md)
+now excludes every natural complementary nonnegative completion,
+for every positive repaired or prime-filtered multiplier.
+The [endpoint proof](interleaved-complementary-endpoints.md)
+also completes irreducibility of that entire menu. Its one-helper
+field-signature event is therefore empty; a smaller actual generated
+rank remains a separate possible condition.
 The [square selector](repaired-block-square-selector.md) already
 exhausts all positive shifts by the canonical test for $k\ge4$.
 Neither the number of private directions nor repeated translations
@@ -63,14 +66,36 @@ expectation. A qualifying span budget means an integer $b\ge1$
 with $16QN^2(H+1)k^3\,2^b\le T_k$ and $U\le b/2$.
 This fixed slack gives a paid span sampler within two runs in
 expectation.
-The next two estimates are the fixed-input frequency $\eta_N$
-of a qualifying public budget and the conditional useful-completion
-rate $\sigma_N$ after that sampling. Uniform conditional bounds
-$\eta_N\ge n^{-g_1(n)}$ and $\sigma_N\ge n^{-g_2(n)}$
-would give $n^{g_1(n)+g_2(n)+O(1)}$ expected work under
-polynomial parameter caps. Neither rate is currently supplied.
-The span sampler itself contributes only a constant expected
-number of repair runs.
+That span theorem remains valid, but the complementary nonnegative
+branch cannot use it to obtain admission: the integral coefficient
+imposes an incompatible additional height condition.
+
+The [fixed sieve](interleaved-wheel-multiplier.md) now replaces
+adaptive repair with a complete finite successful family of density
+at least $5/8$, an exact uniform sampler and multiplier bits
+$O(n+L/\log(L+1))$. The
+[source-averaged height gate](interleaved-wheel-average-height.md)
+has proved acceptance at least one half and gives coefficient bits
+$O(k^2n+k^6\log(n+k))$. These are acquired source operations.
+
+The active admission target is the
+[complete congruent-shift helper menu](translated-completion-helper.md).
+One nonzero polynomial of degree $4s+2$ acquires every pair of
+integer shifts separated by exactly $N$ with the two full-polynomial
+norms equal to one. Their ratio
+specializes to one automatically. Check actual helper independence
+and the two-real-root profile, or the actual generated rank.
+A resultant/gcd prefilter either rejects the entire menu, factors
+$N$, or retains its finite search.
+
+For polynomial block and exponent caps, all successful multipliers
+and all these helper candidates can be processed in polynomial
+expected work. Select an eligible model using public data before
+its private-root readout. The remaining quantitative target is a
+uniform reached-history rate $\rho_N\ge n^{-g(n)}$ for a factor
+exit or eligible model in this complete trial, yielding
+$n^{g(n)+O(1)}$ expected work with two helpers. No such slowly
+growing rate is supplied by the finite menus.
 
 The starting constructive branch uses
 [class squares](class-square-relation-acquisition.md). A raw ideal

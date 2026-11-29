@@ -13,9 +13,12 @@ The current dense-block refinement is the
 Its full $2k$ private-root law and polynomial expected source cost
 are acquired. Repairing only actual edge gcds removes the forced
 full-lcm multiplier; every repair adds new prime support and the
-loop has a polynomial bound. The complementary signature condition
-still requires $n=O(k\log k)$, and the exact square-product branch
-has only one possible positive CRT translation for $k\ge4$.
+loop has a polynomial bound. A stronger integral-coefficient
+inequality now excludes the natural complementary nonnegative
+family even after repair. Its full integer menu is irreducible,
+so that one-helper field-signature branch is closed. The exact
+square-product branch has only one possible positive CRT
+translation for $k\ge4$.
 The next improvement must bound a useful event under this actual
 source law or construct a different paid admission rule. A rate
 $n^{-g(n)}$ with polynomial trial cost gives expected
@@ -28,10 +31,21 @@ conditional expected logarithmic weight. A public rejection sampler
 returns $\log_2C\le\lceil2U\rceil$ within two repair runs in
 expectation. If $U\le b/2$ for a valid integer span budget $b$,
 the small-span sampler also needs at most two runs in expectation.
-To lower the complete factoring exponent, the
-next source argument must make this budget sufficiently small at
-a useful rate and supply useful completion admission; all prime
-filtering and finite-table costs remain charged.
+This remains an intermediate geometric sampler, not admission to
+the excluded complementary family.
+
+The new [fixed sieve](interleaved-wheel-multiplier.md) acquires
+the whole successful finite multiplier family with density at least
+$5/8$. Its [source-averaged gate](interleaved-wheel-average-height.md)
+gives coefficient bits $O(k^2n+k^6\log(n+k))$ with constant
+mean retries. The next paid
+[helper search](translated-completion-helper.md) uses two congruent
+global-unit shifts to supply an image-one ratio and tests its actual
+independence. A second independent helper permits two real roots.
+One exact eliminant acquires every candidate pair; a resultant/gcd
+prefilter handles empty and immediate-factor cases. The next
+arithmetic theorem must bound the useful rate of this complete
+trial, not just its source or gcd acceptance.
 
 The endpoint is one finite public classical program and universal constants $C,k$ such that, for **every fixed semiprime** $N$, it returns a verified proper divisor almost surely with expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Expectation uses only internal randomness. Even inputs and perfect squares are handled first by elementary polynomial work. This endpoint is still open.
 

@@ -319,9 +319,7 @@ now keeps paired coefficients $B_i=A_i+1$ and all $2k$
 independent private roots. A deterministic gcd-repair loop replaces
 the full slope lcm: every failed pass adds fresh prime support,
 so the complete source still costs polynomial expected work.
-Its complementary nonnegative branch requires $n=O(k\log k)$.
-Those block sizes are affordable; a useful admission rate for the
-repaired source remains the next estimate. For $k\ge4$, its
+For $k\ge4$, its
 [square-product selector](notes/repaired-block-square-selector.md)
 also reduces every positive translation to one canonical square test.
 
@@ -330,9 +328,24 @@ now bounds the complete repair's expected logarithmic weight from
 finite residue counts. A public prime filter removes selected support,
 and the acquired bound $U$ gives an output with
 $\log_2 C\le\lceil2U\rceil$ in at most two repair runs in
-expectation. This preserves the private roots. The next estimate is
-the frequency of sufficiently small budgets together with useful
-completion admission.
+expectation. This preserves the private roots.
+
+The [fixed small-prime sieve](notes/interleaved-wheel-multiplier.md)
+now acquires a whole successful multiplier family of density at least
+$5/8$, with its exact uniform law. The
+[actual conic-source average](notes/interleaved-wheel-average-height.md)
+also acquires coefficient heights $O(k^2n+k^6\log(n+k))$
+with constant mean retries.
+
+The integral-coefficient bound and endpoint irreducibility together
+exclude the entire natural complementary one-helper field-signature
+branch, even after repair.
+The next [additional-helper search](notes/translated-completion-helper.md)
+acquires all pairs of integer shifts separated by exactly $N$
+whose full-polynomial norms are one.
+Their ratio supplies an image-one helper; actual independence and a
+two-real-root profile remain explicit tests. A uniform useful-trial
+rate for this enlarged event is the next expected-complexity estimate.
 
 For several helpers, an
 [exact exceptional-parameter catalogue](notes/helper-rank-exception-catalogue.md)

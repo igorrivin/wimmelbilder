@@ -401,10 +401,19 @@ The filter pays $\log Q$ to remove chosen primes, and the local
 table accounts for the rest under the actual fresh public sampler.
 Both costs enter the displayed budget; neither is free sharing.
 
-The next precise arithmetic target is therefore to acquire, at a
-useful fixed-input rate, public batches and filter choices with a
-small certificate $U$, and then an eligible completion or actual
-generated-rank readout. The present theorem supplies the local
-criterion, a complete conditional expected-weight bound and its
-paid certificate. It proves no $n^{O(\log^* n)}$ factoring bound
-and assumes no such rate for the repaired source.
+The [subsequent fixed sieve](interleaved-wheel-multiplier.md)
+acquires an entire successful finite multiplier family, and its
+[source average](interleaved-wheel-average-height.md) gives a
+smaller output-height cap with a proved constant acceptance bound.
+The conditional support and span theorems here remain valid.
+However, a stronger
+[integral-coefficient restriction](interleaved-integral-height-exclusion.md)
+excludes every natural complementary nonnegative completion,
+regardless of a small span.
+
+The active admission extension is therefore a
+[second normalized unit helper](translated-completion-helper.md),
+with its independence and the resulting field profile explicitly
+tested. The useful rate of this larger complete trial remains to
+be proved. The present budget theorem supplies no such rate and
+proves no $n^{O(\log^* n)}$ factoring bound.

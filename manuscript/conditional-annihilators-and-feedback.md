@@ -24687,3 +24687,280 @@ condition. The useful next source estimate is how often its
 computed budget is small enough and whether the resulting
 completion is admitted; the span certificate alone does not
 supply a field-signature or square-product event.
+
+## 315. The integral coefficient closes the complementary nonnegative branch
+
+There is a stronger restriction than $D<T_k$. In the interleaved
+source, including its prime-filtered version, put
+$\alpha=12aNQk$. Every gap between distinct $A_i$ exceeds
+$2\alpha$, and $D<(4/3)k^2\alpha$. The derivative at each
+paired node has the lower bound
+
+$$
+                         \mathcal M'(B_i)>\alpha^{2k-2}.
+$$
+
+The trace-one interpolant has integer leading coefficient
+$c_1=\sum_i B_i/\mathcal M'(B_i)>0$. Therefore
+
+$$
+                    \alpha^{2k-2}<k(\ell+D).
+$$
+
+Nonnegativity for any natural complementary trace $r\ge3$
+would also give
+$\ell\le\sqrt{24k^3}\,5^kD^{k-1/2}$.
+Combining the two estimates yields
+
+$$
+                 \alpha^{2k-3}<72k^{4k+3}(400/9)^k.
+$$
+
+The actual preprocessing gives $N>256k^4$, hence
+$\alpha>3072k^5$. These inequalities contradict each other
+for every $k\ge3$. The adjacent trace $r=1$ is excluded by
+the earlier paired-midpoint argument, and exchanging the labels
+does not change the necessary inequalities.
+
+Thus no natural complementary completion is nonnegative, for
+any positive repaired multiplier or compatible positive translation.
+The [integral-coefficient proof](../notes/interleaved-integral-height-exclusion.md)
+checks the endpoint trace and all constants. The preceding support
+and span samplers remain valid, but cannot supply complementary
+nonnegative admission. Their useful applications must use a
+different profile or readout.
+
+## 316. The two remaining complementary endpoints are irreducible
+
+The interior labels were already covered by the leading-coefficient
+argument. Write $p_1=\sum_i C_i$, $s=2k$ and
+$c=[Z^{s-1}]R_r$. The actual ruler gives
+$p_1<6k^3\ell$ and $\ell>128k^3$, while positive
+interpolation gives $c\ge\ell^{r-1}$.
+
+At $r=s-1$, the necessary high coefficient of the norm remainder
+forces
+
+$$
+                              t=\frac{p_1}{2c-1}.
+$$
+
+Its value lies strictly between zero and one, so no integer
+completion parameter is reducible.
+
+At $r=s+1$, use the integer-shifted parameter in
+$F=H(1+tY)+Y^{s+1}(Y^{s+1}+R_r)$.
+If $h_2,h_3$ are the complete homogeneous symmetric sums of
+the nodes, the necessary equation becomes
+
+$$
+ 2t-p_1=
+ \frac{2h_3+p_1h_2+p_1(3s+5)}
+      {2c-h_2-s-1}.
+$$
+
+The source bounds give $c\ge\ell^s>2p_1^3$,
+$h_2\le p_1^2$ and $h_3\le p_1^3$. The displayed
+quantity again lies strictly between zero and one, contradicting
+integrality. The
+[endpoint proof](../notes/interleaved-complementary-endpoints.md)
+derives both coefficient equations and records the shift from the
+original completion parameter.
+
+All natural complementary completions are therefore irreducible
+for $k\ge3$. Together with Section 315, this excludes their
+one-helper field-signature criterion. It does not exclude a smaller
+actual generated-unit rank or a construction with additional
+independent helpers.
+
+## 317. A dense finite multiplier family replaces adaptive repair
+
+The collision budget also gives an unconditional acquisition
+improvement for every supplied public batch. Let
+$L=\mathrm{bitlength}(\Delta_0)\ge2$ and set
+
+$$
+ b=\lfloor\log_2L\rfloor,\qquad
+ B=\left\lceil8L/b\right\rceil,\qquad H=8L.
+$$
+
+Let $C_0$ be the product of primes at most $B$ for which
+the actual collision count $\nu_\ell$ is nonzero. Public
+prime tests either return a factor or make $C_0$ invertible
+modulo $N$. Keep $C_0$ fixed, and test the candidates
+
+$$
+ a_t=C_0(z+Nt),\qquad 0\le t\le H,
+ \qquad C_0z\equiv1\pmod N,\quad 1\le z<N.
+$$
+
+Every prime at most $B$ is harmless. With
+$j=\lfloor\log_2(B+1)\rfloor$, the collision budget and
+the actual interval law bound the remaining failure probability by
+
+$$
+                   \frac{L}{(B+1)j}+\frac{L}{(H+1)j}
+                         <\frac38.
+$$
+
+Here $j\ge b/2$ bounds the first term by $1/4$, and
+$H=8L$ bounds the second by $1/8$.
+At least $5/8$ of the finite candidate family passes all
+edge-gcd tests. Rejection sampling returns its exact uniform law
+within $8/5$ complete tests in expectation. Alternatively,
+enumerating all $8L+1$ candidates acquires the entire successful
+family deterministically.
+
+The prime-product bound gives $\log_2 C_0\le4B$, so every
+accepted multiplier has
+
+$$
+                       O(n+L/\log(L+1))
+$$
+
+bits. The [complete sieve construction](../notes/interleaved-wheel-multiplier.md)
+charges prime enumeration, residue tables and every failed test.
+It needs neither factorization of $\Delta_0$ nor a uniform law
+modulo that integer. This replaces an unknown terminal repair
+distribution with a known law on an acquired finite family.
+
+## 318. Averaging the sieve over the actual conic source
+
+The source law itself gives a smaller height bound. Use the
+unfiltered ruler for this construction, and put
+$m=k(k-1)$ and $T=\binom m2$. A deterministic
+$\overline L=O(k^4(n+\log k))$ bounds every batch's $L$.
+Preprocess through $\overline B=8\overline L$ as well as
+the earlier cutoff; on the nonfactor branch
+$N>\overline B^2$.
+
+Before the cross-image gates, a canonical conic coordinate has
+point mass at most $32/N$. Two distinct slope labels differ by
+a nonzero linear form whose coefficients lie in
+$\{0,\pm1,\pm2\}$. For every odd prime $\rho$, the actual
+gated law therefore gives
+
+$$
+ \Pr(\nu_\rho>0)
+ \le \min\left(1,64T\left(\frac1\rho+\frac1N\right)\right).
+$$
+
+The conditioning costs at most a factor two; independence is used
+only before those gates. The elementary dyadic prime sums imply
+
+$$
+ \mathbb E[\log_2 C_0]
+ \le W:=1+512T\bigl(\mathrm{bitlength}(\overline B)+1\bigr)
+       =O(k^4\log(n+k)).
+$$
+
+Retain only public batches with $C_0\le2^{2W}$.
+At least half of the gated batches pass, and the fixed-sieve
+multiplier sampler returns on every retained batch. All retries
+are charged, and all independent private-root fibers remain.
+The resulting coefficient bit lengths are
+
+$$
+                     O(k^2n+k^6\log(n+k)).
+$$
+
+The [source-averaged proof](../notes/interleaved-wheel-average-height.md)
+gives the fixed cutoffs, exact integer gate and complete polynomial
+expected cost. It explicitly handles the $1/N$ term rather than
+discarding it. This is an acquired source improvement; no useful
+completion rate is inferred from the smaller height.
+
+## 319. Two congruent unit shifts acquire an additional helper
+
+The next admission operation changes the permitted field profile.
+Keep the original completion convention
+
+$$
+                  F_t(Y)=Y(Y+t)H(Y)+P_e(Y),
+ \qquad D=\deg F_t=2s+2,\quad \deg P_e\le D-2.
+$$
+
+Seek integers $j,t$ such that
+
+$$
+                    F_t(-j)=F_t(-j-N)=1.
+$$
+
+These two equations give global units $\alpha+j$ and
+$\alpha+j+N$ at a root $\alpha$ of $F_t$.
+Their ratio has image one under the modular specialization,
+because the two shifts have the same image modulo $N$.
+No extra congruence on $t$ is needed.
+
+These equalities cover every pair of sign-valued norms here.
+Opposite signs are impossible modulo $N>2$. If both values
+were $-1$, the constant coefficient $F_t(0)=1$ would force
+both $j$ and $j+N$ to divide two, impossible for $N>4$.
+
+Every such pair is acquired by a finite polynomial calculation.
+Define
+
+$$
+ A(X)=X^2H(-X)+P_e(-X),\qquad B(X)=-XH(-X)
+$$
+
+and form
+
+$$
+ G(X)=(1-A(X))B(X+N)-(1-A(X+N))B(X).
+$$
+
+The identity $A(X)=-XB(X)+P_e(-X)$ rewrites this as
+
+$$
+ \begin{aligned}
+ G(X)
+ ={}&-N B(X)B(X+N)\\
+ &+(1-P_e(-X))B(X+N)
+       -(1-P_e(-X-N))B(X).
+ \end{aligned}
+$$
+
+The first term has degree $2D-2$ and leading coefficient
+$-N$; the other terms have degree at most $2D-3$.
+Thus the eliminant is nonzero. Exact rational polynomial
+factorization acquires all integer roots $j$. At least one of
+$B(j),B(j+N)$ is nonzero: the quadratic factors of $H$
+have no integer roots, leaving only $j=0$ or $j=-N$
+as separate zero-slope cases. One linear equation then determines
+$t$; verify both evaluations, integrality and the original modular-root
+condition. All degrees and coefficient heights are polynomial in
+the expanded input.
+
+The actual polynomial quotient and unit inverse, together with
+the normalized helper-image identity, are
+[Lean-checked](../notes/translated-helper-unit-formalization.md).
+The eliminant, integer-root acquisition and the rank and signature
+arguments remain ordinary proofs.
+
+There is also a public prefilter before the integer-root search.
+The two equal evaluations imply $N\mid F_t'(-j)$ by the
+integer Taylor identity modulo $N^2$. Hence
+
+$$
+                       N\mid\mathrm{Res}(F_t-1,F_t').
+$$
+
+The modular-root gate fixes $t\bmod N$, so this resultant
+is computed once per label modulo $N$. Gcd one certifies that
+the whole paired-helper menu is empty; a proper gcd returns a
+factor; gcd $N$ retains the finite search. Passing this necessary
+test supplies no admission probability.
+
+This exhausts the full-polynomial norm-one event for shifts separated
+by exactly $N$. On an irreducible model it is equivalent to the
+specified pair-of-global-units event; units only on one component
+of a reducible model are not exhausted. On an irreducible retained
+model, measure independence of the new ratio
+and $\alpha$ using the existing exact relation procedure.
+Two independent helpers permit the field-signature test with
+at most two real roots, rather than requiring nonnegativity.
+The [complete helper acquisition](../notes/translated-completion-helper.md)
+separates that public finite search from its still-unproved useful
+admission rate. All public selection preserves the source's private
+root fibers.

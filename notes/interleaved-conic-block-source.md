@@ -438,8 +438,10 @@ range $1\le r\le s-3$, including both cases when $k=3$.
 This proof uses interleaving and the integral certificate; it does
 not depend on a lower bound for the multiplier or common translation.
 
-The [separate nonnegative bound](interleaved-complementary-nonnegative-bound.md)
-controls the signature family for the actual lcm source. A different
+The [stronger integral-coefficient bound](interleaved-integral-height-exclusion.md)
+now excludes every natural complementary nonnegative completion,
+and the [endpoint argument](interleaved-complementary-endpoints.md)
+completes irreducibility of that menu. A different
 [gcd-repair multiplier](interleaved-gcd-repair-source.md) preserves
 the full conditional private-root law and certificate without forcing
 the full slope lcm. Its public acceptance law is broader.

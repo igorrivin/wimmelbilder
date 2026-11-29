@@ -289,6 +289,7 @@ MODULES = (
     'InterleavedBlockCRT',
     'GcdRepairMultiplier',
     'PrimeSupportCollisions',
+    'TranslatedHelperUnit',
 )
 
 

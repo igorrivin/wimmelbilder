@@ -1984,7 +1984,20 @@ leave the integer prime-power interpretation, adaptive sampling,
 weighted tail, expected support budget and height-conditioned
 sampler as ordinary proofs.
 
-The library now has 278 theorem-bearing modules
+## Explicit translated-unit inverses and normalized images
+
+[TranslatedHelperUnit](Wimmelbilder/TranslatedHelperUnit.lean)
+acquires the literal quotient of $F-F(-j)$ by $X+j$.
+A sign-valued evaluation then gives an explicit unit inverse at
+every actual root. It checks the completion evaluation and the
+image-one normalization for two congruent shifts using the acquired
+second inverse. The five claims and their
+[scope](../notes/translated-helper-unit-formalization.md)
+leave the eliminant, complete integer-parameter acquisition,
+number-field interpretation, helper independence, signatures and
+admission probability as ordinary arguments.
+
+The library now has 279 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

@@ -1,5 +1,11 @@
 # A nonnegative bound for the actual interleaved block source
 
+The later [integral-coefficient proof](interleaved-integral-height-exclusion.md)
+uses the analytic inequality below to exclude the entire natural
+complementary nonnegative family, including the repaired and
+prime-filtered sources. This note supplies that inequality and the
+earlier lcm-specific comparison.
+
 Use the [interleaved conic block source](interleaved-conic-block-source.md),
 with its actual least-common-multiple choice of the multiplier, block
 size $k\ge3$, and $s=2k$. Put

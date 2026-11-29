@@ -23,6 +23,14 @@ longer follows. A geometric necessary condition for nonnegative
 completion still survives. Neither this source nor its repair supplies
 a useful field-admission probability.
 
+The later [integral-coefficient argument](interleaved-integral-height-exclusion.md)
+excludes every natural complementary nonnegative completion even
+for this repaired source. Together with
+[endpoint irreducibility](interleaved-complementary-endpoints.md),
+it closes that menu's one-helper field-signature test. The source
+and its costs remain valid; an additional-helper search is now
+the enlarged admission target.
+
 The new divisor, fresh coprimality, product-divisor update and finite
 repair-trace bound are [Lean-checked](gcd-repair-multiplier-formalization.md).
 The complete algorithm, sampling law and bit costs remain ordinary
