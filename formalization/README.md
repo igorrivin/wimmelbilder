@@ -2029,13 +2029,15 @@ uniformity and expected-work estimates as ordinary proofs.
 
 [PrimeHelperSelector](Wimmelbilder/PrimeHelperSelector.lean)
 derives the common-helper quotient identity from actual polynomial
-factors. Exact division certificates then construct the affine
+factors, now including the offset $A=(S-1)/B$ of a supplied
+interpolant. Exact division certificates construct the affine
 remainder and force its high coefficients to vanish. A nontrivial
-coefficient pair supplies the explicit rational candidate. Its five
+coefficient pair supplies the explicit rational candidate. Its eight
 [checked statements](../notes/prime-helper-selector-formalization.md)
-leave the source-specific Descartes argument, real embeddings,
-helper rank, relation acquisition, bit costs and event frequency
-as ordinary mathematics.
+retain the original five statements as zero-offset specializations.
+The source-specific Descartes argument, irreducibility classification,
+real embeddings, helper rank, relation acquisition, bit costs and
+event frequency remain ordinary mathematics.
 
 The library now has 283 theorem-bearing modules
 plus its umbrella.

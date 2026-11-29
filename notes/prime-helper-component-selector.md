@@ -7,8 +7,12 @@ at at most one rational parameter. That parameter is acquired by
 polynomial coefficient operations; integrality, the modular-root
 condition and actual factorization then give a complete test.
 The acquired component-helper rank bound makes every selected factor
-useful for relation readout. The probability that the candidate exists
-and passes the integer and modular tests is not established.
+useful for relation readout. The subsequent
+[complete classification](boundary-helper-factor-geometry.md) proves
+that this constant-interpolant family is in fact irreducible for
+every integer parameter, so its reducible-candidate event is empty.
+The identities below are retained for the
+[nonconstant-interpolant extension](boundary-helper-source-design.md).
 
 The [Lean companion](prime-helper-selector-formalization.md)
 checks the factor expansion, quotient cancellation, affine remainder,
@@ -268,11 +272,12 @@ contain the modular root. No such selection is assumed.
 
 All source, parameter and component decisions precede private
 readout. Thus the complete original root-fiber law is retained.
-What remains unproved is the source frequency of the exact
-integer/congruence/reducibility event. For polynomial complete
-proposal work, a uniform conditional event probability
-$\rho\ge n^{-g(n)}$ would give $n^{g(n)+O(1)}$ expected work
-through the polynomial readout. No such lower bound is asserted.
+The [subsequent irreducibility proof](boundary-helper-factor-geometry.md)
+shows that this exact constant-interpolant event is empty, for all
+integer parameters and all stated sources. A frequency estimate is
+therefore no longer sought for it. The nonconstant-interpolant
+extension changes the input family and retains the component
+rank theorem.
 
 ## 6. A cheap necessary modular filter
 

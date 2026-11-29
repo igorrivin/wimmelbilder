@@ -87,19 +87,23 @@ $(n+2)s\mu/\eta$. This needs no surplus above one. The rank is
 acquired by integer linear algebra; a useful mean lower bound
 still needs an arithmetic proof for a specified source.
 
-The [boundary helper selector](prime-helper-component-selector.md)
-now acquires every reducible parameter of its family through at
-most one rational candidate. At $h=3s/2$, the accompanying
-[component rank proof](prime-helper-relation-acquisition.md)
-guarantees a nonzero seed relation from every compatible reducible
-candidate. Actual helper independence is derived from separated
-real embeddings, and no favorable signature is required.
-For this branch the remaining admission event is exactly the
-candidate's integrality, modular-root compatibility and reducibility,
-together with consistency of the acquired affine equations.
-Its frequency under a paid source, rather than an unbounded
-parameter search or a second rank-admission test, is the next
-quantitative obligation.
+The [complete boundary classification](boundary-helper-factor-geometry.md)
+now proves the constant-interpolant reducible event empty. It is
+no longer a source-frequency target. The
+[changed-interpolant operation](boundary-helper-source-design.md)
+uses one extra helper and an actually acquired integral $S$ with
+the prescribed helper values and unit seed resultants. It acquires
+at most one reducible parameter and proves at least three seed
+directions in every selected component for $s\ge4$.
+
+The quantitative obligation is to construct such nonconstant
+interpolants and obtain retained candidates at a useful rate,
+charging every source search, failed period and exponent expansion.
+The supplied-input operation has batch success at least $3/4$
+and yields $4\mu/(3\rho)$ under uniform complete-proposal
+mean cost $\mu$ and useful rate $\rho$. For $s=2$ the bound
+is $2\mu/\rho$. Neither the input construction nor its rate
+is supplied by the selector itself.
 
 The remaining construction must admit a useful stack, a different
 label, or a smaller actual generated rank. Under polynomial data

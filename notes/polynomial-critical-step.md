@@ -2505,10 +2505,50 @@ component-evaluation gcd exits immediately; otherwise a component
 with the full modular root is available and has the proved rank.
 Repeated factors are included. All choices precede private readout.
 
-Thus this branch has a single explicit source event, with polynomial
-processing and no further signature or helper-independence premise.
-Its uniform conditional probability is the next quantity to bound.
+The subsequent [complete classification](boundary-helper-factor-geometry.md)
+proves that this constant-interpolant source event is empty for
+every integer parameter. The conditional component and coefficient
+identities remain valid; Section 45 changes the input family.
 The helper labels may be any distinct positive integers multiplied
 by $N$; primality is unnecessary for the selector or rank theorem.
 The already acquired middle-coefficient gcd and residue filter can
 exclude a source or return a factor before constructing its candidate.
+
+## 45. Change the interpolant and acquire its single candidate
+
+The $S=1$ boundary has no reducible completions. The
+[changed-input theorem](boundary-helper-source-design.md) instead
+uses $h=3s/2+1$ and an actually supplied integral $S$ of degree
+at most $2s+h$, with $S(0)=S(-a_j)=1$ and unit seed resultants.
+Then $A=(S-1)/B$ is integral and the complete parameter equations
+come from the high coefficients of
+
+$$
+                 \mathrm{rem}_B(A+YH)
+                          +t\,\mathrm{rem}_B H.
+$$
+
+At least one high slope is nonzero: otherwise division of $H$
+by $B$ and its $s$ positive roots contradict the coefficient
+variation bound $2(s/2-1)=s-2$. Thus every such supplied $S$
+has at most one rational candidate, acquired in polynomial work.
+All consistency, integrality, root-congruence and factorization
+tests are exact.
+
+Each factor has quotient degree at most $s/2-1$. The proved
+helper-rank bound then gives at least three seed directions for
+$s\ge4$, so retained batches succeed with probability at least
+$3/4$. At $s=2$ the rank is two and the probability at least
+$1/2$. These conclusions include whichever component is selected
+by the modular-root gcds.
+
+The remaining input constructor must acquire a compatible
+nonconstant $S$ at controlled total cost and useful candidate rate.
+The literal one-step block does not suffice: at a helper $-a$,
+its $Y^2$ remainder requires $a^2-aC-1\mid a^2-1$, forcing
+$C\in\{a-1,a,a+1\}$. Two separated helper centers exclude
+that pattern. Existing period, HNF and short-exponent methods
+retain their actual period tests and expanded-exponent charges.
+With full conditional proposal mean $\mu$ and useful rate $\rho$,
+the changed operation gives $4\mu/(3\rho)$ expected work for
+$s\ge4$; the proof supplies this reduction, not the needed rate.

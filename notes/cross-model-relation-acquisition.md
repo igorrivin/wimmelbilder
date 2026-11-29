@@ -291,3 +291,12 @@ $H+Y^{2e}$: the acquired modular root is paid for by the extra
 completion degree. The old signature classification does not
 classify this enlarged family. Its actual seed-relation rank and
 useful admission probability remain open inputs.
+
+For the constant specialization at $h=3s/2$, the
+[complete classification](boundary-helper-factor-geometry.md) now
+proves irreducibility for every integer parameter; the reducible
+event is empty. The supplied-group rank in an irreducible model
+is a separate question. The continuing component construction uses
+an [actually acquired nonconstant interpolant](boundary-helper-source-design.md)
+and one extra helper, with its source work and candidate rate
+still charged.

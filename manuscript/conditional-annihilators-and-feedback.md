@@ -25483,6 +25483,11 @@ remain ordinary proofs.
 
 ## 325. An exhaustive helper selector with a proved component rank
 
+The component-rank theorem below remains a general input to the
+changed-interpolant construction in Section 327. Section 326
+completes the classification of this section's constant-interpolant
+family: its reducible-candidate event is empty.
+
 Let $s\ge2$ be even and put $h=3s/2$. Take distinct positive
 integers $C_i\ge2$, all units modulo $N$, with the saved independent
 private-root fibers of the preceding section. Choose distinct
@@ -25599,12 +25604,10 @@ All selections precede private readout, preserving its full
 conditional root law. The [complete selector](../notes/prime-helper-component-selector.md)
 and [component rank proof](../notes/prime-helper-relation-acquisition.md)
 give the acquisition details and handle the smaller-component
-selection issue explicitly. The unresolved arithmetic estimate
-is now the frequency of one precise event: the acquired candidate
-is consistent, integral, compatible with the modular root, and
-actually reducible. The proof above establishes polynomial
-processing and guaranteed relation acquisition on that event;
-it does not assign that event a probability.
+selection issue explicitly. These are valid implications from an
+actual factorization. The next section proves that this particular
+constant-interpolant family never supplies such a factorization,
+so no positive source rate follows here.
 
 The [Lean core](../notes/prime-helper-selector-formalization.md)
 derives the quotient identity from the actual factorization,
@@ -25612,3 +25615,152 @@ constructs the affine remainder from exact division certificates,
 and proves both its high-coefficient equations and the forced
 rational candidate. The Descartes nondegeneracy argument, real
 embeddings, helper rank, source law and bit costs remain ordinary.
+
+## 326. The constant boundary family is irreducible
+
+In the family of Section 325, write $s=2k$, $h=3k$.
+We prove that $F_t=1+BH(Y+t)$ is irreducible over $\mathbb Q$
+for every integer $t$. The modular-root condition is not needed.
+The $C_i$ may even repeat: Descartes' rule counts the $2k$
+positive roots of $H$ with multiplicity.
+
+A hypothetical factorization has the already derived form
+
+$$
+ F_t=(\epsilon+BU)(\epsilon+BV),\qquad
+ \deg U+\deg V=k,\qquad H(Y+t)=\epsilon(U+V)+BUV.
+$$
+
+If $t$ is not zero or a helper center, then $B(-t)$ is a
+nonzero integer of absolute value greater than two. The additional
+identity $F_t(-t)=1$ forces both factor values there to be signs.
+Thus $U(-t)=V(-t)=0$. Write $U=(Y+t)U_1$ and
+$V=(Y+t)V_1$ and cancel $Y+t$:
+
+$$
+                    H=\epsilon(U_1+V_1)+B(Y+t)U_1V_1.
+$$
+
+The polynomial multiplying $B$ has degree $k-1$, while the
+added term has degree at most $k-2$. Their coefficient variations
+are therefore at most $(k-1)+(k-1)=2k-2$, contrary to the
+positive-root count. This degree argument allows either sign of $t$.
+
+Suppose instead $B=(Y+t)B_1$. The factor identity implies
+$U+V=(Y+t)W$ and
+
+$$
+                              H=B_1UV+\epsilon W.
+$$
+
+If both quotients are nonconstant, $\deg W\le k-2$ gives
+at most $2k-1$ variations, again impossible. Hence, after
+exchanging factors, $U=1$, $\deg V=k$, $V(-t)=-1$ and
+$W=(V+1)/(Y+t)$. If $t>0$, maximal variation $k$ in the
+monic integer polynomial $V$ would make all its coefficients
+nonzero and alternating. All terms in $V(-t)$ would then have
+one sign, giving $|V(-t)|\ge t^k>1$. Therefore its variation
+is at most $k-1$, and adding $\epsilon W$ again gives at most
+$2k-1$ variations in $H$.
+
+Only $t=0$ remains. The same bounds force maximal variation in
+$V$, so $V(0)=-1$ implies that $k$ is odd and its linear
+coefficient $V_1$ is positive. The constant coefficient identity is
+
+$$
+                  1=-B_1(0)+\epsilon V_1.
+$$
+
+It forces $\epsilon=1$. Thus the alleged factorization contains
+$f=1+B$. For any seed quadratic $q=Y^2+CY-1$, let $y>0$
+and $z<0$ be its two roots. Then $f(y)>1$, and
+$-C-1/2<z<-C$. Since $C$ is a unit modulo $N$ and the
+helper centers are multiples of $N$, $C$ differs from every
+center. Thus every $|z+a_j|>1/2$, and separation by at least
+five leaves at most one distance below $5/2$. Consequently
+
+$$
+              |B(z)|>2\cdot\frac12(5/2)^{h-1}>2,
+              \qquad |f(z)|>1.
+$$
+
+This gives $|\mathrm{Res}(f,q)|=|f(y)f(z)|>1$.
+But $\mathrm{Res}(F_t,q)=1$, so every actual integer factor
+resultant must be a unit. The contradiction excludes the last case.
+
+The [full proof](../notes/boundary-helper-factor-geometry.md)
+therefore gives zero probability for this reducible event under
+every stated source. It does not exclude direct relations in an
+irreducible completion or the changed interpolants below.
+
+## 327. A supplied nonconstant interpolant with one extra helper
+
+Retain the seed quadratics and full private-root law, but take
+
+$$
+        h=3s/2+1,\qquad b=h+1,\qquad d=s/2-1.
+$$
+
+The source must acquire an integral polynomial $S$ with
+$\deg S\le2s+h$, value one at zero and all helper nodes, and
+$\mathrm{Res}(S,k_i)\in\{1,-1\}$ for every seed quadratic.
+Signed power remainders $Y^{2e_i}$ are one possible interface,
+with their actual expansion cost included. These input conditions
+are verified; their acquisition is not assumed free.
+
+Set $F_t=S+BH(Y+t)$. Its root condition is
+$t\equiv-1-S(1)H(1)^{-1}\pmod N$. The helper values again
+force any reducible member to have exactly two factors
+$\epsilon+BU$ and $\epsilon+BV$, with quotient degrees summing
+to $d$. Monic division acquires $A=(S-1)/B$, and expansion gives
+
+$$
+                     A+H(Y+t)=\epsilon(U+V)+BUV.
+$$
+
+Let $R=\mathrm{rem}_B H$ and $W=\mathrm{rem}_B(A+YH)$.
+All high coefficients obey $W_j+tR_j=0$ for $d<j<b$.
+At least one slope $R_j$ in this range is nonzero. For $d=0$,
+$R=H$ has degree four. Otherwise, if $\deg R\le d$,
+division gives $H=BQ+R$ with $\deg Q=d-1$. Its variation
+count would be at most $(d-1)+(d+1)=2d=s-2$, contradicting
+the $s$ positive roots of $H$.
+
+Thus one high coefficient acquires the only possible rational
+parameter $t_*=-W_j/R_j$. Checking the other equations,
+integrality, the root congruence and actual rational factorization
+exhausts the reducible family in polynomial bit work in the
+full supplied data.
+
+Each factor has quotient degree $u\le d$. The general helper-rank
+theorem of Section 325 gives at least three seed directions
+for $s\ge4$. At $s=2$ both quotient degrees are zero and
+the seed rank is two. Component-evaluation gcds return a factor
+or select a component with the full modular root. Its acquired
+relations therefore give shared-batch success at least $3/4$
+for $s\ge4$, and at least $1/2$ for $s=2$.
+
+The previous one-step block does not automatically supply $S$.
+A literal seed remainder $Y^2$ and helper value one at $-a$
+would require $a^2-aC-1\mid a^2-1$. Since this nonzero divisor
+is coprime to $a$, it divides $C$. For $a\ge2$, comparison
+of absolute values forces $C\in\{a-1,a,a+1\}$. Two separated
+helper centers have disjoint such sets. Higher exponent labels
+or other unit remainders need their own acquired compatibility.
+
+For a complete proposal, let $\mu$ bound conditional mean work
+including source searches, failed tests, expansion and readout,
+and let $\rho>0$ uniformly bound the probability of an early
+factor or retained candidate. The expected total work is then
+at most $4\mu/(3\rho)$ for $s\ge4$, or $2\mu/\rho$ for
+$s=2$. This uses conditional success bounds and does not assume
+independence between cost and success.
+
+The [complete supplied-input proof](../notes/boundary-helper-source-design.md)
+specifies the existing HNF, period and short-exponent interfaces
+with their charges. A useful construction and rate for nonconstant
+$S$ remain the next arithmetic theorem. The
+[extended Lean core](../notes/prime-helper-selector-formalization.md)
+checks the actual offset factorization, affine remainder and
+candidate, while these source, rank and expected-cost arguments
+remain ordinary proofs.

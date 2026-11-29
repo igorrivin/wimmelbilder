@@ -6,13 +6,14 @@ integer root spacing and the factor identity prove the independence,
 so a favorable signature or a successful independence test is not
 an additional admission assumption.
 
-Applied to the boundary case of the
-[prime-helper component selector](prime-helper-component-selector.md),
-every selected modular-root component of a reducible completion
-supplies a nonzero seed relation. A smaller factor supplies several
-independent relations, when that factor is selectable. The theorem
-does not assert that the selector's possible parameter passes its
-integrality, modular-root and reducibility tests at a useful rate.
+Applied to the [nonconstant-interpolant selector](boundary-helper-source-design.md),
+every selected modular-root component supplies at least three seed
+directions when $s\ge4$, and two when $s=2$. The theorem applies
+to actual factors of the stated form; it does not acquire a useful
+interpolant. The earlier constant-interpolant boundary family is now
+[proved irreducible](boundary-helper-factor-geometry.md). Its
+conditional factor statements below remain valid, but that family
+does not produce their input.
 
 ## 1. A factor and its separated helper nodes
 
@@ -251,8 +252,9 @@ congruence and actual reducibility. For a retained candidate,
 factorization and the gcds $\gcd(f(1),N)$ either give a proper
 factor immediately or identify a component with $N\mid f(1)$.
 Such a component always supplies the required seed relation by
-the present theorem. The probability that a candidate passes the
-selector remains a separate arithmetic question.
+the present theorem. The constant-interpolant selector's candidate event is now
+[proved empty](boundary-helper-factor-geometry.md). The changed
+nonconstant-interpolant source is the continuing application.
 
 ## 6. Exact acquisition and charged cost
 
