@@ -2076,7 +2076,22 @@ do not assume the desired support or equivalence conclusion.
 The tensor basis interpretation, field intersection, projected relation
 rank, component compiler and total costs remain ordinary.
 
-The library now has 287 theorem-bearing modules
+[CatalogueTraceFilter](Wimmelbilder/CatalogueTraceFilter.lean) proves
+the initialized quadratic trace recurrence's coefficient and degree bounds,
+its evaluation at two roots, and the exact degree and finite root bound
+of the original-image catalogue filter. Its four
+[checked statements](../notes/catalogue-trace-filter-formalization.md)
+leave resultant specialization, CRT probability and source cost ordinary.
+
+[CatalogueSquareCorrection](Wimmelbilder/CatalogueSquareCorrection.lean)
+derives the public correction from an exact relation with even auxiliary
+exponents, the original-only private square equality, and the corrected
+root of one. Its three
+[checked statements](../notes/catalogue-square-correction-formalization.md)
+assume no roots of unmatched units. Relation acquisition, binary-image
+completeness, conditional success and expected work remain ordinary.
+
+The library now has 289 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

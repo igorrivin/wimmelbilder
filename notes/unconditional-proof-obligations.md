@@ -7,7 +7,17 @@ derivations. **The unconditional polynomial-time theorem is not proved.**
 The missing acquisition theorem below can contain the full unresolved
 difficulty; calling it one obligation does not make it a routine step.
 
-The active dense-block branch now has an
+The immediate catalogue obligation is now
+$\mathbb E r_{\square}\ge n^{-g(n)}$ for the actual
+[even-auxiliary relation test](catalogue-square-correction.md), with a
+polynomial full conditional mean cost. Its exact relation lattice and
+parity image are acquired, and rank $r_{\square}$ gives success
+$1-2^{-r_{\square}}$. Thus this estimate would give
+$n^{g(n)+O(1)}$ expected work. The preceding matching-only proposal has
+an explicit [fixed-pool upper bound](monomial-catalogue-density.md);
+the new test keeps unmatched units without assigning them private roots.
+
+The preceding dense-block branch has an
 [acquired growing source](growing-block-square-source.md): arbitrary
 $2k$ independent square images are retained through a compatible
 integer CRT and a general block ideal certificate, in polynomial

@@ -285,3 +285,5 @@ import Wimmelbilder.ComponentUnitSeedCount
 import Wimmelbilder.NormalizedRatioUnits
 import Wimmelbilder.WeightedRelationExtrema
 import Wimmelbilder.FullTensorRelationCoordinates
+import Wimmelbilder.CatalogueTraceFilter
+import Wimmelbilder.CatalogueSquareCorrection

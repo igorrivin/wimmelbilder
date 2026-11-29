@@ -318,3 +318,13 @@ Proving that the enlarged operation contributes useful mean rank,
 or proving that it does not, requires a new arithmetic argument.
 The catalogue and its normalized units are supplied here without
 assuming the answer.
+
+The subsequent [fixed-pool density theorem](monomial-catalogue-density.md)
+bounds this matching event, including proper matching gcds, for every
+prescribed monomial pool. Its degree budget uses numerical exponent
+sizes; it does not cover arbitrary adaptive choices for free.
+A distinct [square-correction test](catalogue-square-correction.md)
+retains unmatched units as auxiliary values. Even auxiliary exponents
+in an exact relation give a public square correction; no private root
+is assigned to an unmatched atom. Its useful parity probability is a
+separate arithmetic event.

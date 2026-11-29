@@ -1,5 +1,24 @@
 # The polynomial critical step: joint acquisition
 
+The current focused acquisition is the
+[whole-catalogue square-correction test](catalogue-square-correction.md).
+Acquire the exact relation lattice on the original units, kernel helpers
+and all additional catalogue units. Restrict auxiliary exponents to be
+even, then project seed exponents modulo two. Its acquired rank $r$
+gives factor probability $1-2^{-r}$. For complete conditional mean work
+$\mu$ and a uniform lower bound $\mathbb E r\ge\eta>0$, the total
+expected work is at most $2s\mu/\eta$.
+The next theorem must lower-bound this actual parity event.
+
+The [fixed-pool density proof](monomial-catalogue-density.md) rules out
+using a prescribed polynomial-size, polynomial-numerical-degree matching
+pool to obtain the desired rate on balanced inputs in the canonical
+source. The completion ratio also adds no seed direction. These results
+make the unmatched-unit square correction the immediate catalogue
+question; common-component mismatch or a nonzero representation image
+remains a separate acquired route. The earlier constructions below retain
+their stated scopes and do not supply the new parity estimate.
+
 **The current construction targets square relations with a preserved conditional root law.** The acquired recursive bootstrap in Section 15 lowers its effective degree to $O((n/\log n)^{1/3})$, using the reviewed external multilevel construction. Section 16 replaces square certification by shared-atom relations and acquires an exact smooth marginal. Section 17 pools unfinished rows through an acquired residual kernel and gives a paid transition for the modular window. The next scale reduction requires a probability bound for this acquisition, with its full data and processing cost. Section 14's restricted class-square count remains an alternative. The original collar route retains its separate exact representation and the reviewed $2^{O(n/\sqrt{\log n})}$ joint prefix evaluator.
 
 Section 18 proves a reduction of the complete parent cost: the actual

@@ -298,6 +298,8 @@ MODULES = (
     'NormalizedRatioUnits',
     'WeightedRelationExtrema',
     'FullTensorRelationCoordinates',
+    'CatalogueTraceFilter',
+    'CatalogueSquareCorrection',
 )
 
 

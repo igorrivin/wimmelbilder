@@ -31,6 +31,8 @@ changes the conditional acquisition targets:
 
 | Acquired data or mean estimate | Readout or expected-work bound |
 |---|---|
+| [Even-auxiliary relation test](catalogue-square-correction.md) on the whole catalogue | Polynomial processing of the acquired exact relation lattice; seed parity rank $r$ gives success $1-2^{-r}$, with no roots of unmatched units supplied |
+| Conditional mean of that parity rank at least $\eta>0$ | Expected work at most $2s\mu/\eta$; establishing $\eta$ is the next source theorem |
 | [Complete normalized quadratic catalogue](complete-normalized-quadratic-atoms.md) | At most $d-s$ additional atoms for $s\ge3$ ($2d$ total in general), all normalizing to integral units with acquired inverses; complete matching and relation tests in polynomial expanded work; useful rank not yet bounded |
 | [Two acquired models in a common component](two-model-common-component.md) | Polynomial work with tensor dimension $D=d_1d_2$ and $D(D-1)+1$ primitive candidates; explicit discriminant rejection, factor exits and actual new seed-rank test |
 | A rank-$r\ge2$ relation matrix on one batch | Success at least $1-2^{-(r-1)}$, polynomial processing |
@@ -72,6 +74,19 @@ all $s+h$ supplied units are independent modulo torsion. This holds
 pointwise under every public retry law. Additional quadratic atoms and
 selected common components have their own acquired operations above.
 Neither their output count nor a shared field proves a useful rate.
+
+The [fixed-pool estimate](monomial-catalogue-density.md) is now explicit.
+Here $s\ge3$ and $p,q\ge5$; trial division by three is a separate exit.
+For a pool $\mathcal B$ chosen before the fresh images, put
+$m=s+h+2$, $D_b=3s+(m+1)|b|_1$, and
+$A_{\mathcal B}=\sum_bD_b+\sum_{i,b\ne e_i}(1+|b|_1)$.
+The probability of a useful matching outcome is at most
+$A_{\mathcal B}(2/(p-1)+2/(q-1))$, clipped at one.
+This includes proper matching gcds. Polynomial-size pools of polynomial
+numerical degree are insufficient for an inverse-polynomial rate on
+balanced inputs in this specified operation. Large binary exponents and image-adaptive pools
+are outside that conclusion; the square-correction test is a different
+operation and needs no monomial match.
 
 The [full-tensor calculation](full-tensor-relation-scope.md) shows that
 unselected tensor pooling gives only the already acquired rational

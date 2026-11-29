@@ -9,6 +9,24 @@ semiprime** $N$, returns a verified proper divisor almost surely with
 expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Only internal
 randomness is averaged. A deterministic polynomial bound also suffices.
 
+The current catalogue path has three precise steps. First acquire all
+normalized quadratic units and their exact relation lattice; this is
+already polynomial in the expanded source. Next acquire the seed-parity
+image of relations whose unmatched-unit exponents are even; this is
+integer and binary linear algebra. Finally prove a uniform lower bound
+on the mean of that rank. The
+[square-correction theorem](catalogue-square-correction.md) then gives
+$2s\mu/\eta$ expected work from $\mathbb E r\ge\eta$.
+No monomial-image match or auxiliary private root is required.
+
+The [fixed-monomial theorem](monomial-catalogue-density.md) now gives
+an upper bound on the matching-only route, including proper gcds.
+This is why the next arithmetic question concerns the acquired relation
+lattice itself. Large binary exponents, adaptive pools and selected
+common components have separate possible routes; their rates do not
+follow from the count $k\asymp n/\log n$. The development below records
+the preceding constructions and their individual limitations.
+
 The current intermediate target is $n^{g(n)}$ expected work with
 a proved very slowly growing $g$. The
 [growing block source](growing-block-square-source.md) now constructs

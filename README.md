@@ -15,9 +15,14 @@ for every seed vector.
 A [two-model compiler](notes/two-model-common-component.md) also acquires
 compatible tensor components after explicit discriminant guards and
 tests the actual new seed relations.
-The next estimate concerns useful mean rank from these completed
-operations. A mean of at least $n^{-g(n)}$ with polynomial complete
-proposal work would give $n^{g(n)+O(1)}$ expected work.
+The matching probability now has an explicit bound for every prescribed
+monomial pool of bounded numerical degree. We are therefore testing
+the catalogue's exact relations directly: even exponents on unmatched
+units supply a public square correction without acquiring their roots.
+A nonzero seed parity then gives a factor with probability one half.
+The next estimate is how often that parity occurs in the acquired
+relation lattice. A useful mean of at least $n^{-g(n)}$ with polynomial
+complete proposal work would give $n^{g(n)+O(1)}$ expected work.
 
 ## The construction
 

@@ -26238,3 +26238,231 @@ For either this operation or the catalogue in Section 331, the
 existing conditional mean-rank transfer still charges all work:
 $\mathbb E T_N\le(n+2)s\mu/\eta$. No estimate for $\eta$ follows
 merely from the tensor representation.
+
+## 333. The completion ratio also has zero new relation rank
+
+The unused linear factor $G=Y+t$ supplies one more integral unit,
+$V=G(\alpha)/L_0(\alpha)$, by the same literal inverse compiler.
+Its image is $-2/\prod_iR_i$. The product identity is
+
+$$
+                \prod_iU_i\prod_jW_j\,V=-2/L_0(\alpha)^d,
+$$
+
+which is not a relation to one. If $t\ne N$, the enlarged list
+$U_i,W_j,V$ is independent modulo torsion. If $t=N$, $V=1$
+and its zero helper incidence supplies no seed direction.
+
+Here is the extra embedding needed in Section 330's proof.
+Assume $t\ne N$. For $t\ge7$, on $|z+t|\le1/2$ each quadratic has magnitude
+at least $9/4$, and each other linear atom has magnitude at
+least $3/2$. On the boundary,
+$|F(z)-2|\ge(1/2)(3/2)^2(9/4)>2$.
+Rouché's theorem gives a root near the simple zero of $G$,
+with all other atoms greater than $3/2$ in magnitude.
+
+For $t=1,3,5$, take radius $\varepsilon=1/16$.
+Writing $\delta=C_i-t\ge1$ or $e=t-C_i\ge1$ gives respectively
+
+$$
+ |k_i(z)|\ge t\delta+1-\varepsilon(t+\delta)-\varepsilon^2
+                  \ge2-2\varepsilon-\varepsilon^2>3/2,
+$$
+
+or, since the second case has $t\ge3$,
+
+$$
+ |k_i(z)|\ge te-1-\varepsilon(t+e)-\varepsilon^2
+                  \ge2-4\varepsilon-\varepsilon^2>3/2.
+$$
+
+The reference factor has magnitude at least $10-\varepsilon$.
+Thus $|F(z)-2|>\varepsilon(10-\varepsilon)^2(3/2)>2$
+on the circle, again giving the required embedding.
+
+A relation with added exponent $v$ has raw reference exponent
+$-2\sum_i u_i-\sum_jw_j-v$ and raw completion exponent $v$.
+Its degree balance is unchanged. The new embedding excludes an
+extremum at $G$; all the old linear exclusions and seed-row
+inequalities still apply. This proves the enlarged independence
+claim. The [complete argument](../notes/completion-ratio-rank.md)
+includes the actual inverse and the coincident-factor case.
+
+## 334. Count useful matches under the actual seed law
+
+A count of available directions does not determine the frequency of
+useful catalogue matches. For the canonical source, that frequency
+has an explicit bound. Suppose $s\ge3$ and put $m=s+h+2$.
+The norm-$-4$ exclusion leaves only additional roots of
+$Q_F=(R_F-4)/\prod_i(X-C_i)$.
+Let
+
+$$
+ L_0(X)=2,\qquad L_1(X)=-X,\qquad
+ L_{j+2}(X)=-XL_{j+1}(X)+L_j(X).
+$$
+
+These are the quadratic trace polynomials. For $j\ge1$ their
+degree is $j$ and leading coefficient is $(-1)^j$.
+If an additional catalogue coefficient matches an original image
+$R_i$ at a prime $\ell\mid N$, the trace identity forces
+
+$$
+ E_i(R_i)=0,\qquad
+ E_i(X)=XP_{-i}\bigl(L_{m+1}(X)-L_m(X)\bigr)-2L_m(X),
+ \qquad P_{-i}=\prod_{j\ne i}R_j.
+$$
+
+Conditioning on the other seed images makes this a nonzero
+degree-$m+2$ polynomial in $R_i$. The image $R_i$ is uniform
+on the $(\ell-1)/2$ nonzero squares. A root count therefore
+bounds all additional matches to this image simultaneously.
+Canonical cross-image matches add only the pair-collision events.
+The full original-image matching operation, including proper
+matching gcds and positive projected relation rank, satisfies
+
+$$
+ \Pr(\text{useful outcome})
+ \le \min\left\{1,
+ \left[s(s+h+4)+\binom{s}{2}\right]
+ \left(\frac2{p-1}+\frac2{q-1}\right)\right\}.
+$$
+
+The [finite trace and root-count proof](../notes/catalogue-trace-filter-formalization.md)
+is checked in Lean. The resultant specialization, conditional source
+law and union bounds are ordinary proofs.
+
+There is a more general bound for any prescribed monomial pool
+$\mathcal B\subset\mathbb Z^s$, chosen independently of the fresh
+images. Assume $p,q\ge5$, handling three separately. With formal
+variables $x_i$, set $P=\prod_i x_i$, $M(X)=\prod_i(x_i-X)$.
+Every additional match to $X_b=x^b$ forces the following equation
+over the corresponding prime residue field:
+
+$$
+ \begin{aligned}
+ \mathcal Q(x;X_b)=0,\qquad
+ \mathcal Q(x;X)
+ ={}&2P^2L_{m+1}(X)-2P(P+2)L_m(X)\\
+ &+(-1)^mM(X)\bigl(XP^2+(2X+4)P+4\bigr).
+ \end{aligned}
+$$
+
+For every integer $b$, this Laurent polynomial is nonzero.
+At a positive coordinate exponent, the highest power in the first
+trace term is unique. At an exponent at most $-2$, its lowest
+power is unique. If all exponents are zero or minus one, a minus-one
+coordinate gives the lowest coefficient
+$-2B(-A)^m(AB+2)$, writing $P=Bz$, $x^b=A/z$.
+Here $AB+2$ is either nonconstant or the nonzero constant three.
+For $b=0$, the unique highest-total-degree term is $(-1)^mP^3$.
+
+Clearing negative exponents gives degree at most
+$D_b=3s+(m+1)|b|_1$. Canonical nonself comparisons use
+$x_i-x^b$ and degree at most $d_b=1+|b|_1$. Consequently, with
+
+$$
+ A_{\mathcal B}=\sum_{b\in\mathcal B}D_b+
+                   \sum_{\substack{i,\ b\in\mathcal B\\b\ne e_i}}d_b,
+$$
+
+the corresponding full matching operation satisfies
+
+$$
+ \Pr(\text{useful outcome})
+ \le\min\left\{1,A_{\mathcal B}
+                    \left(\frac2{p-1}+\frac2{q-1}\right)\right\}.
+$$
+
+The [full proof](../notes/monomial-catalogue-density.md) includes
+all signed-exponent cases and the complete event definition.
+Polynomial numerical degree makes this rate small for balanced
+large factors. Polynomial binary exponent length alone does not:
+binary powering can evaluate monomials whose numerical degrees
+are large. Image-adaptive pools also require their own joint-law
+analysis. Neither case is excluded by this estimate. Earlier source
+factor exits and the next section's different reader are separate.
+
+## 335. Use unmatched units through even auxiliary exponents
+
+The catalogue need not be restricted to image matches. Keep all its
+additional units $A_j$, with public images $C_j$, alongside the seed
+units $U_i\mapsto R_i$ and helpers $W_l\mapsto1$. No private
+root is supplied for any $C_j$. Acquire the exact relation lattice
+
+$$
+ \mathcal L=\{(e,w,f):U^eW^wA^f=1\}.
+$$
+
+Write the seed, helper and auxiliary row blocks of a generating
+matrix $K$ as $E,W,T$. Compute a basis $Q$ for the kernel of
+$\overline T$ over $\mathbb F_2$, lift its entries to zero and
+one, and retain the actual relation witnesses $K\widetilde Q$.
+Their auxiliary exponents are even. Their seed parities span exactly
+
+$$
+                 \mathcal V=\overline E(\ker\overline T),
+                 \qquad r=\dim_{\mathbb F_2}\mathcal V.
+$$
+
+Indeed, every relation is $Kz$; even auxiliary exponents mean
+$\overline z\in\ker\overline T$. Conversely each binary kernel
+vector lifts to an exact integer relation. This acquires the whole
+parity image with polynomial integer and binary linear algebra.
+
+Equivalently, let $G$ be the group generated by all the supplied
+units and $H$ its subgroup generated by helpers. Then
+$\mathcal V=\ker(\mathbb F_2^s\to G/(G^2H))$.
+An even-auxiliary relation gives a represented square modulo $H$.
+Conversely, $U^\epsilon=(U^aW^bA^c)^2W^w$ gives the exact
+relation $(\epsilon-2a,-2b-w,-2c)$.
+The target is therefore a seed-visible square in this acquired
+group; no ambient-field square root is assumed.
+
+For one such relation, specialize to $R^eC^f=1$ and compute
+
+$$
+                  a=C^{-f/2},\qquad Z=x^e,\qquad v=Za^{-1}.
+$$
+
+Then $Z^2=R^e=a^2$ and $v^2=1$. The auxiliary half-exponents
+provide the public correction directly. Equivalently, for
+$e=\epsilon+2z$ with $\epsilon_i\in\{0,1\}$, use the private
+product $X=x^\epsilon$ and public correction $Y=R^{-z}C^{-f/2}$.
+The identities $X^2=Y^2$ and $(XY^{-1})^2=1$ are
+[checked in Lean](../notes/catalogue-square-correction-formalization.md).
+
+All choices preceding this readout depend only on the public
+transcript. A nonzero seed parity makes $v$ uniform on the four
+roots of one modulo $N$. Thus $\gcd(v-1,N)$ is proper with
+probability exactly one half. For $r$ independent seed parity
+rows, the sign map from the original root fibers is surjective
+onto $r$ copies of that four-element group. The fixed public
+corrections only translate the outputs. The complete batch
+therefore succeeds with probability
+
+$$
+                              1-2^{-r}.
+$$
+
+This uses fresh original fibers; further private readouts on the
+same batch must respect the already observed parity span.
+The [complete construction](../notes/catalogue-square-correction.md)
+charges the catalogue, exact relations, lifted witnesses and all
+modular powers. It can be used alongside matching, but the two
+events are different.
+
+For full conditional mean proposal work at most $\mu$ and
+$\Pr(r\ge1\mid\text{past})\ge\rho>0$, uniform over surviving
+histories, the expected total work is at most $2\mu/\rho$.
+Alternatively, $\mathbb E[r\mid\text{past}]\ge\eta>0$ gives
+
+$$
+                         \mathbb E T_N\le\frac{2s\mu}{\eta}.
+$$
+
+The new arithmetic target is this acquired parity image after all
+auxiliary units are retained. Its frequency is not a consequence
+of the number of directions, and is not bounded by the preceding
+matching-only theorem. A lower bound on its mean would now
+translate directly into an expected complexity bound.

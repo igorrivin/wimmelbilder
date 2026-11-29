@@ -19,6 +19,10 @@ remain valid. The [complete quadratic catalogue](complete-normalized-quadratic-a
 acquires possible additional atoms in this same field; their useful
 rank is a separate question.
 
+The [completion-ratio extension](completion-ratio-rank.md) also proves
+independence after adjoining $G(\alpha)/L_0(\alpha)$ when $t\ne N$.
+At $t=N$ that ratio is the literal unit one with zero helper incidence.
+
 ## 1. A literal shared-factor unit compiler
 
 Let $L_0,L_1,A,D\in\mathbb Z[Y]$ and let $c$ be a nonzero integer.
