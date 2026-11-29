@@ -16,6 +16,12 @@ The executable construction and all analytic estimates below are
 unchanged; the earlier $200000$ comparison remains a convenient
 strict-slack proof.
 
+The subsequent [private-shape audit](minimal-shape-parameter-retuning.md)
+changes $\kappa$ to $12004$ and the actual raw-value cap to
+$\lceil N^{1/3922}\rceil$. It rechecks all dependent ranges and gives
+$L_N[1/3,24120/(1-2^{-1/3})]$. That is a separately specified
+program; the proof below records the earlier $\kappa=16384$ choice.
+
 This is an asymptotic leading-constant improvement within the reviewed
 one-third-scale construction. It is neither an improved growth exponent
 nor a numerical prediction for any particular input size. It does not

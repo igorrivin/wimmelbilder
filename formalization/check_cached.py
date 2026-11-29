@@ -309,6 +309,7 @@ MODULES = (
     'OrderFiberPotential',
     'DescentLedgerThreshold',
     'SupportTranslationFibers',
+    'RetunedShapeLedger',
 )
 
 

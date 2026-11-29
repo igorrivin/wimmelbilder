@@ -15,7 +15,8 @@ $L_N[\alpha,c]=\exp((c+o(1))(\log N)^\alpha(\log\log N)^{1-\alpha})$.
 | $r$ fixed applications of the acquired recursive epoch | $L_N[1/2,2^{-r/2}]$ | Same square-root growth, smaller constant |
 | One uniformly closed recursive program | $L_N[1/3,10^{13}]$ | $O((n/\log n)^{1/3})$ |
 | [Smaller field pool, fully repriced](reduced-pool-bootstrap-cost.md) | $L_N[1/3,27\,000\,000\,000]$ | Same one-third growth, smaller complete constant |
-| [Retuned descent with exact ledger closure](closed-descent-ledger-constant.md) | $L_N[1/3,C_*]$, $C_*=32880/(1-2^{-1/3})<159380$ | Same one-third growth, strongest complete bound here |
+| [Retuned descent with exact ledger closure](closed-descent-ledger-constant.md) | $L_N[1/3,C_*]$, $C_*=32880/(1-2^{-1/3})<159380$ | Same one-third growth, tighter ledger closure |
+| [Smaller private-shape parameter](minimal-shape-parameter-retuning.md) | $L_N[1/3,C_{12004}]$, $C_{12004}=24120/(1-2^{-1/3})<116918$ | Same one-third growth, strongest complete bound here |
 | Endpoint sought | $n^{O(1)}$ | A constant |
 
 The one-third bound uses the external arithmetic construction, with the
@@ -186,6 +187,17 @@ the acquired recurrence and its asymptotic closure remain ordinary.
 This tightens the existing ledger without changing the source,
 readout or growth exponent; no empirical estimate or unpriced
 operation is used.
+
+The [next parameter audit](minimal-shape-parameter-retuning.md)
+sets $\kappa=12004$, retains $q_*=8192$, and changes the raw-value
+cap to $\lceil N^{1/3922}\rceil$. Its full ledger is
+$(73484,24120,73282)$ and closes at $C_{12004}$ above.
+The conductor, value, shape and propagation ranges are rechecked;
+all dependent executable caps use the new parameter.
+This is a change to actual acquisition, independent of the order
+reader. The least integer comparison $116918$ is
+[Lean-checked](retuned-shape-ledger-formalization.md);
+the arithmetic and complete-cost proof remain ordinary.
 
 The [S-unit readout](s-unit-relation-readout.md) now replaces the large
 square certificate. It acquires relations on the original atoms, then
@@ -597,6 +609,7 @@ output bits. These symbols are local to that row.
 | [Adaptive field admission for independent images](short-unit-relation-admission.md) | For one independently drawn tuple and integer logarithmic-height cap $H\ge1$, admission is at most $\min(1,((2M+1)^{r+1}-1)/\lvert G\rvert)$, where $M=(2+32(2r+1)r(r+1)H)^r$. Polynomial expanded height and inverse-polynomial admission require $r=\Omega(\sqrt{n/\log n})$. | Uniform over fields chosen after independent uniform square images are seen. Selection from a raw pool of $T$ seeds multiplies the numerator by at most $T^{r+1}$, or $T^{r+2}$ with a distinct normalizing seed; polynomial $T$ preserves the asymptotic rank conclusion. Finite monomial fibers and union count are Lean-checked; height, number-field and probability arguments are ordinary. No general factoring lower bound. |
 | [Growing-degree quadratic interpolation](growing-degree-unit-interpolation.md) | Polynomial completion and verification for supplied pairwise-coprime quadratic parameters; polynomial exact relation readout in the full expanded data. Complete expected work would be at most $2\mu_N/a_N$. | Remainder identities force $s$ positive units in rank $s-1$ and their prescribed images. A primitive relation has conditional factor probability $1/2$. The canonical-window selector above acquires parameter selection in polynomial work, but its independent-base source has sparse admission. A useful joint source remains to be constructed. Ordinary proof; no new complete bound. |
 | [Retuned complete descent and exact closure](closed-descent-ledger-constant.md) | $L_N[1/3,C_*]$, $C_*=32880/(1-2^{-1/3})<159380$, expected total bit work for every fixed input | All changed analytic and operand ranges are reverified with $q_*=8192$, $\kappa=16384$ and larger proof moment order. The original certificate/readout and all recursive calls are charged. The same fixed program permits the endpoint comparison; the one-third exponent is unchanged. |
+| [Private-shape retuning](minimal-shape-parameter-retuning.md) | $L_N[1/3,C_{12004}]$, $C_{12004}=24120/(1-2^{-1/3})<116918$, expected total bit work for every fixed input | Actual $\kappa=12004$ and raw-value cap $N^{1/3922}$; all affected source ranges and complete costs are rechecked. The finite least-integer ledger comparison is Lean-checked; arithmetic acquisition and the asymptotic endpoint remain ordinary. |
 | [Top-count field pool](top-pool-second-moment.md) | $J=2^{(\mathrm{bitlength}\,n)^2}$ slots, with the same asymptotic dense-parent coverage | The actual unconditioned pair law gives a polynomial normalized second moment. Rejected-field losses retain their separate deterministic bound. All slots and dependent caps are charged; full cost is $L_N[1/3,27\,000\,000\,000]$ with the original readout. Arithmetic and complexity proofs are ordinary. |
 | [Pooled residual-ideal kernel](gcd-free-ideal-refinement.md) | Deterministic polynomial bit work in the supplied fields, atoms, row exponents and written terminal support | Integral saturation and coprime ideal refinement acquire the exact outside-support kernel without integer factorization. The acquired rank defect is monotone under genuine fresh rows; no positive expected drift is claimed. Eight finite kernel identities are Lean-checked; ideal acquisition and costs are ordinary. |
 | [Shared private roots and quotient compression](shared-root-quotient-readout.md) | Polynomial work in the acquired atom data and integer exponent matrices; $r$ independent visible parities give failure at most $2^{-r}$ | All quotients of acquired vertex representations compress exactly to a forest. For a fixed eligible set of density $\rho$, the selected forest has mean $s-[1-(1-\rho)^s]/\rho$; a fixed-order scan still uses $\mathbb EF/\rho$ expected membership tests. Eight incidence and product statements are Lean-checked. Probability, rank and costs are ordinary; no new complete bound. |

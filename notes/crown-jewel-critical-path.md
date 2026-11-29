@@ -354,6 +354,16 @@ attempt count or child scale would improve this constant.
 The one-third growth exponent still requires a paid acquisition
 improvement; the new order reader alone does not supply it.
 
+The [private-shape retuning](minimal-shape-parameter-retuning.md)
+now reduces that charged coefficient: $\kappa=12004$ gives
+$(a_0,a_1,a_2)=(73484,24120,73282)$, with raw child cap
+$\lceil N^{1/3922}\rceil$. The complete bound becomes
+$L_N[1/3,24120/(1-2^{-1/3})]$, with integer comparison $116918$.
+The unchanged sufficient conductor inequality has its least
+integer $\kappa$ here. A further relaxation would require a new
+character-range argument; this is not an intrinsic restriction
+on the primary estimate or on other algorithms.
+
 The [shared-atom S-unit construction](s-unit-relation-readout.md)
 now replaces square certification and avoids expanding signed row
 products. Literal cancellation gives a finite rank bound; the actual

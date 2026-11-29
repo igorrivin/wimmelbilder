@@ -137,6 +137,14 @@ $C_*=32880/(1-2^{-1/3})<159380$. Its binding term is the charged
 rational-coordinate call count, not the root readout. A smaller
 growth exponent still requires a paid improvement of acquisition.
 
+The [private-shape audit](minimal-shape-parameter-retuning.md)
+subsequently changes $\kappa$ to $12004$ and the actual field-value
+cap to $\lceil N^{1/3922}\rceil$. Its complete ledger
+$(73484,24120,73282)$ gives
+$L_N[1/3,24120/(1-2^{-1/3})]$, with least integer comparison
+$116918$. This reduces an actual acquisition coefficient while
+retaining the original certificate and all charged calls.
+
 The current dense-block refinement is the
 [interleaved gcd-repair source](interleaved-gcd-repair-source.md).
 Its full $2k$ private-root law and polynomial expected source cost

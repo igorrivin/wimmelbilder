@@ -102,8 +102,12 @@ the field pool to $2^{(\mathrm{bitlength}\,n)^2}$ slots. Retuning the
 fixed descent and private-shape constants, with every affected analytic
 range checked, gives the [retuned construction](notes/retuned-descent-parameters.md).
 Closing its same ledger at the
-[exact threshold](notes/closed-descent-ledger-constant.md) gives
+[exact threshold](notes/closed-descent-ledger-constant.md) first gave
 $L_N[1/3,C_*]$, where $C_*=32880/(1-2^{-1/3})<159380$.
+A further [private-shape retuning](notes/minimal-shape-parameter-retuning.md)
+sets $\kappa=12004$ and pays the changed child cap $N^{1/3922}$,
+giving $L_N[1/3,C_{12004}]$ with
+$C_{12004}=24120/(1-2^{-1/3})<116918$.
 The original certificate and readout are fully
 charged, together with all field acquisition, failed searches and
 recursive calls. This lowers the explicit leading constant; the

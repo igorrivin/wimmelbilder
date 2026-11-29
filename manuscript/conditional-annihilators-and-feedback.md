@@ -27901,3 +27901,121 @@ tree. Require the private-sign law to remain valid on that public
 event. The expected total work is then at most $2\mu/\rho$.
 The dimension bound makes $2^k>d$ sufficient for nonfullness,
 but the actual quotient can pass the test with fewer roots.
+
+## 348. Reducing the charged private-shape parameter
+
+The rational-coordinate term that binds the complete recurrence can
+be reduced by changing an executed parameter. Set
+
+$$
+ \kappa=12004,\qquad q_*=8192,\qquad b_0=100,\qquad
+ b_v(N)=\lceil N^{1/3922}\rceil,
+$$
+
+and retain the smaller field pool, original character certificate
+and square-root reconstruction. Every dependent cap uses
+$k=\kappa d$ and the resulting initial exponent
+$e_0=\lfloor(n-5)/(2k)\rfloor-1$. The field windows are recomputed
+from the new $Y_0=2^{e_0}$; they are not held at their old values.
+No power-of-two property of $\kappa$ is used.
+
+The [full parameter audit](../notes/minimal-shape-parameter-retuning.md)
+checks the imported formulas and the earlier concentration repair.
+The geometric margins remain $1-6/\kappa>0$ and
+$4-1/\kappa>0$, and the window coefficient satisfies
+$11+6/\kappa<12$. Thus the rational geometry, one- and two-value
+laws, and density bounds retain their ranges. Since $q_*$ is
+unchanged, so are the powers in the proxy estimates:
+
+$$
+ A=D^{2/39+o(1)},\qquad
+ \eta_{\mathrm{FO},U}\le D^{-1/39+o(1)},\qquad
+ A^5/d=D^{-1/13+o(1)}.
+$$
+
+With moment order $\lceil1000A\rceil$, the concentration and
+incoming-measure propagation retain their stated failure bounds.
+The fixed analytic cutoff constants are chosen after the uniform
+density constant, including its inverse in the repaired centering
+estimate. The proof does not discard exceptional characters or
+condition away rejected fields.
+
+The closest conductor inequality has a strict rational margin:
+
+$$
+ \frac{12}{12004-7/2}=\frac{24}{24001}
+      <\frac1{1000},\qquad
+ \frac1{1000}-\frac{24}{24001}=\frac1{24001000}.
+$$
+
+It therefore still implies the retained sufficient condition
+$8R^2\le x^{1/1000}$ beyond a common threshold. The algebraic
+conductor ratio tends to zero as before.
+For the private shapes, the exact floor formula gives
+
+$$
+ 16(2Y_0)^{2k}
+ =2^{4+2k\lfloor(n-5)/(2k)\rfloor}
+ \le2^{n-1}\le N.
+$$
+
+The original coprime-product and private-root argument therefore
+keeps its explicit shape probability
+$[128k^2(64n)^{2k}]^{-1}$, now with logarithmic loss
+$(24008+o(1))\Lambda$. This reduces an actual charged attempt count.
+The dense-parent and smaller-pool estimates retain their fixed-
+parameter ranges, and the conservative epoch success remains uniform.
+
+The raw field value sent to recursive factorization obeys
+
+$$
+ \log_2|F(P)|
+ <\frac{153}{50\cdot12004}\log_2N
+ <\frac1{3922}\log_2N,
+ \qquad 153\cdot3922=600066<600200.
+$$
+
+This justifies the changed integer-root cap. The rational-coordinate
+cap remains $\lceil\sqrt{2N}\rceil$, and every actual recursive
+input is still checked to be smaller than its parent.
+Repricing all search, storage, failed-tree, certificate and
+reconstruction work gives
+
+$$
+ r=101,\quad s=r+2\kappa+10=24119,\quad v=49162,\qquad
+ (a_0,a_1,a_2)=(73484,24120,73282).
+$$
+
+The child-scale ratios tend to $2^{-1/3}$ and $3922^{-1/3}$.
+The binding closure threshold is
+
+$$
+ C_{12004}=\frac{24120}{1-2^{-1/3}}.
+$$
+
+The other thresholds are below $110000$, since
+$3922^{-1/3}<1/15$ and
+$15\cdot73282<14\cdot110000$.
+Exact cubes place $C_{12004}$ strictly between $116917$ and
+$116918$. The
+[finite Lean theorem](../notes/retuned-shape-ledger-formalization.md)
+derives the necessary rational brackets and proves that all three
+literal comparisons hold for a natural $C$ exactly when
+$116918\le C$. It does not formalize the arithmetic source or
+its complete runtime.
+
+For this newly fixed program, every fixed $C>C_{12004}$ has
+strict slack. The same conditional-call induction, finite backup,
+outer worklist and endpoint argument as in Section 346 therefore give
+
+$$
+                     \mathbb E T_N\le L_N[1/3,C_{12004}].
+$$
+
+This improves the complete leading constant independently of the
+order readers. Within the retained geometric domain $\kappa>6$,
+the sufficient conductor inequality is equivalent to
+$\kappa>12003.5$; thus $12004$ is its least integer choice.
+It is not an intrinsic limit of the primary character estimate.
+A further reduction would need a reanalysis of its frequency
+spacing and below-cutoff contribution, with all costs still charged.

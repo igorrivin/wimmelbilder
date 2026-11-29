@@ -2170,7 +2170,16 @@ the ambient cardinality for a nonempty proper support. The five
 leave the residue-algebra interpretation, occupied prefix algorithm,
 binary dimension, private-root law and expected work ordinary.
 
-The library now has 298 theorem-bearing modules
+[RetunedShapeLedger](Wimmelbilder/RetunedShapeLedger.lean)
+checks the changed three-comparison ledger for the private-shape
+parameter $12004$. The child parameters satisfy $2\theta^3=1$ and
+$3922\lambda^3=1$ with nonnegative $\theta,\lambda$. Its two
+[checked statements](../notes/retuned-shape-ledger-formalization.md)
+derive rational bounds and prove that the least natural comparison
+constant is $116918$. All analytic range checks, source costs,
+recursive calls and expected-work conclusions remain ordinary.
+
+The library now has 299 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

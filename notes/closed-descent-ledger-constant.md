@@ -17,6 +17,12 @@ parameter, source distribution, certificate, recursive call or
 readout. It is not a new growth exponent or an improvement
 attributed to the order-fiber reader.
 
+A subsequent [parameter audit](minimal-shape-parameter-retuning.md)
+changes the actual private-shape constant and the value cap. Its
+different ledger gives $L_N[1/3,24120/(1-2^{-1/3})]$.
+The present note retains the exact closure of the earlier fixed
+$\kappa=16384$ program.
+
 The endpoint notation denotes an upper bound
 $\exp((C_{\mathrm{crit}}+o(1))\Lambda(N))$, where
 $\Lambda(N)=(\log N)^{1/3}(\log\log N)^{2/3}$. The proof below
