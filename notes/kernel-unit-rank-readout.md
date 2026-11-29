@@ -1,5 +1,11 @@
 # One known kernel unit supplies an additional rank direction
 
+The [power-of-two relation readout](two-primary-relation-readout.md)
+now processes the acquired relation directly, without using the
+house-based order bound below. Its polynomial expected processing
+also applies to polynomially many helpers. The rank and source
+conditions remain necessary inputs to this application.
+
 Suppose a supplied number field contains $s$ global units with saved
 private square roots modulo an odd semiprime, together with a non-torsion
 global unit $V$ whose public image is $1$. The extra unit has no fresh

@@ -95,15 +95,23 @@ The [quotient discriminant](paired-helper-residue-condition.md)
 also acquires every necessary completion class modulo $N^2$ using
 two discriminants and gcd operations.
 
-The next construction must supply either a useful larger-helper
+The [power-of-two relation readout](two-primary-relation-readout.md)
+removes the previous helper-dependent exponent. From each acquired
+relation it computes a key of power-of-two order and its fresh
+private square root. One saved generator either acquires a comparison
+root by binary digit recovery or strictly increases in order.
+There are fewer than $n$ such increases and at most two comparison
+calls in expectation.
+
+The next construction must therefore supply a useful larger-helper
 stack, a useful label outside the complementary line, or a smaller
 actual generated rank. All are tested publicly before private
-readout. With polynomial complete-proposal work, helper cap $h$ and
-uniform reached-history useful rate $\rho_N\ge n^{-a(n)}$, the
-complete expected bound is $n^{a(n)+O(h)+O(1)}$. Taking both
-$h$ and $a(n)$ of order $\log^*n$ would meet the intermediate
-target. The source gates and finite menus prove neither of those
-admission assertions.
+readout. With polynomial expanded data and complete-proposal work,
+a uniform reached-history useful rate $\rho_N\ge n^{-a(n)}$
+now gives $n^{a(n)+O(1)}$ complete expected work. Polynomially
+many helpers are allowed. The intermediate target needs
+$a(n)=O(\log^*n)$; it no longer needs a logarithmic-star helper
+cap. The source gates and finite menus still supply no such rate.
 
 The starting constructive branch uses
 [class squares](class-square-relation-acquisition.md). A raw ideal
@@ -294,8 +302,8 @@ in $p$ and $\log M$; expanded interpolation still charges $M$.
 The [known-unit theorem](kernel-unit-rank-readout.md) relaxes that
 signature target. One short non-torsion global unit with public
 value one permits free rank at most $s$ with $s$ genuine seed
-rows, through a polynomial bound on the order of the primitive
-seed product's public image. For a supplied constant-term-unit
+rows. The acquired relation now suffices for polynomial readout
+without a helper-index order bound. For a supplied constant-term-unit
 completion, degree $2s$ with at most two real roots or degree
 $2s+1$ with one real root suffices for component extraction and
 readout. Thus the next arithmetic source can target these larger
@@ -303,8 +311,11 @@ eligible families. The theorem does not acquire the models or
 count the helper as another private root.
 
 The [several-helper theorem](several-kernel-unit-readout.md)
-prices the enlarged allowance at $n^{O(h+1)}$ for polynomial explicit
-data. The [monic completion](integral-period-monic-completion.md)
+supplies the enlarged rank allowance. Its acquired relation is now
+processed in polynomial expected work by the
+[power-of-two readout](two-primary-relation-readout.md), uniformly
+in polynomially many explicit helpers.
+The [monic completion](integral-period-monic-completion.md)
 also removes the modular gate: with an integral $P_e$, choose
 $t=-1-P_e(1)/\widetilde H(1)\pmod N$ and use
 $F_t=(Y+t)\widetilde H+P_e$. It preserves all seed and helper
@@ -330,8 +341,9 @@ rank are tested on the actual sampled parameter.
 The next joint source theorem must therefore bound compact acquisition,
 the selected short tuple, nonemptiness of the signature-eligible
 lift family and measured component admission. For polynomial exponent
-cap $E_*$, a uniform conditional rate $n^{-O(h+1)}$ and paid
-polynomial complete proposals give $n^{O(h+1)}$ expected work.
+cap $E_*$, a uniform conditional rate $n^{-g(n)}$ and paid
+polynomial complete proposals now give $n^{g(n)+O(1)}$
+expected work, with polynomially many explicit helpers.
 Numerically small periods and rejection sampling of completion lifts
 are no longer required. The dimension/diagonal terms in the
 short-vector bound remain charged. No smaller-child recurrence is

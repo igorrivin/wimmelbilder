@@ -25169,10 +25169,198 @@ included. Select one model using public data before its private
 readout. The [stack and cost proof](../notes/paired-helper-signature-profile.md#6-a-paid-larger-helper-menu-and-the-remaining-choice)
 states the rank-cap handling explicitly.
 
-Thus the target $n^{O(\log^*n)}$ calls for both
-$h_{\rm cap}=O(\log^*n)$ and $a(n)=O(\log^*n)$.
-The natural complementary family additionally requires a suitable
-block size compatible with its lower helper bound. Moving outside
-that label line changes the real-root problem and is already allowed
-by the block compiler. Neither an eligible stack nor the required
-useful rate is established by the finite acquisition alone.
+This packing-based estimate reaches $n^{O(\log^*n)}$ when
+both $h_{\rm cap}$ and $a(n)$ are $O(\log^*n)$.
+The next section removes its helper-dependent readout factor.
+The natural complementary family still requires enough independent
+helpers to meet its real-root bound. Moving outside that label
+line changes the real-root problem and is already allowed by the
+block compiler. Neither an eligible stack nor the required useful
+rate is established by the finite acquisition alone.
+
+## 323. One cyclic state gives polynomial relation readout
+
+The order bound from a helper index is unnecessary. A known
+relation already gives a computable annihilator, and its odd part
+reduces the readout to power-of-two groups. One stored generator
+then replaces the earlier bounded-key pool.
+
+Fix $N=pq$ with distinct odd primes and
+$n=\mathrm{bitlength}(N)$. Each admitted call supplies public unit
+squares $R_i=x_i^2$ and a nonzero integer vector $a$ with
+
+$$
+                              \prod_i R_i^{a_i}=1.
+$$
+
+Conditional on the full preceding history and current public data,
+the private $x_i$ must be independent uniform choices from their
+four-root fibers. In particular the current relation and model
+selection use no current private root choices.
+All relation entries are supplied in binary and charged.
+
+Compute
+
+$$
+ q=\gcd_i|a_i|>0,\qquad e_i=a_i/q,\qquad
+ q=2^v m,\quad m\text{ odd},\qquad
+ \omega=\prod_iR_i^{e_i}.
+$$
+
+Only division by powers of two is needed to acquire $m$.
+The relation gives $\omega^q=1$. Define
+
+$$
+              \kappa=\omega^m,\qquad
+              z=\left(\prod_i x_i^{e_i}\right)^m.
+$$
+
+Then $z^2=\kappa$ and $\kappa^{2^v}=1$.
+Primitivity of $e$ gives an odd coordinate, so its private product
+is uniform over all four roots of $\omega$. For $m=2j+1$,
+the map between square-root fibers is explicitly
+
+$$
+                   x\longmapsto x^m=x\omega^j,
+             \qquad y\longmapsto y\omega^{-j}.
+$$
+
+Thus $z$ is uniform over the four roots of the public $\kappa$.
+No distribution of $\kappa$ is assumed.
+
+Keep a residue $\gamma$ and integer $b\ge1$ satisfying
+
+$$
+                            \gamma^{2^{b-1}}=-1.
+$$
+
+Initialize $\gamma=-1$, $b=1$. This means that $\gamma$ has
+order exactly $2^b$ at both primes. Its order is less than
+$N<2^n$, so $b\le n$.
+
+Repeated squaring acquires the least $a$ with $\kappa^{2^a}=1$.
+If $a>0$, its last nonidentity power is a square root of one.
+Unless that power is globally $-1$, a gcd gives a proper factor.
+On the remaining branch $\kappa$ has order exactly $2^a$
+at both primes.
+
+If $a\ge b$, use the current private root as the new state:
+
+$$
+                          \gamma=z,\qquad b=a+1.
+$$
+
+Here $a\ge1$, and every square root of such a $\kappa$ has
+order exactly $2^{a+1}$ at both primes. The new state therefore
+satisfies its invariant and strictly increases $b$, regardless
+of the private signs. The decision to take this branch used only
+public data. There are at most $n$ such increases on any run.
+
+If $a<b$, one can acquire a comparison root before using $z$.
+Put $g=\gamma^2$, start with residual $r_0=\kappa$ and
+$d_0=0$, and for $i=0,\ldots,b-2$ maintain
+
+$$
+ r_i=\kappa g^{-d_i},\qquad
+ r_i^{2^{b-1-i}}=1,\qquad 0\le d_i<2^i.
+$$
+
+The element $h_i=r_i^{2^{b-2-i}}$ is a square root of one.
+If it is neither $1$ nor $-1$, a gcd factors $N$.
+Otherwise let $\epsilon_i=0$ or $1$ according as
+$h_i=1$ or $-1$, and update
+
+$$
+ d_{i+1}=d_i+\epsilon_i2^i,\qquad
+                         r_{i+1}=r_i g^{-\epsilon_i2^i}.
+$$
+
+Because $g^{2^{b-2}}=-1$, this correction halves the
+remaining power bound. At the end the residual is one, giving
+
+$$
+                       \kappa=g^d,\qquad w=\gamma^d,
+                       \qquad w^2=\kappa.
+$$
+
+The case $b=1$ has an empty loop, $\kappa=1$ and $w=1$.
+Thus the procedure acquires a root or a factor in every case;
+it never assumes membership in the cyclic subgroup.
+The literal binary loop uses $O(n^2)$ modular multiplications.
+
+The acquired $w$ depends only on the previous state and current
+public data. Comparing it with the fresh uniform $z$ gives
+
+$$
+                    1<\gcd(z-w,N)<N
+$$
+
+with conditional probability one half. After failure, or after
+an order increase, request a fresh admitted call. The stored state
+is part of that next call's preceding history.
+
+There are at most $n$ increases pathwise. The probability that
+the first $j$ reached comparisons all fail is at most $2^{-j}$,
+even when comparisons are separated by increases and the public
+models vary. Hence
+
+$$
+                    \mathbb E[\text{admitted calls}]\le n+2.
+$$
+
+If every reached source call returns a factor or an admitted
+relation in conditional mean charged work at most $C(n)$,
+and $\mathcal L(n)$ bounds its full explicit input size, then
+for a fixed polynomial processing bound $P$,
+
+$$
+ \mathbb E[\text{total work}]
+       \le(n+2)\bigl(C(n)+P(n,\mathcal L(n))\bigr).
+$$
+
+Equivalently, complete proposals with conditional mean cost
+$\mu(n)$ and uniform useful probability at least $\rho(n)>0$
+give
+
+$$
+ (n+2)\left(\frac{\mu(n)}{\rho(n)}
+                          +P(n,\mathcal L(n))\right).
+$$
+
+These estimates charge failed proposals and make no independence
+assumption between work and success. The
+[complete readout proof](../notes/two-primary-relation-readout.md)
+states the conditional filtration and early factor exits explicitly.
+
+The relation itself is already acquired in the algebraic models.
+[Lenstra--Silverberg, Theorem 1.11(i)](https://arxiv.org/pdf/1509.08843)
+computes generators for the exact multiplicative relation lattice
+of explicit invertible elements in a finite commutative
+$\mathbb Q$-algebra in polynomial time.
+Scan those generators for a nonzero seed projection. If one exists,
+specializing helpers to one gives the required public relation.
+If all projections are zero, the model supplies none.
+This direct test does not require choosing independent helpers first.
+
+The earlier free-rank criterion remains sufficient for such a
+relation. What changes is its cost: with polynomially many explicit
+helpers, polynomial complete-proposal work and
+$\rho(n)\ge n^{-g(n)}$, the full expected bound is now
+
+$$
+                              n^{g(n)+O(1)}.
+$$
+
+No helper-index, regulator, house-gap or real-embedding estimate
+is used by this readout. The real-root obstruction still determines
+how many independent helpers the natural complementary fields need.
+Their acquisition and useful probability are the next arithmetic
+task; the readout no longer requires a slowly growing helper cap.
+
+The [Lean companion](../notes/binary-power-relation-readout-formalization.md)
+defines the recursive binary recovery and proves correctness for
+its actual returned exponent or residual involution. It also proves
+the odd-power fiber equivalence and the reduction, upgrade and
+comparison power identities. The CRT interpretation, conditional
+probability, adaptive stopping and bit-cost proofs in this section
+remain ordinary.

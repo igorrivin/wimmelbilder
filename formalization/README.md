@@ -2007,7 +2007,18 @@ The [scope record](../notes/paired-helper-integer-range-formalization.md)
 keeps the source acquisition, final shift-range deduction,
 discriminant lift, real-root count, and admission probability ordinary.
 
-The library now has 280 theorem-bearing modules
+[BinaryPowerRelationReadout](Wimmelbilder/BinaryPowerRelationReadout.lean)
+defines a recursive binary recovery procedure and proves that its
+literal output is either a bounded exponent or an actual residual
+involution distinct from the two prescribed signs. It also constructs
+the odd-power equivalence of square-root fibers and checks relation
+reduction, the state-upgrade powers and the known-root comparison.
+The [scope record](../notes/binary-power-relation-readout-formalization.md)
+keeps the CRT gcd interpretation, conditional probabilities,
+the bound of $n+2$ admitted calls, and total bit costs ordinary.
+No source-admission rate is asserted.
+
+The library now has 281 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

@@ -66,10 +66,17 @@ helpers, and $k+1$ at adjacent labels. Two helpers do not suffice.
 The already finite congruent-shift menu can acquire longer stacks;
 all actual independence and signature tests are charged.
 
+The [power-of-two readout](two-primary-relation-readout.md)
+now processes an acquired relation in polynomial expected work,
+with at most $n+2$ admitted calls and one saved generator.
+Its cost is polynomial in the full supplied data, even with
+polynomially many helpers.
+
 The remaining construction must admit a useful stack, a different
-label, or a smaller actual generated rank. For helper cap $h$,
-its uniform reached-history rate $\rho_N\ge n^{-a(n)}$ would
-give $n^{a(n)+O(h)+O(1)}$ complete expected work. The
+label, or a smaller actual generated rank. Under polynomial data
+and complete-proposal work caps, its uniform reached-history rate
+$\rho_N\ge n^{-a(n)}$ would now give
+$n^{a(n)+O(1)}$ complete expected work. The
 [integer-range theorem](paired-helper-integer-range.md) and
 [quotient-discriminant lift](paired-helper-residue-condition.md)
 sharpen the necessary tests without assuming that the recovered
@@ -186,15 +193,17 @@ sampler have polynomial compact acquisition; writing the interpolant
 still costs polynomial work in the numerical period.
 The [known-unit readout](kernel-unit-rank-readout.md) allows a
 verified non-torsion unit mapping to one to raise the sufficient
-free rank to $s$ for $s$ genuine seed rows. Uniform degree and
-logarithmic-house caps bound every public key order by $8D^3B$.
-This admits the relaxed component signatures in the detailed path,
+free rank to $s$ for $s$ genuine seed rows. The acquired relation
+now suffices for polynomial readout without the earlier
+house-based order cap. This admits the relaxed component signatures in the detailed path,
 while retaining the full conditional private-root law and charging
 all model acquisition.
 
 With [several independent helpers](several-kernel-unit-readout.md),
-the sufficient free rank is $s+h-1$ and readout costs $n^{O(h+1)}$
-for polynomial explicit data. Appended linear helper values are
+the sufficient free rank is $s+h-1$. The acquired relation now
+has polynomial expected readout cost for polynomial explicit data,
+by the [power-of-two procedure](two-primary-relation-readout.md).
+Appended linear helper values are
 included in the full integral kernel. A
 [paid monic completion](integral-period-monic-completion.md) then
 enforces the modular root with one explicitly chosen coefficient.
@@ -211,8 +220,9 @@ counting and uniform sampling when that set is nonempty.
 The remaining source estimate concerns compact acquisition, short
 exponent size, nonempty lift families and actual component/helper
 rank. Under polynomial exponent cap and complete proposal cost,
-conditional rate $n^{-O(h+1)}$ would give $n^{O(h+1)}$ expected
-work. Neither that rate nor the required short-vector bounds are
+conditional rate $n^{-g(n)}$ would give $n^{g(n)+O(1)}$ expected
+work, with polynomially many explicit helpers. Neither that rate
+nor the required short-vector bounds are
 asserted uniformly for the input source. Principal-unit identities
 and actual conductor/Bezout descent are checked in Lean; the full
 lattice, reduction, signature-selector and helper-index algorithms

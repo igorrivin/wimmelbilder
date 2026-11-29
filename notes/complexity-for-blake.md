@@ -153,7 +153,7 @@ condition.
 | [Smooth-period integral kernel and uniform sampler](smooth-integral-exponent-periods.md) | $\mathrm{poly}(s+m,L,\log(2M),1+\sum_{p\in\mathcal P}p^4)$ | Acquires the least period on supplied support $\mathcal P$ or certifies absence; supported-coordinate smoothness supplies a sufficient explicit constructor |
 | [Short signed exponent and expanded completion](short-integral-exponents.md) | Polynomial basis-reduction work, then $\mathrm{poly}(n,s,m,E,L)$ for $E=\max|e_i|$ | Actual determinant/diagonal-step bound; no assertion of uniformly small $E$ |
 | [All signature-eligible completion lifts](signature-conditioned-monic-completion.md) | $\mathrm{poly}(q,L_P,n)$ deterministic preprocessing and expected uniform sampling | Expanded degree-$q$ product and interpolant of coefficient bits $L_P$; empty families and actual component/helper ranks remain tested |
-| [Readout with $h$ independent helpers](several-kernel-unit-readout.md) | $n^{O(h+1)}$ for polynomial explicit data, times conditional model-acquisition cost | Actual generated rank at most $s+h-1$ and preserved private-root fibers |
+| [Power-of-two readout from an acquired relation](two-primary-relation-readout.md) | At most $n+2$ admitted calls in expectation, with polynomial processing in full explicit size and one saved generator | A public relation with nonzero seed projection and fresh complete private-root fibers; polynomially many helpers are allowed, with no separate helper-dependent exponent |
 | [Square images with a supported exponent](adaptive-supported-exponent-source.md) | $\mathrm{poly}(n,s)$ expected work, then $\mathrm{poly}(n,s,|b|)$ for a common shift | Acquires $E=1$ and preserves all private fibers; canonical shifts $0\le b\le s+1$ have no whole no-real completion for $s\ge11$ |
 | [Two supported directions and all bounded triples](two-supported-exponent-source.md) | $\mathrm{poly}(n,s,E_*)$ expected source and complete family search; at most $(2E_*+1)^3$ triples | Simultaneous CRT keeps polynomial heights; the source exclusions and complete even-source reducibility selector below determine the remaining admission event |
 | [Closed nonnegative completion interval](no-real-completion-interval.md) | Polynomial deterministic endpoints/count and expected exact uniform sampling in the expanded input | Every source component is eligible when the interval is nonempty; the actual clustered source has no such completion in its natural common-shift range for $s\ge12$ |
@@ -183,7 +183,7 @@ condition.
 | [Source-averaged sieve height](interleaved-wheel-average-height.md) | Complete polynomial expected source work in $n,k$; coefficient bits $O(k^2n+k^6\log(n+k))$ | The actual conic point-mass law gives a public height gate of acceptance at least $1/2$. Deterministic preprocessing pays the finite-size error. Private fibers survive; field admission is separate |
 | [Two unit shifts separated by $N$](translated-completion-helper.md) | One degree-$4s+2$ eliminant acquires every integer shift pair separated by exactly $N$ with full-polynomial norms one, in polynomial expanded work | Unit inverses and normalized images are Lean-checked. The natural complementary family cannot pass the two-helper field criterion; other labels and smaller generated rank remain separate |
 | [Integer range and quotient-discriminant lift](paired-helper-residue-condition.md) | Polynomial expanded work; two discriminants acquire every necessary completion class modulo $N^2$ | Interior candidates satisfy $j>\ell/2$ and $j(j+N)\mid t-\sum C_i$. The condition is $N^2\mid\mathrm{Disc}((F_t-1)/Y)$; no uniform lift distribution or useful probability is inferred |
-| [Real-root count and complete helper stacks](paired-helper-signature-profile.md) | Natural complementary fields require $h\ge k$, or $h\ge k+1$ at adjacent labels; stack search remains polynomial in expanded data and stack length | With actual helper cap $h$ and complete-trial useful rate at least $n^{-a(n)}$, expected work is $n^{a(n)+O(h)+O(1)}$. No nonempty eligible stack or slowly growing admission exponent is yet acquired |
+| [Real-root count and complete helper stacks](paired-helper-signature-profile.md) | Natural complementary fields require $h\ge k$, or $h\ge k+1$ at adjacent labels; stack search remains polynomial in expanded data and stack length | With polynomial full data and complete-proposal work, a uniform useful rate at least $n^{-a(n)}$ now gives expected work $n^{a(n)+O(1)}$. No eligible stack or slowly growing admission exponent is yet acquired |
 
 For the completed polynomial the sufficient component condition is
 $d_j+r_j\le2s+2h_j$, with helper rank measured in that component.
@@ -191,8 +191,9 @@ With $m$ independent helpers and full degree $2s+m+1$, this is
 $r_j\le m-1$. The modular-root condition and monicity are acquired;
 the signature selector now imposes the whole real-root condition
 over all congruent lifts. Nonemptiness and actual component/helper
-rank remain separate. The one-helper case retains its sharper
-order cap $8D^3B$.
+rank remain separate. The earlier one-helper order cap $8D^3B$
+remains valid, but the power-of-two readout no longer needs any
+helper-index order bound.
 
 The supported source's canonical whole-signature family is
 [proved empty](supported-source-central-obstruction.md) in the stated
@@ -239,18 +240,18 @@ $E_*\ge1$ and uniform conditional admission rate $\rho>0$, expansion,
 the signature selector and readout give
 
 $$
- \rho^{-1}(nE_*)^{O(h+1)}
-   =n^{\,\log_n(1/\rho)+O((h+1)(1+\log_n E_*))}.
+ \rho^{-1}(nE_*)^{O(1)}
+   =n^{\,\log_n(1/\rho)+O(1+\log_n E_*)}.
 $$
 
 All proposals, failed periods, selected exponents, empty signature
-families and repeated models are charged. Thus polynomial $E_*$
-and $\rho\ge n^{-O(h+1)}$
-would give $n^{O(h+1)}$: $h=O(\log\log n)$ would reach a slowly
-growing exponent, and fixed $h$ would give polynomial work.
-These are target rates for this source, not a new complete-algorithm
-row. Additional helpers tighten the period constraints even as
-they relax the rank/signature condition.
+families and repeated models are charged. The power-of-two readout
+makes this bound uniform in polynomially many explicit helpers.
+Thus polynomial $E_*$ and $\rho\ge n^{-g(n)}$ give
+$n^{g(n)+O(1)}$. The source must still establish that useful
+rate. Additional helpers tighten the period constraints even as
+they relax the rank/signature condition; their acquisition cost
+has not been removed.
 
 The new short-exponent bound is explicit. For index
 $I=[\mathbb Z^s:\Lambda]$ and acquired diagonal intersection

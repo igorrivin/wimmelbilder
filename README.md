@@ -4,6 +4,14 @@ Exact algebraic methods for semiprime factorization, developed through mathemati
 
 The aim is an unconditional classical algorithm that recovers the factors of every semiprime $N=pq$ in polynomial expected bit work, measured in $n=\lceil\log_2 N\rceil$. A deterministic polynomial bound would also meet the aim; no unproved acquisition or progress assumption may remain in the final theorem.
 
+The latest [relation readout](notes/two-primary-relation-readout.md)
+uses one cyclic power-of-two state and at most $n+2$ fresh admitted
+relations in expectation. Its processing is polynomial in the
+explicit data, even with polynomially many helpers. Under polynomial
+complete-proposal costs, a useful rate $n^{-g(n)}$ therefore gives
+$n^{g(n)+O(1)}$ expected work. The recursive group operation and
+square-root fiber bijection are checked in Lean.
+
 ## The construction
 
 The starting construction samples factored ideals, squares their classes,
@@ -192,16 +200,20 @@ but a constant-size exponent and polynomial-bit interpolant.
 
 A [known unit with public value one](notes/kernel-unit-rank-readout.md)
 also raises the sufficient free-rank bound from $s-1$ to $s$ for
-$s$ genuine private-root rows. The unit must be non-torsion and have
-a polynomial logarithmic house bound. Dividing only the seed part
-of a relation gives a public key of polynomially bounded order.
+$s$ genuine private-root rows. The unit must be non-torsion.
+Dividing only the seed part of an acquired relation gives an
+explicit annihilator for its primitive public product.
 This permits a degree-$2s$ completion with at most two real roots,
 provided its constant term is $1$ or $-1$ and the other source
 conditions hold. The added unit supplies no additional private root.
 
 The [several-unit extension](notes/several-kernel-unit-readout.md)
-permits $h$ independent helpers and prices the readout at $n^{O(h+1)}$
-under polynomial explicit-data bounds. Its
+permits $h$ independent helpers. The
+[power-of-two readout](notes/two-primary-relation-readout.md) now
+uses at most $n+2$ admitted relations in expectation, with polynomial
+processing in their full explicit size. It removes the earlier
+$n^{O(h+1)}$ readout factor, even for polynomially many helpers.
+Its
 [monic completion](notes/integral-period-monic-completion.md) acquires
 the modular root directly from a simultaneous integral interpolant.
 For each expanded interpolant, an
@@ -210,10 +222,10 @@ counts and uniformly samples all congruent completion lifts meeting
 the chosen whole real-root bound, or certifies that none exists.
 The next source estimate concerns short tuples with nonempty eligible
 lift families and sufficient actual component/helper rank.
-With exponent cap $E_*$, the conditional whole-work bound is
-$\rho^{-1}(nE_*)^{O(h+1)}$, including complete proposal costs.
-Polynomial $E_*$ and rate $\rho\ge n^{-O(h+1)}$ would make
-$h=O(\log\log n)$ a slowly growing intermediate exponent.
+Under polynomial expanded-data and complete-proposal work bounds,
+a uniform useful rate $\rho\ge n^{-a(n)}$ gives
+$n^{a(n)+O(1)}$ expected work. The helper count enters the
+explicit input size, not a separate exponent in this readout.
 
 An [explicit joint source](notes/adaptive-supported-exponent-source.md)
 now acquires the square images and an integral exponent
@@ -347,10 +359,11 @@ Two helpers cannot pass that criterion when $k\ge3$.
 The finite translated-unit search also acquires longer stacks of
 shifts separated by $N$, with polynomial search cost and explicit
 rank tests. Under polynomial data and complete-proposal work caps,
-with helper-rank cap $h$ and a uniform conditional useful-trial rate
-at least $n^{-a(n)}$, its complete expected bound is
-$n^{a(n)+O(h)+O(1)}$. A small helper budget and a useful rate must
-both be obtained; neither follows from the source sieve.
+a uniform conditional useful-trial rate at least $n^{-a(n)}$
+now gives complete expected work $n^{a(n)+O(1)}$.
+The helper budget may grow polynomially. The next theorem must
+supply enough helpers or another admitted relation at a useful rate;
+the source sieve alone does not provide that rate.
 
 For several helpers, an
 [exact exceptional-parameter catalogue](notes/helper-rank-exception-catalogue.md)

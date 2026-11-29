@@ -354,24 +354,27 @@ above the cap must be rejected or a different explicitly selected
 subset must have its own rank condition rechecked. Arbitrary truncation
 does not preserve the readout condition.
 
-The readout costs $n^{O(h_{\rm cap})}$ under uniform polynomial
-expanded-data caps; it is not polynomial uniformly in growing helper
-rank. Suppose, additionally, that every complete reached-history
-proposal has polynomial conditional expected work and a useful-model
-or proper-factor probability at least $n^{-a(n)}$. All failed source,
-eliminant, stack, rank and signature tests belong to that proposal.
-Select one model publicly before private readout. The charged complete
-bound is then
+The later [power-of-two relation readout](two-primary-relation-readout.md)
+improves the earlier $n^{O(h_{\rm cap})}$ processing estimate.
+With uniformly polynomial expanded data, it permits polynomially
+many helpers and uses at most $n+2$ admitted calls in expectation.
+Suppose every complete reached-history proposal has polynomial
+conditional expected work and a useful-model or proper-factor
+probability at least $n^{-a(n)}$. All failed source, eliminant,
+stack, rank and signature tests belong to that proposal. Select
+one model publicly before private readout. The charged complete
+bound is now
 
 $$
-                       n^{a(n)+O(h_{\rm cap})+O(1)}.
+                            n^{a(n)+O(1)}.
 $$
 
-Taking $k,m,h_{\rm cap}=O(\log^*n)$ and proving
-$a(n)=O(\log^*n)$ would keep this route within the requested scale.
-Neither a nonempty independent-helper family nor that useful rate is
-acquired here. This is not an arithmetic recursion or a proved
-reduction of the whole-algorithm exponent.
+The target $n^{O(\log^*n)}$ now needs
+$a(n)=O(\log^*n)$, with polynomial bounds on $k,m$ and all
+explicit data. The real-root lower bound still requires enough
+independent helpers for the field criterion. Neither an eligible
+stack nor the useful rate is acquired here; improving readout does
+not supply the missing source construction.
 
 Another already-paid change is to leave the complementary label
 line inside the existing two-parameter block compiler. The present

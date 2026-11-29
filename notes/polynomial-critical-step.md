@@ -47,11 +47,16 @@ Their actual rank and field profile remain explicit tests.
 
 The next useful-model construction must change the label, acquire
 enough independent helpers, or establish a smaller actual generated
-rank. Under polynomial data and complete-proposal work caps,
-with helper cap $h$ and a uniform conditional useful-trial rate at
-least $n^{-a(n)}$, the charged expected bound is
-$n^{a(n)+O(h)+O(1)}$. The target $n^{O(\log^*n)}$ requires
-both exponents to be controlled. The new
+rank. The [power-of-two relation readout](two-primary-relation-readout.md)
+now removes the helper-dependent exponent: one saved generator
+either acquires a comparison root or strictly increases its
+power-of-two order. At most $n+2$ admitted calls are needed in
+expectation, with polynomial processing in their explicit size.
+Under polynomial data and complete-proposal work caps, a uniform
+conditional useful-trial rate at least $n^{-a(n)}$ gives
+$n^{a(n)+O(1)}$ charged expected work. Polynomially many helpers
+are allowed; the intermediate target now asks for
+$a(n)=O(\log^*n)$. The
 [integer range](paired-helper-integer-range.md) and
 [modulus-squared discriminant lift](paired-helper-residue-condition.md)
 are paid necessary tests; their acceptance is not a useful-model
@@ -2009,8 +2014,10 @@ The [several-helper readout](several-kernel-unit-readout.md) permits
 generated rank $s+h_j-1$ in a selected component, with sufficient
 condition $d_j+r_j\le2s+2h_j$. The measured helper rank is essential.
 For a full-degree component with all $m$ helpers independent, the
-condition becomes $r_j\le m-1$. The readout's key order is at most
-$2D^2(4hD^2B+1)^h$; one helper retains the sharper $8D^3B$ cap.
+condition becomes $r_j\le m-1$. The earlier helper-index bound
+on key order remains valid, but the
+[power-of-two readout](two-primary-relation-readout.md) now needs
+only the acquired relation and polynomially many explicit helpers.
 
 Here is the cost target, including the expanded period.
 Suppose $s,m,L$ are polynomial in $n$, the numerical period is capped
@@ -2018,20 +2025,19 @@ by $M$, and $\rho$ lower-bounds, conditional on every reached history,
 the probability that a fully charged proposal gives a factor or a
 model with the verified period and required rank/signature.
 Uniform history-conditional expected complete-proposal work polynomial
-in $n,M$ and a uniform helper-rank cap $h$ then give
+in $n,M$, with polynomial explicit model data, now gives
 
 $$
  \mathbb E W_N\le
-     \rho^{-1}n^{O(h+1)}M^{O(h+1)}.
+     \rho^{-1}(nM)^{O(1)}.
 $$
 
 Thus the exponent to reduce is
-$\log_n(1/\rho)+O((h+1)(1+\log_n M))$. With polynomial $M$,
-the rate $\rho\ge n^{-O(h+1)}$ would reach $n^{O(h+1)}$.
-Choosing $h=O(\log\log n)$ makes this an intermediate target.
-A fixed helper budget would close polynomially if the same source
-rate held. The current kernel and completion prove the proposal
-operations; they do not prove either target rate. More helpers
+$\log_n(1/\rho)+O(1+\log_n M)$. With polynomial $M$,
+a rate $\rho\ge n^{-g(n)}$ gives $n^{g(n)+O(1)}$.
+Polynomially many helpers are allowed by the readout. The current
+kernel and completion prove the proposal operations; they do not
+prove the target rate. More helpers
 simultaneously ease the rank inequality and impose additional
 period conditions, so reducing this expression requires an
 arithmetic source construction.
@@ -2093,14 +2099,16 @@ the price is now
 
 $$
                        \mathbb E W_N
-                          \le\rho^{-1}(nE_*)^{O(h+1)}.
+                          \le\rho^{-1}(nE_*)^{O(1)}.
 $$
 
 Here $\rho>0$ is a history-conditional lower bound including every
 remaining admission and early factor exit. The source may have a
 large numerical period; it must pay the actual compact algorithm
-and selected exponent instead. A polynomial $E_*$ and rate
-$n^{-O(h+1)}$ would reach $n^{O(h+1)}$. The finite lattice and
+and selected exponent instead. With the power-of-two readout,
+a polynomial $E_*$ and rate $n^{-g(n)}$ give
+$n^{g(n)+O(1)}$, uniformly for polynomially many explicit
+helpers. The finite lattice and
 signature algorithms have been acquired; the joint source rate is
 the next arithmetic theorem, not an assumption discharged by them.
 

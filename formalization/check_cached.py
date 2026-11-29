@@ -291,6 +291,7 @@ MODULES = (
     'PrimeSupportCollisions',
     'TranslatedHelperUnit',
     'PairedHelperIntegerRange',
+    'BinaryPowerRelationReadout',
 )
 
 

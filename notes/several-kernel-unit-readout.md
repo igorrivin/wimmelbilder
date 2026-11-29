@@ -1,5 +1,15 @@
 # Several public kernel units and the signature allowance
 
+The later [power-of-two relation readout](two-primary-relation-readout.md)
+improves the processing bound in this note: it uses at most $n+2$
+admitted relations in expectation and polynomial work in their
+explicit size, even for a polynomial number of helpers. The
+rank criterion below still supplies the required seed-bearing
+relation. The lattice-index and bounded-key estimates remain valid
+for the earlier procedure, but are no longer needed for this
+stronger readout. Model acquisition and its useful rate remain
+separate.
+
 The [one-unit readout](kernel-unit-rank-readout.md) extends to $h$
 independent global units whose public images are one. For $s$ genuine
 seed units it permits generated free rank at most $s+h-1$. An acquired
