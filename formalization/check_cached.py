@@ -308,6 +308,7 @@ MODULES = (
     'NormCertificateReadout',
     'OrderFiberPotential',
     'DescentLedgerThreshold',
+    'SupportTranslationFibers',
 )
 
 

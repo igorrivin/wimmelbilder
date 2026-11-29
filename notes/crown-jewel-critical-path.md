@@ -9,15 +9,19 @@ selected earlier routes and their reorganized Lean library. The shorter
 exposition simplifies access to those proofs. The subsequent two-reference
 construction below closes derivative rejection for the current source.
 
-The [order-fiber extension](order-fiber-square-readout.md) removes a
-different readout restriction: it accepts a nonunit public derivative.
-Polynomial order and quotient computations acquire either a factor or
-the actual common dimension $a_0\le d$. With $k$ independent supplied
-roots, failure is at most $a_0/2^k$. This leaves the constructor free
-to use singular reduction, provided it pays for enough global roots
-and preserves the private-sign law. The quantitative target is
-$k\ge\lceil\log_2(2a_0)\rceil$ at complete mean cost $\mu$ and
-probability $\rho$, giving $2\mu/\rho$ expected work.
+The [order-fiber extension](order-fiber-square-readout.md) accepts a
+nonunit public derivative. Polynomial order and quotient computations
+acquire a factor or the actual common dimension $a_0\le d$.
+The [full sign-tree reader](order-fiber-support-trie.md) strengthens
+this to failure at most $2^{v_2(a_0)-k}$ using at most $2ka_0$
+quotient tests. The quantitative source target is now a nonfull
+fiber $a_0<2^k$, with all global roots acquired and the independent
+private-parity law preserved. Probability $\rho$ and complete mean
+work $\mu$ give $2\mu/\rho$ expected work.
+Odd $a_0$ also permits a
+[public determinant readout](odd-fiber-determinant-readout.md).
+Reusing parities after a failed full tree cannot change its equal
+normalized supports; it supplies no fresh trial.
 The [simultaneous-cover theorem](simultaneous-square-cover-degree.md)
 excludes a fixed-coefficient rational pencil in the degree-only
 sufficient range, while leaving isolated points, changing coefficients

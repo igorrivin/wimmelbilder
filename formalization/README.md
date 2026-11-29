@@ -2161,7 +2161,16 @@ The two [checked statements](../notes/descent-ledger-threshold-formalization.md)
 leave the acquired recurrence, real asymptotics, same-program endpoint
 and expected bit complexity ordinary.
 
-The library now has 297 theorem-bearing modules
+[SupportTranslationFibers](Wimmelbilder/SupportTranslationFibers.lean)
+constructs the actual translation stabilizer of a subset of a group.
+Its matching translations form a fiber equivalent to that subgroup;
+the subgroup cardinality divides the support size and is at most half
+the ambient cardinality for a nonempty proper support. The five
+[checked statements](../notes/support-translation-fibers-formalization.md)
+leave the residue-algebra interpretation, occupied prefix algorithm,
+binary dimension, private-root law and expected work ordinary.
+
+The library now has 298 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

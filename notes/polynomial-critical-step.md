@@ -5,14 +5,18 @@ earlier reductions. The later two-reference construction below removes
 derivative rejection from the current source.
 
 The [order-fiber reader](order-fiber-square-readout.md) also handles
-sources with a nonunit derivative. Given $k$ global roots with
-independent private parities in one acquired field, it constructs their
-integral order and either finds a factor or computes an initial common
-fiber dimension $a_0\le d$. Failure after the comparisons is at most
-$a_0/2^k$, by a conditional halving argument whose finite inequality is
-Lean-checked. Its next source target is therefore precise: acquire
-$k\ge\lceil\log_2(2a_0)\rceil$ such roots at probability $\rho$ and
-complete mean cost $\mu$. This gives $2\mu/\rho$ expected work.
+sources with a nonunit derivative. Its actual generated quotient
+is split and reduced at both primes. The
+[full occupied sign tree](order-fiber-support-trie.md) acquires every
+nonempty prefix using at most $2ka_0$ quotient tests, where $a_0\le d$
+is computed publicly. Its exact failure law is the translation
+stabilizer ratio; in particular failure is at most $2^{v_2(a_0)-k}$.
+The next source target is to acquire the roots and a nonfull fiber
+$a_0<2^k$ at probability $\rho$ and complete mean cost $\mu$.
+This gives $2\mu/\rho$ expected work. For odd $a_0$, the
+[determinant reader](odd-fiber-determinant-readout.md) supplies public
+roots directly and gives failure $2^{-k}$. Both operations retain the
+full cost of acquiring their global roots.
 The [fixed-curve cover proof](simultaneous-square-cover-degree.md)
 rules out one rational-pencil constructor below degree $2^k$;
 varying coefficients, isolated points and small actual $a_0$ remain
