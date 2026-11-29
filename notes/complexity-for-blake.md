@@ -122,6 +122,21 @@ for an odd relation. A fixed-input growth bound under fresh row
 acquisition remains to be proved; the complete-algorithm table above
 is unchanged.
 
+The [complete quadratic catalogue](bounded-quadratic-unit-catalogue.md)
+removes the fixed-degree restriction for one local operation. If $A$
+has degree $g\ge2$, distinct real roots and $H$-bit coefficients, every
+monic quadratic of coefficient magnitude at most $2^L$ with resultant
+$\pm1$ is acquired in deterministic $\mathrm{poly}(g,H,L)$ bit work.
+The catalogue itself has polynomial size. The norm compiler costs
+$O(g^3(H+g)^2)$ with schoolbook arithmetic; certified rational cells
+and two-dimensional integer-hull enumeration pay for the complete
+search. Thus exponentially many possible lifts are no longer scanned.
+For an anchor fixed before uniform square targets, however, a required
+target hits the catalogue with probability at most its number of
+constant residues divided by $|\mathrm{QR}_N|$. The remaining improvement
+must acquire the anchor and targets jointly; no new complete-algorithm
+row follows from this local theorem.
+
 With shared private roots, the relevant acquired quantity is instead
 $\eta=\mathrm{rank}_{\mathbb F_2}(BQ\bmod2)$, where $B$ records
 the original seed exponents and $Q$ is an integer basis of the residual

@@ -274,6 +274,8 @@ MODULES = (
     'OddPowerQuadraticNorm',
     'TorsionImagePooling',
     'TridiagonalGramAnchor',
+    'QuadraticNormCompiler',
+    'NormMarginCells',
 )
 
 

@@ -154,6 +154,18 @@ already handles a reducible completed polynomial: it returns a factor
 of $N$ or a field component with the same unit images. Irreducibility
 is no longer a separate admission requirement.
 
+A [complete quadratic catalogue](notes/bounded-quadratic-unit-catalogue.md)
+now acquires all bounded-height monic quadratics whose resultant with
+a supplied simple totally real anchor is $1$ or $-1$. Its work is
+polynomial in the anchor degree, coefficient bits and the supplied
+coefficient-bit bound $L$,
+even when the degree grows. A shared Horner norm table supplies exact
+tests; strict concavity reduces the search to vertices of rational
+integer hulls in two dimensions. This removes the search through
+coefficient lifts. The next construction must choose the anchor and
+square images jointly: fixing the anchor before fresh uniform targets
+leaves only polynomially many available images.
+
 An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples
 factored smooth integers in polynomial expected work in the stated
 range, without enumerating the prime base. Using this marginal source

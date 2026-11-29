@@ -1821,3 +1821,56 @@ quadratic atoms and the stated real-root profile, with polynomial
 explicit size and a uniform polynomial conditional mean cost.
 The product equation and component extraction no longer need to be
 paid by separate rejection or irreducibility assumptions.
+
+## 32. The bounded quadratic search is acquired; couple the source next
+
+For a monic anchor of degree $g\ge2$ with distinct real roots, the
+[complete catalogue](bounded-quadratic-unit-catalogue.md) now lists
+every quadratic unit atom within coefficient-bit bound $L$ in
+$\mathrm{poly}(g,H,L)$ bit work. The
+[shared norm compiler](shared-quadratic-norm-search.md) acquires its
+exact norm polynomial. Certified rational sign cells put every
+unit point at a vertex of a two-dimensional integer hull; those
+vertices are acquired in polynomial work. The entire lift search
+is therefore paid, even in growing anchor degree.
+
+For an even-degree Gram anchor, every real atom in a no-real-root
+completion has coefficient bits $O(n)$. The separate nonreal branch
+is globally finite and polynomially acquired. Thus all admissible
+quadratic atoms for that anchor can be listed before a joint selector
+is attempted. Odd degree retains a supplied height bound for the
+unbounded real branch.
+
+The next construction must change the source, rather than repeatedly
+draw fresh uniform targets for an unchanged anchor. Under that
+sampling order and polynomial height bounds, a required target
+hits the complete catalogue with probability at most
+$|\mathcal C_A|/|\mathrm{QR}_N|$, exponentially small in $n$.
+The product constraint does not change a single target's uniform
+marginal when $s\ge2$.
+
+The immediate target is a public joint construction of the anchor,
+its square-image tuple and compatible atoms, preserving the saved
+roots' conditional fibers and acquiring the required signature.
+The anchor may depend on the squared images; such dependence is
+outside the fixed-anchor count. Its generation, joint selection,
+failed attempts and any recursive calls must have a paid expected
+bound. Once an eligible model is acquired, component extraction
+and torsion pooling already supply the readout. The new catalogue
+provides an actual polynomial local subroutine for this next step;
+it does not yet supply the smaller-child recurrence needed for
+a further complete bootstrap.
+
+A concrete next family is the
+[adaptive quadratic remainder source](adaptive-quadratic-remainder-source.md).
+Choose distinct positive lifts $C_i$ of the target squares and
+$h_i=T^2+(C_i+2)T+C_i$. The known unit $Y=T+1$ has norm $-1$,
+so $A\equiv-Y^{2e_i}\pmod{h_i}$ supplies the unit resultants.
+For every supplied lift/exponent tuple, exact integer linear
+completion and field testing have polynomial work in their full
+written size. Pair compatibility is a literal power test modulo
+$C_j-C_i$; common short exponents give a nonmonic anchor.
+The next proof target is a useful joint tuple choice, with the
+expanded exponent costs, failed tuples and conditional source law
+included. This is more specific than an unspecified norm oracle,
+and does not treat the tuple search as already acquired.

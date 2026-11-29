@@ -21666,3 +21666,221 @@ removes irreducibility from the joint source obligations. It does not
 acquire the resultant conditions, a sufficiently small component rank,
 or a successful candidate distribution. These remain the arithmetic
 conditions to establish for the growing anchor construction.
+
+## 276. One table for all quadratic norms
+
+Let $A\in\mathbb Z[T]$ be monic of degree $g\ge1$, with coefficients
+of absolute value at most $2^H$. We can construct the entire polynomial
+
+$$
+              \mathcal R_A(B,C)=\mathrm{Res}(A,T^2+BT+C)
+$$
+
+in polynomial bit work, uniformly in $g$ and $H$. This gives exact
+access to every quadratic norm through one shared table.
+
+Put $D=T^2+BT+C$. Process the coefficients of $A$ from highest
+to lowest, starting with $Q=U=V=0$. The next coefficient $a$ gives
+
+$$
+             Q'=TQ+U,\qquad U'=V-BU,\qquad V'=a-CU.
+$$
+
+The identity $A=QD+UT+V$ follows directly from Horner's rule.
+The scalar $E=V^2-BUV+CU^2$ is the product of the two values of
+$A$ at the roots of $D$, and hence equals $\mathcal R_A(B,C)$.
+It can be propagated without polynomial convolution:
+
+$$
+       E'=a^2+a[-BV+(B^2-2C)U]+CE.
+$$
+
+The coefficient one-norm $S=\|U\|_1+\|V\|_1$ satisfies
+$S'\le |a|+2S$. Thus $S<2^{H+g+1}$ and $\|E\|_1\le S^2$.
+The scalar recurrence gives total degree at most $g$.
+There are $O(g^2)$ coefficient positions, each with $O(H+g)$ bits.
+Using dense arrays and schoolbook integer arithmetic, the whole table
+costs $O(g^3(H+g)^2)$ bit operations.
+
+When $A(0)\ne0$, its coefficient of $B^g$ is $(-1)^gA(0)$.
+For each supplied integer $C$, rational polynomial factorization
+therefore finds every integer $B$ giving $E=1$ or $-1$, at most
+$2g$ possibilities, in polynomial work. This searches all $B$;
+it does not enumerate divisors of a coefficient. The next section
+also removes enumeration of the possible constants $C$ within a
+supplied bit bound.
+
+The compiler gives explicit unit certificates. With
+$r^*=V-BU-UT$,
+
+$$
+                    A r^*+D(U^2-Qr^*)=E.
+$$
+
+For $E=\pm1$, multiplying by that sign gives an integral Bezout
+identity equal to one. The initialized recurrence, root-product
+identity and this certificate are Lean-checked. The resultant
+identification, coefficient bounds and bit costs are ordinary proofs;
+their details are in the [compiler note](../notes/shared-quadratic-norm-search.md).
+
+## 277. All bounded quadratic unit atoms in polynomial work
+
+Suppose now that $g\ge2$ and $A$ has distinct real roots
+$\alpha_1,\ldots,\alpha_g$. Given a positive integer $L$, there
+is a deterministic algorithm, polynomial in $g,H,L$, which lists
+every pair of integers $(B,C)$ satisfying
+
+$$
+       |B|,|C|\le2^L,\qquad
+       \left|\prod_{j=1}^g(\alpha_j^2+B\alpha_j+C)\right|=1.
+$$
+
+The degree $g$ may grow. No unit basis, integer factorization or
+search through all coefficient lifts is supplied to the algorithm.
+
+Write $\ell_j(B,C)=\alpha_j^2+B\alpha_j+C$. On a convex region
+where all these affine forms have fixed nonzero signs, the function
+
+$$
+                         \Phi(B,C)=\sum_j\log|\ell_j(B,C)|
+$$
+
+is strictly concave. Indeed its Hessian is
+
+$$
+            -\sum_j\frac{(\alpha_j,1)(\alpha_j,1)^{\mathsf T}}
+                              {\ell_j(B,C)^2},
+$$
+
+which is negative definite: two distinct roots already give two
+independent vectors. At any integer point in the region, the norm
+is a nonzero integer, so $\Phi\ge0$.
+
+Consider the integer hull of a bounded rational polygon contained
+in such a region. A norm-one integer point must be a vertex.
+Otherwise it is a nontrivial convex combination of distinct integer
+vertices. Strict concavity would give its value of $\Phi$ strictly
+greater than their weighted mean, which is nonnegative. Its own
+value is zero, a contradiction.
+
+It remains to acquire suitable rational polygons without losing
+points near a root line. Let $U\ge1$ be an integer upper bound on
+all $|\alpha_j|$, and choose an integer $M\ge2$ bounding every
+$|\ell_j|$ on the entire real coefficient box. These bounds have
+$O(H+L)$ bits. Set $\delta=M^{-(g-1)}$. At any integer point
+with nonzero resultant,
+
+$$
+                          |\ell_j|\ge\delta\quad\text{for every }j,
+$$
+
+since the product has absolute value at least one and the other
+$g-1$ factors have absolute value at most $M$.
+
+Isolate and approximate each real root by a rational $a_j$ so that
+$\widetilde\ell_j=a_j^2+B a_j+C$ differs from $\ell_j$ by at
+most $\delta/4$ throughout the box. Polynomially many precision
+bits suffice. For each feasible sign pattern $\sigma$, retain
+
+$$
+       P_\sigma=\{(B,C)\text{ in the box}:
+                    \sigma_j\widetilde\ell_j(B,C)\ge\delta/2
+                    \text{ for every }j\}.
+$$
+
+Every nonzero-resultant integer point belongs to its corresponding
+polygon. Every zero-resultant point is excluded. Every real point
+of a retained polygon lies in the true sign region, with margin
+at least $\delta/4$. Thus strict concavity applies to the entire
+polygon and its integer hull.
+
+Only $O(g^2)$ sign patterns are feasible, as follows from the
+arrangement of the rational lines. Incremental polygon clipping
+constructs them without examining $2^g$ patterns. Their rational
+descriptions have polynomial bit length.
+The integer hull of a rational polygon has polynomially many
+vertices, and all of them can be enumerated in polynomial time in
+dimension two. This is the fixed-dimensional enumeration theorem
+of [Cook, Hartmann, Kannan and McDiarmid, Theorem 2.1 and Remark 2.4](https://www.math.uwaterloo.ca/~bico/papers/ippoints.pdf).
+Apply that algorithm to every retained polygon, evaluate the exact
+norm table at the resulting vertices, and keep precisely the values
+$1$ and $-1$. The vertex argument proves completeness.
+
+No logarithm is evaluated by the algorithm. Root isolation, rational
+clipping, integer-hull enumeration and exact filtering all have
+polynomial bit cost. The [full proof](../notes/bounded-quadratic-unit-catalogue.md)
+records their input sizes, the treatment of lower-dimensional hulls,
+and the distinction between the ordinary geometric proof and the
+finite Lean margin statements.
+
+## 278. What the catalogue changes in the source construction
+
+The preceding theorem acquires every bounded-height quadratic atom
+for a supplied totally real anchor. It closes the real irreducible
+branch as well as the simpler branches. Separately, the
+[branch reduction](../notes/quadratic-atom-branch-reduction.md)
+lists all nonreal unit quadratics and all reducible atoms admissible
+in a no-real-root completion without a coefficient cutoff.
+
+For an even-degree Gram anchor, every negative-value interval of
+$A$ lies between its extreme roots. For $g<2s$, if
+$F=\prod_{i=1}^s h_i-A$ has no real roots, then it is monic of
+degree $2s$ and $F>0$ on the real line.
+At every real root $\rho$ of an atom, $A(\rho)<0$. Both roots of
+each real quadratic atom are therefore bounded by the anchor's
+spectral interval. For Gram diagonal lifts at most $N+2$, their
+coefficient bits are $O(n)$. The new catalogue, together with the
+nonreal branch, consequently covers every admissible quadratic atom
+for this even-degree completion. An odd-degree anchor has an
+unbounded negative interval, so its unrestricted real branch needs
+a separate height argument.
+
+This also determines how the source must change. Fix an anchor
+and a coefficient-bit bound before drawing the product-split square
+images, with $s\ge2$. Let $\mathcal C_A$ be the acquired catalogue,
+and let $V_A$ be its constant residues modulo $N$. Conditional on
+the anchor, each split target is uniform in $\mathrm{QR}_N$, even
+though the targets jointly satisfy a product constraint. Hence
+
+$$
+       \Pr(R_1\in V_A\mid A)
+             =\frac{|V_A\cap\mathrm{QR}_N|}{|\mathrm{QR}_N|}
+             \le\frac{|\mathcal C_A|}{|\mathrm{QR}_N|}.
+$$
+
+Every completion using all targets requires this event. For
+polynomial description bounds the numerator is polynomial, whereas
+$|\mathrm{QR}_N|=(p-1)(q-1)/4\ge N/9$ for distinct odd primes.
+Thus merely restarting that fixed-anchor source does not give a
+polynomial expected construction, even though its entire local
+search is now polynomial.
+
+The next construction must couple the public anchor and square
+images while preserving the conditional private-root law, then
+acquire a compatible family with the required signature. The
+catalogue is an available polynomial subroutine for such a
+construction. Its source-rate restriction applies to the stated
+order of sampling; it places no bound on an anchor chosen from the
+public target tuple. The complete bootstrap still needs a bound on
+this joint acquisition, including retries and any recursive calls.
+
+One concrete adaptive family starts from the public squares and chooses
+distinct positive lifts $C_i\equiv R_i\pmod N$. Put
+
+$$
+                 h_i=T^2+(C_i+2)T+C_i,\qquad Y=T+1.
+$$
+
+Modulo $h_i$, the identity $Y(Y+C_i)=1$ exhibits a unit of norm
+$-1$. For supplied nonnegative exponents $e_i$, the remainder
+$A\equiv-Y^{2e_i}\pmod{h_i}$ therefore forces norm one and the
+required negative signs at both real roots. For fixed lifts and
+exponents, these equations, monicity, degree $g<2s$, and
+$A(0)\equiv\prod_iR_i\pmod N$ form an integer linear system.
+It acquires the unique possible anchor or rejects in polynomial
+work in the expanded data. The
+[adaptive remainder construction](../notes/adaptive-quadratic-remainder-source.md)
+pays that work and the field tests. It leaves a specific next
+choice: acquire the lifts and exponents jointly at a useful rate.
+One common exponent with $2e<2s$ cannot suffice, since its unique
+low-degree anchor would be the nonmonic polynomial $-Y^{2e}$.

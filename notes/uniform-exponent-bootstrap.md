@@ -271,3 +271,30 @@ Section 1, or construct a smaller-parameter acquisition with a paid
 recurrence such as Section 2 or 3. A slower-growing unbounded exponent
 would already be a substantive improvement, but the present note
 does not assert an acquired step below the one-third scale.
+
+## 6. A polynomial operation acquired inside the proposed next stage
+
+The [bounded quadratic catalogue](bounded-quadratic-unit-catalogue.md)
+now solves one growing-degree task uniformly: for a supplied simple
+totally real anchor, it lists every quadratic unit atom within a
+coefficient-bit bound in polynomial work. This replaces the numerical
+search through all coefficient lifts. The reduction is substantive:
+strict concavity puts every eligible lattice point among polynomially
+many vertices of certified two-dimensional integer hulls.
+
+This does not yet instantiate a smaller-child recurrence from Sections
+2--4. For the Gram source with an anchor chosen before fresh product-split
+square targets, even the complete catalogue has only polynomially many
+possible images. Its target-hit probability is therefore at most
+$\mathrm{poly}(n)/|\mathrm{QR}_N|$ when all description bounds are
+polynomial. Repeating that source would retain an exponential expected
+acquisition cost.
+
+The next arithmetic operation must instead couple the public anchor
+to the square images, retain a complete conditional private-root fiber,
+and acquire a compatible low-rank completion. The catalogue can then
+be used as an actual polynomial subroutine. Any proposed recursive
+version must also give the smaller parameter and the conditional
+number of calls, so that its whole work enters one of the recurrences
+above. Local polynomial enumeration and a paid global bootstrap are
+distinct steps.

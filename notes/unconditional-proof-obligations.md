@@ -91,6 +91,19 @@ a component with the retained images or returns a factor. An odd-degree
 original polynomial does not ensure an odd-degree selected component;
 use the general pooling bound unless that degree is checked separately.
 
+The [complete bounded quadratic catalogue](bounded-quadratic-unit-catalogue.md)
+now acquires every unit-resultant atom for a supplied simple totally
+real anchor in polynomial work in degree and coefficient bits.
+It replaces the lift search by two-dimensional integer-hull enumeration.
+For polynomial bounds its output has polynomial size, so an anchor
+fixed before fresh uniform product-split images has exponentially
+small probability of matching a required target. The next obligation
+is a joint anchor-and-image source with the retained private-root law,
+compatible signature and a paid expected acquisition bound. This
+can use the catalogue as a polynomial subroutine; no smaller-child
+recurrence or improved complete exponent follows until the joint
+source is acquired.
+
 An alternative task is to acquire the same factored-ideal annulus restricted
 to smooth reduced squares more cheaply, preserving the full squaring
 fibers. The [specific integer count](polynomial-critical-step.md#14-class-squares-and-the-next-integer-contraction)

@@ -1804,7 +1804,27 @@ separates these eight declarations from the Gram determinant and
 spectrum interpretation, conditional sampling laws, product split,
 component extraction and bit costs.
 
-The library now has 263 theorem-bearing modules
+## Quadratic norm compilation and certified margins
+
+[QuadraticNormCompiler](Wimmelbilder/QuadraticNormCompiler.lean)
+constructs the actual Horner quotient and remainder for an arbitrary
+coefficient list, propagates its quadratic norm, and builds an integral
+Bezout certificate from a unit norm value. Its seven declarations are
+described in the [compiler scope](../notes/quadratic-norm-compiler-formalization.md).
+
+[NormMarginCells](Wimmelbilder/NormMarginCells.lean) derives a factor
+gap from a nonzero integral product and bounds the literal quadratic
+approximation error. Its eleven declarations prove retention of
+nonzero products and exclusion of zeros by the offset halfspaces.
+The [margin scope](../notes/norm-margin-cells-formalization.md)
+distinguishes these finite statements from root isolation, strict
+concavity, integer-hull enumeration and all polynomial bit costs.
+The ordinary [catalogue theorem](../notes/bounded-quadratic-unit-catalogue.md)
+combines these ingredients to acquire every bounded quadratic unit
+atom for a simple totally real anchor; its complete complexity
+theorem is not attributed to Lean.
+
+The library now has 265 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

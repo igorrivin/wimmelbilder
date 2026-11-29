@@ -148,6 +148,25 @@ factorization and modular gcds acquire a usable component or a factor
 of $N$. The component ranks, and the acquisition cost of obtaining the
 unit resultants and root profile, still have to meet the stated bounds.
 
+The [bounded quadratic catalogue](bounded-quadratic-unit-catalogue.md)
+now completes the local atom search for every simple totally real
+anchor, in polynomial work even in growing degree. Integer-hull
+vertices replace enumeration of all coefficient lifts. For even
+Gram degree, the real-root profile bounds all admissible real atoms
+in a polynomial-bit box; the remaining nonreal atoms also have a
+polynomial complete catalogue.
+
+This moves the immediate target to the joint source. An anchor
+fixed before fresh uniform product-split targets admits a prescribed
+target with probability at most the polynomial catalogue size divided
+by $|\mathrm{QR}_N|$. A useful construction must couple the anchor
+and public images, retain the conditional private-root fibers and
+acquire a compatible signature with a paid rate. The local search
+and field extraction are available operations. A new recursive
+improvement must now price this joint construction and its actual
+smaller parameter; it cannot infer a lower complete exponent from
+the local catalogue alone.
+
 There is now a second way to finish the represented rows:
 [pool their residual ideals](gcd-free-ideal-refinement.md). Saturation
 and coprime ideal refinement acquire the exact valuation kernel in

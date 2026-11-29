@@ -261,3 +261,5 @@ import Wimmelbilder.TwoStarSelection
 import Wimmelbilder.OddPowerQuadraticNorm
 import Wimmelbilder.TorsionImagePooling
 import Wimmelbilder.TridiagonalGramAnchor
+import Wimmelbilder.QuadraticNormCompiler
+import Wimmelbilder.NormMarginCells
