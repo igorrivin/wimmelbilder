@@ -32,11 +32,16 @@ A bit-reversed middle-layer grouping now counts each side's entire
 support in polynomial bit work and samples it exactly in polynomial
 expected bit work.
 Its carry sum uses at most 112 states; the exponentially large digit
-alphabet is handled by bounded-composition formulas. Enforcing both
-sides' input-digit constraints also has a direct polynomial constructor.
-The [remaining join](notes/bit-reversed-boundary-support.md) couples
-these carry counts through the shared product coefficients. Its total
-expected contraction cost is the next theorem to establish.
+alphabet is handled by bounded-composition formulas. The
+[transform join](notes/alternating-carry-join-sampling.md) now enforces
+both sides' forward and middle-layer equalities on shared inputs.
+Smaller coefficient and carry ranges retain every global solution;
+each permitted input has the same number of carry completions.
+This gives a polynomial-time exact partial-join count and polynomial
+expected uniform sampling. Its auxiliary carry choices use
+$O(n^{3/4}+\sqrt n\log n)$ bits. The inverse-transform outputs and
+crossing carries still have to agree; their joint contraction is
+the next theorem to establish.
 
 A separate factor-only route has one continuing child at each step.
 A normalized interpolation polynomial identifies the parity of the

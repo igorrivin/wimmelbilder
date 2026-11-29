@@ -1533,7 +1533,18 @@ and the bound of six on the carry used by the column counter. Its
 eight finite statements from the ordinary 112-state count, exact
 sampler, bit-cost proof and source-specific boundary bijection.
 
-The library now has 239 theorem-bearing modules
+[BoundedResidueFiber](Wimmelbilder/BoundedResidueFiber.lean) constructs
+the actual quotient/remainder bijections for half-open and inclusive
+integer windows. Their cardinalities give the constant progression
+choices and the single-endpoint correction used in the alternating
+carry join. It also checks preservation of the global coefficient-based
+carry bound and of the smaller rectangular carry range. Its
+[scope](../notes/bounded-residue-fiber-formalization.md) leaves the
+source-specific pairing, endpoint masks, full partial-join count,
+exact sampling and bit costs ordinary. Nine declarations, including
+the two explicit bijections, are checked.
+
+The library now has 240 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

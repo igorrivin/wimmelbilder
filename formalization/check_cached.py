@@ -250,6 +250,7 @@ MODULES = (
     'SquareZeroMarkedMoment',
     'UnitDifferenceInterpolation',
     'BoundedCarryRun',
+    'BoundedResidueFiber',
 )
 
 

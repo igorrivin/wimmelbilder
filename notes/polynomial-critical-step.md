@@ -282,5 +282,91 @@ the probability of any event by at most a factor two. Thus these
 particular local samplers do not supply polynomial expected common-
 boundary rejection. Those event bounds do not limit other use of
 the decoded inputs, adaptive conditioning or exact joint contraction.
-The next proof must acquire the displayed shared-input sum or a
-useful continuation of it with a proved complete expected-work bound.
+Section 9 acquires a continuation of this shared-input contraction.
+The final message agreement remains separate.
+
+## 9. Both transform sides can now be joined and sampled
+
+The [alternating carry construction](alternating-carry-join-sampling.md)
+closes the next input-dependent operation. Retain the actual convolution
+coefficients at positions $j=j_1+Aj_2$ with
+$j_1\equiv j_2\pmod2$, and restrict the remaining coefficient and
+incoming-carry choices to
+
+$$
+                   0\le c<LB^2,\qquad 0\le\kappa<2LB.
+$$
+
+All global multiplication settings survive: actual coefficients are
+at most $L(B-1)^2$, and their actual carries are at most $L(B-1)$.
+The smaller boxes are also closed under the carry recurrence for
+every generated local state.
+
+A free coefficient followed by a fixed one must satisfy one residue
+condition modulo $B^2$, with exactly $L$ permitted lifts. For the
+opposite order, each nonfinal free coefficient enforces its own
+digit and the next fixed digit; it again has exactly $L$ lifts.
+The final free position has $LB$ lifts. Consequently every interior
+run has exactly $2B L^{h+1}$ states, independently of its fixed
+coefficients. The first run has $B L^h$ states precisely when
+$p_0q_0\equiv N\pmod B$.
+
+The last run has only zero target digits and a zero outgoing carry.
+It is possible exactly when its pinned odd-index product coefficients
+vanish, and then its carry state is unique. Splitting both input digit
+lists into even and odd parts reduces that condition to two independent
+leading-zero constraints. Each has $h$ disjoint boxes and count
+
+$$
+                        Z=B^{L-h}(hB-h+1).
+$$
+
+These boxes leave $p_0,q_0$ free. Choosing odd $p_0$ and setting
+$q_0=[Np_0^{-1}]_B$ imposes the initial condition directly. Thus the
+common input mask $\mathcal M$ has an acquired exact count and
+uniform sampler with
+
+$$
+ K=|\mathcal M|=\frac{Z^2}{2B},\qquad
+ D=D_0D_1=B L^h(2B L^{h+1})^{A-2}.
+$$
+
+Every permitted input pair has exactly $D$ carry completions. The
+partially joined network therefore has exact count $KD$, with no
+remaining normalization over input digits for this operation. Its
+first-input moment is also acquired by summing elementary digit
+moments over the $h^2$ box pairs. Exact counting takes polynomial
+bit work, and exact uniform sampling takes polynomial expected bit
+work for each fixed $N$.
+
+The generator actually gives a bijection from
+$\mathcal M\times\{0,1\}^{d}$ to these partial states, where
+
+$$
+ d=\log_2D=(A-1)L+(L+h-2)\log_2L+(A-2)
+             =O(n^{3/4}+\sqrt n\log n).
+$$
+
+All FA-to-MID and MID-to-IB equalities are imposed on the shared
+input pair. The external IB-to-carry message ends and the crossing
+carry ends are still separate. Their agreement is the next
+contraction. The input mask remains exponential, so the smaller
+carry cube is not an overall factoring-time bound.
+
+The original wider coefficient law also has an acquired exact sampler.
+For each side its conditional fiber lies between a known baseline
+independent of the input pair and twice that baseline. A proposal from $\mathcal M$,
+weighted by the two exact carry counts, accepts with probability at
+least $1/4$. Sampling the fibers after acceptance gives the original
+partial-join law without computing its exact normalizer. This is
+another proved polynomial expected operation, not a claim about
+the probability of the final equality tests.
+
+One possible next order joins the carry chain first. For supplied
+input digits, each restricted coefficient has three base-$B$ digits,
+the top one below $L$. The full carry equality is then an acquired
+three-state positive transfer, with all fixed convolution digits
+retained. Its matrix entries still depend on the same shared input
+digits. The next theorem must contract that dependence together
+with the remaining IB agreement, or otherwise give a complete
+verified-attempt cost-to-success bound.

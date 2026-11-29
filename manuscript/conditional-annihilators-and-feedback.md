@@ -18011,3 +18011,151 @@ common-boundary rejection. The gain is a polynomial exact aggregate
 and conditional construction for one side; the remaining task is
 to contract the shared input-dependent counts without enumerating
 their digit assignments.
+
+## 240. The two transform sides have an acquired joint distribution
+
+The next join in Section 239 can be completed without enumerating the
+input pairs. We first restrict the auxiliary coefficient and carry
+ranges while retaining every global multiplication setting. Write
+$A=2h$, $L=2h^2$, $B=2^L$ and $W=L^2$. For candidate inputs
+$P,Q<B^L$, their convolution coefficients satisfy
+
+$$
+ f_j(P,Q)=\sum_{u+v=j}p_uq_v\le L(B-1)^2<LB^2.
+$$
+
+Their actual carries, started at zero, satisfy $\kappa_j\le L(B-1)$.
+Indeed the sum of this carry bound and the coefficient bound is
+$LB(B-1)$, and division by $B$ preserves the bound. We may therefore
+restrict each still-free coefficient to $[0,LB^2)$ and each free
+incoming run carry to $[0,2LB)$. These ranges also remain closed
+under every local update, since
+$\kappa+c<2LB+LB^2\le B(2LB)$.
+
+In a carry block of color $\gamma$, consistency with the actual MID
+outputs fixes coefficient $i$ when $i\equiv\gamma\pmod2$. The
+remaining coefficient slots are free. Suppose a free coefficient
+$x$ is followed by a fixed coefficient $f$, with entering carry
+$\kappa$ and prescribed digits $a,b$. Both digit conditions are
+equivalent to
+
+$$
+                  x\equiv a+Bb-\kappa-Bf\pmod{B^2}.
+$$
+
+Every residue has exactly $L$ representatives in $[0,LB^2)$.
+Thus a run with $h$ such pairs and free endpoints has exactly
+
+$$
+                         R_{\mathrm{run}}=2B L^{h+1}
+$$
+
+states. Each choice leaves the same number of continuations; the
+fixed coefficients and target digits do not change that count.
+
+For the opposite order, first impose the required residue of the
+incoming carry, giving $2L$ choices. Each nonfinal free coefficient
+enforces its own digit and the next fixed digit, again leaving $L$
+choices. The last free coefficient has only one digit condition,
+leaving $LB$ choices. The same count $R_{\mathrm{run}}$ follows.
+If the incoming carry is pinned to zero, the initial fixed digit
+must already match; on that condition the count is $B L^h$.
+These are explicit arithmetic-progression choices. The actual
+[residue bijections and carry bounds](../notes/bounded-residue-fiber-formalization.md)
+are Lean-checked; the source-specific pairing and complete count
+are ordinary proofs.
+
+It remains to determine which input pairs meet the two endpoint
+conditions. The first block is possible precisely when
+$p_0q_0\equiv N\pmod B$. Since $N$ is odd, choose odd $p_0$ and
+set $q_0=[Np_0^{-1}]_B$. All other digits remain free at this step.
+
+The last block begins at $2L-A\ge L$, so every prescribed digit
+there is zero. Its final carry is zero. Nonnegativity forces its
+incoming carry and all its coefficients to be zero as well. It is
+therefore possible exactly when the pinned odd coefficients at
+indices $2L-A+1,2L-A+3,\ldots,2L-1$ vanish, and its state is then
+unique.
+
+Split each input into even and odd digit lists of length $t=L/2=h^2$.
+The last condition concerns the two independent cross pairs
+$(P_{\mathrm{even}},Q_{\mathrm{odd}})$ and
+$(P_{\mathrm{odd}},Q_{\mathrm{even}})$. In each pair, the numbers
+$a,b$ of leading zero digits must satisfy $a+b\ge r$, where
+$r=h-1$. Assign leading-zero count $t$ to a zero list. The condition
+is the disjoint union of $a\ge r$ and the $r$ cases
+$a=i$, $b\ge r-i$ for $0\le i<r$. Its exact count is
+
+$$
+ Z=B^{2t-r}+r(B-1)B^{2t-r-1}
+     =B^{L-h}(hB-h+1).
+$$
+
+These boxes constrain only parity-list positions at least
+$t-r=h^2-h+1\ge1$. The lowest digits $p_0,q_0$ remain free,
+so the odd-inverse choice imposes the first condition independently.
+The common input mask $\mathcal M$ consequently has count
+
+$$
+                         K=|\mathcal M|=\frac{Z^2}{2B}.
+$$
+
+All these integers have polynomial bit length. Choosing a box by
+its explicit count, filling its free digits, and applying the odd
+inverse gives an exact uniform sampler for $\mathcal M$ in polynomial
+expected bit work. No candidate input loop is used.
+
+There are $A$ carry blocks in total. The first contributes $B L^h$,
+the last contributes one, and each of the other $A-2$ blocks
+contributes $R_{\mathrm{run}}$. Thus every input pair in $\mathcal M$
+has exactly
+
+$$
+ D=B L^h(2B L^{h+1})^{A-2}
+     =2^{A-2}B^{A-1}L^{L+h-2}
+$$
+
+carry completions. This proves the acquired partial-join count
+$KD$. The samplers above and the progression choices produce the
+exact uniform law on these states. Their total expected bit work
+is polynomial for every fixed $N$.
+
+The first-input moment is also explicit. In each of the $h^2$ box
+pairs, the lowest $P$ digit has mean $B/2$ under the uniform odd
+law. Each other $P$ digit is zero, uniform in $[0,B)$, or uniform
+in $[1,B)$, with mean respectively $0$, $(B-1)/2$ or $B/2$.
+Multiply the place-weighted mean by that box's exact count and by
+$D$, then sum the box pairs. The inverse determining $q_0$ does
+not change the marginal distribution of $p_0$.
+
+Because $B$ and $L$ are powers of two, the progression choices give
+an explicit bijection from $\mathcal M\times\{0,1\}^d$ to the
+partial states, with
+
+$$
+ d=\log_2D=(A-1)L+(L+h-2)\log_2L+(A-2)
+       =O(n^{3/4}+\sqrt n\log n).
+$$
+
+The [complete construction](../notes/alternating-carry-join-sampling.md)
+also samples the original wider coefficient law exactly. Removing
+only the endpoint $B^4$ gives an input-independent baseline fiber
+on each side. Restoring it adds one to the two-digit or one-digit
+residue count exactly when the required residue is zero; the
+baseline counts are $B^2$ and $B^3$. The product increase is less than two on each side,
+uniformly over all input pairs in its mask. Proposing a uniform
+common-mask input and accepting proportionally to the two acquired
+fiber counts therefore has acceptance at least $1/4$. Sampling
+the carry fibers after acceptance gives the original partial-join
+law without its exact normalization sum. This extension has
+polynomial expected bit work too.
+
+The scope of the join is precise. Both sides now use the same full
+input pair, every FA-to-MID message agrees, and every IB gate
+receives its actual full MID vector. The remaining external
+IB-to-carry ends and crossing-carry ends are still separate values.
+Imposing their equality leaves the four full multiplication settings;
+that contraction and its marked moment have not yet been acquired
+in polynomial work. The input mask is still exponentially large,
+so the bound on the auxiliary carry cube is not a total factoring
+bound.

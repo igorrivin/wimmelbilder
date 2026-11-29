@@ -57,14 +57,24 @@ marked sampling has polynomial expected bit cost. The carry counter
 has at most 112 states and
 handles prescribed coefficients too. A further direct restriction
 enforces both sides' FA digit constraints, removing more than
-$2^{3W}$ auxiliary choices without rejection. The next join fixes
-half of each owned run's coefficients to the actual convolution of
-the shared input digits. Conditional run counts are acquired; their
-sum over those shared digits, followed by the remaining boundary
-agreement, is the current contraction target. The acquired uniform
-and canonical-mark samplers still have exponentially small global
-compatibility probability, so their polynomial local cost alone
-does not improve the total factoring bound.
+$2^{3W}$ auxiliary choices without rejection.
+
+The [transform join](alternating-carry-join-sampling.md) now sums the
+next input-dependent carry fibers for both sides. Restricting free
+coefficients to $[0,LB^2)$ and incoming carries to $[0,2LB)$ retains
+all global solutions. Alternating residue constraints give exactly
+the same fiber size for every input in an explicitly counted mask.
+All FA-to-MID and MID-to-IB equalities are then imposed, with a
+polynomial exact partial-join count and polynomial expected uniform
+sampling. The auxiliary carry choices have
+$O(n^{3/4}+\sqrt n\log n)$ bits. A separate exact sampler for the
+original wider ranges accepts with probability at least $1/4$.
+
+The next task is the agreement of the actual IB outputs with the
+remaining carry inputs, together with carries crossing run boundaries.
+These equalities have not been folded into the acquired partial-join
+count. The input mask is still exponentially large, so the reduced
+carry dimension does not itself improve the overall factoring bound.
 
 ## 1. Public initialization
 
