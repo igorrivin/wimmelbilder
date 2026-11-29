@@ -131,8 +131,11 @@ bounds and the separate conditional targets.
 An [exact one-point field sampler](notes/planted-smooth-value-field-source.md)
 now chooses a factored smooth value first and reconstructs the
 coefficients in polynomial expected work, with a proved conditional
-distribution. The next source construction must preserve this control
-for several useful values in the same field.
+distribution. The [two-point extension](notes/planted-two-smooth-values.md)
+does the same for two compatible values in one field. Its input points
+must have a supplied smooth determinant, or a determinant equal to the
+incoming parent times a smooth integer. Acquiring such useful pairs
+and controlling their shared relation rank are the next source estimates.
 
 Square certification now has a [shared-atom replacement](notes/s-unit-relation-readout.md).
 Signed descent cancels all good large ideal valuations exactly. An acquired

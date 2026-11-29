@@ -310,13 +310,24 @@ uniform eligible-point draw, the actual top-count second moment
 bounds the new bad-field probability by a polynomial factor
 times the square root of its raw probability.
 
-The next arithmetic checkpoint is several useful values in one field.
-The exact affine coefficient lattice is computable, but its bounded
-fiber and the joint smooth-value distribution still need an acquired
-sampler. A second point already imposes a determinant congruence.
-Sampling a new field for each relation does not automatically retain
-the shared column count or the old pool distribution. This is the
-specific extension to test before any new complete-cost claim.
+The [two-point extension](planted-two-smooth-values.md) now acquires
+the bounded coefficient fiber and its exact conditioned law for
+supplied separated points with compatible factored targets. The
+primitive quadratic kernel gives a triangular sampler with fixed
+acceptance lower bound $67584^{-128}/4$. For a common internal parent,
+$\Delta=\ell\delta$ and targets $\Delta z_i$ leave smooth quotients
+$F(P_i)/\ell=\delta z_i$.
+
+The next paid estimate is the
+[actual point-pair acquisition](planted-point-pair-acquisition.md).
+Fixing the first point and the oriented determinant determines at most
+one second point in the retained denominator interval. Its second
+rational numerator must still be smooth. A bound for this joint event
+must precede a shared-field relation-rank estimate under the new
+conditional law. Neither the single-field second moment nor the old
+pool theorem transfers automatically. Growing the number of planted
+values also requires a new bound; the two-point constant is not such
+a bound.
 
 The current dense-block refinement is the
 [interleaved gcd-repair source](interleaved-gcd-repair-source.md).

@@ -316,6 +316,7 @@ MODULES = (
     'BalancedBandWords',
     'BroadBandLedger',
     'PaddedCoefficientFiber',
+    'TwoPointCoefficientKernel',
 )
 
 

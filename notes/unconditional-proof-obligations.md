@@ -361,13 +361,19 @@ The [exact one-point field source](planted-smooth-value-field-source.md)
 now avoids algebraic smoothness rejection for one supplied rational
 point. It preserves the original conditional coefficient law and
 has polynomial expected cost; a paid eligible-point mixture has a
-proved single-field second-moment comparison. The remaining
-construction must couple several useful values in one field,
-including their determinant congruences and bounded coefficient
-fiber, and retain an adequate shared relation-rank bound.
-The finite digit identities are formalized; no larger source rate
-or complete complexity improvement follows from the one-point
-construction alone.
+proved single-field second-moment comparison. The
+[two-point source](planted-two-smooth-values.md) now acquires the
+joint coefficient fiber for compatible factored values at supplied
+separated points, with polynomial expected work and exact conditional
+law. Its same-parent variant permits $\Delta=\ell\delta$ and smooth
+quotients after dividing by $\ell$.
+
+The remaining estimates concern acquiring those
+[eligible point pairs](planted-point-pair-acquisition.md), retaining
+useful relation rank under the new field law, and charging all columns.
+The fixed two-point construction does not assert polynomial dependence
+on a growing number of prescribed points. These source estimates must
+be proved before replacing any term in the complete recursive bound.
 
 The [uniform-bootstrap criterion](uniform-exponent-bootstrap.md)
 now makes one stronger recurrence explicit. Polynomial multiplicity

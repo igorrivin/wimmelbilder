@@ -487,10 +487,22 @@ work. Its padded residue choices have a degree-independent acceptance
 bound. The actual point-mixture density and top second moment also
 bound a single planted field's bad-event probability by a polynomial
 factor times the square root of its raw probability.
-The next checkpoint is a joint sampler for several prescribed
-relations in that same field, with the determinant congruences,
-coefficient-box restrictions and full column cost retained.
-The single-field result supplies no whole-pool comparison by itself.
+The [two-point construction](planted-two-smooth-values.md) completes
+this coefficient-sampling step for two supplied separated points.
+It proves the full evaluation lattice, a unique multiplier class
+modulo $|G(P_1)G(P_2)|$, and constant expected-restart cost for the
+actual coefficient box. Smooth determinant multiples give compatible
+targets. For points with a common internal parent $\ell$, the
+permitted determinant is $\ell\delta$ with $\delta$ smooth, so the
+required quotients retain their smoothness.
+
+The [point-pair reduction](planted-point-pair-acquisition.md) identifies
+the next arithmetic estimate: a useful rate for the exact second
+numerator and determinant conditions, including all failed work.
+After that comes a joint field-law and relation-rank estimate with
+the full column cost. This is a sequence of distinct estimates.
+The two-point sampler alone neither lowers that column count nor
+supplies a bound for a growing number of values in one field.
 
 The [shared-atom S-unit construction](s-unit-relation-readout.md)
 now replaces square certification and avoids expanding signed row

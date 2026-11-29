@@ -29162,3 +29162,169 @@ above also cannot be multiplied over a growing pool for free.
 The complete bound of Section 356 is unchanged. The new result
 is the acquired one-point source and its exact distribution,
 with the finite arithmetic formalized in Lean.
+
+## 359. Two prescribed smooth values in one field
+
+The preceding construction extends to two supplied points in the
+same coefficient window. The compatibility condition can be met
+before drawing coefficients, and the number of coefficient restarts
+has a bound independent of the degree.
+
+Retain the source
+
+$$
+ F=F_0+2w\widehat F+2G R_c,\qquad
+ G(X,Y)=QX-rY,\qquad \widehat F(r,Q)=N.
+$$
+
+Put $m=d-1$, and supply primitive positive points $P_i=(a_i,b_i)$.
+Write $\rho_i=a_i/b_i$, $G_i=G(P_i)$ and
+$\Delta=|a_1b_2-a_2b_1|$. The finite hypotheses include
+
+$$
+ 0<\rho_i\le11/12,\qquad
+ |\rho_1-\rho_2|\ge1/128,\qquad
+ \Delta\text{ odd},\qquad \gcd(N,G_1G_2)=1.
+$$
+
+The [complete construction](../notes/planted-two-smooth-values.md)
+states the central-value and window guards and proves that the
+original source windows satisfy the latter. The separation and
+determinant conditions are additional inputs.
+
+Choose targets $v_i=\Delta z_i$, with $z_i$ odd and smooth,
+from the specified central shells. A supplied smooth factorization
+of $\Delta$ makes the full values smooth. There is a useful second
+case: if both points belong to one internal parent $\ell$ and
+$\Delta=\ell\delta$, with both $\delta$ and $z_i$ $y$-smooth
+for $y<\ell$, then
+
+$$
+                   F(P_i)/\ell=\delta z_i
+$$
+
+is smooth and the incoming valuation is exactly one. Thus a common
+parent does not exclude the construction. Raw root congruences and
+the later content and ideal-admission tests remain distinct.
+
+Here is the integral compatibility argument. Let $\mathcal H_e$
+be the degree-$e$ integral homogeneous forms, for $e\ge1$, and let $\Gamma_e$
+be their simultaneous evaluation image at $P_1,P_2$. A unimodular
+change of coordinates sends these points to $(u,\pm\Delta)$ and
+$(1,0)$, with $\gcd(u,\Delta)=1$. Hence
+
+$$
+ \Gamma_e=\{(x_1,x_2)\in\mathbb Z^2:
+                         x_1\equiv u^e x_2\pmod\Delta\}.
+$$
+
+The kernel, for $e\ge2$, consists exactly of
+$L_1L_2\mathcal H_{e-2}$, where $L_i=b_iX-a_iY$.
+The map induced by evaluation at $(r,Q)$ gives
+
+$$
+ \Gamma_d/\mathrm{diag}(G_1,G_2)\Gamma_m
+                          \simeq\mathbb Z/|G_1G_2|\mathbb Z.
+$$
+
+Indeed two realizing forms differ by $L_1L_2S$, whose value
+at $(r,Q)$ is $G_1G_2S(r,Q)$. Evaluation there is onto because
+$\gcd(r,Q)=1$. Subtracting such a product proves the kernel
+assertion. This also handles common factors of $G_1,G_2$.
+
+Oddness makes $(v_1-F_0(P_1),v_2-F_0(P_2))/2$ belong to
+$\Gamma_d$. Since $N$ is a unit modulo $|G_1G_2|$, there is
+exactly one permitted class for $w$ modulo that product.
+Integer normal form acquires it and a particular coefficient
+solution $c^{(0)}$. Every remaining solution is uniquely
+
+$$
+ R_c=R_{c^{(0)}}+
+       (\beta X^2-\zeta XY+\chi Y^2)S,
+$$
+
+where $\beta=b_1b_2$, $\zeta=b_1a_2+a_1b_2$ and
+$\chi=a_1a_2$. If $S=\sum_{j=0}^{m-2}u_jX^{m-2-j}Y^j$,
+the free coefficients are chosen successively using
+
+$$
+ c_j=c^{(0)}_j+\beta u_j-\zeta u_{j-1}+\chi u_{j-2},
+ \qquad u_{-2}=u_{-1}=0.
+$$
+
+The [Lean companion](../notes/two-point-coefficient-kernel-formalization.md)
+derives this convolution from the literal quadratic polynomial,
+proves preservation of both finite homogeneous evaluations and the
+two terminal coefficient formulas, and proves uniqueness of the
+integer quotient states and padded indices. The integral evaluation
+lattice and the following probability and cost arguments remain
+ordinary proofs.
+
+At each stage a padded residue interval with exactly
+$K=\lceil(2H+1)/\beta\rceil$ indices covers every allowed
+coefficient. The last two coefficients are forced and checked.
+The multiplier uses $K_w=\lceil W/|G_1G_2|\rceil$ indices.
+Every accepted original tuple has exactly one path and trial mass
+
+$$
+             \frac1{|\mathcal V_1||\mathcal V_2|K_wK^{m-1}}.
+$$
+
+Restarts therefore produce exactly
+$\nu_g\mid\{F(P_1)\in\mathcal V_1,\ F(P_2)\in\mathcal V_2\}$.
+The accepted values have the corresponding fiber weights.
+The points are held fixed through these restarts.
+
+For the acceptance bound, restrict the last
+$\min(m-1,128)$ free coefficients to $|c_j|\le H/22528$.
+Their contribution and the earlier geometric tail leave normalized
+residuals $|R_i|<3H/2048$. The final system is
+
+$$
+                  \rho_i c_{m-1}+c_m=R_i.
+$$
+
+The slope separation gives $|c_{m-1}|,|c_m|<3H/8$.
+Successive conditional bounds for the padded choices then give
+
+$$
+                       p_2\ge\frac14\,67584^{-128}.
+$$
+
+The factored target draws have polynomial expected work under the
+stated smooth-shell guards; all subsequent arithmetic has polynomial
+bit cost in the expanded input. The constant lower bound on acceptance
+charges every failed trial and proves polynomial expected work for
+this two-value conditioned source.
+
+The derivative gate also has a direct bound under this law.
+Changing the last free index adds $2GL_1L_2Y^{d-3}$ to $F$.
+At $rQ^{-1}\pmod N$ its derivative changes by
+$2G_1G_2Q^{-1}$, a unit. With $K<N$, at most one index gives
+zero derivative modulo $N$, so this rejection has probability at
+most $1/(Kp_2)$ after successful coefficient sampling.
+
+The [pair-acquisition reduction](../notes/planted-point-pair-acquisition.md)
+identifies what the construction now needs. For fixed $P_1$ and
+an oriented determinant $D$, with $|D|=\Delta$, the second denominator satisfies
+
+$$
+ b_2\equiv a_1^{-1}D\pmod{b_1},\qquad
+ a_2=\frac{a_1b_2-D}{b_1}.
+$$
+
+There is at most one such denominator in the retained interval.
+Its rational numerator is
+
+$$
+ r b_2-Q a_2
+   =\frac{(r b_1-Q a_1)b_2+QD}{b_1}.
+$$
+
+Thus a known smooth determinant alone does not acquire the second
+rationally eligible point. The next estimate concerns this joint
+event, followed by useful relation rank under the resulting field
+law. The two-point coefficient theorem supplies neither that rate
+nor a bound for a growing number of prescribed values. It does
+reduce coefficient reconstruction to polynomial expected work for
+the supplied pair. The complete bound in Section 356 is unchanged.

@@ -2230,7 +2230,17 @@ support the one-point conditioned source. Sampling probabilities,
 constant acceptance, smooth-value generation and bit costs remain
 ordinary proofs.
 
-The library now has 305 theorem-bearing modules
+[TwoPointCoefficientKernel](Wimmelbilder/TwoPointCoefficientKernel.lean)
+derives the literal quadratic coefficient convolution, preservation
+of both finite homogeneous evaluations, the two forced terminal
+coefficients, and uniqueness of the second-order integer path and
+its padded indices. Its four
+[checked statements](../notes/two-point-coefficient-kernel-formalization.md)
+support the two-value conditioned source. The integral evaluation
+lattice, randomized law, acceptance estimate and expected bit work
+remain ordinary proofs.
+
+The library now has 306 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
