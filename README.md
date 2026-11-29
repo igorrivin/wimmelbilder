@@ -101,9 +101,20 @@ At polynomial expanded height, useful admission in this construction
 requires rank at least of order $\sqrt{n/\log n}$. Growing degree
 remains compatible with polynomial exact relation readout. The next
 [interpolation problem](notes/growing-degree-unit-interpolation.md)
-forces the required units; integer linear algebra completes supplied
-compatible parameters, while their useful-rate acquisition remains
-the target.
+forces the required units. Its
+[local parameter search](notes/quadratic-unit-neighbor-search.md)
+is now acquired: a canonical base has polynomial expected acquisition,
+and each prescribed image has at most sixteen compatible candidates
+in endpoint windows of at most $N$ integers. The classification uses
+four divisor families and finitely many exceptions; the target image
+determines each possible divisor without factoring the base gap.
+The [joint selector](notes/two-star-global-selection.md) is also
+polynomial for distinct target images in one shared endpoint window:
+its two-star structure and real-root locations remove the exponential
+choice search. The independently sampled base law still admits a field
+with probability at most $(20(s-1)+1)/|\mathrm{QR}_N|$ for $s>43$.
+The next construction must couple the base and targets or change the
+interpolation family, preserving a useful private-root direction.
 
 An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples
 factored smooth integers in polynomial expected work in the stated

@@ -1749,7 +1749,28 @@ The [scope record](../notes/primitive-monomial-fibers-formalization.md)
 separates its nine statements from unit-height bounds, field selection,
 source probabilities and arithmetic acquisition costs.
 
-The library now has 258 theorem-bearing modules
+## Arithmetic of compatible quadratic neighbors
+
+[QuadraticUnitNeighbors](Wimmelbilder/QuadraticUnitNeighbors.lean)
+derives the actual shifted remainder, its two-root resultant product,
+conjugate inverse, gcd normalization and explicit integral pair
+interpolant. It also proves the integer quadratic and discriminant
+identities used to recover offsets. The
+[scope record](../notes/quadratic-unit-neighbors-formalization.md)
+separates these ten claims from the real-order unit classification,
+the complete neighbor list, source probabilities and bit costs.
+
+## A finite bound for selections from two stars
+
+[TwoStarSelection](Wimmelbilder/TwoStarSelection.lean) defines the
+actual filtered neighbor sets and proves that a compatible selection
+using both sides has at most $2D$ vertices when each opposite degree
+is at most $D$. Larger selections use one side only. The
+[scope record](../notes/two-star-selection-formalization.md)
+separates these five finite statements from the arithmetic degree
+bound $D=21$, the complete selector and its source probability.
+
+The library now has 260 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

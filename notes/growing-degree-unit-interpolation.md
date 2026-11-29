@@ -10,8 +10,11 @@ relation algorithm directly, without enumerating a full unit group.
 
 Here is an explicit interpolation problem with the desired consequence.
 Its linear completion and subsequent readout have polynomial cost in
-the supplied data. Choosing parameters which pass all the conditions
-with a useful probability is the remaining construction.
+the supplied data. The later [two-star selector](two-star-global-selection.md)
+also acquires all parameter choices in one shared canonical window
+with a supplied base and distinct images. That source's ordinary
+independent-base rejection law has sparse admission. A useful joint
+source or a changed family remains the next construction.
 
 ## 1. The prescribed data and equations
 

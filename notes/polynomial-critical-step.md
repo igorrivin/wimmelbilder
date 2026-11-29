@@ -1615,3 +1615,55 @@ the compatible $v_i,w_i$. A complete attempt of mean cost $\mu_N$
 and admission probability $a_N$ gives total expected work at most
 $2\mu_N/a_N$. Neither $a_N\ge1/\mathrm{poly}(n)$ nor a
 polynomial bound on that ratio has yet been proved for these equations.
+The next section acquires the selector in a canonical window and
+determines why its independent-base source has insufficient admission.
+
+## 28. The canonical-window selector is acquired; its source must change
+
+The [local classification](quadratic-unit-neighbor-search.md) gives
+four divisor families and finitely many exceptions. A target modular
+image determines each possible divisor by a linear congruence and an
+exact divisibility check; no factorization of the gap is needed.
+The actual raw-square sampler acquires a canonical base with probability
+at least $1/24$ per proposal and preserves the private-root fiber.
+
+The [joint selector](two-star-global-selection.md) is polynomial for
+distinct target images and one shared endpoint interval containing at
+most $N$ integers. At most twenty target indices are exceptional.
+Every regular quadratic belongs to one of two stars, with at most
+twenty-one compatible neighbors in the opposite star. A mixed selection
+therefore has at most forty-two regular rows. Beyond that threshold,
+only two center choices remain; real-root locations force their
+orientations. Exact CRT and the full field verification are paid.
+
+The complete assignment count is at most
+
+$$
+                         16^{62}+(4s+2)16^{20}.
+$$
+
+These are uniform constants, although they are impractical. This closes
+the joint search in the stated window, rather than substituting a
+constant local list for a complete-cost bound.
+
+For a base acquired independently of the remaining uniform square
+targets, however, the same structure proves
+
+$$
+ \Pr[\text{field admission}\mid\text{base}]
+                    \le\frac{20(s-1)+1}{|\mathrm{QR}_N|},
+                    \qquad s>43.
+$$
+
+Without an exceptional target, all orientations in the surviving common
+star agree, giving either a degree failure or the product-of-images
+constraint. Thus repeating this independent-base source does not give
+inverse-polynomial admission. Other factor exits remain separate.
+
+The immediate source problem is now joint base-and-target acquisition,
+or a changed remainder family, with useful root parity and all work
+charged. The deterministic selector can be reused for any supplied
+base under its stated window guards; its proof does not assume that
+base is independent. A changed public source needs its own admission
+and retained-root analysis. No improved complete factoring bound is
+inferred from the polynomial selector alone.

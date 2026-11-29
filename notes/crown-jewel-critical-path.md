@@ -85,9 +85,16 @@ inverse-polynomial rate. Joint field choice does not remove this
 restriction. The next [growing-degree interpolation](growing-degree-unit-interpolation.md)
 forces the desired units by remainder identities. Its supplied-parameter
 linear completion and exact relation readout are polynomial, including
-variable degree. Selecting compatible parameters with a useful
-fixed-input probability is the remaining construction; the fixed-rank
-enumeration is not used as a growing-degree algorithm.
+variable degree. The [complete canonical-window selector](two-star-global-selection.md)
+now acquires all local candidates and their joint selection in polynomial
+work for distinct images and one shared endpoint window of at most $N$
+integers. A two-star compatibility bound and real-root locations control
+all choices. The independently sampled base source has field-admission
+probability at most $(20(s-1)+1)/|\mathrm{QR}_N|$ for $s>43$.
+The next construction must acquire the exceptional arithmetic relation
+by joint base-and-target choice, or change the family, with a retained
+useful private-root direction. The fixed-rank enumeration is not used
+as a growing-degree algorithm.
 
 There is now a second way to finish the represented rows:
 [pool their residual ideals](gcd-free-ideal-refinement.md). Saturation

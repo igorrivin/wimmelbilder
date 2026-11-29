@@ -361,7 +361,11 @@ supplied algebra and atom data; full unit-group saturation in growing
 degree is not required for that readout. The next
 [interpolation equations](growing-degree-unit-interpolation.md) force
 global units and admit polynomial completion for supplied pairwise
-coprime quadratic parameters. Selecting those parameters at a useful
-rate remains unproved. Changing the source law or allowing large expanded
+coprime quadratic parameters. The later
+[two-star construction](two-star-global-selection.md) acquires their
+full selection in one shared canonical endpoint window, with distinct
+images. Its independent-base sampler has sparse admission; a useful
+joint source remains to be constructed. Changing the source law or
+allowing large expanded
 heights are different possibilities whose full acquisition and
 private-root costs must likewise be proved.

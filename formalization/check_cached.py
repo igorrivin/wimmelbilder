@@ -269,6 +269,8 @@ MODULES = (
     'BootstrapCostFloor',
     'CubicUnitSaturation',
     'PrimitiveMonomialFibers',
+    'QuadraticUnitNeighbors',
+    'TwoStarSelection',
 )
 
 

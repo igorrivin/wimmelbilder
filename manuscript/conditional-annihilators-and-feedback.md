@@ -21046,3 +21046,196 @@ remains the arithmetic target. The
 gives the exact pair compatibility condition and separates the paid
 completion from this parameter choice. No improved complete factoring
 bound is inferred from the interpolation equations alone.
+
+## 269. Acquiring every local quadratic candidate
+
+The pair compatibility problem from the preceding section has a
+complete classification. Translate the base to $h=X^2+cX+1$, first
+with $c\ge3$, and write a neighbor as
+$h_{a,b}=(X+a)(X+c+b)+1$. For $(a,b)\ne(0,0)$, put
+$g=\gcd(a,b)$, $a=gA$, $b=gB$, $U=A+B$ and $V=A(c+gB)$.
+The resultant condition becomes
+
+$$
+ \mathrm{Res}(h,h_{a,b})=g^2(U^2-cUV+V^2),
+ \qquad U^2-cUV+V^2=\pm1.
+$$
+
+Thus the primitive difference $UX+V$ is a unit of the actual order
+$\mathbb Z[X]/(X^2+cX+1)$. Let
+$\alpha=(c+\sqrt{c^2-4})/2$. Multiplying a positive unit by a
+power of $\alpha$ reduces it to $1\le\varepsilon<\alpha$.
+Write $\varepsilon=x+y\alpha$ with integer $x,y$. Norm $+1$
+gives $0\le y<1$, hence $\varepsilon=1$. Norm $-1$ gives
+$0<y<2$, so $y=1$ and $x(x+c)=-2$. Only $c=3$ and
+$\varepsilon=\alpha-1$ survive this interval. The order units are
+therefore exactly $\pm\alpha^k$ for $c\ge4$, and
+$\pm(\alpha-1)^k$ for $c=3$. No unit saturation or maximal-order
+computation is required.
+
+Only the first few powers can describe neighbors. Sign and conjugation
+reduce the tail to directions with $0<V<U/2$ and $U-V>c$.
+Since $A\mid V$, we have $|A|\le V$ and $B=U-A>0$.
+The equation
+
+$$
+                         g=\frac{V-cA}{A(U-A)}
+$$
+
+then gives $0<|g|<1$, whether $A$ and $g$ are positive or negative.
+The recurrence $P_0=0$, $P_1=1$, $P_{j+1}=cP_j-P_{j-1}$ shows
+that every norm-one power of index at least three satisfies this tail
+condition. For $c=3$, the powers of $\alpha-1$ of index at least
+six do as well. Checking the remaining powers gives the complete list.
+
+For $c\ge4$, the pairs with $ab\ne0$ are four divisor families
+
+$$
+          (c\pm d,-c),\qquad(c,-c\pm d),
+          \qquad d>0,\quad d\mid c,
+$$
+
+and six exceptions
+
+$$
+ \begin{gathered}
+ (c-1,-c+1),\quad(c+1,-c-1),\\
+ (1,-c-1),\quad(-1,-c+1),\quad(c+1,-1),\quad(c-1,1).
+ \end{gathered}
+$$
+
+Pairs with a zero coordinate are handled separately. For $c=3$, add
+$(2,-4),(4,-2),(-2,-2),(2,2)$. Negative $c$ is handled by
+negating $X,a,b,c$. The common-coordinate families are exactly
+$a=0$ with arbitrary $b$, and $b=0$ with arbitrary $a$.
+
+This classification gives a polynomial targeted search even when
+$c$ is numerically large. Suppose $3\le c<N$ and $m,m+c$ are
+units modulo $N$. Put $R=h(m)$ and prescribe a target image $S$.
+In the four divisor families the image differences are
+
+$$
+                       S-R=\pm md
+                  \quad\text{or}\quad
+                       S-R=\pm(m+c)d\pmod N.
+$$
+
+Each congruence determines at most one integer $1\le d\le c<N$.
+Acquire it by modular inversion and test $d\mid c$ directly.
+The fixed exceptions are evaluated directly. The two common-coordinate
+families give single arithmetic progressions, by the linear congruences
+$mb\equiv S-R$ and $(m+c)a\equiv S-R$. Intersecting with endpoint
+windows of at most $N$ integers leaves at most twelve candidates for
+$c\ge4$, or sixteen for $c=3$. This is a complete local list, with
+polynomial bit cost and no factorization of $c$.
+
+The necessary base is also acquired from the original source. Draw a
+uniform unit $z$, expose $R=z^2$, and test $\gcd(R-1,N)$ for a
+factor. For $R-1$ a unit, draw an independent uniform unit $v$ and
+take the canonical representative $w=(R-1)/v\pmod N$. Reject
+$|w-v|\le2$. The remaining base $(T+v)(T+w)+1$ has image $R$,
+unit endpoints and $3\le|w-v|<N$.
+
+After division by two and three is handled, distinct primes $p,q\ge5$
+give $\Pr[R-1\text{ unit}]\ge1/4$. For each fixed eligible $R$,
+each of the five rejected differences forces one monic quadratic
+congruence in $v$, with at most four roots modulo $N$.
+At most twenty of the $\varphi(N)\ge24$ choices are rejected.
+Thus raw base acceptance is at least $1/24$, and every sampling and
+gcd operation has polynomial expected bit cost. Conditional on the
+public output, the retained $z$ still has its complete four-root
+fiber; the accepted images themselves need not remain uniform.
+
+The [complete classification and acquisition proof](../notes/quadratic-unit-neighbor-search.md)
+includes the small-power calculation, negative-gap transport and exact
+progression representation. Ten resultant, inverse, gcd and pair
+interpolation identities are separately Lean-checked. A constant local
+list does not bound the work of choosing one candidate for every seed:
+the joint integer interpolation, monicity, modular root, irreducibility
+and signature conditions need a separate total-cost argument. The next
+section supplies it for one shared canonical window.
+
+## 270. Polynomial joint selection and its source probability
+
+Fix the base from Section 269, one shared integer endpoint interval
+containing at most $N$ integers, and distinct target images different
+from the base image. Each local candidate either shares an unordered
+endpoint with the base or belongs to at most ten fixed exceptions.
+There are therefore two stars, centered at the base endpoints $v,w$.
+In each star a target image determines at most one unordered quadratic:
+the other endpoint solves a linear congruence with a unit coefficient,
+and the shared interval gives at most one lift.
+
+Call an index special if it admits a fixed exception or a star
+quadratic with endpoint gap at most two. There are at most ten fixed
+exceptions and five small-gap quadratics per center. Since images are
+distinct, at most twenty indices are special. Every regular candidate
+belongs uniquely to one star and has two real roots.
+
+A regular quadratic $\{v,t\}$ has at most twenty-one compatible
+regular neighbors in the other star. Sharing an endpoint with
+$\{w,u\}$ forces $u=t$, apart from the excluded base. All other
+possibilities are among at most ten exceptions for each of the two
+orientations of $\{v,t\}$. Thus a compatible selection using both
+stars has at most twenty-one regular rows in each, or forty-two in
+total. With more regular indices, only the two all-one-star choices
+remain. The finite filtered-neighbor implication is Lean-checked.
+
+For each such choice, the location of the unique real root forces all
+regular orientations. For $h=(T+a)(T+b)+1$ with $a<b$ and gap at
+least three, both quadratic roots lie between $-b$ and $-a$.
+The remainder $T+a$ is negative at both roots, so the real root of
+$F$ must lie to their right; the remainder $T+b$ requires it to
+their left. Sort the quadratic roots and inspect their at most
+$2s+1$ open complementary intervals, including the base. A valid
+$F$ cannot vanish at a selected quadratic root, so this enumeration
+misses no valid orientation pattern.
+
+When there are at most forty-two regular indices, brute force on them
+and the at most twenty special ones uses at most $16^{62}$ choices.
+Otherwise the two centers, their real-root intervals and the special
+indices use at most $(4s+2)16^{20}$. These exponents are absolute
+constants. Each resulting assignment has a unique degree-bounded
+rational CRT candidate: distinct images give distinct quadratics,
+and each is irreducible or a squared integer linear factor, so distinct
+members are pairwise coprime. Integrality, degree, monicity, the modular
+root, irreducibility and signature all have polynomial verification
+cost. This proves a complete polynomial selector for the stated
+fixed-base, shared-window predicate.
+
+Its success rate must be analyzed separately. Condition on a base
+chosen independently of the remaining uniform square targets, and
+reject duplicate images. The probability that any target is special
+is at most $20(s-1)/|\mathrm{QR}_N|$. If none is special and
+$s>43$, all selected quadratics belong to one common unordered star.
+Shift its center to zero and write
+
+$$
+ h_i=Y^2+c_iY+1,\qquad |c_i|\ge3,
+ \qquad F\bmod h_i=Y+\delta_i c_i,
+ \quad\delta_i\in\{0,1\}.
+$$
+
+Same-sign $c_i$ have nested real-root intervals, so different
+orientations would require the unique real root of $F$ on opposite
+sides of overlapping intervals. For opposite signs, different
+orientations would require $|c_i-c_j|=\gcd(c_i,c_j)$ by the pair
+criterion, whereas $|c_i-c_j|=|c_i|+|c_j|$ is larger. All
+orientations agree. They give either $F=Y$, which fails the degree,
+or $F=(\prod_i h_i-1)/Y$, which at the public root requires
+$\prod_iR_i=1$. That product event has probability $1/|\mathrm{QR}_N|$
+conditional only on the base. Consequently
+
+$$
+ \Pr[\text{field admission}\mid\text{independent accepted base}]
+       \le\frac{20(s-1)+1}{|\mathrm{QR}_N|},\qquad s>43.
+$$
+
+The [complete selector and source analysis](../notes/two-star-global-selection.md)
+includes bit costs, root-cell completeness and duplicate handling.
+The selector remains valid when the base is chosen from all the public
+images; the displayed probability bound does not apply to that changed
+law. The next construction must obtain the exceptional arithmetic
+relation deliberately or change the interpolation family, while
+retaining a useful private-root direction. Independent-base rejection
+does not provide the required field-admission rate.
