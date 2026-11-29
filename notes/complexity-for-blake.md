@@ -24,6 +24,15 @@ recursive tree. The displayed constant is conservative and does not
 give a practical finite-size estimate. Further recursive substitution
 alone retains the parent epoch's one-third scale.
 
+The [S-unit readout](s-unit-relation-readout.md) now replaces the large
+square certificate. It acquires relations on the original atoms, then
+pulls that lattice back through the rows' binary exponent matrix.
+Its cost is polynomial in the full acquired atom data, without
+expanded row powers. This changes a parent operation; it does not
+yet give a smaller complete exponent or explicit leading constant.
+The [remaining value balance](algebraic-value-acquisition-scale.md)
+comes from the algebraic smoothness search itself.
+
 The starting [class-square construction](class-square-relation-acquisition.md)
 has complete expected cost
 $T_{\mathrm{base}}+\mathrm{poly}(n)(h/\rho+h^2)$.
@@ -213,6 +222,8 @@ output bits. These symbols are local to that row.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
+| [Shared-atom S-unit readout](s-unit-relation-readout.md) | Deterministic polynomial work in the complete atom descriptions, direct-product algebra and binary row exponents; an odd relation gives factor probability at least $1/2$ under the retained fresh private-root law. | Literal signed descent makes the represented rows S-units. Lenstra–Silverberg acquires the atom relation lattice; an integer-kernel projection gives the full row lattice. No factorial-size character primes or expanded row powers. Acquisition, rank and probability proofs are ordinary; finite product and root identities are Lean-checked. |
+| [Exact tilted smooth-shell source](tilted-smooth-shell-source.md) | Expected $\mathrm{poly}(k)$ bit work for a uniform factored smooth integer in $(X,2X]$, where $X,B\ge2$, $k=\mathrm{bitlength}(X)$, $k^4\le B$ and $B^{\mathrm{bitlength}(k)}\le X$. | Poisson thinning over integer marks avoids enumerating primes; a finite tilt grid and unconditional saddle-point estimates give inverse-polynomial acceptance. Complete fair-bit and precision costs are charged. This is a marginal sampler; the modular-window and fixed-field conditions remain. Ordinary proof. |
 | [Uniform recursive bootstrap](recursive-factorization-bootstrap.md) | $L_N[1/3,10^{13}]$ expected bit work for every fixed integer input; each fixed preliminary round sends coefficient $c$ at scale $1/2$ to $c/\sqrt2$. | Reviewed external multilevel-descent construction, with its arithmetic inputs and a recorded tail normalization repair. Complete child calls, failed epochs and outer work are charged. This is an ordinary asymptotic proof, not a locally formalized complexity theorem or a practical finite-size bound. |
 | [General-input class-square factorer](quadratic-order-general-inputs.md) | $L_N[1/2,1]$ complete expected work, with termination on every random tape. | Proper invertible ideals in possibly nonfundamental quadratic orders preserve the source and ambiguous-form readout. The literal primitive ideal-product identity is Lean-checked; the order, counting, probability and runtime arguments are ordinary. |
 | [Raw ideal classes and smooth squares](class-square-relation-acquisition.md) | $\exp((1+o(1))\sqrt{\log N\log\log N})$ complete expected bit work for every fixed semiprime. More explicitly, $T_{\mathrm{base}}+\mathrm{poly}(n)(h/\rho+h^2)$. | Exact raw ideal weights, a uniform ellipse-annulus count, publicly certified split bins and cancellation of the square-class index give the density. Conditional full squaring fibers give success at least $1/3$ per fresh block. Acquisition, rejected proposals and sparse elimination are charged. The ordinary proof matches the established comparison coefficient; the finite class-square cancellation is checked separately in Lean. |

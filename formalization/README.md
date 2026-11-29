@@ -1621,7 +1621,19 @@ separates these six checked algebraic statements from the ordinary
 quadratic-order construction, general-input factorer and recursive
 complexity proof. No invertibility premise is supplied.
 
-The library now has 246 theorem-bearing modules
+## Shared atoms and signed-relation readout
+
+[SUnitRelationReadout](Wimmelbilder/SUnitRelationReadout.lean) proves
+the actual product expansion through a shared integer exponent matrix,
+its relation equivalence, and an integral-preimage certificate. It then
+splits signed exponents into Euclidean parity and half exponents and
+derives the explicit public and private products with equal squares in
+$\mathbb Z/N\mathbb Z$. The
+[scope record](../notes/s-unit-relation-readout-formalization.md)
+distinguishes these eleven checked identities from literal ideal descent,
+S-unit rank, relation-lattice acquisition, probability and bit complexity.
+
+The library now has 247 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

@@ -1,6 +1,6 @@
 # The polynomial critical step: joint acquisition
 
-**The current construction targets square relations with a preserved conditional root law.** The acquired recursive bootstrap in Section 15 lowers its effective degree to $O((n/\log n)^{1/3})$, using the reviewed external multilevel construction. Improving that scale now requires a cheaper complete parent epoch. Section 14's restricted class-square count remains an alternative. The original collar route retains its separate exact representation and the reviewed $2^{O(n/\sqrt{\log n})}$ joint prefix evaluator.
+**The current construction targets square relations with a preserved conditional root law.** The acquired recursive bootstrap in Section 15 lowers its effective degree to $O((n/\log n)^{1/3})$, using the reviewed external multilevel construction. Section 16 replaces square certification by shared-atom relations and acquires an exact smooth marginal. The next scale reduction requires cheaper joint relation acquisition, with its full data and processing cost. Section 14's restricted class-square count remains an alternative. The original collar route retains its separate exact representation and the reviewed $2^{O(n/\sqrt{\log n})}$ joint prefix evaluator.
 
 The endpoint is one finite public classical program and universal constants $C,k$ such that, for **every fixed semiprime** $N$, it returns a verified proper divisor almost surely with expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Expectation uses only internal randomness. Even inputs and perfect squares are handled first by elementary polynomial work. This endpoint is still open.
 
@@ -912,3 +912,79 @@ written base, the current unconditional certificate prime, and rational
 smoothness rejection. One must change an operation before parameter
 optimization can lower that scale; the calculation does not constrain
 all algorithms or all early factor exits.
+
+## 16. Shared-atom readout and the next joint source
+
+The [S-unit construction](s-unit-relation-readout.md) changes the
+parent operation identified above. Literal signed cancellation makes
+each completed row an S-unit tuple. A public rank bound then ensures
+an odd integer relation among the acquired rows. The relation is
+computed through the original atoms: if $A$ is their multiplicative
+map, $C$ their binary signed-exponent matrix, and $R_A$ generates
+$\ker A$, then
+
+$$
+ \mathcal L_{\rm rows}
+   =\{e:Ce\in R_A\mathbb Z^r\}
+   =\mathrm{proj}_e\ker_{\mathbb Z}[\,C\mid-R_A\,].
+$$
+
+Lenstra–Silverberg's polynomial atom-relation algorithm and integer
+kernel arithmetic acquire this lattice. With $e=v+2w$ odd,
+$Y=\prod_iR_i^{-w_i}$ and the selected private-root product have the
+same square. The source's conditional root symmetry retains factor
+probability at least $1/2$. The new construction removes the
+factorial-bit certificate and expanded field products. All processing
+is polynomial in the full acquired atom data and binary exponents.
+The [Lean scope](s-unit-relation-readout-formalization.md) covers the
+finite shared-atom and modular identities; the acquisition and cost
+proofs are ordinary.
+
+There is also an [exact smooth marginal](tilted-smooth-shell-source.md).
+For $X,B\ge2$, $k=\mathrm{bitlength}(X)$ and
+$h=\mathrm{bitlength}(k)$, the guards $k^4\le B$, $B^h\le X$
+give an exactly uniform factored $B$-smooth integer in $(X,2X]$ in
+polynomial expected work. Tilted prime exponents are acquired through
+Poisson thinning of integer marks; neither the prime base nor a
+smooth-number count is enumerated.
+
+For the existing descent the required operation is still joint. Given
+the fixed public field and parent $g,F,\ell,s$, set
+$C=Q\ell$ and $\lambda=(r-Qs)^{-1}\bmod C$. The actual fiber is
+
+$$
+ t\in\mathcal S_B\cap[MV/16,MV/8],\qquad
+ b=[\lambda t]_C,\qquad a=(rb-t)/Q,
+$$
+
+$$
+ V/2<b\le3V/4,\qquad P^-(b)>B,
+ \qquad 0<|F(a,b)|/\ell\in\mathcal S_y.
+$$
+
+The [window proof](smooth-value-modular-window.md) shows why rejecting
+the modular mask after smooth sampling is expensive. Even if that
+mask were acquired freely, the retained algebraic rejection has
+
+$$
+ u_a\gtrsim \frac{\log N}{d\log B}
+                 +d+\frac{d^2\log\log N}{\log B}.
+$$
+
+Together with the written factor base, its optimized cost remains
+$\exp(\Theta((\log N)^{1/3}(\log\log N)^{2/3}))$ at the level
+of this density ledger. The
+[algebraic-value calculation](algebraic-value-acquisition-scale.md)
+replaces the old certificate term in Section 15. Neither ordinary
+retuning nor reexpressing the same norm through a tower lowers this
+ledger.
+
+The concrete next target is a paid joint sampler or evaluator for
+this fixed-field predicate, or a source that cancels residual ideal
+valuations across several unfinished rows. Either must preserve the
+public/private root separation and bound total acquisition plus the
+polynomial processing of the resulting data. In particular, a
+polynomial expectation for data length does not alone bound its
+higher processing moments. Rare expensive seeds are permitted; their
+contribution to expected **total work** is included. No smaller
+complete exponent follows from the marginal sampler or readout alone.

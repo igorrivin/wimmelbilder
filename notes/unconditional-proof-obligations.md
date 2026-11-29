@@ -14,9 +14,10 @@ Its raw ideal source, split-bin multiplier test, smooth-square density,
 conditional factor law and sparse dependency all have paid constructions.
 The [recursive bootstrap](recursive-factorization-bootstrap.md) extends
 it to arbitrary recursive inputs and uses the reviewed external epoch
-to reach $L_N[1/3,10^{13}]$. The next scale improvement must reduce
-that epoch's complete parent work and call multiplicities, including
-base, pool, column and certification costs. The external arithmetic
+to reach $L_N[1/3,10^{13}]$. The [S-unit atom construction](s-unit-relation-readout.md)
+now replaces its square certificate and row expansion. The next scale
+improvement must reduce joint relation acquisition and its complete
+parent work, including base, pool and atom-data costs. The external arithmetic
 estimates and their local normalization repair are ordinary proofs;
 the full algorithm is not Lean-certified.
 
@@ -44,6 +45,8 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 
 | Route edge | What is already proved | What still needs a proof |
 |---|---|---|
+| Literal S-unit rows → shared atom relations → modular root | All good large ideal valuations are canceled over the integers. A polynomial-time relation lattice on the original atoms, followed by an integer preimage, produces an odd row relation. Its modular powers give a public root with the retained factor law. | Acquire enough such rows with polynomial expected total work, including the polynomial processing of their actual data sizes; binary exponent lengths suffice and expanded row products are unnecessary |
+| Tilted prime products → exact smooth marginal | A Poisson construction and finite tilt grid give an exact uniform factored smooth-shell sampler in polynomial expected bit work in the stated range | Acquire its joint modular-window and algebraic-value conditions at the fixed environment; marginal rejection and small prime updates do not achieve this |
 | Complete auxiliary factorer → acquired recursive epoch → uniform closure | Child inputs are at most $\lceil\sqrt{2N}\rceil$ or $\lceil N^{10^{-6}}\rceil$; all direct work, calls and retries are charged. The reviewed external construction closes at $L_N[1/3,10^{13}]$. | Lower the whole parent scale, preserving its actual conditional success law; repeating the same recursion does not remove that cost |
 | Raw ideal class → smooth reduced square → factor | Equal raw ideal weights and a uniform annulus count give controlled mass in every class; same-genus word loss cancels against square-map preimages. A paid multiplier test supplies split bins, and sparse dependencies have factor probability at least $1/3$. Complete coefficient: $1$. | Acquire the restricted canonical ideal-pair count more cheaply, retaining full squaring fibers; for a polynomial base, polynomial total acquisition would suffice |
 | Fresh square roots → verified factor | Shared smoothness testing, the separated-bin density estimate and deterministic sparse kernel give complete cost $T_{\mathcal F}+\widetilde O(h(A_H+\mathrm{poly}(n))/\rho_H+h^2\mathrm{poly}(n))$; each fresh exact-uniform block splits with probability $1/2$ | Improve the next row's acquired window cost while preserving its factor-or-reference law |
@@ -65,8 +68,9 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 
 The active continuation is **complete general-input factorer → acquired
 recursive epoch → uniform closure**. Its next target is the complete
-parent cost, with the retained operations priced by the
-[parent-scale balance](multilevel-parent-scale.md).
+parent cost. The square certificate has been replaced by an acquired
+shared-atom relation lattice; the retained smoothness search is priced
+by the [algebraic-value balance](algebraic-value-acquisition-scale.md).
 The underlying **factored ideal source → smooth reduced squares
 → sparse dependency → ambiguous form → verified factor** remains
 available; improving its restricted source acquisition is an alternative.

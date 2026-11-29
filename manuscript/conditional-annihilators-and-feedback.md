@@ -8,7 +8,7 @@ Thanksgiving, 2026
 
 Let `N = pq`, where `p` and `q` are distinct odd primes, and let `n = bitlength(N)`. We consider public computations using `N` and auxiliary parameters, without being given either factor.
 
-Sections 241–246 develop the current square-relation construction.
+Sections 241–248 develop the current square-relation construction.
 Shared smoothness tests and a sparse dependency computation first
 compose with the classical small-square sampler. Section 245 changes
 the source to factored ideals and reduced class squares. A uniform
@@ -24,6 +24,14 @@ restricted by smoothness of its reduced square, with its full squaring
 fibers retained, remains a separate acquisition target.
 The thinner-window construction and the earlier routes below remain
 alternative arithmetic representations.
+
+Section 247 replaces the large square certificate by an exact relation
+lattice on shared atoms. Signed descent makes the rows S-units; an
+integer preimage gives an odd relation without expanding row powers.
+Section 248 acquires an exact smooth marginal in polynomial expected
+work and identifies its remaining joint modular and field-value
+conditions. The complete one-third bound remains available; the next
+scale improvement requires cheaper joint acquisition.
 
 Sections 202–209 give a binomial contraction route. A public cutoff law
 produces a factor with probability at least $1/4$ when its one boundary
@@ -19096,3 +19104,238 @@ $d\asymp(L/\log L)^{1/3}$ and $b\asymp\Lambda$ make every term
 $O(\Lambda)$. The [operation-level derivation](../notes/multilevel-parent-scale.md)
 specifies the proposal and certificate scope. It guides the next change
 to those operations and asserts no lower bound for general factoring.
+
+## 247. Exact relations among shared atoms
+
+The large square certificate in Section 246 can be replaced. We first
+change the descent to cancel good large ideal valuations over the integers,
+then acquire exact multiplicative relations among its original atoms.
+Keeping those atoms separate is essential: neither completed field
+products nor their large signed powers need to be expanded.
+
+In field $K_j=\mathbb Q(\alpha_j)$, an atom at $P=(a,b)$ is
+$\xi_P=a-b\alpha_j$. Suppose its signed multiplicity is $c$ and a
+good prime ideal above $\ell>B$ occurs with valuation $v$. Request
+the existing child at that same field and root, and give its atom
+multiplicity $-cv$. The active child's incoming valuation is one;
+its other nonterminal prime divisors lie below the next cutoff.
+Induction down the descent therefore cancels every good valuation
+above $B$, including even valuations. Each insertion preserves the
+modular row identity because its atom and rational correction together
+evaluate to one. Bad primes and primes at most $B$ remain terminal.
+
+This enlarged child list is covered by the source's existing formal
+incidence count, which already includes every distinct cofactor prime.
+One successful child is reused with its signed multiplicity. Its
+search is not repeated for each unit of that multiplicity. All actual
+occurrences and failed searches are still charged. With $O(\log n)$
+levels and valuations below $n$, the multiplicities have
+$O((\log n)^2)$ bits.
+
+Let $S_j$ consist of the prime ideals above primes at most $B$ or
+dividing the explicit bad-prime integer $D_j^*$. A completed row gives
+
+$$
+ g_i=(q_i,\gamma_{i1},\ldots,\gamma_{iJ})
+       \in E^\times,\qquad E=\mathbb Q\times\prod_jK_j,
+ \qquad \gamma_{ij}\in\mathcal O_{K_j,S_j}^{\times}.
+$$
+
+The rational component is supported on the base primes and the setup
+prime $Q$. Put $b_j=\lceil\log_2\max(2,|D_j^*|)\rceil$.
+The generated row group $H$ has free rank at most
+
+$$
+ r_*=\pi(B)+1+
+       \sum_j\bigl(d_j(\pi(B)+b_j)+d_j-1\bigr).
+$$
+
+This uses $|S_j|\le d_j(\pi(B)+b_j)$ and the S-unit rank theorem;
+no factorization of $D_j^*$ or S-unit basis is acquired. The fields
+have odd degree, so their only roots of unity are $\pm1$. Hence
+$\dim_{\mathbb F_2}(H/H^2)\le r_*+J+1$. Taking
+$m=r_*+J+2$ rows forces their exact integer relation lattice to
+contain a vector with an odd coordinate. The source's row-attempt
+caps are enlarged to this actual $m$; their old values are not reused.
+
+To acquire that relation without expanding rows, place every original
+atom in its own field coordinate of $E$, with ones elsewhere. Include
+the used rational primes and $-1$ in the rational coordinate. For this
+explicit list $a_1,\ldots,a_s$, define
+
+$$
+ A:\mathbb Z^s\longrightarrow E^\times,
+ \qquad A(u)=\prod_k a_k^{u_k}.
+$$
+
+The saved binary signed exponents form an integer matrix $C$ with
+$A(Ce)=\prod_i g_i^{e_i}$.
+[Lenstra–Silverberg, Theorem 1.11(i)](https://arxiv.org/pdf/1509.08843)
+acquires integer generators $R_A$ of $\ker A$ in deterministic
+polynomial time in these explicit atom and algebra descriptions.
+The dimension of $E$ is $1+\sum_jd_j$; no compositum is formed.
+Project an integer generating set of
+
+$$
+ \ker_{\mathbb Z}[\,C\mid-R_A\,]
+       =\{(e,z):Ce=R_Az\}
+$$
+
+onto its $e$ coordinates. The resulting generators span exactly
+$\mathcal L=\{e:\prod_i g_i^{e_i}=1\}$. This is an integral
+kernel computation; clearing denominators in a rational nullspace
+would not justify the claim. At least one generator has an odd
+coordinate. Atom-relation acquisition, the integral kernel and its
+projection all have polynomial bit cost in the full acquired input,
+including dimensions, atom coordinates and binary exponents.
+
+Choose an odd $e\in\mathcal L$ by a public deterministic rule and
+write $e=v+2w$, where $v_i=e_i\bmod2$ and $w_i=\lfloor e_i/2\rfloor$.
+The checked rows satisfy $R_i=h_i^2\pmod N$, with $h_i$ the private
+root retained by the source. The exact tuple relation evaluates to
+$\prod_iR_i^{e_i}=1$ in the localization generated by the original
+unit atoms. Thus
+
+$$
+ X=\prod_{i:v_i=1}h_i,\qquad
+ Y=\prod_iR_i^{-w_i},\qquad
+ X^2=\prod_iR_i^{v_i}=Y^2\pmod N.
+$$
+
+Only modular powers with binary exponents are evaluated. Intermediate
+rational pivots in the relation algorithm are never mapped modulo
+$N$. Original atom denominators and modular inverses have the existing
+gcd guards. Since $v\ne0$ and the choice of $e$ uses only public data,
+the conditional independent root law is preserved, even for repeated
+public rows. For odd $N$ with at least two distinct prime factors,
+$\gcd(X-Y,N)$ is proper with probability at least $1/2$.
+
+The [full construction](../notes/s-unit-relation-readout.md) gives
+the literal descent, support, enlarged acquisition caps and localization
+details. It removes the factorial certificate primes and algebraic
+root reconstruction. It does not reduce the current number of atoms
+acquired. At the existing parameters, its unspecified polynomial
+processing degree retains $L_N[1/3,O(1)]$; interleaving with Section
+246 preserves that section's explicit $10^{13}$ bound. The
+[Lean companion](../notes/s-unit-relation-readout-formalization.md)
+checks eleven finite statements, including shared-atom expansion,
+the integral-preimage certificate and the displayed modular square
+identity. Rank, acquisition, probability and complexity remain ordinary
+proofs.
+
+## 248. Acquiring a smooth marginal and preserving its joint conditions
+
+Smoothness rejection itself can be removed for an unconstrained
+integer value. Let $X,B\ge2$, $k=\mathrm{bitlength}(X)$ and
+$h=\mathrm{bitlength}(k)$, with $k^4\le B$ and $B^h\le X$.
+There is an exact uniform sampler for the $B$-smooth integers in
+$(X,2X]$, returning their factorizations in expected polynomial bit
+work in $k$. It requires neither an enumerated prime base nor a
+smooth-number counting oracle.
+
+For $1/2\le\alpha\le1$, independent geometric prime exponents give
+
+$$
+ \Pr(V_p=e)=(1-p^{-\alpha})p^{-\alpha e},\qquad
+ \Pr(M=m)=m^{-\alpha}/Z_B(\alpha),\qquad
+ Z_B(\alpha)=\prod_{p\le B}(1-p^{-\alpha})^{-1}.
+$$
+
+On the shell, accepting with probability $(m/(2X))^\alpha$ gives
+every smooth integer equal retained mass. The Euler product is used
+only in the proof. To generate the prime exponents without writing
+the prime base, set
+
+$$
+ I_\alpha=\int_1^B t^{-\alpha}\,dt,
+ \qquad w_a=\int_{a-1}^a t^{-\alpha}\,dt.
+$$
+
+Generate Poisson marks of mean $4I_\alpha$, choosing integer $a$
+with probability $w_a/I_\alpha$. Reject composite marks. For a prime
+$p$, write $q=p^{-\alpha}$, draw $J\ge1$ with probability
+$(1-q)q^{J-1}$ and retain it with probability
+$q/(4w_pJ(1-q))$. The retained counts of $(p,j)$ are independent
+Poisson variables with mean $q^j/j$. Their product generating function
+is $(1-q)/(1-qz)$, exactly the required geometric law.
+
+Choose $\alpha$ uniformly from the finite rational grid
+
+$$
+ \alpha_j=1-j/k^2,\qquad
+ 0\le j\le\lfloor k^2/2\rfloor,
+ \qquad B^j\le k^{4k^2}.
+$$
+
+Every grid point has $I_{\alpha_j}\le k^5$. One lies within
+$1/k^2$ below the saddle point. The unconditional
+[Hildebrand–Tenenbaum estimates, Theorems 1 and 3](https://tenenb.perso.math.cnrs.fr/PPP/Psi%2B.pdf)
+give shell mass $\Omega(1/k)$ at that point and hence total trial
+acceptance $\Omega(1/k^3)$. All accepted grid components have the
+same uniform conditional law. Exact fair-bit comparisons use certified
+intervals for rational powers and logarithms; their precision tails,
+the Poisson marks and primality tests all have polynomial expected
+cost. Products are capped only after a mark is retained. Fresh restarts
+therefore give the claimed mean bound and almost-sure termination.
+The [sampler proof](../notes/tilted-smooth-shell-source.md) supplies
+the implementation, analytic range and finite-size details. This is
+an ordinary proof, not a Lean-certified sampler.
+
+The relation source needs a joint law. At a fixed internal parent,
+write $t=rb-Qa$, retain $a\equiv sb\pmod\ell$, and put
+$C=Q\ell$, $\lambda=(r-Qs)^{-1}\pmod C$. The exact remaining
+denominator is
+
+$$
+ b=[\lambda t]_C,
+ \qquad a=(rb-t)/Q,
+ \qquad V/2<b\le3V/4,
+ \qquad P^-(b)>B.
+$$
+
+Here $t$ lies in $[MV/16,MV/8]$ and is $B$-smooth. The denominator
+has at most one admissible representative, so no hidden multiplicity
+appears. On the source's good environments, a uniform smooth value
+passes this mask with probability $\Theta(V/(M\ell\log B))$.
+The [exact fiber calculation](../notes/smooth-value-modular-window.md)
+also shows that a distinct eligible multiplicative move needs a reduced
+multiplier at least $4C/(3V)$. Single-prime updates cannot provide a
+conditioning step in the present range. These statements price those
+particular samplers, not every possible joint construction.
+
+In addition the same fixed field must satisfy
+$0<|F(a,b)|/\ell\in\mathcal S_y$. Its current coefficient and point
+windows give, with $L=\log N$ and $\beta=\log B$,
+
+$$
+ u_a\gtrsim U_L(d,\beta)
+       :=\frac{L}{d\beta}+d+\frac{d^2\log L}{\beta}.
+$$
+
+The retained algebraic rejection estimate and explicit factor base
+therefore have the balance
+
+$$
+ \inf_{d,\beta}\max\{\beta,
+       U_L(d,\beta)\log(2+U_L(d,\beta))\}
+       =\Theta\bigl(L^{1/3}(\log L)^{2/3}\bigr).
+$$
+
+For the lower estimate, $L\le\beta U_L^2$ and a budget $T$ bounds
+$\beta\le T$ and $U_L=O(T/\log(2+T))$. Thus
+$L=O(T^3/\log^2(2+T))$. Choosing
+$d\asymp(L/\log L)^{1/3}$ and
+$\beta\asymp L^{1/3}(\log L)^{2/3}$ attains the matching order.
+The [operation-level proof](../notes/algebraic-value-acquisition-scale.md)
+derives the parameter from the actual field heights and specifies the
+source's uniform density range. This is a balance for those retained
+operations, not a general factoring lower bound.
+
+The next improvement must therefore acquire the modular window and
+the fixed field's smooth value jointly, or replace the per-row descent
+by another paid source of exact relations. A new source must also
+control the full size on which Section 247's polynomial processing
+acts: fields, rows, atoms, binary exponents and failed attempts. An
+expected bound on data length alone is insufficient for a polynomial
+of that random length; the resulting expected total work is the
+quantity to bound.

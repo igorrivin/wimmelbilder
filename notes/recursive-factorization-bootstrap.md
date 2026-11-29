@@ -281,6 +281,14 @@ scope remains explicit.
 
 ## 5. The next scale
 
+The subsequent [shared-atom S-unit construction](s-unit-relation-readout.md)
+replaces the certificate described above and avoids expanded row
+products. The bootstrap and its explicit bound remain available.
+The [current acquisition cost](algebraic-value-acquisition-scale.md)
+comes from the retained algebraic smoothness search; the original
+parent balance below records why parameter changes alone did not
+improve the earlier epoch.
+
 In bit length $n$, the two acquired bounds have effective degrees
 
 $$

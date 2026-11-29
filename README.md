@@ -30,9 +30,21 @@ retries and a corrected intermediate tail estimate; the Lean scope is
 the finite algebraic components. This is an asymptotic bound, with no
 finite-size efficiency claim.
 
-The next scale improvement must reduce the complete parent epoch,
-including relation acquisition, base and column dimensions, and square
-certification. The
+Square certification now has a [shared-atom replacement](notes/s-unit-relation-readout.md).
+Signed descent cancels all good large ideal valuations exactly. An acquired
+integer relation lattice on the original atoms then gives relations
+among the compressed rows, using binary exponent lengths throughout.
+An odd relation supplies a public square root by modular powers. This
+removes the factorial-size certificate primes and expansion of row
+products. Its cost is polynomial in the full acquired atom data;
+the previously stated complete bound remains available.
+
+An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples
+factored smooth integers in polynomial expected work in the stated
+range, without enumerating the prime base. The next scale improvement
+requires their joint acquisition under the short modular window and
+the fixed polynomial's smoothness condition. Merely rejecting the
+window after generating a smooth value is expensive. The
 [restricted ideal-pair count](notes/polynomial-critical-step.md#14-class-squares-and-the-next-integer-contraction)
 remains an alternative that preserves full squaring fibers.
 The thinner-window and tensor constructions below remain alternative

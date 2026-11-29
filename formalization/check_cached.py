@@ -257,6 +257,7 @@ MODULES = (
     'DyadicRootCapacity',
     'ClassSquareCancellation',
     'PrimitiveOrderIdeal',
+    'SUnitRelationReadout',
 )
 
 

@@ -30,11 +30,25 @@ arithmetic proof has the recorded local normalization repair. Lean
 checks the finite ideal-product and group identities, not that analytic
 theorem or the complete complexity bound.
 
-The next scale improvement must reduce the whole parent epoch,
-including its base, field pool, columns and square certification.
-Recursive substitution alone retains the current one-third scale.
+The [shared-atom S-unit construction](s-unit-relation-readout.md)
+now replaces square certification and avoids expanding signed row
+products. Literal cancellation gives a finite rank bound; the actual
+atom relation lattice and its integer preimage produce an odd relation.
+The remaining scale improvement must reduce joint relation acquisition,
+with the base, field pool and all atom data charged. The
+[algebraic-value balance](algebraic-value-acquisition-scale.md)
+shows why the retained smoothness rejection still has the one-third
+scale even after removing the old certificate.
 The [focused recurrence](polynomial-critical-step.md#15-an-acquired-bootstrap-and-the-parent-cost)
 states the paid child bounds and the precise next work.
+
+The [tilted smooth source](tilted-smooth-shell-source.md) acquires the
+smooth marginal exactly in polynomial expected work. Its next joint
+condition is the [short modular window](smooth-value-modular-window.md)
+and the same field's algebraic smoothness predicate. The required bound
+must cover total acquisition and subsequent polynomial processing of
+the actual atom data, not merely its expected length. Rare expensive
+seeds remain allowed when their full work has polynomial expectation.
 
 A separate critical step is the
 [restricted ideal-annulus contraction](polynomial-critical-step.md#14-class-squares-and-the-next-integer-contraction).

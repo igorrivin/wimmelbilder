@@ -1,5 +1,11 @@
 # Parameter tuning inside the current multilevel parent epoch
 
+The [S-unit atom readout](s-unit-relation-readout.md) now replaces the
+square certificate priced here. The three-term calculation below
+records the original construction. The
+[algebraic-value calculation](algebraic-value-acquisition-scale.md)
+gives the current retained cost after that replacement.
+
 The reviewed [multilevel construction](recursive-factorization-bootstrap.md)
 has a concrete three-way cost balance. Freeing its degree and factor-base
 cutoff does not lower the one-third exponent while retaining its present
