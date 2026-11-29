@@ -65,8 +65,15 @@ and complete expected-work arguments remain ordinary proofs.
 The acquired source and readout operations give the following
 conditional targets:
 
+In the pair-source row, $d$ is the retained field degree,
+$m_b=\mathrm{bitlength}(n)$ and $\Lambda_b=(\log2)dm_b$.
+The symbols $\rho$ and $\mathcal C_{\rm rat}$ denote the actual
+rational smoothness density and the mean cost of one geometric
+proposal with its exact rational tests, respectively.
+
 | Acquired data or mean estimate | Readout or expected-work bound |
 |---|---|
+| [Compatible internal pairs for square targets](square-target-point-pair-source.md) | Two fixed parity-restricted rectangles give separated points and odd determinant; the extra parent valuation has uniformly negligible mass. Expected pair work on the common good event is $O((\log B/\rho)\mathcal C_{\rm rat})$. Explicit proposal caps give uniform component mean $\exp((1+o(1))\Lambda_b)$ using the retained exact recursive predicates; this is not polynomial in $n$ |
 | [Square cofactors and a simple parent root](planted-parent-root-gate.md) | Polynomial expected work for supplied compatible points; no factorization or smoothness of $\delta$ in $\Delta=\ell\delta$ is required. The preliminary target test has acceptance at least $1/2$; with the explicit primitive/leading gates the whole trial retains at least $p_2/4$, where $p_2=67584^{-128}/4$ |
 | [Square-ideal certificates outside bad support](planted-square-cofactor-ideals.md) | Deterministic polynomial HNF work gives $I^\circ=\mathfrak p(J^\circ)^2$ without factoring the cofactor or discriminant. Two same-parent atoms have parity support bounded using $d\,\mathrm{bitlength}(T_0)$ and the class group, with no $\pi(B)$ term; global-square detection and useful seed incidence remain separate |
 | [Two planted smooth values in one field](planted-two-smooth-values.md) | Exact original coefficient law conditioned on both restricted value shells; polynomial expected expanded-input work, with acceptance at least $67584^{-128}/4$, for supplied separated primitive points and compatible factored targets. The internal-parent variant uses $\Delta=\ell\delta$ with $\delta$ smooth. Point acquisition and shared-rank estimates are separate |

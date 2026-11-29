@@ -2248,7 +2248,16 @@ Its four [checked statements](../notes/parent-root-gate-formalization.md)
 leave homogeneous-coordinate acquisition, target distributions,
 acceptance, ideal certificates and bit costs to the ordinary proofs.
 
-The library now has 307 theorem-bearing modules
+[PointPairArithmetic](Wimmelbilder/PointPairArithmetic.lean)
+derives separation from the actual rational rectangles, determinant
+parity and its parent divisor, the higher-valuation residue criterion,
+and the finite bad-box count by an explicit quotient-coordinate
+injection. Its four
+[checked statements](../notes/point-pair-arithmetic-formalization.md)
+leave smooth-number estimates, common-environment probabilities,
+uniform sampling and runtime to the ordinary point-source proof.
+
+The library now has 308 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

@@ -349,6 +349,19 @@ cancellation premise. These distinctions prevent substituting the
 new support bound into the old complete cost before its reader and
 source have been acquired.
 
+For this square-target branch, the
+[compatible internal pair](square-target-point-pair-source.md) is now
+acquired at the retained rational-point rate. Fixed rectangles and
+opposite coordinate parities enforce separation and an odd determinant.
+The old convolution proof supports the restricted eligible sets on
+a constant enlargement of its common good event; a geometric count
+then removes the extra parent valuation with negligible loss.
+The two point-search costs add, rather than multiplying their density
+losses. Proposal-count caps give component mean
+$\exp((1+o(1))\Lambda_b)$ with exact rational tests. This closes the
+point-pair input at that scale. It does not make the new field law
+equal to the old pool law or supply a shared relation surplus.
+
 The current dense-block refinement is the
 [interleaved gcd-repair source](interleaved-gcd-repair-source.md).
 Its full $2k$ private-root law and polynomial expected source cost

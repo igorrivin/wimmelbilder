@@ -29509,3 +29509,159 @@ This replaces the smooth-determinant requirement by square-cofactor
 targets and acquires their ideal-square certificates. The remaining
 point and relation estimates are under this new conditioned law.
 The complete bound in Section 356 remains unchanged.
+
+## 361. Acquiring the compatible pair at the rational-point rate
+
+For the square-cofactor source, the required point pair can now be
+acquired with the retained rational-point cost. Its determinant
+quotient is not factored or tested for smoothness. The construction
+uses the actual internal-parent domain, with $V=Y^6$ and
+$B\le y<\ell\le Y$.
+
+Choose two fixed subrectangles of the original rational search box:
+
+$$
+ \frac{5V}{8}<b_i\le\frac{21V}{32},\qquad
+ \frac{MV}{16}<t_1\le\frac{5MV}{64},\qquad
+ \frac{7MV}{64}<t_2\le\frac{MV}{8},
+$$
+
+where $t_i=rb_i-Qa_i$ must be $B$-smooth, $b_i$ must be
+$B$-rough, and $a_i\equiv sb_i\pmod\ell$. Require $a_1$ even
+and $a_2$ odd. The elementary rectangle inequalities give
+
+$$
+ \frac{t_1}{b_1}\le\frac M8,\qquad
+ \frac{t_2}{b_2}>\frac M6,\qquad
+ \frac{a_1}{b_1}-\frac{a_2}{b_2}>
+                              \frac{M}{24Q}\ge\frac1{24}.
+$$
+
+Both denominators are odd. Consequently
+$D=a_1b_2-a_2b_1$ is positive, odd and divisible by $\ell$.
+Only the test $\ell^2\nmid D$ remains.
+
+The [complete point-source proof](../notes/square-target-point-pair-source.md)
+extends the source's actual ratio-convolution argument to these
+fixed rectangles and parities. Write $x=MV/8$ and
+$\rho=|(x/2,x]\cap\mathcal S_B|/x$ for the rational smoothness
+density. For either numerator interval, its even smooth count
+is the smooth count in the halved interval; its odd count is
+the difference. The retained smooth-number comparisons give
+both counts a fixed-factor share of $\rho MV$.
+
+Prepare both parity sets before drawing the environment. After
+$r$ is known, $a\equiv\varepsilon\pmod2$ selects
+$t\equiv r-\varepsilon\pmod2$. The numerator sequences remain
+independent of the large-sieve prime $Q$. The complete smooth part
+still determines a numerator in each numerator-denominator product,
+so the convolution multiplicity remains at most one. Retaining
+all parent characters in the main term gives the same count
+estimate with only a fixed enlargement of the common good event.
+On that event, simultaneously for every admissible parent,
+
+$$
+                  |\mathcal A_i|
+                    \asymp\frac{\rho V^2}{\ell\log B},
+$$
+
+where $\mathcal A_i$ is the actual eligible set in its rectangle.
+The extra environment error at this level is bounded by
+
+$$
+ \frac{C\log M\log B}{\rho}
+                    \left(\frac{Y^4}{V^2}+\frac{Y^4}{M}\right).
+$$
+
+The original range checks make the sum of these errors over all
+retained internal levels $o(1)$. This is a count under the original
+environment draw, not an assumed uniformity of smooth numbers
+in every residue class.
+
+Fix any $P_1\in\mathcal A_1$. Since $b_1$ is invertible modulo
+$\ell^2$, the bad determinant condition is precisely
+
+$$
+       a_2\equiv a_1b_1^{-1}b_2\pmod{\ell^2}.
+$$
+
+There are at most $C(V^2/\ell^2+V)$ integer points satisfying it
+in the whole box, before imposing any smoothness predicate.
+Dividing by the eligible-set lower bound gives
+
+$$
+ \Pr_{P_2\in\mathcal A_2}(\ell^2\mid D)
+ \le \frac{C\log B}{\rho}
+                    \left(\frac1\ell+\frac{\ell}{V}\right)
+ \le C\log B\,e^{\Lambda_b}(B^{-1}+B^{-5})=o(1),
+$$
+
+using $\rho\ge e^{-\Lambda_b}$, $B=e^{100\Lambda_b}$ and
+$\Lambda_b=(\log2)d m_b$. No independence between smoothness
+and determinant divisibility is used.
+
+The [Lean companion](../notes/point-pair-arithmetic-formalization.md)
+derives the rectangle separation, odd determinant and parent divisor,
+and the residue criterion from an actual denominator inverse.
+Its finite counting theorem injects the bad points
+$0\le a,b<V$ into $(b,\lfloor a/m\rfloor)$, with $m=\ell^2$,
+and proves the exact bound
+
+$$
+             \#\{\text{bad points}\}
+                    \le V\bigl(\lfloor V/m\rfloor+1\bigr).
+$$
+
+The smooth-number counts, good-environment estimate and probability
+and cost conclusions remain ordinary proofs.
+
+Each geometric rectangle, including parity and the parent
+congruence, has an exact lattice counter and uniform sampler.
+Its size is $O(V^2/\ell)$, so rational eligibility has probability
+at least $c\rho/\log B$. Acquire the two eligible points separately,
+then test their determinant. On failure redraw the entire pair.
+For each fixed public environment and parent, the returned pair
+is exactly uniform on
+
+$$
+ \{(P_1,P_2)\in\mathcal A_1\times\mathcal A_2:
+                                      \ell^2\nmid D\}.
+$$
+
+The two point-search costs add. If one geometric draw and its
+exact rational predicates have conditional mean cost at most
+$\mathcal C_{\rm rat}$, the pair has mean cost at most
+$C(\log B/\rho)\mathcal C_{\rm rat}$ on the good event.
+There is no $\rho^{-2}$ factor.
+
+Finite proposal-count caps handle environments where the count
+estimate fails; no recognition of the good event is required.
+The linked proof caps each point search using the explicit lower
+density $2^{-dm_b}$, and caps complete pair trials as well.
+These caps preserve the exact returned-pair law for each fixed
+environment. They do not preserve the environment marginal
+after conditioning on successful completion.
+
+For an explicit cost implementation, factor the rational-test
+operands with the already established recursive algorithm.
+They are below $MV$, with
+$\log(MV)=O(\log N/d)$, so their conditional mean cost is
+$\exp(o(\Lambda_b))$. All gcd, parity, geometry and determinant
+tests are polynomial. The capped pair component therefore has
+uniform mean work
+
+$$
+                            \exp((1+o(1))\Lambda_b).
+$$
+
+It succeeds with probability tending to one on the enlarged
+good event. This is the retained rational exponential scale,
+not a polynomial bound in $\log N$.
+
+The acquired pair meets the supplied-point hypotheses of Section
+360. Keeping it fixed through the target and coefficient restarts
+gives the stated pair mixture of conditioned fields and their
+ideal certificates. The old common-field pool law is not thereby
+inherited. Enough useful atoms in one field, their relation
+acquisition and their saved-seed incidence remain the next
+requirements for a complete bound.

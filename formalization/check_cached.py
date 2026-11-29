@@ -318,6 +318,7 @@ MODULES = (
     'PaddedCoefficientFiber',
     'TwoPointCoefficientKernel',
     'ParentRootGate',
+    'PointPairArithmetic',
 )
 
 

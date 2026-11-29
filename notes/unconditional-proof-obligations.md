@@ -391,6 +391,14 @@ a computed coordinate system. One ratio in each newly drawn field
 does not force a dependence, and even valuations cannot be used as
 literal S-unit cancellation. The complete expected bound is unchanged.
 
+The [compatible internal-pair theorem](square-target-point-pair-source.md)
+now discharges the supplied-pair hypothesis at the old rational
+exponential scale. Its fixed rectangles, parity counts and geometric
+extra-parent-valuation bound give a paid exact conditional pair law,
+with finite proposal caps. It does not assert a uniform environment
+marginal after successful completion. Shared-field atom surplus,
+useful seed incidence and a paid relation reader remain required.
+
 The [uniform-bootstrap criterion](uniform-exponent-bootstrap.md)
 now makes one stronger recurrence explicit. Polynomial multiplicity
 with children of at most the square root of the current **bit length**

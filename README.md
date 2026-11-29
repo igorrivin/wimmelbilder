@@ -138,6 +138,9 @@ factoring the determinant and enforces a simple incoming root.
 Integer lattice operations then acquire its
 [ideal-square certificate](notes/planted-square-cofactor-ideals.md).
 This removes the small-prime base from that algebraic parity support.
+The [compatible internal point pairs](notes/square-target-point-pair-source.md)
+are now acquired at the retained rational-point rate, without factoring
+their determinant.
 The next estimates concern enough compatible atoms in a shared field,
 their global square relations, and their connection to the saved seeds.
 

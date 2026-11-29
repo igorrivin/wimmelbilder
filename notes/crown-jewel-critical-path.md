@@ -523,6 +523,18 @@ constraints. Allowing a new field for every ratio enlarges the
 ambient square-class group. The square-ideal certificate alone
 therefore does not close this next step.
 
+The [internal pair source](square-target-point-pair-source.md) now
+closes its geometric input at the retained rational cost. The full
+parity-restricted convolution and uniform parent-lift count are
+proved on a common good environment. Independent eligible-point
+draws followed by whole-pair rejection retain the exact conditional
+pair law. Explicit count caps charge unrecognized bad environments,
+giving component mean $\exp((1+o(1))\Lambda_b)$ with the retained
+exact smaller-input factorer. The next improvement must concern
+shared-field rows, their readout and their rational/private incidence;
+the smooth-determinant count belongs only to the earlier smooth-target
+variant.
+
 The [shared-atom S-unit construction](s-unit-relation-readout.md)
 now replaces square certification and avoids expanding signed row
 products. Literal cancellation gives a finite rank bound; the actual
