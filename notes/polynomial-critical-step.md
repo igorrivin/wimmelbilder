@@ -1299,3 +1299,110 @@ be transferred to it. The [integral interpolation](integral-quadratic-unit-crt.m
 acquires genuine norm-one rows while exposing an exact seed-product
 constraint. These constructions identify actual source laws and costs;
 they do not yet reduce the complete one-third bound.
+
+## 23. Seven paid square tests and a controlled local source
+
+Full modular coordinates are unnecessary for this continuation. In the
+degree-seven field, test the seven nonempty products
+$U_S=\prod_{i\in S}U_i$ by factoring $X^2-U_S$ over the supplied
+number field. The [acquisition proof](mixed-unit-square-readout.md)
+prices these operations in polynomial bit work. Only three original
+units occur, so no large binary exponent is expanded.
+
+Let $\beta=A\gamma$, let $g$ be its monic integral polynomial,
+and let $m=Au\bmod N$ be the supplied root. If $v^2=U_S$, then
+$v$ is integral, and the actual power-basis product
+
+$$
+                  H(\beta)=g'(\beta)v
+                         \quad\text{lies in }\mathbb Z[\beta].
+$$
+
+The polynomial $H$ is acquired by multiplication and reduction from
+the computed root. Thus a unit $g'(m)$ gives the modular root
+$Y=H(m)/g'(m)$. A proper derivative gcd is already a factor. The
+only remaining derivative branch has gcd $N$ and probability at most
+$4/\varphi(N)\le1/6$. This is a statement about the actual seed
+law, without assuming that the gate and square existence are independent.
+
+Choose a successful nonempty subset using public data only. Its
+private product $X=\prod_{i\in S}(h_i h_0^{-2})$ retains the
+complete four-root fiber, so $\gcd(X-Y,N)$ is proper with probability
+$1/2$. Use one readout and reset all private roots after failure.
+If $\theta_N$ is the joint probability, in the virtual independent
+uniform-unit source, of a unit derivative and at least one nonempty
+square product, then the complete attempt has success at least
+$\theta_N/2$. Early factor exits only help. With a universal
+polynomial $P$ bounding the mean cost of one attempt, fresh restarts
+would give
+
+$$
+                  \mathbb E T_N\le 2P(n)/\theta_N
+                              \qquad(\theta_N>0).
+$$
+
+This locates the remaining estimate in one explicit fixed-degree
+source. It does not presume a positive $\theta_N$, and indefinite
+repetition is not claimed to terminate when that is unproved.
+
+The [squareclass calculation](mixed-unit-square-classes.md) determines
+which local choice to avoid. With $A$ odd, the public lifts $c_i\equiv i\pmod4$
+force three independent square classes, even though modular coverage
+still has probability greater than $2/5$. All seven tests fail in
+that subfamily. This rules out using modular coverage alone as their
+success estimate.
+
+Instead impose $c_i\equiv0\pmod8$, keeping $A$ odd, by the same
+polynomial-size CRT construction. Each unit is then a square in every completion above
+two. Their quadratic extensions are unramified at odd places because
+they are global units, and at the real place because they are positive.
+Consequently either a square product exists or the field has an
+everywhere unramified $(C_2)^3$ extension, and its ideal class group
+has two-rank at least three. The latter is an arithmetic alternative,
+not a class-group computation or a probability estimate.
+
+The [actual density theorem](mixed-unit-square-density.md) now rules
+out a useful rate from simply reseeding these bounded lifts. Every
+nonempty square product makes a fixed, generically irreducible
+degree-fourteen norm polynomial reducible. Quantitative Hilbert
+irreducibility bounds the exceptional parameter tuples of height $H$
+by $O(H^{7/2}\log H)$. Each compatible tuple represents at most
+$49$ of the $\lvert\mathrm{QR}_N\rvert^4$ equally likely seed
+tuples. Therefore
+
+$$
+ \Pr[\text{some compatible square-producing tuple of height }\le H]
+          \le\min(1,C H^{7/2}\log H/N^4).
+$$
+
+In particular $\theta_N=O(N^{-1/2}\log N)$ for the original and
+repaired numerical-$O(N)$ lifts. The argument covers every public
+selection among all compatible lifts in that box, not just one
+canonical CRT recipe. It does not cover arbitrary polynomial-bit
+heights: for $H=N^{1+\delta}$ this upper bound ceases to tend to
+zero at $\delta=1/7$.
+
+The next target is a public construction of exceptional square-producing
+parameters at a larger controlled bit height, or a changed family or
+seed law with a proved useful rate. Enlarging the numerical search box
+alone is not an acquired operation. Simply adjoining the desired root
+does not suffice: the displayed double-cover example forces a multiple
+public root modulo both factors. The constructor must provide a usable map and
+retain the private-root law. The complete bound remains
+$L_N[1/3,200000]$.
+
+For this branch the concrete construction equation can be written
+
+$$
+ V(T)^2-H_S(T)=Q(T)\bigl(A P(T)-3\bigr),
+ \qquad \deg V\le6,\quad \deg Q\le5,
+$$
+
+with rational $V,Q$, nonempty $S$, compatible integer parameters
+and a unit derivative at the public root. It is exactly the condition
+that $\prod_{i\in S}(\gamma^2+c_i)$ have a square root in the
+septic field, after taking the unique degree-below-seven representative
+of that root. All coefficient bit lengths and the work to find them
+must be bounded; factoring a supplied $X^2-U_S$ already handles the
+verification and root acquisition. This equation is a concrete target
+for a changed constructor, not an algorithm for finding its parameters.

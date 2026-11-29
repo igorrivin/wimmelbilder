@@ -251,3 +251,4 @@ import Wimmelbilder.QuotientStarCompression
 import Wimmelbilder.CubicIntegerEndpoints
 import Wimmelbilder.MixedQuadraticNorm
 import Wimmelbilder.ConicRootSource
+import Wimmelbilder.MixedUnitSquareClasses

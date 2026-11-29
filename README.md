@@ -70,8 +70,18 @@ positive norms. In degree seven, its three supplied unit images
 [cover every modular square](notes/mixed-unit-image-coverage.md) with
 probability greater than $2/5$, using the uniform-square source.
 Every target then has a short binary-exponent description. Finding
-that description at low expected cost is the next acquisition step;
-the complete bound above is unchanged.
+that description is one possible continuation. A more direct
+[square test](notes/mixed-unit-square-readout.md) checks the seven
+nonempty products of the supplied units in polynomial work. A simple
+public derivative test makes any resulting algebraic root evaluable
+modulo $N$, retaining factor probability $1/2$. Public CRT choices
+can [remove the obstruction at two](notes/mixed-unit-square-classes.md).
+However, the [actual seed count](notes/mixed-unit-square-density.md)
+bounds square-product probability by $O(N^{-1/2}\log N)$ for every
+compatible choice of parameters of numerical size $O(N)$. The next
+construction must acquire exceptional square-producing parameters at
+a larger controlled bit height, or change the family or source law.
+The complete bound above is unchanged.
 
 An [exact tilted source](notes/tilted-smooth-shell-source.md) also samples
 factored smooth integers in polynomial expected work in the stated

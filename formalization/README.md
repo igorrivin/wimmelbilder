@@ -1696,7 +1696,17 @@ with unit two. The [scope record](../notes/conic-root-source-formalization.md)
 separates its seven checked statements from CRT probabilities, exact
 sampling, expected bit cost and the joint arithmetic construction.
 
-The library now has 253 theorem-bearing modules
+## Actual mixed-unit squareclass defects
+
+[MixedUnitSquareClasses](Wimmelbilder/MixedUnitSquareClasses.lean)
+proves the actual square-lift defects, their product expansion and
+denominator clearing, then derives the independence of the three
+concrete characteristic-two numerators modulo the actual septic.
+The [scope record](../notes/mixed-unit-square-classes-formalization.md)
+separates these ten finite statements from local orders, number fields,
+square acquisition, density theorems and expected bit-work arguments.
+
+The library now has 254 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

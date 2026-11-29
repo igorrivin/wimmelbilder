@@ -20452,3 +20452,187 @@ behavior when the sampled images fail to generate. The conic source
 of Section 257 has a different public distribution and does not
 inherit this coverage estimate. These ordinary results leave the
 complete bound of Section 252 unchanged.
+
+## 259. Seven square tests with an acquired modular readout
+
+There is a smaller operation to attempt than finding all modular
+coordinates. In the degree-seven construction, factor $X^2-U_S$
+over $K$ for each of the seven nonempty subsets $S\subseteq\{1,2,3\}$.
+All input degrees are fixed and their coefficient bit lengths are
+$O(n)$. Polynomial factorization over the supplied number field
+therefore acquires every successful root with polynomial bit cost.
+This is a direct use of Lenstra's algorithm, with its hypotheses and
+sizes recorded in the [readout proof](../notes/mixed-unit-square-readout.md).
+
+The root's rational-coordinate denominators need not be invertible
+modulo $N$. An integral multiplier resolves this when the selected
+modular root is simple. Put $\beta=A\gamma$ and
+
+$$
+ g(T)=T\prod_i(T^2+A^2c_i)-3A^6,
+ \qquad m=Au\pmod N.
+$$
+
+If $v^2=U_S$, then $v$ is an algebraic integer and
+$g'(\beta)v=H(\beta)$ for an integer polynomial $H$ of degree
+below seven. Indeed, summing
+$v_jg(T)/(T-\beta_j)$ over the conjugates gives a Galois-invariant
+polynomial with algebraic-integer coefficients. It equals $H$.
+Computationally, multiplying the acquired power-basis root by $g'$
+and reducing modulo $g$ obtains $H$ directly.
+
+If $\gcd(g'(m),N)=1$, set $Y=H(m)/g'(m)\bmod N$. The integer
+polynomial
+
+$$
+ H(T)^2T^{2\lvert S\rvert}
+       -g'(T)^2\prod_{i\in S}(T^2+A^2c_i)
+$$
+
+is divisible by the monic $g$. Evaluation, followed by inversion of
+the verified units $m$ and $g'(m)$, proves $Y^2=\prod_{i\in S}R_i$.
+Thus no evaluation of an arbitrary rational denominator is assumed.
+A proper derivative gcd is a factor; a gcd of $N$ rejects the family.
+
+Since
+
+$$
+ g'(m)=A^6\prod_i\sigma_i
+                \left(1+2\sum_iR_i^{-1}\right)\pmod N,
+$$
+
+conditioning on $R_1,R_2$ leaves at most one bad $R_3$ in each
+prime's square group. The CRT coordinates are independent, so the
+total-modulus rejection probability is at most $4/\varphi(N)\le1/6$.
+For a public choice of nonempty successful $S$, the private product
+$X=\prod_{i\in S}(h_i h_0^{-2})$ has the full root fiber.
+Consequently $\gcd(X-Y,N)$ is proper with conditional probability
+$1/2$. One complete attempt has polynomial expected work.
+
+The remaining probability concerns a square product and a usable map
+jointly. No independence between these events is assumed. The explicit
+double-cover construction in the readout proof explains the guard's
+role: it produces an algebraic square, but its two residue branches
+merge at the chosen primitive element, forcing the derivative to
+vanish modulo both factors.
+
+## 260. Changing the local square classes without changing the seed images
+
+The CRT lifts control more than coefficient size. Choose $A$ odd
+and $c_i\equiv i\pmod4$ for $i=1,2,3$, retaining their original
+congruences modulo $3$ and $N$. This preserves the field construction
+and all modular images. Nevertheless all seven products $U_S$ are
+nonsquares in $K$.
+
+Here is the obstruction. In $R=\mathbb Z_{(2)}[\gamma]$, reduction
+modulo two gives a reduced degree-seven algebra. Every square root
+in $K$ of an element of $R$ therefore belongs to $R$: a minimal
+power-of-two denominator would give a nonzero nilpotent after
+reduction. For $U(c)=1+c\gamma^{-2}$, the lift $B(c)=1+c\gamma^{-1}$
+has a normalized square defect modulo four. At residues $1,2,3$ the
+three defects are, with $z=\gamma\bmod2$,
+
+$$
+                 \frac{z}{(z+1)^2},\qquad
+                 z^{-2},\qquad (z+1)^{-1}.
+$$
+
+Defects add under products. Clearing their unit denominators gives
+
+$$
+  (\lambda_1+\lambda_3)z^3
+       +(\lambda_2+\lambda_3)z^2+\lambda_2.
+$$
+
+No nonzero polynomial of degree at most three vanishes in the
+degree-seven quotient. Thus the defects are independent and every
+nonempty product fails. Modular-image coverage still has probability
+greater than $2/5$; it does not imply algebraic square dependence.
+The [finite defect calculation](../notes/mixed-unit-square-classes-formalization.md)
+is Lean-checked. Its local-order interpretation and the following
+number-field arguments are ordinary proofs in the
+[squareclass note](../notes/mixed-unit-square-classes.md).
+
+For the next source choose instead $c_i\equiv0\pmod8$, preserving
+the other congruences. This costs polynomial work and gives
+$U_i\in1+8R$. Successive two-adic lifting makes every $U_i$ a square
+at every place above two. At odd places the units give unramified
+quadratic extensions; at the unique real place they are positive.
+Hence $K(\sqrt{U_1},\sqrt{U_2},\sqrt{U_3})$ is everywhere
+unramified. Either a nonempty product is already a square, or this
+extension has group $(C_2)^3$, forcing the ordinary ideal class
+group to have two-rank at least three.
+
+This supplies a local correction and an exact global alternative.
+The next section counts the square alternative under the actual
+uniform-square source and changes the required continuation.
+
+## 261. The square-producing parameters are sparse under the actual source
+
+The corrected local conditions do not make ordinary reseeding
+effective. For every fixed admitted semiprime, the probability that
+the four uniform square seeds admit any compatible parameters
+$A,c_1,c_2,c_3=O(N)$ with a nonempty square product is
+$O(N^{-1/2}\log N)$. The implied constant is independent of $N$.
+
+To prove this, first regard the four parameters as indeterminates and
+put $F=\mathbb Q(A,c_1,c_2,c_3)$. The polynomial $A P(T)-3$
+is irreducible of degree seven: it is primitive and linear in $A$,
+and Gauss's lemma transfers irreducibility to $F[T]$. Its root gives
+$K=\mathbb Q(c_1,c_2,c_3,\gamma)$, with $A=3/P(\gamma)$.
+For nonempty $S$, write $s=\lvert S\rvert$ and
+$H_S(T)=\prod_{i\in S}(T^2+c_i)$. The valuation at
+$c_i+\gamma^2$ proves that $U_S=H_S(\gamma)/\gamma^{2s}$ is
+not a square generically. It also generates $K/F$: a rational value
+$r\in F$ would make the nonzero polynomial $H_S(T)-rT^{2s}$
+of degree at most six vanish at $\gamma$, and seven is prime.
+
+Hence the fixed polynomial
+
+$$
+ F_S(Y)=3^{-2s}\mathrm{Res}_T
+              \bigl(A P(T)-3,\ Y^2T^{2s}-H_S(T)\bigr)
+$$
+
+is monic and irreducible of degree fourteen. Its coefficients are
+polynomials in the four parameters with rational coefficients. The
+leading resultant coefficient is $A^{2s}\mathrm N(\gamma)^{2s}
+=3^{2s}$. At every admitted specialization, $U_S$ still generates
+the septic field, so its seven conjugates and their fourteen square
+roots are distinct. If $U_S$ becomes a square, $F_S$ splits into
+two degree-seven factors.
+
+The Cohen–Serre quantitative Hilbert irreducibility theorem therefore
+bounds all such exceptional integer parameter tuples of height at
+most $H$ by $O(H^{7/2}\log H)$, after taking the union over the
+seven subsets. This is a theorem for fixed generic polynomials; its
+constants do not depend on $N$. All admitted points avoid its pole
+and discriminant exceptions.
+
+The source is not uniform on the parameter box, so one more count is
+needed. A fixed compatible tuple determines $u=\sigma_0$ through
+$A P(u)=3\pmod N$. There are at most seven roots modulo each
+prime, hence at most $49$ modulo $N$. Each fixes the other squares
+by $\sigma_i=u^2+c_i$. There are
+$\lvert\mathrm{QR}_N\rvert^4$ equally likely square tuples, and
+$\lvert\mathrm{QR}_N\rvert\ge6N/35$. Consequently
+
+$$
+ \Pr[\text{some compatible square-producing tuple of height }\le H]
+            \le\min(1,C H^{7/2}\log H/N^4).
+$$
+
+This bounds every choice among all admissible lifts in the box.
+At $H=O(N)$ it gives the asserted rate, including the modulo-eight
+repair. The [full density proof](../notes/mixed-unit-square-density.md)
+states the external theorem and treats the separate seed and derivative
+factor exits; on balanced inputs even the specified complete fresh
+attempt needs $\Omega(\sqrt N/\log N)$ expected repetitions.
+These are ordinary probability and arithmetic arguments.
+
+The square tests remain polynomial and useful for a different
+constructor. The next task is to acquire exceptional parameters
+directly at larger controlled bit height, or to change the atom
+family or source law. Polynomial bit height allows $N^C$, so it is
+not ruled out by the numerical-$O(N)$ theorem. Neither a larger box
+nor a formal root adjunction supplies its search or modular map.

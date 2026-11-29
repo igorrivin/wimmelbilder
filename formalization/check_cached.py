@@ -264,6 +264,7 @@ MODULES = (
     'CubicIntegerEndpoints',
     'MixedQuadraticNorm',
     'ConicRootSource',
+    'MixedUnitSquareClasses',
 )
 
 

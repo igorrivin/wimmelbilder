@@ -108,6 +108,25 @@ must produce a useful relation at lower expected total cost. Finding
 the full target coordinates is sufficient; a different compatible
 atom with nonzero actual seed parity can also suffice.
 
+The [seven square tests](mixed-unit-square-readout.md)
+act on the three supplied units. Their characteristic-zero acquisition is
+polynomial, and the identity $g'(\beta)v\in\mathbb Z[\beta]$ gives
+a public modular readout when $\gcd(g'(m),N)=1$. A proper gcd already
+factors $N$; the total-modulus rejection has probability at most $1/6$.
+This replaces full target-coordinate acquisition by one nonempty square
+product with a usable map. The [local repair](mixed-unit-square-classes.md)
+sets $c_i\equiv0\pmod8$ without changing the modular images. Its
+remaining global alternative is an unramified elementary abelian
+extension of degree eight. The [actual density bound](mixed-unit-square-density.md)
+now limits this source: any compatible parameters of numerical height
+$O(N)$ have square-product probability $O(N^{-1/2}\log N)$ under
+the uniform-square seed law. This includes the repaired family and
+any search among all such lifts. The [next construction](polynomial-critical-step.md#23-seven-paid-square-tests-and-a-controlled-local-source)
+must acquire exceptional parameters at larger controlled bit height,
+or change the atom family or seed law. It must retain the simple
+modular map and full conditional private-root fibers; those operations
+are what make a constructed square useful.
+
 The [tilted smooth source](tilted-smooth-shell-source.md) acquires the
 smooth marginal exactly in polynomial expected work. Its next joint
 condition is the [short modular window](smooth-value-modular-window.md)
