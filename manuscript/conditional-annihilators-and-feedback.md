@@ -27126,3 +27126,106 @@ checks prime-division descent, the selected polynomial-product
 obstruction and actual fraction clearing. The generic-field
 identification, specialization certificate, resultant construction
 and factorization criterion remain ordinary proofs.
+
+## 342. Ratios halve the parameter degree
+
+The same square query has a smaller polynomial representation.
+For a nonempty set $J$ of $m$ designated pairs, put
+
+$$
+ E_J=\prod_{j\in J}q_{2j},\qquad
+ O_J=\prod_{j\in J}q_{2j+1},\qquad V_J=O_J/E_J.
+$$
+
+In the acquired field,
+
+$$
+ A_J=V_J(\alpha)\left(\prod_{j\in J}U_{2j}\right)^2.
+$$
+
+Thus the product and ratio have exactly the same square event.
+A root for either gives a root for the other by multiplying or
+dividing by an acquired unit. The ratio's public image has saved
+root $\prod_{j\in J}x_{2j+1}/x_{2j}$; its nonzero seed parity
+and conditional factor probability one half are unchanged.
+
+The integral unit and inverse certificates work over
+$\mathbb Z[T,Y]/(F_T)$, so $V_J$ has an integral representative.
+Also $\mathrm{Norm}(q_i)=4$, since $F_T$ is two modulo $q_i$.
+Consequently
+
+$$
+ \mathcal S_J(T,Z)=4^{-m}\,
+  \mathrm{Res}_Y(F_T,\,Z^2E_J-O_J)
+   =\mathrm{Norm}(Z^2-V_J)
+$$
+
+belongs to $\mathbb Z[T,Z]$, is monic in $Z$, and satisfies
+
+$$
+                   \deg_Z\mathcal S_J=2d,\qquad
+                   \deg_T\mathcal S_J\le2m.
+$$
+
+The second resultant input now has degree $2m$ in $Y$ rather
+than $4m$. The Sylvester matrix has size $d+2m$; its degrees and
+coefficient heights give polynomial construction cost for one
+selected $J$. The previous odd-degree-factor criterion and explicit
+root recovery apply to $\mathcal S_J(t,Z)$ without change.
+This halves the parameter-degree bound while preserving the exact
+success event.
+
+For one pair there is a stronger simplification. Write
+$V=q_D(\alpha)/q_C(\alpha)$, where $C\ne D$. Then
+
+$$
+             (V-1)\alpha^2+(VC-D)\alpha-(V-1)=0.
+$$
+
+This is a nonzero polynomial of degree at most two over
+$\mathbb Q(V)$. Thus $[K_t:\mathbb Q(V)]\le2$; it also divides
+the odd degree $d$, so it equals one. A single ratio always
+generates the acquired field. Its polynomial $\mathcal S_j(t,Z)$
+is therefore either irreducible of degree $2d$, or a product of
+two distinct irreducible degree-$d$ factors. Ordinary rational
+reducibility is exactly the square test in this case.
+
+The quadratic dependence on $T$ has an explicit geometric form.
+On $Z^2q_C(Y)=q_D(Y)$, set
+
+$$
+ z=Y-Y^{-1}=\frac{D-CZ^2}{Z^2-1},\qquad
+ W=(Z^2-1)(2Y-z).
+$$
+
+The equations become
+
+$$
+ W^2=(D-CZ^2)^2+4(Z^2-1)^2,\qquad
+ Y=\frac{D-CZ^2+W}{2(Z^2-1)}.
+$$
+
+The quartic is squarefree: as a quadratic in $Z^2$, its
+discriminant is $-16(C-D)^2$, and its leading and constant
+coefficients are nonzero. Its smooth projective curve has genus
+one and the rational point $(1,D-C)$.
+
+The parameter is still $T=-Y-2/(L^{2r}H)$. Its map has degree
+$2d$ on this curve. The coordinate $Z$ gives a quadratic
+extension with involution $Y\mapsto-1/Y$. This involution does
+not fix $T$, since it exchanges an infinity pole with the finite
+value at $Y=0$. Therefore $\deg_T\mathcal S_j=2$ exactly.
+
+Generating rational points on this curve does not supply admissible
+irreducible specializations: a rational point with finite $T=t$
+gives a rational root of $F_t$. The useful event instead consists
+of two degree-$d$ closed points in the fibre of the $T$-map.
+The [full ratio proof](../notes/ratio-square-specializations.md)
+also checks two narrower proposed shortcuts using the actual
+pole orders and the norm-one condition.
+
+The square-query probability and the public sampling law are
+unchanged. This improvement concerns the acquired polynomial
+family and single-pair factorization test; its specialization
+frequency is the next arithmetic estimate. These arguments are
+ordinary proofs.

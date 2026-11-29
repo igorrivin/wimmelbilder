@@ -39,11 +39,13 @@ The [specialization analysis](notes/generic-pair-squareclasses.md)
 now identifies the source question more precisely. With the completion
 parameter left transcendental, all $k$ pair squareclasses are independent.
 A useful relation must therefore arise at the actual integer
-specialization. For one selected product, an explicit resultant has
-degree at most $4|J|$ in that parameter; at an acquired odd-degree field,
-an odd-degree rational factor detects exactly a global square.
-This gives a polynomial-size family to study. Its useful-specialization
-probability under the actual source law remains to be estimated.
+specialization. The [ratio certificate](notes/ratio-square-specializations.md)
+now lowers the resultant's parameter degree from $4|J|$ to $2|J|$
+without changing that event. For one pair the degree is exactly two,
+and ordinary rational reducibility detects the square. An odd-degree
+factor supplies its root explicitly. This gives a polynomial-size
+family to study; its useful-specialization probability under the
+actual source law remains to be estimated.
 
 ## The construction
 

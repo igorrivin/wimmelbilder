@@ -17,6 +17,11 @@ resulting obstruction for actual polynomial fractions. Generic-field
 identification, geometric independence, all specialized norm tests and
 their costs remain ordinary arguments below.
 
+The later [ratio representation](ratio-square-specializations.md)
+preserves these square events and lowers the parameter-degree bound
+from $4|J|$ to $2|J|$. For a single pair it also removes the
+proper-subfield repeated-power case at every acquired specialization.
+
 ## 1. The generic root field is a rational function field
 
 Fix the actual source integers $N,C_1,\ldots,C_s$, with distinct

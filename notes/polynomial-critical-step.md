@@ -48,8 +48,11 @@ transcendental completion parameter $T$, the root field is
 $\mathbb Q(Y)$ and the $k$ pair classes are independent, even over
 algebraically closed constants. This does not determine their rank at
 the prescribed integer $t$. For a selected nonempty set $J$, the
-norm-resultant has degree at most $4|J|$ in $T$ and degree $2d$ in its
-root variable. An odd-degree rational factor at $t$ is exactly a
+[ratio norm-resultant](ratio-square-specializations.md) has degree
+at most $2|J|$ in $T$ and degree $2d$ in its root variable, with
+the same square event as the original product. For a single pair
+its parameter degree is exactly two and the ratio generates every
+acquired field. An odd-degree rational factor at $t$ is exactly a
 global square certificate. The next source estimate must concern
 these actual specializations; acquiring all local rows in a field
 with zero square kernel only certifies that a restart is needed.

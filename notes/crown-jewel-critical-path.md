@@ -53,9 +53,13 @@ when the progress law holds only on favorable initial public states.
 The [generic-family proof](generic-pair-squareclasses.md) distinguishes
 these two estimates. Its pair squareclasses have rank $k$ over
 $\mathbb Q(Y)$, so generic identities do not force useful relations.
-At an actual odd-degree specialization, a compiled norm-resultant
-has an odd-degree rational factor exactly when the selected product
-is square. Its degree in the completion parameter is at most $4|J|$.
+At an actual odd-degree specialization, the compiled
+[ratio norm-resultant](ratio-square-specializations.md) has an
+odd-degree rational factor exactly when the selected product is
+square. Its degree in the completion parameter is at most $2|J|$,
+halving the preceding description without changing its success event.
+For a single pair that degree is exactly two, the ratio generates
+the field, and ordinary rational reducibility is the exact test.
 This is a concrete family for the source-frequency calculation, with
 polynomial acquisition for one selected $J$. No rank or density
 conclusion for the prescribed integer specialization follows from

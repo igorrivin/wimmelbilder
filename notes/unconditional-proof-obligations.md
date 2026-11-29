@@ -50,9 +50,12 @@ already acquired rows supply no further dimension decrease.
 The [generic pair calculation](generic-pair-squareclasses.md) proves
 that the square kernel is zero before specializing the completion
 parameter. It makes no density assertion for the actual source.
-For one chosen product, a polynomial-size norm-resultant of parameter
-degree at most $4|J|$ detects the specialized square by an odd-degree
-rational factor. Thus the source obligation can be studied through
+For one chosen product, the polynomial-size
+[ratio norm-resultant](ratio-square-specializations.md) has parameter
+degree at most $2|J|$ and detects exactly the same specialized square
+by an odd-degree rational factor. For a single pair, ordinary
+reducibility is sufficient and the parameter degree is exactly two.
+Thus the source obligation can be studied through
 explicit polynomial families, while still charging the choice of
 product and the actual distribution of coefficients and parameter.
 
