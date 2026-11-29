@@ -4,26 +4,46 @@ The [proof-obligation map](unconditional-proof-obligations.md) gives the
 quantified endpoint, the current dependencies and the acceptance tests
 for the next construction. This note supplies their detailed derivations.
 
-The latest source refinement is the
-[common-value global-unit theorem](common-value-global-unit-source.md).
-The acquired distinct-top pair has $F(P_1)=F(P_2)=D^2$ and
-$F(P_1-ZP_2)/D^2\in\mathbb Z[Z]$, with unit endpoint
-coefficients. Its ratio is a global unit with explicit inverse.
-The paired field rank is now at most $d-1$, and its saved-seed
-incidence is preserved by an explicit public square correction.
-The selected internal ratios need only support above $3$.
+The current route separates three proved component constructions
+from one joint source requirement.
 
-The next source theorem must acquire enough such units in shared
-fields, control the remaining rational cofactors, and pay the
-complete point and coefficient work under the new joint law.
-For supplied compatible targets satisfying stronger center guards,
-[count-weighted sampling](strong-center-fiber-mixture.md) now
-acquires their approximate mixture law in polynomial expected work
-and inverse error. Thus that guarded weighting operation is
-completed; compatible-target generation and shared-field surplus
-are still the constructive steps. These component improvements
+1. The [prime-coordinate seed source](prime-coordinate-private-source.md)
+   and [square-cofactor points](square-rational-cofactor-point-source.md)
+   acquire each complete seed row in polynomial expected work.
+   The coordinate source has probability at least
+   $1/[3200(\log N)^2]$ per trial after the stated fixed preprocessing
+   and range guards. The known square cofactors remove
+   rational parity columns while preserving the full saved-root law.
+2. The [flexible cubic construction](flexible-scale-unit-source.md)
+   admits one pair with constant coefficient probability, a common
+   modular map, and polynomial coefficient length. An explicit
+   public perturbation makes its discriminant negative. Thus this
+   pair lies in a cubic field with one real embedding at polynomial
+   expected component cost.
+3. The [elementary reader](elementary-cubic-unit-readout.md)
+   finds a primitive relation between two norm-one units in the
+   same such cubic using polynomial exact arithmetic. Under the
+   common map and two independent conditional root fibers, its
+   factor-extraction probability is $1/2$.
+
+The remaining source requirement is to acquire two independently
+seeded units **in that same field**, with the common map and
+signature certified. Constructing each field separately does not
+meet it. Four prescribed point values determine a unique rational
+cubic, so the joint integer compatibility and acceptance rate
+cannot be inferred from the one-pair sampler. Its signature
+perturbation only preserves two prescribed points.
+
+For independent full trials with mean work $\mu_N$ and joint
+acquisition probability $s_N>0$, the reader gives
+$\mathbb E T_N\le2\mu_N/s_N$. Bounding this ratio is the current
+arithmetic task. The [focused roadmap](polynomial-critical-step.md)
+states the exact next construction. These component improvements
 do not yet alter the complete bound of the
 [smoothness refinement](elementary-smoothness-density-retuning.md).
+The earlier [count-weighted sampler](strong-center-fiber-mixture.md)
+remains available for compatible target families satisfying its
+stronger center and mesh guards.
 
 The [distilled-edition review](distilled-edition-review.md) verifies the
 selected earlier routes and their reorganized Lean library. The shorter

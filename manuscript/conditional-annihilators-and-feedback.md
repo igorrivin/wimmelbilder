@@ -30075,3 +30075,363 @@ and the rational cofactor estimate are the next source tasks.
 Fiber weights no longer require a separate oracle in the strongly
 centered regime. This does not extend the mesh guarantee to the
 retained top boxes or change the complete factoring exponent.
+
+## 365. Equal determinant targets at an internal parent
+
+The common-value theorem also permits $F(P_1)=F(P_2)=D$.
+For internal points, simplicity can be acquired before choosing
+the coefficients, and the resulting ratio is a global unit.
+There is no remaining support above $3$ in this variant.
+
+Keep the point sets of Section 361, with common parent
+$(\ell,s)$ and $D=\ell\delta$. Besides $\ell^2\nmid D$, require
+
+$$
+                         b_2^d\ne b_1^d\pmod\ell.
+$$
+
+For each fixed first point, at most $d$ denominator residues fail.
+Each residue contributes at most $C(V/\ell+1)^2$ points in the
+original root lattice. Dividing by the eligible-set lower bound
+gives the bad fraction
+
+$$
+ \frac{Cd\log B}{\rho}
+       \left(\frac1\ell+\frac2V+\frac{\ell}{V^2}\right)=o(1).
+$$
+
+The previous determinant gate also has negligible loss. Whole-pair
+rejection therefore retains constant acceptance and the exact
+conditional pair law. For singleton target $D$, the Taylor formula is
+
+$$
+           f'(s)=b_1b_2(b_1^{-d}-b_2^{-d})\pmod\ell,
+$$
+
+so the new point test gives a simple incoming root. Both targets
+remain odd multiples of $D$ and meet the central bounds.
+
+The [complete source proof](../notes/equal-determinant-global-unit-source.md)
+pays the primitive, leading and modular-map gates of this retained
+variant. It keeps the previous rational-point cost and gives constant
+expected coefficient overhead. Applying Section 363 with $v=D$
+produces the norm-one global unit and its explicit inverse.
+The existing finite quotient and parent-derivative Lean statements
+apply by substitution. The point-count and probability argument is
+ordinary, and the internal ratio still carries no new private seed.
+
+## 366. Polynomial acquisition of square rational cofactors
+
+A different point law removes the rational smoothness search.
+Choose a known prime $3M/4<Q\le M$, draw $r$ uniformly in
+$(M/2,3M/4]$, and enlarge the point box to $V=\lfloor M/8\rfloor$.
+For a supplied unit prime $P_{\min}<p\le P_{\max}$, seek
+
+$$
+                        rb-Qa=pz^2.
+$$
+
+Use the same separated rectangles as before, with odd denominator
+$b$. Write $z=\lambda l$, where $\lambda\in\{1,2\}$ and $l$
+is prime in the interval making $p\lambda^2l^2$ lie in the required
+numerator range. Define both choices before drawing $r$; afterward,
+choose $\lambda$ to give the required parity of $a$. For each
+candidate compute the unique residue
+
+$$
+             b=r^{-1}p\lambda^2l^2\pmod Q
+$$
+
+in $[0,Q)$ and test the denominator interval and
+$\gcd(b,p\lambda l)=1$. A successful point is primitive.
+The square root $z$ is supplied explicitly.
+
+Here is the common-environment estimate. Let $\mathcal L$ denote
+one prime interval and $\mathcal B$ the odd denominator interval.
+For initially uniform $r\in\mathbb F_Q^\times$, write
+
+$$
+ X_r=\#\{l\in\mathcal L:rb=p\lambda^2l^2
+                             \text{ for some }b\in\mathcal B\}.
+$$
+
+The prime-counting bounds give
+$|\mathcal L|\asymp M/(\sqrt p\log M)$.
+Multiplicative Fourier orthogonality, the interval character bound
+and the fact that a square has at most two roots give
+
+$$
+ \mathbb E X_r=\frac{|\mathcal L||\mathcal B|}{Q-1},
+ \qquad
+ \mathbb E|X_r-\mathbb E X_r|^2
+                      \le C|\mathcal L|(1+\log Q)^2.
+$$
+
+No character-sum bound over primes is needed. The interval factor
+supplies the character estimate, and Parseval bounds the other
+factor by its squared-image multiplicity. Restricting $r$ to its
+actual interval costs a constant factor. A union bound over all
+parent labels and both rectangle and parity choices gives
+
+$$
+ \Pr(\text{some required count fails})
+        \le C\,P_{\max}^{3/2}(\log M)^3/M.
+$$
+
+The algorithm never enumerates that parent set.
+
+For every fixed environment, the remaining primitive losses are
+small. If $l\mid b$, writing $b=lt$ leaves at most one $l$ for
+each of $O(\sqrt p)$ quotients. If $p\mid b$, there are at most
+two roots for each of $O(M/p)$ quotients. Thus the losses relative
+to the prime population are
+
+$$
+                O\left(\frac{p\log M}{M}
+                           +\frac{\log M}{\sqrt p}\right).
+$$
+
+On the common good event, a raw integer proposal consequently
+succeeds with probability at least $c/\log M$. Fixed-length bit
+proposals count out-of-range samples as rejections. A polynomial
+proposal cap pays every failed environment and gives an exponentially
+small timeout probability on the good event. Successful points are
+exactly uniform on the new eligible set for each fixed environment.
+Proper gcds with $N$ are factor exits.
+
+The [full point theorem](../notes/square-rational-cofactor-point-source.md)
+states explicit finite guards and primary analytic inputs.
+It applies when
+$P_{\max}^{3/2}(\log M)^3/M=o(1)$ and
+$\log M/\sqrt{P_{\min}}=o(1)$. Distinct parents give separated
+primitive points with positive odd determinant and
+$\gcd(D,p_1p_2)=1$.
+The [Lean arithmetic core](../notes/broad-square-cofactor-formalization.md)
+derives the primitive certificate, both finite bad-pair counts and
+the full signed square correction. The character estimate, prime
+supply and expected-work proof remain ordinary.
+
+For the acquired pair unit,
+
+$$
+ \psi(\eta)=\frac{p_1z_1^2}{p_2z_2^2},\qquad
+ p_1^{c_1}p_2^{c_2}
+   =\bigl(p_2^e(z_2/z_1)^{c_1}\bigr)^2\psi(\eta)^{c_1},
+ \quad 2e=c_1+c_2.
+$$
+
+The correction is public. Positive whole-seed rows therefore need
+no rational cofactor parity columns. Arbitrary coordinate signs
+retain at most the separate sign column. All corrections preserve
+the full conditional saved-root fibers.
+
+## 367. Fixed-degree field sources and prime-coordinate seeds
+
+The setup scale can now be separated from the field degree.
+Let $ur+vQ=1$, put $L=uX+vY$, $G=QX-rY$, and set
+$\widehat F=NL^d$. A binary correction $T$ makes
+
+$$
+ F_0=\widehat F+GT,\qquad
+ F=F_0+2w\widehat F+2G R_c
+$$
+
+reduce to a chosen irreducible form modulo two, while
+$F(r,Q)=N(1+2w)$. Polynomial division over $\mathbb F_2$
+acquires $T$: the required difference vanishes at $(r,Q)$.
+For $d=3$ use $X^3+XY^2+Y^3$.
+All coefficients have polynomial binary length even when $M=N^2$.
+
+For supplied points, explicit sufficiently large windows meet the
+two-point sampler's actual guards. In the cubic application,
+$W=N^{20}$ and $H=N^{100}$ suffice after fixed finite checks.
+The original acceptance proof gives the sharper bound
+
+$$
+ p_d=\frac14\,67584^{-\min(d-2,128)},\qquad
+                         p_3=1/270336.
+$$
+
+Only a content-unit gate is required for a common modular map.
+If $e$ is the gcd of the coefficients, a proper $\gcd(e,N)$
+is a factor; reject $\gcd(e,N)=N$ and otherwise admit the form.
+The actual free coefficient path gives
+
+$$
+             \Pr(N\mid e)\le(1/N+1/K)^{d-2}.
+$$
+
+This is a probability bound in a raw trial. Multiplication by the
+kernel multiplier $2GL_1L_2$, whose factor $GL_1L_2$ is primitive,
+is injective modulo odd $N$. Full-$N$ content therefore
+specifies at most one residue vector of the free coefficients;
+each padded interval hits a specified residue with probability at
+most $1/N+1/K$. For $K\ge N$ and $N\ge4/p_d$, admitted fields
+or factors retain probability at least $p_d/2$ per trial.
+The cubic mean is at most $540672$ trials.
+
+The map also has a simpler exact certificate. Let
+$\xi_i(T)=a_i-b_iT$, $f(T)=F(T,1)$ and
+$\Phi(Z)=F(P_1-ZP_2)/v_0$, where $v_0=D$ or $D^2$.
+Then
+
+$$
+ \sum_{j=0}^d\phi_j\xi_1(T)^j\xi_2(T)^{d-j}
+                    =\frac{(-D)^d}{v_0}f(T).
+$$
+
+The scalar is an integer. Evaluating at $m=rQ^{-1}\pmod N$
+proves $\Phi(G_1/G_2)=0$ using only the unit $G_2/Q$.
+For a common map on several ratios, the content-unit gate gives
+$f_*(m)=0$ for the primitive polynomial $f_*=f/e$.
+Gauss' lemma then defines evaluation on $\mathbb Z[\alpha]$,
+and localization at the supplied unit denominators gives one map
+on all the row units. No leading coefficient, derivative or
+discriminant is inverted. The
+[complete construction](../notes/flexible-scale-unit-source.md)
+includes the integer identity, common-map distinction and all costs.
+
+For one cubic pair, its signature can also be acquired. Put
+$L_i=b_iX-a_iY$ and replace the admitted form by
+
+$$
+                         F_t=F+2NtL_1^2L_2.
+$$
+
+Both planted values remain $v_0$, and every coefficient modulo
+$2N$ is unchanged. The irreducible reduction, content-unit guard
+and common-map data therefore persist. To see how to choose $t$,
+shift the affine variable by $a_1/b_1$. The added polynomial is
+
+$$
+          b_1^2b_2 T\,x^3+b_1D T\,x^2,
+          \qquad T=2Nt,
+$$
+
+and the original constant coefficient is $v_0/b_1^3$.
+The cubic discriminant consequently has degree three in $T$,
+with leading coefficient $-4D^3v_0<0$. Its coefficients are
+acquired exactly. A Cauchy bound gives a positive integer $t$
+of polynomial bit length at which the discriminant is negative.
+The resulting irreducible cubic has one real embedding.
+This deterministic postprocessing has polynomial cost and preserves
+private-root fibers. Its output law is the explicit image of the
+conditioned source law, rather than that original law itself.
+
+The [checked cubic identities](../notes/cubic-unit-specialization-formalization.md)
+derive the homogeneous substitution, its integral cancellation,
+the quotient root under a ring map, and the discriminant expansion.
+They do not assume the desired quotient root as a premise.
+The field interpretation, common-map construction, discriminant sign
+bound, signature and expected costs remain ordinary proofs.
+
+There is also a polynomial expected-time private seed source.
+For $N=pq$ with distinct odd primes, put
+$H_0=\lfloor\sqrt N/4\rfloor$, draw a private $h$ uniformly
+from $1,\ldots,N-1$, and release $R=h^2\bmod N$. Gcd failures
+give factors. Otherwise find a shortest vector in
+
+$$
+                   \{(u,v)\in\mathbb Z^2:u-Rv=0\pmod N\}.
+$$
+
+Accept distinct positive prime coordinates in $(H_0/2,H_0]$,
+with unit gcds. Exact two-dimensional reduction and primality
+testing have polynomial cost. No composite coordinate is factored.
+
+If $S$ counts unit primes in that interval, the four square classes
+give at least $S^2/4-S$ ordered distinct same-class pairs.
+Their ratios are distinct modulo $N$, since $H_0^2<N$.
+Each pair is the unique shortest vector up to sign: an independent
+vector of no greater length would have determinant at least $N$
+but at most $2H_0^2<N$. Every counted ratio has four private
+preimages. The [full count](../notes/prime-coordinate-private-source.md)
+therefore gives, beyond the stated fixed initial range,
+
+$$
+ \Pr(\text{accepted seed})
+   \ge\frac{S^2-4S}{N-1}
+   \ge\frac1{3200(\log N)^2}.
+$$
+
+The source has polynomial expected work and preserves independent
+full root fibers conditional on public data.
+Each accepted seed is exactly one pair $R=u/v=h^2$.
+With $M=N^2$, Section 366 supports these parents up to $H_0$,
+with common-environment error $O(N^{-5/4}(\log N)^3)$.
+The corrected row is
+
+$$
+                   \psi(\eta)=R(z_1/z_2)^2,\qquad
+                   h'=h z_1/z_2.
+$$
+
+This acquires one seed and a cubic field with one real embedding,
+tailored to its pair, in polynomial expected work. It does not put
+two independent seeds in the same field.
+
+## 368. An elementary reader for two units in a common cubic field
+
+For an acquired cubic field with one real embedding, two norm-one
+global units admit a polynomial-size exact relation search.
+The argument needs no computation of a fundamental unit or
+logarithms, and no general unit-group algorithm.
+
+First, every nonidentity norm-one unit whose real image is $x>1$
+satisfies $\log x\ge1/33$. For $1<x<2$, the other conjugates
+have modulus $x^{-1/2}$. Its monic minimal polynomial is
+
+$$
+                    f(T)=T^3-A T^2+B T-1,
+                    \qquad |A|,|B|<4.
+$$
+
+The integer $f(1)$ is nonzero. Factoring $f(x)-f(1)$ shows
+$1\le|f(1)|<32(x-1)$, hence $x>33/32$ and
+$\log x\ge1/33$. The case $x\ge2$ is immediate.
+Taking ratios gives the same logarithmic separation for any two
+distinct norm-one units.
+
+Let $C$ bound the absolute coefficients of acquired monic
+degree-three polynomials for $\eta_1,\eta_2$, with unit constant
+coefficients. The reversed polynomials bound their inverses too.
+With $B_0=\mathrm{bitlength}(1+C)$, Cauchy's root bound gives
+$|\log\sigma(\eta_i)|\le B_0$ for the real embedding $\sigma$.
+For $E=132B_0+1$, consider the actual products
+
+$$
+                   \eta_1^a\eta_2^b,\qquad 0\le a,b\le E.
+$$
+
+Their logarithms lie in $[-2EB_0,2EB_0]$. The separation bound
+allows at most $132EB_0+1$ distinct values, fewer than
+$(E+1)^2$. Thus two products coincide.
+
+Enumerate and compare these $O(B_0^2)$ field elements in exact
+rational coordinates. Their exponents and coefficient bit lengths
+are polynomial in the written inputs. A collision gives a nonzero
+relation vector. Divide its coordinates by their gcd: the resulting
+unit has finite order and positive real image, so is one.
+The primitive relation has an odd coordinate.
+
+If these are the corrected units of two independent saved-seed
+rows under one legal modular map, the corresponding product of
+saved roots is uniform on the four roots of one modulo the
+semiprime. The gcd readout succeeds with probability $1/2$.
+The [complete elementary reader](../notes/elementary-cubic-unit-readout.md)
+states the encoding and fiber assumptions explicitly.
+
+The remaining construction is now concrete: acquire the two
+whole-seed units in one cubic field with one real embedding and
+one common modular map. The preceding polynomial one-pair sources
+do not perform that joint step. For four distinct projective
+points, prescribed cubic values determine a unique rational
+interpolant; its integer compatibility, source congruence and
+signature require a proved acquisition law.
+
+For a complete fresh trial with mean work $\mu_N$ and joint
+acquisition probability $s_N$, the reader gives
+$\mathbb E T_N\le2\mu_N/s_N$ when $s_N>0$.
+All failed joint constructions belong in $\mu_N$.
+This identifies the new rate to prove without assigning it an
+unjustified inverse-polynomial value.

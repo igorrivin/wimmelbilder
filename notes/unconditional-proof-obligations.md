@@ -8,19 +8,33 @@ The missing acquisition theorem below can contain the full unresolved
 difficulty; calling it one obligation does not make it a routine step.
 
 For the current planted-value route, the
-[global-unit quotient](common-value-global-unit-source.md) closes
-two representation obligations. Equal top targets give actual
-global units with polynomially acquired inverses, and their saved-seed
-incidence has an explicit public square correction. The field rank
-is at most $d-1$; no discriminant support enters this bound.
-The remaining source obligations are to acquire enough units in
-shared fields and control the rational cofactor rank at a proved
-complete expected cost. The
-[strong-center mixture](strong-center-fiber-mixture.md) also closes
-approximate fiber weighting for a supplied compatible target
-sampler under its actual mesh and center guards. Target generation,
-joint multiplier guards and a useful joint relation rate remain
-to be proved.
+[prime-coordinate source](prime-coordinate-private-source.md)
+acquires each complete private seed in polynomial expected work.
+The [square-cofactor source](square-rational-cofactor-point-source.md)
+preserves that seed and removes rational parity columns. The
+[flexible cubic source](flexible-scale-unit-source.md) places its
+pair in a cubic with a common modular map and one real embedding,
+again at polynomial expected component cost.
+
+The [elementary cubic reader](elementary-cubic-unit-readout.md)
+then needs two independently seeded norm-one units in the **same**
+field. It finds a primitive relation in polynomial exact arithmetic
+and gives factor-extraction probability $1/2$ under the two full
+conditional private-root fibers. No fundamental-unit or regulator
+algorithm is assumed.
+
+The outstanding constructor must acquire that joint two-seed
+field, signature and common map. Separate polynomial one-pair
+constructions do not prove its probability. With full-trial mean
+work $\mu_N$ and joint acquisition probability $s_N>0$, the
+required estimate is $\mu_N/s_N\le n^{O(1)}$ for each fixed
+semiprime input; a slower proved estimate would give the
+corresponding expected bound via $2\mu_N/s_N$.
+The [focused roadmap](polynomial-critical-step.md) records the
+four-point interpolation boundary and possible joint alternatives.
+The earlier [strong-center mixture](strong-center-fiber-mixture.md)
+provides guarded fiber weighting, but does not acquire this joint
+source.
 
 There is now a second readout interface for a new source constructor.
 The [finite-order theorem](order-fiber-square-readout.md) needs no

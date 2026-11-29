@@ -2267,7 +2267,25 @@ leave unimodular coordinate acquisition, the number-field
 interpretation, group ranks, source laws and costs to the ordinary
 proof. The unit conclusion at an actual ring root is formalized.
 
-The library now has 309 theorem-bearing modules
+[BroadSquareCofactor](Wimmelbilder/BroadSquareCofactor.lean)
+derives a point-primitivity certificate, the actual one-root and
+two-root finite pair counts, and the full signed square correction
+in a unit group. Its four
+[checked statements](../notes/broad-square-cofactor-formalization.md)
+support the square rational-cofactor source. Interval injections,
+character estimates, prime counts, source probabilities, field
+construction and expected bit work remain ordinary proofs.
+
+[CubicUnitSpecialization](Wimmelbilder/CubicUnitSpecialization.lean)
+derives the cubic homogeneous substitution, cancels the common value
+over the integers, and specializes the acquired quotient through one
+verified denominator inverse. It also expands the cubic discriminant
+under the source perturbation. Its four
+[checked statements](../notes/cubic-unit-specialization-formalization.md)
+leave signature acquisition, common-ring maps, source laws and bit
+costs to the ordinary proof.
+
+The library now has 311 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

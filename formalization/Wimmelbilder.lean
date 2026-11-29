@@ -307,3 +307,5 @@ import Wimmelbilder.TwoPointCoefficientKernel
 import Wimmelbilder.ParentRootGate
 import Wimmelbilder.PointPairArithmetic
 import Wimmelbilder.CommonValueBinaryForm
+import Wimmelbilder.BroadSquareCofactor
+import Wimmelbilder.CubicUnitSpecialization

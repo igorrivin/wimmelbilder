@@ -320,6 +320,8 @@ MODULES = (
     'ParentRootGate',
     'PointPairArithmetic',
     'CommonValueBinaryForm',
+    'BroadSquareCofactor',
+    'CubicUnitSpecialization',
 )
 
 

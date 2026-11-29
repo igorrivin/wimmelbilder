@@ -147,8 +147,22 @@ now give [global units](notes/common-value-global-unit-source.md):
 $F(P_1-ZP_2)/D^2$ is an integral polynomial with unit constant and
 leading coefficients. This removes discriminant support from the
 paired field rank, leaving at most $d-1$ free directions per field.
-The next construction must acquire enough units in shared fields
-and control the rational cofactors.
+The [enlarged point source](notes/square-rational-cofactor-point-source.md)
+now supplies explicit square rational cofactors in polynomial expected
+work. A [prime-coordinate seed](notes/prime-coordinate-private-source.md)
+has acceptance at least $1/(3200(\log N)^2)$ for distinct-odd-prime
+semiprimes beyond a fixed initial range, and requires no recursive
+coordinate factorization. Each seed can be placed in its own cubic
+field with one real embedding, using polynomial-size coefficients
+and a common-map certificate.
+
+The [elementary cubic reader](notes/elementary-cubic-unit-readout.md)
+finds an odd relation between two norm-one units in the same such
+field by polynomially many exact product comparisons. The next
+construction must acquire that common field for two independent
+complete saved seeds, with a proved total expected cost. Separate
+one-pair fields do not supply this joint construction.
+
 A [dense-fiber sampler](notes/affine-coefficient-fiber-sampling.md)
 now handles a growing number of supplied coefficient constraints under
 explicit mesh and center bounds. It approximates the uniform law with

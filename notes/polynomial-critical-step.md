@@ -1,38 +1,59 @@
 # The polynomial critical step: joint acquisition
 
-The latest acquired refinement is the
-[common-value unit construction](common-value-global-unit-source.md).
-Equal top targets $F(P_1)=F(P_2)=D^2$ give a global unit, with a
-degree-$d$ integral polynomial and explicit inverse. Its actual
-prime incidence differs from the original pair only by an acquired
-public square and the known rational cofactors. The field rank is
-at most $d-1$, without a discriminant-support term.
+The current cubic route has polynomial expected constructions for each
+individual saved seed and a polynomial reader for two seeds in one field.
+The remaining step is their joint acquisition.
 
-The next construction must put enough seed-bearing units into
-shared fields and bound or cancel the rational cofactor rank.
-Measure the surplus after applying the incidence matrix of the
-complete saved-seed rows. Pair units do not come with additional
-independent saved roots.
-It must pay for the point searches and the new joint field law.
-The [strong-center mixture theorem](strong-center-fiber-mixture.md)
-now supplies the correct approximate fiber weights for a supplied
-compatible target family under its verified guards. Constructing
-that family, meeting the joint multiplier mesh bound, and proving
-relation surplus remain the actual source tasks. The complete
-factoring bound remains that of the
+The [prime-coordinate source](prime-coordinate-private-source.md)
+acquires $R=u/v=h^2\bmod N$, with distinct prime coordinates and its
+saved root, at probability at least $1/[3200(\log N)^2]$ per trial
+after the stated fixed preprocessing and range guards.
+It factors no coordinate. The
+[square-cofactor point source](square-rational-cofactor-point-source.md)
+uses the free scale $M=N^2$ to acquire a pair with
+$G_1=-uz_1^2$ and $G_2=-vz_2^2$ in polynomial expected work.
+Its correction $h'=hz_1/z_2$ gives a whole saved-seed row without
+rational parity columns.
+
+The [flexible cubic source](flexible-scale-unit-source.md) puts that
+pair into a common-value cubic at constant coefficient acceptance
+probability, or returns a factor. Its content guard acquires the
+common modular map. The explicit perturbation
+$F_t=F+2NtL_1^2L_2$ preserves this pair and forces negative
+discriminant with polynomial coefficient length. Thus one seed
+can be placed in its own cubic field with one real embedding at
+polynomial expected cost.
+
+The [elementary reader](elementary-cubic-unit-readout.md) acquires an
+odd relation from two norm-one units in the same such field.
+If $B$ bounds the bit lengths of their characteristic-polynomial
+coefficients, it uses $O(B^2)$ exact products. With a single common
+modular map and two independent conditional private-root fibers,
+the resulting factor-extraction probability is exactly $1/2$.
+
+The next constructor must therefore acquire **two whole-seed units
+in the same actual cubic**, with one real embedding and a common
+modular map. Four prescribed values at distinct projective points
+determine a unique rational cubic. Its integer compatibility,
+source congruence, signature and acquisition law must be proved
+jointly. The one-pair perturbation cannot preserve all four values.
+A different joint parametrization remains possible.
+
+For independent complete trials, let $\mu_N$ be their mean work,
+including failed acquisition and readout, and $s_N>0$ their joint
+acquisition probability. The target bound is
+
+$$
+                  \mathbb E T_N\le \frac{2\mu_N}{s_N}.
+$$
+
+The polynomial component results do not yet bound this ratio.
+The complete factoring bound remains that of the
 [smoothness refinement](elementary-smoothness-density-retuning.md).
-
-A specific next target is a degree-$d$ field with one real embedding.
-Its unit rank is $(d-1)/2$, so $(d+1)/2$ pair units exceed that rank.
-Producing them from $d+1$ prescribed point values uses the full
-varying-multiplier coefficient dimension. Distinct projective points then give
-a unique rational interpolant. It must belong to the actual affine
-integer source lattice, meet all coefficient and signature guards,
-and preserve the required law. The positive-dimensional fiber
-sampler supplies no acceptance estimate for this unique tuple.
-Even a field-unit relation must still pass through the complete
-seed-incidence matrix and cancel the rational cofactor parities.
-These are the explicit checks for this proposed construction.
+The earlier [strong-center mixture theorem](strong-center-fiber-mixture.md)
+still supplies approximate weights for a supplied compatible target
+family satisfying its mesh and center guards; it does not acquire
+the required two-seed cubic family.
 
 The [reviewed thematic edition](distilled-edition-review.md) consolidates
 earlier reductions. The later two-reference construction below removes
