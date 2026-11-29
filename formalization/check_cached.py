@@ -241,6 +241,7 @@ MODULES = (
     'ProductWindowCandidates',
     'EndpointTangentCollars',
     'CollarLineReadout',
+    'CollarGramVolume',
 )
 
 

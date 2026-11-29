@@ -276,3 +276,13 @@ Neither random offsets nor logarithmic depth supplies that estimate by
 itself. The present numerical cube-root bound is not a polynomial in
 $n$ or an improvement over the stronger factoring bounds already
 available in the repository.
+
+The [coarse-cap test](coarse-collar-noncollinearity.md) now rules out a
+polynomial mean for the variant with uniform root order and only the
+stated target exits: a false balanced band requires
+$\Omega(N^{1/4})$ work whenever visited before the target root.
+This holds for every offset sequence. Additional factor tests or a
+collective noncollinear resolver are outside that bound. The subsequent
+[Gram law](collar-gram-refinement.md) retains the shared-offset
+correlations of actual triples; it does not by itself remove this
+completed-band cost.

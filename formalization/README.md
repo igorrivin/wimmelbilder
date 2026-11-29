@@ -1433,7 +1433,20 @@ separates those arguments from the seven checked statements. The
 is also an ordinary proof; it does not establish polynomial expected
 tree size.
 
-The library now has 230 theorem-bearing modules
+[CollarGramVolume](Wimmelbilder/CollarGramVolume.lean) defines the
+actual three-feature integer Gram entries and their explicit determinant.
+It checks the six-moment formula, the ordered-triple identity
+$6\Gamma=\sum\Delta^2$, nonnegativity, zero exactly when all triangle
+determinants vanish, and the resulting common line through two distinct
+points. The [scope](../notes/collar-gram-volume-formalization.md)
+allows empty index types and repeated coordinates without hiding their
+multiplicity. The [moment acquisition and correlated offset law](../notes/collar-gram-refinement.md)
+remain ordinary proofs, as does the separate
+[coarse-cap search bound](../notes/coarse-collar-noncollinearity.md).
+No useful mean-progress or expected factoring bound is asserted by this
+module.
+
+The library now has 231 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

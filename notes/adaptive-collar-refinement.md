@@ -235,3 +235,14 @@ charged here. The useful next proof would control the expected total
 number of these continuations for a constructed policy, together with
 its counting, line tests, refinement and unsuccessful readouts. No
 arbitrary drift or useful-seed probability is assumed above.
+
+The subsequent [coarse-cap argument](coarse-collar-noncollinearity.md)
+proves that every completed balanced-band tree has
+$\Omega(N^{1/4})$ leaves, regardless of offsets. Under the specified
+uniform root order and target-only stopping rule it also gives that
+expected lower bound for each fixed input. Thus those particular
+policies require an additional operation to achieve polynomial
+expected work; adaptation and traversal randomization alone do not
+establish it. The [Gram construction](collar-gram-refinement.md)
+acquires a joint noncollinearity statistic for studying such operations,
+without yet supplying a faster collective readout.

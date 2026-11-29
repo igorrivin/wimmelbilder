@@ -194,10 +194,24 @@ then a quadratic equation resolves every possible target at once. The
 triangle-area bound gives $O(N^{1/3}\,\mathrm{poly}(n))$ deterministic
 work with polynomial space. A [finite random-offset policy](random-offset-collar-refinement.md)
 preserves the target on every seed and has an exact conditional
-one-point survival law. Its remaining expected-time target is the
-actual visited-piece count, particularly the noncollinear pieces that
-need subdivision. A polynomial bound on that expectation would close
-the route; the current mass law has not established that bound.
+one-point survival law. The relevant cost is the actual visited-piece
+count, particularly the noncollinear pieces that need subdivision.
+The [coarse-cap proof](coarse-collar-noncollinearity.md) now shows that
+every completed balanced band requires $\Omega(N^{1/4})$ leaves.
+Uniform root order with only target-pair exits has the same expected
+lower bound for each fixed input. That policy therefore needs a changed
+operation or search law; a better estimate of its current offset
+probabilities cannot establish polynomial work.
+
+The [Gram construction](collar-gram-refinement.md) acquires an exact
+noncollinearity statistic from six polygon moments, with one fixed
+ten-coordinate Euclidean recurrence. Its finite determinant identity
+and common-line reconstruction are Lean-checked. A correlated
+three-point interval gives an exact conditional child-Gram law, but
+the weighted triple mean has not been jointly acquired or bounded
+by a useful collective progress law. Polynomial expected work for a
+constructed complete readout remains sufficient; the new task must
+resolve or combine noncollinear regions beyond the ruled-out policy.
 
 Reprioritize when a construction reduces the proved joint readout cost
 or establishes a useful new progress law. An arithmetic control needs

@@ -62,8 +62,15 @@ It remains slower than the existing selector bound.
 Section 231 makes the widths adaptive and resolves every collinear
 candidate set by one quadratic equation. This gives
 $O(N^{1/3}\,\mathrm{poly}(n))$ work, together with an exact random
-refinement law. A polynomial expected bound for the resulting tree
-remains to be proved.
+refinement law. Its possible expected-time improvement depends on the
+complete search policy, examined next.
+
+Section 232 identifies a limitation of the current adaptive search:
+wide caps force noncollinear integer sets, and uniform random root order
+has expected $\Omega(N^{1/4})$ visits under the stated exit rule.
+It also acquires an exact Gram statistic and derives a correlated
+three-point refinement law. A faster construction must use additional
+collective resolution or a different verified search law.
 
 One route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
@@ -17113,3 +17120,145 @@ The one-point survival law is proved; a polynomial bound for this
 expected branching has not followed from it. Near-zero defects can
 survive with probability close to one, and reductions in point mass do
 not by themselves count the work needed to resolve all surviving pieces.
+
+## 232. Coarse caps and a correlated noncollinearity readout
+
+The local refinement law must be tested against the actual geometry.
+Consider a full band $[A,2A)$ below $\lfloor\sqrt N\rfloor$ and an
+assigned interval $[a,b)$ within it. Every retained tangent lies below
+$N/x$. Every ancestral secant dominates the secant $U_{a,b}$ on the
+assigned interval. Thus the entire upper cap
+
+$$
+             a\le x<b,\qquad N/x\le y\le U_{a,b}(x)
+$$
+
+survives all previous masks, including clipped random-grid cells.
+Temporary cuts used to unrank points or test a line do not become
+pruning constraints. The original integer source and cofactor bounds
+are still imposed.
+
+If $b-a\ge16\sqrt A$, choose an odd integer $P$ within distance one
+of the midpoint. Both $P,P+2$ lie strictly inside the interval, and
+
+$$
+ U_{a,b}(P+2)-N/P
+ \ge\frac{N((b-a)^2-4-64A)}{32A^3}>2.
+$$
+
+Consequently $Q=\lceil N/P\rceil$ gives four retained integer points
+$(P,Q),(P,Q+1),(P+2,Q),(P+2,Q+1)$. They satisfy the box restrictions;
+three have determinant $2$. A piece this wide cannot be an affine leaf.
+The terminal intervals in a completed band tree must therefore number
+more than $\sqrt A/16$, independently of the chosen offsets.
+
+This also yields a fixed-input expected lower bound for a specified
+search order. Let $V$ be the largest power of two at most
+$\lfloor\sqrt N\rfloor$. Of the full bands $[V/4,V/2)$ and $[V/2,V)$,
+at least one does not contain the smaller factor. A uniform root
+permutation places that false band before the target root with
+probability $1/2$. If roots are completed one at a time and only a
+verified target $PQ=N$ stops the search, the false band must be
+resolved on that event. The expected visited-piece count is therefore
+at least $N^{1/4}/(32\sqrt8)$ for sufficiently large $N$.
+Source-ascending root order also forces completion of a false balanced
+band whenever $p>\lfloor\sqrt N\rfloor/2$.
+
+The [full cap and ordering proof](../notes/coarse-collar-noncollinearity.md)
+is ordinary. It rules out polynomial expected work for this particular
+root-order and exit policy. It does not cover other early-search laws,
+additional factor-producing tests, or collective resolution of
+noncollinear pieces. Altering the offset distribution alone cannot
+remove the completed-band invariant.
+
+To study the joint geometry, we can acquire more than the point count.
+For the actual integer set $S$ in one piece, let
+$M_{rs}=\sum_{(P,Q)\in S}P^rQ^s$ and form
+
+$$
+ \Gamma(S)=\det
+ \begin{pmatrix}
+ M_{00}&M_{10}&M_{01}\\
+ M_{10}&M_{20}&M_{11}\\
+ M_{01}&M_{11}&M_{02}
+ \end{pmatrix}.
+$$
+
+For each three-element subset $E$ of $S$, let $\Delta(E)$ be its signed
+integer triangle determinant. Its sign depends on an ordering, but
+its square does not. Finite determinant expansion gives
+
+$$
+                   \Gamma(S)=\sum_{\substack{E\subseteq S\\|E|=3}}
+                                            \Delta(E)^2.
+$$
+
+Thus $\Gamma$ is a nonnegative integer, and $\Gamma=0$ exactly when
+every actual triangle determinant vanishes. Two distinct points then
+determine the common line for the existing collective resolver.
+The six-moment formula, ordered-triple identity and common-line
+reconstruction are [Lean-checked](../notes/collar-gram-volume-formalization.md).
+The formal identity uses all ordered triples and reads
+$6\Gamma=\sum\Delta^2$; repeated indices have zero determinant.
+
+All six moments have polynomial acquisition cost. After splitting the
+polygon into its affine row intervals, they reduce to the ten mixed
+floor sums
+
+$$
+ F_{r,s}(\ell,m,a,b)=\sum_{i<\ell}i^r
+                      \left\lfloor\frac{ai+b}{m}\right\rfloor^s,
+ \qquad r+s\le3.
+$$
+
+Signed quotient removal preserves this fixed set of degrees. After
+handling $\ell=0$, assume $\ell>0$, $0<a<m$, $0\le b<m$, and put
+$y=\lfloor(a(\ell-1)+b)/m\rfloor$ and
+$g(t)=\lfloor(mt+m-b+a-1)/a\rfloor$. If $s>0$, horizontal layer
+counting gives the exact reciprocity
+
+$$
+ F_{r,s}=P_r(\ell)y^s-
+     \sum_{t<y}\big((t+1)^s-t^s\big)P_r(g(t)),
+$$
+
+where $P_r$ is the ordinary power-sum polynomial. The right-hand
+polynomial has total degree at most $r+s$. One recursive ten-entry
+vector supplies every term, and the moduli follow Euclid. The
+[moment construction](../notes/collar-gram-refinement.md)
+pays for coefficient lengths, exact divisions and the entire recursion.
+It does not enumerate the candidate points or triples.
+
+The shared random offset also gives an exact correlated law. For a
+fixed triple, let $x_0$ be its smallest source coordinate, let
+$t_i=P_i-x_0$, and put $s=\max_i t_i$. If $s\ge w$, the points
+cannot share one half-open child cell. Otherwise, writing $I_i$ for
+the one-point allowed interval derived in Section 231, their common
+retention event is
+
+$$
+             u\in J_E=[0,w-s)\cap\bigcap_i(I_i-t_i).
+$$
+
+It is one interval, including the same-child restriction. Its
+continuous probability is $p_E=|J_E|/w$; its finite $G$-offset
+probability $p_{E,G}$ differs by at most $2/G$. Therefore
+
+$$
+ \mathbb E\left[\sum_c\Gamma(S_c)\mid\text{history}\right]
+     =\sum_{\substack{E\subseteq S\\|E|=3}}\Delta(E)^2p_{E,G}.
+$$
+
+Choosing a power of two $G\ge32\max\{|S|,\Gamma(S)\}$ makes the
+continuous-reference error at most $1/16$ for both the point-count
+and Gram laws. Since $\Gamma(S)<4T^{10}$, this still needs only
+$O(n)$ random bits. Parent and drawn-child moments are acquired by
+the proved floor-sum construction. The weighted triple mean itself
+has not been jointly acquired or given a useful branching bound.
+
+This provides an exact statistic for testing collective refinements.
+It does not evade the coarse-cap result: under uniform root order
+and the same affine-only exit rule, the modified finite offset policy
+still has the stated lower bound. The next faster construction needs
+an operation that resolves or combines such noncollinear regions
+without paying for their complete separate exploration.

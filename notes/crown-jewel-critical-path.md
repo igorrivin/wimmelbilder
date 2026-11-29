@@ -762,3 +762,51 @@ The charged continuations are noncollinear pieces, not individual
 nuisance points. The proved one-point law controls expected mass but
 does not yet control this joint branching. In particular, slow survival
 of small defects cannot simply be omitted from the expectation.
+
+## 15. Coarse caps and a joint statistic
+
+The [coarse-cap proof](coarse-collar-noncollinearity.md) changes the
+trajectory of the adaptive branch. Every assigned interval in a full
+band $[A,2A)$ retains the cap between $N/x$ and its own secant, even
+after all earlier random masks. Width at least $16\sqrt A$ forces an
+actual four-point odd-source integer rectangle inside that cap. The
+candidate set cannot be an affine leaf. A completed band therefore
+has more than $\sqrt A/16$ leaves on every offset sequence.
+
+Two full bands with $A>\sqrt N/8$ are available, and at least one is
+false. Under uniform random root order, that false root precedes the
+target root with probability $1/2$. If roots are completed one at a time
+and only a verified target pair stops the search, the expected visited
+work is $\Omega(N^{1/4})$ for each sufficiently large fixed input.
+Source-ascending order has the same completed false-band cost when
+$p>\lfloor\sqrt N\rfloor/2$. These ordinary proofs do not bound
+additional factor tests, other early-search laws or a collective
+resolver for noncollinear regions.
+
+Thus the next step cannot be merely a polynomial drift estimate for
+that unchanged policy. It needs a new operation or a different proved
+search law that avoids separately finishing these false regions.
+
+One new acquired ingredient is the [Gram statistic](collar-gram-refinement.md)
+$\Gamma(S)=\det\sum_{(P,Q)\in S}(1,P,Q)^{\mathsf T}(1,P,Q)$.
+Six exact polygon moments compute it in polynomial bit work. The
+ten mixed floor moments of total degree at most three close under
+one Euclidean recurrence, so this construction pays for the whole
+moment vector. The actual ordered-triple identity
+$6\Gamma=\sum\Delta^2$, its nonnegativity and the common-line readout
+are Lean-checked.
+
+For one shared random offset, a triple remains in one child exactly
+when its common offset lies in one explicitly derived interval. This
+gives the exact conditional law for $\sum_c\Gamma(S_c)$, retaining all
+correlations. A power-of-two offset mesh at least
+$32\max(|S|,\Gamma(S))$ bounds both reference errors by $1/16$ with
+$O(n)$ random bits. Parent and sampled-child statistics are acquired;
+the weighted triple mean and a faster collective readout are not.
+The larger finite mesh does not escape the coarse-cap invariant.
+
+The concrete opening is to use these shared statistics in an operation
+that resolves multiple noncollinear pieces or produces a verified
+factor without completing a false root. Its construction and total
+fixed-input work must be proved before it can replace the current
+cube-root upper bound or yield polynomial expected complexity.
