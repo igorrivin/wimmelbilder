@@ -1488,3 +1488,48 @@ The [source-transport checks](square-source-transport-checks.md)
 record why rescaling and bounded conic reweighting do not provide
 this acquisition. They remain working notes; the active arithmetic
 target is the cubic congruence above.
+
+## 25. What would make a bootstrap keep improving
+
+The [uniform-bootstrap calculation](uniform-exponent-bootstrap.md)
+gives an explicit sufficient total-work recurrence:
+
+$$
+ T(n)\le n^b+n^a\max_{m^2\le n,\ m\ge1}T(m).
+$$
+
+With fixed $a,b$, strong induction gives $T(n)\le K n^{2c}$ for
+$c\ge a+1$ and $2c\ge b+1$. The child bound is in **bit length**;
+the current auxiliary factor bound $\sqrt N$ gives $n/2$, not
+$\sqrt n$. Alternatively, a uniform complete transformation
+$f\mapsto C\sqrt f$ would bound the effective exponent after
+$O(\log\log n)$ rounds. Neither arithmetic transformation is
+supplied by the recurrence proof.
+
+The same induction gives a selected intermediate rate: for
+nondecreasing integer $g(n)\ge1$, children with
+$m^{g(n)}\le n^{g(n)-1}$ and the same polynomial cost terms yield
+$T(n)\le K n^{C g(n)}$ for fixed $C$. This states what a
+$\log\log n$ effective exponent would require without assuming that
+an arbitrary number of fixed-round improvements can be substituted.
+
+For tensor acquisition, keep the modulus fixed and try to reduce
+the active parameter $m$ to at most $\sqrt m$, starting with
+$m\le n^{O(1)}$ and polynomial base cases. The useful recurrence
+has additive cost polynomial in the ambient $n$ and multiplicative
+cost polynomial in the current $m$, with all repeated calls and
+failure costs included. The same induction then bounds total work
+polynomially. The next constructor must preserve the joint rational
+window, algebraic smoothness and prescribed-parent conditions; the
+original private-root comparison must remain valid. Smaller local
+tables, without a bound for their joint acquisition, do not establish
+this recurrence.
+
+The [shape-call occupancy calculation](shape-call-cache-occupancy.md)
+also distinguishes shared arithmetic from caching identical inputs.
+Under the stated subexponential cache and attempt bounds, the
+current fresh shape source repeats a cached coordinate with
+probability at most $N^{-1/2+o(1)}$. This source-specific calculation
+does not limit a contraction which processes distinct coordinates
+together; it identifies what a useful shared representation must
+go beyond.

@@ -26,6 +26,19 @@ recursive tree. The displayed constant is conservative and does not
 give a practical finite-size estimate. Further recursive substitution
 alone retains the parent epoch's one-third scale.
 
+The [uniform-bootstrap criterion](uniform-exponent-bootstrap.md)
+distinguishes that operation from a stronger reduction. A complete
+recurrence $T(n)\le n^b+n^a\max_{m^2\le n,\ m\ge1}T(m)$ gives
+$T(n)\le K n^{2c}$ for $c\ge a+1$ and $2c\ge b+1$.
+Its children have at most $\sqrt n$ bits, whereas the present auxiliary
+integers of size $\sqrt N$ have about $n/2$ bits. This is a proved
+recurrence implication and a target for a new arithmetic constructor,
+not an additional complete algorithm in the table.
+More generally, for a nondecreasing positive integer rate $g(n)$,
+the child condition $m^{g(n)}\le n^{g(n)-1}$ closes the analogous
+recurrence with $n^{O(g(n))}$ work. This includes the intermediate
+target $n^{O(\log\log n)}$ as well as a polynomial endpoint.
+
 The new [top-count estimate](top-pool-second-moment.md) proves
 $\mathbb E Z_p^2\le\tau_p+D^C\tau_p^2$ for the actual raw field law.
 It replaces the pool variance ceiling by a polynomial one while

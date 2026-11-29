@@ -266,6 +266,7 @@ MODULES = (
     'ConicRootSource',
     'MixedUnitSquareClasses',
     'CubicSquareConstruction',
+    'BootstrapCostFloor',
 )
 
 

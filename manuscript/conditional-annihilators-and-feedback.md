@@ -20761,3 +20761,69 @@ the bit length. Characteristic-zero polynomial factorization does not
 replace that search. A faster root finder must charge unsuccessful
 instances as well as successful ones; the present stage does not
 change the complete factoring bound.
+
+## 264. A uniform bootstrap of the effective exponent
+
+There is a precise distinction between improving a leading constant
+and improving the growth of the effective exponent. Suppose a single
+algorithm transformation, including all acquisition, recursive calls,
+failures and readout, gives
+
+$$
+ T_j(n)\le n^{f_j(n)},\qquad
+ f_{j+1}(n)\le C\sqrt{f_j(n)},\qquad f_j(n)\ge1,
+$$
+
+with one constant $C\ge1$ and one input threshold valid for every
+round. Induction gives
+
+$$
+ f_j(n)\le C^{2(1-2^{-j})}f_0(n)^{2^{-j}}.
+$$
+
+Choosing $2^j\ge\max\{1,\log f_0(n)\}$ bounds the final exponent by
+$eC^2$. Starting with $f_0(n)=O(\sqrt{n/\log n})$ would need
+only $O(\log\log n)$ rounds. Generating or interpreting those rounds
+must also fit the bound. Separate assertions for every fixed round,
+with uncontrolled thresholds or construction costs, do not suffice.
+
+A concrete sufficient recurrence is
+
+$$
+ T(n)\le n^b+
+ n^a\max_{\substack{1\le m\le n\\m^2\le n}}T(m)
+ \qquad(n\ge4).
+$$
+
+Choose an integer $c\ge a+1$ with $2c\ge b+1$, and let $K\ge1$
+cover the base cases. Strong induction gives
+$T(m)\le K(m^2)^c\le K n^c$ for every child. Therefore
+$T(n)\le n^b+K n^{a+c}\le2K n^{2c-1}\le K n^{2c}$.
+This proof also holds for real expected-work majorants when the
+conditional child costs and retries have already been charged.
+
+The same proof allows a slowly growing effective exponent. Let
+$g:\mathbb N\to\mathbb N$ be nondecreasing and positive. Restrict the
+children to $1\le m<n$ with $m^{g(n)}\le n^{g(n)-1}$, and suppose
+the complete recurrence has local term $K n^b$ and multiplicity
+$n^a$. For $C\ge\max\{a,b\}+1$, the bound is
+$T(n)\le K n^{C g(n)}$, once it holds on the finite base cases.
+Indeed the child term before multiplication is at most
+$K m^{C g(m)}\le K n^{C(g(n)-1)}$. Both terms of the parent
+recurrence are then at most $K n^{C g(n)-1}$, whose sum fits for
+$n\ge2$. In particular $g(n)$ of order $\log\log n$ gives
+$n^{O(\log\log n)}$ work. Bounded $g$ gives polynomial work.
+
+In the square-size recurrence the child has at most $\sqrt n$ bits.
+Factoring an auxiliary
+integer of size $\sqrt N$ gives about $n/2$ bits instead. The current
+descent has the latter reduction and retains the one-third parent
+cost. It does not yet supply any of the strengthened recurrences above.
+For a tensor construction with a fixed $n$-bit modulus, the same
+induction can instead use a shrinking active parameter $m$,
+initially at most $n^{O(1)}$. With polynomial base cases,
+an additive polynomial in $n$ and a multiplicative $m^a$ at each
+square-root reduction of $m$ still give polynomial total work.
+The [complete recurrence discussion](../notes/uniform-exponent-bootstrap.md)
+specifies these distinctions and the required joint arithmetic
+acquisition.

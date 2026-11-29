@@ -31,6 +31,16 @@ this further to $L_N[1/3,200000]$, rechecking every affected analytic
 range and the changed recursive operand cap. It retains the original
 certificate and readout with explicit cost bounds.
 
+The [uniform-bootstrap criterion](uniform-exponent-bootstrap.md)
+now makes one stronger recurrence explicit. Polynomial multiplicity
+with children of at most the square root of the current **bit length**
+closes polynomially; reducing an auxiliary integer from $N$ to
+$\sqrt N$ is only a halving of bit length. A tensor constructor may
+instead square-root a smaller active parameter while retaining the
+full modulus. Its total joint acquisition cost must satisfy the
+corresponding recurrence. The recurrence implication is proved;
+the stronger arithmetic reduction remains to be constructed.
+
 An alternative task is to acquire the same factored-ideal annulus restricted
 to smooth reduced squares more cheaply, preserving the full squaring
 fibers. The [specific integer count](polynomial-critical-step.md#14-class-squares-and-the-next-integer-contraction)

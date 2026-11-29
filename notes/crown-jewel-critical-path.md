@@ -62,6 +62,17 @@ scale even after removing the old certificate.
 The [focused recurrence](polynomial-critical-step.md#15-an-acquired-bootstrap-and-the-parent-cost)
 states the paid child bounds.
 
+The [uniform-bootstrap criterion](uniform-exponent-bootstrap.md)
+specifies the next recurrence more sharply. Polynomial child
+multiplicity together with bit sizes $m^2\le n$ closes polynomially;
+more generally $m^{g(n)}\le n^{g(n)-1}$ closes with $n^{O(g(n))}$
+for a nondecreasing positive integer rate $g$. These are sufficient
+recurrence theorems. The arithmetic task is to acquire the actual
+joint relation condition with such a smaller complete recurrence,
+while preserving the original conditional root law. The present
+children have bit sizes proportional to $n$ and do not satisfy the
+bounded-$g$ condition.
+
 There is now a second way to finish the represented rows:
 [pool their residual ideals](gcd-free-ideal-refinement.md). Saturation
 and coprime ideal refinement acquire the exact valuation kernel in

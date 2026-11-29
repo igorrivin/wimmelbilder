@@ -1717,7 +1717,19 @@ solvability count. The
 separates its ten identities from field classification, irreducibility,
 character counts, modular root acquisition and expected complexity.
 
-The library now has 255 theorem-bearing modules
+## Uniform bootstrap cost bounds
+
+[BootstrapCostFloor](Wimmelbilder/BootstrapCostFloor.lean) derives
+polynomial total cost for the square-size child recurrence, retaining
+repeated calls and an ambient cost multiplier. It also proves the
+general rate bound $T(n)\le K n^{C g(n)}$ for nondecreasing positive
+integer $g$ and the literal child guard
+$m^{g(n)}\le n^{g(n)-1}$. The
+[scope record](../notes/bootstrap-cost-floor-formalization.md)
+separates these eleven finite recurrence statements from conditional
+expectations and the arithmetic construction required to apply them.
+
+The library now has 256 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
