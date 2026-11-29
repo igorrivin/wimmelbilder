@@ -34,8 +34,10 @@ conditional targets:
 | [Controlled real and dyadic candidate span](adjacent-seed-square-candidates.md), $h=0$, $s=2k+1\ge3$ | Polynomial expected source work, no extra rejection; all $k$ pair parities and their products pass both necessary local tests |
 | [Two reference powers](reference-power-gate.md), $r\in\{1,2\}$ | Polynomial acquisition; public derivatives differ by $-4$, giving a factor or a unit derivative with no rejection; field degree increases by at most two |
 | [Global square query](canonical-global-square-readout.md) in the selected field | Polynomial work in growing degree and expanded inputs; every returned square root has a legal modular readout, with conditional factor probability $1/2$ |
-| Uniform nonzero combination of all $k$ pair parities | Exact conditional square rate $(2^{k-c_*}-1)/(2^k-1)$ for the selected field's actual global rank $c_*$; one query does not enumerate the span |
-| Acquiring a field with $c_*\le C<k$ with probability at least $\rho$ | Expected work at most $2^{C+2}\mu/\rho$; no extra derivative condition; the global rank/event estimate remains the source target |
+| [Finite local-character filter](local-square-character-filter.md) of acquired rank $r$ | Polynomial expected work for a polynomial-size charged prime menu; every row annihilates global squares and is evaluated from degree-four pair numerators |
+| Uniform nonzero vector in the local-row kernel | Exact square rate $(2^{k-c_*}-1)/(2^{k-r}-1)$; if the remaining space is zero, there is no nonzero global relation |
+| Reaching a query with $c_*-r\le C<k-r$ with probability at least $\rho$ | Expected work at most $2^{C+2}\mu/\rho$; full filter cost is included and no extra derivative condition remains |
+| Conditional work at most $B$ per expected verified dimension decrease; probability of a nonzero global square kernel $\rho$ | Adaptive expected bound $2(\mu_0+kB)/\rho$; the new-row cost/progress law and frequency of a nonzero global square kernel still need proof |
 | [Even-auxiliary relation test](catalogue-square-correction.md) on the whole catalogue | Polynomial processing of the acquired exact relation lattice; seed parity rank $r$ gives success $1-2^{-r}$, with no roots of unmatched units supplied |
 | Conditional mean of that parity rank at least $\eta>0$ | Expected work at most $2s\mu/\eta$; establishing $\eta$ is the next source theorem |
 | [Complete normalized quadratic catalogue](complete-normalized-quadratic-atoms.md) | At most $d-s$ additional atoms for $s\ge3$ ($2d$ total in general), all normalizing to integral units with acquired inverses; complete matching and relation tests in polynomial expanded work; useful rank not yet bounded |
@@ -45,10 +47,12 @@ conditional targets:
 | Conditional mean rank at least $1+\delta$, $\delta>0$ | At most $2(s-1)\mu/\delta$ using one batch per attempt |
 
 Here $\mu$ charges a complete proposal and readout. The global-square
-rows use the actual two-choice field law; every field has unit derivative.
-Their useful square mass is at least that of the preceding reader on
-the same raw seeds. This does not assert a smaller total runtime or
-equal rank distributions. For the augmented relation
+rows use the actual two-choice field and acquired-filter law; every
+field has unit derivative. The finite filter increases square probability
+pointwise while charging its work. This does not assert a smaller total
+runtime or equal rank distributions. In the adaptive row, $\mu_0$
+also reserves final readout work and $B$ is a uniform conditional
+cost/progress bound, not an observed average. For the augmented relation
 rank rows, an early proper-factor exit is assigned score $s$.
 The cost and mean-score bounds are uniform conditional bounds over
 reached histories, with fresh full root fibers in each batch.

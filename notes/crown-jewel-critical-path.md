@@ -23,18 +23,32 @@ power two or four before constructing the field. Their public derivatives
 differ by $-4$, so the first gcd supplies a factor or one selected
 derivative is a unit. Every returned root can therefore be specialized.
 The real/dyadic candidate span and original private fibers are preserved.
-If $c_*$ is the actual rank of these classes in the selected
-$K^\times/K^{\times2}$, the square-hit probability is exactly
-$(2^{k-c_*}-1)/(2^k-1)$.
+The [local-character filter](local-square-character-filter.md) now
+acquires rank-$r$ equations satisfied by every global square. If $c_*$
+is the actual squareclass rank, its nonzero remaining space has exact
+square-hit probability $(2^{k-c_*}-1)/(2^{k-r}-1)$. Zero remaining
+space certifies that this field has no nonzero relation.
 
-The next arithmetic theorem must bound that probability under the actual
-public selection law. Acquiring a field with $c_*\le C<k$ with
-probability at least $\rho$ gives total expected work
-$2^{C+2}\mu/\rho$. With polynomial $\mu$, the target
+The next arithmetic theorem must bound this probability under the actual
+public field and filter law. Reaching a query with
+$c_*-r\le C<k-r$ with probability at least $\rho$ gives total expected
+work $2^{C+2}\mu/\rho$, including all row acquisition. With polynomial $\mu$, the target
 $C+\log_2(1/\rho)\le g(n)\log_2n+O(\log n)$ gives
 $n^{g(n)+O(1)}$. Neither $c_*$ nor a favorable bound on it is assumed
-to be available to the algorithm. It draws and tests one actual product;
-the $2^k$ span is never enumerated.
+to be available to the algorithm. The row rank $r$ is acquired by binary
+linear algebra. One actual product is drawn and tested; the $2^k$ span
+is never enumerated.
+
+An adaptive alternative maintains verified square vectors
+$S\subseteq H\subseteq W$, where $H$ is the true square kernel and
+$W$ the local-row kernel. Every new independent row or square certificate
+decreases $\dim W-\dim S$. A uniform charged conditional cost of at
+most $B$ per expected decrease gives complete phase work at most $kB$.
+With source/filter/readout mean $\mu_0$ and probability of a nonzero global square kernel
+$\rho$, this yields $2(\mu_0+kB)/\rho$. The two outstanding estimates
+are actual new-character progress and nonzero global kernels; neither
+follows from the finite query count. The linked proof also gives caps
+when the progress law holds only on favorable initial public states.
 
 The catalogue path remains a second acquired route. First acquire all
 normalized quadratic units and their exact relation lattice; this is

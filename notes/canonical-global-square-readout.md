@@ -6,6 +6,11 @@ reference power two or four and produces a proper factor or a field
 with unit public derivative. The reader and original fixed-power
 analysis below supply its square test and specialization theorem.
 
+The subsequent [local-character filter](local-square-character-filter.md)
+acquires linear equations preserving the whole global-square kernel.
+Its exact sampled success law depends on residual rank after those
+rows, with all prime and matrix work charged.
+
 The normalized field permits a complete global-square test for every
 supplied polynomial-size menu of seed and helper parity products.
 An actual derivative gate makes any returned square root safe to

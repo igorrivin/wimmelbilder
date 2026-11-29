@@ -10,24 +10,42 @@ difficulty; calling it one obligation does not make it a routine step.
 The immediate controlled-source obligation is a uniform lower bound on
 
 $$
- \mathbb E\left[
- \mathbf 1_{\text{a field was acquired}}\frac{2^{k-c_*}-1}{2^k-1}
- \right],
+ \mathbb E[\sigma_{\mathrm{loc}}],\qquad
+ \sigma_{\mathrm{loc}}=
+ \begin{cases}
+   \dfrac{2^{k-c_*}-1}{2^{k-r}-1},
+      &\text{if a filtered query is reached},\\
+   0,&\text{otherwise}.
+ \end{cases}
 $$
 
 where $k$ pair parities are acquired by the
 [controlled lifts](adjacent-seed-square-candidates.md), and $c_*$ is their
-rank in the selected $K^\times/K^{\times2}$. The
+rank in the selected $K^\times/K^{\times2}$ and $r$ is the acquired
+[local-character rank](local-square-character-filter.md). The displayed
+ratio is evaluated only when the remaining space has positive dimension;
+its score is zero on other branches. The
 [two-reference construction](reference-power-gate.md) makes the public
 derivative a unit on every field-producing branch, using reference
 power two or four. The real and dyadic conditions,
 uniform nonzero sampling, global square test and legal modular readout
 are proved. A lower bound $\theta_0$ on this joint score gives
 $2\mu/\theta_0$ expected work. Its integrand is zero on an earlier
-factor exit with no acquired field. There is no derivative rejection
-left to estimate. The global rank must be bounded under the actual
-two-choice field law; neither fixed-exponent rank distribution is
-substituted for it.
+factor exit or a certified zero remaining space. There is no derivative
+rejection left to estimate. The sufficient event is
+$c_*-r\le C<k-r$ under the actual two-choice field and finite-filter
+law; probability at least $\rho$ gives $2^{C+2}\mu/\rho$.
+This requires a nonzero global kernel as well as small residual rank.
+
+For the adaptive version, a uniform conditional bound
+$\mathbb E[\text{work}\mid\mathcal F]\le
+B\mathbb E[\text{verified dimension decrease}\mid\mathcal F]$
+would give phase work at most $kB$. With polynomial source/filter/readout
+mean $\mu_0$ and probability $\rho$ of a nonzero global kernel,
+the complete bound is $2(\mu_0+kB)/\rho$.
+The local witness cost and that source frequency remain explicit
+unproved estimates. Failed prime searches are included in the work;
+already acquired rows supply no further dimension decrease.
 
 The alternative catalogue obligation is
 $\mathbb E r_{\square}\ge n^{-g(n)}$ for the actual

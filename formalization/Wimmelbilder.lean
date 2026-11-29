@@ -289,3 +289,4 @@ import Wimmelbilder.CatalogueTraceFilter
 import Wimmelbilder.CatalogueSquareCorrection
 import Wimmelbilder.NormalizedSquareCandidates
 import Wimmelbilder.ReferencePowerGate
+import Wimmelbilder.LocalSquareCharacter

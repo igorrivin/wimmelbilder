@@ -26829,3 +26829,165 @@ proves the source, local and cost statements. Its literal unit
 certificates, derivative difference and integer gcd branch are
 [checked in Lean](../notes/reference-power-gate-formalization.md);
 the probability and expected-cost conclusions remain ordinary.
+
+## 340. Filter the full candidate span by acquired local characters
+
+The preceding trial can use arithmetic equations before drawing its
+global square query. These equations retain every genuine square
+relation, while sharing their acquisition across all $2^k$ products.
+Write $K=\mathbb Q(\alpha)$ for the selected field, $F$ for its
+monic defining polynomial, and
+
+$$
+ \Phi:\mathbb F_2^k\longrightarrow K^\times/K^{\times2},
+ \qquad b\longmapsto[A^b],\qquad
+ \mathcal H=\ker\Phi,\qquad c=\dim\mathrm{im}\Phi.
+$$
+
+The global rank $c$ is an analysis parameter. No class-group or
+squareclass-basis computation is an input to the following filter.
+
+Choose a finite public prime menu. For example, sieve the odd primes
+up to the numerical bound $(n+s)^2$. A proper $\gcd(\ell,N)$ is a
+factor exit. Otherwise factor $\overline F$ over $\mathbb F_\ell$
+and retain each irreducible factor $f$ with
+$\gcd(f,\overline{F'})=1$. Other factors may repeat; only the retained
+factor needs to be simple.
+
+If $e=\deg f$, form $E=\mathbb F_\ell[Y]/(f)$ and compute
+
+$$
+ \chi(a)=a^{(\ell^e-1)/2}\in\{1,-1\},
+ \qquad \chi(A_j)=(-1)^{m_j}.
+$$
+
+All unit images are nonzero. In the current source the computation
+uses just the degree-four numerator:
+
+$$
+ \chi(A_j)=\chi(q_{2j}q_{2j+1}).
+$$
+
+Indeed $F$ is two modulo $Y+N$ and modulo every $q_i$, so these
+elements are nonzero in the residue field at an odd prime. The omitted
+denominator $(Y+N)^4$ is a square. The exponent has $O(e\log\ell)$
+bits; binary powering does not enumerate $E$. There are at most
+$d$ factors per prime. Prime-menu acquisition, expected finite-field
+factorization, character computation and binary elimination therefore
+have polynomial total expected work for the stated menu.
+
+Each acquired row $m$ vanishes on $\mathcal H$. The denominator
+issue is important here: a global square root need not belong to the
+power order. If $\beta^2=A^b$, integrality and the multiplier lemma
+give $F'(\alpha)\beta=T(\alpha)$ with $T\in\mathbb Z[Y]$.
+For the integral polynomial representative $V$ of $A^b$,
+
+$$
+                         F\mid T^2-F'^2V
+                         \quad\text{in }\mathbb Z[Y].
+$$
+
+Reduce this identity modulo the simple factor $f$. Since $F'$ is
+invertible there, $V=(T/F')^2$ in $E$. Hence
+$\prod_j\chi(A_j)^{b_j}=1$, or $m\cdot b=0$.
+This proof uses an actual denominator inverse at the retained factor;
+it does not assume a map on the whole number field.
+
+Let $M$ contain all acquired rows, put $r=\mathrm{rank}(M)$, and
+compute $W=\ker M$. Then $\mathcal H\subseteq W$, $r\le c$,
+and $\dim W=k-r$. If $W=0$, no nonzero global square relation
+exists in this candidate span, so the trial restarts. Otherwise sample
+a uniform nonzero vector of $W$ by its acquired basis. Conditional on
+the whole public field, candidates and matrix,
+
+$$
+ \Pr(A^b\text{ is a square})
+   =\frac{2^{k-c}-1}{2^{k-r}-1}
+   =\frac{2^{w-\delta}-1}{2^w-1},
+ \qquad w=k-r,\quad\delta=c-r.
+$$
+
+Uniform binary coordinates with rejection of zero need at most two
+draws in expectation. The query still multiplies only polynomially
+many supplied units. Every nonzero exponent vector retains a nonzero
+original seed parity, so a returned square has the same conditional
+factor probability one half. All filtering and learning is public;
+private comparisons are deferred until a square is obtained.
+
+The displayed probability is at least the unfiltered one for the same
+field. If a query is reached with $\delta\le C<w$, it is at least
+$2^{-C-1}$. A probability at least $\rho$ of that event gives
+
+$$
+                         \mathbb E T_N
+                           \le\frac{2^{C+2}\mu_{\mathrm{loc}}}{\rho},
+$$
+
+where $\mu_{\mathrm{loc}}$ charges the complete source, prime menu,
+matrix and readout work, including unsuccessful trials. Thus the
+remaining rank estimate can concern $c-r$ instead of $c$. The strict
+inequality $C<w$ also requires a nonzero global kernel.
+
+There is a certifying adaptive version. Maintain
+$S\subseteq\mathcal H\subseteq W$, with actual square-root certificates
+for a basis of $S$. Query $b\in W\setminus S$. A square enlarges $S$.
+After a nonsquare response, retain that vector while acquiring local
+rows. Any valid row nonzero on $W$ lowers $\dim W$; it need not
+immediately eliminate the pending vector. Query a new vector only
+after the pending one leaves $W$. At $S=W$, both equal $\mathcal H$.
+
+Every square addition or new independent row decreases
+$\Psi=\dim W-\dim S$ by one. Each nonsquare query requires at least
+one subsequent row increase before another query. Hence complete
+learning needs at most $k$ global queries, provided its local witnesses
+are acquired. A failed bounded prime search is inconclusive. Previously
+acquired rows all vanish on $W$ and cannot provide new progress.
+
+The expected-work target for this adaptive procedure is precise.
+Fix an integer $B\ge1$. Suppose every active history pays complete
+attempt cost $T$ and
+actual dimension decrease $D$ satisfying
+
+$$
+              \mathbb E[T\mid\mathcal F]
+                 \le B\,\mathbb E[D\mid\mathcal F].
+$$
+
+All failed prime work is included, and each active attempt costs at
+least one unit. Summing over stopped finite prefixes and taking the
+monotone limit bounds phase work by $B\Psi_0\le kB$. Finite mean
+work also implies almost-sure termination. For a nonempty global
+kernel, stopping at the first square uses at most $c-r_0+1$
+productive updates, where $r_0$ is the initial character rank.
+
+Let $\mu_0$ charge source acquisition, the initial filter and final
+readout. If this progress law holds uniformly and acquired fields
+with $\mathcal H\ne0$ have probability at least $\rho$, then
+
+$$
+                         \mathbb E T_N
+                           \le\frac{2(\mu_0+kB)}{\rho}.
+$$
+
+If the law holds only on an initial public-state event of probability
+$\rho$, with $c-r_0\le C<k-r_0$, cap every phase at $2B(C+1)$
+work. The law must hold at every subsequent history conditional on
+each such fixed initial state. Markov's inequality gives completion
+probability at least one half there, and the private readout contributes
+another one half. Thus the cap gives the complete bound
+
+$$
+                \mathbb E T_N
+                  \le\frac{4(\mu_0+2B(C+1))}{\rho}.
+$$
+
+These implications charge bad states as well. They do not assert
+the required new-character progress law or the frequency of a nonzero
+global square kernel.
+The [full filter and learner proof](../notes/local-square-character-filter.md)
+specifies both acquisition policies and the known separator-cost
+limitation. The polynomial denominator reduction, finite-group power
+character, selected-product identity and fourth-power cancellation
+are [checked in Lean](../notes/local-square-character-formalization.md).
+The field acquisition, matrix counts, probability and expected-work
+arguments remain ordinary.

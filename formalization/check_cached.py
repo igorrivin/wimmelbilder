@@ -302,6 +302,7 @@ MODULES = (
     'CatalogueSquareCorrection',
     'NormalizedSquareCandidates',
     'ReferencePowerGate',
+    'LocalSquareCharacter',
 )
 
 

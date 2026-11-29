@@ -20,14 +20,20 @@ reference power from two to four changes the public derivative by
 $-4$. For odd $N$, one choice has unit derivative or the first gcd
 already supplies a factor. The field degree increases by at most two.
 
-The whole $2^k$ family can be sampled without enumeration. If its products
-span $c$ independent classes in the selected $K^\times/K^{\times2}$, a uniform nonzero
-combination is a global square with probability
-$(2^{k-c}-1)/(2^k-1)$. A usable square gives a factor with probability
-one half. The next theorem must bound this actual global rank under
-the public two-choice field law. The local conditions alone do not
-supply that estimate. The catalogue relation reader and common-component compiler
-remain alternative acquired operations.
+The [local character filter](notes/local-square-character-filter.md)
+now acquires binary equations on the exponent vectors, using finite-field
+powers of the degree-four pair numerators. All global squares satisfy
+these equations. If $r$ independent rows are acquired and the global
+squareclass rank is $c$, sampling the nonzero remaining vectors gives
+exact square probability $(2^{k-c}-1)/(2^{k-r}-1)$.
+Remaining dimension zero certifies that this field has no nonzero square
+relation; otherwise one sampled product is tested without enumerating
+the $2^k$ family. A square gives a factor with probability one half.
+The next estimate concerns a nonzero global kernel and small residual
+rank $c-r$ under the actual field and filter law. An adaptive version
+can instead use a proved expected cost per new dimension; failed prime
+searches remain charged. The catalogue relation reader and
+common-component compiler remain alternative acquired operations.
 
 ## The construction
 

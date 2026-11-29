@@ -11,21 +11,36 @@ which are totally positive and dyadic squares, without source rejection.
 The [global-square reader](canonical-global-square-readout.md) has a
 polynomial-cost test in variable field degree. The
 [two-reference construction](reference-power-gate.md) now chooses
-$F_r=2+(Y+N)^{2r}HG$, $r=1$ or $2$, with a unit public derivative
+$F_j=2+(Y+N)^{2j}HG$, $j=1$ or $2$, with a unit public derivative
 on every field-producing branch. Their derivative residues differ by
-$-4$; the first gcd either gives a factor, selects $r=1$, or makes
-$r=2$ legal. The degree increases by at most two.
+$-4$; the first gcd either gives a factor, selects $j=1$, or makes
+$j=2$ legal. The degree increases by at most two.
 
-Sample one uniform nonzero combination from the whole pair span.
-If its global squareclass rank is $c_*$, the exact square probability is
-$(2^{k-c_*}-1)/(2^k-1)$. The next bound concerns its expectation under
-this selected-field law, with zero assigned to earlier factor exits.
-A uniform lower bound $\theta_0>0$ gives $2\mu/\theta_0$ expected
-work. Acquiring a field with $c_*\le C<k$ with probability at least
-$\rho$ gives $2^{C+2}\mu/\rho$, without another derivative condition.
-All source, selection, product and square-test work belongs to $\mu$.
-On the same raw seeds the useful square mass is at least that of the
-preceding reader; no equality of the two field-rank distributions is used.
+The [finite local-character filter](local-square-character-filter.md)
+acquires a binary matrix of rank $r$ whose kernel contains every global
+square parity. Its rows use simple irreducible factors of $F$ modulo
+odd primes and degree-four pair numerators. A finite menu with polynomial
+total charged size has polynomial expected acquisition cost.
+If the global squareclass rank is $c_*$, uniform nonzero sampling in
+the remaining space has exact square probability
+$(2^{k-c_*}-1)/(2^{k-r}-1)$. If that space is zero, the field has no
+nonzero square relation and the trial restarts.
+
+The new sufficient event is reaching a query with
+$c_*-r\le C<k-r$. Probability at least $\rho$ for this event gives
+$2^{C+2}\mu/\rho$ expected work, with all source, row acquisition,
+matrix and query work in $\mu$. Thus the rank to control is the
+residual $c_*-r$, together with nonemptiness of the actual global kernel.
+No derivative condition or independence of prime rows is required.
+
+The adaptive learner has another precise target. If every active
+history pays conditional mean work at most $B$ times its expected
+verified dimension decrease, the complete phase costs at most $kB$
+in expectation. Uniform polynomial $B$ and probability of a nonzero global square kernel
+$\rho$ give $2(\mu_0+kB)/\rho$ expected factoring work. A work cap
+also pays bad fields when the progress bound holds only on a favorable
+initial public-state event. The required new-row progress law is not
+established; resampling rows already acquired gives zero progress.
 
 The [whole-catalogue square-correction test](catalogue-square-correction.md)
 remains a separate acquired operation. It acquires the exact relation

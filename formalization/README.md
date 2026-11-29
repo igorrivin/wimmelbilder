@@ -2109,7 +2109,16 @@ Bezout proof for the repaired gcd branch. Its four
 leave Eisenstein irreducibility, real and dyadic eligibility, the
 private-root law, number-field readout and expected work ordinary.
 
-The library now has 291 theorem-bearing modules
+[LocalSquareCharacter](Wimmelbilder/LocalSquareCharacter.lean) proves
+descent through an actual polynomial divisibility certificate and
+denominator inverse, the finite-group power character's action on
+squares, its value on the literal selected product, and removal of
+the fourth-power pair denominator. Its four
+[checked statements](../notes/local-square-character-formalization.md)
+leave residue-field acquisition and cardinalities, binary-character
+interpretation, the matrix sampling law and all learner costs ordinary.
+
+The library now has 292 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
