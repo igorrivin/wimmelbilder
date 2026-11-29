@@ -6,9 +6,10 @@ All polynomial bounds sought there are uniform in the fixed input $N$;
 only the algorithm's randomness is averaged.
 
 The current square-relation calculation shares the smoothness test
-across a batch. For a base of $h$ primes and acceptance probability
-$\rho_N$, its complete expected cost is
-$T_{\mathcal F}+\widetilde O(\mathrm{poly}(n)(h/\rho_N+h^3))$,
+across a batch and computes one deterministic sparse dependency for
+each fresh block. For a base of $h$ primes, window-draw cost $A_H$ and
+acceptance probability $\rho_H$, its complete expected cost is
+$T_{\mathcal F}+\widetilde O(h(A_H+\mathrm{poly}(n))/\rho_H+h^2\mathrm{poly}(n))$,
 where $T_{\mathcal F}$ pays for constructing the base.
 An elementary fixed-input density proof gives
 $\exp((3+o(1))\sqrt{\log N\log\log N})$ with an explicit base schedule.
@@ -16,11 +17,22 @@ Composing the acquired classical small-square sampler improves the
 constant to $\sqrt6$, with all proposal work and rejected signs paid.
 Keeping disjoint prime-bin labels in the product count now sharpens
 that constant to $\sqrt{3/2}$. The multiplicity bound is $2^J$, and
-the new public base has $\log h=(1/2+o(1))\sqrt{\log H\log\log H}$.
+that dense-elimination schedule has
+$\log h=(1/2+o(1))\sqrt{\log H\log\log H}$.
+The [sparse kernel](sparse-square-relation-kernel.md) and retuned bins
+now reduce the coefficient to $2/\sqrt3$, with
+$\log h=(1/\sqrt2+o(1))\sqrt{\log H\log\log H}$.
 This is a fully charged classical construction, not a new general
 factoring record: the established Lenstra–Pomerance comparison has
 constant $1+o(1)$ in that exponent. The tensor question is how to
 acquire useful relations more cheaply while retaining their root law.
+For a repeatable window refinement, the
+[cost threshold](polynomial-critical-step.md#12-what-a-repeatable-window-refinement-would-have-to-achieve)
+is $\log H=O((\log n)^2/\log\log n)$ with polynomial sampling work
+and accumulated distortion. A fixed multiplier over $O(\log n)$
+refinements would suffice; a polylogarithmic multiplier would instead
+give $n^{O(\log\log n)}$. These are requirements on the proposed
+refinement, not an acquired sampler below the current window.
 
 The complete tensor comparison is now the reviewed external bound
 $2^{O(n/\sqrt{\log n})}$, including a uniform finite-alphabet machine,
@@ -122,6 +134,7 @@ At $n=6000$, direct substitution into that leading expression gives:
 |---|---|---|
 | Earlier $\sqrt6$ | $657.87$ | $52.42$ |
 | Separated-bin $\sqrt{3/2}$ | $328.93$ | $26.21$ |
+| Sparse kernel $2/\sqrt3$ | $310.12$ | $24.71$ |
 
 These are arithmetic evaluations of the leading expressions, not
 factoring experiments or runtime predictions. The $o(1)$ term,
@@ -167,6 +180,7 @@ output bits. These symbols are local to that row.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
+| [Sparse square-relation kernel](sparse-square-relation-kernel.md) | $T_{\mathcal F}+\widetilde O(h(A_H+\mathrm{poly}(n))/\rho_H+h^2\mathrm{poly}(n))$ complete expected work; the retuned classical window gives $\exp((2/\sqrt3+o(1))\sqrt{\log N\log\log N})$. | Save actual matrix powers and compute coordinate recurrences over $\mathbb F_2$. A zero-row extension forces a vector outside the image and yields a verified nonzero kernel vector. Collect $h+1$ independent accepted relations per trial and discard the block after failure, preserving success $1/2$. Matrix access, full exponent acquisition, rejected proposals and retries are charged. Algorithm and cost proof are ordinary; the finite padded-operator kernel is checked separately in Lean. |
 | [Separated prime products](separated-prime-product-density.md) | $\exp((\sqrt{3/2}+o(1))\sqrt{\log N\log\log N})$ complete expected bit work. At window $H$, $\rho_H\ge M^2/(8H2^J)$, where $M$ is the product of the $J$ bin sizes. | Same-class pairs of words contribute at least $M^2/4$ pairs; actual integer-product fibers have at most $2^J$ elements. This stronger density proof uses a different explicit base and the same acquired sampler and dense elimination. Base construction and every rejected proposal remain charged. The finite swap/counting core is Lean-checked; the complete complexity argument is ordinary. |
 | [Shared square-relation acquisition](batched-square-relation-acquisition.md) | $T_{\mathcal F}+\widetilde O(\mathrm{poly}(n)(h/\rho_N+h^3))$ expected total bit work; $T_{\mathcal F}$ constructs the base, $h\ge1$ is its size, and $\rho_N$ is a fresh uniform unit square's smoothness probability. An explicit schedule gives $\exp((3+o(1))\sqrt{\log N\log\log N})$. | Product/remainder sharing removes one factor $h$ from the naive proposal-testing cost. Every tested dependency contains a fresh accepted row, giving exact success $1/2$ conditional on the full past and its residue. Acquisition, accepted trial divisions, elimination and the final batch are charged. This is a classical construction with an ordinary complexity proof; the linked formalization checks its arithmetic core only. |
 | [Established expected-time comparison](https://math.dartmouth.edu/~carlp/PDF/paper85.pdf) | $\exp((1+o(1))\sqrt{\log N\log\log N})$ expected bit work for every fixed input. | Lenstra–Pomerance, Theorem 10.5. This is an external unconditional comparison, not a result of this repository or a locally checked Lean complexity theorem. It is asymptotically smaller than the complete deterministic tensor bound and the elementary square-relation bound above. |

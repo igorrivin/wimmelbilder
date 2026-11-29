@@ -15,11 +15,18 @@ probability, even after earlier failures. The
 charges sampling, the tree, accepted factorizations and elimination.
 Retaining [disjoint prime bins](notes/separated-prime-product-density.md)
 in the density proof limits each product to $2^J$ representations.
-Combined with the classical small-square sampler, this gives expected
-$\exp((\sqrt{3/2}+o(1))\sqrt{\log N\log\log N})$ bit work,
+A [deterministic sparse kernel](notes/sparse-square-relation-kernel.md)
+on a fresh block of relations replaces cubic elimination by quadratic
+work in the base size. With the classical small-square sampler and
+retuned bins, this gives expected
+$\exp((2/\sqrt3+o(1))\sqrt{\log N\log\log N})$ bit work,
 improving our preceding composition while remaining above stronger
 classical bounds. The next tensor target is shared sampling of occupied
-lattice regions at a smaller residue window, preserving the root law.
+lattice regions at a smaller residue window, preserving the root law
+and charging each refinement. The
+[bootstrap threshold](notes/polynomial-critical-step.md#12-what-a-repeatable-window-refinement-would-have-to-achieve)
+requires only $\log H=O((\log n)^2/\log\log n)$ if total sampling work
+and distribution distortion stay polynomial.
 
 The collar route reuses exact piece counts for candidate sampling.
 Its original balance gives $N^{1/3+o(1)}$ work. At a finer public width,

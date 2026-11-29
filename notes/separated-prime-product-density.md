@@ -13,6 +13,11 @@ This improves the complete calculation in the
 
 ## 1. The actual finite product family
 
+The subsequent [sparse-kernel construction](sparse-square-relation-kernel.md)
+uses this same finite density theorem with retuned bins and a quadratic
+dependency cost. Its complete coefficient is $2/\sqrt3$; the proof below
+retains the dense-elimination schedule for comparison.
+
 Let $N=pq$ with distinct odd primes. Choose integers $H,J,Y$ satisfying $J\ge1$, $2\le H<N/2$, and
 
 $$

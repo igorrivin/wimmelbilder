@@ -7,10 +7,14 @@ derivations. **The unconditional polynomial-time theorem is not proved.**
 The missing acquisition theorem below can contain the full unresolved
 difficulty; calling it one obligation does not make it a routine step.
 
-The active route is now explicitly the
-[collar joint-prefix construction](polynomial-critical-step.md).
-The selector statements below remain established alternative reductions,
-not additional stages needed to complete that collar route.
+The active route acquires square relations through a narrower root
+window. Batching, separated prime bins and a paid sparse kernel give the
+complete expected bound
+$\exp((2/\sqrt3+o(1))\sqrt{\log N\log\log N})$.
+The next construction is a repeatable window refinement with its
+sampling work and distribution distortion bounded jointly, as specified
+in the [bootstrap ledger](polynomial-critical-step.md#12-what-a-repeatable-window-refinement-would-have-to-achieve).
+The collar and selector statements below remain established alternatives.
 
 ## 1. The endpoint and the dependency graph
 
@@ -30,6 +34,8 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 
 | Route edge | What is already proved | What still needs a proof |
 |---|---|---|
+| Fresh square roots → verified factor | Shared smoothness testing, the separated-bin density estimate and deterministic sparse kernel give complete cost $T_{\mathcal F}+\widetilde O(h(A_H+\mathrm{poly}(n))/\rho_H+h^2\mathrm{poly}(n))$; each fresh block splits with probability $1/2$ | Acquire a narrower-window sampler with the claimed full mean cost and root distribution |
+| Repeated window refinement → polynomial expected work | The cost transfer becomes polynomial at $\log H=O((\log n)^2/\log\log n)$ if sampling work and distortion remain polynomial | Construct the refinement and bound its total recursive work; counting one supplied lattice line does not acquire the joint indexed count |
 | Fine collar family → unique factor pair | Public $K=2^{\lceil n/2\rceil}$ gives product defect below one; disjoint ownership retains exactly $(p,q)$ | No new uniqueness estimate is needed |
 | Indexed family → joint interval count | The count equals the divisor count on $I\cap[2,\lfloor\sqrt N\rfloor]$; the external prefix constructor evaluates it in $2^{O(n/\sqrt{\log n})}$ work | Improve total acquisition to polynomial expected work |
 | Joint interval counts → factor | Polynomially many exact binary-prefix queries and final factor verification recover the unique source coordinate | Charge shared construction, failed trials and any approximate-query errors in the proposed faster procedure |
@@ -44,11 +50,12 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 | Native entries → target coefficient | Every supplied rational quadratic entry on a bounded rational polygon has a polynomial-bit approximation algorithm | Acquire the original coefficient or inverse-window count jointly |
 | Tensor description → cheaper readout | Exact local tensors, shared recurrences and several finite identities are available | Construct and bound the entire requested contraction, including intermediate data |
 
-The active chain is
-**fine public collars → joint separating interval queries → verified
-unranking → polynomial expected total work**.
-Its acquisition edge is specified and has a complete subexponential
-constructor; its polynomial improvement is open. The earlier
+The active chain is **paid window refinement → fresh square relations
+→ sparse dependency → verified factor**. Its acquired starting window
+has $H=4\lceil N^{1/3}\rceil^2$; the refinement is the next arithmetic
+construction. The alternative **fine public collars → joint separating
+interval queries → verified unranking** has a complete subexponential
+constructor. The earlier
 **public roots → acquired digit or factor → one-child descent → capped
 passes** chain is a separate sufficient alternative.
 

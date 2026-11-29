@@ -529,6 +529,17 @@ uniform on all nonzero root representatives. These are classical
 constructions; the existing Lenstra–Pomerance comparison has constant
 $1+o(1)$ in this exponent.
 
+The [sparse-kernel construction](sparse-square-relation-kernel.md) now
+replaces $h^3$ by $h^2\mathrm{poly}(n)$, using a whole fresh block of
+$h+1$ accepted relations per trial. A saved Krylov table and coordinate
+recurrences compute a nonzero dependency deterministically; padding the
+matrix with a zero row forces the required singular vector. All matrix
+access and sequence arithmetic are charged. The retuned bin schedule
+has $\log h=(1/\sqrt2+o(1))t_H$ and
+$\rho_H\ge\exp(-(1/\sqrt2+o(1))t_H)$, where
+$t_H=\sqrt{\log H\log\log H}$. This gives complete coefficient
+$2/\sqrt3$ at the same classical window.
+
 The architect's next priority is a smaller window with an actually
 acquired shared sampler. For an integer $2\le H<N/2$ and the window $[-H,H)$,
 let $A_H(N)$ be the
@@ -539,12 +550,12 @@ $H\to\infty$,
 $$
  \mathbb E T_N\le
  (A_H(N)+\mathrm{poly}(n))
- \exp\bigl((3/2+o(1))\sqrt{\log H\log\log H}\bigr).
+ \exp\bigl((\sqrt2+o(1))\sqrt{\log H\log\log H}\bigr).
 $$
 
 Base preparation is included in this bound. For
 $H=N^{\alpha+o(1)}$, a sampler costing
-$\exp(o(\sqrt{\log N\log\log N}))$ gives constant $(3/2)\sqrt\alpha$.
+$\exp(o(\sqrt{\log N\log\log N}))$ gives constant $\sqrt{2\alpha}$.
 Thus a fixed $\alpha<2/3$ with that full cost would strictly improve
 this construction. A polynomial window $H=\mathrm{poly}(n)$ and a
 polynomial expected draw cost would finish the polynomial target.
@@ -578,3 +589,88 @@ square-relation bound above. A new tensor contraction should therefore
 be judged against the occupied-drawer cost $A_H(N)$, with all root
 multiplicities and acquisition work preserved, rather than by its
 unexpanded description size.
+
+## 12. What a repeatable window refinement would have to achieve
+
+The effective degree $\sqrt{n/\log n}$ can be reduced by reducing the
+residue width, provided the sampler's cost does not absorb the gain.
+Write $m=\lceil\log_2H\rceil$, and let $A(n,m)$ be the complete
+expected bit cost of one fresh draw from that window. The proved
+transfer in Section 11 has the form
+
+$$
+ \mathbb E T_N\le(A(n,m)+\mathrm{poly}(n))
+                 \exp\bigl(O(\sqrt{m\log m})\bigr).
+$$
+
+Consequently the terminal width need only satisfy
+
+$$
+ m\log m=O((\log n)^2),\qquad
+ m=O\!\left(\frac{(\log n)^2}{\log\log n}\right).
+$$
+
+At this width the relation stage is polynomial in $n$. The numerical
+window $H$ may still be as large as
+$n^{O(\log n/\log\log n)}$. Requiring $H$ itself to be polynomial
+would impose a stronger endpoint than this density proof needs.
+All statements here are asymptotic; replace logarithms by bounded
+positive versions on finitely many small inputs.
+
+Here is the precise cost question for bootstrapping. Suppose an actual
+refinement replaces $m$ by at most $\theta m+O(1)$ for one fixed
+$0<\theta<1$. Starting at $m_0=O(n)$, the terminal width is reached
+within $r=O(\log n)$ refinements. If its conditional charged mean
+satisfies
+
+$$
+ A_{j+1}\le g(n)A_j+P(n),\qquad A_0,P(n)=n^{O(1)},
+$$
+
+then unrolling gives
+$A_r\le g(n)^rA_0+P(n)\sum_{i<r}g(n)^i$.
+The resulting implications are:
+
+| Multiplicative work per refinement $g(n)$ | Total work after $O(\log n)$ refinements |
+|---|---|
+| A fixed constant | $n^{O(1)}$ |
+| $(\log\log n)^{O(1)}$ | $n^{O(\log\log\log n)}$ |
+| $(\log n)^{O(1)}$ | $n^{O(\log\log n)}$ |
+| $n^{O(1)}$ | $n^{O(\log n)}$ |
+
+These are implications for a proposed refinement, not claims that the
+refinement has been constructed. In particular, polynomial cost at each
+level is not enough when it multiplies the cost of the previous level.
+For a target effective degree $F(n)$, the same calculation asks for
+$m\log m=O(F(n)^2(\log n)^2)$ and
+$\log A(n,m)=O(F(n)\log n)$.
+
+Exact uniformity can also be relaxed quantitatively. On the full
+nonzero root window, let $D$ bound the ratio of the largest point
+probability to the smallest, with every point having positive mass.
+Smooth acceptance is at least $\rho_H/D$. Conditional on a unit
+residue, any two of its four roots have probability ratio at most $D$,
+so a selected fresh root splits with probability at least $1/(D+1)$.
+Independent fresh blocks therefore multiply the complete expected
+bound by at most $D(D+1)$. Polynomial $D$ is sufficient. A proved
+refinement law $D_{j+1}\le dD_j$ for a fixed constant $d$ would retain
+polynomial distortion through $O(\log n)$ levels.
+
+That composition law must be proved against the same full reference
+window. A bound only within root fibers does not control smoothness
+acceptance; a bound only on one selected subfamily can remove the two
+roots that produce a factor. For the block argument use independent
+reset draws. More general adaptive sampling needs a new conditional
+root argument, since future observations can reveal an earlier root.
+Likewise, the work recurrence must bound all recursive calls and their
+costs conditional on the previous history. Multiplying separate
+unconditional expectations would not justify it.
+
+The next arithmetic construction is therefore a refinement that shares
+occupied-region masses across the change in window. Its proposed
+smaller-modulus coordinates retain both a root interval and a residue
+interval; the joint mask must be sampled or summed at the stated cost.
+The existing smaller-modulus recoding alone does not close this family
+under another refinement. The criterion above identifies what a useful
+closure theorem would buy, including slower-than-polynomial-degree
+intermediate targets, without treating that theorem as already proved.

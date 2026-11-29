@@ -253,6 +253,7 @@ MODULES = (
     'BoundedResidueFiber',
     'BatchedSmoothPart',
     'SeparatedPrimeProducts',
+    'SparseRelationKernel',
 )
 
 

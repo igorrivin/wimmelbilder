@@ -1570,7 +1570,21 @@ lists seven checked statements and leaves the CRT interpretation,
 prime-bin population, sampler and complete expected-bit-cost proof
 ordinary.
 
-The library now has 242 theorem-bearing modules
+## A kernel from the actual padded relation map
+
+[SparseRelationKernel](Wimmelbilder/SparseRelationKernel.lean) defines
+the zero-row extension of a rectangular linear map and its actual
+iterated vectors. The appended coordinate forces every monic dependence
+to have zero constant coefficient. Shifting the first such dependence
+gives a concrete nonzero vector in the original kernel. Finiteness
+proves that a dependence exists, so the final existence theorem does
+not assume a supplied kernel or dependence. The
+[scope record](../notes/sparse-relation-kernel-formalization.md)
+distinguishes its six checked statements from the ordinary sharp
+dimension bound, coordinate recurrence algorithm and complete
+expected-bit-cost proof.
+
+The library now has 243 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

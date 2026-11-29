@@ -15,14 +15,24 @@ one prime-base-size factor from proposal testing. The next tensor
 operation must improve the complete relation acquisition cost while
 preserving that law; the gcd readout already has constant success.
 The acquired Vallée/Gentry window sampler now composes with batching
-and the [separated-prime-bin density bound](separated-prime-product-density.md)
+and the [separated-prime-bin density bound](separated-prime-product-density.md),
+followed by a [paid sparse kernel](sparse-square-relation-kernel.md),
 to give the complete expected bound
-$\exp((\sqrt{3/2}+o(1))\sqrt{\log N\log\log N})$.
+$\exp((2/\sqrt3+o(1))\sqrt{\log N\log\log N})$.
 The next quantitative checkpoint is shared weighted prefix counting
 over occupied regions and their lattice lines at a smaller window,
 with a proved total draw cost; the
 [cost transfer](polynomial-critical-step.md#11-square-relations-paid-sharing-and-the-next-arithmetic-contraction)
 specifies exactly which bound would improve the exponent.
+
+A repeatable refinement must reduce $m=\log_2H$ while bounding the
+joint expected cost of its calls to the previous sampler. The
+[bootstrap ledger](polynomial-critical-step.md#12-what-a-repeatable-window-refinement-would-have-to-achieve)
+sets the terminal width at $m=O((\log n)^2/\log\log n)$, allows
+polynomial accumulated distortion, and distinguishes constant,
+polylogarithmic and polynomial overhead per refinement. The new sparse
+kernel improves a constant; the required window refinement is a
+different construction and is not supplied by that improvement.
 
 The original collar count-and-sample construction remains an alternative.
 Reusing the piece counts gives

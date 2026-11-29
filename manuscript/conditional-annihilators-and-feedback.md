@@ -8,6 +8,15 @@ Thanksgiving, 2026
 
 Let `N = pq`, where `p` and `q` are distinct odd primes, and let `n = bitlength(N)`. We consider public computations using `N` and auxiliary parameters, without being given either factor.
 
+Sections 241–243 give the current square-relation construction. Shared
+smoothness testing, a density proof retaining disjoint prime bins, and
+a deterministic sparse dependency computation compose with the classical
+small-square sampler. Their complete expected cost is
+$\exp((2/\sqrt3+o(1))\sqrt{\log N\log\log N})$.
+The next target is a repeatable reduction of the residue-window width
+with total sampling work and root-distribution distortion controlled.
+The earlier routes below supply alternative arithmetic representations.
+
 Sections 202–209 give a binomial contraction route. A public cutoff law
 produces a factor with probability at least $1/4$ when its one boundary
 coefficient is evaluated exactly. The remaining premise is a polynomial
@@ -18450,3 +18459,108 @@ labels and the resulting smaller prime base. The classical
 Lenstra–Pomerance comparison still has the smaller constant one.
 The next acquisition target remains a narrower residue window with
 a controlled total sampling cost.
+
+## 243. A sparse dependency and the cost of refining the window
+
+The parity matrix already has few nonzero entries. We can use that
+structure while retaining the four-root argument by collecting a whole
+fresh block for each trial. This removes the cubic elimination term
+from the complete cost.
+
+Acquire $h+1$ independent accepted relations for a prime base of size
+$h$. Their parity columns form $A\in\mathbb F_2^{h\times(h+1)}$.
+Put $D=h+1$, append a zero row to obtain $B$, and let $b$ be the last
+coordinate vector. Then $b$ is outside the image of $B$.
+If $m_b$ is the monic polynomial of least degree with $m_b(B)b=0$,
+we have $1\le\deg m_b\le D$ and $m_b(0)=0$. Otherwise that identity
+would express $b$ as an element of the image. Therefore
+
+$$
+               v=(m_b/X)(B)b\ne0,\qquad Bv=0,\qquad Av=0.
+$$
+
+The inequality follows from the minimality of $m_b$. This gives a
+specific dependency once $m_b$ has been computed.
+
+The [finite Lean proof](../notes/sparse-relation-kernel-formalization.md)
+defines the padded operator and its actual power sequence. It derives
+the zero constant coefficient and nonzero kernel vector from the first
+dependence, and proves that such a dependence exists over a finite
+module. The sharp degree bound, recurrence algorithm and complexity
+calculation here are ordinary proofs.
+
+Save the $2D$ vectors $B^jb$, $0\le j<2D$, and initialize $g=1$.
+At each coordinate $i$, let $d=\deg g$ and apply Berlekamp–Massey to
+
+$$
+ r_j=\sum_{k=0}^{d}g_k(B^{j+k}b)_i,
+                  \qquad 0\le j<2(D-d).
+$$
+
+Inductively $g$ divides $m_b$, so the residual vector $g(B)b$ has
+minimum polynomial $m_b/g$, of degree at most $D-d$. Its scalar
+coordinate recurrence therefore has a monic minimum polynomial $f$
+dividing $m_b/g$, determined by these terms. Replace $g$ by $gf$.
+This kills that coordinate of every shifted residual vector and
+preserves previously killed coordinates. After all coordinates,
+$g(B)b=0$ and $g\mid m_b$, hence $g=m_b$. Reaching degree $D$ earlier
+also gives equality. In the forward monic recurrence convention,
+retain zero constant coefficients; they encode the singular case.
+
+This is the coordinate construction of
+[Wiedemann, Algorithm 2 and Section III](https://www.enseignement.polytechnique.fr/informatique/profs/Francois.Morain/Master1/Crypto/projects/Wiedemann86.pdf),
+with a deterministic choice of the vector outside the image.
+Each residual sequence is one polynomial convolution of length $O(D)$.
+The sum of the degrees added to $g$ is at most $D$, so all scalar
+recurrence computations cost $O(D^2)$ field operations. The parity
+matrix has at most $Dn$ nonzero entries. Saving powers, sorting the
+indexed table once into coordinate sequences, computing convolutions
+and reading out $v$ cost $h^2\mathrm{poly}(n)$ bit work in total.
+The [complete construction](../notes/sparse-square-relation-kernel.md)
+gives the sequence-length argument, bit-access implementation and
+finite parameter conventions.
+
+The dependency depends only on the accepted residues' exponent vectors.
+Conditional on those residues and every selected root except one, the
+remaining selected root is uniform on four possibilities. Exactly two
+give a proper divisor. A trial therefore succeeds with probability
+$1/2$. Discard the whole block after failure. Fresh trials have expected
+count two, even when the cost and success of one trial are correlated.
+The final acquisition batch and trial division of accepted relations
+are charged, giving
+
+$$
+ T_{\mathcal F}+\widetilde O\!\left(
+       \frac{h(A_H(N)+\mathrm{poly}(n))}{\rho_H}
+                       +h^2\mathrm{poly}(n)\right).
+$$
+
+Retune Section 242 by choosing
+$J=\max(1,\lfloor\sqrt{\lfloor n_H/(2\lceil\log_2n_H\rceil)\rfloor}\rfloor)$
+and the same integer-root formula for $Y$. With
+$t_H=\sqrt{\log H\log\log H}$, the finite product count now gives
+$\log h=(1/\sqrt2+o(1))t_H$ and
+$\rho_H\ge\exp(-(1/\sqrt2+o(1))t_H)$.
+Thus $h/\rho_H$ and $h^2$ both cost at most
+$\exp((\sqrt2+o(1))t_H)$. The acquired classical window yields
+
+$$
+ \mathbb E T_N\le
+ \exp\!\left((2/\sqrt3+o(1))\sqrt{\log N\log\log N}\right).
+$$
+
+This improves the coefficient in our composition. To improve the
+exponent's dependence on input length, the next construction must
+reduce the residue width with its sampling cost included. In terms of
+$m=\lceil\log_2H\rceil$, the transfer is
+$(A(n,m)+\mathrm{poly}(n))\exp(O(\sqrt{m\log m}))$.
+It becomes polynomial at
+$m=O((\log n)^2/\log\log n)$ if $A(n,m)$ is polynomial.
+Repeated fixed-factor reductions of $m$ take $O(\log n)$ stages;
+a fixed multiplicative cost per stage would remain polynomial, whereas
+a polynomial multiplier at every stage would give only
+$n^{O(\log n)}$. The
+[refinement ledger](../notes/polynomial-critical-step.md#12-what-a-repeatable-window-refinement-would-have-to-achieve)
+records the intermediate rates and the required distribution bounds.
+These are consequences for a refinement procedure, whose joint
+sampling construction remains to be supplied.

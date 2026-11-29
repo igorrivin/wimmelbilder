@@ -240,3 +240,4 @@ import Wimmelbilder.BoundedCarryRun
 import Wimmelbilder.BoundedResidueFiber
 import Wimmelbilder.BatchedSmoothPart
 import Wimmelbilder.SeparatedPrimeProducts
+import Wimmelbilder.SparseRelationKernel

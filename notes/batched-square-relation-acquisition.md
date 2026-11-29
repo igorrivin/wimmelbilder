@@ -6,6 +6,11 @@ $\sqrt{3/2}$. The batch algorithm and fresh-root law below remain the
 ones used by that improvement; Sections 4--7 retain the earlier density
 derivation for comparison.
 
+The later [sparse-kernel construction](sparse-square-relation-kernel.md)
+retains this batch test, collects a whole independent block per trial,
+and replaces cubic elimination by quadratic work in the base size.
+Its retuned separated bins give complete coefficient $2/\sqrt3$.
+
 For a fixed odd semiprime $N=pq$, $p\ne q$, batching shares the cost of testing fresh square residues for smoothness. It gives a complete expected bit bound
 
 $$
