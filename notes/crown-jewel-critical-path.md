@@ -504,6 +504,25 @@ the full column cost. This is a sequence of distinct estimates.
 The two-point sampler alone neither lowers that column count nor
 supplies a bound for a growing number of values in one field.
 
+The subsequent [square-target source](planted-parent-root-gate.md)
+removes the smooth-determinant condition for its compatible pair.
+The two-choice derivative test is acquired with a fixed success
+fraction, and the [ideal certificate](planted-square-cofactor-ideals.md)
+is computed without factoring the square cofactor. After explicit
+primitive and leading gates, the total coefficient source still has
+polynomial expected work. Its square-class support consists only
+of the finite bad primes and the class/unit contribution, rather
+than every prime up to $B$.
+
+This changes the next rank question. Enough compatible ratios must
+be acquired in one field, their global square relations must be
+detected at a proved cost, and those relations must contain the
+saved seed incidence needed by the reader. The dimension bound is
+polynomial but can exceed the number of independent coefficient
+constraints. Allowing a new field for every ratio enlarges the
+ambient square-class group. The square-ideal certificate alone
+therefore does not close this next step.
+
 The [shared-atom S-unit construction](s-unit-relation-readout.md)
 now replaces square certification and avoids expanding signed row
 products. Literal cancellation gives a finite rank bound; the actual

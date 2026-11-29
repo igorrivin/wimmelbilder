@@ -375,6 +375,22 @@ The fixed two-point construction does not assert polynomial dependence
 on a growing number of prescribed points. These source estimates must
 be proved before replacing any term in the complete recursive bound.
 
+An [alternative target family](planted-parent-root-gate.md) now
+requires square cofactors instead of smooth cofactors. It avoids
+factoring the determinant quotient and directly acquires a simple
+parent root. The [HNF certificate](planted-square-cofactor-ideals.md)
+then proves an ideal-square identity outside a computed bad integer,
+with polynomial work and no discriminant factorization. Its
+square-class support bound has no $\pi(B)$ term.
+
+The remaining obligations for this variant are shared-field atom
+acquisition with a proved relation surplus, paid global-square detection,
+and the original useful
+private-seed incidence. The bound on the square-class space is not
+a computed coordinate system. One ratio in each newly drawn field
+does not force a dependence, and even valuations cannot be used as
+literal S-unit cancellation. The complete expected bound is unchanged.
+
 The [uniform-bootstrap criterion](uniform-exponent-bootstrap.md)
 now makes one stronger recurrence explicit. Polynomial multiplicity
 with children of at most the square root of the current **bit length**

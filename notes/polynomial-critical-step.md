@@ -318,7 +318,7 @@ acceptance lower bound $67584^{-128}/4$. For a common internal parent,
 $\Delta=\ell\delta$ and targets $\Delta z_i$ leave smooth quotients
 $F(P_i)/\ell=\delta z_i$.
 
-The next paid estimate is the
+For the smooth-target variant, the next paid estimate is the
 [actual point-pair acquisition](planted-point-pair-acquisition.md).
 Fixing the first point and the oriented determinant determines at most
 one second point in the retained denominator interval. Its second
@@ -328,6 +328,26 @@ conditional law. Neither the single-field second moment nor the old
 pool theorem transfers automatically. Growing the number of planted
 values also requires a new bound; the two-point constant is not such
 a bound.
+
+The [square-cofactor variant](planted-parent-root-gate.md) changes
+this requirement: targets $\ell(\delta z_i)^2$ do not require
+a smooth or factored determinant quotient $\delta$. A disjoint
+two-shell choice acquires a simple parent root with acceptance at
+least one half. The [ideal construction](planted-square-cofactor-ideals.md)
+then adds primitive and leading-coefficient tests at constant expected
+overhead and computes $I^\circ=\mathfrak p(J^\circ)^2$ by HNF,
+without factoring the cofactor or discriminant.
+
+Two atoms at the same parent give an explicit square ideal for their
+ratio outside the finite bad support. The resulting square-class
+dimension bound has no $\pi(B)$ term. The next requirements for this
+branch are a sufficiently large compatible atom family in a shared
+field, paid detection of its global square relations, and useful
+incidence with the saved private seeds. One new field per ratio gives
+no relation surplus. Even valuations do not meet the literal S-unit
+cancellation premise. These distinctions prevent substituting the
+new support bound into the old complete cost before its reader and
+source have been acquired.
 
 The current dense-block refinement is the
 [interleaved gcd-repair source](interleaved-gcd-repair-source.md).

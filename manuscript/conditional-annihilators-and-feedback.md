@@ -29328,3 +29328,184 @@ law. The two-point coefficient theorem supplies neither that rate
 nor a bound for a growing number of prescribed values. It does
 reduce coefficient reconstruction to polynomial expected work for
 the supplied pair. The complete bound in Section 356 is unchanged.
+
+## 360. Square cofactors and a simple incoming root
+
+The two-point source has a useful target family that requires no
+factorization of the determinant. Retain its finite guards and
+suppose the supplied points have the same parent $(\ell,s)$,
+with an odd prime $\ell>3$, and
+
+$$
+ D=a_1b_2-a_2b_1=\sigma\ell\delta,\qquad
+ \sigma\in\{-1,1\},\qquad
+ \delta>0\text{ odd},\qquad \ell\nmid NQG_1G_2\delta b_1b_2.
+$$
+
+Choose positive odd integers $z_i$ coprime to $\ell$ and prescribe
+
+$$
+                       F(P_i)=\ell\delta^2z_i^2.
+$$
+
+These are compatible odd multiples of $\Delta=|D|$, as required
+by Section 359. Their cofactors after division by $\ell$ are
+literal squares. Neither $\delta$ nor $z_i$ needs to be smooth
+or factored.
+
+The [parent-root construction](../notes/planted-parent-root-gate.md)
+controls simplicity before the coefficients are drawn. Put
+$f(X)=F(X,1)$ and work first modulo $\ell^2$, where $b_i$ is
+invertible. Taylor expansion at $s$ gives
+
+$$
+ f(a_1/b_1)-f(a_2/b_2)
+       \equiv (a_1/b_1-a_2/b_2)f'(s)\pmod{\ell^2}.
+$$
+
+Dividing by $\ell$ and cancelling the unit $\delta$ yields
+
+$$
+ f'(s)\equiv
+ \sigma\delta b_1b_2
+     \bigl(z_1^2b_1^{-d}-z_2^2b_2^{-d}\bigr)\pmod\ell.
+$$
+
+The same values force $f(s)=0\pmod\ell$. The derivative is
+therefore determined by the targets throughout their coefficient
+fiber.
+
+Let $\mathcal S_i$ be the positive odd units modulo $\ell$ in
+$(X_i,2X_i]$. Their counts and prefix counts are elementary floor
+sums, so a uniform root integer and its exact rank are acquired in
+polynomial expected bit work. Draw $z_1$ uniformly from $\mathcal S_1$,
+$u_2$ uniformly from $\mathcal S_2$, and a fair choice
+$z_2=u_2$ or $3u_2$. The disjoint union
+$\mathcal S_2\cup3\mathcal S_2$ makes this an exactly uniform
+target proposal. For every fixed $z_1,u_2$, the two squared choices
+differ by $8u_2^2\ne0\pmod\ell$. At least one makes $f'(s)$ nonzero.
+The preliminary test thus succeeds with probability at least $1/2$.
+
+All target choices are redrawn on failure. Keeping $z_1,u_2$ while
+redrawing only the bit would generally change the law. The central
+guards are
+
+$$
+ 4\ell\delta^2X_1^2\le C_1,\qquad
+ 36\ell\delta^2X_2^2\le C_2,\qquad
+ C_i=\frac{H|G_i|b_i^{d-1}}{2048},
+$$
+
+together with nonempty root-integer sets. Integer square roots
+acquire suitable endpoints. The unchanged coefficient sampler
+then has complete trial acceptance at least $p_2/2$.
+Its output law is exactly the original coefficient law conditioned
+on these two target sets and the simple-root test.
+
+The [Lean companion](../notes/parent-root-gate-formalization.md)
+derives the polynomial Taylor remainder, the root and derivative
+congruences from actual congruences modulo $\ell^2$, and the
+linear and squared two-choice separation. Homogeneous coordinate
+normalization, target sampling, probabilities and bit costs remain
+ordinary parts of the construction.
+
+Two further tests acquire a primitive form whose leading coefficient
+is an $\ell$-unit, still with constant expected overhead. Fix the
+targets and multiplier. The free coefficient variations are
+$2GL_1L_2S$, with $d-2$ quotient coefficients. For every odd
+prime $p$, the multiplier is a nonzero polynomial modulo $p$,
+so content divisibility specifies at most one quotient vector
+modulo $p$. Each padded choice has probability at most
+$1/p+1/K$ of any specified residue. Every content prime divides
+the nonzero target $v_1$, and the reduction modulo two excludes
+the prime two. Consequently
+
+$$
+ \Pr(\mathrm{content}(F)>1\mid\text{targets},w)
+ \le \mathrm{bitlength}(|v_1|)(1/3+1/K)^{d-2}.
+$$
+
+The first free index changes the leading coefficient by
+$2Qb_1b_2$, an $\ell$-unit, giving a further bound
+$1/\ell+1/K$. Require each displayed error bound to be at most
+$p_2/4$, using the maximum target length for a uniform guard.
+These finite tests hold eventually in the retained source regime.
+The coefficient gcd and leading-coefficient tests then leave
+complete trial acceptance at least $p_2/4$. All rejections restart
+the entire trial. Thus the exact output law includes these two
+additional conditions, and the full expected cost is at most
+$4\mu/p_2$ when one trial has expected work at most $\mu$.
+
+The resulting square cofactors provide an acquired ideal identity,
+not merely a norm calculation. The
+[complete ideal construction](../notes/planted-square-cofactor-ideals.md)
+uses the primitive $f$, its leading coefficient $A$, and
+
+$$
+ \beta=A\alpha,\qquad
+ g(T)=A^{d-1}f(T/A),\qquad
+ \mathcal O=\mathbb Z[\beta],\qquad
+ \zeta=Aa-b\beta.
+$$
+
+For $F(a,b)=\ell h^2$, the principal ideal $I=(\zeta)$ has index
+$|A|^{d-1}\ell h^2$. Its incoming ideal is
+$\mathfrak p=(\ell,\beta-As)$. The simple selected root gives
+an explicit inverse for $\mathfrak p$ by polynomial Chinese
+remainders, even if other roots repeat modulo $\ell$.
+
+Remove the known $\ell$-power from $|A\,\mathrm{disc}(f)|$ to
+obtain $T_0$. Let $\mathrm{sat}_{T_0}$ denote saturation of an
+integral ideal by powers of this integer. Integer kernel and
+Hermite normal form operations acquire
+
+$$
+ I^\circ=\mathrm{sat}_{T_0}(I),\qquad
+ J^\circ=\mathrm{sat}_{T_0}(I+h\mathcal O).
+$$
+
+They satisfy the exact, verifiable identity
+
+$$
+                         I^\circ=\mathfrak p(J^\circ)^2.
+$$
+
+At every good prime dividing $h$, the linear element has valuation
+$2v_p(h)$ at one degree-one ideal, and the ideal sum with
+$h\mathcal O$ halves it. Saturation removes the bad components;
+the incoming component is retained. All operations have polynomial
+bit cost in the written field and target data. Factoring $h$,
+$A$ or the discriminant is unnecessary.
+
+For two points with the same parent in this field, the incoming
+ideal cancels in
+
+$$
+             \eta=\frac{a_1-b_1\alpha}{a_2-b_2\alpha}.
+$$
+
+The quotient $J_1^\circ/J_2^\circ$ certifies its square ideal
+outside primes over $T_0$, and its norm is $(h_1/h_2)^2$.
+If $S$ is that finite bad support, the available square classes
+therefore lie in a group of dimension at most
+
+$$
+ r_1+r_2+|S|+
+                \dim_{\mathbb F_2}\mathrm{Cl}(\mathcal O_K)[2],
+ \qquad |S|\le d\,\mathrm{bitlength}(T_0).
+$$
+
+The explicit class-number estimate in the linked proof makes this
+a polynomial bound in the field description, with no $\pi(B)$
+term. It does not compute square-class coordinates. Nor does one
+ratio per newly drawn field produce a relation surplus: each field
+adds its own square-class space. The next construction must acquire
+enough compatible atoms in a shared field, detect their global
+square relations at a proved cost, and retain their incidence with
+the saved private seeds. Even ideal valuations alone do not meet
+the literal cancellation hypothesis of the S-unit reader.
+
+This replaces the smooth-determinant requirement by square-cofactor
+targets and acquires their ideal-square certificates. The remaining
+point and relation estimates are under this new conditioned law.
+The complete bound in Section 356 remains unchanged.

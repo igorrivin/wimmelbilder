@@ -2240,7 +2240,15 @@ support the two-value conditioned source. The integral evaluation
 lattice, randomized law, acceptance estimate and expected bit work
 remain ordinary proofs.
 
-The library now has 306 theorem-bearing modules
+[ParentRootGate](Wimmelbilder/ParentRootGate.lean)
+derives a polynomial Taylor remainder, the parent root and derivative
+congruence from two actual value congruences modulo the square of a
+modulus, and the two-choice linear and square separation identities.
+Its four [checked statements](../notes/parent-root-gate-formalization.md)
+leave homogeneous-coordinate acquisition, target distributions,
+acceptance, ideal certificates and bit costs to the ordinary proofs.
+
+The library now has 307 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

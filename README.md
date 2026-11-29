@@ -132,10 +132,14 @@ An [exact one-point field sampler](notes/planted-smooth-value-field-source.md)
 now chooses a factored smooth value first and reconstructs the
 coefficients in polynomial expected work, with a proved conditional
 distribution. The [two-point extension](notes/planted-two-smooth-values.md)
-does the same for two compatible values in one field. Its input points
-must have a supplied smooth determinant, or a determinant equal to the
-incoming parent times a smooth integer. Acquiring such useful pairs
-and controlling their shared relation rank are the next source estimates.
+does the same for two compatible values in one field. A
+[square-cofactor variant](notes/planted-parent-root-gate.md) now avoids
+factoring the determinant and enforces a simple incoming root.
+Integer lattice operations then acquire its
+[ideal-square certificate](notes/planted-square-cofactor-ideals.md).
+This removes the small-prime base from that algebraic parity support.
+The next estimates concern enough compatible atoms in a shared field,
+their global square relations, and their connection to the saved seeds.
 
 Square certification now has a [shared-atom replacement](notes/s-unit-relation-readout.md).
 Signed descent cancels all good large ideal valuations exactly. An acquired

@@ -317,6 +317,7 @@ MODULES = (
     'BroadBandLedger',
     'PaddedCoefficientFiber',
     'TwoPointCoefficientKernel',
+    'ParentRootGate',
 )
 
 
