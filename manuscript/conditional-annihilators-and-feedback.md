@@ -25364,3 +25364,119 @@ the odd-power fiber equivalence and the reduction, upgrade and
 comparison power identities. The CRT interpretation, conditional
 probability, adaptive stopping and bit-cost proofs in this section
 remain ordinary.
+
+## 324. Independent relations from one shared batch
+
+Fix one batch of $s$ public unit squares $R_i=x_i^2$.
+Conditional on the whole public transcript and preceding history,
+the saved $x_i$ are independent uniform points of their four-root
+fibers. Acquire an integer matrix $A$ of relations
+$\prod_iR_i^{A_{ji}}=1$ using only the public squares and public
+coins. Rows may come from different algebraic models; only their
+verified modular identities are needed.
+
+Let $r=\mathrm{rank}_{\mathbb Q}A$. Compute Smith normal form with
+unimodular multipliers, $UAV=D$, and write $e_j$ for row $j$ of
+$E=V^{-1}$. For its positive diagonal entries $d_j$, one has
+
+$$
+ d_je_j=(UA)_{j,*},\qquad
+ \omega_j=\prod_iR_i^{e_{ji}},\qquad \omega_j^{d_j}=1.
+$$
+
+The first $r$ rows of $E$ form a basis of the saturation of the
+acquired row lattice. Crucially, their annihilators have explicit
+witnesses in the supplied relations; saturation does not assert that
+$\omega_j=1$. Normal forms and their multiplier matrices have
+polynomial binary acquisition cost.
+
+The monomial maps defined by $E$ and $V$ are inverse bijections.
+They carry the original Cartesian root fiber onto the Cartesian
+root fiber of the transformed public squares. Consequently
+$y_j=\prod_i x_i^{e_{ji}}$, $1\le j\le r$, are jointly independent
+uniform roots of $\omega_j$. Write $d_j=2^{v_j}m_j$ with $m_j$
+odd. Coordinatewise odd powering gives independent uniform roots
+
+$$
+ z_j=y_j^{m_j},\qquad
+ z_j^2=\kappa_j=\omega_j^{m_j},\qquad
+ \kappa_j^{2^{v_j}}=1.
+$$
+
+The previous section acquires the exact orders of the $\kappa_j$.
+An unbalanced component order immediately supplies a factor.
+If every $\kappa_j=1$, comparison with the known root one fails
+on all $r$ independent roots with probability exactly $2^{-r}$.
+Otherwise choose a largest-order $\kappa_{j_*}$ publicly and use
+its root $z_{j_*}$ as the reference. It has balanced order twice
+that public order. Binary recovery therefore supplies a comparison
+root for each other $\kappa_j$, or an earlier factor.
+
+Conditioning on the reference leaves the remaining roots independent
+and uniform. Each comparison fails with conditional probability
+one half, so the whole batch fails with probability at most
+$2^{-(r-1)}$. In particular, two independent acquired relations
+give success at least one half in one batch. All exponent operations
+use binary representations and polynomial work in the explicit
+matrix and source data.
+
+For shared model rows, apply this construction after mapping the
+relations into the original seed coordinates. If $B$ is that
+exponent map and $\mathcal L$ the acquired relation lattice, the
+relevant rank is $\mathrm{rank}_{\mathbb Q}(B\mathcal L)$.
+Saturating model labels before this projection does not justify
+independent private roots. Likewise, after private comparisons,
+only parity directions outside the already observed span are fresh.
+Acquiring all public rows before one batch readout avoids that issue.
+
+There is a corresponding rational version of the outside-support
+criterion. Let $\mathcal K_S$ be the acquired valuation kernel,
+$Q$ an integer basis, and $H_S$ its actual multiplicative image.
+Here $\mathcal L$ is the full acquired kernel of the map
+$\mathcal K_S\to H_S$, rather than an incomplete list of relations.
+If $H_S$ has free rank at most $r_*+J$, then
+
+$$
+ \mathrm{rank}_{\mathbb Q}(B\mathcal L)
+       \ge \mathrm{rank}_{\mathbb Q}(BQ)-(r_*+J).
+$$
+
+Indeed, $\mathcal K_S/\mathcal L$ is isomorphic to $H_S$.
+After tensoring with $\mathbb Q$, the quotient of their images
+under $B$ is a quotient of this space, so its dimension is at most
+$r_*+J$. Torsion contributes no dimension. A surplus of two
+therefore suffices for the batch readout.
+
+Finally let $R\le s$ be the rank acquired by one complete proposal,
+assigning $R=s$ to an early factor exit. This is an augmented rank
+score on those early exits. Assume $s\ge2$ and let
+$\mu$ bound its conditional mean work, including processing.
+The pointwise inequalities
+
+$$
+ R\le s1_{R\ge1},\qquad R\le1+(s-1)1_{R\ge2}
+$$
+
+give two useful expected-work reductions. Uniformly over reached
+histories, $\mathbb E R\ge\eta>0$ gives
+$(n+2)s\mu/\eta$ through the single-relation procedure.
+The stronger $\mathbb E R\ge1+\delta$, $\delta>0$, gives
+$2(s-1)\mu/\delta$ through whole batches.
+These bounds allow dependent completion events and dependence
+between work and success. Polynomial $s,\mu$ and a mean lower
+bound $\eta\ge n^{-g(n)}$ would give $n^{g(n)+O(1)}$ total
+expected work.
+
+The [full proof](../notes/saturated-seed-relation-basis.md) gives
+the integer witnesses, conditioning, shared-seed projection and
+adaptive span guard. It also distinguishes acquired rank from the
+number of candidate completions. A lower bound on the mean of
+that rank for the actual source remains the arithmetic estimate
+to establish.
+
+The [Lean companion](../notes/unimodular-root-fibers-formalization.md)
+proves the literal monomial composition, two-sided inverse maps,
+full Cartesian square-root-fiber equivalence and coordinatewise
+odd-power transport. Smith-form acquisition, the rational rank
+criterion, finite uniform probabilities and expected-work bounds
+remain ordinary proofs.

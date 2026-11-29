@@ -2018,7 +2018,16 @@ keeps the CRT gcd interpretation, conditional probabilities,
 the bound of $n+2$ admitted calls, and total bit costs ordinary.
 No source-admission rate is asserted.
 
-The library now has 281 theorem-bearing modules
+[UnimodularRootFibers](Wimmelbilder/UnimodularRootFibers.lean)
+expands the actual finite monomial products and proves their matrix
+composition. Two supplied integer inverse-array equations then
+give inverse monomial maps on the full Cartesian square-root fibers.
+Coordinatewise odd powers preserve this equivalence. The five
+[checked claims](../notes/unimodular-root-fibers-formalization.md)
+leave normal-form acquisition, rational seed rank, joint finite
+uniformity and expected-work estimates as ordinary proofs.
+
+The library now has 282 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

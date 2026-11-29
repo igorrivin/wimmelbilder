@@ -103,6 +103,34 @@ root by binary digit recovery or strictly increases in order.
 There are fewer than $n$ such increases and at most two comparison
 calls in expectation.
 
+The [shared-batch extension](saturated-seed-relation-basis.md) now
+saturates the acquired relations after projecting them to the original
+seed coordinates. Rational rank $r$ gives $r$ independent root fibers,
+even if every original relation has even exponents. Reserve one
+maximum-order root as a reference; the other comparisons fail together
+with probability at most $2^{-(r-1)}$. Thus two independent acquired
+relations suffice for a constant-probability readout in one batch.
+
+This gives an expected-rank target as well as an event-probability
+target. For $s\ge2$ original seeds, let $R\le s$ be the acquired
+rational seed rank, assigning $R=s$ to an early proper-factor exit.
+If every reached complete batch has conditional mean cost at most
+$\mu$ and $\mathbb E[R\mid\text{past}]\ge1+\delta$, then
+
+$$
+              \mathbb E T\le \frac{2(s-1)\mu}{\delta}.
+$$
+
+The inequality follows from $R\le1+(s-1)1_{R\ge2}$ and the
+batch readout. No independence between completions is required.
+There is also a weaker source premise using the single-relation
+procedure. If $\mathbb E[R\mid\text{past}]\ge\eta>0$, then
+$\Pr(R\ge1\mid\text{past})\ge\eta/s$, giving
+$(n+2)s\mu/\eta$ expected work when all processing is charged in
+$\mu$. Thus a positive mean surplus is sufficient for the sharper
+one-batch bound, but is not necessary for the expected-complexity
+target. The arithmetic estimate concerns actual acquired rank.
+
 The next construction must therefore supply a useful larger-helper
 stack, a useful label outside the complementary line, or a smaller
 actual generated rank. All are tested publicly before private

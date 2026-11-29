@@ -292,6 +292,7 @@ MODULES = (
     'TranslatedHelperUnit',
     'PairedHelperIntegerRange',
     'BinaryPowerRelationReadout',
+    'UnimodularRootFibers',
 )
 
 

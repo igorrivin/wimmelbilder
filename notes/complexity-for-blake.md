@@ -26,6 +26,27 @@ recursive tree. The displayed constant is conservative and does not
 give a practical finite-size estimate. Further recursive substitution
 alone retains the parent epoch's one-third scale.
 
+The latest [shared-batch readout](saturated-seed-relation-basis.md)
+changes the conditional acquisition targets:
+
+| Acquired data or mean estimate | Readout or expected-work bound |
+|---|---|
+| A rank-$r\ge2$ relation matrix on one batch | Success at least $1-2^{-(r-1)}$, polynomial processing |
+| Conditional mean rank at least $\eta>0$ on $s$ seeds | At most $(n+2)s\mu/\eta$ using the single-relation state |
+| Conditional mean rank at least $1+\delta$, $\delta>0$ | At most $2(s-1)\mu/\delta$ using one batch per attempt |
+
+Here $\mu$ charges a complete proposal and readout, and an early
+proper-factor exit is assigned the augmented rank score $s$.
+The cost and mean-score bounds are uniform conditional bounds over
+reached histories, with fresh full root fibers in each batch.
+Relations are projected to
+the original seed coordinates and saturated with explicit annihilator
+witnesses. Rational rank, rather than the parity of the supplied
+exponents, controls the recovered independent root fibers. The
+mean-rank estimates are sufficient hypotheses, not established source
+rates or additional complete factoring bounds. Polynomial $s,\mu$
+and $\eta\ge n^{-g(n)}$ would give $n^{g(n)+O(1)}$ expected work.
+
 The [uniform-bootstrap criterion](uniform-exponent-bootstrap.md)
 distinguishes that operation from a stronger reduction. A complete
 recurrence $T(n)\le n^b+n^a\max_{m^2\le n,\ m\ge1}T(m)$ gives

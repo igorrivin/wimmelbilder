@@ -72,6 +72,21 @@ with at most $n+2$ admitted calls and one saved generator.
 Its cost is polynomial in the full supplied data, even with
 polynomially many helpers.
 
+The [shared-batch extension](saturated-seed-relation-basis.md) gives
+another concrete sufficient target. Project acquired relations to
+the original seed exponents and take their rational rank $R\le s$.
+Rank at least two gives factor probability at least one half in that
+batch. With an early factor assigned rank $s$, the conditional bound
+$\mathbb E R\ge1+\delta$ therefore gives complete expected work
+at most $2(s-1)\mu/\delta$, where $\mu$ includes the whole batch
+and its readout. Polynomial $s,\mu$ and $\delta\ge n^{-g(n)}$
+would give $n^{g(n)+O(1)}$ without independence between models.
+More generally, $\mathbb E R\ge\eta>0$ gives
+$\Pr(R\ge1)\ge\eta/s$ and the single-relation bound
+$(n+2)s\mu/\eta$. This needs no surplus above one. The rank is
+acquired by integer linear algebra; a useful mean lower bound
+still needs an arithmetic proof for a specified source.
+
 The remaining construction must admit a useful stack, a different
 label, or a smaller actual generated rank. Under polynomial data
 and complete-proposal work caps, its uniform reached-history rate

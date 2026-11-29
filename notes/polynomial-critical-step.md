@@ -2427,3 +2427,51 @@ The next useful theorem must bound this event for an actual choice
 of source offsets and scale, or acquire a changed geometry with a
 better useful-event bound. Searches that only increase the common
 shift have no further square-product candidates.
+
+## 43. Acquire rational seed rank and reuse its independent root fibers
+
+The [power-of-two readout](two-primary-relation-readout.md) removes
+the helper-dependent exponent from processing one acquired relation.
+The [shared-batch extension](saturated-seed-relation-basis.md) now
+recovers all rationally independent directions in an acquired relation
+matrix. Project to the original seed coordinates first, then compute
+Smith normal form with its multipliers. If $UAV=D$, row $e_j$ of
+$V^{-1}$ has the explicit witness $d_je_j=(UA)_{j,*}$. Thus the
+public monomial in direction $e_j$ has known annihilator $d_j$,
+even when $e_j$ is not itself a relation.
+
+The full unimodular monomial map is a bijection of Cartesian
+square-root fibers. After removing the odd parts of the annihilators,
+an acquired rank-$r$ block supplies $r$ independent roots of public
+power-of-two-order elements. A root above the largest public order
+serves as the comparison reference for all others. For $r\ge2$,
+batch success is at least $1-2^{-(r-1)}\ge1/2$.
+
+For a complete batch on $s\ge2$ seeds let $R\le s$ be its acquired
+rational rank, assigning $R=s$ on an early factor exit. Charge all
+construction and readout work to its conditional mean bound $\mu$.
+Uniformly over reached histories, either of the following mean
+estimates would suffice:
+
+| Arithmetic estimate | Expected total work |
+|---|---|
+| $\mathbb E R\ge\eta>0$ | At most $(n+2)s\mu/\eta$ using fresh admitted relations |
+| $\mathbb E R\ge1+\delta$, $\delta>0$ | At most $2(s-1)\mu/\delta$ using whole batches |
+
+The first follows from $R\le s1_{R\ge1}$ and the single-relation
+procedure. The second follows from $R\le1+(s-1)1_{R\ge2}$ and
+the constant-probability batch readout. Neither requires independent
+models, relation events, or cost and success. The source must preserve
+the full root-fiber law conditional on its public transcript.
+
+This is the next rank estimate to seek for the actual completion
+family. The number of available labels, prime or otherwise, is not
+this rank. Greedy public linear algebra makes the distinction exact:
+the sum of its rank increments equals $R$, so lower bounds on their
+mean sum suffice without multiplying completion probabilities.
+
+The [prime-indexed helper specialization](cross-model-relation-acquisition.md)
+records an explicit completion with prescribed image-one units,
+alongside the full integral interpolation test for other labels.
+Its next arithmetic question is the actual helper and seed-relation
+rank. The count of available primes does not replace that test.
