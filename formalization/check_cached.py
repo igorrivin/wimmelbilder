@@ -285,6 +285,7 @@ MODULES = (
     'AffineNormSelector',
     'RectangleBlockCompiler',
     'GrowingBlockCrossCoprimality',
+    'SquareProductSelector',
 )
 
 

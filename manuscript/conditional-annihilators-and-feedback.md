@@ -24065,3 +24065,257 @@ with real roots, failing $d+r\le2s+2$. The source construction
 remains valid, and a proper gcd or a stronger test of the actual
 generated unit rank is not excluded. Useful signature-based admission
 must use other block exponent patterns.
+
+## 305. Complementary reducibility gives a direct integer square
+
+There is a simpler necessary event for complementary block exponents.
+Let $r\ge1$ be odd and $k>r+1$, and put
+$e_A=(2k+1+r)/2$, $e_B=(2k+1-r)/2$.
+With $Z=Y^{-1}-Y$, define the integer trace polynomials
+
+$$
+ V_r=Y^{-r}-Y^r,\qquad
+ U_r=\frac{Y^r+Y^{-r}}{Y+Y^{-1}}.
+$$
+
+Their degrees are $r$ and $r-1$, and $V_r(0)=0$, $U_r(0)=1$.
+Use the integral $R$ from Section 304 to acquire
+
+$$
+ R_r=\mathrm{rem}_M((V_r/Z)R),\qquad
+ J_r=R_r(R_r-V_r)/M.
+$$
+
+The degree of $R_r$ is at least $k$ and below $s=2k$;
+$J_r$ has smaller degree. The literal completion has norm
+
+$$
+ R_{F_t}=1+
+ M[(Z^2+4)U_r-J_r+t(V_r-2R_r)]
+ +M^2(Z^2+4-t^2).
+$$
+
+If it is reducible, its high coefficient forces $t=0$.
+The two component norm quotients must then multiply to $Z^2+4$.
+One is a unit constant, so
+
+$$
+ J_r=(Z^2+4)U_r\pm(Z^2+5).
+$$
+
+At zero, the two possibilities are minus one and nine. The first
+contradicts $R_r(0)^2=M(0)J_r(0)$ and $M(0)=\prod_iC_i>0$.
+The second gives
+
+$$
+                         R_r(0)^2=9\prod_i C_i.
+$$
+
+Thus every such reducible completion forces an integer square product.
+The [full trace argument](../notes/complementary-block-admission.md)
+also proves that the trace-three labels are irreducible for $k\ge5$:
+their remaining norm identity would force
+$M_A-M_B=\pm Z$, contrary to the split-polynomial restriction.
+
+The square-product event has its own direct readout. If
+$Z_0=\sqrt{\prod_i C_i}$ is an integer, compare its public value
+with $X_0=\prod_i x_i\pmod N$, the product of the saved private
+seed roots. Conditional on every public selection, $X_0$ is
+uniform over the four roots of $Z_0^2$. Hence
+$\gcd(X_0-Z_0,N)$ is a proper factor with probability $1/2$.
+This also accepts square products for which no completion is known
+to be reducible.
+
+The exact block certificate gives another form of the same test.
+If $K$ is the cross resultant, then
+$a=(\prod_A C_i)/K$ and $b=(\prod_B C_i)/K$ are positive
+coprime integers. The total product is $K^2ab$, so it is a
+square exactly when both $a,b$ are squares. Products, gcds,
+exact division and integer square roots perform these tests;
+no factorization of $K,a,b$ is needed.
+
+## 306. A finite nonnegative bound for separated blocks
+
+The source geometry imposes a quantitative restriction on the other
+complementary branch. Suppose two equal blocks of real offsets are
+separated, with every $A$ offset below every $B$ offset. Let $D\ge1$
+be their span and $L>0$ the smallest translated coefficient.
+For odd $3\le r\le2k-2$, a nonnegative completion requires
+
+$$
+ L\le\max\{10r(D+1),(5D)^{2k/(r-1)}\}\le(5D)^k.
+$$
+
+Here the completion parameter is unrestricted. To prove the bound,
+write its two real branch evaluations as
+
+$$
+ \frac{F(y)}{y^{s+1}}
+   =\frac{w\mathcal A(z)+\mathcal B(z)}2,\quad
+ z=y^{-1}-y,\quad w=\sqrt{z^2+4}.
+$$
+
+The remainders force $\mathcal A=2\mathcal P+U_r$ and
+$\mathcal B=\beta\mathcal P+\mathcal R$, where
+$\mathcal P=\prod_i(z-C_i)$ and $\mathcal R$ interpolates
+$-V_r$ on one block and $V_r$ on the other.
+Nonnegativity requires
+$|\mathcal B|\le\sqrt{z^2+4}(2\mathcal P+U_r)$.
+
+Center the coefficient nodes at their mean. The coefficient of
+degree $2k-1$ in $\mathcal P$ vanishes, so that odd coefficient
+of $\mathcal B$ cannot be changed by $\beta$.
+A divided difference across the separated block gives its magnitude
+at least
+
+$$
+              2\binom{2k-2}{k-1}L^r/D^{2k-1}.
+$$
+
+The exact finite difference on $2k$ equally spaced points in
+$[-4D,4D]$ therefore forces the supremum of the odd part to
+exceed $9L^r$. For $L\ge10r(D+1)$, the nonnegative inequality
+instead bounds the full supremum by
+$3L^r+3L(5D)^{2k}$. Comparing them proves the displayed bound.
+
+For the actual integer source, both block products are positive
+multiples of $K$, and the $B$ product is larger. Consequently
+
+$$
+ K\le\prod_jB_j-\prod_iA_i\le kD(L+D)^{k-1}.
+$$
+
+The acquired parameters also satisfy
+$K>G^{k^2}$, $D<Gq_{\max}$ and
+$G>(2Nq_{\max})^k$, with $q_{\max}\le(2k+1)N$.
+These inequalities contradict $L\le(5D)^k$ at $k\ge3,N\ge5k$,
+well within the source's preprocessing guard.
+The [complete quantitative proof](../notes/complementary-block-nonnegative-bound.md)
+retains all constants and derivative signs.
+
+Thus these complementary labels have no nonnegative completion
+anywhere in the positive CRT progression. This is a restriction on
+the separated source geometry. Reducible components and the actual
+generated-unit rank require their separate tests.
+
+## 307. Exhaust the square-product translations without a height scan
+
+For fixed source data, the least modulus of the common-shift CRT is
+exactly $\Lambda=NK$. At each prime dividing $K$, the center
+of its edge star contains the sum of all edge valuations. Therefore
+the least common multiple of the row and column products equals
+$K$, and adjoining the coprime modulus $N$ gives $\Lambda$.
+
+Center the coefficient offsets at their smallest value. Write
+$X=M+d_{\min}$, with distinct integers $0\le c_i\le D$, and
+
+$$
+ P(X)=\prod_{i=1}^{2k}(X+c_i).
+$$
+
+The valid shifts form one progression of step $\Lambda$, with
+the additional filter $X>d_{\min}$. Acquire the polynomial part
+$Q$ of $\sqrt{P}$ at infinity. Its degree is $k$ and
+$B=4^k$ clears its coefficient denominators. The coefficient
+majorant $(1-Dz)^{-k}$ gives, for $X\ge4D$,
+
+$$
+ |\sqrt{P(X)}-Q(X)|\le\frac{2^{2k+1}D^{k+1}}{X}.
+$$
+
+Set $T=2^{4k+2}D^{k+1}$. Above $T$, an integer square
+value forces $Q(X)$ to equal its integer square root, because
+the error is less than $1/B$ and $Q(X)$ has denominator
+dividing $B$. Thus every such integer is a root of
+
+$$
+                    A(X)=B^2(P(X)-Q(X)^2).
+$$
+
+This is a nonzero integer polynomial of degree at most $k-1$.
+Exact rational polynomial factorization acquires all its integer
+roots in polynomial bit work. All output heights are polynomial
+by the coefficient bounds. Since the actual source has
+$\Lambda>T$, there is at most one progression member in
+$0<X<T$. This gives a general complete list of at most $k$
+candidates, without scanning the numerical threshold.
+
+The denominator-gap argument, literal residual evaluation, short-window
+uniqueness and resulting candidate coverage are
+[Lean-checked](../notes/square-product-selector-formalization.md).
+The analytic estimate, residual degree and nonvanishing, root
+acquisition and source-specific period comparison remain ordinary
+proofs.
+
+The actual source permits a stronger conclusion. A common coefficient
+bound for $A$ is
+$C=(k+2)256^kD^{2k}$, and $T\le C$.
+Every exceptional root has absolute value at most $1+C$.
+The same source inequalities give $\Lambda>1+C$.
+Therefore every positive square-product shift satisfies
+$0<X<\Lambda$, hence $0<M<\Lambda$.
+It must be the least positive CRT representative. Testing that
+one representative already exhausts all positive shifts.
+The [full selector proof](../notes/block-square-product-selector.md)
+establishes both the general list bound and this stronger
+source-specific conclusion.
+
+A fresh source followed by this exact square test and root comparison
+has polynomial mean cost $\mu_N$. If its probability of a proper
+factor exit or a square-product output is $\pi_N>0$, repeated
+fresh trials have expected total work at most
+
+$$
+                             2\mu_N/\pi_N.
+$$
+
+The complete source and test costs are now acquired. Increasing the
+common CRT shift cannot improve this source's square-product event.
+The next quantitative theorem must control $\pi_N$ through the
+source data themselves, or construct a different compatible geometry.
+No useful lower bound for $\pi_N$ is supplied by the finite candidate
+count.
+
+## 308. The separated source exhausts its interior complementary family
+
+The same divided difference also fixes the degree of the actual
+remainder $R_r$. For the separated source and odd
+$1\le r\le s-3$, it has degree exactly $s-1$.
+Indeed $V_r-R_r=M_BT$ interpolates $V_r/M_B$ on the $A$
+nodes. Its leading coefficient is a divided difference whose
+derivative has a fixed nonzero sign. Since $\deg V_r<s-1$,
+it cannot cancel the degree-$s-1$ term. In fact,
+
+$$
+ |\mathrm{lc}(R_r)|
+ \ge\binom{2k-2}{k-1}\frac{L^r}{D^{s-1}}.
+$$
+
+Thus $\deg J_r=s-2$. In the norm identity of Section 305,
+the highest remainder coefficient first forces $t=0$.
+For $r\le s-5$, the degree-$s-2$ term of $J_r$ cannot
+cancel the fixed term $(Z^2+4)U_r$, whose degree is $r+1$.
+The required remainder degree at most two is impossible.
+
+At $r=s-3$, the two degrees agree. Cancellation would require
+$\mathrm{lc}(R_r)^2=1$, because the fixed term is monic.
+Section 306's source-only inequalities already give
+$L>(5D)^k$. Substituting this in the displayed leading-coefficient
+bound gives $|\mathrm{lc}(R_r)|>1$ for $k\ge3$.
+This excludes the boundary case as well.
+
+Every integer completion in this interior complementary range is
+therefore irreducible. The nonnegative exclusions of Sections 304
+and 306 give real roots, so its sole component fails the field-rank
+condition. The
+[complete source-specific argument](../notes/complementary-block-admission.md)
+keeps this conclusion separate from the general square-product
+necessity and the direct square test.
+
+The direct test does not require a reducible completion and remains
+a distinct possible source event. Other exponent patterns, the
+endpoints outside the stated range, and a smaller actual generated
+unit rank are also not excluded. Increasing the required exponent
+displacement with $s$ is still affordable when it is polynomial in
+$n$; the useful-event probability, rather than that parameter count
+alone, determines the remaining expected complexity.

@@ -25,6 +25,18 @@ $n^{g(n)+O(1)}$ total expected work. A log-star rate would be useful,
 but a different proved slowly growing rate also advances the target.
 The source's constant batch-acceptance rate is a different event.
 
+The newer [direct square-product branch](complementary-block-admission.md)
+avoids the field readout whenever the total integer coefficient
+product is square. Its conditional factor probability is exactly one
+half. The [complete shift analysis](block-square-product-selector.md)
+proves that only the canonical positive CRT shift can pass, so all
+translation search is exhausted by one square test.
+The current rate target is therefore $\pi_N$ for the source offsets
+and scale, with expected work at most $2\mu_N/\pi_N$ and polynomial
+mean trial cost $\mu_N$. A different block geometry is also available
+as a construction target; changing the common shift alone cannot
+increase this event.
+
 The starting constructive branch uses
 [class squares](class-square-relation-acquisition.md). A raw ideal
 source spreads controlled mass across all classes, without computing

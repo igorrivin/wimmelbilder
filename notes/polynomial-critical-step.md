@@ -2332,3 +2332,41 @@ and its exchange give irreducible completions with real roots at
 every parameter. This exact exclusion leaves the other dense labels
 and any stronger actual generated-rank test. It prevents assigning
 a positive signature-admission rate to the first two central patterns.
+
+## 42. Replace the complementary field branch by a direct square event
+
+The [general complementary norm](complementary-block-admission.md)
+has an exact necessary square-product event: for odd $r$ with
+$k>r+1$, every reducible completion forces $\prod_iC_i$ to be
+an integer square. That event itself supplies a factor with probability
+$1/2$ through the saved private product root. It can be tested
+without constructing a field. The actual separated source also has
+a stronger irreducibility restriction throughout its interior
+complementary range.
+
+The [quantitative nonnegative proof](complementary-block-nonnegative-bound.md)
+uses a fixed high odd coefficient after centering the nodes.
+Divided differences and exact finite differences force
+$L\le(5D)^k$ under nonnegativity. The block-product divisibilities
+force the opposite inequality for the actual source. Its constant
+source acceptance therefore cannot be converted into a signature
+rate for these patterns.
+
+The [all-shift square selector](block-square-product-selector.md)
+settles the other apparent freedom. The exact period is
+$\Lambda=NK$. A degree-$k$ rational approximation to the square
+root of the coefficient product leaves an integer residual of degree
+at most $k-1$. Above an explicit threshold, every square point is
+a residual root; below it there is at most one progression member.
+For the actual parameter sizes, both the threshold and every
+residual-root bound are less than $\Lambda$. Thus only the least
+positive original CRT shift can have a square product.
+
+One canonical square test exhausts this operation. A complete fresh
+source and test costs polynomial mean work $\mu_N$. If the
+probability of an early factor or square-product output is $\pi_N$,
+the complete readout has mean at most $2\mu_N/\pi_N$.
+The next useful theorem must bound this event for an actual choice
+of source offsets and scale, or acquire a changed geometry with a
+better useful-event bound. Searches that only increase the common
+shift have no further square-product candidates.

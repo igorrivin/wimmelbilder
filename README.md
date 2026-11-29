@@ -295,10 +295,24 @@ $n^{-g(n)}$ gives $n^{g(n)+O(1)}$ expected total work through the
 existing one-helper readout. A slowly growing proved $g$ is the
 intermediate target; no particular iterated logarithm is assumed.
 
-The [first central complementary labels](notes/central-block-label-exclusion.md)
-are already excluded by an exact norm and sign argument. The
-remaining dense patterns, and the low-degree square-root interpolant
-in the same selector, are the concrete admission targets.
+The separated source's
+[complementary labels](notes/complementary-block-admission.md)
+now have a sharper analysis. Its interior complementary range gives
+irreducible completions, and a quantitative sign bound excludes
+nonnegative completions there. These patterns cannot supply the
+required field signature.
+
+There is also a direct square-product branch. If the total integer
+coefficient product is a square, comparison with the saved private
+product root gives a factor with probability $1/2$.
+The [complete shift selector](notes/block-square-product-selector.md)
+proves that only the least positive CRT shift can satisfy this event;
+one square test exhausts all positive shifts.
+With polynomial mean trial cost $\mu_N$, a useful event rate
+$\pi_N\ge n^{-g(n)}$ would give expected work
+$2\mu_N/\pi_N=n^{g(n)+O(1)}$. The next probability theorem must
+concern the source offsets and scale, or a changed block geometry;
+repeatedly increasing the common shift cannot improve this branch.
 
 For several helpers, an
 [exact exceptional-parameter catalogue](notes/helper-rank-exception-catalogue.md)

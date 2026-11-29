@@ -21,6 +21,17 @@ $n^{g(n)+O(1)}$ expected whole work. We seek a very slowly growing
 $g$ as an intermediate bound; source construction alone does not
 establish the admission rate.
 
+The [direct square-product reduction](complementary-block-admission.md)
+and [complete translation selector](block-square-product-selector.md)
+now isolate an event requiring no field construction. It succeeds
+with conditional factor probability one half, and testing the least
+positive CRT shift exhausts every positive shift of the current source.
+The next expected-work premise is a useful lower bound on this
+source event $\pi_N$, yielding $2\mu_N/\pi_N$ for the fully paid
+trial. The separated complementary signature families have their
+own quantitative exclusions; neither those exclusions nor the finite
+candidate count proves a positive rate.
+
 The starting [class-square route](class-square-relation-acquisition.md)
 now has complete expected bound
 $\exp((1+o(1))\sqrt{\log N\log\log N})$.

@@ -1936,7 +1936,20 @@ lies in a single row or column. The five claims and their
 leave the valuation-based CRT compatibility, general ideal
 certificate, sampling law and expected costs as ordinary proofs.
 
-The library now has 274 theorem-bearing modules
+## Exact square-product candidate coverage
+
+[SquareProductSelector](Wimmelbilder/SquareProductSelector.lean)
+derives the integer-denominator gap, the literal polynomial residual
+equation and its divisibility filter. It proves uniqueness of a
+progression point below a shorter threshold, identifies its least
+positive representative, and combines these facts into actual
+square-point candidate coverage. The five claims and their
+[scope](../notes/square-product-selector-formalization.md)
+leave the analytic tail bound, residual degree and nonvanishing,
+root acquisition, source period comparison and expected costs as
+ordinary proofs.
+
+The library now has 275 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
