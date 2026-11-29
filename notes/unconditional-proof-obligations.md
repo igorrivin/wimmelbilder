@@ -11,19 +11,23 @@ The immediate controlled-source obligation is a uniform lower bound on
 
 $$
  \mathbb E\left[
- \mathbf 1_{\gcd(F'(1),N)=1}\frac{2^{k-c}-1}{2^k-1}
+ \mathbf 1_{\text{a field was acquired}}\frac{2^{k-c_*}-1}{2^k-1}
  \right],
 $$
 
 where $k$ pair parities are acquired by the
-[controlled lifts](adjacent-seed-square-candidates.md), and $c$ is their
-rank in $K^\times/K^{\times2}$. The real and dyadic conditions,
+[controlled lifts](adjacent-seed-square-candidates.md), and $c_*$ is their
+rank in the selected $K^\times/K^{\times2}$. The
+[two-reference construction](reference-power-gate.md) makes the public
+derivative a unit on every field-producing branch, using reference
+power two or four. The real and dyadic conditions,
 uniform nonzero sampling, global square test and legal modular readout
 are proved. A lower bound $\theta_0$ on this joint score gives
 $2\mu/\theta_0$ expected work. Its integrand is zero on an earlier
-factor exit with no acquired field. The arithmetic estimate must include
-the derivative gate; its constant pass probability is not an independent
-square-existence law.
+factor exit with no acquired field. There is no derivative rejection
+left to estimate. The global rank must be bounded under the actual
+two-choice field law; neither fixed-exponent rank distribution is
+substituted for it.
 
 The alternative catalogue obligation is
 $\mathbb E r_{\square}\ge n^{-g(n)}$ for the actual

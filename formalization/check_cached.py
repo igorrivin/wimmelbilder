@@ -301,6 +301,7 @@ MODULES = (
     'CatalogueTraceFilter',
     'CatalogueSquareCorrection',
     'NormalizedSquareCandidates',
+    'ReferencePowerGate',
 )
 
 

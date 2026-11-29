@@ -26714,5 +26714,118 @@ $C+\log_2(1/\rho)\le g(n)\log_2n+O(\log n)$ would give
 $n^{g(n)+O(1)}$. The
 [complete global reader](../notes/canonical-global-square-readout.md)
 includes the finite pair menu and this whole-span sampler.
-The next arithmetic bound concerns $c$ and the joint gate,
-not the already controlled real or dyadic classes.
+The next section changes the reference power to remove this gate
+while retaining the same square query.
+
+## 339. Choose the reference power to make specialization legal
+
+There are two public defining polynomials with the same prescribed
+seed images. With the controlled lifts of Section 336, put
+
+$$
+ F_r(Y)=2+(Y+N)^{2r}H(Y)(Y+t),\qquad r=1,2,
+ \qquad P=\prod_iR_i.
+$$
+
+Their values at one vanish modulo $N$. Differentiation in
+$\mathbb Z/N\mathbb Z$ gives
+
+$$
+ D_r=F_r'(1)=P-2s-4r-4\sum_iR_i^{-1},
+ \qquad D_2-D_1=-4.
+$$
+
+Compute $g=\gcd(D_1,N)$ before constructing a field. A proper gcd
+returns a factor. If $g=1$, use $F_1$. If $g=N$, use $F_2$:
+then $D_2\equiv-4\pmod N$ is a unit because $N$ is odd.
+Every field-producing branch therefore permits the modular readout
+of Section 338. There is no derivative rejection.
+
+Both choices retain the source certificates. Translation by $N$
+makes $F_r$ monic Eisenstein at two, of degree $d_r=2s+2r+1$.
+To see the integral units directly, write $L=Y+N$, $G=Y+t$ and
+
+$$
+ B_i=(q_i-L^2)/2,\qquad
+ A_{i,r}=L^{2r-2}\prod_{j\ne i}q_j\,G.
+$$
+
+These are integral polynomials, and $F_r=2+L^2q_iA_{i,r}$.
+The literal identity
+
+$$
+ (1-B_iq_iA_{i,r})(1+B_iL^2A_{i,r})
+       =1-B_i^2A_{i,r}F_r
+$$
+
+gives the inverse of
+$U_i=q_i(\alpha)/(\alpha+N)^2$ in the actual integral order.
+Its public image remains $R_i$. Choosing $r$ from the exposed
+images leaves the original private-root fibers intact.
+
+The designated adjacent pairs remain totally positive: on the
+intervals where either pair changes sign, $H(Y)G(Y)>0$ and
+the reference power is even, so $F_r(Y)\ge2$. The negative
+embedding argument also retains its sign changes when the reference
+power rises by two; the extra endpoint factor is at least $1/4$,
+and the resulting lower bound remains greater than two.
+Thus the exact real-sign kernel is unchanged.
+
+At the completion above two, put $\pi=\alpha+N$ and normalize
+$v(\pi)=1$. The equation
+$\pi^2(\pi^{2r-2}H(\alpha)G(\alpha))=-2$ gives valuation
+$d_r-2$ for the parenthesized term. The period-four proof of
+Section 337 therefore applies with $d=d_r$. The full pair span
+is still dyadically square. The degree has increased by at most two,
+and complete source and square-query costs remain polynomial.
+
+Let $c_*$ be the global squareclass rank of the pairs in the
+field actually selected by this rule. A uniform nonzero combination
+has square probability
+
+$$
+ f_k(c_*)=\frac{2^{k-c_*}-1}{2^k-1}.
+$$
+
+Every returned root is now legally specialized. If
+$\rho_{\mathrm{fac}}$ is the probability of a factor exit before
+field acquisition and
+
+$$
+ \theta_*=\mathbb E[
+       \mathbf1_{\text{a field was acquired}}f_k(c_*)],
+$$
+
+then a complete trial of mean cost $\mu_*$ and fresh restarts give
+
+$$
+ \mathbb E T_N
+    \le\frac{\mu_*}{\rho_{\mathrm{fac}}+\theta_*/2}
+    \le\frac{2\mu_*}{\theta_*}
+ \qquad(\theta_*>0).
+$$
+
+The source law has a useful exact comparison. Writing $c_r$ for
+the rank in the fixed-exponent field and assigning zero on earlier
+factor exits,
+
+$$
+ \theta_*=
+ \mathbb E[\mathbf1_{g=1}f_k(c_1)+\mathbf1_{g=N}f_k(c_2)]
+ \ge\theta_{\mathrm{old}}.
+$$
+
+The retained $r=1$ branch is the preceding reader. The second
+branch adds a legal query where it previously rejected. No equality
+of the two rank distributions, or improvement in total expected
+runtime, is inferred from this useful-mass comparison alone.
+
+The next rank estimate concerns the selected field. Acquiring one
+with $c_*\le C<k$ with probability at least $\rho$ gives
+$2^{C+2}\mu_*/\rho$ expected work, with no further derivative
+condition. The
+[complete construction](../notes/reference-power-gate.md)
+proves the source, local and cost statements. Its literal unit
+certificates, derivative difference and integer gcd branch are
+[checked in Lean](../notes/reference-power-gate-formalization.md);
+the probability and expected-cost conclusions remain ordinary.

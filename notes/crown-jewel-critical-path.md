@@ -6,8 +6,8 @@ for the next construction. This note supplies their detailed derivations.
 
 The [distilled-edition review](distilled-edition-review.md) verifies the
 selected earlier routes and their reorganized Lean library. The shorter
-exposition simplifies access to those proofs; the current quantitative
-target below is unchanged.
+exposition simplifies access to those proofs. The subsequent two-reference
+construction below closes derivative rejection for the current source.
 
 The endpoint is one public classical algorithm that, for **every fixed
 semiprime** $N$, returns a verified proper divisor almost surely with
@@ -17,17 +17,22 @@ randomness is averaged. A deterministic polynomial bound also suffices.
 The current controlled source acquires $k$ independent seed parities
 which are totally positive and dyadic squares. The remaining
 [global-square query](canonical-global-square-readout.md) is polynomial
-per sampled nonzero combination, and a derivative gate makes every
-returned root safe to specialize. If $c$ is the actual rank of these
-classes in $K^\times/K^{\times2}$, the square-hit probability is exactly
-$(2^{k-c}-1)/(2^k-1)$.
+per sampled nonzero combination. The
+[two-reference construction](reference-power-gate.md) selects reference
+power two or four before constructing the field. Their public derivatives
+differ by $-4$, so the first gcd supplies a factor or one selected
+derivative is a unit. Every returned root can therefore be specialized.
+The real/dyadic candidate span and original private fibers are preserved.
+If $c_*$ is the actual rank of these classes in the selected
+$K^\times/K^{\times2}$, the square-hit probability is exactly
+$(2^{k-c_*}-1)/(2^k-1)$.
 
-The next arithmetic theorem must bound that probability jointly with
-the unit-derivative event. A uniform joint event $c\le C<k$ of
+The next arithmetic theorem must bound that probability under the actual
+public selection law. Acquiring a field with $c_*\le C<k$ with
 probability at least $\rho$ gives total expected work
 $2^{C+2}\mu/\rho$. With polynomial $\mu$, the target
 $C+\log_2(1/\rho)\le g(n)\log_2n+O(\log n)$ gives
-$n^{g(n)+O(1)}$. Neither $c$ nor a favorable bound on it is assumed
+$n^{g(n)+O(1)}$. Neither $c_*$ nor a favorable bound on it is assumed
 to be available to the algorithm. It draws and tests one actual product;
 the $2^k$ span is never enumerated.
 

@@ -26,15 +26,16 @@ recursive tree. The displayed constant is conservative and does not
 give a practical finite-size estimate. Further recursive substitution
 alone retains the parent epoch's one-third scale.
 
-The latest [shared-batch readout](saturated-seed-relation-basis.md)
-changes the conditional acquisition targets:
+The acquired source and readout operations give the following
+conditional targets:
 
 | Acquired data or mean estimate | Readout or expected-work bound |
 |---|---|
 | [Controlled real and dyadic candidate span](adjacent-seed-square-candidates.md), $h=0$, $s=2k+1\ge3$ | Polynomial expected source work, no extra rejection; all $k$ pair parities and their products pass both necessary local tests |
-| [Derivative-safe global square query](canonical-global-square-readout.md) | Polynomial work in growing field degree and expanded inputs; gate rejection probability at most $4/\lvert\mathrm{QR}_N\rvert$; a usable nonzero square parity gives factor probability $1/2$ |
-| Uniform nonzero combination of all $k$ pair parities | Exact conditional square rate $(2^{k-c}-1)/(2^k-1)$, where $c$ is their global squareclass rank; one sampled query has polynomial expected work and does not enumerate the span |
-| Unit derivative and $c\le C<k$ jointly with probability at least $\rho$ | Expected work at most $2^{C+2}\mu/\rho$; the required rank/event estimate is not yet proved |
+| [Two reference powers](reference-power-gate.md), $r\in\{1,2\}$ | Polynomial acquisition; public derivatives differ by $-4$, giving a factor or a unit derivative with no rejection; field degree increases by at most two |
+| [Global square query](canonical-global-square-readout.md) in the selected field | Polynomial work in growing degree and expanded inputs; every returned square root has a legal modular readout, with conditional factor probability $1/2$ |
+| Uniform nonzero combination of all $k$ pair parities | Exact conditional square rate $(2^{k-c_*}-1)/(2^k-1)$ for the selected field's actual global rank $c_*$; one query does not enumerate the span |
+| Acquiring a field with $c_*\le C<k$ with probability at least $\rho$ | Expected work at most $2^{C+2}\mu/\rho$; no extra derivative condition; the global rank/event estimate remains the source target |
 | [Even-auxiliary relation test](catalogue-square-correction.md) on the whole catalogue | Polynomial processing of the acquired exact relation lattice; seed parity rank $r$ gives success $1-2^{-r}$, with no roots of unmatched units supplied |
 | Conditional mean of that parity rank at least $\eta>0$ | Expected work at most $2s\mu/\eta$; establishing $\eta$ is the next source theorem |
 | [Complete normalized quadratic catalogue](complete-normalized-quadratic-atoms.md) | At most $d-s$ additional atoms for $s\ge3$ ($2d$ total in general), all normalizing to integral units with acquired inverses; complete matching and relation tests in polynomial expanded work; useful rank not yet bounded |
@@ -44,8 +45,10 @@ changes the conditional acquisition targets:
 | Conditional mean rank at least $1+\delta$, $\delta>0$ | At most $2(s-1)\mu/\delta$ using one batch per attempt |
 
 Here $\mu$ charges a complete proposal and readout. The global-square
-rows use the actual joint derivative-and-square event; they do not
-multiply unrelated marginal probabilities. For the augmented relation
+rows use the actual two-choice field law; every field has unit derivative.
+Their useful square mass is at least that of the preceding reader on
+the same raw seeds. This does not assert a smaller total runtime or
+equal rank distributions. For the augmented relation
 rank rows, an early proper-factor exit is assigned score $s$.
 The cost and mean-score bounds are uniform conditional bounds over
 reached histories, with fresh full root fibers in each batch.

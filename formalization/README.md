@@ -2100,7 +2100,16 @@ also derive the filter's degree two and finite root count. Local
 valuations and convergence, the real-sign kernel, global factorization,
 legal specialization, source probability and complexity remain ordinary.
 
-The library now has 290 theorem-bearing modules
+[ReferencePowerGate](Wimmelbilder/ReferencePowerGate.lean) proves
+literal integral-unit certificates for the generalized reference power,
+derives an actual unit at a completion zero, computes the derivative
+change from reference power two to four, and gives an explicit integer
+Bezout proof for the repaired gcd branch. Its four
+[checked statements](../notes/reference-power-gate-formalization.md)
+leave Eisenstein irreducibility, real and dyadic eligibility, the
+private-root law, number-field readout and expected work ordinary.
+
+The library now has 291 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

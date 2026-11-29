@@ -1,5 +1,11 @@
 # Global square tests with an acquired modular readout
 
+The [two-reference extension](reference-power-gate.md) now removes
+derivative rejection for the controlled odd-seed source: it chooses
+reference power two or four and produces a proper factor or a field
+with unit public derivative. The reader and original fixed-power
+analysis below supply its square test and specialization theorem.
+
 The normalized field permits a complete global-square test for every
 supplied polynomial-size menu of seed and helper parity products.
 An actual derivative gate makes any returned square root safe to

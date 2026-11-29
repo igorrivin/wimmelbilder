@@ -13,16 +13,20 @@ positive at every real embedding and squares in the completion above two.
 A public choice of coefficient lifts enforces these conditions without
 rejecting any seed images. A
 [global-square reader](notes/canonical-global-square-readout.md)
-tests any sampled combination in polynomial work and safely specializes
-a returned root through an explicit derivative gate.
+tests any sampled combination in polynomial work. The
+[two-reference construction](notes/reference-power-gate.md) now makes
+specialization available for every returned field: increasing the
+reference power from two to four changes the public derivative by
+$-4$. For odd $N$, one choice has unit derivative or the first gcd
+already supplies a factor. The field degree increases by at most two.
 
 The whole $2^k$ family can be sampled without enumeration. If its products
-span $c$ independent classes in $K^\times/K^{\times2}$, a uniform nonzero
+span $c$ independent classes in the selected $K^\times/K^{\times2}$, a uniform nonzero
 combination is a global square with probability
 $(2^{k-c}-1)/(2^k-1)$. A usable square gives a factor with probability
-one half. The next theorem must bound this actual global rank jointly
-with the readout gate; the local conditions alone do not supply that
-estimate. The catalogue relation reader and common-component compiler
+one half. The next theorem must bound this actual global rank under
+the public two-choice field law. The local conditions alone do not
+supply that estimate. The catalogue relation reader and common-component compiler
 remain alternative acquired operations.
 
 ## The construction

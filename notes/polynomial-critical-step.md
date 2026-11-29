@@ -1,26 +1,31 @@
 # The polynomial critical step: joint acquisition
 
 The [reviewed thematic edition](distilled-edition-review.md) consolidates
-earlier reductions. Its verified reorganization leaves the following
-global-square probability target and expected-work bound unchanged.
+earlier reductions. The later two-reference construction below removes
+derivative rejection from the current source.
 
 The current focused source is the
 [multiple-of-four lift construction](adjacent-seed-square-candidates.md).
 For $s=2k+1$ and no helpers, it acquires $k$ independent pair parities
 which are totally positive and dyadic squares, without source rejection.
 The [global-square reader](canonical-global-square-readout.md) has a
-polynomial-cost test and derivative-safe modular readout in variable
-field degree. Its factor-or-simple-root gate has probability at least
-one third under the fresh source law.
+polynomial-cost test in variable field degree. The
+[two-reference construction](reference-power-gate.md) now chooses
+$F_r=2+(Y+N)^{2r}HG$, $r=1$ or $2$, with a unit public derivative
+on every field-producing branch. Their derivative residues differ by
+$-4$; the first gcd either gives a factor, selects $r=1$, or makes
+$r=2$ legal. The degree increases by at most two.
 
 Sample one uniform nonzero combination from the whole pair span.
-If its global squareclass rank is $c$, the exact square probability is
-$(2^{k-c}-1)/(2^k-1)$. The next bound concerns the expectation of this
-quantity multiplied by the actual unit-derivative indicator.
+If its global squareclass rank is $c_*$, the exact square probability is
+$(2^{k-c_*}-1)/(2^k-1)$. The next bound concerns its expectation under
+this selected-field law, with zero assigned to earlier factor exits.
 A uniform lower bound $\theta_0>0$ gives $2\mu/\theta_0$ expected
-work. In particular, a joint event $c\le C<k$ and unit derivative
-of probability at least $\rho$ gives $2^{C+2}\mu/\rho$.
-All source, gate, product and square-test work belongs to $\mu$.
+work. Acquiring a field with $c_*\le C<k$ with probability at least
+$\rho$ gives $2^{C+2}\mu/\rho$, without another derivative condition.
+All source, selection, product and square-test work belongs to $\mu$.
+On the same raw seeds the useful square mass is at least that of the
+preceding reader; no equality of the two field-rank distributions is used.
 
 The [whole-catalogue square-correction test](catalogue-square-correction.md)
 remains a separate acquired operation. It acquires the exact relation
