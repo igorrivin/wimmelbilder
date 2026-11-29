@@ -40,6 +40,14 @@ next FFT construction must share those remaining averages with a proved
 total-work bound; logarithmic transform depth alone does not bound their
 number of states.
 
+A public product-band control now retains every target pair using
+$O(n)$ acquired rectangles and reduces the broad-prefix variance bound
+to $O(N\log^3N)$. Its finite gcd collision injection is Lean-checked.
+Finer tangent–secant polygons give deterministic readout work
+$O((K+N/K)\,\mathrm{poly}(n+\log K))$, with all $O(nK)$ pieces and
+Fourier frequencies charged. These improve the specified readout
+constructions, while leaving the best factoring bound unchanged.
+
 The shared square now retains its correction as one boundary factor
 times a correlated prefix sum. This finite contraction and its actual
 coefficient splitting are Lean-checked. An initialized four-coordinate

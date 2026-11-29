@@ -169,6 +169,15 @@ established, while polynomial total acquisition of its correlated
 averages remains the required construction. The shifted-grid variance
 bound concerns its specified estimator, not every FFT-based method.
 
+Two [acquired controls](dyadic-product-band-control.md) now quantify a
+possible improvement path: $O(n)$ product-band rectangles give variance
+$O(N\log^3N)$, while [tangent–secant collars](tangent-secant-fourier-collars.md)
+give a deterministic $K$-dependent readout bound
+$O((K+N/K)\,\mathrm{poly}(n+\log K))$. All pieces and grid entries are
+charged. These are numerical-$N$ bounds; the next construction must
+improve their joint evaluation, not merely choose another $K$ or inherit
+the earlier full-period cancellations after clipping the domain.
+
 Reprioritize when a construction reduces the proved joint readout cost
 or establishes a useful new progress law. An arithmetic control needs
 its acquired mean and a quantified residual or progress bound;

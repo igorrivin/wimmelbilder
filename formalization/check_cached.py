@@ -237,6 +237,7 @@ MODULES = (
     'QuadraticTriangleCharacter',
     'FiniteMaskProductError',
     'FourierAliasRefinement',
+    'ProductCollisionParameters',
 )
 
 

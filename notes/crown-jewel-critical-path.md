@@ -630,3 +630,57 @@ gives a paid pointwise evaluator but leaves a reciprocal family in the
 outer variable. [Packet and orbit grouping](shared-theta-packet-readout.md)
 keeps an inverse-window count or an unacquired orbit multiplicity.
 These identities do not supply new total acquisition bounds.
+
+## 12. Acquired controls and the remaining joint work
+
+The [product-band control](dyadic-product-band-control.md) is now an
+actual public construction. It retains every factor pair through
+$O(n)$ rectangles, each with $N/2\le PQ<2N$. Its removed complement
+has zero target Fourier coefficient, and every supplied control or
+residual entry has polynomial bit cost. A constructed gcd injection
+from product collisions to positive four-factor tuples gives
+
+$$
+ \mathrm{Var}(\Re Y)\le\mathbb E|Y-C_N(I)|^2
+                 \le2N(1+\ln(2N))^3.
+$$
+
+The finite injection is Lean-checked; the harmonic estimate, Fourier
+specialization, precision and verified sampling proof are ordinary.
+The resulting expected $O(N\,\mathrm{poly}(n))$ algorithm improves
+this raw sampler's statistical bound but is slower than the existing
+factoring algorithms. It does not change the best bound in the table.
+
+The [tangent–secant construction](tangent-secant-fourier-collars.md)
+makes a finer tradeoff explicit. A dyadic band with $K$ subdivisions
+has rational endpoints $a,b$ and midpoint $c$; each piece retains
+
+$$
+ a\le P<b,\qquad
+ N(2c-P)/c^2\le Q\le N(a+b-P)/(ab).
+$$
+
+All true target pairs remain, every retained defect satisfies
+$|PQ-N|\le H=N/(4K^2)$, and the pieces are disjoint on integer inputs.
+A Fourier modulus strictly greater than $H$ isolates the zero defect.
+The fully evaluated list and grid cost
+$O((K+N/K)\,\mathrm{poly}(n+\log K))$; their construction, scalar
+approximation and rounding are all paid. This certificate optimizes
+at the numerical $\sqrt N$ scale, not at a polynomial in $n$.
+
+The concrete next sharing problem is therefore the sum over this
+particular polygon list and its Fourier grid, with their common target
+phase and retained prefix. A binary description of $K$ does not acquire
+the $K$ pieces, and fast evaluation of one piece does not acquire all
+its frequency averages. A successful representation must construct and
+sum those coupled contributions with a smaller proved total cost, or
+supply a changed estimator with a useful fixed-input work/success law.
+The whole-path expectation can include unequal seeds, but its bound
+must come from that construction.
+
+Clipping the cofactor ranges changes the original FFT messages.
+The first-$n$ zero-packet theorem for complete $Q$ ranges cannot be
+reused for these controls without acquiring the correction packets.
+Likewise the discarded region's mean is zero on the original no-alias
+grid, not necessarily on the smaller residual grid. These distinctions
+must survive any shared implementation or formal composition.

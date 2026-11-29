@@ -52,6 +52,9 @@ normalized period reduction remove the earlier numerical residue cost.
 Section 228 retains the exact radix-two Fourier refinement, acquires
 its initial zero packets and derives the shifted-grid alias variance.
 The remaining correlated averages require a joint work bound.
+Section 229 constructs a zero-target product-band control with a proved
+variance reduction, and a tangent–secant collar with an explicit joint
+polygon/grid tradeoff. Neither bound improves the best factoring bound.
 
 One route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
@@ -16745,3 +16748,141 @@ is therefore a representation that evaluates the reached correlated
 averages with polynomial total work, or a changed randomized contraction
 with a proved useful cost-to-success law. The finite refinement is
 correct; the required bound on its acquired states remains open.
+
+## 229. Acquired controls for the product Fourier readout
+
+The Fourier sampler admits an explicit control whose mean is known and
+whose values are acquired in polynomial bit work. It reduces the raw
+broad-prefix variance, although its complete factoring bound is still
+worse than the existing algorithms. A finer polygonal construction then
+gives a deterministic tradeoff between the number of pieces and the
+Fourier grid width. Both constructions keep the original target pair.
+
+First partition the odd values of $P$ in the requested interval $I$
+into dyadic bands $A\le P<2A$. In each band retain only
+
+$$
+ \left\lceil\frac N{2A}\right\rceil
+       \le Q\le\left\lfloor\frac NA\right\rfloor,
+$$
+
+intersecting these ranges with the original box. There are $O(n)$
+rectangles with disjoint $P$ ranges. If $PQ=N$, then
+$N/(2A)<Q\le N/A$, so the target remains. Every retained product
+satisfies $N/2\le PQ<2N$. The discarded region therefore has zero
+target Fourier coefficient. Its entry, and the retained entry, are
+acquired by the quadratic rectangle constructor. Oddness is retained
+by substituting $P=2u+1$.
+
+This preservation concerns the ordinary Fourier coefficient, or the
+original grid with no product aliases. Only after restricting the
+region do we use the smaller safe modulus $M=2T>2N$. The discarded
+part need not have zero mean on this smaller grid. Nor does the clipped
+$Q$ range retain the earlier complete-period proof of the first $n$
+zero packets. Those identities cannot be combined with this control
+without acquiring the corresponding corrections.
+
+Let $r_m$ count retained product pairs, and let $Y$ be their target-phased
+character sum at a uniform frequency modulo $M$. Orthogonality gives
+$\mathbb EY=r_N=C_N(I)$ and $\mathbb E|Y|^2=\sum_m r_m^2$.
+The latter is the number of ordered collisions $PQ=RS$.
+Each positive collision has the explicit parameters
+
+$$
+ g=\gcd(P,R),\quad b=P/g,\quad c=R/g,\quad d=Q/c,
+ \qquad
+ P=gb,\quad Q=cd,\quad R=gc,\quad S=bd.
+$$
+
+Indeed $\gcd(b,c)=1$ and $bQ=cS$, which imply $c\mid Q$ and
+$b\mid S$. Reconstruction makes this map injective, and the common
+product is $gbcd$. Thus, for $X=2N$,
+
+$$
+ \sum_m r_m^2
+ \le\#\{(g,b,c,d)\in\mathbb Z_{>0}^4:gbcd\le X\}
+ \le X\left(\sum_{j=1}^{X}\frac1j\right)^3
+ \le X(1+\ln X)^3.
+$$
+
+For the middle bound, fix $g,b,c$, count at most $X/(gbc)$ choices of
+$d$, and extend each of the other ranges to $[1,X]$. Consequently both
+the complex centered second moment and the real variance are at most
+$2N(1+\ln(2N))^3$. This holds for every fixed input and every requested
+prefix; no distribution on primes is assumed.
+
+The [gcd constructor, decoder and finite collision injection](../notes/product-collision-parameters-formalization.md)
+are Lean-checked. The harmonic estimate and the analytic variance and
+work arguments remain ordinary proofs. The finite four-factor set is
+used for counting; the algorithm does not enumerate it.
+
+One sample evaluates $O(n)$ acquired rectangles. Error at most
+$1/(32B)$ per entry, where $B$ is the nonempty piece count, gives a
+pathwise sample error at most $1/32$. Empty lists return zero.
+Chebyshev averaging with the public bound $V_N=2N(n+2)^3$ uses
+$\lceil64V_N/\delta\rceil$ samples to recover a count with failure
+probability at most $\delta$. Choosing $\delta=1/(4n)$ along the at most
+$n$ bisections gives a correct factor with probability at least $3/4$
+per complete pass. Verification and fresh restarts give expected
+$O(N\,\mathrm{poly}(n))$ bit work, including numerical precision and
+failed passes. The [full control proof](../notes/dyadic-product-band-control.md)
+contains this accounting. On a prefix of width $\Theta(\sqrt N)$, it
+replaces the raw sampler's $\Omega(N^{3/2})$ real variance by a proved
+$O(N\log^3N)$ upper bound. This is a gain for that sampler, not a new
+best factoring bound.
+
+A finer construction reduces the Fourier modulus itself. Fix an integer
+$K\ge1$ and divide each dyadic band into $K$ rational subintervals
+$[a,b)$ of width $A/K$. Put $c=(a+b)/2$ and retain the lattice polygon
+
+$$
+ a\le P<b,\qquad
+ \frac{N(2c-P)}{c^2}\le Q\le\frac{N(a+b-P)}{ab},
+$$
+
+together with the original prefix, oddness and box restrictions. These
+are linear inequalities in $P,Q$. On the hyperbola $Q=N/P$, the lower
+line is tangent and the upper line is a secant, so every target pair
+remains. The half-open intervals assign each integer $P$ to one piece;
+their integer bounds are $\lceil a\rceil\le P\le\lceil b\rceil-1$.
+
+The exact identities
+
+$$
+ P\frac{N(2c-P)}{c^2}
+     =N\left(1-\frac{(P-c)^2}{c^2}\right),
+ \qquad
+ P\frac{N(a+b-P)}{ab}
+     =N\left(1+\frac{(P-a)(b-P)}{ab}\right)
+$$
+
+show that every retained pair satisfies
+
+$$
+                  |PQ-N|\le H=\frac{N}{4K^2}.
+$$
+
+Here $c\ge A$, $ab\ge A^2$, and each numerator is at most
+$(b-a)^2/4$. Choose the smallest power of two $m>H$. Then a retained
+integer defect divisible by $m$ must be zero. The normalized $m$-point
+Fourier sum therefore returns the exact prefix count, even when
+$m<N$. This uses the centered defect bound, rather than a bound on
+the original product sizes.
+
+There are $O(nK)$ acquired polygons and
+$m=O(1+N/K^2)$ frequencies. Each input has $O(n+\log K)$ bits.
+Approximating each entry to accuracy proportional to the reciprocal
+piece count and taking the normalized average recovers the integer by
+rounding. The resulting deterministic query cost is
+
+$$
+             O\bigl((K+N/K)\,\mathrm{poly}(n+\log K)\bigr).
+$$
+
+The [collar construction](../notes/tangent-secant-fourier-collars.md)
+pays for all pieces, frequencies, boundary conventions and precision.
+Optimizing this certified tradeoff gives $\sqrt N\,\mathrm{poly}(n)$,
+which also does not improve the existing factoring bound. It identifies
+the work that a further tensor or FFT construction must share: the
+Cartesian product of the polygon list and the frequency grid. A short
+description of either axis alone does not reduce that joint work.

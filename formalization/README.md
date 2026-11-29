@@ -1396,7 +1396,14 @@ are allowed. The normalized complex application, random-shift variance
 and acquisition costs remain ordinary; see
 [the scope](../notes/fourier-alias-refinement-formalization.md).
 
-The library now has 226 theorem-bearing modules
+[ProductCollisionParameters](Wimmelbilder/ProductCollisionParameters.lean)
+constructs positive coprime parameters from an actual product collision
+using gcd and natural division. Its decoder proves injectivity and a
+finite cardinality bound by positive four-factor tuples. The harmonic
+estimate, Fourier variance and algorithmic cost remain ordinary;
+see [the scope](../notes/product-collision-parameters-formalization.md).
+
+The library now has 227 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
