@@ -235,6 +235,7 @@ MODULES = (
     'CharacterBandKernel',
     'FourierImportance',
     'QuadraticTriangleCharacter',
+    'FiniteMaskProductError',
 )
 
 

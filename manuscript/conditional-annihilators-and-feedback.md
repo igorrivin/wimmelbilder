@@ -44,9 +44,11 @@ it does not exclude other contractions. The
 states how this route and the shorter selector route would each imply
 the unconditional theorem, and identifies the arithmetic construction
 and cost bound still required.
-Section 226 extends the acquired domains to diamonds and unshifted
-triangles through quadratic character sums, retaining the lattice parity
-and the numerical residue cost of weighted triangles.
+Section 226 gives elementary quadratic contractions on diamonds and
+triangles. Section 227 acquires the full complex quadratic sum on every
+bounded rational polygon, including weighted triangles and prefix
+intersections, in polynomial binary-input work. Its Gaussian mask and
+normalized period reduction remove the earlier numerical residue cost.
 
 One route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
@@ -16388,8 +16390,8 @@ one sum over the supplied $u$ interval and one over the supplied $v$
 interval, using modulus $4M$. Four quadratic sums acquire the full
 complex entry. Each factor is bounded by its interval length; the
 extra precision needed for the two products is linear in the endpoint
-bit lengths. No enumeration of the diamond's points is needed. Further
-intersection with an arbitrary prefix is a different operation.
+bit lengths. No enumeration of the diamond's points is needed. Section
+227 supplies the more general constructor for prefix intersections.
 
 A triangular domain has a separate exact real-part contraction. For
 $C\ge0$ put
@@ -16438,7 +16440,8 @@ coordinate map $u=aP+bQ$, $v=aP-bQ$ retains an involution on
 $2ab$ residue classes. Acquiring and pairing those progression sums
 costs $O(ab)$ times a polynomial in the binary input and accuracy.
 This gives a polynomial bound for polynomially bounded $ab$; the
-residue count is not removed by writing the weights in binary.
+residue count is not removed by writing the weights in binary. The
+different construction in Section 227 removes this numerical dependence.
 
 The coefficient needed for factoring is still a separate aggregate.
 If $M>N+\lfloor C^2/4\rfloor$, character orthogonality gives
@@ -16458,3 +16461,168 @@ Weighted triangles give the corresponding threshold for
 $\min(ap+bq,aq+bp)$ after subtracting their known trivial terms.
 The construction above acquires each frequency entry. A polynomial
 bound for the complete threshold evaluation remains to be proved.
+
+## 227. Quadratic character sums on arbitrary rational polygons
+
+There is now a uniform constructor for all the planar quadratic entries
+used above. Let $\mathcal P$ be a bounded convex rational polytope in
+$\mathbb R^2$, given by its complete list of rational linear inequalities,
+and let $Q$ be a rational polynomial of degree at most two. For every
+integer $b\ge0$, a deterministic algorithm approximates
+
+$$
+ Z(\mathcal P,Q)=\sum_{x\in\mathcal P\cap\mathbb Z^2}e^{2\pi iQ(x)}
+$$
+
+to absolute error $2^{-b}$ in time and space polynomial in the total
+binary input length plus $b$. Empty sets, points and segments are
+included. The weights and translations of a triangle enter through
+their binary lengths, as do any additional prefix inequalities.
+
+The first ingredient is an approximation of an integer interval mask
+on the whole lattice. If $l\le h$, the construction gives rational
+parameters and polynomially many terms
+
+$$
+ g(x)=\sum_\nu(u_\nu x+v_\nu)e^{-\pi\gamma_\nu(x-\mu_\nu)^2},
+ \qquad \gamma_\nu>0,
+ \qquad \sum_{x\in\mathbb Z}|g(x)-[l\le x\le h]|\le\epsilon.
+$$
+
+Its cost is polynomial in the endpoint lengths and $\log(1/\epsilon)$.
+Here is why a long interval does not require a long list. Set
+$L=l-1/2$, $H=h+1/2$, $R=h-l+1$, and
+
+$$
+ W_s(x)=\frac1s\int_L^H e^{-\pi(x-u)^2/s^2}\,du.
+$$
+
+At a sufficiently small dyadic width $s_0$, every integer is at least
+half a unit from the two boundaries, so the total smoothing error is
+exponentially small in $s_0^{-2}$. Double the width until
+$R\le s_J<2R$, and retain the identity
+
+$$
+ W_{s_0}=W_{s_J}+\sum_{j<J}(W_{s_j}-W_{2s_j}).
+$$
+
+There are only logarithmically many scales. Each adjacent difference
+is the difference of two integrals of $y e^{-\pi t^2y^2}$ over
+$1/2\le t\le1$. The coarse term is a translated Gaussian integral on
+$[-1/2,1/2]$. Rational interpolation on fixed short subintervals gives
+geometrically decreasing quadrature error with a Gaussian envelope.
+The envelope is summable on the entire integer line. Taking interpolation
+degree $O(\log(1/\epsilon)+\log(R+J+2))$ therefore bounds the total
+error. The coarse term is essential: it retains the interval's mass.
+All nodes, weights and Gaussian parameters are rational, with polynomial
+bit lengths. The [mask proof](../notes/gaussian-mask-quadratic-acquisition.md)
+gives the explicit interpolation and lattice-error constants.
+
+For a fixed number $q$ of facets, multiply the facet masks and two
+coordinate masks for a containing integer box. If the box has side
+cardinalities $R_x,R_y$ and each one-dimensional error is at most
+$\delta\le1$, the total error is at most
+
+$$
+ \delta(R_x+R_y+\delta)
+ +q\delta(1+\delta)^{q-1}(R_x+\delta)(R_y+\delta).
+$$
+
+The coordinate masks control the infinite sum even when a facet form
+has infinitely many lattice points in one fiber. Choosing $\delta$
+with $O(\log R_x+\log R_y+b)$ additional accuracy bits suffices.
+The [finite product and coordinate error identities](../notes/finite-mask-product-error-formalization.md)
+are Lean-checked; the infinite summability and analytic construction
+remain ordinary proofs.
+
+Expanding these masks gives polynomially many terms
+$p_\nu(x)e^{-\pi R_\nu(x)}e^{2\pi iQ(x)}$. Their polynomial degrees
+are at most $q+2$. Each $R_\nu$ is an explicit positive rational sum
+of squared affine forms; its quadratic matrix is positive definite
+because the two coordinate Gaussians are present. Coefficients may
+be large, but their binary lengths and the required guard precision
+are polynomially bounded.
+
+The second ingredient evaluates each such infinite Gaussian sum.
+Complete the squares as
+$R(x)=(x-\mu)^TG(x-\mu)+\eta$, where $G>0$ and $\eta\ge0$.
+For $\tau=X+iG$ and $z=v+iy$, use the normalized theta function
+
+$$
+ \Theta(z,\tau)=e^{-\pi y^TG^{-1}y}
+       \sum_{m\in\mathbb Z^2}e^{\pi i m^T\tau m+2\pi i m^Tz}.
+$$
+
+Its individual term magnitudes are centered Gaussians. Keeping this
+normalization avoids constructing large real exponentials merely to
+cancel them later. The period-reduction theorem of
+[Kieffer, Section 4.1, Theorem 4.3 and Lemmas 4.4–4.6](https://arxiv.org/pdf/2010.10094)
+gives polynomial work and logarithmic height bounds for the required
+integer symplectic transformations. Exact rational replay retains the
+original input. At the final period, a checked relaxed-domain condition
+implies $\Im\tau>\tfrac14I$.
+
+Basis changes and symmetric translations preserve $\Theta$ after the
+explicit integer or half-integer argument changes. Partial Poisson
+summation in the first coordinate, with $t=\tau_{11}$, gives
+
+$$
+ \Theta(z,\tau)=(-it)^{-1/2}
+       e^{-\pi i\Re(z_1^2/t)}\Theta(z',\tau').
+$$
+
+The square root is the principal branch on the right half-plane.
+The remaining factor has modulus one. The complete rational updates,
+fixed generator words, height bounds and precision accounting appear
+in the [Gaussian evaluation proof](../notes/rational-gaussian-theta-acquisition.md).
+At the reduced period, enumerate around the exact rational Gaussian
+center. A square of radius $O(\sqrt{b+\mathrm{poly}(\mathcal L)})$
+has a sufficiently small omitted tail, so only polynomially many points
+are evaluated. Fixed-degree polynomial weights follow from real finite
+differences in $z$, with the Gaussian moment bounds paying for their
+step sizes and cancellation. This establishes the claimed polynomial
+bit cost for every expanded term.
+
+Finally, a growing facet list does not require multiplying all its
+masks. Compute the rational vertices and triangulate. For cyclically
+ordered vertices $v_0,\ldots,v_{r-1}$, the exact closed-set identity is
+
+$$
+ [\mathcal P]=\sum_{i=1}^{r-2}[\mathrm{conv}(v_0,v_i,v_{i+1})]
+              -\sum_{i=2}^{r-2}[[v_0,v_i]].
+$$
+
+The subtracted segments remove the duplicated internal spokes,
+including their common endpoint. Each piece has a fixed number of
+facets. There are $O(r)$ pieces of polynomial binary size; adding
+$O(\log(r+1))$ accuracy bits pays for their signed sum. Points and
+segments are handled directly. This completes the polygon theorem.
+
+The acquired operation now includes arbitrary supplied polygonal
+intersections and full complex translated or weighted triangles.
+Its proof is an ordinary analytic and bit-complexity proof supported
+by the stated finite Lean identities. The final frequency aggregate
+still requires another argument: its joint phase contains $\tau PQ$,
+which is cubic. Polynomial evaluation of the quadratic entries does
+not supply that aggregate or its expected acquisition cost.
+
+A useful precise next target has only constant requested accuracy.
+For $T=2^n>N$ and an integer interval
+$I\subseteq[2,\lfloor\sqrt N\rfloor]$, put
+
+$$
+ H_N(I)=\sum_{P\in I}\sum_{Q=1}^{T-1}
+                     e^{-\pi(n+4)(PQ-N)^2}.
+$$
+
+Only $(p,q)$ can have zero defect in this box. Every other integer
+defect has square at least one, so
+$0\le H_N(I)-[p\in I]<T^2e^{-\pi(n+4)}<1/16$.
+An approximation within $1/8$ therefore gives the exact count by
+rounding; $O(n)$ interval bisections recover the factor. The
+[squared-product reduction](../notes/squared-product-gaussian-target.md)
+constructs the coordinate masks and proves their complete error bound.
+Each resulting Gaussian term has the additional nonnegative square
+$(n+4)(PQ-N)^2$. Its evaluation is the specific new operation required
+here, and remains open. Gaussian Fourier inversion expresses it as an
+integral of the acquired entries, but does not yet bound the joint work.

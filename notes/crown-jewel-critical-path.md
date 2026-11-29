@@ -14,6 +14,13 @@ child. The remaining arithmetic task is to acquire a useful selector
 with a proved polynomial mean. That statement must be proved, not left
 as a standing assumption.
 
+The latest completed construction evaluates rational quadratic character
+sums on arbitrary bounded rational polygons in polynomial bit work.
+Section 11 identifies the next extension and traces its consequences
+through exact prefix counts to the unconditional endpoint. The selector
+route below remains a sufficient alternative; neither route assumes
+its missing evaluation bound in the final theorem.
+
 ## 1. Public initialization
 
 Parity and exact-square tests settle even semiprimes and prime squares.
@@ -415,17 +422,16 @@ useful fixed-input sampling law. The
 [correlated modulus calculation](native-arithmetic-gate-compiler.md)
 supplies the exact product and prefix identities needed for that readout.
 
-There are now additional [acquired polygon entries](quadratic-polygon-character-acquisition.md).
-Four quadratic sums give the full complex entry on a rectangle in
-$(P+Q,P-Q)$, with its lattice parity retained. Two such sums give the
-real entry on an unshifted triangle $P+Q\le C$; differences give sharp
-diagonal strips. Weighted triangles $aP+bQ\le C$ retain $2ab$ residue
-classes and pay that numerical cost. These operations permit slanted
-domains without rectangular tiling. The remaining coefficient still
-requires a joint acquisition or a proved useful sampling law. A proposed
-shared cover must bound its complete list and coefficient costs, and
-preserve every required intersection; a polygon description alone does
-not make those intersections part of the acquired family.
+The [general polygon constructor](gaussian-mask-quadratic-acquisition.md)
+now acquires the full complex quadratic entry on every bounded convex
+rational polygon, including weighted or translated triangles and their
+prefix intersections. A whole-lattice Gaussian mask expansion, paid
+normalized genus-two reduction and exact signed triangulation give
+polynomial work in the complete binary input and requested accuracy.
+The earlier $2ab$-residue enumeration is no longer required. A proposed
+shared cover still has to bound its complete list and coefficient costs;
+the target coefficient requires joint evaluation or a proved useful
+sampling law beyond this pointwise theorem.
 
 Exact reciprocal tracing now identifies the remaining scalar condition.
 With $T=2^n>N$ and $M=T^2$, intersect the requested prefix with
@@ -509,3 +515,96 @@ This identifies the missing transfer rather than asserting one.
 The next advance must change one of these actual acquisition costs or
 prove the required useful sampling law; another compact description
 alone would leave the endpoint unchanged.
+
+## 11. The complete route after quadratic polygon acquisition
+
+The latest theorem closes the following construction with unconditional
+polynomial bit bounds:
+
+$$
+ \text{rational polygon and quadratic phase}
+ \longrightarrow \text{short whole-lattice Gaussian mask}
+ \longrightarrow \text{normalized genus-two sums}
+ \longrightarrow \text{the requested complex entry}.
+$$
+
+The mask's coordinate/facet error composition is Lean-checked. Its
+analytic construction, period reduction, transformation phases, tails,
+fixed-degree weights and signed triangulation have ordinary proofs.
+Weighted or translated triangles and arbitrary supplied prefix
+intersections no longer require a new domain theorem. Their full binary
+input, coefficient and accuracy costs are included.
+
+The next concrete extension can be stated without modular aliasing or
+high output precision. Put $T=2^n>N$, $\kappa=n+4$, and for an integer
+interval $I\subseteq[2,\lfloor\sqrt N\rfloor]$ define
+
+$$
+ H_N(I)=\sum_{P\in I}\sum_{Q=1}^{T-1}
+                     e^{-\pi\kappa(PQ-N)^2}.
+$$
+
+For distinct primes $N=pq$, $p<q$,
+
+$$
+ 0\le H_N(I)-[p\in I]<T^2e^{-\pi(n+4)}<1/16.
+$$
+
+Therefore an acquired value within $1/8$ gives the exact count by
+rounding. The [complete reduction](squared-product-gaussian-target.md)
+constructs its coordinate masks in polynomial work. The only additional
+factor in each resulting Gaussian term is
+$e^{-\pi\kappa(PQ-N)^2}$. Its real exponent has degree four; the
+acquired theta theorem handles the degree-two part.
+
+| Checkpoint | Required result | Present status |
+|---|---|---|
+| Public initialization | Construct $n,T,I,\kappa$ and the entire rational Gaussian mask list using only $N$ and the requested interval | Proved polynomial bit cost |
+| Shared contraction | Evaluate this produced list, retaining its squared bilinear defect, to total error below $1/8$ | Open construction and cost theorem |
+| Exact readout | Round to $[p\in I]$ | Proved by the displayed error bound |
+| Factor reconstruction | Bisect the original interval and verify its final integer | $O(n)$ readouts and polynomial additional work |
+| Unconditional complexity | Bound the complete visited computation by a fixed polynomial, deterministically or in expectation for each $N$ | Requires the shared-contraction theorem and its actual correctness/success law |
+
+The most direct construction to seek is a polynomial-size, publicly
+computed compression of the produced terms into the already acquired
+quadratic-Gaussian family, with a proved total lattice error and
+polynomial coefficient lengths. A shared integral identity could replace
+that compression. Gaussian Fourier inversion does give an exact integral
+of acquired quadratic entries, but its periodized weight is nearly
+constant and the integral is still the target Fourier projection.
+A short integration interval does not bound the number of evaluations.
+Neither description is currently a polynomial algorithm.
+
+There is a specific cost constraint on that integral approach. For the
+actual broad coordinate Gaussian, an [explicit cover by fixed reduced
+theta charts](shared-theta-chart-cost.md) requires $\Omega(\sqrt N)$
+charts. This follows from the imaginary-part transformation and an
+integer entry of the symplectic denominator. Thus the next construction
+must share or sum many transformations at once, use another integral
+representation, or evaluate the squared-product contraction directly.
+This count concerns fixed-chart covers, not all integration algorithms
+or all possible shared representations.
+
+The sufficient selector route remains shorter as a formal implication:
+public even roots, one correct dyadic selector chain, then a verified
+factor. A proved uniform polynomial mean $G(n)$ for one proof-selected
+good chain gives total expected $O(nG(n))$ through the existing caps.
+No conversion from the new quadratic polygon operation to that modular
+truncated-binomial selector has been established. Thus work should switch
+to it when an actual identity reduces its acquired cost, not merely
+because its recurrence has few coordinates.
+
+For the Gaussian route, a deterministic per-query bound $C(n)$ gives
+$O(nC(n)+\mathrm{poly}(n))$ total work. A polynomial expectation for the
+complete correct visited family suffices instead. A fallible procedure
+must prove a useful fixed-input verified-success law and charge failed
+passes; factor verification alone does not make its attempts likely to
+succeed. These bounds must follow from the constructed contraction.
+They are not standing assumptions in the desired endpoint.
+
+This is the current full route, with one substantive arithmetic stage
+open on either branch. Its difficulty is not measured by the number of
+boxes in the table. The next successful stage must reduce the actual
+joint contraction cost or prove its complete expected cost-to-success
+bound; extending the catalogue of separately evaluable polygons would
+leave that stage unchanged.

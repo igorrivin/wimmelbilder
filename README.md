@@ -19,16 +19,18 @@ matrix recurrence; proving polynomial acquisition remains the next
 arithmetic task. The earlier cofactor descent and its checked finite
 selection and child-transfer identities remain an alternative.
 
-The tensor route now acquires every requested two-variable bilinear
-character sum over a bounded rectangle to absolute error $2^{-b}$ in
-deterministic time polynomial in the binary input length and $b$.
-Narrow residue bands reduce the calculation to linear-character sums
-over two-dimensional lattice polygons; poles and cancellation precision
-are included. The finite reciprocal kernel is Lean-checked, while the
-analytic and bit-cost proof is ordinary. In the exact two-modulus
-representation of multiplication, the remaining task is the final
-target Fourier coefficient; polynomial entry evaluation does not yet
-give polynomial factoring.
+The tensor route now acquires every requested quadratic character sum
+over a bounded rational polygon to absolute error $2^{-b}$ in
+deterministic time polynomial in the complete binary input length and
+$b$. This includes weighted or translated triangles and their prefix
+intersections. A short Gaussian expansion preserves the integer mask
+in total absolute error; normalized genus-two reduction evaluates its
+terms with all precision and coefficient costs included. The finite
+coordinate and facet error composition is Lean-checked; the analytic
+construction and bit-cost proof are ordinary. The remaining task is
+the aggregate that selects $PQ=N$: making the frequency a variable
+introduces a cubic term, so the quadratic theorem alone does not
+complete that contraction.
 
 The shared square now retains its correction as one boundary factor
 times a correlated prefix sum. This finite contraction and its actual

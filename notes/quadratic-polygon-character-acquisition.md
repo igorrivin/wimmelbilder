@@ -1,5 +1,12 @@
 # Acquiring character sums on diamonds and symmetric triangles
 
+The [general Gaussian-mask constructor](gaussian-mask-quadratic-acquisition.md)
+now acquires full complex quadratic entries on arbitrary bounded rational
+polygons in polynomial binary-input work. It covers translated and
+weighted triangles and prefix intersections, superseding the numerical
+$ab$ cost of the residue construction below. The elementary formulas
+here remain exact; the final target coefficient is still unacquired.
+
 Two sharp polygon families admit deterministic polynomial-bit character
 acquisition. A rectangle in the coordinates $u=P+Q$, $v=P-Q$ has a
 **full complex** quadratic character entry acquired from four one-dimensional

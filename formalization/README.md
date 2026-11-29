@@ -1380,7 +1380,15 @@ prefix products. The division-free identity holds in a commutative ring;
 complex specialization and acquisition costs remain ordinary. See
 [the scope](../notes/quadratic-triangle-character-formalization.md).
 
-The library now has 224 theorem-bearing modules
+[FiniteMaskProductError](Wimmelbilder/FiniteMaskProductError.lean)
+checks the actual finite product error, coordinate mass and box error,
+and their composition with facet masks. The weighted version retains
+repeated occurrences and their supplied nonnegative weights. Gaussian
+smoothing, infinite summability, period reduction and bit complexity
+remain ordinary proofs; see
+[the scope](../notes/finite-mask-product-error-formalization.md).
+
+The library now has 225 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

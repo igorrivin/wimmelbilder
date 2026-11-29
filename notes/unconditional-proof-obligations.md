@@ -28,7 +28,7 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 | Public initialization → separating root | $O(n)$ public even cutoffs contain a good root; no factor is supplied to the algorithm | Nothing arithmetic is missing from this reduction |
 | Correct digit readout → factor | Gcd tests and one continuing child preserve the good root; at most $O(n)$ states | Acquire that readout with a polynomial total mean |
 | Good-chain mean → unconditional algorithm | Whole-chain caps pay every other root; fresh verified passes give expected $O(nG(n))$ | A uniform public bound $G$ derived from the actual construction |
-| Native entries → target coefficient | Every supplied bounded bilinear entry has a polynomial-bit approximation algorithm | Acquire the original coefficient or inverse-window count jointly |
+| Native entries → target coefficient | Every supplied rational quadratic entry on a bounded rational polygon has a polynomial-bit approximation algorithm | Acquire the original coefficient or inverse-window count jointly |
 | Tensor description → cheaper readout | Exact local tensors, shared recurrences and several finite identities are available | Construct and bound the entire requested contraction, including intermediate data |
 
 Thus the shortest current chain is
@@ -143,10 +143,23 @@ The exact trace returns the inverse-window indicators above; summing
 them is still open. Frequency-dependent bands cannot be conjugated or
 summed for free. See the [readout analysis](fourier-readout-acquisition.md).
 
-[Quadratic polygon entries](quadratic-polygon-character-acquisition.md)
-now acquire diamonds and unshifted triangular strips at polynomial cost.
-Weighted triangles retain a numerical $O(ab)$ cost. Their target
-coefficient and arbitrary prefix intersections remain separate operations.
+[Quadratic polygon entries](gaussian-mask-quadratic-acquisition.md)
+now include every bounded convex rational polygon, with the full complex
+phase and arbitrary supplied prefix intersections. Gaussian masks and
+normalized genus-two reduction give polynomial binary-input cost even
+for weighted or translated triangles. The numerical $ab$ enumeration
+of the earlier constructor is no longer needed. Their target coefficient
+remains a separate operation.
+
+The [squared-product Gaussian target](squared-product-gaussian-target.md)
+specifies a concrete next extension. With $\kappa=n+4$,
+$H_N(I)=\sum_{P\in I,\,1\le Q<2^n}e^{-\pi\kappa(PQ-N)^2}$ differs
+from $[p\in I]$ by less than $1/16$. Accuracy $1/8$ therefore gives an
+exact prefix answer. Its coordinate masks are now acquired; the new
+operation is one squared bilinear defect in an otherwise quadratic
+Gaussian sum. Polynomial evaluation of that produced family, or a
+proved polynomial total mean along bisection, would complete this route.
+No such evaluation theorem is currently proved.
 
 Reprioritize when a construction reduces the proved joint readout cost
 or establishes a useful new progress law. An arithmetic control needs
