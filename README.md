@@ -228,9 +228,22 @@ remain separate possibilities.
 A [simultaneous CRT construction](notes/two-supported-exponent-source.md)
 now supplies two supported directions and a common shift for arbitrary
 seed count, with polynomial coefficient lengths. It permits a
-polynomial expected search of all bounded triples $(b,\kappa_1,\kappa_2)$
-and their complete no-real completion families. The remaining bound
-is the probability of a proper factor or a nonempty retained family.
+polynomial expected search of all bounded triples $(b,\kappa_1,\kappa_2)$.
+For each triple, the
+[nonnegative completion family](notes/no-real-completion-interval.md)
+is one exactly acquired closed interval; its endpoints and singletons
+also supply eligible components. For $s\ge16$, at most five common
+shifts in $0\le b\le s+1$ can meet this target, independently of
+the two exceptional exponents.
+
+The [critical-component extension](notes/critical-component-completion.md)
+also acquires all repeated-factor parameters and tests their actual
+components in polynomial work per triple. This includes sign-changing
+completions outside the interval. The next rate concerns a proper factor,
+a nonempty congruent closed interval, or an accepted critical component.
+It is not yet bounded below. Perfect-square completions are excluded
+for this source when $s\ge6$; other repeated-factor completions remain
+in the acquired search.
 
 For several helpers, an
 [exact exceptional-parameter catalogue](notes/helper-rank-exception-catalogue.md)

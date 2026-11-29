@@ -2109,3 +2109,58 @@ actual newly scheduled children against the processed state's weight.
 Its proved consequence is $\mathbb E W\le P(n)V_0$. The arithmetic
 source must establish that budget and preserve the output law;
 the current CRT constructor does not itself make a smaller recursive call.
+
+## 37. Closed positivity and every critical component are acquired
+
+For each actual interpolant, put $J=Y\prod_i k_i$ and
+$\phi(x)=-x-P(x)/J(x)$. The
+[nonnegative interval theorem](no-real-completion-interval.md)
+acquires the exact extrema
+
+$$
+            \lambda_-=\max_{J>0}\phi,\qquad
+            \lambda_+=\min_{J<0}\phi.
+$$
+
+The completed polynomial is nonnegative precisely for
+$\lambda_-\le t\le\lambda_+$. These critical values, the exact
+congruent integer segment and its count have deterministic polynomial
+expanded cost; exact uniform sampling has polynomial expected cost.
+Every source irreducible component is eligible:
+a factor with real roots has even multiplicity and degree at most
+$s+1$, while a factor with no real roots already meets
+$d_j+r_j\le2s+2$. Thus endpoints and singletons can be used.
+
+The [critical-component algorithm](critical-component-completion.md)
+also acquires all integer roots of the existing nonzero resultant
+$R(T)$ and tests every actual irreducible factor at those parameters.
+There are at most $4s+2$ parameters per triple. This is the paid
+outside-interval rule previously missing from the source summary;
+it includes sign-changing repeated-factor completions. Arbitrary
+noncritical component selection is still outside the exhausted family.
+
+The source's nonnegative branch, for $s\ge16$ and
+$0\le b\le s+1$, needs only the at most five common shifts
+with $s-4<2b<s+6$. The
+[general sparse-pattern proof](sparse-pattern-central-shifts.md)
+is independent of both exceptional exponents. Critical-component
+tests retain the other original triples. Perfect-square completions,
+although generically sufficient, are
+[impossible for this source](two-supported-square-obstruction.md)
+at $s\ge6$ for all signed common shifts; other repeated-factor
+parameters are not excluded.
+
+The next quantitative event is now exactly
+
+$$
+ \{\text{proper factor}\}\ \cup\
+ \{\text{nonempty acquired congruent nonnegative family}\}\ \cup\
+ \{\text{eligible full-root component at a critical parameter}\}.
+$$
+
+All selections in this union have polynomial expected work for
+polynomial $s,E_*$. A uniform history-conditional rate
+$n^{-g(n)}$ would give $n^{g(n)+O(1)}$ expected whole work through
+the existing one-helper readout. The endpoint extrema and the
+completion residue depend on the same source; an independent
+uniform-residue formula cannot be used to infer this rate.

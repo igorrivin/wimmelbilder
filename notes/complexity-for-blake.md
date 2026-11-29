@@ -155,7 +155,10 @@ condition.
 | [All signature-eligible completion lifts](signature-conditioned-monic-completion.md) | $\mathrm{poly}(q,L_P,n)$ deterministic preprocessing and expected uniform sampling | Expanded degree-$q$ product and interpolant of coefficient bits $L_P$; empty families and actual component/helper ranks remain tested |
 | [Readout with $h$ independent helpers](several-kernel-unit-readout.md) | $n^{O(h+1)}$ for polynomial explicit data, times conditional model-acquisition cost | Actual generated rank at most $s+h-1$ and preserved private-root fibers |
 | [Square images with a supported exponent](adaptive-supported-exponent-source.md) | $\mathrm{poly}(n,s)$ expected work, then $\mathrm{poly}(n,s,|b|)$ for a common shift | Acquires $E=1$ and preserves all private fibers; canonical shifts $0\le b\le s+1$ have no whole no-real completion for $s\ge11$ |
-| [Two supported directions and all bounded triples](two-supported-exponent-source.md) | $\mathrm{poly}(n,s,E_*)$ expected source and complete family search; at most $(2E_*+1)^3$ triples | Simultaneous CRT keeps polynomial heights; all no-real completion lifts are acquired, but a proper factor or nonempty family needs a useful rate |
+| [Two supported directions and all bounded triples](two-supported-exponent-source.md) | $\mathrm{poly}(n,s,E_*)$ expected source and complete family search; at most $(2E_*+1)^3$ triples | Simultaneous CRT keeps polynomial heights; the exact nonnegative interval and critical-component extensions below enlarge the acquired admission event |
+| [Closed nonnegative completion interval](no-real-completion-interval.md) | Polynomial deterministic endpoints/count and expected exact uniform sampling in the expanded input | Every source component is eligible, including boundary models; congruent nonemptiness remains to be bounded |
+| [All critical parameters and their components](critical-component-completion.md) | At most $(4s+2)(2E_*+1)^3$ parameter-label pairs; polynomial expanded work per pair | Exact integer parameters, actual factorization and component tests; no scan of arbitrary noncritical components |
+| [Sparse-pattern common-shift restriction](sparse-pattern-central-shifts.md) | At most $5(2E_*+1)^2$ nonnegative-family candidates for $s\ge16$, within $0\le b\le s+1$ | Uniform in both exceptional exponents; other triples must still be kept for critical-component tests |
 | [Exact helper-rank exception catalogue](helper-rank-exception-catalogue.md) | $\mathcal L^{O(m^2+1)}$ deterministic work, then exact uniform sampling on the retained signature family | Fixed $m$ is polynomial; the retained set can be empty; the one-helper supported source already has automatic rank one |
 
 For the completed polynomial the sufficient component condition is
@@ -176,6 +179,16 @@ the alternative cost is $(\rho')^{-1}(nE_*)^{O(m^2+1)}$, with
 $\rho'$ the rate of a proper factor or a nonempty retained family.
 The cheaper rank-testing route remains available when it has a proved
 admission rate.
+
+For the selected two-supported source, the paid union is now a proper
+factor, a nonempty congruent nonnegative interval, or an eligible
+full-root component at a critical parameter. With polynomial $s,E_*$,
+a history-conditional lower bound $n^{-g(n)}$ for this union gives
+$n^{g(n)+O(1)}$ expected whole work. The interval can be empty or miss
+its correlated residue class. Perfect-square completions are
+[excluded for this source](two-supported-square-obstruction.md) at
+$s\ge6$, while other repeated-factor cases remain in the finite search.
+No complete-algorithm row is changed by these local results.
 
 More explicitly, assume compact acquisition and all seed/lift/helper
 generation have uniform history-conditional expected work polynomial

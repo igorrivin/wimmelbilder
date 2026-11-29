@@ -280,6 +280,7 @@ MODULES = (
     'PrincipalUnitFiltration',
     'ConductorUnitDescent',
     'SupportedExponentInterpolation',
+    'SupportedCrossCoprimality',
 )
 
 

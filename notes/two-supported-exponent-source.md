@@ -372,6 +372,34 @@ an eligible smaller component at a useful rate remains unproved.
 The result is a fully paid extra relative exponent direction with
 honest private seeds. It is not a recurrence reducing the complete
 factoring exponent and does not establish polynomial expected
-factoring. All source, CRT, cost and probability claims here are
-ordinary mathematics; only the explicitly linked finite
-interpolation identities have existing Lean scope.
+factoring. Source generation, CRT height, cost and probability claims
+here are ordinary mathematics. The finite interpolation identities and
+the [cross-coprimality and computed-inverse identities](supported-cross-coprimality-formalization.md)
+have their explicitly linked Lean scopes.
+
+## 7. The acquired completion event can be enlarged
+
+The [closed interval algorithm](no-real-completion-interval.md)
+now includes every nonnegative completion, rather than only the
+strict no-real family. Its endpoints and singletons also have eligible
+components: each factor with a real embedding occurs with even
+multiplicity. The exact congruent interval and its count retain the
+same polynomial expanded cost.
+
+The [critical-component extension](critical-component-completion.md)
+acquires every integer parameter where the completion has a repeated
+factor, then tests all its actual components. It includes sign-changing
+polynomials outside that interval and costs polynomial work for the
+whole bounded triple family. The enlarged admission event is a proper
+factor, a nonempty acquired nonnegative family, or an eligible full-root
+component at one of those critical parameters.
+
+For $s\ge16$, the
+[sparse-pattern theorem](sparse-pattern-central-shifts.md) reduces
+the nonnegative search inside $0\le b\le s+1$ to at most five
+common shifts. It does not remove other triples from the critical
+search. The [square obstruction](two-supported-square-obstruction.md)
+excludes whole perfect squares at $s\ge6$, for every integer common
+shift, but does not exclude other repeated factors. These extensions
+acquire a larger precise event; they supply no lower bound on its
+probability.

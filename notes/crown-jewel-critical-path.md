@@ -255,11 +255,24 @@ The selected [two-direction source](two-supported-exponent-source.md)
 now makes that change concretely. Its simultaneous CRT acquires
 $e_1,e_2$ and the common direction with polynomial heights. A
 polynomial cap on $(b,\kappa_1,\kappa_2)$ gives a polynomial expected search
-over their actual interpolants and complete no-real lift families.
-The next theorem must bound the chance of a proper factor or at
-least one nonempty acquired family. Smaller components outside that
-target need a separate paid selection rule. This is a specified admission
-event, not a request for another coefficient-search algorithm.
+over their actual interpolants. The
+[closed nonnegative interval](no-real-completion-interval.md) now
+includes all boundary models, with every component eligible.
+The [critical search](critical-component-completion.md) separately
+tests every repeated-factor parameter and its components. Both are
+complete polynomial-cost acquired families. The next theorem must
+bound the rate of their union with proper-factor exits. Components
+at arbitrary noncritical, sign-changing parameters still require a
+different paid rule.
+
+The [central-strip theorem](sparse-pattern-central-shifts.md) narrows
+the nonnegative branch to at most five common shifts in
+$[0,s+1]$ once $s\ge16$, irrespective of the exceptional exponents.
+It does not prune the critical branch. Nor can that branch rely
+on a perfect-square shortcut: the
+[remainder obstruction](two-supported-square-obstruction.md) excludes
+whole squares in this source at $s\ge6$, for every signed common shift.
+Other repeated-factor components remain available for the exact tests.
 
 For more helpers, the
 [exact rank-exception catalogue](helper-rank-exception-catalogue.md)

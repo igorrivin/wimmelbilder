@@ -22917,6 +22917,19 @@ $b_i$ and $b_j-a$ is coprime to $a$, divides $w_i-w_j+1$,
 and hence divides $a$; it must be one. This simultaneous lcm
 avoids repeated enlargement of previously constructed CRT moduli.
 
+The [finite Lean proof](../notes/supported-cross-coprimality-formalization.md)
+now derives this product coprimality from the actual differences.
+For $a=(w-v+1)k$, its literal starting certificate is
+
+$$
+             (1-aw+kw^2)(aw+1)-kw^2(a(v-1)+1)=1.
+$$
+
+Finite-product induction gives $\gcd(B,C)=1$, and the computed
+extended-gcd coefficient gives $C\mid(-\mathrm{gcdA}(B,C))B+1$.
+The simultaneous CRT choices and their height and source costs
+remain ordinary arguments.
+
 A second CRT chooses $0<T<NC$ with
 
 $$
@@ -23022,3 +23035,195 @@ conditional theorem; the current arithmetic constructions have not
 established its required budget. In particular, the source in
 Section 289 supplies paid trials and a precise admission event,
 rather than a recursive transformation of an arbitrary factorer.
+
+## 291. The full nonnegative completion family is a closed interval
+
+The one-helper source can admit more than polynomials with no real
+roots. Write $J=Y\prod_i k_i$, so $q=\deg J=2s+1$, and use its
+acquired interpolant $P$, positive at every root of $J$. Define
+
+$$
+ \phi(x)=-x-P(x)/J(x),\qquad
+ \lambda_-=\max_{J(x)>0}\phi(x),\qquad
+ \lambda_+=\min_{J(x)<0}\phi(x).
+$$
+
+Both extrema are attained. On a positive-sign component of $J$,
+$\phi$ tends to minus infinity at each end, including the right
+exterior endpoint; on a negative-sign component it tends to plus
+infinity, including the left exterior endpoint. There are finitely
+many components. Since
+
+$$
+                         F_t(x)=J(x)(t-\phi(x)),
+$$
+
+and $F_t=P>0$ at roots of $J$, one obtains the exact equivalences
+
+$$
+ \begin{split}
+ F_t\ge0\text{ on }\mathbb R
+     &\quad\Longleftrightarrow\quad\lambda_-\le t\le\lambda_+,\\
+ F_t\text{ has no real roots}
+     &\quad\Longleftrightarrow\quad\lambda_-<t<\lambda_+.
+ \end{split}
+$$
+
+An ordering $\lambda_->\lambda_+$ gives an empty family; equality
+gives a singleton. This identifies one interval for nonnegativity,
+rather than a general union of root-count cells.
+
+The endpoints are acquired from the same critical polynomial as
+before. Indeed $\phi'=-W/J^2$, where
+$W=J^2+P'J-PJ'$. Isolate its real roots, evaluate $\phi$ there,
+and take the specified extrema according to the sign of $J$.
+All values are roots of the nonzero degree-$2q$ resultant
+$R(T)=\mathrm{Res}(W,F_T)$. Root isolation and exact algebraic
+comparisons have polynomial bit cost. In particular, the integer
+resultant $\mathrm{Res}(W,J)\ne0$ bounds each denominator away
+from zero with polynomially many bits of precision. The
+[full interval proof](../notes/no-real-completion-interval.md)
+gives these bounds and handles equal critical values.
+
+For the acquired congruence $t\equiv t_e\pmod N$, the complete
+nonnegative family is one progression segment with indices
+
+$$
+ \left\lceil\frac{\lambda_--t_e}{N}\right\rceil
+ \le k\le
+ \left\lfloor\frac{\lambda_+-t_e}{N}\right\rfloor,
+ \qquad t=t_e+Nk.
+$$
+
+Its count, emptiness and exact uniform sampler are acquired.
+Endpoints are included precisely when they are congruent integers.
+A width at least $N$ guarantees a hit, but no such width bound
+or independent-residue law is asserted for the source.
+
+Every nonnegative completion has eligible components. If an
+irreducible factor has a real embedding, its multiplicity in $F_t$
+must be even, or $F_t$ would change sign at its simple real root.
+Thus its degree is at most $s+1$, giving
+$d_j+r_j\le2d_j\le2s+2$. A factor without real embeddings directly
+has $d_j+r_j=d_j\le2s+2$. The coordinate helper is non-torsion
+in every component by Section 287. Hence component extraction
+returns a proper factor or a usable field throughout the closed
+interval, including a nonnegative endpoint or singleton.
+
+This removes the unnecessary strictness of the whole signature
+target. Its canonical one-supported obstruction nevertheless
+persists: both the integer-node and central separation inequalities
+in Section 287 are strict, so they also exclude nonnegativity
+in the stated canonical range.
+
+## 292. Acquire every critical parameter and test all its components
+
+A second finite extension examines all parameters with repeated
+factors, including sign-changing completions outside the closed
+interval. The identity
+
+$$
+                         JF_t'-J'F_t=W
+$$
+
+and $\gcd(W,J)=1$ prove
+
+$$
+              R(t)=0
+               \quad\Longleftrightarrow\quad
+              F_t\text{ has a repeated complex root}.
+$$
+
+Factoring $R$ over the rationals and retaining its congruent integer
+roots acquires all such parameters. There are at most $4s+2$
+per exponent triple. A Cauchy bound gives polynomial bit length
+for each parameter, so expanding and rationally factoring its
+actual $F_t$ costs polynomial work.
+
+At each parameter inspect every irreducible factor $f_j$.
+Return a proper $\gcd(f_j(1),N)$ immediately; otherwise accept
+any full-gcd component satisfying $d_j+r_j\le2s+2$. Unit
+resultants, the coordinate helper and the public root all survive
+repeated factors. The procedure exhausts the critical parameters
+and their actual components. It does not exhaust components at
+arbitrary noncritical parameters.
+
+Across the acquired bounded triples, there are at most
+$(4s+2)(2E_*+1)^3$ critical parameter-label pairs. The
+[complete critical-component proof](../notes/critical-component-completion.md)
+charges resultants, integer parameters, rational factorization,
+real-root counts and every rejected component. The original
+private-root fibers are preserved.
+
+A perfect-square completion would be a sufficient special case,
+but it is unavailable in this particular two-supported family
+when $s\ge6$. Here is the reason. In the common slots, a square
+root $K$ would satisfy $K(y_i)=\epsilon_i y_i^b$. The pair
+quotient forces all signs to agree: opposite signs would make
+$|C_i-C_j|$ divide two, whereas the actual differences exceed
+two. Thus $K$ is, up to one sign, the remainder of $Y^b$
+modulo the common product of degree $d=2s-4$.
+For $b\ge d$ or $b<0$ this remainder has degree $d-1$, with
+nonzero leading coefficient given by the positive series
+$\prod_{i\ge3}(1-C_i z-z^2)^{-1}$. This is too large a degree
+when $s\ge7$. At $s=6$ the leading magnitude exceeds one
+except for the first inverse, whose constant term is
+$\sum_{i\ge3}C_i>1$. Nonnegative powers below $d$ are monomials
+and cannot have both the required degree and constant term.
+The [exact remainder proof](../notes/two-supported-square-obstruction.md)
+covers every signed $b$. Other repeated-factor parameters and
+nonnegative polynomials that are not squares remain possible.
+
+The fully acquired admission event is now a proper-factor exit,
+a nonempty labeled nonnegative completion family, or a usable
+component at a listed critical parameter. For polynomial $s,E_*$,
+a uniform conditional rate $n^{-g(n)}$ for this union would give
+$n^{g(n)+O(1)}$ expected whole work. The new finite extensions
+do not yet prove that rate.
+
+## 293. Few exceptional exponents restrict the common shift
+
+The nonnegative branch can be pruned uniformly in its exceptional
+exponents. Let $h\ge1$, $s\ge5h+6$, and let the distinct positive
+integer coefficients satisfy $C_i\ge s$. Suppose a monic integer
+$F$ of degree $2s+2$ and constant term one is nonnegative on
+the real line and has remainder $Y^{2b}$ in $s-h$ common
+quadratic slots, with $0\le b\le s+1$. Then
+
+$$
+                            s-h-2<2b<s+h+4.
+$$
+
+For the lower bound, if $2b\le s-h-2$, write
+$F=Y^{2b}+GQ$, where $G$ is the common-slot product and $Q$
+is an integer monic polynomial of degree $2h+2$. At the common
+integer nodes $-C_i$, its alternating factor signs and
+
+$$
+ |G(-C_i)|\ge(C_i-1)^{s-h-1}
+       \ge(h+1)C_i^{s-h-2}>C_i^{2b}
+$$
+
+force $Q$ to have the same weak alternating signs. The
+$s-h-1$ neighboring intervals require at least half as many
+distinct zeros, contradicting $\deg Q=2h+2$.
+Applying this argument to $Y^{2s+2}F(-1/Y)$ excludes the
+upper shifts. This reciprocal step is only an impossibility
+argument; it changes the modular evaluation point.
+
+The [full proof](../notes/sparse-pattern-central-shifts.md)
+leaves at most $h+3$ integer shifts. For the two-supported source,
+$s\ge16$ leaves at most five:
+
+$$
+                               s-4<2b<s+6.
+$$
+
+Thus the nonnegative search inside the natural common-shift range
+needs at most $5(2E_*+1)^2$ labeled candidates. This does not
+prune the critical-component branch: a sign-changing completion
+may have an eligible smaller factor even when nonnegativity
+is impossible. Nor does it exclude shifts outside $[0,s+1]$.
+All interval, critical-component and central-shift conclusions
+in these sections are ordinary proofs; the finite Lean scopes
+remain those explicitly linked above.

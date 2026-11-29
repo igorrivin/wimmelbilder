@@ -1875,7 +1875,20 @@ commutative ring, including rings with zero divisors. The
 keeps monic remainder compression, source acquisition, root distributions,
 signature restrictions and complete costs outside these finite claims.
 
-The library now has 269 theorem-bearing modules
+## Simultaneous cross coprimality
+
+[SupportedCrossCoprimality](Wimmelbilder/SupportedCrossCoprimality.lean)
+proves an explicit Bezout identity from the source's cross-difference
+divisibility, then derives coprimality of the actual finite products.
+The computed extended-gcd coefficient supplies the inverse congruence
+used by the second CRT. The six reported statements allow signed
+integers and empty finite products; they do not assume coprimality
+as an oracle. The
+[scope](../notes/supported-cross-coprimality-formalization.md)
+separates these identities from source generation, CRT heights,
+positivity, component admission and complete costs.
+
+The library now has 270 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
