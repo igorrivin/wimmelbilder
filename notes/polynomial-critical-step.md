@@ -674,3 +674,22 @@ The existing smaller-modulus recoding alone does not close this family
 under another refinement. The criterion above identifies what a useful
 closure theorem would buy, including slower-than-polynomial-degree
 intermediate targets, without treating that theorem as already proved.
+
+There is a specific fixed point to avoid in the smaller-modulus proposal.
+In the range $N^{1/2}<H\le N^{2/3}$, take a drawer scale
+$q\asymp N/H$. Its coordinates satisfy
+
+$$
+ z^2-4q^2w=Nt,\qquad |z|=O(H),\qquad |w|=O(H).
+$$
+
+Thus $|t|=O(H^2/N+N/H)=O(q)$. The resulting congruence has modulus
+$M=4q^2$ and can use a public residue window of width $J\asymp q$,
+as well as the retained root interval of length $O(H)$. Even granting
+reuse of the same parameter rule on this child, it selects
+$q'\asymp M/J\asymp q$, so its next modulus is still $\asymp M$.
+Its bit length changes by only $O(1)$, not a fixed fraction. This
+particular recoding therefore does not supply the repeated shrinkage
+assumed in the table. A successful closure must exploit the second
+interval or change the residue-width law. The calculation concerns
+this scale and recoding; it is not a bound against other refinements.
