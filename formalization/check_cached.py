@@ -255,6 +255,7 @@ MODULES = (
     'SeparatedPrimeProducts',
     'SparseRelationKernel',
     'DyadicRootCapacity',
+    'ClassSquareCancellation',
 )
 
 

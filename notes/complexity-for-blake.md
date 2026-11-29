@@ -5,34 +5,32 @@ the arithmetic theorem still needed from the established reductions.
 All polynomial bounds sought there are uniform in the fixed input $N$;
 only the algorithm's randomness is averaged.
 
-The current square-relation calculation shares the smoothness test
-across a batch and computes one deterministic sparse dependency for
-each fresh block. For a base of $h$ primes, window-draw cost $A_H$ and
-acceptance probability $\rho_H$, its complete expected cost is
-$T_{\mathcal F}+\widetilde O(h(A_H+\mathrm{poly}(n))/\rho_H+h^2\mathrm{poly}(n))$,
-where $T_{\mathcal F}$ pays for constructing the base.
-An elementary fixed-input density proof gives
-$\exp((3+o(1))\sqrt{\log N\log\log N})$ with an explicit base schedule.
-Composing the acquired classical small-square sampler improves the
-constant to $\sqrt6$, with all proposal work and rejected signs paid.
-Keeping disjoint prime-bin labels in the product count now sharpens
-that constant to $\sqrt{3/2}$. The multiplicity bound is $2^J$, and
-that dense-elimination schedule has
-$\log h=(1/2+o(1))\sqrt{\log H\log\log H}$.
-The [sparse kernel](sparse-square-relation-kernel.md) and retuned bins
-now reduce the coefficient to $2/\sqrt3$, with
-$\log h=(1/\sqrt2+o(1))\sqrt{\log H\log\log H}$.
-This is a fully charged classical construction, not a new general
-factoring record: the established Lenstra–Pomerance comparison has
-constant $1+o(1)$ in that exponent. The tensor question is how to
-acquire useful relations more cheaply while retaining their root law.
-For a repeatable window refinement, the
-[cost threshold](polynomial-critical-step.md#12-what-a-repeatable-window-refinement-would-have-to-achieve)
-is $\log H=O((\log n)^2/\log\log n)$ with polynomial sampling work
-and accumulated distortion. A fixed multiplier over $O(\log n)$
-refinements would suffice; a polylogarithmic multiplier would instead
-give $n^{O(\log\log n)}$. These are requirements on the proposed
-refinement; the acquired construction below does not yet satisfy them.
+The current [class-square construction](class-square-relation-acquisition.md)
+has complete expected cost
+$T_{\mathrm{base}}+\mathrm{poly}(n)(h/\rho+h^2)$.
+A raw factored-ideal source gives every class mass at least
+$1/(\sqrt{\Delta}\,\mathrm{poly}(n))$, with ratio at most two.
+The loss $g=|C/C^2|$ in pairing prime words cancels against
+$g=|C[2]|$ preimages of each square class. With the publicly tested
+split bins, $h\le\exp((1/2+o(1))t_N)$ and
+$\rho\ge\exp(-(1/2+o(1))t_N)$, where
+$t_N=\sqrt{\log N\log\log N}$. Each fresh dependency block gives
+a factor with probability at least $1/3$. All multiplier retries,
+raw failures, class operations, smoothness tests and final batches are
+charged. The resulting coefficient is $1$, improving our previous
+$2/\sqrt3$ composition and matching the established Lenstra–Pomerance
+comparison. The ordinary algorithmic proof and the finite Lean core
+have distinct scopes.
+
+The next [integer contraction](polynomial-critical-step.md#14-class-squares-and-the-next-integer-contraction)
+counts canonical ideal pairs $(q,b)$ in the annulus, restricted by
+smoothness of their reduced square. Factoring $q$ is not required. A cheaper acquisition must retain the whole squaring fiber.
+Changing only the base parameter minimizes the current cost at
+$\max\{\beta+1/(4\beta),2\beta\}=1$; a bootstrap must change the
+acquisition rather than only that parameter. The older
+[window-refinement ledger](polynomial-critical-step.md#12-what-a-repeatable-window-refinement-would-have-to-achieve)
+remains an alternative: it prices fixed-factor reductions of
+$\log H$ and their accumulated sampling distortion.
 
 There is now an [acquired thinner-window proposal](thin-window-factored-drawers.md):
 $\mathrm{poly}(n)(1+\sqrt N/H^{3/4})$ expected work for
@@ -150,6 +148,7 @@ At $n=6000$, direct substitution into that leading expression gives:
 | Earlier $\sqrt6$ | $657.87$ | $52.42$ |
 | Separated-bin $\sqrt{3/2}$ | $328.93$ | $26.21$ |
 | Sparse kernel $2/\sqrt3$ | $310.12$ | $24.71$ |
+| Class squares $1$ | $\sqrt{6000\log_2(6000\log2)}$ | $\sqrt{6000\log_2(6000\log2)}/\log_2 6000$ |
 
 These are arithmetic evaluations of the leading expressions, not
 factoring experiments or runtime predictions. The $o(1)$ term,
@@ -195,11 +194,12 @@ output bits. These symbols are local to that row.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
+| [Raw ideal classes and smooth squares](class-square-relation-acquisition.md) | $\exp((1+o(1))\sqrt{\log N\log\log N})$ complete expected bit work for every fixed semiprime. More explicitly, $T_{\mathrm{base}}+\mathrm{poly}(n)(h/\rho+h^2)$. | Exact raw ideal weights, a uniform ellipse-annulus count, publicly certified split bins and cancellation of the square-class index give the density. Conditional full squaring fibers give success at least $1/3$ per fresh block. Acquisition, rejected proposals and sparse elimination are charged. The ordinary proof matches the established comparison coefficient; the finite class-square cancellation is checked separately in Lean. |
 | [Factored drawers for a thinner window](thin-window-factored-drawers.md) | $\mathrm{poly}(n)(1+\sqrt N/H^{3/4})$ expected acquisition for $C\sqrt N\log N\le H<N/2$. With separated bins, total factoring work is this factor times $\exp((\sqrt2+o(1))\sqrt{\log H\log\log H})$. | Factored-denominator proposals, indexed CRT roots, exact progression counts and all rejections are charged. Nonunit denominators return a factor and dominate a virtual complete reference draw. Integer-square residues are removed; the remaining reference has full four-root fibers and constant distortion. The finite two-root and dyadic-divisibility bounds are Lean-checked. The complete construction and cost are ordinary; its optimized leading factoring bound is unchanged. |
 | [Sparse square-relation kernel](sparse-square-relation-kernel.md) | $T_{\mathcal F}+\widetilde O(h(A_H+\mathrm{poly}(n))/\rho_H+h^2\mathrm{poly}(n))$ complete expected work; the retuned classical window gives $\exp((2/\sqrt3+o(1))\sqrt{\log N\log\log N})$. | Save actual matrix powers and compute coordinate recurrences over $\mathbb F_2$. A zero-row extension forces a vector outside the image and yields a verified nonzero kernel vector. Collect $h+1$ independent accepted relations per trial and discard the block after failure, preserving success $1/2$. Matrix access, full exponent acquisition, rejected proposals and retries are charged. Algorithm and cost proof are ordinary; the finite padded-operator kernel is checked separately in Lean. |
 | [Separated prime products](separated-prime-product-density.md) | $\exp((\sqrt{3/2}+o(1))\sqrt{\log N\log\log N})$ complete expected bit work. At window $H$, $\rho_H\ge M^2/(8H2^J)$, where $M$ is the product of the $J$ bin sizes. | Same-class pairs of words contribute at least $M^2/4$ pairs; actual integer-product fibers have at most $2^J$ elements. This stronger density proof uses a different explicit base and the same acquired sampler and dense elimination. Base construction and every rejected proposal remain charged. The finite swap/counting core is Lean-checked; the complete complexity argument is ordinary. |
 | [Shared square-relation acquisition](batched-square-relation-acquisition.md) | $T_{\mathcal F}+\widetilde O(\mathrm{poly}(n)(h/\rho_N+h^3))$ expected total bit work; $T_{\mathcal F}$ constructs the base, $h\ge1$ is its size, and $\rho_N$ is a fresh uniform unit square's smoothness probability. An explicit schedule gives $\exp((3+o(1))\sqrt{\log N\log\log N})$. | Product/remainder sharing removes one factor $h$ from the naive proposal-testing cost. Every tested dependency contains a fresh accepted row, giving exact success $1/2$ conditional on the full past and its residue. Acquisition, accepted trial divisions, elimination and the final batch are charged. This is a classical construction with an ordinary complexity proof; the linked formalization checks its arithmetic core only. |
-| [Established expected-time comparison](https://math.dartmouth.edu/~carlp/PDF/paper85.pdf) | $\exp((1+o(1))\sqrt{\log N\log\log N})$ expected bit work for every fixed input. | Lenstra–Pomerance, Theorem 10.5. This is an external unconditional comparison, not a result of this repository or a locally checked Lean complexity theorem. It is asymptotically smaller than the complete deterministic tensor bound and the elementary square-relation bound above. |
+| [Established expected-time comparison](https://math.dartmouth.edu/~carlp/PDF/paper85.pdf) | $\exp((1+o(1))\sqrt{\log N\log\log N})$ expected bit work for every fixed input. | Lenstra–Pomerance, Theorem 10.5. This is an external unconditional comparison, not a result of this repository or a locally checked Lean complexity theorem. The acquired class-square composition above now matches its leading coefficient; the complete deterministic tensor bound remains larger. |
 | [Acquired small-square sampler composed with batching](batched-square-relation-acquisition.md#7-complete-composition-at-the-two-thirds-scale) | $\exp((\sqrt6+o(1))\sqrt{\log N\log\log N})$ expected total bit work for each fixed semiprime. More generally the draw-cost term is $\widetilde O(h(A_H(N)+\mathrm{poly}(n))/\rho_H)$, plus preparation and elimination. | The Vallée/Gentry sampler supplies the window $[-H,H)$ with $H=4\lceil N^{1/3}\rceil^2$. Reject zero representatives, add a fair sign, and batch raw draws before accepting positive smooth residues. A finite weighted-product bound prices $\rho_H$; no smoothness equidistribution assumption is used. This improves the preceding elementary full-range calculation, not the established general comparison. The sampling and complete complexity proofs are ordinary. |
 | [Coarse-cap test of the current search policy](coarse-collar-noncollinearity.md) | Every completed balanced-band tree has $\Omega(N^{1/4})$ leaves. Uniform random root order gives expected $\Omega(N^{1/4})$ visited pieces for each sufficiently large fixed distinct odd semiprime. | An explicit odd-source integer rectangle survives every retained tangent/secant mask in a wide interval. The expected lower bound assumes roots are completed one at a time and only a verified target $PQ=N$ stops the search. It does not cover additional factor exits, other early-search laws or collective noncollinear resolution. This is an ordinary proof for the stated policy, not a general factoring lower bound. |
 | [Acquired Gram moments and correlated refinement](collar-gram-refinement.md) | Six polygon moments and the exact integer Gram determinant have polynomial bit cost through one ten-coordinate Euclidean recurrence. A $G$-offset mesh with $G\ge32\max(M,\Gamma)$ has conditional mass and Gram reference errors at most $1/16$, using $O(n)$ random bits. | The actual six-moment determinant, ordered-triple square identity, nonnegativity and common-line implication are Lean-checked. Moment acquisition and the correlated triple-retention law are ordinary. Parent and sampled-child statistics are acquired; the weighted triple mean and a useful collective readout are not. The coarse-cap bound still applies under its specified search policy. |

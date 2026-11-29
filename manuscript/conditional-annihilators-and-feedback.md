@@ -8,17 +8,17 @@ Thanksgiving, 2026
 
 Let `N = pq`, where `p` and `q` are distinct odd primes, and let `n = bitlength(N)`. We consider public computations using `N` and auxiliary parameters, without being given either factor.
 
-Sections 241–244 give the current square-relation construction. Shared
-smoothness testing, a density proof retaining disjoint prime bins, and
-a deterministic sparse dependency computation compose with the classical
-small-square sampler. Their complete expected cost is
-$\exp((2/\sqrt3+o(1))\sqrt{\log N\log\log N})$.
-Factored drawers now give a thinner-window acquisition bound
-$\mathrm{poly}(n)(1+\sqrt N/H^{3/4})$ above $C\sqrt N\log N$,
-with exact band counts and a factor-or-reference coupling. The optimized
-complete bound is unchanged. The next target is a repeatable reduction of the residue-window width
-with total sampling work and root-distribution distortion controlled.
-The earlier routes below supply alternative arithmetic representations.
+Sections 241–245 develop the current square-relation construction.
+Shared smoothness tests and a sparse dependency computation first
+compose with the classical small-square sampler. Section 245 changes
+the source to factored ideals and reduced class squares. A uniform
+annulus count and cancellation of the square-class index give complete
+expected work
+$\exp((1+o(1))\sqrt{\log N\log\log N})$.
+The next acquisition target is the ideal annulus restricted by
+smoothness of its reduced square, with its full squaring fibers retained.
+The thinner-window construction and the earlier routes below remain
+alternative arithmetic representations.
 
 Sections 202–209 give a binomial contraction route. A public cutoff law
 produces a factor with probability at least $1/4$ when its one boundary
@@ -18712,3 +18712,199 @@ Optimizing this particular full expression still chooses
 the two-thirds scale and retains Section 243's leading coefficient.
 A further bootstrap must reduce the new sampling factor while keeping
 the exact band condition and the factor-or-reference coupling.
+
+## 245. Factored ideals and cancellation of the square-class index
+
+We can move the relation calculation to the class group of an imaginary
+quadratic field. Reduction then supplies a smaller norm scale while
+retaining a useful fiber of the squaring map. With all preparation and
+rejections included, this gives
+
+$$
+ \mathbb E T_N\le
+ \exp\!\left((1+o(1))\sqrt{\log N\log\log N}\right)
+$$
+
+for every fixed semiprime. This improves the coefficient in Sections
+241–244 and agrees with the established
+[Lenstra–Pomerance comparison](https://math.dartmouth.edu/~carlp/PDF/paper85.pdf).
+The construction and its bit-cost proof are ordinary mathematics.
+The finite group cancellation is checked separately in Lean.
+
+After handling even inputs and prime squares, write $N=p_1p_2$ with
+distinct odd primes. Choose a known factored odd squarefree multiplier
+$c$ coprime to $N$, and let $D=-cN$ or $-4cN$ be the fundamental
+discriminant. Put $\Delta=|D|$ and $C=\mathrm{Cl}(D)$. Canonical
+reduced forms represent the classes; composition and reduction have
+polynomial bit cost. We use no class number or class-group generators.
+
+First acquire a raw source. Choose a public power of two $Q$ with
+$(100\Delta)^{20}\le Q<2(100\Delta)^{20}$. Corrected ordered coprime
+pairs of uniform factored integers give a norm $q\in[Q,2Q)$ with raw
+weight proportional to $2^{\omega(q)}$. Reject ramified and inert
+prime divisors. Choosing independently one of the two prime-ideal
+orientations above each remaining prime cancels that weight. Every
+actual primitive ideal of eligible norm has raw mass
+
+$$
+                    \frac1{2Q(1+\log_2Q)}.
+$$
+
+Factored integer generation, local roots and the rational correction
+coins have polynomial expected bit cost. A failed proposal remains a
+failure; we do not normalize by the probability of producing a class.
+The [source proof](../notes/raw-ideal-class-source.md) gives the exact
+ordered-pair correction and handles even norms as well.
+
+For a reduced form $f$ of discriminant $D$, the ellipse annulus
+$Q\le f(x,y)<2Q$ has area $2\pi Q/\sqrt\Delta$ and perimeter
+$O(\sqrt Q)$, uniformly in the form. Primitive vectors with norm
+coprime to $D$, modulo the two units, count the eligible ideals in its
+corresponding class. Möbius inversion and residue counting modulo
+$\mathrm{rad}(\Delta)$ give the primitive-vector count
+
+$$
+ \frac{2\pi Q}{\sqrt\Delta}\delta_D
+       +O\!\left(\Delta^2\sqrt Q(1+\log Q)\right),
+ \qquad
+ \delta_D=\frac6{\pi^2}\prod_{\ell\mid D}\frac\ell{\ell+1}
+       \ge\frac6{\pi^2(1+\log\Delta)}.
+$$
+
+The displayed public $Q$ makes the relative error at most $1/3$.
+Thus every class has raw mass at least
+$1/(\sqrt\Delta\,\mathrm{poly}(n))$, and the maximum and minimum
+masses have ratio at most two. The prime factors of $D$ occur only
+in this proof, not as input to the source algorithm.
+
+Now set $H=\lfloor\sqrt\Delta/4\rfloor$ and $R=256$. Use $J$ disjoint
+split-prime bins $(Y/R^{j+1},Y/R^j]$, with
+$Y^{2J}\le(H-1)R^{J(J-1)}$. Fix one orientation $P_\ell$ over each
+base prime. A word chooses one prime from each bin. If there are
+$M$ words and $g=|C/C^2|$, at least $M^2/g$ ordered word pairs have
+the same image in $C/C^2$. Their products lie in $C^2$ and have norm
+below $H$.
+
+Those products are primitive because only one orientation above each
+prime occurs. Centering their middle coefficient already gives a
+reduced form: for norm $a<H$, its last coefficient is
+$(b^2+\Delta)/(4a)>a$. Distinct norms in this family therefore give
+distinct classes. A fixed norm has at most $2^J$ word-pair
+representations by the same binwise swap argument as in Section 242.
+Consequently there are at least $M^2/(g2^J)$ distinct smooth square
+classes. Every square class has exactly $|C[2]|=g$ preimages. Hence
+the raw smooth-square probability satisfies
+
+$$
+ \rho\ge\frac{M^2}{g2^J}
+                \frac{g}{\sqrt\Delta\,\mathrm{poly}(n)}
+       =\frac{M^2}{2^J\sqrt\Delta\,\mathrm{poly}(n)}.
+$$
+
+This cancellation occurs before any class-number normalization.
+Neither the words nor the class group is enumerated. The
+[finite Lean proof](../notes/class-square-cancellation-formalization.md)
+isolates the square-map counting argument; prime supply, ideal geometry,
+probability and bit cost remain ordinary proofs.
+
+The split bins can be acquired with a public multiplier test. Fix
+$J\sim\tfrac12\sqrt{\log N/\log\log N}$ from $N$ alone, and draw
+factored uniform $c\le L$, where $\log L=O(\sqrt{\log N\log\log N})$.
+A polynomial grid of power-of-two endpoints contains all bins for all
+possible actual discriminants. For a grid bin with $h_0$ primes at most
+$Y_{\max}$, complete-period cancellation of distinct prime characters
+gives
+
+$$
+ \mathbb E_c\left(\sum_{\ell\text{ in bin}}(-N/\ell)(c/\ell)\right)^2
+       \le h_0+h_0^2Y_{\max}^2/L.
+$$
+
+There are only $O(1)$ zero symbols in a bin, by its minimum prime size
+and the bound on $c$. A second-moment estimate and a union bound show
+that every grid bin has at least a quarter of its primes split with
+probability $1-o(1)$. Odd squarefree integers have constant density.
+Intersecting the two events, without assuming independence, gives a
+constant expected number of multiplier trials. All bin populations are
+actually tested. Exact public guards and a finite fallback make the
+procedure total. The [multiplier proof](../notes/split-bin-multiplier-density.md)
+gives the integer schedule and the complete preparation cost.
+
+The norm budget uses the actual $\Delta$, including its multiplier.
+Writing $t_N=\sqrt{\log N\log\log N}$, the resulting estimates are
+uniform in every passing multiplier:
+
+$$
+ \log Y=(1/2+o(1))t_N,
+ \qquad 2\log M\ge\log H-(1/2+o(1))t_N,
+$$
+
+$$
+ h\le\exp((1/2+o(1))t_N),
+ \qquad \rho\ge\exp(-(1/2+o(1))t_N).
+$$
+
+For each accepted class $I_i$, canonically reduce $I_i^2$ and read its
+signed prime-ideal exponents $e_{i\ell}$. A nonzero binary dependency
+$v$ on $h+1$ such rows gives
+
+$$
+ A=\prod_i I_i^{v_i}
+       \prod_\ell[P_\ell]^{-\frac12\sum_i v_i e_{i\ell}},
+                         \qquad A^2=1.
+$$
+
+Conditional on all reduced squares, each $I_i$ ranges independently
+over its full $C[2]$-coset with probability ratio at most two. The
+dependency uses only the exponent rows. Conditioning on every selected
+class except one makes $A$ range over all of $C[2]$ with that ratio.
+The explicit ambiguous-form map has equal fibers over the coprime
+factorizations of the odd part of $D$. Half separate $p_1,p_2$, so a
+fresh block returns a proper factor with probability at least $1/3$.
+This is the required success law for the actual dependency, not an
+assumption of a random kernel vector.
+
+Batch raw proposals using the shared smoothness tree. Factor only the
+accepted leading coefficients, and use Section 243's deterministic
+sparse kernel. Keeping class products reduced bounds every stored
+coefficient by $O(n)$ bits. All preparation, rejected proposals, the
+last batch, signed rows and failed whole blocks are charged in
+
+$$
+ T_{\mathrm{base}}+
+       \mathrm{poly}(n)\left(h/\rho+h^2\right)
+       \le\exp((1+o(1))t_N).
+$$
+
+Proposal durations may correlate with their outputs; only their
+uniform conditional mean before each draw is used. Factor exits stop
+no later than a virtual process that treats those proposals as failures.
+The [complete composition](../notes/class-square-relation-acquisition.md)
+records these stopping and conditioning details.
+
+This proof improves the coefficient while retaining the square-root
+logarithmic exponent. At $\log Y=\beta t_N$, its cost coefficient is
+$\max\{\beta+1/(4\beta),2\beta\}$, minimized at one. A smaller norm
+cutoff introduces the raw sampling factor $\sqrt\Delta/H$.
+A further bootstrap must improve the acquisition of smooth reduced
+squares, with the entire squaring fiber retained, rather than merely
+repeat reduction at the same discriminant.
+
+The next contraction has a canonical integer input. Every eligible
+ideal is represented once by a pair $(q,b)$ with
+
+$$
+ Q\le q<2Q,\quad 0\le b<2q,\quad \gcd(q,D)=1,
+                         \quad b^2\equiv D\pmod{4q}.
+$$
+
+Its form and reduced square are computable without factoring $q$.
+Restrict these pairs by smoothness of that square's leading coefficient
+and count under binary-coordinate prefixes. Equal raw ideal mass means
+these are unweighted integer counts. Their values have $O(n)$ bits,
+and $O(n)$ exact prefix queries suffice to sample uniformly from the
+restricted set. This preserves the complete squaring fibers and hence
+the factor law. Acquiring these counts with a polynomial base and
+polynomial expected total work would complete this route. The present
+proof acquires the raw source and prices its rejection; the restricted
+count is the next arithmetic sum to evaluate more cheaply.

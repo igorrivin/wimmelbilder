@@ -8,44 +8,37 @@ The endpoint is one public classical algorithm that, for **every fixed
 semiprime** $N$, returns a verified proper divisor almost surely with
 expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Only internal
 randomness is averaged. A deterministic polynomial bound also suffices.
-The current constructive branch acquires square relations with a
-controlled conditional root distribution. Its
-[shared smoothness test](batched-square-relation-acquisition.md) removes
-one prime-base-size factor from proposal testing. The next tensor
-operation must improve the complete relation acquisition cost while
-preserving that law; the gcd readout already has constant success.
-The acquired Vallée/Gentry window sampler now composes with batching
-and the [separated-prime-bin density bound](separated-prime-product-density.md),
-followed by a [paid sparse kernel](sparse-square-relation-kernel.md),
-to give the complete expected bound
-$\exp((2/\sqrt3+o(1))\sqrt{\log N\log\log N})$.
-The next quantitative checkpoint is shared weighted prefix counting
-over occupied regions and their lattice lines at a smaller window,
-with a proved total draw cost; the
-[cost transfer](polynomial-critical-step.md#11-square-relations-paid-sharing-and-the-next-arithmetic-contraction)
-specifies exactly which bound would improve the exponent.
+The current constructive branch uses
+[class squares](class-square-relation-acquisition.md). A raw ideal
+source spreads controlled mass across all classes, without computing
+or normalizing by the class number. Pairing oriented prime words within
+$C/C^2$ and then counting square-map preimages cancels the index
+$|C/C^2|=|C[2]|$. A public multiplier test supplies enough split primes.
+With the existing shared smoothness test and sparse kernel, the complete
+expected bound is
+$\exp((1+o(1))\sqrt{\log N\log\log N})$.
+The fresh dependency produces a factor with probability at least $1/3$.
+These stages have ordinary proofs with all acquisition charged; the
+finite group cancellation is separately formalized.
 
-That checkpoint now has a [concrete thinner-window acquisition](thin-window-factored-drawers.md)
-with expected work $\mathrm{poly}(n)(1+\sqrt N/H^{3/4})$ for
-$H\ge C\sqrt N\log N$. Factored denominators permit indexed CRT roots;
-the exact band is counted along each progression. Factor exits are
-coupled to the full unit, nonsquare-residue reference. This improves
-the prescribed-window cost but leaves the optimized complete bound
-unchanged. The next checkpoint is to reduce this acquired sampling
-factor, retaining the two interval constraints and their coupling.
-Direct raw smooth acceptance removes the population term from the full
-factoring composition. At the terminal width, it suffices to lower the
-proposal capacity to $H\,\mathrm{poly}(n)$; a separate full-window
-population estimate is unnecessary.
+The next critical step is the
+[restricted ideal-annulus contraction](polynomial-critical-step.md#14-class-squares-and-the-next-integer-contraction).
+Its input is the canonical ideal pair $(q,b)$, and its predicate tests
+smoothness of the reduced square. Exact integer prefix counts would
+sample this restricted source without factoring $q$, while
+preserving its full $C[2]$ fibers. The missing improvement is a bound
+on the complete acquisition of those counts, including their shared
+representation and all failures. With a polynomial base, polynomial
+expected acquisition would complete this chain.
 
-A repeatable refinement must reduce $m=\log_2H$ while bounding the
-joint expected cost of its calls to the previous sampler. The
-[bootstrap ledger](polynomial-critical-step.md#12-what-a-repeatable-window-refinement-would-have-to-achieve)
-sets the terminal width at $m=O((\log n)^2/\log\log n)$, allows
-polynomial accumulated distortion, and distinguishes constant,
-polylogarithmic and polynomial overhead per refinement. The new sparse
-kernel improves a constant; the required window refinement is a
-different construction and is not supplied by that improvement.
+Simply lowering the accepted norm cutoff introduces a factor
+$\sqrt{|D|}/H$ in the present source. Repeated form reduction preserves
+$D$, and this $D$ is already fundamental, so removing a conductor does
+not reduce it. The bootstrap must alter the restricted acquisition.
+The [earlier window-refinement ledger](polynomial-critical-step.md#12-what-a-repeatable-window-refinement-would-have-to-achieve)
+remains a priced alternative. Its acquired factored-drawer proposal
+improves thin-window sampling, but still optimizes at the two-thirds
+scale. These are alternative routes, not additional mandatory stages.
 
 The original collar count-and-sample construction remains an alternative.
 Reusing the piece counts gives

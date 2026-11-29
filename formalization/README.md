@@ -1596,7 +1596,20 @@ separates these three checked statements from the ordinary CRT,
 prime-power root, sampling, population and complexity arguments in the
 thin-window construction.
 
-The library now has 244 theorem-bearing modules
+## Cancellation for the squaring map
+
+[ClassSquareCancellation](Wimmelbilder/ClassSquareCancellation.lean)
+derives the actual square-fiber cardinality, the corresponding finite
+preimage count, and equality between square-kernel and square-quotient
+cardinalities. Same-coset pair counting and an explicit product-fiber
+bound give $|W|^2\le B|s^{-1}(S)|$ for the actual product image $S$.
+The [scope record](../notes/class-square-cancellation-formalization.md)
+separates these six checked statements from the ordinary ideal-source,
+prime-density, factor-readout and complexity proofs. In particular,
+the arithmetic bound $B=2^J$ remains an explicit input to this finite
+group theorem.
+
+The library now has 245 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

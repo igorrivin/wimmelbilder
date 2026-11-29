@@ -6,32 +6,25 @@ The aim is an unconditional classical algorithm that recovers the factors of eve
 
 ## The construction
 
-The current calculation targets square relations directly. A shared
-product/remainder tree tests a batch for smoothness without repeating
-the full prime-base scan for every draw. Choosing dependencies from the
-new exponent vector and the past preserves an exact $1/2$ splitting
-probability, even after earlier failures. The
-[complete acquisition calculation](notes/batched-square-relation-acquisition.md)
-charges sampling, the tree, accepted factorizations and elimination.
-Retaining [disjoint prime bins](notes/separated-prime-product-density.md)
-in the density proof limits each product to $2^J$ representations.
-A [deterministic sparse kernel](notes/sparse-square-relation-kernel.md)
-on a fresh block of relations replaces cubic elimination by quadratic
-work in the base size. With the classical small-square sampler and
-retuned bins, this gives expected
-$\exp((2/\sqrt3+o(1))\sqrt{\log N\log\log N})$ bit work,
-improving our preceding composition while remaining above stronger
-classical bounds. A [factored-drawer construction](notes/thin-window-factored-drawers.md)
-now acquires thinner residue windows with expected cost
-$\mathrm{poly}(n)(1+\sqrt N/H^{3/4})$ for
-$H\ge C\sqrt N\log N$. It counts the exact progression intervals,
-and couples factor exits to a complete root reference distribution.
-This improves direct rejection at a prescribed thinner window; the
-optimized complete factoring bound above stays the same. The
-[bootstrap threshold](notes/polynomial-critical-step.md#12-what-a-repeatable-window-refinement-would-have-to-achieve)
-requires only $\log H=O((\log n)^2/\log\log n)$ if total sampling work
-and distribution distortion stay polynomial. The next refinement must
-reduce the acquired sampling factor without dropping the interval masks.
+The current construction samples factored ideals, squares their classes,
+and tests the reduced leading coefficients for smoothness. An elementary
+annulus count gives every class a controlled raw probability. Pairing
+prime words within square classes loses a factor that cancels exactly
+against the number of preimages under squaring. Shared smoothness tests
+and the sparse dependency computation then give expected
+$\exp((1+o(1))\sqrt{\log N\log\log N})$ bit work for every fixed
+semiprime. The [complete proof](notes/class-square-relation-acquisition.md)
+prices the multiplier, ideal source, rejected proposals and factor readout.
+This improves our preceding coefficient $2/\sqrt3$ to $1$, matching
+the established Lenstra–Pomerance comparison.
+
+The next bootstrap target is to acquire smooth reduced squares directly
+by counting canonical ideal pairs $(q,b)$, while preserving their full
+squaring fibers. The current raw source and its factor probability are
+proved; evaluating that restricted integer count more cheaply is the
+[next contraction](notes/polynomial-critical-step.md#14-class-squares-and-the-next-integer-contraction).
+The thinner-window and tensor constructions below remain alternative
+routes to the same polynomial expected-work endpoint.
 
 The collar route reuses exact piece counts for candidate sampling.
 Its original balance gives $N^{1/3+o(1)}$ work. At a finer public width,

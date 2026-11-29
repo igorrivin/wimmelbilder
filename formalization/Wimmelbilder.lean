@@ -242,3 +242,4 @@ import Wimmelbilder.BatchedSmoothPart
 import Wimmelbilder.SeparatedPrimeProducts
 import Wimmelbilder.SparseRelationKernel
 import Wimmelbilder.DyadicRootCapacity
+import Wimmelbilder.ClassSquareCancellation

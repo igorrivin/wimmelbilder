@@ -769,3 +769,87 @@ This modified reference excludes that residue. For growing windows its
 separated-bin density remains sufficient, but a bounded tiny window can
 have an empty reference. The generic population-denominator bound is
 asserted only when that population is positive.
+
+## 14. Class squares and the next integer contraction
+
+The [class-square construction](class-square-relation-acquisition.md)
+improves the complete coefficient from $2/\sqrt3$ to $1$:
+
+$$
+ \mathbb E T_N\le
+ \exp((1+o(1))\sqrt{\log N\log\log N}).
+$$
+
+Its source is a primitive ideal of known factored norm $q\in[Q,2Q)$,
+with $Q=|D|^{O(1)}$ and fundamental discriminant $D=-cN$ or $-4cN$.
+Every actual eligible ideal has equal raw mass. An elementary annulus
+count proves comparable mass in every ideal class. After squaring and
+reduction, split-bin products provide many smooth target classes.
+The index lost in same-genus pairing is exactly the number of square-map
+preimages, so it cancels from raw acceptance. The source, multiplier
+selection, conditional factor law and sparse dependency are all paid.
+
+At $H\asymp\sqrt{|D|}$ and
+$\log Y=(\beta+o(1))\sqrt{\log N\log\log N}$, the leading coefficient
+in this calculation is
+
+$$
+ \max\{\beta+1/(4\beta),2\beta\},
+ \qquad\min_{\beta>0}\max\{\beta+1/(4\beta),2\beta\}=1.
+$$
+
+The minimum describes this upper bound, not the optimal complexity of
+factoring. Merely retuning the prime cutoff cannot improve its order.
+
+For a smaller accepted norm cutoff $H$, the more explicit calculation,
+with $t_H=\sqrt{\log H\log\log H}$ and $\log Y=\beta t_H$, is
+
+$$
+ \mathrm{poly}(n)\left(
+   \frac{\sqrt{|D|}}H\exp((\beta+1/(2\beta)+o(1))t_H)
+       +\exp((2\beta+o(1))t_H)\right).
+$$
+
+The factor $\sqrt{|D|}/H$ is the raw mass cost of reaching the smaller
+norm family. It persists under another reduction in the same class
+group. Since $D$ is fundamental, all other orders in the field have
+discriminants $f^2D$; removing a conductor returns to $D$, not to a
+smaller discriminant carrying the same unknown prime factors.
+
+There is a concrete next integer contraction. Let
+
+$$
+ \mathcal A_D=\{(q,b):Q\le q<2Q,\ 0\le b<2q,
+                  \gcd(q,D)=1,\ b^2\equiv D\pmod{4q}\}.
+$$
+
+Each pair represents exactly one primitive ideal
+$I(q,b)=(q,(-b+\sqrt D)/2)$. Its form and reduced class square are
+computable without factoring $q$. Define, for coordinate intervals
+$U,V$ or their binary-prefix restrictions,
+
+$$
+ C_{D,\mathcal F}(U,V)=
+ \sum_{(q,b)\in\mathcal A_D\cap(U\times V)}
+ \left[\mathrm{lead}(\mathrm{reduce}([I(q,b)]^2))
+                         \text{ is supported on }\mathcal F\right].
+$$
+
+The raw source gives equal mass to the actual ideals, hence this is an
+unweighted integer count. In particular there is no need to carry its
+coprime-pair multiplicities or factorizations into the tensor. The
+ambient domain has $3Q^2-Q$ points, so every count has $O(n)$ bits.
+At most $O(n)$ exact binary-prefix queries unrank a uniformly chosen
+eligible ideal. The class-square computation itself uses polynomial
+bit work and does not require the factorization of the selected norm.
+
+The conditioning event depends only on $[I]^2$. It therefore preserves
+the full $C[2]$-coset and its ratio-two law, so the existing dependency
+and factor readout still apply. With a polynomial base, a polynomial
+expected bound for the complete shared acquisition of these counts
+would give polynomial expected factoring. The total must include all
+intermediate states, failures and exact readout; evaluating the
+predicate at one supplied pair is only a local operation. This
+restricted arithmetic sum is the next construction to improve. The
+older two-interval refinement in Section 12 remains a separate route
+to the same endpoint.
