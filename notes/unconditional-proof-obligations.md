@@ -58,6 +58,14 @@ this explicit variant is a lower bound on $\rho_N$ under its own
 public source law. The arbitrary-matrix theorem supplies neither
 this frequency nor a comparison with the older lifts.
 
+The [bounded norm certificate](bounded-norm-cofactor.md) is an equivalent
+algebraic target for a single pair, with a canonical cofactor
+of degree at most one. Its polynomial acquisition from an already
+known square root does not discharge the source obligation. A
+constructive replacement must acquire the norm identity together with
+the required source polynomial and public residues, with all work and
+its actual success distribution controlled.
+
 The [generic pair calculation](generic-pair-squareclasses.md) proves
 that the square kernel is zero before specializing the completion
 parameter. It makes no density assertion for the actual source.

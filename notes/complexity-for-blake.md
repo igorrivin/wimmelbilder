@@ -37,6 +37,8 @@ conditional targets:
 | [Finite local-character filter](local-square-character-filter.md) of acquired rank $r$ | Polynomial expected work for a polynomial-size charged prime menu; every row annihilates global squares and is evaluated from degree-four pair numerators |
 | [Ratio norm-resultant](ratio-square-specializations.md) for one nonempty selected set $J$ | Polynomial construction; degree at most $2\lvert J\rvert$ in the completion parameter and $2d$ in the root variable, with the original square event; an odd-degree rational factor is an exact certificate and supplies the root |
 | One designated ratio $U_{2j+1}/U_{2j}$ | It generates every acquired odd-degree field; the norm polynomial has parameter degree exactly two, and rational reducibility is exactly the square test |
+| [Bounded norm certificate](bounded-norm-cofactor.md) for an acquired square on $m$ pairs | Polynomial rational linear algebra with $d$ equations and $d+1$ unknowns gives $EA^2-OB^2=FH$, $\deg H\le2m-1$; one pair has a canonical cofactor of degree at most one under primitive pair normalization |
+| [Direct norm readout](norm-certificate-readout-formalization.md) with acquired inverses of $E(1)$ and $H(1)F'(1)$ | The actual derivative constructs an inverse for $B(1)$ and a residue-ring root; this finite statement is Lean-checked, while cofactor-unit acquisition remains a hypothesis |
 | [Prescribed $a\times k$ character matrix](prescribed-character-source.md) | Polynomial acquisition; coefficient bits $O(n+a\log(n+a)+\log s)$; the actual global square kernel lies in the supplied matrix kernel |
 | Prescribed kernel $\langle b_*\rangle$ | One query decides whether a nonzero global square exists; useful-square probability $\rho_N$ contributes exactly $\rho_N/2$ to success, giving $\mu_N/(\rho_{\mathrm{fac}}+\rho_N/2)$ expected work |
 | Uniform nonzero vector in the local-row kernel | Exact square rate $(2^{k-c_*}-1)/(2^{k-r}-1)$; if the remaining space is zero, there is no nonzero global relation |
@@ -65,6 +67,8 @@ actual prescribed integer parameter.
 The prescribed-matrix rows change the coefficient distribution.
 Their polynomial acquisition cost does not prove a useful-square
 rate or a complete runtime improvement.
+The bounded norm certificate is acquired after the square root;
+its small cofactor does not supply a successful source specialization.
 The cost and mean-score bounds are uniform conditional bounds over
 reached histories, with fresh full root fibers in each batch.
 Relations are projected to

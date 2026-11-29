@@ -27383,3 +27383,147 @@ quadratic degree, the two-bad-choice bound and existence of a
 good finite choice. Prime supply, the explicit three-square pool,
 CRT, field properties, character values and source probabilities
 remain ordinary.
+
+## 344. Complete norm certificates with a linear cofactor
+
+The square-specialization event has a bounded polynomial certificate.
+Let $d=2h+1$, and for a nonempty set of $m$ selected pairs write
+$E=\prod q_{2j}$, $O=\prod q_{2j+1}$ and
+$V=O(\alpha)/E(\alpha)$. Then $V$ is square in $K$ exactly when
+there are rational polynomials with
+
+$$
+ EA^2-OB^2=FH,\qquad
+ B\ne0,\qquad \deg A,\deg B\le h,\qquad
+ H\ne0,\quad \deg H\le2m-1.
+$$
+
+For existence, take a square root $\gamma$ and solve
+$A(\alpha)-\gamma B(\alpha)=0$ with these degree bounds.
+There are $d+1$ unknown coefficients and $d$ rational equations,
+so a nonzero solution exists. It has $B\ne0$, since otherwise
+$F\mid A$ would force $A=0$. Also $B(\alpha)\ne0$ by its degree.
+The norm vanishes at $\alpha$ and is a nonzero polynomial:
+an identically zero norm would make $O/E$ a rational-function
+square, contradicting its odd valuations at the distinct quadratics.
+Its degree is at most $d+2m-1$, giving the cofactor bound.
+Conversely the displayed identity supplies the root
+$A(\alpha)/B(\alpha)$.
+
+For a single pair, the cofactor has degree at most one and the
+bounded certificate is unique up to rational scaling for each
+choice of $\gamma$. A common polynomial factor of $A,B$ would
+have its square dividing $FH$. Its degree excludes $F$, while
+$H$ has degree at most one. Thus $A,B$ are coprime. For two
+solutions with the same root,
+
+$$
+                       F\mid A_1B_2-A_2B_1.
+$$
+
+The right side has degree at most $d-1$, so it vanishes.
+Coprimality then makes the two pairs scalar multiples.
+Primitive integral normalization and a fixed sign convention
+give integer $A,B$ and, by monic division, integer $H$.
+Changing $\gamma$ to $-\gamma$ changes a sign in the pair but
+leaves the normalized cofactor unchanged. The cofactor is canonical.
+
+If it is linear with rational root $a$, coprimality and the
+absence of rational roots of $q_C,q_D$ imply $B(a)\ne0$.
+The certificate therefore acquires a rational point
+
+$$
+                   \left(a,\frac{A(a)}{B(a)}\right),
+       \qquad \left(\frac{A(a)}{B(a)}\right)^2
+                                  =\frac{q_D(a)}{q_C(a)}.
+$$
+
+This point comes from the cofactor; it need not lie in the
+completion fibre. Constructing it from an already known square
+does not construct a successful parameter in advance.
+For several pairs, the same cross-product argument gives one
+primitive rational function, with any remaining bounded freedom
+coming from polynomial multiples; its solution space has dimension
+at most $m$.
+
+These certificates have polynomial acquisition cost once the
+square root is known. The rational matrix has $d$ rows and $d+1$
+columns. Its entries are reduced products of the supplied root
+and powers of $Y$. Minor bounds give polynomial output bit lengths;
+polynomial gcd, normalization and exact division preserve that bound.
+Thus this is a complete small witness for the existing event,
+not an independent acquisition of that event.
+
+For the product version $Q=q_Cq_D$, the bounds
+$\deg A\le h+1$, $\deg B\le h-1$ similarly give
+$A^2-QB^2=FH$ with $\deg H\le1$. The stricter ansatz
+$A^2-QB^2=2F$ should therefore be treated as an additional
+construction requirement. Writing $F=2+QW$, its two CRT sign
+cases, up to changing the sign of $A$, are
+
+$$
+ \begin{aligned}
+ A&=2+QU,
+ &B^2-QU^2&=4U-2W,\\
+ A&=A_0+QU,
+ &B^2-QU^2&=2A_0U+
+       \frac{16(Y+C)(Y+D)}{(D-C)^2}-2W,
+ \end{aligned}
+ \qquad
+ A_0=2+\frac{4q_C(Y)(Y+D)}{D-C}.
+$$
+
+These are exact polynomial identities, with no supplied root of a
+public image. They remain quadratic equations in the unknowns.
+The strict norm has no integer-polynomial solution: at $Y=0$
+it would give a difference of two integer squares congruent to
+two modulo four. Rational coefficients are not excluded; any
+common integer denominator must be even. The
+[strict-norm analysis](../notes/pair-norm-completion.md) gives
+the degree bounds and a norm-preserving recurrence, which requires
+an initial certificate.
+
+An acquired norm also has a direct residue-ring readout. In any
+commutative ring, suppose $EA^2-OB^2=HF$ and $F(x)=0$.
+Assume actual inverses for $E(x)$ and $H(x)F'(x)$. Write
+$a=A(x)$, $b=B(x)$, $q=O(x)/E(x)$ and
+$D=H(x)F'(x)$. Differentiation gives
+
+$$
+ D=E'(x)a^2+2E(x)aA'(x)-O'(x)b^2-2O(x)bB'(x).
+$$
+
+Set
+
+$$
+ u=\frac{E'(x)a+2E(x)A'(x)}D,\qquad
+ v=-\frac{O'(x)b+2O(x)B'(x)}D.
+$$
+
+Then $a^2=qb^2$ and $au+bv=1$. Squaring the latter identity
+constructs the denominator inverse:
+
+$$
+                   b(qbu^2+2auv+bv^2)=1.
+$$
+
+It therefore constructs the root $a/b$ in the residue ring.
+No field or squarefree-modulus hypothesis is needed for this
+finite argument. At the source, $E(1)$ and $F'(1)$ are units,
+but a bounded cofactor is not automatically a unit modulo $N$.
+The direct formula retains that hypothesis; the existing
+field-root derivative-multiplier readout is still available.
+For a strict norm with legal coefficient denominators, the scalar
+cofactor is a unit and no additional denominator rejection remains.
+
+The [complete cofactor proof](../notes/bounded-norm-cofactor.md)
+also describes the extra divisor condition behind a constant
+polynomial norm. The
+[Lean companion](../notes/norm-certificate-readout-formalization.md)
+checks the actual derivative, denominator inverse and weighted
+residue-root construction. Certificate existence, uniqueness,
+cost and source frequency remain ordinary. The constructive
+target is now explicit: acquire such a norm identity with the
+required source-shaped quotient and public coefficient residues.
+The bounded witness theorem does not supply that acquisition or
+improve the complete expected exponent.

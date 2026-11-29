@@ -72,6 +72,21 @@ there is no further separator search. The law differs from the old
 lifts, so neither a rate comparison nor an improved complete exponent
 follows from prescribing the matrix.
 
+The [bounded norm theorem](bounded-norm-cofactor.md) gives an exact
+algebraic form for the remaining constructive task. For one pair,
+a square is equivalent to
+$q_C A^2-q_D B^2=FH$ with
+$\deg A,\deg B\le(d-1)/2$, $H\ne0$ and $\deg H\le1$.
+The canonical cofactor is acquired in polynomial work
+after a square root is known. A new source constructor would instead
+have to produce this identity and the required polynomial $F$ with
+the original public residues, paying for its complete search.
+The stricter norm $A^2-q_Cq_DB^2=2F$ has extra degree and denominator
+conditions; it is not a free substitute for the linear cofactor.
+The existing reader, or the guarded direct norm readout, handles
+an actually acquired certificate. No new source rate follows from
+the bounded witness alone.
+
 The [whole-catalogue square-correction test](catalogue-square-correction.md)
 remains a separate acquired operation. It acquires the exact relation
 lattice on the original units, kernel helpers

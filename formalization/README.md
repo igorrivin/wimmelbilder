@@ -2135,7 +2135,16 @@ finite pool. The five
 leave the explicit three-square pool, character assignments, prime
 acquisition, CRT, field construction and all source rates ordinary.
 
-The library now has 294 theorem-bearing modules
+[NormCertificateReadout](Wimmelbilder/NormCertificateReadout.lean)
+proves a literal denominator inverse from a square and Bezout
+identity, differentiates the actual weighted polynomial norm, and
+constructs a residue-ring square root from explicit leading-weight
+and cofactor-times-derivative inverses. Its three
+[checked statements](../notes/norm-certificate-readout-formalization.md)
+leave certificate acquisition, bounded-cofactor existence and
+uniqueness, rational denominator handling and all source rates ordinary.
+
+The library now has 295 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

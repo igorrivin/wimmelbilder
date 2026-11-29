@@ -305,6 +305,7 @@ MODULES = (
     'LocalSquareCharacter',
     'GenericSquareObstruction',
     'PrescribedCharacterSource',
+    'NormCertificateReadout',
 )
 
 

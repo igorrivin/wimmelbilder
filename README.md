@@ -46,6 +46,11 @@ and ordinary rational reducibility detects the square. An odd-degree
 factor supplies its root explicitly. This gives a polynomial-size
 family to study; its useful-specialization probability under the
 actual source law remains to be estimated.
+Every successful single pair also has a
+[canonical norm cofactor of degree at most one](notes/bounded-norm-cofactor.md).
+This gives a complete polynomial certificate for the event; constructing
+the certificate with the required public source residues remains the
+arithmetic task.
 
 A [prescribed-character source](notes/prescribed-character-source.md)
 can now construct any supplied finite character matrix with polynomial

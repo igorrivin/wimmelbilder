@@ -81,6 +81,18 @@ expected work. Prescribing local rank does not prove that estimate,
 and the changed coefficient distribution has no established success
 comparison with the previous source.
 
+There is now a complete
+[bounded-cofactor description](bounded-norm-cofactor.md) of a successful
+pair: $q_C A^2-q_D B^2=FH$, with both numerator degrees at most
+$(d-1)/2$ and a nonzero cofactor of degree at most one. For an acquired root the
+certificate is obtained by a polynomial rational linear system and
+has a canonical cofactor under primitive pair normalization. This isolates a constructive
+alternative to estimating the source rate: produce the identity with
+the required source-shaped $F$, public residues and polynomial total
+work. Its existence as a post-square witness does not give that
+constructor. A fixed constant norm imposes additional conditions,
+and direct residue readout retains the explicit cofactor-unit guard.
+
 The catalogue path remains a second acquired route. First acquire all
 normalized quadratic units and their exact relation lattice; this is
 already polynomial in the expanded source. Next acquire the seed-parity
