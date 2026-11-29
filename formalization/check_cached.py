@@ -313,6 +313,8 @@ MODULES = (
     'BinaryTraceMask',
     'SeparateCharacterLedger',
     'AcquisitionBudgetMinimax',
+    'BalancedBandWords',
+    'BroadBandLedger',
 )
 
 

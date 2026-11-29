@@ -226,8 +226,22 @@ ranges and accepted factor counts.
 [Public square-part removal](private-shape-square-part-transport.md)
 already preserves the full root law after the two paid coordinate
 factorizations, so repeated prime powers need not force rejection.
-A useful enlarged-family density and compatible common parent pool
-must still be proved together.
+Those two estimates are now supplied by the
+[near-$k$ product count](near-k-band-private-shapes.md) and
+[broad-parent pool](broad-band-top-parent-pool.md).
+The same pool covers every required band, and the unchanged
+uniform-unit proposal hits the counted shapes with probability
+at least $\exp(-(2+o(1))k\log k)$. The class-count loss cancels the
+root-fiber size for every odd recursive input.
+The [complete repricing](broad-band-descent-ledger.md) gives
+$L_N[1/3,(83120/3)/(1-1471^{-1/3})]$, with constant below
+$30378$. The binding term has moved to raw-value acquisition
+and its recursive calls. The next cost reduction should address
+their density or shared evaluation, while paying the complete
+base and field construction. The coordinate-recursion term
+no longer binds. Private attempts still contribute to the
+raw-value term through its coefficient $s+v+1$, so a further
+shape improvement would reduce that term as well.
 
 The current dense-block refinement is the
 [interleaved gcd-repair source](interleaved-gcd-repair-source.md).

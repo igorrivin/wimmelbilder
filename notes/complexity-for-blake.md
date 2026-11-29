@@ -17,7 +17,8 @@ $L_N[\alpha,c]=\exp((c+o(1))(\log N)^\alpha(\log\log N)^{1-\alpha})$.
 | [Smaller field pool, fully repriced](reduced-pool-bootstrap-cost.md) | $L_N[1/3,27\,000\,000\,000]$ | Same one-third growth, smaller complete constant |
 | [Retuned descent with exact ledger closure](closed-descent-ledger-constant.md) | $L_N[1/3,C_*]$, $C_*=32880/(1-2^{-1/3})<159380$ | Same one-third growth, tighter ledger closure |
 | [Smaller private-shape parameter](minimal-shape-parameter-retuning.md) | $L_N[1/3,C_{12004}]$, $C_{12004}=24120/(1-2^{-1/3})<116918$ | Same one-third growth, smaller complete constant |
-| [Separate rational and algebraic character estimates](rational-character-range-retuning.md) | $L_N[1/3,C_{4504}]$, $C_{4504}=9120/(1-2^{-1/3})<44208$ | Same one-third growth, strongest complete bound here |
+| [Separate rational and algebraic character estimates](rational-character-range-retuning.md) | $L_N[1/3,C_{4504}]$, $C_{4504}=9120/(1-2^{-1/3})<44208$ | Same one-third growth, smaller acquisition constant |
+| [Broader private shapes in one shared pool](broad-band-descent-ledger.md) | $L_N[1/3,C_{\rm broad}]$, $C_{\rm broad}=(83120/3)/(1-1471^{-1/3})<30378$ | Same one-third growth, strongest complete bound here |
 | Endpoint sought | $n^{O(1)}$ | A constant |
 
 The one-third bound uses the external arithmetic construction, with the
@@ -42,9 +43,16 @@ the existing uniform-unit source's
 [prescribed narrow-shape event](private-shape-density-sharpness.md)
 has the sharper two-sided rate
 $\log\Pr(\mathcal E_{\rm shape})^{-1}=2k\log n+O(k)$.
-The improved count removes a $k^2$ prefactor, with no change
-to the complete leading constant. Broadening that family
-requires a new count and a compatible parent-pool estimate.
+The improved narrow count removes a $k^2$ prefactor.
+The subsequent [broader family](near-k-band-private-shapes.md)
+uses $k+o(k)$ factors across many bands. Its probability
+lower bound has logarithmic loss
+$2k\log k+O(k\log\log k+\log n)$.
+The [common-pool theorem](broad-band-top-parent-pool.md) supports
+all those bands without adding field slots. The complete
+coefficients become $(83726/3,9344/3,83120/3)$; raw-value
+recursion now binds. Both counting and recursive costs are
+proved for every admitted odd recursive input.
 
 The acquired source and readout operations give the following
 conditional targets:

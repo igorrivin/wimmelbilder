@@ -2204,7 +2204,23 @@ monotone on positive arguments. Its
 separates those two general statements from the logarithmic
 fixed-point existence, asymptotics and source-cost interpretation.
 
-The library now has 302 theorem-bearing modules
+[BalancedBandWords](Wimmelbilder/BalancedBandWords.lean)
+constructs reflection of actual bounded integer words, identifies
+equal-sum pairs with central-sum pairs, and derives their finite
+Cauchy--Schwarz count. Its four
+[checked statements](../notes/balanced-band-words-formalization.md)
+leave prime populations, distinct-product counting, private-shape
+probability and recursive work to the ordinary proofs.
+
+[BroadBandLedger](Wimmelbilder/BroadBandLedger.lean)
+derives the child-parameter cube brackets, proves that the
+raw-value threshold dominates both other comparisons, and
+identifies 30378 as the least natural strict comparison constant.
+Its three [checked statements](../notes/broad-band-ledger-formalization.md)
+concern the supplied finite ledger. The acquired source,
+probability and complete expected-work proof remain ordinary.
+
+The library now has 304 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

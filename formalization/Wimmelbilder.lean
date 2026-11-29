@@ -300,3 +300,5 @@ import Wimmelbilder.RetunedShapeLedger
 import Wimmelbilder.BinaryTraceMask
 import Wimmelbilder.SeparateCharacterLedger
 import Wimmelbilder.AcquisitionBudgetMinimax
+import Wimmelbilder.BalancedBandWords
+import Wimmelbilder.BroadBandLedger

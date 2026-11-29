@@ -28680,3 +28680,158 @@ The [transport proof](../notes/private-shape-square-part-transport.md)
 reuses the checked squaring-fiber equivalence. Both coordinate
 factorizations remain charged, and no new source rate follows
 from the transport alone.
+
+## 355. Broader private shapes and a smaller complete bound
+
+The private coordinates need not use primes from a single band.
+Allowing their band assignments to vary gives more useful shapes
+at the same maximum coordinate height. The public field pool can
+support those assignments without increasing its number of fields.
+Together these facts give the complete expected bound
+
+$$
+ L_N[1/3,C_{\rm broad}],\qquad
+ C_{\rm broad}=\frac{83120/3}{1-1471^{-1/3}},\qquad
+                    30377<C_{\rm broad}<30378.
+$$
+
+Here $L_N[\alpha,c]=
+\exp((c+o(1))(\log N)^\alpha(\log\log N)^{1-\alpha})$.
+All smaller-input factorizations, unsuccessful attempts and the
+original certificate remain charged. The growth exponent is still
+one third. The improvement concerns the actual accepted family
+and its attempt count.
+
+Keep $\kappa=4504$, $q_*=4097$, $b_0=100$, and the degree,
+field law and cutoffs of Section 351. Write
+$k=\kappa d$, $e=e_0$ and $Y=2^e$. The
+[common-pool argument](../notes/broad-band-top-parent-pool.md)
+extends to every dyadic parent band in
+$(2^{\lceil e/4\rceil},2Y]$, retaining the first child
+cutoff $Y_1$. Each parent remains larger than every child
+prime. In the normalized incoming count, the parent band's
+size cancels its point weight. The existing second moment
+therefore applies uniformly. A union over $O(n)$ bands
+is paid by the same $J=2^{\mathrm{bitlength}(n)^2}$ fields.
+With probability $1-o(1)$, each band contains at least
+$2^a/(100e)$ good unit primes.
+
+The counting argument has an explicit finite core. Let
+
+$$
+ \ell=\mathrm{bitlength}(k),\quad
+ m=2\left\lceil\frac{k+\lceil k/\ell\rceil}{2}\right\rceil,
+ \quad
+ t=\left\lfloor\frac{k(e+1)}m\right\rfloor-1,
+$$
+
+$$
+ H=\left\lfloor\frac{e-t-1}{2}\right\rfloor,\qquad Q=2H+1.
+$$
+
+Here $H$ denotes a band half-width. The program checks the
+integer guards in the [schedule proof](../notes/near-k-band-private-shapes.md);
+they eventually hold and use the existing finite backup otherwise.
+For the retained parameters,
+$m=k+O(k/\log k)$ and $Q/e\sim1/\ell$.
+
+Use ordered words of $m$ band indices in $[t-H,t+H]$
+with sum $mt$. Reflection of half a word, followed by
+Cauchy--Schwarz, gives at least $Q^m/(mH+1)$ such words.
+For actual words of length $j$ and width $W$, the checked
+Lean statement is:
+
+```lean
+theorem balanced_band_word_count (j W : ℕ) :
+    (W + 1) ^ (2 * j) ≤
+      (j * W + 1) * (balancedBandPairs j W).card
+```
+
+Apply it with $j=m/2$ and $W=2H$. This is a count of
+actual finite words; no central-coefficient estimate is assumed.
+Choose distinct good primes in their indicated bands and
+divide by the exact $m!$ ordered representations of each
+product. With $\gamma=Q/(400e)$, the resulting set
+$\mathcal S$ satisfies
+
+$$
+ |\mathcal S|>
+ \frac{(2Y)^k\gamma^m}{2(mH+1)m!},
+ \qquad \max\mathcal S\le(2Y)^k.
+$$
+
+This count is used only in the proof. The algorithm keeps
+its uniform private unit and never enumerates $\mathcal S$.
+
+The same probability argument must work for recursive operands,
+which need not be semiprime. For odd $N$, put $h=2^{\omega(N)}$.
+The good-prime populations eventually exceed $2hm^2$:
+preprocessing gives $\omega(N)\le\log N/\log B=o(\log Y)$.
+At least $|\mathcal S|^2/h$ ordered pairs have the same
+square class; at most $|\mathcal S|^2/(2h)$ share a prime.
+The remaining quotients are distinct, and their primitive
+pairs are unique shortest lattice vectors up to sign.
+Every unit square has exactly $h$ roots, so the factor
+$h$ cancels. The unchanged private-unit proposal has
+counted-shape probability greater than
+$|\mathcal S|^2/(2N)$.
+
+Using the exact height remainder
+$(2Y)^{2k}/N>1/(16\cdot4^k)$, the program may use the
+conservative rational lower bound
+
+$$
+ p_{\rm broad}
+ =\frac{\gamma^{2m}}{256\,4^k(mH+1)^2(m!)^2}.
+$$
+
+Its integer description and construction have polynomial bit cost.
+The probability and cost proofs give
+
+$$
+ \log p_{\rm broad}^{-1}
+ =2k\log k+O(k\log\log k+\log n)
+ =\left(\frac{2\kappa}{3}+o(1)\right)\Lambda_b.
+$$
+
+The former coefficient was $2\kappa$. Acceptance now allows
+at most $2k$ distinct prime factors per coordinate in the
+broad range. There are at most $4k$ top requests, paid by
+the existing search-error budget. All acceptance and subsequent
+public computation depend on a saved private root only through
+its square, preserving its full conditional root fiber.
+
+The [complete cost proof](../notes/broad-band-descent-ledger.md)
+sets the actual attempt cap to
+$\lceil32(\mathscr C+1)/p_{\rm broad}\rceil$, where
+$\mathscr C$ is the original column ceiling. Its coefficients are
+
+$$
+ r=101,\qquad s=\frac{9341}{3},\qquad v=24592,\qquad
+ (a_0,a_1,a_2)=
+ \left(\frac{83726}{3},\frac{9344}{3},\frac{83120}{3}\right).
+$$
+
+The two child caps remain $\lceil\sqrt{2N}\rceil$ and
+$\lceil N^{1/1471}\rceil$. Hence the strict comparison threshold is
+
+$$
+ \max\left\{\frac{83726}{3},
+       \frac{9344/3}{1-2^{-1/3}},
+       \frac{83120/3}{1-1471^{-1/3}}\right\}=C_{\rm broad}.
+$$
+
+For $P(C)=1471(3C-83120)^3-(3C)^3$,
+$P(30377)=-567094459190$ and $P(30378)=208105226320$.
+The other two thresholds are below 30377.
+Every fixed $C>C_{\rm broad}$ bounds the same program,
+so the endpoint follows by the existing limit-superior argument.
+Raw-value recursion now determines the largest term.
+The next improvement in this construction should reduce its
+paid acquisition cost.
+
+The central-word identity and the
+[three finite ledger comparisons](../notes/broad-band-ledger-formalization.md)
+are Lean-checked. The prime populations, product count,
+probability composition and complete recursive complexity
+are ordinary proofs in the linked notes.

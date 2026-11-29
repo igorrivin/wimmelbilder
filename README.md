@@ -126,14 +126,20 @@ sets $\kappa=12004$ and pays the changed child cap $N^{1/3922}$,
 giving $L_N[1/3,C_{12004}]$ with
 $C_{12004}=24120/(1-2^{-1/3})<116918$.
 The [separate character estimates](notes/rational-character-range-retuning.md)
-now permit $\kappa=4504$ and descent ratio $4097$. Repricing the
-changed raw child cap $N^{1/1471}$ gives the stronger complete bound
+permit $\kappa=4504$ and descent ratio $4097$. Repricing the
+changed raw child cap $N^{1/1471}$ gives
 $L_N[1/3,C_{4504}]$, where
 $C_{4504}=9120/(1-2^{-1/3})<44208$.
+The [broader private-shape construction](notes/broad-band-descent-ledger.md)
+then lowers the complete bound to $L_N[1/3,C_{\rm broad}]$, where
+$C_{\rm broad}=(83120/3)/(1-1471^{-1/3})<30378$.
+One shared field pool supports the enlarged prime ranges, and a
+proved product-count bound reduces the number of private attempts.
 The original certificate and readout are fully
 charged, together with all field acquisition, failed searches and
 recursive calls. This lowers the explicit leading constant; the
-one-third growth exponent remains the same.
+one-third growth exponent remains the same. Raw-value acquisition
+now determines the largest term in this bound.
 
 Square certification now has a [shared-atom replacement](notes/s-unit-relation-readout.md).
 Signed descent cancels all good large ideal valuations exactly. An acquired

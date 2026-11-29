@@ -439,6 +439,24 @@ removes repeated even valuations at polynomial cost after the
 existing coordinate factorizations and preserves the conditional
 root law; it supplies no density or parent-pool estimate by itself.
 
+The enlarged-family step is now complete. The
+[near-$k$ band count](near-k-band-private-shapes.md) supplies
+probability at least $\exp(-(2+o(1))k\log k)$, and the
+[shared parent pool](broad-band-top-parent-pool.md) covers all
+its bands under the original field law. Neither argument
+enumerates the prime products. Their
+[complete recursive ledger](broad-band-descent-ledger.md) is
+$(83726/3,9344/3,83120/3)$ and closes at
+$C_{\rm broad}=(83120/3)/(1-1471^{-1/3})<30378$.
+The critical term is now the number and cost of raw-value
+factorizations, rather than the coordinate-factorization term.
+The next concrete comparison is a smaller proved proposal-density
+cap or a shared arithmetic evaluation replacing those calls.
+Any change must retain the conditional field and private-root laws.
+This completed source improvement retains the one-third exponent;
+the separate matrix-source target above remains an alternative
+route to a smaller growth rate.
+
 The [shared-atom S-unit construction](s-unit-relation-readout.md)
 now replaces square certification and avoids expanding signed row
 products. Literal cancellation gives a finite rank bound; the actual
