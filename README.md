@@ -125,6 +125,11 @@ A further [private-shape retuning](notes/minimal-shape-parameter-retuning.md)
 sets $\kappa=12004$ and pays the changed child cap $N^{1/3922}$,
 giving $L_N[1/3,C_{12004}]$ with
 $C_{12004}=24120/(1-2^{-1/3})<116918$.
+The [separate character estimates](notes/rational-character-range-retuning.md)
+now permit $\kappa=4504$ and descent ratio $4097$. Repricing the
+changed raw child cap $N^{1/1471}$ gives the stronger complete bound
+$L_N[1/3,C_{4504}]$, where
+$C_{4504}=9120/(1-2^{-1/3})<44208$.
 The original certificate and readout are fully
 charged, together with all field acquisition, failed searches and
 recursive calls. This lowers the explicit leading constant; the

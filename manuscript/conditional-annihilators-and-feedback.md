@@ -28298,3 +28298,125 @@ Direct sums retain constant multiplicities. A useful tensor
 construction must therefore acquire a representation that
 changes these multiplicities at a proved paid rate; the
 existence of the universal matrices does not provide it.
+
+## 351. Separate character moments lower the complete descent constant
+
+The rational and algebraic sides of the descent do not need the same
+character estimate. The rational side needs a polynomial weighted
+half-moment. The algebraic side must also retain its exponential saving.
+Using different moments for these two purposes lowers the complete
+constant from Section 348.
+
+Here is the change in the character argument. Normalize a smooth
+exponential sum by its actual smooth count and consider reduced
+fractions with denominators in $(R,2R]$. There are at most $4R^2$
+such fractions. Harper's large-value estimate applies above
+$\delta_0=x^{-1/1000}$ and, in the retained saddle range, has
+large-value exponent at most $221/100$. For any fixed
+$\nu>221/100$, integration gives
+
+$$
+ \sum_\theta |S(\theta)|^\nu
+ \ll_\nu 4R^2x^{-\nu/1000}+(\log x)^4.
+$$
+
+Spacing only requires $4R^2\le x$. The small values require
+$4R^2x^{-\nu/1000}=O(1)$. These are separate conditions;
+the former sufficient restriction $8R^2\le x^{1/1000}$ was
+stronger than needed. Gauss sums, orthogonality and Hölder
+then give dyadic primitive character energy
+$O((\log x)^4R^{1-4/\nu})$. The binary-block argument for
+endpoint maxima retains only the existing logarithmic losses.
+
+Take $\nu_r=8/3$ for the rational side and keep $\nu_F=12/5$
+for the algebraic side. Their conductor tails are now
+$R^{-1/2}$ and $R^{-2/3}$. At the actual conductor ceiling,
+the rational weighted sum costs one further logarithm:
+
+$$
+ M_a=\sum_{r\le K_{\max}}\sqrt r\,a(r)\le D^C,
+ \qquad
+ M_b=\sum_s\sqrt s\,b(s)\le D^C\epsilon_F^{1/24},
+ \qquad \epsilon_F=e^{-cD^{1/4}}.
+$$
+
+The common-determinant convolution uses these two bounds.
+Its exceptional parent-band term changes from
+$D^CM_bU_0^{-2/3}$ to $D^CM_bU_0^{-1/2}$, which is still
+absorbed by $D^CM_b$. The rational-principal term uses only
+the unchanged algebraic estimate. Thus the required exponential
+saving survives throughout the second-moment proof.
+
+The rational endpoint ratio is at most
+$12/(\kappa-7/2)+o(1)$. Its new permitted cutoff is
+$(8/3)/1000=1/375$. The choice $\kappa=4504$ has the strict
+margin
+
+$$
+ \frac1{375}-\frac{24}{9001}=\frac1{375\cdot9001}>0.
+$$
+
+Set the executable descent ratio to $q_*=4097$ and retain
+$b_0=100$. Every scale, shape cap and proposal cap uses these
+actual new constants. With
+
+$$
+ \eta=\frac{\log4}{3\log4097},\qquad
+ A=D^{\eta+o(1)},\qquad
+ \delta=\frac13-6\eta
+        =\frac{\log(4097/4096)}{3\log4097}>
+          \frac1{159783},
+$$
+
+the proxy moment retains a fixed positive decay exponent.
+The analytic choice $m=\lceil2^{21}A\rceil$ gives failure
+$D^{-10A}$ after the retained correction of the centering
+estimate. It adds no executed loop. The finite-pattern
+conditions, baseline and incoming failure bounds, and the
+actual square-root propagation recurrence all retain strict
+asymptotic margins.
+
+The raw operands now obey
+
+$$
+ |F(P)|<N^{153/225200}<N^{1/1471}.
+$$
+
+Use the actual cap $\lceil N^{1/1471}\rceil$, alongside the
+unchanged rational cap $\lceil\sqrt{2N}\rceil$. Repricing all
+failed proposals, fields, states, original certificates and
+recursive calls gives
+
+$$
+ (a_0,a_1,a_2)=(33914,9120,33712).
+$$
+
+The complete comparison is therefore
+
+$$
+ C>\max\left\{33914,\,
+      \frac{9120}{1-2^{-1/3}},\,
+      \frac{33712}{1-1471^{-1/3}}\right\}.
+$$
+
+The first and third terms are below $40000$. The middle term,
+denoted $C_{4504}$, satisfies $44207<C_{4504}<44208$ by
+exact cube comparisons. Every fixed $C>C_{4504}$ bounds the
+same newly specified program. Taking the infimum of those
+limit-superior bounds gives
+
+$$
+ \mathbb E T_N\le
+ \exp\!\left((C_{4504}+o(1))(\log N)^{1/3}
+                              (\log\log N)^{2/3}\right).
+$$
+
+The [full range and cost proof](../notes/rational-character-range-retuning.md)
+checks the source formulas and their dependencies, including
+the primary character estimate and the existing concentration repair.
+The [finite Lean companion](../notes/separate-character-ledger-formalization.md)
+proves the exact natural cutoff $\kappa\ge4504$ and that all three
+supplied ledger comparisons hold exactly for integers $C\ge44208$.
+The analytic construction, its probability estimates and complete
+expected cost remain ordinary mathematics. This lowers the complete
+leading constant while retaining the one-third growth exponent.

@@ -16,7 +16,8 @@ $L_N[\alpha,c]=\exp((c+o(1))(\log N)^\alpha(\log\log N)^{1-\alpha})$.
 | One uniformly closed recursive program | $L_N[1/3,10^{13}]$ | $O((n/\log n)^{1/3})$ |
 | [Smaller field pool, fully repriced](reduced-pool-bootstrap-cost.md) | $L_N[1/3,27\,000\,000\,000]$ | Same one-third growth, smaller complete constant |
 | [Retuned descent with exact ledger closure](closed-descent-ledger-constant.md) | $L_N[1/3,C_*]$, $C_*=32880/(1-2^{-1/3})<159380$ | Same one-third growth, tighter ledger closure |
-| [Smaller private-shape parameter](minimal-shape-parameter-retuning.md) | $L_N[1/3,C_{12004}]$, $C_{12004}=24120/(1-2^{-1/3})<116918$ | Same one-third growth, strongest complete bound here |
+| [Smaller private-shape parameter](minimal-shape-parameter-retuning.md) | $L_N[1/3,C_{12004}]$, $C_{12004}=24120/(1-2^{-1/3})<116918$ | Same one-third growth, smaller complete constant |
+| [Separate rational and algebraic character estimates](rational-character-range-retuning.md) | $L_N[1/3,C_{4504}]$, $C_{4504}=9120/(1-2^{-1/3})<44208$ | Same one-third growth, strongest complete bound here |
 | Endpoint sought | $n^{O(1)}$ | A constant |
 
 The one-third bound uses the external arithmetic construction, with the

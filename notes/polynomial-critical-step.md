@@ -181,6 +181,18 @@ $L_N[1/3,24120/(1-2^{-1/3})]$, with least integer comparison
 $116918$. This reduces an actual acquisition coefficient while
 retaining the original certificate and all charged calls.
 
+The [separate character estimates](rational-character-range-retuning.md)
+now improve that complete bound to
+$L_N[1/3,9120/(1-2^{-1/3})]$, with least integer comparison
+$44208$. The rational side needs only a polynomial weighted
+half-moment, so its conductor tail may be $R^{-1/2}$ while the
+algebraic side retains $R^{-2/3}$. The changed executable choices
+are $\kappa=4504$, $q_*=4097$ and raw cap $N^{1/1471}$.
+All three complete cost terms are checked, including the larger
+analytic moment used to retain concentration. This improves the
+paid acquisition constant. Lowering the growth exponent requires
+a further change to acquisition, beyond this fixed-parameter choice.
+
 The current dense-block refinement is the
 [interleaved gcd-repair source](interleaved-gcd-repair-source.md).
 Its full $2k$ private-root law and polynomial expected source cost

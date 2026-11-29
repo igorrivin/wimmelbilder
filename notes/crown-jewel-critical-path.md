@@ -388,6 +388,20 @@ integer $\kappa$ here. A further relaxation would require a new
 character-range argument; this is not an intrinsic restriction
 on the primary estimate or on other algorithms.
 
+The [new character-range proof](rational-character-range-retuning.md)
+provides that relaxation. It uses moment $8/3$ on the rational
+side, whose truncated weighted half-moment only has to be
+polynomial, and retains moment $12/5$ on the algebraic side.
+The resulting $\kappa=4504$, $q_*=4097$ program has complete
+ledger $(33914,9120,33712)$ and raw child cap $N^{1/1471}$.
+The binding threshold becomes $9120/(1-2^{-1/3})<44208$.
+The rational-coordinate term remains binding, while all other
+terms are below $40000$. The finite cutoff and full ledger
+comparisons are [Lean-checked](separate-character-ledger-formalization.md);
+the analytic ranges and complete expected-work proof are ordinary.
+The exponent remains one third, so this completed improvement does
+not replace the useful-matrix source target.
+
 The [shared-atom S-unit construction](s-unit-relation-readout.md)
 now replaces square certification and avoids expanding signed row
 products. Literal cancellation gives a finite rank bound; the actual

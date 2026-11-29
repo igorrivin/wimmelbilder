@@ -286,6 +286,17 @@ Its complete coefficients are $(73484,24120,73282)$, giving
 $L_N[1/3,24120/(1-2^{-1/3})]$ with least integer comparison
 $116918$. All dependent ranges and costs are rechecked.
 
+The [separate character-range proof](rational-character-range-retuning.md)
+then permits $\kappa=4504$, $q_*=4097$ and raw cap
+$N^{1/1471}$. Its complete ledger $(33914,9120,33712)$ gives
+$L_N[1/3,9120/(1-2^{-1/3})]$, with least integer comparison
+$44208$. The rational conductor tail is weakened only where a
+polynomial truncated half-moment suffices; the algebraic decay
+and every subsequent concentration estimate are retained.
+The [finite Lean module](separate-character-ledger-formalization.md)
+checks the cutoff and three supplied ledger comparisons.
+It does not formalize the external analytic construction.
+
 The [uniform-bootstrap criterion](uniform-exponent-bootstrap.md)
 now makes one stronger recurrence explicit. Polynomial multiplicity
 with children of at most the square root of the current **bit length**
@@ -446,6 +457,7 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 | Independent square images → growing-degree norm-one units → exact relation | The rank requirement is $\Omega(\sqrt{n/\log n})$ at polynomial expanded height. Local candidates and full joint selection are polynomial for a canonical base, distinct images and one shared endpoint window. Exact relation readout is polynomial also in growing degree. | Independent-base field admission is at most $(20(s-1)+1)/\lvert\mathrm{QR}_N\rvert$ for $s>43$. Acquire a useful joint base-and-target source or a changed family, preserving a private-root direction and charging all work |
 | Retuned ranges → changed auxiliary cap → exact recurrence closure | $q_*=8192$, $\kappa=16384$ and moment order $\lceil1000A\rceil$ preserve the arithmetic estimates; exact closure gives $L_N[1/3,C_*]$, $C_*=32880/(1-2^{-1/3})<159380$ | The rational-coordinate call term is binding for this ledger; a growth-exponent improvement needs lower acquisition cost |
 | Smaller private shapes → rechecked conductor and value ranges → new complete ledger | $\kappa=12004$, raw cap $N^{1/3922}$ and coefficients $(73484,24120,73282)$ give $L_N[1/3,24120/(1-2^{-1/3})]$ | A further reduction of this parameter needs a revised conductor-range argument; the retained sufficient inequality is not an algorithmic lower bound |
+| Separate character moments → larger rational range → repriced recursive ledger | Rational moment $8/3$, algebraic moment $12/5$, $\kappa=4504$ and $q_*=4097$ give $L_N[1/3,9120/(1-2^{-1/3})]$ | This closes the revised conductor-range argument and lowers the complete constant below $44208$; the one-third exponent and useful-matrix acquisition task remain |
 | Actual top pair law → smaller pool → complete recurrence | The normalized top-count second moment is polynomial; an explicit subleading pool retains dense-parent coverage and closes at $L_N[1/3,27\,000\,000\,000]$ with all original readout costs | Lower the remaining complete parent and acquisition growth; the one-third exponent is unchanged |
 | Shared roots → visible relation parities → independent factor tests | The exact atom kernel acquires every seed-visible relation. A visible rank surplus of $r$ gives failure at most $2^{-r}$; reused vertex quotients have an exact forest compression. | Acquire additional arithmetic rows with a paid growth law for the seed-visible rank; repeating selected quotients requires their changed public distribution to be analyzed |
 | Public seed squares → mixed-signature atoms → compatible extra row | The quadratic family is acquired in polynomial expected work with signature $(1,m)$ and exact norm/ideal identities. A two-coordinate contraction verifies the next quadratic; degree-seven unit images cover every square with probability greater than $2/5$, with short binary-exponent descriptions. | Acquire a compatible extra independent row or useful representation, charging failed searches and noncoverage; coverage and short descriptions do not compute the exponents |

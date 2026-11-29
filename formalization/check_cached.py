@@ -311,6 +311,7 @@ MODULES = (
     'SupportTranslationFibers',
     'RetunedShapeLedger',
     'BinaryTraceMask',
+    'SeparateCharacterLedger',
 )
 
 

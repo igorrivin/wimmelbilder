@@ -2188,7 +2188,15 @@ a nonzero mask when that divisibility fails. The four
 leave the algebra-trace interpretation, bounded gcd scan, Gram
 full-span acquisition and expected work ordinary.
 
-The library now has 300 theorem-bearing modules
+[SeparateCharacterLedger](Wimmelbilder/SeparateCharacterLedger.lean)
+checks the supplied rational conductor threshold and the three
+comparisons for the separately retuned ledger. Its
+[scope note](../notes/separate-character-ledger-formalization.md)
+records the exact natural cutoff $\kappa\ge4504$ and comparison
+constant $C\ge44208$. The character estimates, acquisition costs,
+complete recursion and expected-work conclusion remain ordinary.
+
+The library now has 301 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
