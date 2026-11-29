@@ -516,7 +516,13 @@ are acquired and charged. An elementary smooth-product count first
 gives the complete full-range bound
 $\exp((3+o(1))\sqrt{\log N\log\log N})$.
 Composing the already acquired Vallée/Gentry small-square sampler with
-the same batch test improves the constant to $\sqrt6$. Its window is
+the same batch test improves the constant to $\sqrt6$. Retaining
+[disjoint prime-bin labels](separated-prime-product-density.md) now
+improves it further to $\sqrt{3/2}$. Each integer product has at most
+$2^J$ word-pair representations. This gives
+$\rho_H\ge\exp(-(1+o(1))\sqrt{\log H\log\log H})$ with a base
+of size $\exp((1/2+o(1))\sqrt{\log H\log\log H})$.
+Its window is
 $H=4\lceil N^{1/3}\rceil^2$. Every batch contains raw window draws,
 including ineligible negative residues, and the proposal law remains
 uniform on all nonzero root representatives. These are classical
@@ -527,18 +533,18 @@ The architect's next priority is a smaller window with an actually
 acquired shared sampler. For an integer $2\le H<N/2$ and the window $[-H,H)$,
 let $A_H(N)$ be the
 expected bit cost of one fresh uniform nonzero root draw. The same
-finite weighted-product proof and explicit base schedule give, as
+finite separated-product proof and explicit base schedule give, as
 $H\to\infty$,
 
 $$
  \mathbb E T_N\le
  (A_H(N)+\mathrm{poly}(n))
- \exp\bigl((3+o(1))\sqrt{\log H\log\log H}\bigr).
+ \exp\bigl((3/2+o(1))\sqrt{\log H\log\log H}\bigr).
 $$
 
 Base preparation is included in this bound. For
 $H=N^{\alpha+o(1)}$, a sampler costing
-$\exp(o(\sqrt{\log N\log\log N}))$ gives constant $3\sqrt\alpha$.
+$\exp(o(\sqrt{\log N\log\log N}))$ gives constant $(3/2)\sqrt\alpha$.
 Thus a fixed $\alpha<2/3$ with that full cost would strictly improve
 this construction. A polynomial window $H=\mathrm{poly}(n)$ and a
 polynomial expected draw cost would finish the polynomial target.
@@ -547,8 +553,11 @@ its two mixed roots
 have probability at least $2/(8H)=1/(4H)$, and a gcd reads a factor.
 No prime-base density theorem would be needed for that last implication.
 
-The operation to acquire is **selection of occupied Farey drawers with
-their correct weights**, retaining every root representative. The
+The operation to acquire is **joint weighted prefix sums over Farey
+drawers and their lattice lines**, with half-open ownership and every
+root representative retained. These sums would allow hierarchical
+unranking without listing occupied pieces. Acquiring a drawer weight
+alone must not silently assume its conditional line sampler. The
 existing proof uses a uniform populated-line margin proportional to
 $H^3/N^2$. Below $N^{2/3}$ that margin disappears. Counting a supplied
 line or polygon exactly is already available; extending that count

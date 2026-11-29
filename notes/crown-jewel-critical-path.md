@@ -15,10 +15,12 @@ one prime-base-size factor from proposal testing. The next tensor
 operation must improve the complete relation acquisition cost while
 preserving that law; the gcd readout already has constant success.
 The acquired Vallée/Gentry window sampler now composes with batching
+and the [separated-prime-bin density bound](separated-prime-product-density.md)
 to give the complete expected bound
-$\exp((\sqrt6+o(1))\sqrt{\log N\log\log N})$.
-The next quantitative checkpoint is shared occupied-region sampling
-at a smaller window with a proved total draw cost; the
+$\exp((\sqrt{3/2}+o(1))\sqrt{\log N\log\log N})$.
+The next quantitative checkpoint is shared weighted prefix counting
+over occupied regions and their lattice lines at a smaller window,
+with a proved total draw cost; the
 [cost transfer](polynomial-critical-step.md#11-square-relations-paid-sharing-and-the-next-arithmetic-contraction)
 specifies exactly which bound would improve the exponent.
 

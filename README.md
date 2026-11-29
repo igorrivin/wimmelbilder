@@ -13,9 +13,11 @@ new exponent vector and the past preserves an exact $1/2$ splitting
 probability, even after earlier failures. The
 [complete acquisition calculation](notes/batched-square-relation-acquisition.md)
 charges sampling, the tree, accepted factorizations and elimination.
-Combining it with the classical small-square sampler gives expected
-$\exp((\sqrt6+o(1))\sqrt{\log N\log\log N})$ bit work, improving
-our elementary full-range calculation while remaining above stronger
+Retaining [disjoint prime bins](notes/separated-prime-product-density.md)
+in the density proof limits each product to $2^J$ representations.
+Combined with the classical small-square sampler, this gives expected
+$\exp((\sqrt{3/2}+o(1))\sqrt{\log N\log\log N})$ bit work,
+improving our preceding composition while remaining above stronger
 classical bounds. The next tensor target is shared sampling of occupied
 lattice regions at a smaller residue window, preserving the root law.
 

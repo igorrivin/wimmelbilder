@@ -1,5 +1,11 @@
 # Batched acquisition of square relations
 
+The [separated-prime-bin density proof](separated-prime-product-density.md)
+now sharpens this construction's complete constant from $\sqrt6$ to
+$\sqrt{3/2}$. The batch algorithm and fresh-root law below remain the
+ones used by that improvement; Sections 4--7 retain the earlier density
+derivation for comparison.
+
 For a fixed odd semiprime $N=pq$, $p\ne q$, batching shares the cost of testing fresh square residues for smoothness. It gives a complete expected bit bound
 
 $$

@@ -18331,3 +18331,122 @@ the next shared contraction must acquire: useful smooth relations
 with controlled root probabilities and a better complete acquisition
 cost. Sampling a smooth square together with its known integer root
 does not meet this distribution condition.
+
+## 242. Retaining prime-bin labels improves the complete density bound
+
+The product count can retain more of its tensor structure. We use
+two primes from each of several disjoint bins. A product then has
+at most two assignments within each bin, instead of an arbitrary
+permutation of all its prime occurrences. This gives a stronger
+density estimate for the same acquired root sampler.
+
+Fix $R=256$ and integers $J\ge1$, $2\le H<N/2$, and $Y$ with
+$Y^{2J}\le(H-1)R^{J(J-1)}$. Define the disjoint prime sets
+
+$$
+ \mathcal F_j=\{\ell:\ell\text{ prime},\quad
+                   Y/R^{j+1}<\ell\le Y/R^j\},\qquad 0\le j<J.
+$$
+
+Put $h_j=|\mathcal F_j|$, $M=\prod_jh_j$, and use the union of
+these sets as the prime base. Check its gcds with $N$ first. In the
+remaining branch every base prime is a unit.
+
+A word chooses one prime from each bin. Partition its $M$ possible
+values by the square class of their product modulo $N$. There are
+four such classes, and each has square one. If their sizes are
+$m_0,\ldots,m_3$, then
+
+$$
+ \#\{(a,b):a,b\text{ have the same square class}\}
+       =\sum_{i=0}^3m_i^2\ge M^2/4.
+$$
+
+Every pair counted here gives a positive smooth unit quadratic residue
+$w=\prod_ja_jb_j\le H-1$. For any fixed integer $w$, unique prime
+factorization determines the two prime occurrences in each bin.
+Any other representation either keeps them assigned to the same
+words or swaps them. Consequently each product has at most $2^J$
+preimages. Equal prime occurrences only reduce that number.
+The [finite formalization](../notes/separated-prime-products-formalization.md)
+checks the coordinate matching and actual binary-swap construction;
+its scope distinguishes these finite statements from the analytic
+and complexity arguments below.
+
+Thus at least $M^2/(4\cdot2^J)$ distinct positive smooth unit
+quadratic residues lie below $H$. The acquired window has at most
+$8H$ nonzero roots, and every displayed residue contributes four.
+Its actual acceptance probability therefore satisfies
+
+$$
+                         \rho_H\ge\frac{M^2}{8H\,2^J}.
+$$
+
+The words and their hidden square classes are used only to prove
+this inequality. The algorithm samples roots using Section 241;
+it does not enumerate the words or acquire square roots of their
+products. Its fresh dependent relations retain success probability
+$1/2$ conditional on the processed past and the new residue.
+
+Here is the full public schedule. For
+$H=4\lceil N^{1/3}\rceil^2$ and
+$n_H=\mathrm{bitlength}(H)$, choose
+
+$$
+ J=\max\left(1,\left\lfloor
+       \sqrt{\frac{n_H}{\lceil\log_2n_H\rceil}}\right\rfloor\right),
+ \qquad
+ Y=\left\lfloor\bigl((H-1)R^{J(J-1)}\bigr)^{1/(2J)}\right\rfloor.
+$$
+
+Integer arithmetic computes both parameters. The radicand has
+$O(n)$ bits. The public guards $2H\ge N$, $Y\ge N$ or an empty
+bin use trial division; the estimates below show that only finitely
+many inputs enter these guards. The sieve and bin construction cost
+at most $Y\,\mathrm{poly}(n)$.
+
+Write $v=\log H$ and $t_H=\sqrt{v\log v}$. Then
+$J=(1+o(1))\sqrt{v/\log v}$, and rounding the integer root gives
+
+$$
+ 2J\log Y-J(J-1)\log R=v+o(1),\qquad
+ \log Y=(1/2+o(1))t_H.
+$$
+
+Elementary central-binomial estimates imply, for all sufficiently
+large $x$,
+$x/(4\log x)\le\pi(x)\le8x/\log x$.
+With $R=256$ this gives
+$\pi(x)-\pi(x/R)\ge x/(8\log x)$.
+The smallest bin endpoint tends to infinity, so every bin satisfies
+
+$$
+                         h_j\ge\frac{Y}{8R^j\log Y}.
+$$
+
+No prime-gap assumption is used. Multiplying these inequalities and
+retaining the exact product-budget cancellation yields
+
+$$
+ 2\log M\ge v-2J\log\log Y-O(J)=v-(1+o(1))t_H.
+$$
+
+The swap cost $J\log2$ is also $o(t_H)$. Hence
+$\rho_H\ge\exp(-(1+o(1))t_H)$, while the base size is
+$h=\exp((1/2+o(1))t_H)$. Both paid terms $h/\rho_H$ and $h^3$
+are at most $\exp((3/2+o(1))t_H)$. Including preparation,
+window sampling, rejected proposals and dense elimination, this gives
+
+$$
+ \mathbb E T_N\le
+ \exp((3/2+o(1))t_H)
+ =\exp\bigl((\sqrt{3/2}+o(1))\sqrt{\log N\log\log N}\bigr).
+$$
+
+The [complete proof](../notes/separated-prime-product-density.md)
+includes the elementary prime-counting estimates and all finite
+conventions. This sharpens Section 241 through the retained bin
+labels and the resulting smaller prime base. The classical
+Lenstra–Pomerance comparison still has the smaller constant one.
+The next acquisition target remains a narrower residue window with
+a controlled total sampling cost.

@@ -14,6 +14,9 @@ An elementary fixed-input density proof gives
 $\exp((3+o(1))\sqrt{\log N\log\log N})$ with an explicit base schedule.
 Composing the acquired classical small-square sampler improves the
 constant to $\sqrt6$, with all proposal work and rejected signs paid.
+Keeping disjoint prime-bin labels in the product count now sharpens
+that constant to $\sqrt{3/2}$. The multiplicity bound is $2^J$, and
+the new public base has $\log h=(1/2+o(1))\sqrt{\log H\log\log H}$.
 This is a fully charged classical construction, not a new general
 factoring record: the established Lenstra–Pomerance comparison has
 constant $1+o(1)$ in that exponent. The tensor question is how to
@@ -103,6 +106,34 @@ restricted shared residual normalizer, that acquisition bound is now proved
 in the supplied family size and word widths. Evaluating its retained inverse
 queries remains a separate target. This briefing makes no novelty claim.
 
+## Reading the exponent in bits
+
+Let $n$ be the bit length, so $\log N=n\log2+O(1)$. For a displayed
+leading expression $\exp(c\sqrt{\log N\log\log N})$, its base-two
+exponent is asymptotically
+
+$$
+ c\sqrt{n\log_2(n\log2)}.
+$$
+
+At $n=6000$, direct substitution into that leading expression gives:
+
+| Coefficient $c$ | Base-two exponent | Effective degree as a power of $6000$ |
+|---|---|---|
+| Earlier $\sqrt6$ | $657.87$ | $52.42$ |
+| Separated-bin $\sqrt{3/2}$ | $328.93$ | $26.21$ |
+
+These are arithmetic evaluations of the leading expressions, not
+factoring experiments or runtime predictions. The $o(1)$ term,
+polynomial overhead and finite constants are not evaluated here;
+an upper bound also does not assert a matching actual running time.
+
+In particular, $\sqrt{6000/\log6000}\approx26.26$ means
+$\exp(\sqrt{n\log n})=n^{\sqrt{n/\log n}}\approx6000^{26.26}$,
+not $2^{26.26}$. Dividing exponents does not give a ratio of runtimes:
+$2^a/2^b=2^{a-b}$. Polynomial complexity requires a degree bounded
+independently of $n$.
+
 ## Current complexity table
 
 Here $Q_N$ is the query count, and $T(n)$ is the full bit cost per query,
@@ -136,6 +167,7 @@ output bits. These symbols are local to that row.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
+| [Separated prime products](separated-prime-product-density.md) | $\exp((\sqrt{3/2}+o(1))\sqrt{\log N\log\log N})$ complete expected bit work. At window $H$, $\rho_H\ge M^2/(8H2^J)$, where $M$ is the product of the $J$ bin sizes. | Same-class pairs of words contribute at least $M^2/4$ pairs; actual integer-product fibers have at most $2^J$ elements. This stronger density proof uses a different explicit base and the same acquired sampler and dense elimination. Base construction and every rejected proposal remain charged. The finite swap/counting core is Lean-checked; the complete complexity argument is ordinary. |
 | [Shared square-relation acquisition](batched-square-relation-acquisition.md) | $T_{\mathcal F}+\widetilde O(\mathrm{poly}(n)(h/\rho_N+h^3))$ expected total bit work; $T_{\mathcal F}$ constructs the base, $h\ge1$ is its size, and $\rho_N$ is a fresh uniform unit square's smoothness probability. An explicit schedule gives $\exp((3+o(1))\sqrt{\log N\log\log N})$. | Product/remainder sharing removes one factor $h$ from the naive proposal-testing cost. Every tested dependency contains a fresh accepted row, giving exact success $1/2$ conditional on the full past and its residue. Acquisition, accepted trial divisions, elimination and the final batch are charged. This is a classical construction with an ordinary complexity proof; the linked formalization checks its arithmetic core only. |
 | [Established expected-time comparison](https://math.dartmouth.edu/~carlp/PDF/paper85.pdf) | $\exp((1+o(1))\sqrt{\log N\log\log N})$ expected bit work for every fixed input. | Lenstra–Pomerance, Theorem 10.5. This is an external unconditional comparison, not a result of this repository or a locally checked Lean complexity theorem. It is asymptotically smaller than the complete deterministic tensor bound and the elementary square-relation bound above. |
 | [Acquired small-square sampler composed with batching](batched-square-relation-acquisition.md#7-complete-composition-at-the-two-thirds-scale) | $\exp((\sqrt6+o(1))\sqrt{\log N\log\log N})$ expected total bit work for each fixed semiprime. More generally the draw-cost term is $\widetilde O(h(A_H(N)+\mathrm{poly}(n))/\rho_H)$, plus preparation and elimination. | The Vallée/Gentry sampler supplies the window $[-H,H)$ with $H=4\lceil N^{1/3}\rceil^2$. Reject zero representatives, add a fair sign, and batch raw draws before accepting positive smooth residues. A finite weighted-product bound prices $\rho_H$; no smoothness equidistribution assumption is used. This improves the preceding elementary full-range calculation, not the established general comparison. The sampling and complete complexity proofs are ordinary. |

@@ -252,6 +252,7 @@ MODULES = (
     'BoundedCarryRun',
     'BoundedResidueFiber',
     'BatchedSmoothPart',
+    'SeparatedPrimeProducts',
 )
 
 

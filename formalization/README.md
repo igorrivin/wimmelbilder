@@ -1557,7 +1557,20 @@ The [scope record](../notes/batched-smooth-part-formalization.md) separates
 these eight checked arithmetic statements from the ordinary batch-tree,
 probability, density and expected-bit-cost proofs.
 
-The library now has 241 theorem-bearing modules
+## Separated-prime product counting
+
+[SeparatedPrimeProducts](Wimmelbilder/SeparatedPrimeProducts.lean)
+derives the actual binary-swap description of integer-product fibers
+for words choosing primes from disjoint bins. Each fiber has at most
+$2^J$ elements. Finite Cauchy counting on four classes then proves
+$M^2\le4\cdot2^J\lvert V\rvert$ for the actual image of the
+same-class pair set. The
+[scope record](../notes/separated-prime-products-formalization.md)
+lists seven checked statements and leaves the CRT interpretation,
+prime-bin population, sampler and complete expected-bit-cost proof
+ordinary.
+
+The library now has 242 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
