@@ -1480,7 +1480,18 @@ basis, inverse and integer adjugate weight and pays for exact unranking;
 those algorithms and their bit costs are not encoded in this module.
 No target concentration or expected factoring bound is assumed proved.
 
-The library now has 234 theorem-bearing modules
+[IndexedCollarSlack](Wimmelbilder/IndexedCollarSlack.lean) checks the
+actual midpoint-tangent and secant formulas for one indexed collar,
+their half-open source conversion and their joint common-slack form.
+At the aligned fine index the same slack factors exactly by $N-PQ$.
+The [scope](../notes/indexed-collar-slack-formalization.md) states every
+positive-denominator guard and leaves integer ownership, fine-family
+isolation and the external prefix-count compiler ordinary. The
+[active critical step](../notes/polynomial-critical-step.md) requires a
+faster acquired contraction of this actual family; the finite encoding
+does not assume or prove polynomial counting work.
+
+The library now has 235 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

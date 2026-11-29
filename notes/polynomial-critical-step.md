@@ -1,0 +1,95 @@
+# The polynomial critical step in the original collar route
+
+**The active construction is the original collar route.** Fine collars already isolate the unique factor pair. Their explicit enumeration is expensive; the reviewed divisor-prefix engine acquires the same union's prefix counts in $2^{O(n/\sqrt{\log n})}$ bit work without enumerating its pieces. The remaining goal is a polynomial expected bound for that joint acquisition. Small final candidate mass alone does not give it.
+
+The endpoint is one finite public classical program and universal constants $C,k$ such that, for **every fixed semiprime** $N$, it returns a verified proper divisor almost surely with expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Expectation uses only internal randomness. Even inputs and perfect squares are handled first by elementary polynomial work. This endpoint is still open.
+
+## 1. Isolation is proved; numerical family acquisition is the bottleneck
+
+For distinct odd $N=pq$, $p<q$, put $n=\mathrm{bitlength}(N)$, $T=2^n>N$ and $S=\lfloor\sqrt N\rfloor$. The original [midpoint-tangent collars](tangent-secant-fourier-collars.md) partition every dyadic band $[A,2A)$ meeting a supplied integer interval $I\subseteq[2,S]$. Its endpoints have $O(n)$ bits; empty intervals return zero. For $0\le j<K$ set
+
+$$
+a=A(1+j/K),\quad b=A(1+(j+1)/K),\quad c=(a+b)/2.
+$$
+
+A piece contains odd integers $P\in I\cap[\lceil a\rceil,\lceil b\rceil-1]$, integers $1\le Q<T$, and
+
+$$
+\frac{N(2c-P)}{c^2}\le Q\le\frac{N(a+b-P)}{ab}.
+$$
+
+Include every band meeting $I$, including the band starting at $S$ if $S$ is a power of two. Half-open source ownership makes the pieces disjoint. Every target pair survives, and every candidate satisfies $|PQ-N|\le N/(4K^2)$.
+
+The [count-once construction](collar-candidate-readout.md) pays $O((K+M)\,\mathrm{poly}(n+\log K))$, including its $O(nK)$ descriptor scan, exact per-piece counts and candidate readout. Its product-window bound $M\le(1+N/K^2)N^{o(1)}$ yields $N^{1/3+o(1)}$ at $K\asymp N^{1/3}$.
+
+Instead choose the public $K=2^{\lceil n/2\rceil}$. Then $N<K^2$, so integrality forces $PQ=N$ in every retained piece. The complete union on $[2,S]$ is exactly $\{(p,q)\}$. Thus
+
+$$
+C_N(I)=\sum_{A,j}\#\mathcal C_{A,j}(I)=[p\in I],
+\qquad
+\sum_{A,j}\sum_{(P,Q)\in\mathcal C_{A,j}([2,S])}P=p.
+$$
+
+The global count $1$ is already known from the promise and cannot locate $p$. Prefix counts or the first moment can. Their $O(n)$-bit outputs do not pay for their acquisition.
+
+The polynomial moment sampler also requires its prefix moments to be acquired. Its proof for a supplied polynomial-size polygon list does not price this exponentially indexed union merely because the union has one point.
+
+## 2. What the external result already acquires for this route
+
+At the reviewed commit [`1b331929`](https://github.com/1337isnot1337/integer-factoring/tree/1b331929bb774ae8dcb8f50cdd10a3243b7c649f), [`SelectedPrefix`](https://github.com/1337isnot1337/integer-factoring/blob/1b331929bb774ae8dcb8f50cdd10a3243b7c649f/formal-appendix/SelectedPrefix.lean) constructs and evaluates a divisor-prefix query: the number of divisors $d\ge2$ with $\lfloor d/2^k\rfloor=y$. It does not assume an acquired factor. Any clipped interval $I$ is a disjoint union of at most $2n$ such binary-prefix blocks. Their descriptions have $O(n)$ bits; retain the original $N$-size schedule for every call.
+
+These counts equal the fine-collar prefix counts above. The [source/cost review](integer-factoring-half-rate-review.md) verifies that the written tables, local-state enumeration, public padding, coefficient bits and finite-alphabet machine transfer are charged. Therefore the fine-collar union has an **acquired, exact deterministic joint-prefix engine** costing
+
+$$
+2^{O(n/\sqrt{\log n})}.
+$$
+
+Polynomially many prefix calls and bisection preserve this rate. This asymptotically improves the original $N^{1/3+o(1)}$ collar readout through its required operation. It is an extensional evaluation of the indexed union, not a faster explicit generation of all $O(nK)$ pieces. The external kernel verification is recorded in the linked review; our interval-to-collar bridge is an ordinary proof, not a newly checked local complexity theorem.
+
+## 3. The one central acquisition theorem still required
+
+A clean sufficient target is one public procedure $J(N,I)$, uniform over all distinct odd semiprimes and all valid intervals $I\subseteq[2,S]$, whose output is the bit $C_N(I)$ with probability at least $2/3$ and whose expected **total** bit work is at most a fixed polynomial $P(n)$. The charge includes construction, all table or entry access, arithmetic precision, sharing, unsuccessful work and output. No prime or hidden factor-bearing interval is supplied.
+
+Fresh independent repetitions, an odd $r\ge18\ln(4n)$, and majority reduce each query error to at most $1/(4n)$. At most $n$ adaptive bisections then locate $p$ with probability at least $3/4$ per pass. Verify the resulting divisor and restart with fresh state and coins on failure. This gives expected
+
+$$
+O(n\log n\,P(n)+\mathrm{poly}(n)).
+$$
+
+The uniform all-valid-input mean bound pays wrong-history queries too; finite mean implies almost-sure termination. Correctness and cost within a call may correlate.
+
+For a constructor that shares work across queries, the weaker sufficient criterion is an **actual complete verified-output attempt**, with fixed-input success $s_N>0$ and mean charged work $\mu_N$, satisfying $\mu_N/s_N\le\mathrm{poly}(n)$. Fresh resets give that expected factoring bound. Neither criterion is presently proved for a polynomial-cost collar engine. Packaging the remaining work as one acquisition theorem does not make it routine: it may contain the full unresolved difficulty.
+
+## 4. The concrete contraction to work on next
+
+There is a compact exact indexed constraint. Put $d=K+j$ and
+
+$$
+E=NK\bigl(A(2d+1)-KP\bigr),\qquad F=A^2d(d+1)Q.
+$$
+
+Together with the physical box, oddness and prefix restriction, the original piece is exactly
+
+$$
+0\le j<K,\qquad Ad\le KP<A(d+1),\qquad
+0\le4(E-F)\le A^2Q.
+$$
+
+This exposes the shared index and common slack, but retains the nonlinear term $j^2Q$. The acquired [fixed-parent slab aggregate](fixed-slab-gram-acquisition.md) uses affine shared-index constraints; it does not count these varying collars. Fixed dimension by itself does not license its linear-polytope algorithm here.
+
+The actual rational boundaries, half-open source conversion, common-slack equivalence and aligned defect factorization are [Lean-checked](indexed-collar-slack-formalization.md). Integer ownership, fine-scale isolation, the external prefix compiler and all joint acquisition bounds remain ordinary. The checked encoding is the exact constraint to be evaluated, not a supplied counting oracle.
+
+At the fine scale, $t=K/A$ is an integer and the only bin for an integer $P$ has $j=t(P-A)$ and $a=P$. This eliminates empty indices algebraically. Its remaining row count is exactly
+
+$$
+\left\lfloor\frac NP\right\rfloor-
+\left\lfloor\frac{N-1}{P}\right\rfloor.
+$$
+
+Summing this paired jump over the prefix still requires acquisition; the existing affine-floor Euclidean recurrence does not cover a varying reciprocal denominator. The earlier paired-envelope cancellation leaves this same divisor ribbon.
+
+**Next proof target:** compress the actual selected-prefix construction and evaluation jointly, or acquire this explicit indexed constraint/paired jump with a better total bound. The external implementation's paid master exponent contains
+$E_{\mathrm{pad}}=3P_{\mathrm{top}}^9+(P_{\mathrm{top}}-1)\lambda+B+q_{\mathrm{eval}}$.
+Here $P_{\mathrm{top}},\lambda,B,q_{\mathrm{eval}}$ are public vertex-count, row-width, entry-bit and evaluator-budget parameters, not the unknown factors. Its complete row table is still written. A claimed polynomial replacement must preserve the prefix count while bounding both entry acquisition and the entire shared computation; a shorter descriptor, an unacquired tensor entry, or small output alone is insufficient. A proved intermediate reduction of the current joint-query cost is useful progress; completion requires the polynomial mean above.
+
+The other reviewed repository's [stable-transfer FPRAS](solved-conjectures-acquisition-review.md) has a precise adoption test for this same query: construct its allowed nonnegative stable transfer from $(N,I)$ in polynomial work, and prove a positive public polynomial-bit threshold with an inverse-polynomial spectral gap relative to that threshold distinguishing $C_N(I)=0$ from $1$. Then inverse-polynomial relative accuracy and failure $O(1/n)$ per adaptive query would give polynomial queries, constant whole-pass success and verified restarts. Neither the constructor nor that readout gap is acquired. Approximate Perron roots alone do not extract our coefficient, and the naive multiplication-gate polynomial already fails stability. This is a test of a tool for the same collar readout, not an additional active route.

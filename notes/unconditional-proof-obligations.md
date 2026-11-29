@@ -7,6 +7,11 @@ derivations. **The unconditional polynomial-time theorem is not proved.**
 The missing acquisition theorem below can contain the full unresolved
 difficulty; calling it one obligation does not make it a routine step.
 
+The active route is now explicitly the
+[collar joint-prefix construction](polynomial-critical-step.md).
+The selector statements below remain established alternative reductions,
+not additional stages needed to complete that collar route.
+
 ## 1. The endpoint and the dependency graph
 
 Prove that there exist **one finite public classical program** $A$ and
@@ -25,18 +30,24 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 
 | Route edge | What is already proved | What still needs a proof |
 |---|---|---|
+| Fine collar family → unique factor pair | Public $K=2^{\lceil n/2\rceil}$ gives product defect below one; disjoint ownership retains exactly $(p,q)$ | No new uniqueness estimate is needed |
+| Indexed family → joint interval count | The count equals the divisor count on $I\cap[2,\lfloor\sqrt N\rfloor]$; the external prefix constructor evaluates it in $2^{O(n/\sqrt{\log n})}$ work | Improve total acquisition to polynomial expected work |
+| Joint interval counts → factor | Polynomially many exact binary-prefix queries and final factor verification recover the unique source coordinate | Charge shared construction, failed trials and any approximate-query errors in the proposed faster procedure |
 | Public initialization → separating root | $O(n)$ public even cutoffs contain a good root; no factor is supplied to the algorithm | Nothing arithmetic is missing from this reduction |
 | Correct digit readout → factor | Gcd tests and one continuing child preserve the good root; at most $O(n)$ states | Acquire that readout with a polynomial total mean |
 | Good-chain mean → unconditional algorithm | Whole-chain caps pay every other root; fresh verified passes give expected $O(nG(n))$ | A uniform public bound $G$ derived from the actual construction |
 | Native entries → target coefficient | Every supplied rational quadratic entry on a bounded rational polygon has a polynomial-bit approximation algorithm | Acquire the original coefficient or inverse-window count jointly |
 | Tensor description → cheaper readout | Exact local tensors, shared recurrences and several finite identities are available | Construct and bound the entire requested contraction, including intermediate data |
 
-Thus the shortest current chain is
-**public roots → acquired digit or factor → one-child descent → capped passes → endpoint**.
-Its acquisition edge is open. The native inverse-window route is an
-alternative at that edge, not an additional mandatory stage.
+The active chain is
+**fine public collars → joint separating interval queries → verified
+unranking → polynomial expected total work**.
+Its acquisition edge is specified and has a complete subexponential
+constructor; its polynomial improvement is open. The earlier
+**public roots → acquired digit or factor → one-child descent → capped
+passes** chain is a separate sufficient alternative.
 
-## 2. The primary open arithmetic statement
+## 2. The alternative selector arithmetic statement
 
 Put $n=\mathrm{bitlength}(N)$, $S=\lfloor\sqrt N\rfloor$, and use
 the distinct cutoffs $B_j=\min(2^j,2\lceil S/2\rceil)$, $j\ge1$, up to the
@@ -276,8 +287,12 @@ not meet the switch criterion.
 
 The public cutoff cover and finite interpolation, progression, recurrence
 and estimator identities have Lean proofs within their linked scopes.
-Composite-ring descent, the relevant probability composition and the
-stated baseline work bounds remain ordinary proofs.
+Composite-ring descent and the relevant probability composition remain
+ordinary proofs here. The stronger
+[half-rate tensor baseline](integer-factoring-half-rate-review.md) has
+a separate external Lean machine theorem, reviewed through its pinned
+sources and independent verification record. Its explicit divisor-prefix
+constructor supplies the stronger joint fine-collar count just described.
 Neither finite algebra nor a compiler's local correctness proves the
 open acquisition bound. The acquisition bound must therefore be proved
-before composing the unconditional endpoint.
+before composing the unconditional polynomial-mean endpoint.

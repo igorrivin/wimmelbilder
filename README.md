@@ -6,7 +6,16 @@ The aim is an unconditional classical algorithm that recovers the factors of eve
 
 ## The construction
 
-The active factor-only route now has one continuing child at each step.
+The active collar route reuses exact piece counts for candidate sampling.
+Its original balance gives $N^{1/3+o(1)}$ work. At a finer public width,
+the complete collar contains only the factor pair; locating that pair
+requires joint prefix counts without scanning the exponentially many
+pieces. An external tensor constructor supplies those counts in
+$2^{O(n/\sqrt{\log n})}$ work. The
+[focused critical step](notes/polynomial-critical-step.md) states exactly
+what must become polynomial in expected total work.
+
+A separate factor-only route has one continuing child at each step.
 A normalized interpolation polynomial identifies the parity of the
 unique vanishing factor in a separating progression; its normalization
 and node readout are Lean-checked. Its scalar readout
@@ -15,7 +24,7 @@ progression. Each public root needs only $O(n)$ states. A selector with
 proved conditional mean cost $T(n)$ would give expected factoring work
 $O(n^2(T(n)+\mathrm{poly}(n)))$, with all other roots and failures
 charged by capping whole chains. The scalar has an explicitly initialized
-matrix recurrence; proving polynomial acquisition remains the next
+matrix recurrence; proving polynomial acquisition remains its
 arithmetic task. The earlier cofactor descent and its checked finite
 selection and child-transfer identities remain an alternative.
 

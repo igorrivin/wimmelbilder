@@ -85,6 +85,11 @@ polynomial of the chosen degree. A concentration theorem on a useful
 fraction of public seeds would give a polynomial expected-work bound
 without constructing the witnessing polynomials.
 
+Section 235 uses an externally verified tensor constructor to evaluate
+the fine collar family's prefix counts jointly in
+$2^{O(n/\sqrt{\log n})}$ work. It avoids a scan of the numerical
+number of pieces and gives a stronger complete collar readout.
+
 One route seeks a verified positive relation for a freshly sampled unit. Sections 2–4 construct such relations from residual prime support, and Section 5 considers coefficient-controlled acquisition. Sections 7–8 prove how a sufficient relation-acquisition probability yields expected-polynomial factorization without assuming that selected samples remain uniform. Sections 9–11 develop matrix and graph certificates and analyze a particular adaptive selector. Sections 12–13 prove exact distribution and cost laws for shared image tables. Sections 14–15 extend the certificate interface to succinct covers and compact subgroup families. Each construction retains its quantitative acquisition premise.
 
 A sufficient bounded-attempt interface is polynomial cost and inverse-polynomial success probability. More generally, fresh restarts require a polynomial ratio of mean trial cost to success probability; individual trials may be expensive. Section 24 proves this distinction and a truncation criterion. Efficient arithmetic alone does not establish the success bound.
@@ -15554,6 +15559,10 @@ that its exponent is $o(n)$. This section derives that rate for the
 same algorithm. It does not claim a new factoring construction or
 the best general upper bound.
 
+Section 235 records a stronger externally verified construction with
+logarithmic saving exponent $1/2$. The calculation here remains a
+quantitative analysis of the earlier pinned algorithm and its schedule.
+
 Use the source's parameters
 
 $$
@@ -17475,3 +17484,129 @@ set contains a sufficiently wide balanced cap. This bounds its exact
 target-pair acceptance probability by $2^{18}D^3/N$. It does not
 bound the larger bivariate feature space, changed candidate families,
 or additional factor-producing exits.
+
+## 235. A shared evaluator for the fine collar family
+
+Return to the full disjoint collar construction of Section 230, with
+source coordinates $2\le P\le S=\lfloor\sqrt N\rfloor$. Choose
+$K=2^{\lceil n/2\rceil}$ subdivisions per dyadic band. Since
+$K^2\ge2^n>N$, every retained integer pair satisfies
+
+$$
+                  |PQ-N|\le\frac{N}{4K^2}<1,
+                  \qquad\text{hence }PQ=N.
+$$
+
+Exact-product retention and half-open source ownership give one copy
+of $(p,q)$. Use every band meeting $[2,S]$, retaining the original
+tangent/secant endpoints when clipping its source range. For a source
+interval $I$, the joint fine-family count is therefore exactly
+
+$$
+ C_N(I)=\#\{d\mid N:2\le d\le S,\ d\in I\}=[p\in I].
+$$
+
+The total count is already known to be one. Locating its point requires
+the interval counts, or another separating readout; knowing the total
+does not supply a sampler for free.
+
+The external constructor below gives an acquired evaluator for this
+specific query. Decompose the clipped integer interval into at most
+$2n$ disjoint binary-prefix blocks. Its divisor-prefix routine counts
+divisors greater than one in each block. Their sum equals $C_N(I)$.
+All calls use the same input length and parameter schedule. Thus one
+interval count, and $O(n)$ such counts for binary unranking, have
+total work $2^{O(n/\sqrt{\log n})}$. The compiler never writes the
+$K$ collar pieces. This is an application of an external algorithm to
+the required joint readout, not an independent new general factoring
+bound.
+
+The [uniform half-rate theorem](https://github.com/1337isnot1337/integer-factoring/blob/e91442d3162cae7f775e008efb2ea998c4478344/formal-appendix/HalfTheorem.lean)
+in `1337isnot1337/integer-factoring` supplies one deterministic
+finite-alphabet Turing machine computing the smallest prime factor of
+every binary input $N\ge2$. Its time bound is
+
+$$
+                         2^{O(n/\sqrt{\log n})}.
+$$
+
+This is an external result, combining the proved Anthropic Appendix B
+clique evaluator with the multiplication-network reduction of Isaac
+Rudich and Louis-Martin Rousseau. The adapter constructs the actual
+input tables and pays for their representation. It improves the bound
+recorded in Section 220; it is not obtained by changing that section's
+height parameter alone.
+
+For a fixed sufficiently large $x_0$, the new schedule is
+
+$$
+ K_0=2^{x_0},\qquad g_d=2^{3d+x_0}K_d,\qquad K_{d+1}=g_d^2.
+$$
+
+Here the evaluator parameter $P$ denotes its clique size. For
+$n\ge K_0^{40}$, choose the greatest $\ell$ with $P^{40}=K_\ell^{40}\le n$ and
+put $r=2^{\lfloor\ell/2\rfloor}$. The source proves
+
+$$
+ \log_2K_d=(3x_0+6)2^d-6d-2x_0-6,
+ \qquad \log_2n\le160(3x_0+6)r^2.
+$$
+
+Its signed-table evaluator has a sufficient padding coefficient
+$e_\ell\le0.85\,2^{-\ell/2}$. An explicit integer pad replaces
+the evaluator contract's existential sufficient length. For table
+width $\lambda$ and entry-bit bound $B$, its exponent is
+
+$$
+ q_{\mathrm{pad}}=\left\lfloor\frac{P^2\lambda}{r}\right\rfloor+1+
+ C_0P^2\,\mathrm{size}(P(\lambda+B)).
+$$
+
+The constructor includes a search over $P^{3P^8}$ groupings, every
+label row and every local gate-state assignment. Its master exponent
+
+$$
+ E=3P^9+(P-1)\lambda+B+q_{\mathrm{pad}}
+ \quad\text{satisfies}\quad
+ rE\le(20004+500C_0)n.
+$$
+
+Writing the unary pad, constructing the signed tables, running the
+evaluator and compiling to a finite alphabet have a fixed polynomial
+cost in the complete encoded input. The resulting cost is therefore
+$2^{O(n/r)}=2^{O(n/\sqrt{\log n})}$. Exact divisor-prefix counts,
+with divisor one removed, give the smallest prime factor in $n$ binary
+steps. The finite initial range is absorbed in one fixed time constant.
+The [pinned source review](../notes/integer-factoring-half-rate-review.md)
+records the actual constructor, integer-width and machine interfaces;
+no scalar or table entry is assumed available for free.
+
+The independent verification record reports Lean and nanoda acceptance
+at commit `e91442d3`, with only the three standard axioms. The reviewed
+later snapshot has identical proof files and checker. This repository
+inspected those sources and records; it did not rebuild that external
+development or add it to the local Lean registry.
+
+This improves the full collar readout asymptotically from its earlier
+$N^{1/3+o(1)}$ bound, while remaining superpolynomial in $n$.
+The [focused critical step](../notes/polynomial-critical-step.md)
+keeps the remaining task on this same family: prove polynomial expected
+total acquisition for its separating interval queries, including all
+shared construction and failures. A new cost bound must follow from
+an actual evaluator; adjusting $K$ or knowing the unique total count
+does not supply it.
+
+The original indexed family has a checked compact form for that next
+contraction. Put $d=K+j$, $E=NK(A(2d+1)-KP)$ and
+$F=A^2d(d+1)Q$. Its source and vertical constraints are exactly
+
+$$
+                  Ad\le KP<A(d+1),\qquad
+                  0\le4(E-F)\le A^2Q.
+$$
+
+The [actual boundary equivalence](../notes/indexed-collar-slack-formalization.md)
+is Lean-checked, as is the aligned factorization of the slack by
+$N-PQ$. The physical integer box, oddness and prefix pins are retained
+in the ordinary compiler. This representation still contains $j^2Q$;
+it does not turn the joint query into an affine lattice-point count.

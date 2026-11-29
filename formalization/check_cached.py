@@ -245,6 +245,7 @@ MODULES = (
     'FixedSlabGram',
     'GridPolynomialCover',
     'FiniteFeatureLeverage',
+    'IndexedCollarSlack',
 )
 
 

@@ -13,6 +13,11 @@ deduction from the existing source inequalities. It sharpens the reading of
 that construction's stated subexponential bound; it is neither a new
 factoring algorithm nor a polynomial-time bound.
 
+A later [reviewed external composition](integer-factoring-half-rate-review.md)
+gives the stronger complete bound $2^{O(n/\sqrt{\log n})}$ using a
+different proved evaluator and schedule. The present note remains a
+quantitative derivation for its explicitly pinned earlier construction.
+
 The source snapshot is
 `IsaacRudich/SubexponentialDeterministicFactoring` at
 `c91cc3f4947caca8977e81a5d14244f73b5ae2b1`, locally under

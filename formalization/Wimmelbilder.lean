@@ -232,3 +232,4 @@ import Wimmelbilder.CollarGramVolume
 import Wimmelbilder.FixedSlabGram
 import Wimmelbilder.GridPolynomialCover
 import Wimmelbilder.FiniteFeatureLeverage
+import Wimmelbilder.IndexedCollarSlack

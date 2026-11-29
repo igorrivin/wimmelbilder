@@ -8,18 +8,21 @@ The endpoint is one public classical algorithm that, for **every fixed
 semiprime** $N$, returns a verified proper divisor almost surely with
 expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Only internal
 randomness is averaged. A deterministic polynomial bound also suffices.
-**This theorem has not been proved.** The active route now has a public
-root pool, an exact binary selector, and a descent with one continuing
-child. The remaining arithmetic task is to acquire a useful selector
-with a proved polynomial mean. That statement must be proved, not left
-as a standing assumption.
+**This theorem has not been proved.** The active route is the original
+collar count-and-sample construction. Reusing the piece counts gives
+$N^{1/3+o(1)}$ work. At public width $K=2^{\lceil n/2\rceil}$,
+the full disjoint family contains exactly the factor pair, so its
+prefix counts are the proper-divisor prefix counts. The reviewed
+external tensor constructor acquires these jointly in
+$2^{O(n/\sqrt{\log n})}$ work, without scanning the collar pieces.
 
-The latest completed construction evaluates rational quadratic character
-sums on arbitrary bounded rational polygons in polynomial bit work.
-Section 11 identifies the next extension and traces its consequences
-through exact prefix counts to the unconditional endpoint. The selector
-route below remains a sufficient alternative; neither route assumes
-its missing evaluation bound in the final theorem.
+The [focused critical step](polynomial-critical-step.md) states the
+remaining construction and expected-work theorem for this same family.
+The target is polynomial total acquisition of the separating prefix
+queries, including shared work and failed attempts. Total count one
+is already known and does not locate the point. Sections below retain
+the earlier derivations and alternatives; they do not add mandatory
+stages or replace this active route.
 
 ## 1. Public initialization
 
@@ -242,7 +245,8 @@ matrix-block baseline supplies the missing polynomial acquisition.
 ## 7. What the quantitative tensor route must change
 
 The [existing uniform tensor algorithm](uniform-tensor-rate.md) has
-the explicit unconditional deterministic bound
+the following explicit unconditional deterministic bound for its earlier
+schedule. Section 18 records a stronger reviewed external construction.
 
 $$
  2^{O(n/(\log n)^c)},\qquad c=\log_{16}(12/11)>0.
@@ -905,3 +909,44 @@ cannot supply the needed concentration. The full bivariate feature
 space is larger; target-free controls or a different family may also
 change the candidate set. A useful proof must establish concentration
 or a newly priced readout in one of those actual constructions.
+
+## 18. A stronger complete tensor bound and two inspected external sources
+
+The [integer-factoring source review](integer-factoring-half-rate-review.md)
+identifies a complete uniform deterministic finite-alphabet theorem with
+time $2^{O(n/\sqrt{\log n})}$. Its actual tables, local states,
+grouping search, signed arithmetic and unary padding are paid. The
+source and checker are unchanged from the independently Lean- and
+nanoda-verified proof commit. This is an external theorem, not a new
+local kernel check. It replaces Section 7's earlier rate as the complete
+tensor comparison point.
+
+The gain comes from different proved crossing pieces and a schedule
+with $\log K_\ell=\Theta(2^\ell)$ and padding coefficient
+$O(2^{-\ell/2})$. With $r=2^{\lfloor\ell/2\rfloor}$, the full
+constructor/evaluator exponent satisfies $E=O(n/r)$ and
+$r=\Omega(\sqrt{\log n})$. This is a substantive change of acquired
+operations and their cost proof, rather than extra levels in the old
+recurrence. It does not make the table construction polynomial.
+
+For the fine collar family, its prefix count is exactly a divisor
+count on the clipped source interval. At most $2n$ binary-prefix
+blocks reduce each interval to the external constructor's actual
+queries, and $O(n)$ interval bisections locate the factor. All this
+work retains the half-rate bound and avoids the numerical-$K$ loop.
+Thus the source improves the active collar readout, not only a generic
+comparison table. The next theorem must make this joint acquisition
+polynomial in expected total work, or provide a cheaper separating
+readout for the same family. See the focused note at the top.
+
+The separate [solved-conjectures review](solved-conjectures-acquisition-review.md)
+found a potentially useful way to avoid exponential transfer-state
+enumeration: a positive stable transfer is approximated through a
+polynomial-size cyclic permanent. Its actual hypotheses and output
+are essential. The ordinary Boolean multiplication-gate polynomial is
+not real stable, and the theorem returns a specified Perron root rather
+than our separating coefficient. A usable new representation must
+establish both the positivity/stability interface and the target
+readout before this becomes a factoring operation. The other inspected
+recurrence and finite-coin tools do not presently change the missing
+acquisition or fixed-input concentration theorem.
