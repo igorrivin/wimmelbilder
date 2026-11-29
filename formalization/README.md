@@ -1644,7 +1644,18 @@ refinement. The [scope record](../notes/pooled-valuation-kernel-formalization.md
 separates these eight checked statements from ideal saturation,
 refinement, integer-kernel acquisition, rank, probability and costs.
 
-The library now has 248 theorem-bearing modules
+## Actual top counts and their second moments
+
+[TopCountSecondMoment](Wimmelbilder/TopCountSecondMoment.lean)
+expands the actual weighted Boolean count, separates its diagonal,
+and derives the count's second-moment bound from the off-diagonal
+pair estimates. It also proves the centered variance identity and
+the finite deviation bound. The
+[scope record](../notes/top-count-second-moment-formalization.md)
+distinguishes these eight checked statements from the arithmetic pair
+estimates, independent field-pool coverage and complete runtime proof.
+
+The library now has 249 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

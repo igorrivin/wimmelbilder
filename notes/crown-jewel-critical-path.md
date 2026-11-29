@@ -30,6 +30,17 @@ arithmetic proof has the recorded local normalization repair. Lean
 checks the finite ideal-product and group identities, not that analytic
 theorem or the complete complexity bound.
 
+The [top-count pair estimate](top-pool-second-moment.md) now improves
+that complete construction. It gives a polynomial normalized second
+moment at each top parent, so an explicit pool with
+$\log J=o(\Lambda)$ retains the same coverage theorem. The
+[repriced complete recurrence](reduced-pool-bootstrap-cost.md) closes
+at $L_N[1/3,27\,000\,000\,000]$, with the original certificate and
+readout retained. The whole pool and all dependent caps are included.
+This removes its former positive leading pool exponent; the proposal
+density and private-shape costs still have to be lowered to change
+the one-third growth exponent.
+
 The [shared-atom S-unit construction](s-unit-relation-readout.md)
 now replaces square certification and avoids expanding signed row
 products. Literal cancellation gives a finite rank bound; the actual

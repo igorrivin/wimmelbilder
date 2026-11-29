@@ -259,6 +259,7 @@ MODULES = (
     'PrimitiveOrderIdeal',
     'SUnitRelationReadout',
     'PooledValuationKernel',
+    'TopCountSecondMoment',
 )
 
 

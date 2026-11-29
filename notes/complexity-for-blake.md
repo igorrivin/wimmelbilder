@@ -14,6 +14,7 @@ $L_N[\alpha,c]=\exp((c+o(1))(\log N)^\alpha(\log\log N)^{1-\alpha})$.
 | Local class-square factorer, extended to all integers | $L_N[1/2,1]$ | $O(\sqrt{n/\log n})$ |
 | $r$ fixed applications of the acquired recursive epoch | $L_N[1/2,2^{-r/2}]$ | Same square-root growth, smaller constant |
 | One uniformly closed recursive program | $L_N[1/3,10^{13}]$ | $O((n/\log n)^{1/3})$ |
+| [Smaller field pool, fully repriced](reduced-pool-bootstrap-cost.md) | $L_N[1/3,27\,000\,000\,000]$ | Same one-third growth, smaller complete constant |
 | Endpoint sought | $n^{O(1)}$ | A constant |
 
 The one-third bound uses the external arithmetic construction, with the
@@ -23,6 +24,16 @@ growing round count: a separate strong induction pays the whole
 recursive tree. The displayed constant is conservative and does not
 give a practical finite-size estimate. Further recursive substitution
 alone retains the parent epoch's one-third scale.
+
+The new [top-count estimate](top-pool-second-moment.md) proves
+$\mathbb E Z_p^2\le\tau_p+D^C\tau_p^2$ for the actual raw field law.
+It replaces the pool variance ceiling by a polynomial one while
+retaining the old deterministic ceiling for rejected-field losses.
+The explicit pool $J=2^{(\mathrm{bitlength}\,n)^2}$ has
+$\log J=o(\Lambda)$. The improved complete constant above uses
+the original square certificate and reconstruction, with every
+dependent cap recomputed; it does not depend on an unspecified degree
+for the alternative relation-lattice algorithm.
 
 The [S-unit readout](s-unit-relation-readout.md) now replaces the large
 square certificate. It acquires relations on the original atoms, then
@@ -230,6 +241,7 @@ output bits. These symbols are local to that row.
 
 | Component | Bound | Premise and current scope |
 |---|---|---|
+| [Top-count field pool](top-pool-second-moment.md) | $J=2^{(\mathrm{bitlength}\,n)^2}$ slots, with the same asymptotic dense-parent coverage | The actual unconditioned pair law gives a polynomial normalized second moment. Rejected-field losses retain their separate deterministic bound. All slots and dependent caps are charged; full cost is $L_N[1/3,27\,000\,000\,000]$ with the original readout. Arithmetic and complexity proofs are ordinary. |
 | [Pooled residual-ideal kernel](gcd-free-ideal-refinement.md) | Deterministic polynomial bit work in the supplied fields, atoms, row exponents and written terminal support | Integral saturation and coprime ideal refinement acquire the exact outside-support kernel without integer factorization. The acquired rank defect is monotone under genuine fresh rows; no positive expected drift is claimed. Eight finite kernel identities are Lean-checked; ideal acquisition and costs are ordinary. |
 | [Divisor-block modular transition](divisor-block-modular-kernel.md) | Expected $\exp(O(L^{2/9}(\log L)^{7/9}))=\exp(o(\Lambda))$ per rational transition at the current parameters, where $L=\log N$ and $\Lambda=L^{1/3}(\log L)^{2/3}$ | Exact geometric counts, smaller-operand factorizations and a divisor-count correction give a uniform invariant law. Initialization, improved mixing and the fixed-field predicate remain; a full joint step can retain $\exp(O(\Lambda))$ norm-factor work. Ordinary proof; no complete-bound improvement. |
 | [Shared-atom S-unit readout](s-unit-relation-readout.md) | Deterministic polynomial work in the complete atom descriptions, direct-product algebra and binary row exponents; an odd relation gives factor probability at least $1/2$ under the retained fresh private-root law. | Literal signed descent makes the represented rows S-units. Lenstra–Silverberg acquires the atom relation lattice; an integer-kernel projection gives the full row lattice. No factorial-size character primes or expanded row powers. Acquisition, rank and probability proofs are ordinary; finite product and root identities are Lean-checked. |

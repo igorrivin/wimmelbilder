@@ -8,7 +8,7 @@ Thanksgiving, 2026
 
 Let `N = pq`, where `p` and `q` are distinct odd primes, and let `n = bitlength(N)`. We consider public computations using `N` and auxiliary parameters, without being given either factor.
 
-Sections 241–250 develop the current square-relation construction.
+Sections 241–251 develop the current square-relation construction.
 Shared smoothness tests and a sparse dependency computation first
 compose with the classical small-square sampler. Section 245 changes
 the source to factored ideals and reduced class squares. A uniform
@@ -38,6 +38,10 @@ Section 250 constructs a reversible divisor-block transition for the
 rational modular window. Their next probability questions are the
 growth of the rank defect and, on the alternative sampler route,
 joint initialization and mixing with all work charged.
+Section 251 improves the complete bound to
+$L_N[1/3,27\,000\,000\,000]$. An actual top-count second-moment
+estimate reduces the field pool; the full recurrence retains and
+charges the original certificate and reconstruction.
 
 Sections 202–209 give a binomial contraction route. A public cutoff law
 produces a factor with probability at least $1/4$ when its one boundary
@@ -19543,3 +19547,143 @@ $\exp(O(\Lambda))$ at the source's permitted operand cap, and its
 mixing need not match the rational chain. These are the acquisition
 quantities to improve; no smaller complete exponent is inferred from
 one cheap rational transition.
+
+## 251. The top pair law shrinks the field pool
+
+The field pool contributes a large part of the parent cost in Section
+246. Its size was chosen using the deterministic ceiling
+$Z_p\le U\tau_p$ to infer
+$\mathbb E(Z_p/\tau_p)^2\le U$. The actual pair distribution gives
+a polynomial second-moment bound instead. This changes the acquired
+pool and lowers the complete leading constant, without changing the
+point source or the final square readout.
+
+Fix a rational environment $g$ in the common good event and an
+admissible top prime $p$. Under the original raw field law, let
+
+$$
+ X_P(F)=\mathbf1_{\{0<|F(P)|\in\mathcal S_{Y_1}\}},\qquad
+ Z_p=\sum_{P\in\mathcal A_p(g)}X_P,\qquad
+ a_P=\mathbb E X_P,\quad \tau_p=\mathbb E Z_p.
+$$
+
+The one-point estimates give
+$a_P\asymp\widehat\rho(2X_P^{\rm raw},Y_1)$ and
+
+$$
+           \tau_p\asymp
+           \frac{V_0^2\rho_p\widehat\rho(2X_0,Y_1)}{p\log B}.
+$$
+
+This mean exceeds $\exp(\Lambda)$ uniformly for all sufficiently
+large inputs: $V_0=Y_0^6$, $p\le2Y_0$, the density losses have
+logarithm $O(\Lambda)$, and $\log Y_0/\Lambda\to\infty$.
+
+For two distinct primitive points, $\Delta=|\det(P,P')|>0$.
+Before its root-conditioning step, the source's two-point proof gives
+the raw values as a mixture of odd lattice windows
+
+$$
+ W\cap\{(z_1,z_2):z_1,z_2\text{ odd},\quad
+                    z_1\equiv\eta z_2\pmod{2\Delta}\},
+ \qquad\gcd(\eta,2\Delta)=1,
+$$
+
+up to total-variation error $O(E^{-4})$. Thus no substitution of one
+for a prime in a conditioned theorem is needed. The ordinary
+smooth-indicator progression argument applies directly to this raw
+window. Its padding inequalities are no weaker without root division.
+The sharp saddle estimate
+$1-\beta\ll\log D/\log Y_1$, together with the fixed ratio bound
+for $\log Y_0/\log Y_1$, bounds the pair multiplier by a fixed
+power of $D=\log N/\log\log N$. Central strips and the distributional
+error remain negligible after normalization by both point densities.
+Consequently
+
+$$
+       \mathbb E(X_PX_{P'})\le D^C a_Pa_{P'}\qquad(P\ne P').
+$$
+
+This bound holds for every nonzero determinant. There is no additional
+rational cell estimate or independence assumption. Expanding the
+actual finite count and using $X_P^2=X_P$ gives
+
+$$
+ \mathbb E Z_p^2
+     =\tau_p+\sum_{P\ne P'}\mathbb E(X_PX_{P'})
+     \le\tau_p+D^C\tau_p^2.
+$$
+
+It follows that $\mathbb E(Z_p/\tau_p)^2\le D^{C'}$ for a fixed
+$C'$. These are expectations before field acceptance. Rejection
+cannot be assumed independent of the count.
+
+Now choose the explicit number of independent raw field slots
+
+$$
+            J=2^{m_b^2},\qquad m_b=\mathrm{bitlength}(n).
+$$
+
+It dominates every fixed power of $D$ and satisfies
+$\log J=o(\Lambda)$. The same pool proof uses Chebyshev and Markov
+to bound the fraction of top labels whose empirical normalized count
+differs from one by more than $1/4$. Its failure term is now
+$128D^{C'}/J$. The deletion of bad children and rejected fields still
+has expected normalized loss at most $\theta_N+U\rho$, using the
+original deterministic ceiling $U$. The pool therefore satisfies the
+same lower and upper count bounds on at least three quarters of all
+top labels, except with probability
+
+$$
+ \epsilon_{\mathcal G}+128D^{C'}/J+32(\theta_N+U\rho)=o(1).
+$$
+
+The average over labels avoids a union bound over the enormous top
+band. The pool is fixed before private roots are drawn, so all later
+root and rational-shape arguments are preserved. The
+[arithmetic proof](../notes/top-pool-second-moment.md) supplies the
+raw-lattice extension, normalized errors and accepted-pool inequalities.
+
+Every cap using $J$ is recomputed: field slots, columns, row attempts,
+character probes, finite interval samplers, precision and copying.
+Retain the source's original certificate and reconstruction so that
+its explicit arithmetic cost bounds still apply. The complete direct
+work and two recursive call counts then have logarithmic coefficients
+
+$$
+ (a'_0,a'_1,a'_2)=
+ (25\,789\,804\,100,\ 20\,000\,112,\ 25\,789\,803\,898)
+$$
+
+on the $\Lambda$ scale. The auxiliary inputs remain at most
+$\lceil\sqrt{2N}\rceil$ and $\lceil N^{10^{-6}}\rceil$.
+For $C_*=27\,000\,000\,000$ the three strict inequalities
+
+$$
+ a'_0<C_*,\qquad
+ a'_1+2^{-1/3}C_*<C_*,\qquad
+ a'_2+10^{-2}C_*<C_*
+$$
+
+close the same strong induction. All polynomial factors, outer
+factor-tree work and uniform lower-order terms fit its fixed slack.
+Finite exceptional inputs retain the source's persistent trial-divisor
+backup. Thus one fixed program has complete expected work
+
+$$
+                         L_N[1/3,27\,000\,000\,000]
+$$
+
+for every fixed integer input. The
+[complete recurrence calculation](../notes/reduced-pool-bootstrap-cost.md)
+charges failed searches, original root reconstruction and all actual
+auxiliary factorizations. This constant improvement uses the smaller
+pool alone; it makes no numerical-degree assumption about the separate
+relation-lattice algorithm. The one-third growth exponent is unchanged.
+
+The [finite Lean companion](../notes/top-count-second-moment-formalization.md)
+checks eight statements for the actual weighted Boolean count,
+including its diagonal expansion, second-moment inequality, variance
+identity and deviation bound. The arithmetic pair law, independent
+pool coverage and complete complexity proof in this section are
+ordinary mathematics.

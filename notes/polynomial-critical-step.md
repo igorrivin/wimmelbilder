@@ -2,6 +2,10 @@
 
 **The current construction targets square relations with a preserved conditional root law.** The acquired recursive bootstrap in Section 15 lowers its effective degree to $O((n/\log n)^{1/3})$, using the reviewed external multilevel construction. Section 16 replaces square certification by shared-atom relations and acquires an exact smooth marginal. Section 17 pools unfinished rows through an acquired residual kernel and gives a paid transition for the modular window. The next scale reduction requires a probability bound for this acquisition, with its full data and processing cost. Section 14's restricted class-square count remains an alternative. The original collar route retains its separate exact representation and the reviewed $2^{O(n/\sqrt{\log n})}$ joint prefix evaluator.
 
+Section 18 proves a reduction of the complete parent cost: the actual
+top-count second moment permits a smaller field pool, giving complete
+expected work $L_N[1/3,27\,000\,000\,000]$ with the original readout.
+
 The endpoint is one finite public classical program and universal constants $C,k$ such that, for **every fixed semiprime** $N$, it returns a verified proper divisor almost surely with expected bit work at most $C\,\mathrm{bitlength}(N)^k$. Expectation uses only internal randomness. Even inputs and perfect squares are handled first by elementary polynomial work. This endpoint is still open.
 
 ## 1. Isolation is proved; numerical family acquisition is the bottleneck
@@ -1045,3 +1049,44 @@ the present parameters, including complete smaller-input factorization.
 An improved initialization and cut-flow bound have not been supplied.
 The same field's smoothness predicate and its actual norm-factorization
 cost must be included before this becomes a joint descent source.
+
+## 18. A proved reduction of the complete field-pool cost
+
+The [unconditioned top pair estimate](top-pool-second-moment.md)
+changes one of the parent operations. For the actual count $Z_p$ at
+a fixed good environment and top parent, it proves
+
+$$
+       \mathbb E Z_p^2\le\tau_p+D^C\tau_p^2,
+       \qquad \tau_p=\mathbb E Z_p.
+$$
+
+The estimate comes from the unconditioned two-value lattice in the
+source's proof, followed by its ordinary smooth-progression bound.
+No point independence or new top-cell count is assumed. Summing the
+actual Boolean indicators gives the displayed second moment.
+
+The pool variance now uses $D^{C'}/J$. Field-rejection losses still
+use the separate deterministic ceiling $U$; replacing that loss by a
+variance estimate would be unjustified. The same dense-parent coverage
+holds for the explicit $J=2^{(\mathrm{bitlength}\,n)^2}$, whose
+logarithm is $o(\Lambda)$. This is a quasipolynomial pool, with every
+slot paid, not a polynomial-sized pool claim.
+
+The [complete cost calculation](reduced-pool-bootstrap-cost.md)
+retains the original certificate and algebraic-root reconstruction.
+All proposal, column, precision, tape and recursive-call ceilings use
+the new actual pool. The logarithmic coefficients in the complete
+recurrence may be taken as
+
+$$
+ (a'_0,a'_1,a'_2)=
+ (25\,789\,804\,100,\ 20\,000\,112,\ 25\,789\,803\,898).
+$$
+
+The same smaller inputs and strong induction then give
+$L_N[1/3,27\,000\,000\,000]$ expected total work for every fixed
+input. This is an actual reduction of the complete bound. The
+one-third exponent remains; the remaining proposal-density and
+private-shape contributions, or the fresh-row rank-defect source,
+are the next operations to improve.
