@@ -2126,7 +2126,16 @@ fraction clearing under an injective polynomial embedding. Its four
 leave generic-field identification, the quadratic primality checks,
 specialization, the norm-resultant test and all source rates ordinary.
 
-The library now has 293 theorem-bearing modules
+[PrescribedCharacterSource](Wimmelbilder/PrescribedCharacterSource.lean)
+proves pair-product and completion-value preservation, the literal
+formal-derivative identity, its exact quadratic degree, a bound of
+two bad nonzero rescalings and an acquired good choice from a larger
+finite pool. The five
+[checked statements](../notes/prescribed-character-source-formalization.md)
+leave the explicit three-square pool, character assignments, prime
+acquisition, CRT, field construction and all source rates ordinary.
+
+The library now has 294 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

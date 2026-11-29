@@ -57,6 +57,21 @@ global square certificate. The next source estimate must concern
 these actual specializations; acquiring all local rows in a field
 with zero square kernel only certifies that a restart is needed.
 
+There is now a different, fully acquired
+[prescribed-character source](prescribed-character-source.md).
+CRT lifts realize any supplied binary matrix at simple residue roots,
+in polynomial work and coefficient length, while retaining the original
+private fibers. Prescribe a rank-$k-1$ matrix with kernel
+$\langle b_*\rangle$. Its global square kernel is either zero or that
+line, so one exact square query decides the useful event. For its
+actual event probability $\rho_N$, earlier factor-exit probability
+$\rho_{\mathrm{fac}}$, and polynomial mean proposal work $\mu_N$,
+fresh restarts cost at most $\mu_N/(\rho_{\mathrm{fac}}+\rho_N/2)$.
+The remaining estimate for this variant is its new source frequency;
+there is no further separator search. The law differs from the old
+lifts, so neither a rate comparison nor an improved complete exponent
+follows from prescribing the matrix.
+
 The [whole-catalogue square-correction test](catalogue-square-correction.md)
 remains a separate acquired operation. It acquires the exact relation
 lattice on the original units, kernel helpers

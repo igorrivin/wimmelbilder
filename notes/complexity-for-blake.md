@@ -37,6 +37,8 @@ conditional targets:
 | [Finite local-character filter](local-square-character-filter.md) of acquired rank $r$ | Polynomial expected work for a polynomial-size charged prime menu; every row annihilates global squares and is evaluated from degree-four pair numerators |
 | [Ratio norm-resultant](ratio-square-specializations.md) for one nonempty selected set $J$ | Polynomial construction; degree at most $2\lvert J\rvert$ in the completion parameter and $2d$ in the root variable, with the original square event; an odd-degree rational factor is an exact certificate and supplies the root |
 | One designated ratio $U_{2j+1}/U_{2j}$ | It generates every acquired odd-degree field; the norm polynomial has parameter degree exactly two, and rational reducibility is exactly the square test |
+| [Prescribed $a\times k$ character matrix](prescribed-character-source.md) | Polynomial acquisition; coefficient bits $O(n+a\log(n+a)+\log s)$; the actual global square kernel lies in the supplied matrix kernel |
+| Prescribed kernel $\langle b_*\rangle$ | One query decides whether a nonzero global square exists; useful-square probability $\rho_N$ contributes exactly $\rho_N/2$ to success, giving $\mu_N/(\rho_{\mathrm{fac}}+\rho_N/2)$ expected work |
 | Uniform nonzero vector in the local-row kernel | Exact square rate $(2^{k-c_*}-1)/(2^{k-r}-1)$; if the remaining space is zero, there is no nonzero global relation |
 | Reaching a query with $c_*-r\le C<k-r$ with probability at least $\rho$ | Expected work at most $2^{C+2}\mu/\rho$; full filter cost is included and no extra derivative condition remains |
 | Conditional work at most $B$ per expected verified dimension decrease; probability of a nonzero global square kernel $\rho$ | Adaptive expected bound $2(\mu_0+kB)/\rho$; the new-row cost/progress law and frequency of a nonzero global square kernel still need proof |
@@ -60,6 +62,9 @@ The resultant row concerns one selected product, not enumeration of
 all $2^k$ products or a bound on useful specializations. The generic
 pair rank is exactly $k$; its proof does not give the rank at the
 actual prescribed integer parameter.
+The prescribed-matrix rows change the coefficient distribution.
+Their polynomial acquisition cost does not prove a useful-square
+rate or a complete runtime improvement.
 The cost and mean-score bounds are uniform conditional bounds over
 reached histories, with fresh full root fibers in each batch.
 Relations are projected to

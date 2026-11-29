@@ -27229,3 +27229,157 @@ unchanged. This improvement concerns the acquired polynomial
 family and single-pair factorization test; its specialization
 frequency is the next arithmetic estimate. These arguments are
 ordinary proofs.
+
+## 343. Construct the source with prescribed local characters
+
+The finite character matrix can also be chosen before the coefficient
+lifts. Let $M\in\mathbb F_2^{a\times k}$ be a supplied matrix,
+with its acquisition included in the work. Retain the original
+independent unit images $R_i$, canonical odd $0<t<2N$, and
+reference choice $r$ from Section 339. We construct new positive
+multiples of four $C_i\equiv R_i\pmod N$ for which every row of
+$M$ is an actual character at an acquired simple residue root.
+All choices use only the public images.
+
+First acquire distinct primes $\ell_1,\ldots,\ell_a\ge11$
+avoiding $2N(N+1)(t+1)$. This has deterministic polynomial cost.
+For $J_0=a+3n+10$, fewer than $3n+3$ primes divide that integer.
+The central-binomial inequalities
+
+$$
+ \frac{4^m}{2m+1}\le\binom{2m}{m}
+       \le(2m)^{\pi(2m)}
+$$
+
+give at least $J_0$ primes up to $2J_0^2$. For the upper
+inequality, each prime's valuation in the binomial coefficient
+is at most $\lfloor\log_p(2m)\rfloor$. For the count, use
+$m=J_0^2$, $2J_0^2\le2^{J_0}$ and
+$\log_2(2J_0^2+1)\le J_0+1\le J_0^2$.
+Sieve that numerical range, discard the finitely many excluded
+primes and return a proper $\gcd(\ell,N)$ whenever found.
+No factorization of the excluded product is used.
+
+At one retained prime $\ell$, let $b$ be its desired row.
+A bounded scan with Euler's criterion supplies a nonsquare $\nu$.
+Work in $\mathbb F_\ell$ and set
+
+$$
+ \lambda_j=\nu^{b_j},\qquad
+ P_\ell=-\frac2{(N+1)^{2r}(t+1)},\qquad
+ c_{2j}=1,\quad c_{2j+1}=\lambda_j,\quad
+ c_1=P_\ell\left(\prod_j\lambda_j\right)^{-1}.
+$$
+
+All these values are nonzero. Since $q_i(1)=c_i$, this forces
+$F(1)=0$ and the desired pair characters. It remains to make
+the root simple. Hold every factor outside the first pair fixed,
+write their product as $R(Y)$, and write the first pair
+coefficients as $u,v$. Rescale them to $zu,z^{-1}v$.
+For $F_z=2+Rq_{zu}q_{z^{-1}v}$, literal differentiation gives
+
+$$
+ zF_z'(1)=
+ 2R(1)u z^2+uv\bigl(R'(1)+2R(1)\bigr)z+2R(1)v.
+$$
+
+The leading coefficient is nonzero. At most two nonzero values
+of $z$ make the derivative vanish. The three squares $1,4,9$
+are distinct and nonzero modulo $\ell\ge11$, so one of three
+explicit tests gives $F_z'(1)\ne0$. This preserves the pair
+product, the root at one and every prescribed row entry.
+The finite-field scans have polynomial cost because the acquired
+primes are numerically bounded by $2J_0^2$.
+
+Combine the resulting residues at all row primes with the
+original image residues and divisibility by four. Put
+
+$$
+ Q=4N\prod_{\nu=1}^a\ell_\nu,\qquad
+ d_i\equiv0\pmod4,\quad d_i\equiv R_i\pmod N,\quad
+ d_i\equiv c_{i,\nu}\pmod{\ell_\nu},\quad 0\le d_i<Q,
+ \qquad C_i=d_i+Q(i-1).
+$$
+
+CRT acquires these integers. Because $R_i$ is a unit,
+$4\le d_i\le Q-4$, and consequently
+
+$$
+ Q(i-1)+4\le C_i\le Qi-4,\qquad
+ C_{i+1}-C_i\ge8,\qquad C_i\equiv0\pmod4,\qquad C_2>t.
+$$
+
+The translated defining polynomial remains monic Eisenstein at
+two. The same integral-unit identities, real-sign argument and
+dyadic period-four proof apply to these larger lifts. The
+derivative modulo $N$ is unchanged, since its formula depends
+only on the image residues. Thus the field, units and legal
+modular readout are acquired with all original private root
+fibres retained.
+
+At each row prime, $Y-1$ is a simple factor of $F\bmod\ell$.
+Its pair characters are precisely the supplied row. Section 340's
+denominator argument therefore proves, for the actual global
+square kernel,
+
+$$
+                              \mathcal H\subseteq\ker M.
+$$
+
+This is an inclusion, not an equality. In particular $M=I_k$
+constructs fields with $\mathcal H=0$ despite real and dyadic
+eligibility of every designated pair. A zero matrix only makes
+the chosen finite characters vanish.
+
+There is a precise one-query variant. Choose a fixed nonzero
+vector $b_*$, or acquire it in polynomial work from public data.
+Choose an index $i_*$ with $b_{*,i_*}=1$ and use the
+$k-1$ rows
+
+$$
+                    \mathbf e_j+b_{*,j}\mathbf e_{i_*},
+                         \qquad j\ne i_*.
+$$
+
+Their common kernel is $\langle b_*\rangle$. The constructed
+field therefore has either $\mathcal H=0$ or
+$\mathcal H=\langle b_*\rangle$. One product or ratio square query
+decides which. A returned root has the same conditional factor
+probability one half. For $k=1$ the matrix is empty.
+
+The complete coefficient bounds are
+
+$$
+ \log_2 Q=O(n+a\log(n+a)),\qquad
+ \log_2(1+C_i)=O(n+a\log(n+a)+\log s).
+$$
+
+The sieve, scans, three derivative tests per row, CRT, polynomial
+construction and one square query all have polynomial bit cost.
+Only the original uniform unit acquisition requires expected cost.
+Let $\rho_N$ be the probability that a complete proposal reaches
+a field with a square $A^{b_*}$, and let $\rho_{\rm fac}$ count
+the disjoint earlier factor exits. With complete mean proposal
+cost at most $\mu_N$, fresh restarts satisfy
+
+$$
+                  \mathbb E T_N
+                    \le\frac{\mu_N}{\rho_{\rm fac}+\rho_N/2}.
+$$
+
+This source realizes arbitrary finite character constraints in
+polynomial work. It changes the coefficient distribution, and no
+comparison of $\rho_N$ with the older source is asserted.
+In particular, a single query was already possible for $k=1$;
+the construction does not by itself improve the complete exponent.
+Its remaining arithmetic question is the actual square frequency
+under the specified new lifts.
+
+The [full source proof](../notes/prescribed-character-source.md)
+includes all early exits and conditioning. The
+[Lean companion](../notes/prescribed-character-source-formalization.md)
+checks the literal rescaling and derivative identities, exact
+quadratic degree, the two-bad-choice bound and existence of a
+good finite choice. Prime supply, the explicit three-square pool,
+CRT, field properties, character values and source probabilities
+remain ordinary.

@@ -47,6 +47,13 @@ factor supplies its root explicitly. This gives a polynomial-size
 family to study; its useful-specialization probability under the
 actual source law remains to be estimated.
 
+A [prescribed-character source](notes/prescribed-character-source.md)
+can now construct any supplied finite character matrix with polynomial
+coefficient lengths and acquisition work. Choosing its kernel to be
+$\langle b_*\rangle$ leaves one possible nonzero square parity, decided
+by one query. These are new coefficient lifts: their useful-square
+probability must be estimated under the changed distribution.
+
 ## The construction
 
 The starting construction samples factored ideals, squares their classes,

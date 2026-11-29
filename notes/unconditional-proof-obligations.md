@@ -47,6 +47,17 @@ The local witness cost and that source frequency remain explicit
 unproved estimates. Failed prime searches are included in the work;
 already acquired rows supply no further dimension decrease.
 
+The [prescribed-character source](prescribed-character-source.md)
+avoids separator acquisition by changing the coefficient lifts.
+It constructs any supplied finite row matrix in polynomial work.
+With kernel $\langle b_*\rangle$, one square query decides whether
+the global kernel is nonzero. The actual probability $\rho_N$ of
+reaching such a square contributes exactly $\rho_N/2$ to success;
+all source and query work has polynomial mean. The obligation for
+this explicit variant is a lower bound on $\rho_N$ under its own
+public source law. The arbitrary-matrix theorem supplies neither
+this frequency nor a comparison with the older lifts.
+
 The [generic pair calculation](generic-pair-squareclasses.md) proves
 that the square kernel is zero before specializing the completion
 parameter. It makes no density assertion for the actual source.

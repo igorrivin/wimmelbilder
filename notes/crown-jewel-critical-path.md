@@ -67,6 +67,20 @@ generic independence. The next arithmetic priority is a useful
 specialization estimate or a source construction that supplies it;
 faster local-character acquisition alone cannot create that event.
 
+The [prescribed-character construction](prescribed-character-source.md)
+now supplies another actual source. It realizes any polynomial-size
+matrix before constructing the field, using CRT and three explicit
+derivative choices at each row prime. A prescribed kernel
+$\langle b_*\rangle$ makes the global kernel either zero or this line,
+decided by one square query. Its complete mean proposal cost is
+polynomial, with all original root fibers retained. The remaining
+quantity is the useful-square probability $\rho_N$ of these new lifts:
+the square contribution to success is exactly $\rho_N/2$.
+An estimate $\rho_N\ge n^{-g(n)}$ would yield $n^{g(n)+O(1)}$
+expected work. Prescribing local rank does not prove that estimate,
+and the changed coefficient distribution has no established success
+comparison with the previous source.
+
 The catalogue path remains a second acquired route. First acquire all
 normalized quadratic units and their exact relation lattice; this is
 already polynomial in the expanded source. Next acquire the seed-parity

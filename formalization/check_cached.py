@@ -304,6 +304,7 @@ MODULES = (
     'ReferencePowerGate',
     'LocalSquareCharacter',
     'GenericSquareObstruction',
+    'PrescribedCharacterSource',
 )
 
 
