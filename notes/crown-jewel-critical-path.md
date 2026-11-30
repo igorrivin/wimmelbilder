@@ -1,5 +1,25 @@
 # Critical path to unconditional classical semiprime factoring
 
+The [deterministic parent-point compiler](deterministic-parent-point-source.md)
+now gives primitive points with $`Qa_i-rb_i=-p_i`$, rational cofactor
+one and $`0\lt |D_{ij}|\lt5P_{\max}`$ in polynomial work.
+The [calibrated common-field test](calibrated-prime-target-bound.md)
+also uses the required root $`F(r,Q)=0\bmod N`$: a primitive
+one-real degree-$`d`$ completion with at least $`(d+3)/2`$ equal-value
+points and actual global-unit ratios must satisfy
+$`N\le(2P_{\max})^d`$. The old short-parent schedule violates
+this condition, even for an arbitrary common target.
+The next construction therefore needs larger rational values, a changed
+degree or a different atom law. Full-size prime labels carrying
+independently retained original seed rows, together with genuinely
+variable point offsets, remain a concrete route.
+The [growing-degree unit reader](growing-degree-unit-interpolation.md)
+is polynomial in its expanded input; acquiring the common field,
+signature and original useful incidences is the arithmetic task.
+The [nine finite Lean claims](deterministic-parent-formalization.md)
+separate the compiler and inequalities from the ordinary global-unit
+divisibility argument.
+
 The [angular batch](angular-cluster-point-source.md) now acquires many
 distinct points in one narrow cell at $`O(m/\delta_0)`$ geometric
 proposals under the fixed eligible set's actual density promise.

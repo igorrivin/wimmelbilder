@@ -33697,3 +33697,84 @@ the conditional rational-source specialization. Its
 [thirteen Lean statements](../notes/angular-cluster-formalization.md)
 derive the actual point-fiber and occupancy estimates. Probability,
 geometry and bit work remain ordinary proofs.
+
+## 408. Deterministic parent points and the calibrated unit condition
+
+The rational point stage admits a direct construction. Supply an odd
+prime $`Q`$, $`1\le r\lt Q`$, and distinct odd primes
+$`p_i\le P_{\max}\lt Q`$. Set
+$`b_{0,i}=[r^{-1}p_i]_Q`$. Of two shifts $`b_{0,i}+kQ`$
+with the desired parity and $`k\in\{1,2,3,4\}`$, one avoids
+divisibility by $`p_i`$. For that shift define
+
+$$
+                  b_i=b_{0,i}+kQ,\qquad
+                  a_i=\frac{rb_i-p_i}{Q}.
+$$
+
+These are primitive positive points with $`a_i\lt b_i\lt5Q`$,
+$`Qa_i-rb_i=-p_i`$ and rational cofactor one. Their determinants obey
+
+$$
+       QD_{ij}=p_jb_i-p_i b_j,\qquad
+                       0\lt |D_{ij}|\lt5P_{\max}.
+$$
+
+The construction has polynomial bit work and uses only the supplied
+labels. It therefore preserves the original private product-root law.
+A label appearing in a product is not thereby assigned an independent
+root choice.
+
+The root congruence sharpens the common-field geometry. Let
+$`F`$ be an irreducible integer binary form of odd degree
+$`d=2g+1\ge3`$, with one real embedding, at least $`g+2`$ of these
+points, equal positive values $`F(P_i)=v`$ and
+$`F(r,Q)=0\bmod N`$. Put $`q=\gcd_{i<j}|D_{ij}|\gt0`$.
+In the determinant-one chart
+$`E=(r,Q)`$, $`V=(-1/Q,0)`$, write
+$`P_i=(b_i/Q)E+p_iV`$. The leading coefficient is the actual
+nonzero integer $`A=F(r,Q)`$, so $`|A|\ge N`$.
+Weighted center avoidance gives
+
+$$
+                     v\ge N\left(\frac{q}{2P_{\max}}\right)^d.
+$$
+
+There is also an exact upper bound on the target when $`F`$ is
+primitive and its ratios
+$`(a_i-b_i\alpha)/(a_j-b_j\alpha)`$ are global units.
+Each ratio generates the field, so
+$`F(P_i-ZP_j)/v`$ is its integral minimal polynomial up to sign.
+Homogenize and substitute the integer adjugate of the matrix
+with columns $`P_i,-P_j`$. This shows that $`v`$ divides
+$`D_{ij}^d`$ times every coefficient of $`F`$.
+Primitivity gives $`v\mid D_{ij}^d`$, and hence $`v\mid q^d`$.
+Combining the two bounds proves
+
+$$
+                              N\le(2P_{\max})^d.
+$$
+
+The retained short-parent schedule has
+$`P_{\max}\le2^{e_0+1}`$ and $`d(e_0+2)\lt n-1`$.
+It therefore cannot supply this completion at its retained degree,
+whatever common target is chosen. The direct point construction remains
+valid. A common-field continuation must change the rational-value
+scale, degree or atom law.
+
+For $`m`$ supplied points and $`d\ge m-1`$, integer common targets
+can be acquired by Smith normal form of the point evaluation matrix.
+Its diagonal divisibility conditions give the least positive target.
+When $`d\ge m`$, $`\gcd(r,Q)=1`$ and all $`G(P_i)`$ are units
+modulo $`N`$, a polynomial vanishing at all the points then imposes
+the root modulo $`N`$. These operations have polynomial written
+cost; the desired signature and global-unit conditions need a joint
+source construction.
+
+The [point algorithm](../notes/deterministic-parent-point-source.md)
+and [calibrated argument](../notes/calibrated-prime-target-bound.md)
+give the complete proofs, including primitive content and modular
+unit conditions. The [nine Lean statements](../notes/deterministic-parent-formalization.md)
+check the actual point arithmetic and weighted inequalities.
+The number-field divisibility argument and Smith-normal-form
+algorithm remain ordinary proofs.

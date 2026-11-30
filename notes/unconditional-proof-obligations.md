@@ -1,5 +1,23 @@
 # The remaining proof obligations for unconditional factoring
 
+The [deterministic point source](deterministic-parent-point-source.md)
+pays acquisition of primitive points for every supplied prime label.
+Its common-field continuation now has a sharper
+[necessary condition](calibrated-prime-target-bound.md):
+$`N\le(2P_{\max})^d`$ for a primitive one-real degree-$`d`$
+form with sufficiently many equal-value points and global-unit ratios.
+This follows from the actual root congruence and the ordinary
+divisibility $`v\mid q^d`$, not from an assumed small common target.
+The retained short-parent schedule violates it.
+
+The current constructive obligation is therefore a joint field source
+at a compatible rational-value scale and degree, with original useful
+seed incidences. Exact integer common-target acquisition is available
+by Smith normal form; signature, global-unit acquisition and their
+complete expected cost still need a source theorem. The
+[nine finite proofs](deterministic-parent-formalization.md) certify
+the point arithmetic and calibrated inequalities.
+
 The [capped angular sampler](angular-cluster-point-source.md) now pays
 for many clustered rational points, including exact geometric draws,
 failed proposals and full small determinant-quotient records. Its

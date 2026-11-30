@@ -1,5 +1,22 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+The rational point operation can now be deterministic: each supplied
+prime parent gives a primitive point with cofactor one and small pair
+determinants. The [compiler](deterministic-parent-point-source.md)
+preserves the supplied original product-root incidences. It does not
+create an independent root choice for each prime label.
+
+Its [common-field calibration](calibrated-prime-target-bound.md)
+forces $`N\le(2P_{\max})^d`$ for a primitive one-real equal-value
+global-unit completion with enough points. The guarded old short-parent
+schedule fails this necessary condition. Smith normal form can acquire
+compatible integer values, and a separate polynomial correction imposes
+the root modulo $`N`$; neither operation supplies the remaining
+signature or unit conditions. The next useful source must change the
+rational value scale, degree or atom construction while retaining enough
+original independent seed directions. Increasing only the common target
+does not repair this primitive global-unit case.
+
 An actual [angular point batch](angular-cluster-point-source.md) now
 keeps the rational predicate and operand cap while acquiring $`m`$
 points in one narrow cell. Its complete conditional mean is at most

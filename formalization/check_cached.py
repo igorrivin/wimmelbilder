@@ -370,6 +370,8 @@ MODULES = (
     'RealCenterValueBound',
     'PrimeTargetCubic',
     'AngularClusterSampling',
+    'DeterministicParentPoints',
+    'CalibratedCenterBound',
 )
 
 

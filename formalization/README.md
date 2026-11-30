@@ -2616,7 +2616,18 @@ acquires many points in one narrow cell under a supplied density
 promise. Compatible field values and new independent saved-root
 incidences remain separate source requirements.
 
-The library now has 359 theorem-bearing modules
+[DeterministicParentPoints](Wimmelbilder/DeterministicParentPoints.lean)
+checks five statements constructing primitive points with exact rational
+parent values, two-candidate parity selection and small nonzero
+determinants. [CalibratedCenterBound](Wimmelbilder/CalibratedCenterBound.lean)
+checks four weighted geometric statements, including the actual
+integer-multiple leading coefficient and both target-power bounds.
+The [joint scope](../notes/deterministic-parent-formalization.md)
+separates these nine proofs from source costs, private product-root
+incidence, the number-field interpretation and the ordinary
+primitive-form argument for global units.
+
+The library now has 361 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
