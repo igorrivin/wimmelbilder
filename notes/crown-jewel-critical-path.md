@@ -1,7 +1,21 @@
 # Critical path to unconditional classical semiprime factoring
 
-The [exact dyadic calculation](endpoint-dyadic-squareclasses.md) now
-removes a local obstruction in this source. Publicly choosing
+A [square-coefficient source](endpoint-square-coefficient-source.md)
+is now acquired with polynomial mean work. Sign and unit-value arguments
+prove irreducibility for every integer coefficient of the selected sign,
+so the coefficient can be chosen as an actual square. Public square
+corrections return a factor, a modular square certificate or the field
+within at most two epochs in expectation. Lifts equal to one modulo
+eight retain dyadic splitting for this wider coefficient family.
+The explicitly acquired square coordinate has zero new original
+incidence; its normalized class is the old product class.
+The next target is a useful global relation under this actual changed
+law, rather than an additional readout assumption. Twelve finite and
+algebraic claims are Lean-checked; the returned-field rate is not supplied.
+
+For the earlier coefficient law $`C\equiv2\pmod4`$, the
+[exact dyadic calculation](endpoint-dyadic-squareclasses.md)
+removes a local obstruction. Publicly choosing
 $`w_i\equiv R_i\pmod N`$ and $`w_i\equiv1\pmod4`$ preserves
 the original images and private fibers in polynomial work. All supplied
 units are then locally square at two and positive at the real place;

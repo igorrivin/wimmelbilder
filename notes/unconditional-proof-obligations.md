@@ -1,7 +1,19 @@
 # The remaining proof obligations for unconditional factoring
 
-The [modulo-four source variation](endpoint-dyadic-squareclasses.md)
-now makes every supplied endpoint unit a square in the completion at
+The [square-coefficient continuation](endpoint-square-coefficient-source.md)
+is fully acquired as a source: sign-based irreducibility allows the
+coefficient choice, and a public correction loop has at most two epochs
+in expectation. Its only retry event has at most four actual CRT root
+labels among $`\varphi(N)`$ unit labels. Collisions return modular
+certificates instead of being rejected. This does not acquire a global
+square on returned fields; the explicit new coordinate has the old
+aggregate squareclass and supplies no additional original direction.
+The required global relation rate remains separate from this source
+completion.
+
+For the earlier coefficient law $`C\equiv2\pmod4`$, the
+[modulo-four source variation](endpoint-dyadic-squareclasses.md)
+makes every supplied endpoint unit a square in the completion at
 two, at polynomial cost and with the original private fibers intact.
 The remaining global squareclasses give everywhere-unramified
 quadratic extensions. Their number is controlled by the two-rank of

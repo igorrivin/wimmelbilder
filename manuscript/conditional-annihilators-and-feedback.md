@@ -34175,3 +34175,99 @@ This statement concerns the fresh uniform scalar law. It gives no
 estimate for the canonical coefficient or an acquired structured
 choice. Such a choice with a proved useful rate remains the arithmetic
 target.
+
+## 413. A square coefficient with a complete acquisition law
+
+The endpoint polynomial is irreducible for every integer coefficient
+of the selected sign. The congruence at two used in Section 411 is
+unnecessary for this conclusion. Between the $`k+1`$ integer
+nodes the polynomial is positive and takes the value one at each node.
+In an integer factorization, each factor must therefore have the same
+sign at every node, by IVT. Its node values are all one or all minus
+one. A factor of degree at most $`k`$ is then constant. Since the
+total degree is $`2k+1`$, a nontrivial factorization is impossible.
+Primitivity and Gauss's lemma give irreducibility over $`\mathbb Q`$.
+
+This permits a different, fully acquired coefficient law. Given units
+$`R_1,\ldots,R_k`$ modulo $`N=pq`$, with $`p,q`$ distinct
+odd primes, choose independent uniform public units $`t_i`$ and set
+$`R_i'=R_it_i^2`$. An image equal to one gives an immediate
+modular square certificate. A repeated image gives
+
+$$
+                    R_iR_j=(R_jt_j/t_i)^2\pmod N.
+$$
+
+Otherwise acquire distinct CRT lifts
+$`w_0=1`$, $`0<w_i<8N`$, with $`w_i=R_i'\pmod N`$
+and $`w_i=1\pmod8`$. Compute
+
+$$
+ S=1+2\sum_i(R_i')^{-1},\qquad
+ c=\left[\left(\prod_iR_i'\right)^{-1}\right]_N,\qquad C=c^2.
+$$
+
+A proper gcd of $`S`$ and $`N`$ gives a factor; $`S=0`$
+modulo $`N`$ causes a retry. On the unit branch,
+
+$$
+ f(X)=1+c^2(X-1)\prod_i(X-w_i)^2
+$$
+
+has the acquired simple root zero modulo $`N`$. It gives the same
+one-real field and global norm-one unit ratios as before, with images
+$`R_i'`$. Known products of the $`t_i`$ transport any resulting
+modular certificate back to the original inputs.
+
+The retry probability has a uniform bound for every fixed old input
+list. Condition on all public multipliers except the first. The
+equation $`S=0`$ specifies at most one value of $`R_1'`$.
+That image is uniform on a square coset of size $`\varphi(N)/4`$,
+so
+
+$$
+             \Pr(\text{retry})\le4/\varphi(N)\le1/2.
+$$
+
+Equivalently, after clearing the acquired inverses, the failed sum
+is the actual quadratic equation $`BR_1t_1^2+2=0`$. Its constant
+term is nonzero at both odd primes, giving at most two roots at each
+and at most four CRT labels. Collisions and proper gcds only reduce
+the retry set. The source returns a factor, a modular certificate or
+the field in at most two epochs in expectation. All operands and
+expanded coefficients have polynomial bit length; exact unit sampling
+also has constant mean overhead. Every choice is public, so the
+original complete saved-root fibers are retained.
+
+The modulo-eight lifts make every unit square at every dyadic place,
+without a reciprocal Eisenstein hypothesis. The defining
+identity
+
+$$
+                  C(1-\alpha)\prod_i(w_i-\alpha)^2=1
+$$
+
+forces $`v(1-\alpha)\le0`$ there. Hence
+$`v(\eta_i-1)\ge3v(2)>2v(2)`$, and Hensel applies.
+The real place is split by positivity; odd finite places are
+unramified because the elements are global units.
+
+There is also an acquired square coordinate. Put
+$`H=\prod_i(w_i-\alpha)`$, $`b=(cH)^{-1}`$ and
+$`U=\prod_i\eta_i`$. Then
+
+$$
+ b^2=1-\alpha,\qquad b\longmapsto1,\qquad
+ cb^{2k+1}U=1,\qquad (cb)U=b^{-2k}.
+$$
+
+Thus the normalized coordinate has the old product squareclass.
+The known square does not itself supply an additional original parity.
+The [complete source proof](../notes/endpoint-square-coefficient-source.md)
+includes the monic model, norms and private-root interpretation.
+The [twelve Lean statements](../notes/endpoint-square-coefficient-formalization.md)
+prove actual signed-coefficient irreducibility, the coordinate and
+calibration identities and the finite retry-root counts. Sampling,
+mean work, Hensel and number-field interpretations retain ordinary
+proofs. A favorable global-square rate on returned fields is still
+needed for this source to improve the complete factoring bound.

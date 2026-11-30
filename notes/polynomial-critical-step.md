@@ -1,6 +1,17 @@
 # The polynomial critical step: useful relations under an acquired source law
 
-The local condition at two is now exact:
+The [structured square-coefficient law](endpoint-square-coefficient-source.md)
+now has a complete source cost: a factor, modular certificate or field
+is returned in polynomial mean work, with at most two epochs on average.
+Its sign proof removes the old coefficient congruence, and public
+modulo-eight lifts keep all supplied unit classes locally square at two.
+The acquired anchor square maps to the known square one. Its product
+identity supplies no extra original parity, so the remaining task is a
+useful global relation with proved probability under this source or a
+further acquired change.
+
+For the earlier law $`C\equiv2\pmod4`$, the local condition
+at two is exact:
 $`\sum_i e_i(w_i-w_0)/2=0\pmod2`$ for odd weights.
 The [public CRT variation](endpoint-dyadic-squareclasses.md) makes
 every weight one modulo four and removes that row without using a

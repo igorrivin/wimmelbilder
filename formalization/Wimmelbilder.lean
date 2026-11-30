@@ -367,3 +367,6 @@ import Wimmelbilder.CommonFieldEndpointSource
 import Wimmelbilder.EndpointDyadicSquareclasses
 import Wimmelbilder.EndpointIrreducibility
 import Wimmelbilder.EndpointUnitIntegrality
+import Wimmelbilder.EndpointPositiveIrreducibility
+import Wimmelbilder.EndpointSquareCoefficient
+import Wimmelbilder.EndpointSquareTransport

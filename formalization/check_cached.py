@@ -380,6 +380,9 @@ MODULES = (
     'EndpointDyadicSquareclasses',
     'EndpointIrreducibility',
     'EndpointUnitIntegrality',
+    'EndpointPositiveIrreducibility',
+    'EndpointSquareCoefficient',
+    'EndpointSquareTransport',
 )
 
 

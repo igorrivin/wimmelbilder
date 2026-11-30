@@ -2701,7 +2701,24 @@ ordinary proofs. The full cached check uses `endpoint-irred-overlay`
 before the other Mathlib overlays; standard Lake builds resolve its
 same pinned dependencies normally.
 
-The library now has 369 theorem-bearing modules
+[EndpointPositiveIrreducibility](Wimmelbilder/EndpointPositiveIrreducibility.lean)
+proves actual endpoint positivity, a general positive unit-value
+irreducibility criterion, and integer/rational irreducibility for
+every coefficient of the selected sign. It uses IVT and root counting;
+no coefficient congruence is needed.
+[EndpointSquareCoefficient](Wimmelbilder/EndpointSquareCoefficient.lean)
+checks the acquired anchor square root, its actual product identities,
+the monic-model equation and square-coefficient calibration.
+[EndpointSquareTransport](Wimmelbilder/EndpointSquareTransport.lean)
+derives the actual retry quadratic, proves it nonzero of degree at most
+two, and bounds its local roots and CRT root pairs. These twelve public
+claims support the [square-coefficient source](../notes/endpoint-square-coefficient-source.md);
+its [formal scope](../notes/endpoint-square-coefficient-formalization.md)
+keeps sampling, the mean-two-epoch law, Hensel, source costs and private
+fibers distinct from the checked statements. No favorable global-square
+rate follows merely from choosing a square coefficient.
+
+The library now has 372 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
