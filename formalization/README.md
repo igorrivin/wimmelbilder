@@ -2663,7 +2663,19 @@ to bound its square probability by $7560/\sqrt N$. Its exact raw epoch
 probability includes the specified procedure's initial gcd exits. Neither
 this module nor the audit gives a lower bound for factoring in general.
 
-The library now has 365 theorem-bearing modules
+[CommonFieldEndpointSource](Wimmelbilder/CommonFieldEndpointSource.lean)
+checks five statements for the actual endpoint polynomial: its prescribed
+values, calibrated derivative, separation of the two endpoint derivatives,
+degree and leading coefficient, and coefficient conditions for its
+reciprocal to be Eisenstein at two. The
+[scope note](../notes/common-field-endpoint-formalization.md) separates
+these finite proofs from Chinese remaindering, irreducibility, signature,
+global units, legal specialization, private-root fibers and bit work.
+The ordinary construction acquires a common field for any list of unit
+images, or returns a factor. It supplies as many units as the ambient
+unit rank; no useful-kernel probability is asserted.
+
+The library now has 366 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

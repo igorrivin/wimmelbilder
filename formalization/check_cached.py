@@ -376,6 +376,7 @@ MODULES = (
     'UniversalCubicUnitSource',
     'KnownSquareParentPoints',
     'CanonicalCubicSquareCount',
+    'CommonFieldEndpointSource',
 )
 
 

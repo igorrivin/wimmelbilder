@@ -363,3 +363,4 @@ import Wimmelbilder.PrincipalAnchorUnit
 import Wimmelbilder.UniversalCubicUnitSource
 import Wimmelbilder.KnownSquareParentPoints
 import Wimmelbilder.CanonicalCubicSquareCount
+import Wimmelbilder.CommonFieldEndpointSource

@@ -1,5 +1,16 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+The [endpoint construction](common-field-endpoint-source.md) now
+acquires all supplied unit images in one field, or returns a proper
+factor, with polynomial construction work and a simple evaluation map
+on the field branch. Its degree is
+$`2k+1`$ for $`k`$ images, and the ambient norm-one unit rank
+is exactly $`k`$. Common-field acquisition at that count is paid.
+The unresolved arithmetic is a useful relation under this actual law,
+or an extra useful direction at the same rank. A square identity alone
+does not suffice if its construction fixes the saved root: the note's
+two-node calculation exhibits that distinction explicitly.
+
 Known squares now give a paid way to change the rational-value scale.
 The [distinct-auxiliary construction](known-square-parent-lifts.md)
 acquires pairwise coprime values $`w_i=p_i\ell_i^{2e_i}`$ at

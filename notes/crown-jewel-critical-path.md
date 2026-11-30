@@ -1,5 +1,17 @@
 # Critical path to unconditional classical semiprime factoring
 
+A [common field for an arbitrary list](common-field-endpoint-source.md)
+is now acquired in deterministic polynomial work. For $`k\ge1`$
+distinct unit residues different from one, the construction returns
+a proper factor or a one-real field of degree $`2k+1`$ with
+$`k`$ norm-one units having exactly those images. It acquires a
+simple modular map and preserves the supplied original root fibers.
+The ambient unit rank is $`k`$, so the next arithmetic target is
+a useful square parity under this actual source, or additional useful
+directions without a matching rank increase. The existing cost of an
+entire square-kernel computation must also be charged for growing degree.
+The five finite polynomial certificates are Lean-checked.
+
 The [known-square point construction](known-square-parent-lifts.md)
 now raises supplied short parent values to at least
 $`L=\lceil N^{1/d}\rceil`$ using distinct small auxiliary primes.
@@ -8,9 +20,9 @@ $`O(n/d+\log(m+2))`$-bit operands and polynomial expected work.
 The weights are pairwise coprime, so the points and the prescribed root
 span the entire integer lattice. This distinction matters: a common
 auxiliary base can be removed by a lattice normalization, restoring the
-old short-value bound. The remaining common-field construction must
-acquire compatible values, a useful signature and independent original
-unit incidences together. The five finite point claims are Lean-checked;
+old short-value bound. The endpoint construction acquires compatible
+values and signature at rank equality; a relation forced by rank
+requires a stronger completion. The five finite point claims are Lean-checked;
 this operation alone changes no complete factoring exponent.
 
 The [universal cubic unit source](principal-anchor-unit-compiler.md)

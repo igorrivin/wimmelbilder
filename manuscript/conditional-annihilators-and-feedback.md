@@ -33977,3 +33977,100 @@ normalization and field interpretation remain ordinary proofs.
 The point construction meets the necessary rational-value scale;
 common-field compatibility, signature and useful relation acquisition
 still require a joint construction.
+
+## 411. An acquired common field at unit-rank equality
+
+There is now a polynomial construction of a common field for every
+list of distinct unit images. Let $`N\ge3`$ be odd and let
+$`R_1,\ldots,R_k`$, $`k\ge1`$, be distinct units modulo
+$`N`$, none equal to one. Put
+
+$$
+ w_0=1,\qquad w_i=[R_i]_N,\qquad d=2k+1.
+$$
+
+The weights are distinct positive units less than $`N`$.
+For an endpoint $`e`$ of this list define
+
+$$
+ P_e=w_e\prod_{j\ne e}w_j^2,\qquad
+ S_e=2\sum_jw_j^{-1}-w_e^{-1}\pmod N.
+$$
+
+If $`w_b`$ is the maximum, the gcd of $`w_b-1`$ with
+$`N`$ returns a proper factor or verifies a unit. On the remaining
+branch $`S_0-S_b=w_b^{-1}-1`$ is a unit. A gcd test therefore
+either returns a proper factor or selects an endpoint whose $`S_e`$
+is a unit; if $`S_0=0`$ modulo $`N`$, use the maximum.
+
+Acquire $`C_eP_e\equiv1\pmod N`$ and $`C_e\equiv2\pmod4`$
+by Chinese remaindering. Choose $`0<C_e<4N`$ at the minimum
+endpoint and $`-4N<C_e<0`$ at the maximum. Set
+
+$$
+ f_e(T)=1+C_e(T-w_e)\prod_{j\ne e}(T-w_j)^2.
+$$
+
+Every prescribed value is exactly one, while
+$`f_e(0)=0`$ and $`f_e'(0)=S_e`$ modulo $`N`$.
+The reciprocal polynomial is Eisenstein at two: its top coefficient
+is odd, every lower coefficient is even, and its constant coefficient
+$`C_e`$ is not divisible by four. Thus $`f_e`$ is irreducible.
+
+At the minimum endpoint the product is nonnegative for $`T\ge w_e`$.
+For $`T<w_e`$, its negative
+$`-(T-w_e)\prod_{j\ne e}(T-w_j)^2`$ is positive and strictly
+decreasing on $`T<w_e`$. Hence $`f_e`$ has exactly one real
+root there and none to the right. The maximum endpoint with $`C_e<0`$
+has the reflected argument. The resulting field
+$`K=\mathbb Q(\alpha)`$ has degree $`2k+1`$ and signature
+$`(1,k)`$.
+
+Its units are explicit:
+
+$$
+ \eta_i=\frac{w_i-\alpha}{1-\alpha},\qquad
+                       \eta_i\longmapsto R_i.
+$$
+
+The integer polynomial
+
+$$
+ -(1-Z)^d f_e\left(\frac{w_i-Z}{1-Z}\right)
+$$
+
+is monic, has constant coefficient $`-1`$, and annihilates
+$`\eta_i`$. Since $`\eta_i`$ generates $`K`$, it proves
+that each is a global norm-one unit. This argument does not require
+the nonmonic generator $`\alpha`$ to be integral.
+
+For a monic integral model take $`\gamma=C_e\alpha`$ and
+$`G(Y)=C_e^{d-1}f_e(Y/C_e)`$. The acquired derivative
+$`G'(0)=C_e^{d-2}S_e`$ is a unit modulo $`N`$.
+Consequently the trace-dual formula gives a valid specialization for
+any subsequently acquired integral square root, without factoring
+the discriminant or the order index.
+
+All field coefficients, unit coordinates and inverse certificates have
+polynomial bit length; the displayed coefficients have $`O(kn)`$
+bits. Gcds, Chinese remaindering and polynomial arithmetic pay the
+whole deterministic construction. All choices depend only on the
+public inputs. Thus, for $`N=pq`$ with distinct odd primes and a
+supplied joint full-fiber square-root law, the original $`4^k`$
+private choices are retained.
+No independently known square root of a prime label is assumed.
+
+The [complete proof](../notes/common-field-endpoint-source.md) also
+handles duplicate images, transports the construction to the earlier
+point coordinates, and derives the exact first square condition.
+The [five finite Lean statements](../notes/common-field-endpoint-formalization.md)
+check the actual polynomial values, derivative formulas, degree and
+reciprocal coefficient conditions. Irreducibility, real signature,
+global units, probability interpretation and bit work remain ordinary
+proofs.
+
+This construction supplies $`k`$ units in an ambient norm-one unit
+group of rank $`k`$. It acquires a shared field and the prescribed
+images at that count. A useful square parity, its frequency under this
+source, and its complete computation cost remain additional arithmetic
+questions; a rank surplus is not inferred from equality.

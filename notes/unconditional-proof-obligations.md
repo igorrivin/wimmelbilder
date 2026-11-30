@@ -1,5 +1,16 @@
 # The remaining proof obligations for unconditional factoring
 
+Arbitrary unit images can now be acquired in a
+[single one-real field](common-field-endpoint-source.md), or a proper
+factor is returned, with polynomial written work, an acquired simple map
+on the field branch and the original private fibers.
+For $`k`$ images the degree is $`2k+1`$ and the ambient unit
+rank is $`k`$. No common-field admission estimate is needed for
+this construction. What remains is a useful square parity with paid
+probability and computation, or more useful directions without raising
+the rank by the same amount. The two-node square equation is explicit;
+its modular calibration is not acquired by factoring a small determinant.
+
 The [known-square parent lifts](known-square-parent-lifts.md) acquire
 the larger rational values required by the calibrated test while
 retaining short expanded operands and the original private directions.
