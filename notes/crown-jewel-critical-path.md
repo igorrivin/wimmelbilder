@@ -1,5 +1,415 @@
 # Critical path to unconditional classical semiprime factoring
 
+The [supplied-field square kernel](polynomial-number-field-square-kernel.md)
+now has deterministic polynomial cost in the total written input,
+including growing field degree. This removes the earlier factorial
+degree charge for reading arbitrary atoms. Acquiring a useful dependency
+under an actual factoring source remains the next arithmetic task.
+
+The [public shear](random-shear-coefficient-source.md) now supplies
+equivalent forms with fewer than $`3n/4`$ bits per coefficient and
+uniform mean $`O(\log n)`$ distinct coefficient primes. Its public
+cap has constant admission, with rejected factorizations fully charged.
+The same note gives a precise sufficient class-root reader hypothesis
+and a conditional $`n^{O(1+\log\log\log n)}`$ complete-cost proof.
+That reader must work on the supplied nonreduced representation and
+its records under the stated cost bound. The reader has not been
+acquired, so this calculation does not change the complete bound below.
+
+The strongest [complete cost bound](joint-parameter-complete-descent.md)
+is now $`L_N[1/3,72935/852]`$, with leading constant between 85 and 86.
+This joint parameter change retains all source work, rejected attempts,
+recursive calls and the original reconstruction. It improves the
+leading constant; lowering the growth exponent remains the active
+arithmetic target below.
+
+The [class source on arbitrary inputs](all-order-class-source.md)
+now has polynomial expected preparation work, without factoring the
+input or its conductor. In its unpreempted experiment, each public
+square retains the full class-half fiber with probability ratio at
+most two. A public guard makes every displayed coefficient
+$`n/2+O(n/\log n)`$ bits. Optional complete coefficient records need
+only three calls at that size after source completion. The
+[semiprime source](two-discriminant-class-source.md) retains its sharper
+$`n/2+O(\log n)`$ cap and exact uniform fibers.
+The next operation is an independently acquired class half, with its
+complete cost charged. The inspected conic constructions still need
+original-discriminant data; the source and its coefficient factorizations
+do not yet acquire that operation.
+
+The [rationally calibrated square-unit family](endpoint-rational-square-calibration.md)
+now supplies an explicit global square, rather than only eligible unit
+classes. Its calibration is $`x=tB(t),\ c=B(t)^{-2}`$ with
+$`B(t)=2t^2+2t+1`$. After trial division through eleven, at
+least $`1/16`$ of input squares admit a good parameter.
+The next operation on this branch is to find $`t`$ for a
+**supplied** $`R=B(t)^2`$, using only public data. A complete
+inverter on admitted images would give expected factoring work at most
+$`32\mu_N`$, provided its complete mean cost $`\mu_N`$
+is charged on all inputs. Choosing $`t`$ first already gives its
+root and does not preserve an independent original-root comparison.
+The quartic still contains an $`n`$-bit coefficient; a smaller
+recursive operand has not been acquired.
+
+A [square-coefficient source](endpoint-square-coefficient-source.md)
+is now acquired with polynomial mean work. Sign and unit-value arguments
+prove irreducibility for every integer coefficient of the selected sign,
+so the coefficient can be chosen as an actual square. Public square
+corrections return a factor, a modular square certificate or the field
+within at most two epochs in expectation. Lifts equal to one modulo
+eight retain dyadic splitting for this wider coefficient family.
+The explicitly acquired square coordinate has zero new original
+incidence; its normalized class is the old product class.
+The next target is a useful global relation under this actual changed
+law, rather than an additional readout assumption. Twelve finite and
+algebraic claims are Lean-checked; the returned-field rate is not supplied.
+
+For the earlier coefficient law $`C\equiv2\pmod4`$, the
+[exact dyadic calculation](endpoint-dyadic-squareclasses.md)
+removes a local obstruction. Publicly choosing
+$`w_i\equiv R_i\pmod N`$ and $`w_i\equiv1\pmod4`$ preserves
+the original images and private fibers in polynomial work. All supplied
+units are then locally square at two and positive at the real place;
+their global squareclasses are everywhere unramified.
+If the constructed field's class-group two-rank is below $`k`$, a
+useful parity follows. No such bound for this actual family is known.
+The [fresh uniform lift bound](endpoint-random-lift-square-bound.md)
+shows why broad random scalar lifts do not supply it: for fixed weights,
+their useful probability is at most
+$`c\,2^{591k+472}(\Lambda+1)^{10}/\sqrt T`$, with the explicit
+coefficient-height bound $`\Lambda`$ in that note.
+For $`T=N`$ and $`k=O(\log n\,\log^{\ast}n)`$, this is too
+small for the desired slow-growth expected-work bound.
+This statement does not estimate the canonical scalar choice.
+The next arithmetic construction must choose useful global relations
+with a paid rate while retaining the original root law.
+
+A [common field for an arbitrary list](common-field-endpoint-source.md)
+is now acquired in deterministic polynomial work. For $`k\ge1`$
+distinct unit residues different from one, the construction returns
+a proper factor or a one-real field of degree $`2k+1`$ with
+$`k`$ norm-one units having exactly those images. It acquires a
+simple modular map and preserves the supplied original root fibers.
+The ambient unit rank is $`k`$, so the next arithmetic target is
+a useful square parity under this actual source, or additional useful
+directions without a matching rank increase. For
+$`k=O(g(n)\log n)`$, testing the $`2^k`$ products individually
+costs $`n^{O(g(n))}`$. An inverse-$`n^{O(g(n))}`$ useful rate
+would therefore close that expected-work target.
+The five finite polynomial certificates are Lean-checked. Five further
+[field-algebra theorems](endpoint-field-algebra-formalization.md) now
+derive actual integer/rational irreducibility and actual global units
+in the integral closure. They verify the acquired algebraic structure;
+the useful-relation rate remains the arithmetic target.
+
+The [known-square point construction](known-square-parent-lifts.md)
+now raises supplied short parent values to at least
+$`L=\lceil N^{1/d}\rceil`$ using distinct small auxiliary primes.
+It acquires primitive points and all square corrections with
+$`O(n/d+\log(m+2))`$-bit operands and polynomial expected work.
+The weights are pairwise coprime, so the points and the prescribed root
+span the entire integer lattice. This distinction matters: a common
+auxiliary base can be removed by a lattice normalization, restoring the
+old short-value bound. The endpoint construction acquires compatible
+values and signature at rank equality; a relation forced by rank
+requires a stronger completion. The five finite point claims are Lean-checked;
+this operation alone changes no complete factoring exponent.
+
+The [universal cubic unit source](principal-anchor-unit-compiler.md)
+now acquires one nontrivial norm-one global unit for **every** supplied
+unit residue in deterministic polynomial bit work. Its field has one real
+embedding, its coefficients have $O(n)$ bits, and its public evaluation
+map has a unit derivative. A saved square-root fiber is preserved exactly.
+Thus acquiring a single unit needs no admission estimate. The next source
+must acquire a useful square relation, for example through sufficiently
+many independently retained units in the same field. One unit in a
+rank-one group does not supply that relation.
+
+The [canonical-source admission audit](universal-cubic-square-admission.md)
+now bounds its actual global-square fraction by $7560/\sqrt N$.
+The specified fresh repetition, including its initial gcd exits, requires
+$\Omega(\sqrt N)$ trials on balanced inputs. Thus the next construction
+must change the joint relation or source law; repeating this one-unit
+test does not improve the complete bound.
+
+The [deterministic parent-point compiler](deterministic-parent-point-source.md)
+now gives primitive points with $`Qa_i-rb_i=-p_i`$, rational cofactor
+one and $`0\lt |D_{ij}|\lt5P_{\max}`$ in polynomial work.
+The [calibrated common-field test](calibrated-prime-target-bound.md)
+also uses the required root $`F(r,Q)=0\bmod N`$: a primitive
+one-real degree-$`d`$ completion with at least $`(d+3)/2`$ equal-value
+points and actual global-unit ratios must satisfy
+$`N\le(2P_{\max})^d`$. The old short-parent schedule violates
+this condition, even for an arbitrary common target.
+The next construction therefore needs larger rational values, a changed
+degree or a different atom law. Full-size prime labels carrying
+independently retained original seed rows, together with genuinely
+variable point offsets, remain a concrete route.
+The [growing-degree unit reader](growing-degree-unit-interpolation.md)
+is polynomial in its expanded input; acquiring the common field,
+signature and original useful incidences is the arithmetic task.
+The [nine finite Lean claims](deterministic-parent-formalization.md)
+separate the compiler and inequalities from the ordinary global-unit
+divisibility argument.
+
+The [angular batch](angular-cluster-point-source.md) now acquires many
+distinct points in one narrow cell at $`O(m/\delta_0)`$ geometric
+proposals under the fixed eligible set's actual density promise.
+The computed cell count gives $`|D_{ij}|/\ell\le C m/\delta_0`$,
+so all quotient factor records are polynomial when $`m,\delta_0^{-1}`$
+are polynomial. This changes the acquired point geometry without a
+thin-strip smoothness estimate. The next compiler still needs compatible
+common values and independent original seed incidences; this batch
+does not supply either by changing the eligibility predicate. The
+[thirteen finite Lean claims](angular-cluster-formalization.md) check
+the occupancy and actual point-fiber estimates.
+
+The next joint source must control both point geometry and original
+seed incidence. The [real-center bound](real-center-point-bound.md)
+requires $`M\ge(V\delta/2)^d`$ for $`(d+3)/2`$ common bounded
+values with denominators at least $`V`$ and slopes separated by
+$`\delta`$ in a field with one real embedding. Narrow angular
+clusters or unequal denominators remain available. The
+[explicit cubic compiler](prime-target-cubic-compiler.md) acquires
+three primitive prime targets and the required signature in polynomial
+work, but its two units are $`\eta,\eta^3`$ from one saved square.
+Their kernel has zero incidence on that original seed. Thus a
+bootstrap needs a paid joint construction preserving independent
+seed choices, not only a count of equal-value points. The
+[eight finite proofs](prime-target-geometry-formalization.md)
+check the geometric inequalities and actual cubic algebra.
+
+The [odd-field tensor calculation](odd-field-norm-pooling.md) now
+computes the full square kernel at the sum of the separate reader
+costs. It also fixes the next source choice: the actual square-norm
+ratios from independently acquired fields have a direct-sum kernel.
+They do not acquire new cross-field relations through the full tensor.
+To obtain new cross-field directions from these square-norm ratios, the construction
+must acquire additional shared structure, such as a controlled common
+field, subfield or compatible component, with its actual costs and
+original seed incidences. Other atom laws may have nontrivial rational
+norm pooling. The [four checked statements](odd-field-norm-pooling-formalization.md)
+derive this criterion from the actual determinant norm.
+
+The [clustered cubic](clustered-cubic-unramified-source.md) now supplies
+two original saved-seed incidences in a field with one real embedding,
+at polynomial construction and readout cost. Its
+[actual admission calculation](clustered-cubic-admission-bound.md)
+proves $`\tau_N\le\mathrm{poly}(n)N^{-1/3}`$ for its specified
+prime-calibrated law. On large balanced inputs, counting its earlier
+gcd exits also gives the lower bound $`N^{1/3}/\mathrm{poly}(n)`$
+for the expected work of fresh repetition of that procedure. The next source must change
+the coefficient law or the arithmetic operation. The acquired cube
+core $`a=ur^3`$ makes that next constraint explicit; it does not
+supply a favorable rate. The [ten checked claims](clustered-cubic-formalization.md)
+cover the finite source algebra and actual gcd decomposition.
+
+The [short prime cluster](short-prime-cluster-source.md) now acquires
+three prime coordinates in a polynomial window with both complete
+saved-root fibers, at polynomial expected work. It supplies
+[two unramified classes in one degree-seven field](clustered-square-ideal-source.md),
+with independent original seed incidences and an actual polynomial
+construction of their square ideals. Three polynomial square tests
+find the useful kernel. For its raw nonzero probability $`\tau_N`$,
+the complete repetition bound, when $`\tau_N>0`$, is $`2\mu_N/\tau_N`$ with
+$`\mu_N=\mathrm{poly}(n)`$. The next arithmetic estimate must bound
+that probability or acquire a source bias that improves it; local
+conditions and short determinants alone supply no such bound.
+The [twenty Lean statements](clustered-source-formalization.md) check
+the conic chart and actual ideal algebra.
+
+The current priority is an actual bootstrap lowering $\alpha$,
+rather than another optimization of the leading constant.
+The intended slowly growing bound is written directly as
+$n^{O(\log^{\ast}n)}$. Its [existing recursive criterion](log-star-shared-bootstrap.md)
+requires a shrinking arithmetic parameter and uniform conditional
+costs; fixed-round improvements with uncontrolled constants do not
+instantiate that criterion.
+
+The [conic unit-source audit](conic-unit-source-parity.md) closes one
+specific unit-first candidate. It acquires a one-real cubic and a
+norm-one unit with a complete four-root modular fiber at polynomial
+mean work, but its supplied unit is never a field square. The exact
+integer trace equations force an even parameter, whereas this source
+uses an odd parameter. Five finite Lean statements check the identities
+and parity argument. The active joint-source task must supply another
+independent useful direction; this candidate's inverses or powers do
+not add one.
+
+The [complete number-field reader](number-field-square-kernel.md)
+is now complemented by a
+[degree-flexible one-point source](degree-flexible-planted-point.md).
+For a fixed polynomial-time computable odd schedule $`d\to\infty`$
+with $`d^2\mathrm{bitlength}(n)=o(n)`$, the latter costs
+$`P_d(n)(1+\overline T_A(8\lfloor n/d\rfloor))`$ in complete mean.
+The larger rational cutoff and adaptive algebraic shell are acquired
+operations. Each point still receives a newly sampled field. The next
+operation must acquire useful points together in one field, or reduce
+their terminal squareclass support; the retained sufficient row budget
+still contains $`\exp(\Theta(n/d))`$. Optional factor records alone
+do not change that source probability.
+
+The [polynomial number-field reader](polynomial-number-field-square-kernel.md)
+now acquires the entire square-product kernel and exact basis roots in
+deterministic polynomial work in the total written input, including
+the field degree. A common discriminant bound and the published universal
+zero-free theorem give one polynomial numerical cutoff for all residue
+characters. The earlier factorial-degree construction remains recorded
+as history. This removes a computation cost for growing-degree sources;
+it does not provide the required useful-parity probability.
+The [formal scope](polynomial-kernel-formalization.md) distinguishes
+two checked exhaustive-loop statements from the ordinary analytic and
+bit-cost proof and the external theorem's verification.
+
+The [exact norm-bootstrap audit](balanced-norm-bootstrap-audit.md)
+now gives a concrete check on the proposed next operation. The complete
+conic square criterion has polynomial written certificates, but its
+simple modular root already acquires a square root on the original
+$`N`$. Using an original-size factorer there is not a smaller child;
+planting the saved root fixes that row's relative sign. These conclusions
+concern the stated construction, not all possible source laws.
+A complete uniform recurrence at the existing
+$`O(\sqrt{n\log n})`$ child size would already close polynomially.
+The [four checked finite statements](norm-simple-root-formalization.md)
+make the denominator and common-sign steps explicit.
+
+For $`N=pq`$ with distinct odd primes, the new
+[two-block trial](balanced-two-block-unramified-source.md)
+acquires two unramified classes in one monic degree-thirteen field,
+or returns a factor, at polynomial complete mean work. Balanced prime
+anchors make the two prescriptions compatible. Three polynomial square
+tests find their complete two-generator kernel. If $`r`$ is the class
+rank, the retained independent incidences give factor probability
+$`1-2^{-(2-r)}`$. Thus the next estimate is a rank-drop rate, rather
+than a requirement that both individual classes vanish.
+
+For raw probabilities $`\pi_0,\pi_1`$ of rank zero and one, complete
+mean $`\mu=\mathrm{poly}(n)`$ gives the repeated-work bound
+$`\mu/(3\pi_0/4+\pi_1/2)`$ when $`\pi_0+\pi_1>0`$.
+The polynomial-size auxiliary menu can
+also be exhausted, replacing the random-member event by coverage of
+the actual anchor batch. Neither rate is supplied by shared field
+membership alone. The [five Lean statements](balanced-block-formalization.md)
+check the actual common form and its ideal and sign consequences.
+
+The single-class alternative is the
+[source with an everywhere-unramified square class](shared-determinant-unramified-source.md).
+For $`N=pq`$ with distinct odd primes and even $`m\ge2`$, its
+polynomial expected construction returns a proper factor or a monic
+degree-$`2m+1`$ field and a totally positive aggregate $`\gamma`$ with an explicit
+invertible square ideal. Its quadratic algebra is unramified at all
+finite places and split at real and dyadic places. The degree-five
+case $`m=2`$ is included. The modulo-eight source and even lifts
+are acquired operations, with every failed proposal charged.
+
+The next estimate is the vanishing rate of the resulting quadratic
+character of the ordinary ideal class group under this specific law.
+The element-square test is already polynomial, and a positive test
+gives factor probability one half through the original nonzero seed
+parity. With complete mean $`\mu_{N,m}=\mathrm{poly}(n,m)`$ and
+raw vanishing probability $`\sigma_{N,m}`$, the bound is
+$`2\mu_{N,m}/\sigma_{N,m}`$ for positive $`\sigma_{N,m}`$.
+A polynomial $`m(n)`$ and an inverse-polynomial rate would finish
+this route. Odd class number is sufficient, but no frequency or
+uniform class-group distribution is supplied by the construction.
+The [Lean companion](determinant-local-square-formalization.md)
+checks the finite identities and local estimates; the class-field
+conclusion is an ordinary theorem.
+
+The first smaller-input component is now proved:
+[one planted field value](planted-point-exponent-transfer.md) costs
+$P(n)(1+\overline T_A(8192\lceil\sqrt{n\,\mathrm{bitlength}(n)}\rceil))$.
+Its fixed-exponent consequence is $\alpha\mapsto\alpha/2$.
+The determinant source now acquires a compatible family of as many
+as $d-1$ factored values at that same component exponent. Its
+alternative full-size-prime trial omits norm factor records and
+has polynomial mean work. The old private-shape and explicit-base
+costs are not inserted into this new source. Its own global-square
+frequency is the remaining arithmetic estimate.
+
+An acquired ingredient is now
+[history-uniform prime-column refresh](repeated-shared-prime-columns.md).
+Public square corrections allow every reached vector of $k$ unit
+squares to enter the proved repeated-column source at
+$n^{O(k)}\mathrm{poly}(m)$ expected work. All original seed
+directions survive with explicit certificate pullback; a verified
+factor is an allowed alternative output outside the column guards. The next
+composition must make these choices reduce an arithmetic parameter,
+or supply enough relations in a common structure at the improved cost.
+
+An actual [balanced prime-coordinate source](balanced-prime-coordinate-source.md)
+now acquires a different correlation. For every requested $`h\ge2`$,
+it returns a factor or $`2h`$ distinct full-size unit primes with an
+exact balanced integer sum, in $`n^{O(h)}`$ expected bit work. All
+$`4^{2h-1}`$ private root choices survive the public law. The chart
+and finite additive energy are [Lean-checked](balanced-prime-coordinate-formalization.md);
+prime supply, exclusions and the complete source cost are ordinary proofs.
+Thus $`h=O(\log^{\ast}n)`$ fits the intended source budget. The acquired
+all-ones isotropic vector does not supply a maximal isotropic plane or
+a useful squareclass kernel; that arithmetic composition remains open.
+
+The [degree-and-cutoff retuning](smaller-degree-complete-descent.md)
+lowers the strongest complete bound here to
+$L_N[1/3,(9344/30)/(1-2^{-1/3})]$, with constant between 1509 and 1510.
+All acquisition, recursion and reconstruction work is retained.
+This settles a complete-cost improvement while leaving the exponent
+question on the arithmetic source. Further degree changes must be
+balanced against rational density, coefficient width and cutoff costs;
+the scaled ledger alone supplies none of those estimates.
+
+The [planted linear source](planted-linear-source.md) gives a concrete
+likelihood bound: $r$ public coefficient rows cost a factor $N^r$,
+so acquired rank $u$ gives comparison loss at most $N^r2^{-u}$.
+It also separates compact presentations from acquired operations.
+One planted row gives unequal local quotient dimensions at constant
+rate, and a Boolean presentation does so deterministically; expanding
+either quotient still has exponential cost. A compressed dimension
+algorithm must be supplied and priced.
+
+For a biased construction, [relative-sign mass](relative-sign-mass.md)
+replaces the sufficient full-root uniformity requirement by a precise
+weaker condition. A deficit of at most $c$ relative bits is compatible
+with one-half extraction when the useful relation rank is at least
+$c+1$. Starting from uniform relative signs, the joint-label version
+retains raw admission explicitly.
+The next construction must prove its own sign/disclosure law and produce
+more useful relations than that law can absorb; copied helper directions
+are included in the accounting.
+
+The next shared operation is [pooling independent quadratic blocks](pooled-quadratic-blocks.md).
+Integral norm descent supplies an integer unit twist and its public
+twisted root for each row. One rational matrix then combines all blocks,
+with no need to construct a common number field. Its useful dimension
+is exactly $w+\dim D-\dim A$ for independent original seeds, where
+$D$ is the helper span and $A$ the span of all columns. A unit helper
+discriminant with an acquired public root and class in $A\setminus D$
+increases that dimension by one. This gives a concrete arithmetic acquisition
+target whose complete proposal cost and occurrence probability must be
+bounded together. The [Lean proofs](pooled-quadratic-formalization.md)
+check the actual rank and root identities.
+
+The [complete quadratic square-class kernel](quadratic-squareclass-kernel.md)
+is now obtained by two rational kernel calculations with polynomial
+written-input cost. Its [Lean formulation](quadratic-squareclass-kernel-formalization.md)
+checks norm descent, the discriminant column, signed rational parity,
+and exact correction to the original rows. Consequently a growing
+number of acquired rows incurs no exponential subset-enumeration cost.
+The arithmetic task is their useful kernel frequency under the actual
+source, with every acquired row and failed attempt charged.
+
+The [tower extension](quadratic-tower-square-kernel.md) now computes
+the entire supplied kernel, with exact binary-product roots, in any
+proper quadratic tower over $`\mathbb Q`$. For depth $`t`$, degree
+$`D=2^t`$, input lengths $`A,B`$ and $`K_{\ast}=k+t+2`$, its work is
+$`\mathrm{poly}(D,A,B,K_{\ast})[CK_{\ast}]^{O(t)}`$.
+No $`2^k`$ subset scan or integer factorization occurs. Polynomial
+input bounds and $`t=O(\log^{\ast}n)`$ fit the slowly growing budget.
+The [formal scope](quadratic-tower-kernel-formalization.md) separates
+twenty norm and finite-budget statements from the ordinary reader and
+height proof. This requires an acquired quadratic tower, not the
+separate odd-degree source field; useful source rank and legal modular
+specialization remain to be proved for a factoring application.
+
 The active acquisition target is now
 [one-prime capture at a paid rate](slow-growth-one-sided-annihilator.md).
 A public square-root proposal at either prime suffices through
@@ -90,7 +500,7 @@ parities does not remove this loss.
 
 The parallel [growing prime-anchor source](many-shared-prime-seeds.md)
 pays $2^{O(k^2)}n^{2k+O(1)}$ for $k$ complete seed rows.
-At $k=O(\log^*n)$ its source cost is $n^{O(\log^*n)}$.
+At $k=O(\log^{\ast}n)$ its source cost is $n^{O(\log^{\ast}n)}$.
 The next positive estimate must pay useful relations under a changed
 joint law, not infer them from the number of seeds or units.
 No complete factoring exponent is changed by these two components.
@@ -471,7 +881,7 @@ data and complete-proposal work,
 a uniform reached-history useful rate $\rho_N\ge n^{-a(n)}$
 now gives $n^{a(n)+O(1)}$ complete expected work. Polynomially
 many helpers are allowed. The intermediate target needs
-$a(n)=O(\log^*n)$; it no longer needs a logarithmic-star helper
+$a(n)=O(\log^{\ast}n)$; it no longer needs a logarithmic-star helper
 cap. The source gates and finite menus still supply no such rate.
 
 The starting constructive branch uses
@@ -601,6 +1011,13 @@ constant reduction in that now nonbinding raw-search term.
 For the broader shapes, any new variable-degree analysis must
 use their actual $d\log d$ and band-width losses; the earlier
 $d\log n$ budget was for the original narrow family.
+
+That degree analysis now has a completed improvement:
+the [smaller-degree program](smaller-degree-complete-descent.md)
+uses $1000d^3m_b\ge n$ and offset $512dm_b$, retaining the actual
+broad-shape loss and the revised rational density. Its complete
+constant is $C_{\rm smooth}/10<1510$. The growth exponent remains
+one third.
 
 The [implicit bottom-base recognizer](implicit-base-recognition.md)
 now removes explicit prime enumeration from the $B$-smoothness
@@ -922,7 +1339,7 @@ $s\ge12$ therefore exhausts all reducible completions and, in the
 natural shift range, every component meeting the current rank bound.
 The next target is useful admission of these actual candidates outside
 the excluded band below, at
-rate $n^{-O(\log^* n)}$. A separate
+rate $n^{-O(\log^{\ast} n)}$. A separate
 [log-star queue theorem](log-star-shared-bootstrap.md) gives the same
 scale from a paid shared recursion with a logarithmically decreasing
 active parameter. Neither arithmetic conclusion follows from the
@@ -940,7 +1357,7 @@ The next source theorem must respect the stronger
 [sparse-pattern restriction](sparse-exponent-irreducibility.md):
 even $s\ge7h+4d+11$ forces irreducibility, where $h$ counts
 noncommon slots and $d=\max(0,-b,b-s-1)$.
-Thus increasing only $O(\log^*n)$ isolated supports cannot give
+Thus increasing only $O(\log^{\ast}n)$ isolated supports cannot give
 natural-window admission for a faster-growing seed count. The
 two-supported natural window is empty for even $s\ge26$.
 

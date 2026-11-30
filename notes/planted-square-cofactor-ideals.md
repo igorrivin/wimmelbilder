@@ -292,10 +292,13 @@ space as well as a new atom. More than $d$ evaluations might be
 controlled through additional identities or dependence, but the
 present two-value theorem does not acquire that operation.
 
-Even a sufficiently large supplied list would still need paid
-square-class coordinates or actual global-square acquisition.
-The existing character and global-square readers apply only with
-their stated acquisition costs. The exact
+For a sufficiently large supplied list in one field, the
+[complete supplied-field reader](number-field-square-kernel.md)
+now acquires the entire square kernel at its stated degree and
+height cost. The [tensor composition theorem](odd-field-norm-pooling.md)
+also shows that separate square-norm lists have only the direct sum
+of their local kernels in the full tensor algebra. It does not
+replace the missing same-field point acquisition. The exact
 [S-unit relation reader](s-unit-relation-readout.md) cannot substitute
 for this step: even ideal valuations do not imply that the atoms
 are $S$-units, or that their ideal square roots are principal.

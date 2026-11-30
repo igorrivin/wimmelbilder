@@ -2343,7 +2343,514 @@ including the common-zero correction. Its
 separates these identities from the group, Hasse and probability
 arguments.
 
-The library now has 318 theorem-bearing modules
+[QuadraticSquareClassKernel](Wimmelbilder/QuadraticSquareClassKernel.lean)
+formalizes quadratic norm descent and the complete second-pass
+square-class criterion for every finite subset, using an explicit
+quadratic basis. Together with
+[GcdFreeSquareClasses](Wimmelbilder/GcdFreeSquareClasses.lean), which
+identifies the full signed rational criterion with binary matrix
+equations, and
+[KernelParityLift](Wimmelbilder/KernelParityLift.lean), which retains
+the exact even-exponent correction, it supplies the algebraic
+equivalences for the two-rational-pass kernel calculation.
+[QuadraticKernelComposition](Wimmelbilder/QuadraticKernelComposition.lean)
+composes these with the original row exponents.
+[The scope note](../notes/quadratic-squareclass-kernel-formalization.md)
+separates these checked equivalences from the ordinary algorithm and
+bit-cost proof.
+
+[QuadraticSquareExtraction](Wimmelbilder/QuadraticSquareExtraction.lean)
+proves the coordinate square test, its converse reconstruction and
+specialization. [CycleConicSource](Wimmelbilder/CycleConicSource.lean)
+constructs the parameter and indexed root-fiber equivalences, including
+the exact product cardinality over a commutative ring.
+
+[QuadraticSquareClassDeficit](Wimmelbilder/QuadraticSquareClassDeficit.lean)
+proves the accompanying rank-nullity deduction with the valuation and
+quadratic genus bounds retained as explicit arithmetic hypotheses.
+Its pinned dimension dependencies can be compiled locally in a separate
+overlay when they are absent from the supplied cache; no package
+revision is changed.
+
+[TwoPassKernelRank](Wimmelbilder/TwoPassKernelRank.lean) constructs the
+actual kernel projection and proves its exact rank sum. Its pooled
+version identifies the vertical kernel with the helper-column kernel,
+so dependent helpers contribute their rank rather than their number.
+[PooledQuadraticCertificates](Wimmelbilder/PooledQuadraticCertificates.lean)
+proves the two integral descent identities, their local nonvanishing
+alternative, the shared unit-group root formula, and its correction to
+the original binary exponents. No common field for the blocks is a
+premise. The [scope note](../notes/pooled-quadratic-formalization.md)
+separates these proofs from the ordinary algorithm and source estimates.
+
+[SquareClassPivotWeight](Wimmelbilder/SquareClassPivotWeight.lean)
+proves the weighted finite projection bound from an actual injective
+pivot projection. [SquareClassCountBound](Wimmelbilder/SquareClassCountBound.lean)
+proves separable finite counting and a direct integer-pair majorant for
+the count of square multiples. The
+[counting proof](../notes/square-class-small-representatives.md)
+uses these finite statements in an ordinary real-power and series
+argument; those analytic estimates and their asymptotic source
+interpretation are not asserted by these Lean modules.
+
+[RelativeSignMass](Wimmelbilder/RelativeSignMass.lean) derives the
+cardinality of an actual surjective binary linear fiber, bounds its
+unnormalized rational mass, proves the one-half success criterion
+under a point-mass cap, and sums the joint failure masses of disclosure
+labels. It assumes neither uniformity after each disclosure nor a
+fiber cardinality conclusion. The [scope note](../notes/relative-sign-mass-formalization.md)
+keeps the source-law and factor-extraction interpretation separate.
+
+[DegreeScaledLedger](Wimmelbilder/DegreeScaledLedger.lean) proves the
+exact change of variable for the three scaled recurrence comparisons,
+their binding coordinate threshold, the one-tenth threshold bracket
+and integer cutoff, and the rational parameter margins. The
+[scope note](../notes/degree-scaled-ledger-formalization.md) distinguishes
+these six finite theorems from the analytic acquisition and complete
+expected-work proof.
+
+[PlantedLinearSource](Wimmelbilder/PlantedLinearSource.lean) defines an
+actual uniform coefficient-hyperplane source over a finite commutative
+ring and derives its exact pushforward mass and row likelihood ratio.
+[RelativeSignLikelihood](Wimmelbilder/RelativeSignLikelihood.lean)
+replaces a label-cardinality bound by normalized baseline weights,
+giving failure mass at most $K2^{-u}$ under a joint likelihood cap.
+[PlantedSubsetFiber](Wimmelbilder/PlantedSubsetFiber.lean) derives
+uniform single and paired subset-sum fibers from actual incidence-map
+surjectivity. The [scope note](../notes/planted-linear-source-formalization.md)
+separates these 23 finite theorems from the ordinary moment and CRT
+argument, and from the unacquired compressed quotient-rank operation.
+
+[RepresentationReuse](Wimmelbilder/RepresentationReuse.lean) derives
+the size-biased pushforward from actual finite fibers, the exact
+reciprocal-cost cancellation, a half-mass set of large fibers, and
+the remaining uniform-proposal mass after distinct outputs are removed.
+Its [scope note](../notes/representation-reuse-formalization.md)
+separates these four finite statements from the acquired prime-column
+sources and their expected-work analysis.
+
+[PlantedPointParameters](Wimmelbilder/PlantedPointParameters.lean) checks
+the endpoint's rational margins, its actual single-cutoff formula,
+the square-root bound on the integer coordinate quotient, and the
+scalar halving identity. The
+[scope note](../notes/planted-point-parameters-formalization.md)
+distinguishes these four finite statements from the ordinary uniform
+one-point acquisition proof. Iterating the scalar identity is not a
+proof that the record generator can replace a complete factorer.
+
+[SharedDeterminantSource](Wimmelbilder/SharedDeterminantSource.lean)
+derives the simultaneous determinant-multiple interpolation values,
+their preservation under the explicit common kernel, the modular-root
+correction and the prime-batch root pullback.
+[SharedDeterminantProduct](Wimmelbilder/SharedDeterminantProduct.lean)
+counts every unordered determinant twice and retains the literal
+square calibration factors.
+[SquarePatternCount](Wimmelbilder/SquarePatternCount.lean) derives
+the finite sign-pattern count from an actual product expansion,
+with character-sum bounds as explicit hypotheses.
+The [scope note](../notes/shared-determinant-formalization.md)
+separates these 24 finite statements from the ordinary finite-field
+source, field-square decision, retained-root law and work estimates.
+
+[DeterminantRealSign](Wimmelbilder/DeterminantRealSign.lean) proves the
+explicit floor shift, interpolation-value preservation, residue bounds
+and resulting positivity at every real root of the corrected form.
+Its [scope note](../notes/determinant-real-sign-formalization.md)
+separates these six finite claims from the sorted-node geometry,
+coefficient and complexity arguments, and global-square frequency.
+
+[DeterminantIdealCorrection](Wimmelbilder/DeterminantIdealCorrection.lean)
+constructs the actual coefficient-residue correction and explicit
+Bezout certificate, proves the ideal-square equality in a commutative
+ring, and extends the real-sign correction to higher degree.
+Its [scope note](../notes/determinant-ideal-formalization.md) records
+the six finite claims and the ordinary acquisition steps.
+
+[SplitSphereSource](Wimmelbilder/SplitSphereSource.lean) proves ten
+finite statements for the balanced prime-coordinate source: weighted
+stereographic algebra and both inverse certificates, root-square and
+label compatibility, the zero-carry criterion, and finite additive energy.
+Its [scope note](../notes/balanced-prime-coordinate-formalization.md)
+separates these statements from prime supply, deletion counts, CRT root
+fibers, the public transcript law and the ordinary expected-work proof.
+The acquired correlation costs $n^{O(h)}$; a useful squareclass relation
+or maximal isotropic plane is not supplied by those statements.
+
+[DeterminantLocalSquare](Wimmelbilder/DeterminantLocalSquare.lean)
+proves the negative coefficient prescription and its ideal equality,
+the square-times-one-plus-eight factorization, and the finite
+equal-depth valuation contradiction.
+Its [scope note](../notes/determinant-local-square-formalization.md)
+separates these five statements from the ordinary local-field,
+class-field and complete-source arguments.
+
+[QuadraticNormKernel](Wimmelbilder/QuadraticNormKernel.lean) constructs
+the norm from an actual quadratic basis, proves its multiplicativity
+and nonvanishing, and proves exact norm-kernel descent. Its ten
+statements provide the relative first pass used at each tower level.
+[QuadraticTowerBudget](Wimmelbilder/QuadraticTowerBudget.lean) proves
+ten finite list-envelope, call-tree and height-envelope statements.
+The list envelope bounds the actual second-pass width; it is not a
+typed implementation of the recursive field algorithm. The
+[scope note](../notes/quadratic-tower-kernel-formalization.md) separates
+these twenty statements from the ordinary complete-kernel induction,
+number-field height and coordinate bounds, and bit-cost proof. The
+acquired-input algorithm has cost polynomial in its explicit data
+times a factor with exponent proportional to tower depth; it supplies
+no useful-kernel frequency or new complete factoring bound.
+
+[BalancedBlockSource](Wimmelbilder/BalancedBlockSource.lean) proves
+five finite statements for two balanced blocks: both presentations
+of the actual defining form, its root prescriptions, both square-ideal
+equalities, the affine correction and simultaneous pointwise positivity.
+The [scope note](../notes/balanced-block-formalization.md) separates
+these from the ordinary polynomial field-or-factor source, auxiliary
+irreducibility count and local-field arguments. The three element-square
+tests are polynomial; the frequency of a useful relation is not supplied.
+
+[NormSimpleRoot](Wimmelbilder/NormSimpleRoot.lean) proves four finite
+statements used in the norm-based bootstrap audit. The differentiated
+norm identity supplies an actual denominator inverse and modular root;
+the integral-domain theorem preserves one global sign under a common
+ring map. The [scope note](../notes/norm-simple-root-formalization.md)
+separates these algebraic claims from the ordinary canonical-menu,
+coefficient-height, private-law and recurrence arguments. No useful
+source rate or complete factoring recurrence is supplied.
+
+[OddNormSquareDescent](Wimmelbilder/OddNormSquareDescent.lean)
+proves six actual norm and scalar-square descent statements. An odd-degree
+extension creates no new scalar square classes, with the explicit root
+$`N(\beta)/\gamma^r`$ in degree $`2r+1`$. A square-norm quadratic
+adjunction over such an extension also preserves original-base scalar
+square classes, including zero. The norm is Mathlib's multiplication
+determinant, not an assumed oracle.
+[AdaptiveCharacterKernel](Wimmelbilder/AdaptiveCharacterKernel.lean)
+proves seven statements for actual linear-character cuts: truth
+preservation, strict witness cuts, dimension charges, finite termination
+in the original label dimension, and a stopping span certificate.
+The [scope note](../notes/number-field-kernel-formalization.md) separates
+these thirteen statements from the ordinary complete number-field
+kernel algorithm, explicit closure and fixed-field construction, height
+control, analytic prime supply and expected bit-cost theorem. Supplied
+atoms of sufficiently slowly growing degree can be read within the
+slowly growing target budget; a useful source relation is still needed.
+
+[FlexiblePointParameters](Wimmelbilder/FlexiblePointParameters.lean)
+proves three finite bounds for the degree-flexible point source:
+the actual adaptive minimum cutoff has its two dyadic upper bounds;
+integer exponent bounds imply its lower sampling guard; and the
+literal degree-dependent floor gives the operand cap
+$`8\lfloor n/d\rfloor`$. The
+[scope note](../notes/flexible-point-formalization.md) separates these
+integer statements from the ordinary source law, analytic supply,
+expected work and shared-field composition question.
+
+[ConicClusterSource](Wimmelbilder/ConicClusterSource.lean) proves fifteen
+commutative-ring statements for the short prime cluster: the actual
+forward conic, unique line parameter, square-only unit gates, shifted
+roots and a complete inverse chart with explicit denominator inverses.
+[ClusteredSquareIdeal](Wimmelbilder/ClusteredSquareIdeal.lean) proves
+five structured-form and ideal statements, including the actual
+equality $`(x,C)^2=(x)`$ and its pair-product consequence. The
+[scope note](../notes/clustered-source-formalization.md) separates these
+twenty statements from the ordinary prime count, private-root law,
+degree-seven field acquisition, local arguments and bit-cost proof.
+The source retains two independent original seed incidences; a positive
+useful-kernel frequency is still needed for a complete factoring bound.
+
+[CubicConicUnitParity](Wimmelbilder/CubicConicUnitParity.lean)
+checks five finite statements for a conic-generated cubic: its literal
+unit inverse, the equation for the actual squared-coordinate element,
+both symmetric identities for three squared roots, the integer
+trace-parity implication, and the discriminant sign identity.
+The [working source audit](../notes/conic-unit-source-parity.md)
+supplies the ordinary source law, number-field interpretation and
+resulting zero one-row square kernel. This concerns the stated family;
+it does not exclude other modular readouts or factor exits.
+
+[ClusteredCubicSource](Wimmelbilder/ClusteredCubicSource.lean) proves
+six finite source statements: the cubic collision identity and fiber
+balances, the actual reciprocal monic model and its derivatives, an
+explicit derivative inverse and denominator clearing.
+[CubicHalvingCore](Wimmelbilder/CubicHalvingCore.lean) proves four
+integer statements, deriving the cube decomposition from the actual
+gcd of the halving slope and the coefficient. The
+[scope note](../notes/clustered-cubic-formalization.md) separates these
+ten claims from the ordinary polynomial cubic source and its actual
+admission estimate. A cheap field construction supplies no favorable
+kernel rate: the specified prime-calibrated law has the proved small
+admission bound recorded in that audit.
+
+[OddTensorSquareKernel](Wimmelbilder/OddTensorSquareKernel.lean)
+proves four statements over an arbitrary base field: the actual
+partial determinant norm of a pure tensor, explicit square-root
+reconstruction, the complete two-field square criterion for odd
+degrees, and its square-norm specialization. The tensor algebra
+need not be a field. The
+[scope note](../notes/odd-field-norm-pooling-formalization.md)
+separates these algebraic proofs from the ordinary many-field kernel
+algorithm, certificate sizes and modular evaluation. Square-norm
+lists in separate fields acquire no new cross-field relations in
+the full tensor algebra; a common selected component is different.
+
+[RealCenterValueBound](Wimmelbilder/RealCenterValueBound.lean) checks
+finite center avoidance, the resulting factored-value lower bound,
+and its homogeneous form with an actual nonzero integer leading
+coefficient. [PrimeTargetCubic](Wimmelbilder/PrimeTargetCubic.lean)
+checks the literal cubic transformation, three common values,
+modular root equivalence, unit identities and integer trace
+divisibility. The [joint scope](../notes/prime-target-geometry-formalization.md)
+separates these eight proofs from real factorization, the acquired
+CRT source, signature, probability and bit work. The source preserves
+one complete private root fiber; its two units have zero useful
+kernel incidence on that one fiber.
+
+[AngularClusterSampling](Wimmelbilder/AngularClusterSampling.lean)
+proves thirteen finite statements for the capped angular sampler:
+actual occupancy and point-fiber sums, low-density and small-cell mass
+bounds, quarter good-cell mass, and remaining distinct-point density.
+The [scope note](../notes/angular-cluster-formalization.md) separates
+these from the ordinary exact polygon draws, capped random process,
+successful-batch law, determinant bounds and bit costs. The sampler
+acquires many points in one narrow cell under a supplied density
+promise. Compatible field values and new independent saved-root
+incidences remain separate source requirements.
+
+[DeterministicParentPoints](Wimmelbilder/DeterministicParentPoints.lean)
+checks five statements constructing primitive points with exact rational
+parent values, two-candidate parity selection and small nonzero
+determinants. [CalibratedCenterBound](Wimmelbilder/CalibratedCenterBound.lean)
+checks four weighted geometric statements, including the actual
+integer-multiple leading coefficient and both target-power bounds.
+The [joint scope](../notes/deterministic-parent-formalization.md)
+separates these nine proofs from source costs, private product-root
+incidence, the number-field interpretation and the ordinary
+primitive-form argument for global units.
+
+[PrincipalAnchorUnit](Wimmelbilder/PrincipalAnchorUnit.lean) checks five
+public statements deriving an integer quotient from an actual homogeneous
+square target, constructing its integral unit candidate, and proving a
+norm-one unit from the two explicit norm values. Its private helper proves
+the homogeneous coefficient expansion.
+[UniversalCubicUnitSource](Wimmelbilder/UniversalCubicUnitSource.lean)
+checks six statements for the direct cubic: monicity and constant term,
+the explicit unit inverse, the actual root and derivative calibration,
+the polynomial reduction modulo two, absence of roots in that field,
+and negativity of the displayed discriminant expression. The
+[ordinary proof and formal scope](../notes/principal-anchor-unit-compiler.md)
+give irreducibility, signature, the actual polynomial-cost source,
+the retained private-root law and conditional readout. These two modules
+do not assert a useful square-event rate or a complete factoring bound.
+
+[KnownSquareParentPoints](Wimmelbilder/KnownSquareParentPoints.lean)
+checks five finite statements for parent values multiplied by known
+squares. Three parity-preserving candidates acquire the actual primitive
+point; checked coprimality of the parent and auxiliary bases gives
+pairwise coprime whole targets and determinants coprime to both targets.
+The module also checks the size bounds and the modulo-eight identity.
+The [scope note](../notes/known-square-parent-formalization.md) separates
+these from prime supply, expected bit work, preservation of original
+private fibers and the common-lattice normalization argument. Compatible
+field values and useful relations are not conclusions of this module.
+
+[CanonicalCubicSquareCount](Wimmelbilder/CanonicalCubicSquareCount.lean)
+checks five statements for the actual canonical single-unit source:
+integer trace bounds, its calibrated sextic equation, monicity and degree
+six, at most six roots in a finite field, and at most 36 pairs of local
+roots. The [admission audit](../notes/universal-cubic-square-admission.md)
+uses these with ordinary minimal-polynomial, CRT and integer-lift arguments
+to bound its square probability by $7560/\sqrt N$. Its exact raw epoch
+probability includes the specified procedure's initial gcd exits. Neither
+this module nor the audit gives a lower bound for factoring in general.
+
+[CommonFieldEndpointSource](Wimmelbilder/CommonFieldEndpointSource.lean)
+checks five statements for the actual endpoint polynomial: its prescribed
+values, calibrated derivative, separation of the two endpoint derivatives,
+degree and leading coefficient, and coefficient conditions for its
+reciprocal to be Eisenstein at two. The
+[scope note](../notes/common-field-endpoint-formalization.md) separates
+these finite proofs from Chinese remaindering, signature, the norm-one
+identification, legal specialization, private-root fibers and bit work.
+The two field-algebra modules below now formalize actual irreducibility
+and global-unit integrality.
+The ordinary construction acquires a common field for any list of unit
+images, or returns a factor. It supplies as many units as the ambient
+unit rank; no useful-kernel probability is asserted.
+
+[EndpointDyadicSquareclasses](Wimmelbilder/EndpointDyadicSquareclasses.lean)
+checks four finite statements for the endpoint units: the actual
+odd-weight product identity, the square-removal identity, the
+modulo-four weight comparison, and termination of the exponent
+recurrence at an even exponent below the field degree. The
+[scope note](../notes/endpoint-dyadic-formalization.md) separates these
+from the ordinary local-field and Hensel arguments. Together they give
+an exact local squareclass row and a public CRT variation removing it.
+No class-group rank bound or useful global-square rate is assumed.
+
+[EndpointIrreducibility](Wimmelbilder/EndpointIrreducibility.lean)
+proves two actual irreducibility statements for the endpoint polynomial,
+over the integers and the rationals, from its coefficient congruence.
+[EndpointUnitIntegrality](Wimmelbilder/EndpointUnitIntegrality.lean)
+proves three statements deriving monic annihilators, integrality of the
+actual endpoint ratio and its inverse, and a unit in the actual integral
+closure. Neither desired conclusion is a supplied premise. The
+[field-algebra scope](../notes/endpoint-field-algebra-formalization.md)
+gives the hypotheses and the isolated official dependency build.
+Signature, norm-one interpretation, probabilities and costs remain
+ordinary proofs. The full cached check uses `endpoint-irred-overlay`
+before the other Mathlib overlays; standard Lake builds resolve its
+same pinned dependencies normally.
+
+[EndpointPositiveIrreducibility](Wimmelbilder/EndpointPositiveIrreducibility.lean)
+proves actual endpoint positivity, a general positive unit-value
+irreducibility criterion, and integer/rational irreducibility for
+every coefficient of the selected sign. It uses IVT and root counting;
+no coefficient congruence is needed.
+[EndpointSquareCoefficient](Wimmelbilder/EndpointSquareCoefficient.lean)
+checks the acquired anchor square root, its actual product identities,
+the monic-model equation and square-coefficient calibration.
+[EndpointSquareTransport](Wimmelbilder/EndpointSquareTransport.lean)
+derives the actual retry quadratic, proves it nonzero of degree at most
+two, and bounds its local roots and CRT root pairs. These twelve public
+claims support the [square-coefficient source](../notes/endpoint-square-coefficient-source.md);
+its [formal scope](../notes/endpoint-square-coefficient-formalization.md)
+keeps sampling, the mean-two-epoch law, Hensel, source costs and private
+fibers distinct from the checked statements. No favorable global-square
+rate follows merely from choosing a square coefficient.
+
+[EndpointSquareCalibration](Wimmelbilder/EndpointSquareCalibration.lean)
+proves both directions of the actual rational calibration, the public
+square root and gate factorization, and the favorable global square
+from its defining equation. Its ring statements use explicit inverse
+witnesses and do not require the parameter to be square.
+[EndpointCalibrationFibers](Wimmelbilder/EndpointCalibrationFibers.lean)
+proves that the literal quartic has degree four, bounds its actual
+fibers by four and relates the good-parameter set to its actual image.
+These eight conclusions support the
+[rational square-unit family](../notes/endpoint-rational-square-calibration.md).
+Its [formal scope](../notes/endpoint-rational-calibration-formalization.md)
+keeps the deleted-parameter count, CRT density, conditional-root law
+and complete expected work separate. Forward calibration does not
+acquire an inverse for a supplied residue.
+
+[JointParameterLedger](Wimmelbilder/JointParameterLedger.lean) proves six
+exact arithmetic statements for the joint degree, coefficient-spread,
+smoothness and cutoff parameters. The direct-work term now dominates
+both derived recursive thresholds, and the three strict comparisons
+hold exactly above $`72935/852`$. The
+[complete cost proof](../notes/joint-parameter-complete-descent.md)
+retains the original acquisition, character and reconstruction work;
+its [formal scope](../notes/joint-parameter-ledger-formalization.md)
+keeps the analytic estimates and expected-work recurrence separate
+from these finite checked statements. The growth exponent remains
+one third.
+
+[FactoredClassSource](Wimmelbilder/FactoredClassSource.lean) proves six
+finite arithmetic statements for the two-discriminant class source:
+the literal shell sum, its size and weight bounds, a valid thinning
+coin, the exact proposal-mass cancellation and the integer coefficient
+bound from the public guard. The
+[complete source proof](../notes/two-discriminant-class-source.md)
+uses directly generated factorizations and an effective two-character
+class-number bound to pay for private preparation in polynomial mean
+work. Its [formal scope](../notes/two-discriminant-class-source-formalization.md)
+keeps the analytic, ideal-root, conditional-law and runtime proofs
+separate. It supplies no class-halving algorithm.
+
+[ConductorEulerBound](Wimmelbilder/ConductorEulerBound.lean) proves the
+finite product inequality and the positive Euler-factor lower bound
+used for an unknown conductor.
+[PrimeDivisorCutoff](Wimmelbilder/PrimeDivisorCutoff.lean) bounds the
+cardinality of an actual finite product set and then the actual set of
+distinct prime divisors. Its cutoff is computed from bit length alone.
+These four conclusions support the
+[arbitrary-order class source](../notes/all-order-class-source.md).
+The [formal scope](../notes/all-order-class-source-formalization.md)
+keeps the class-number, local-root, sampling and expected-work proofs
+separate. The source pays for arbitrary composite inputs and short
+public coefficients; it does not acquire a class half.
+
+[ConicPrimitiveReadout](Wimmelbilder/ConicPrimitiveReadout.lean) proves
+the actual denominator-gcd alternatives for a primitive integral conic
+point, without assuming squarefreeness of the modulus. Its second
+theorem gives the residue root from a denominator inverse.
+The [readout proof](../notes/smaller-input-transfer-audit.md#2-class-halving-the-short-coefficient-is-not-the-missing-certificate)
+and [formal scope](../notes/conic-primitive-readout-formalization.md)
+separate this polynomial written-input operation from acquiring the
+point or a new class half.
+
+[RandomShearForm](Wimmelbilder/RandomShearForm.lean) proves six
+statements about the actual public change of variables: substitution,
+discriminant preservation, inverse coefficient formulas, simultaneous
+zero equivalence, positive coefficients and the integer height bound.
+The [source proof](../notes/random-shear-coefficient-source.md)
+uses this change to bound the mean number of distinct coefficient
+primes uniformly and to price every rejected coefficient factorization.
+Its [formal scope](../notes/random-shear-formalization.md) separates
+those ordinary estimates and a conditional complete-cost calculation
+from the six checked algebraic statements. The required public
+class-root reader remains unacquired.
+
+[QuadraticFormNormRelations](Wimmelbilder/QuadraticFormNormRelations.lean)
+proves four statements for a binary form with an arbitrary integer
+middle coefficient: the embedding norm, multiplication with its
+anchor correction, the norm of an actual recursive product, and an
+explicit nonzero integer conic point from an odd square-product
+relation. The [supplied-list algorithm and scope](../notes/quadratic-form-odd-norm-relations.md)
+combine this decoder with the existing gcd-free squareclass kernel.
+No integer factor records are needed for that algorithm. Gcd
+normalization, runtime and the acquisition of useful point values
+remain ordinary statements; no source success rate is asserted.
+
+[ForcedSquareLattice](Wimmelbilder/ForcedSquareLattice.lean) proves
+five statements for the actual square-divisor construction: composite
+discriminant-root lifting, acquisition of a form root by a gcd inverse,
+the quotient form's pullback and discriminant, primitive-coordinate
+preservation under a determinant-one substitution, and the shear
+identity for different representatives of the same residue root.
+The [working proof and scope](../notes/forced-square-lattice-source.md)
+derive short reduced values with an explicit square correction.
+Ideal interpretation, reduction, bit costs and useful-relation
+frequency are outside these five finite identities.
+
+[ClassRootTransport](Wimmelbilder/ClassRootTransport.lean) proves two
+literal residue-ring identities: transporting an acquired unit root of
+a form's leading coefficient to a represented value when the
+discriminant vanishes, and acquiring the transported root's inverse
+from an inverse of that value.
+[FixedSplitPrimeTwists](Wimmelbilder/FixedSplitPrimeTwists.lean) proves
+the actual two-multiplier menu from coprimality with six, the
+discriminant of the norm-three form, and the mod-four obstruction to a
+primitive norm-three point. The
+[working source proof and scope](../notes/fixed-split-prime-class-source.md)
+acquire a fixed split correction ideal with a certified nonsquare
+class while preserving the class sampler's bounds. Class-group
+interpretation, sampling costs and retained-root laws are ordinary
+proofs outside these five finite claims; no useful-relation frequency
+is proved.
+
+[MixedNormIdealHalf](Wimmelbilder/MixedNormIdealHalf.lean) proves
+three statements: the actual square-root ideal identity from quadratic
+and Bézout data, its conjugate-product inverse certificate, and the
+integer-exponent correction giving a half of the original class.
+The [mixed-power decoder](../notes/mixed-class-norm-relations.md)
+uses all mixed rows, including odd helper exponents, and the gcd-free
+rational kernel. HNF acquisition, automatic helper parity, bit costs and
+the retained source law are ordinary proofs; useful-relation frequency
+remains unproved.
+
+[ExhaustiveCharacterKernel](Wimmelbilder/ExhaustiveCharacterKernel.lean)
+proves two finite statements: the actual character-intersection loop
+equals the kernel of its coordinate map, and exhaustive separation is
+equivalent to exact recovery of the true subspace. The
+[polynomial supplied-field algorithm](../notes/polynomial-number-field-square-kernel.md)
+uses a polynomial numerical prime cutoff from the published universal
+zero-free theorem. Its analytic proof, arithmetic and bit costs remain
+ordinary; the [scope](../notes/polynomial-kernel-formalization.md)
+distinguishes the external Lean theorem from local finite verification.
+No useful source-relation probability follows from this computation.
+
+The library now has 386 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

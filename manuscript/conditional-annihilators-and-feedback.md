@@ -31759,3 +31759,3053 @@ proves no smooth-order estimate. A different public generator
 may avoid smoothness; it must still pay its complete work and
 capture rate. The [complete one-prime program](../notes/slow-growth-one-sided-annihilator.md)
 states the fresh-root, stopping and cost conditions.
+
+## 386. The entire quadratic square-class kernel has a polynomial algorithm
+
+Let $\tau,\nu\in\mathbb Z$ and $K=\mathbb Q[\lambda]$ with
+$\lambda^2-\tau\lambda+\nu=0$ and nonsquare
+$\Delta=\tau^2-4\nu$. Supply $k$ nonzero elements $r_i\in K$
+in this rational basis. The complete space
+
+$$
+ V=\{b\in\mathbb F_2^k:\prod_i r_i^{b_i}\in K^{\times2}\}
+$$
+
+and an exact square root for every output basis product are acquired
+by two rational square-class computations. No subset enumeration or
+integer factorization is required.
+
+First compute the rational square-class kernel of the nonzero norms.
+For its binary basis columns $b^{(j)}$, acquire
+$\gamma_j=\prod_i r_i^{b_i^{(j)}}$ and a rational
+$s_j$ with $s_j^2=\mathrm{Nm}(\gamma_j)$.
+Every desired parity lies in this first kernel.
+
+Each $\gamma_j$ has a rational representative of its square class.
+If it is rational, use $\kappa_j=\rho_j=\gamma_j$.
+Otherwise put
+
+$$
+ \kappa_j=\mathrm{Tr}(\gamma_j)+2s_j,\qquad
+ \rho_j=\gamma_j+s_j,\qquad
+ \gamma_j\kappa_j=\rho_j^2.
+$$
+
+These are nonzero. A scalar is a square in $K$ precisely when
+it or its product with $\Delta$ is a rational square. The second
+calculation is therefore the rational square-class kernel of
+$\kappa_1,\ldots,\kappa_w,\Delta$.
+For any returned relation
+$q^2=\prod_j\kappa_j^{e_j}\Delta^f$, the element
+
+$$
+ \widetilde\beta
+ =\frac{\prod_j\rho_j^{e_j}(2\lambda-\tau)^f}{q}
+$$
+
+squares to $\prod_j\gamma_j^{e_j}$. Set
+$a_i=\sum_j b_i^{(j)}e_j$ and divide $\widetilde\beta$ by
+$\prod_i r_i^{\lfloor a_i/2\rfloor}$ to obtain the exact root
+of the original binary product indexed by $a_i\bmod2$.
+This retains the square factor created by binary addition.
+
+The projected second kernel is exactly $V$. Surjectivity follows
+from norm necessity and the scalar criterion; injectivity follows
+from independence of the first basis and nonsquareness of $\Delta$.
+Thus a basis computation suffices, even when its dimension grows.
+
+For rational inputs, separate signs, numerators and denominators.
+Repeated gcd splitting produces pairwise-coprime positive bases.
+Its sum-of-logarithms potential decreases at each nontrivial split.
+After dropping exact square bases, the remaining nonsquare bases
+and a sign row give the complete binary matrix: each base has an
+odd prime valuation absent from every other base. These prime
+valuations are proof witnesses and need not be computed.
+
+Let $B$ be the total written input length. First-basis products
+have $O(kB)$-bit coordinates; second-basis products and the
+corrected roots have $O(k^2B)$-bit coordinates. Gcd refinement,
+binary elimination and exact rational square testing therefore
+have polynomial total bit work. The conservative elementary bound
+$O((1+k^2B)^6)$ pays the full calculation and written output.
+
+The [complete proof](../notes/quadratic-squareclass-kernel.md)
+also gives a legal specialization by integral traces and an explicit
+discriminant-unit gate. The
+[Lean formulation](../notes/quadratic-squareclass-kernel-formalization.md)
+checks the norm descent, complete second-pass criterion, rational
+matrix equivalences and exact parity correction.
+The bit-operation accounting remains an ordinary algorithmic proof.
+This theorem acquires the whole kernel for supplied elements;
+it does not assert that an arithmetic source supplies a nonzero
+useful parity with the required frequency.
+
+## 387. Pooling quadratic blocks through rational square classes
+
+We can retain blocks from different quadratic fields and share their
+rational square classes. The first norm calculation stays within each
+field. The resulting rows admit an integral normalization that makes
+their later combination explicit modulo $N$.
+
+For one such row write $\gamma=P(\lambda)/S(\lambda)$, with
+$P,S\in\mathbb Z[X]$ and $S(L)$ a unit at the supplied specialization.
+Both $\gamma(L)$ and $S(L)$ are units. Set
+
+$$
+ \alpha=\gamma S(\lambda)^2=P(\lambda)S(\lambda),\qquad
+ t=\mathrm{Tr}(\alpha),\qquad \mathrm{Nm}(\alpha)=s^2.
+$$
+
+The norm is a nonzero integer rational square, so an exact square
+test acquires an integer $s$. The characteristic equation gives
+
+$$
+ \alpha(t+2s)=(\alpha+s)^2,\qquad
+ \alpha(t-2s)=(\alpha-s)^2.
+$$
+
+At an odd prime dividing $N$, the two scalars $t+2s,t-2s$ cannot
+both vanish: that would give $t=s=0$ and then $\alpha(L)^2=0$.
+A gcd test of the first scalar therefore either finds a proper
+factor, selects that scalar as a unit, or shows that the second
+scalar is a unit. The chosen integer $\kappa$ and sign give an
+explicit public residue
+
+$$
+ a=(\alpha\pm s)(L)/S(L),\qquad a^2=\gamma(L)\kappa.
+$$
+
+Apply this to every norm-kernel basis row in every block. Let $w$
+be their total number. Block $b$ also supplies a public unit
+$\delta_b$ with $\delta_b^2=\Delta_b$. One rational square-class
+calculation on the integers $\kappa_j,\Delta_b$ now suffices.
+For a returned relation
+
+$$
+ q^2=\prod_j\kappa_j^{e_j}\prod_b\Delta_b^{f_b},
+$$
+
+the integer $q$ is a unit modulo $N$, and
+
+$$
+ \widetilde d=\frac{\prod_j a_j^{e_j}\prod_b\delta_b^{f_b}}{q},
+ \qquad
+ \widetilde d^2=\prod_j\gamma_j(L_j)^{e_j}\pmod N.
+$$
+
+The known even-exponent correction returns a root for the original
+binary product. Each identity is evaluated in its own block before
+multiplication modulo $N$. No common field or compatible map from
+a compositum is needed.
+
+The shared matrix also tells us precisely what has been gained.
+Let $D$ be the rational square-class span of the discriminants,
+and let $A$ be the span of those classes and all $\kappa_j$.
+Projecting its kernel onto the $w$ row coordinates gives a space $U$
+with
+
+$$
+ \dim U=w+\dim D-\dim A.
+$$
+
+Relations among the helper columns are accounted for by this projection.
+The original block basis matrices are independent, so they preserve
+the dimension of the returned seed parities. A more general supplied
+seed-incidence map requires its further projection.
+
+This gives a concrete local move. Adding a helper class in
+$A\setminus D$ raises $\dim D$ without raising $\dim A$, and hence
+adds one useful parity among the existing seeds. A helper outside
+$A$ raises both ranks; a helper already in $D$ raises neither.
+The same matrix calculation tests these alternatives and supplies
+the root when the gain occurs.
+
+All normalization, gcd tests, matrix work and written root outputs
+have polynomial cost in the expanded input. Under the complete
+conditional saved-root law, $r$ independent useful parities acquired
+before the first comparison give success $1-2^{-r}$. Thus a fresh
+complete attempt of mean cost $\mu_N$, producing a nonzero useful
+projection with probability $\sigma_N$, has restart bound
+$2\mu_N/\sigma_N$. The arithmetic task is to bound this paid ratio
+for an actual source of blocks or helper classes.
+
+The [construction and cost proof](../notes/pooled-quadratic-blocks.md)
+give every denominator and projection explicitly.
+The [Lean proofs](../notes/pooled-quadratic-formalization.md)
+check the two-sign identities, pooled root reconstruction and exact
+rank formulas.
+
+## 388. Uniform auxiliary squares cannot supply the slowly growing rate
+
+Let $A\subseteq\mathbb Q^\times/\mathbb Q^{\times2}$ have binary
+dimension $r$, and let $C_X(A)$ count positive integers at most
+$X\ge1$ whose classes lie in $A$. The positive classes project
+injectively onto at most $r$ prime coordinates. For their positive
+squarefree representatives $d$ and $s>0$, omitting other prime
+factors gives
+
+$$
+ \sum_{[d]\in A_+}d^{-s}
+ \le\prod_{j=1}^r(1+(j+1)^{-s}).
+$$
+
+Every integer in the class of $d$ is $dm^2$. For
+$1/2<s<1$, sum the bound
+$1\le X^s d^{-s}m^{-2s}$ over $dm^2\le X$. Hence
+
+$$
+ C_X(A)\le X^s\zeta(2s)
+                   \prod_{j=1}^r(1+(j+1)^{-s}).
+$$
+
+Take an integer $L\ge4$ with $r\le2^L$ and $s=1-1/L$.
+Elementary decreasing-sum estimates give
+$\sum_{j\le r}(j+1)^{-s}\le L+1$ and $\zeta(2s)\le3$.
+Thus $C_X(A)/X\le3e^{L+1}X^{-1/L}$.
+
+Now fix the old pool before drawing a fresh uniform unit $z$
+modulo a distinct odd semiprime $N$. Expose $z$ and the least
+positive residue of $z^2$ as a known-root auxiliary. Every unit
+square has four preimages. Its probability of belonging to the old
+total class space, and therefore of making a useful helper
+alignment, is at most
+
+$$
+ \frac{4C_N(A)}{\varphi(N)}
+ \le27e^{L+1}N^{-1/L}.
+$$
+
+For rank at most $n^{C g(n)}$, choose
+$L=O(g(n)\log n)$. The last bound is
+$\exp(O(g(n)\log n)-\Omega(n/(g(n)\log n)))$.
+It remains too small after $n^{B g(n)}$ adaptive fresh proposals
+when $(g(n)\log n)^2=o(n)$, including $g(n)=1+\log_2^*n$.
+The uniformity over past pools justifies that adaptive union bound.
+
+This excludes this particular uniform auxiliary law as the missing
+acquisition estimate. It excludes neither a genuinely biased
+arithmetic source nor other factor exits. The
+[counting proof](../notes/square-class-small-representatives.md)
+states the sampling and conditioning explicitly. Its finite weighted
+projection and counting steps are Lean-checked; the real-power,
+series and asymptotic estimates remain ordinary analytic proofs.
+
+## 389. Biased sources can be assessed through relative signs
+
+The source condition needed by extraction can be weaker than uniformity
+over every retained root. Fix the complete public transcript before
+the first comparison, and choose reference roots for the proof.
+Let $\sigma_i\in\mathbb F_2$ be the difference between the retained
+root's sign at $p$ and its sign at $q$. For $u$ independent useful
+relations, their binary row matrix gives a surjective map
+$L:\mathbb F_2^k\to\mathbb F_2^u$.
+
+The public choices of comparison roots determine an offset $b$.
+A comparison gives a proper gcd exactly when its two local equality
+tests disagree. All comparisons therefore fail precisely when
+
+$$
+ L\sigma=b,\qquad \#L^{-1}(b)=2^{k-u}.
+$$
+
+If the conditional point mass of $\sigma$ is at most
+$2^{-(k-c)}$, summing over this fiber gives
+
+$$
+ \Pr(\text{success})\ge 1-2^{c-u}.
+$$
+
+Thus $u\ge c+1$ suffices for success at least one half. The sign
+bits need not be independent. The useful rank is measured after
+projection to the original independent retained seeds.
+
+This weaker requirement has a concrete example. Replacing each
+retained $h_i$ by $\min(h_i,N-h_i)$ changes only its global sign,
+so its relative sign is unchanged. In the cyclic conic source,
+adjusting the hidden $a_{i+1}$ by the same sign also preserves every
+published $R_i,t_i$. The full root tuple now has fewer choices,
+while its relative-sign law and extraction probability are preserved.
+This normalization supplies no new arithmetic relation.
+
+There is an average version for bounded disclosure. Start with a
+public transcript under which $\sigma$ is uniform. Permit an extra
+root-dependent label with at most $M$ possible values. For every
+sign vector $x$ and label $\ell$,
+
+$$
+ \Pr(\sigma=x,\ell)\le 2^{-k}.
+$$
+
+Suppose the public reader returns $u$ independent useful relations
+on admission event $E$, choosing its rows and roots after seeing
+the label. Each admitted label has at most $2^{k-u}$ failing sign
+vectors. Hence
+
+$$
+ \Pr(E\text{ and all comparisons fail})\le M2^{-u},\qquad
+ \Pr(\text{success})\ge\Pr(E)-M2^{-u}.
+$$
+
+This includes rare admission. If $\Pr(E)\ge q$ and
+$M2^{-u}\le q/2$, extraction succeeds with probability at least
+$q/2$. In particular, $M\le n^{Cg(n)}$ and $q\ge n^{-Bg(n)}$
+allow $u\ge(B+C)g(n)\log_2 n+1$. Every additional retained-root-dependent
+choice must be included in the label count.
+
+A public enumeration of all labels is a separate input. If it is
+available and the reader can be reproduced from public data and a
+label, trying all labels costs a factor $M$ and preserves the
+original root law. A bound on conditional support size does not
+by itself provide such an enumeration.
+
+For a fresh complete attempt of mean cost $\mu_N$, either source
+criterion with raw admitted mass at least $q$ gives restart work
+at most $2\mu_N/q$. This charges construction, disclosures, rejection
+and readout. It is a criterion for an actual biased construction,
+not an assertion that the required admission rate has been acquired.
+The [complete argument](../notes/relative-sign-mass.md) keeps the
+conditioning and seed incidence explicit. The
+[Lean statements](../notes/relative-sign-mass-formalization.md)
+derive the fiber cardinality and check the finite rational-weight
+bounds.
+
+## 390. A smaller degree lowers the complete leading constant
+
+The degree and cutoff offset can be retuned together. Write
+$n=\mathrm{bitlength}(N)$, $m_b=\mathrm{bitlength}(n)$ and keep
+$\kappa=4504$, $q_*=4097$, $b_0=100$. Choose
+
+$$
+d=\min\{d\ge3:d\text{ odd},\ 1000d^3m_b\ge n\},\qquad
+e_{i+1}=\max\left\{100dm_b,
+\left\lceil\frac{e_i+512dm_b}{4097}\right\rceil\right\}.
+$$
+
+The original coefficient windows are evaluated at these actual
+parameters. Their envelope becomes $3072d^2m_b$, because
+
+$$
+8+1000(3+6/4504)<3072=6\cdot512.
+$$
+
+The larger offset then retains the algebraic smoothness bound
+$u\le6\cdot4097d$. The rational smoothness argument is now at most
+$[10(1+3/4504)+o(1)]d$. Applying the growing-step Dickman estimate
+gives rational density at least $e^{-4\Lambda_b}$, where
+$\Lambda_b=(\log2)dm_b$. Its loss fits the existing executed
+point-search cap:
+
+$$
+8194+4<8204,\qquad
+\tau_\ell/|\Omega_\ell|\ge2^{-8204dm_b}.
+$$
+
+The incoming means retain a strict exponential margin. At
+$\xi=\log Y/\Lambda_b\ge100$, the conservative lower coefficient is
+$11\xi-4-2(3072+6\xi)/100$, whose minimum is $1022.56>1000$.
+The rational conductor ratio is unchanged. For the algebraic
+endpoint comparison, keeping $\log(HM)$ at both endpoints proves
+$x_-\ge x_+^{1/2}$ without the former sufficient restriction
+$\log(HM)\le d\log Y$. The normalized value-law errors still vanish,
+since $1000/4504<4$.
+
+The raw recursive operand is controlled by an explicit initial guard,
+
+$$
+1471(3072d^2m_b+6de_0)\le n-1.
+$$
+
+It eventually passes because $d^2m_b/n\to0$ and
+$1471\cdot3<4504$. Together with the point envelope it keeps
+the raw child bound $\lceil N^{1/1471}\rceil$.
+The coordinate child bound remains $\lceil\sqrt{2N}\rceil$.
+All finite failures and all recursive calls remain charged.
+
+In units of $\Lambda_b$, the complete recurrence coefficients are
+still $(34562/3,9344/3,33956/3)$. Now
+$\Lambda_b\sim\Lambda(N)/10$, so each coefficient is divided by ten
+in the final comparison. Coordinate recursion still binds, giving
+
+$$
+\mathbb E T(N)=
+O\!\left(\exp\bigl((C_{\rm degree}+o(1))\Lambda(N)\bigr)\right),
+\qquad
+C_{\rm degree}=\frac{9344/30}{1-2^{-1/3}},
+\qquad 1509<C_{\rm degree}<1510.
+$$
+
+This reduces the complete leading constant by a factor of ten and
+retains the one-third growth exponent. The
+[full parameter proof](../notes/smaller-degree-complete-descent.md)
+checks the actual source, conditional moments, propagation and
+guards before applying the existing recursive bootstrap.
+The [Lean companion](../notes/degree-scaled-ledger-formalization.md)
+checks the finite scaled comparisons and numerical margins;
+the analytic acquisition and expected-work proof remains ordinary
+mathematics.
+
+## 391. Planted linear coefficients and likelihood-weighted extraction
+
+Let $N=pq$ for distinct odd primes and retain units
+$h_0,\ldots,h_m$, with published squares $R_i=h_i^2$.
+Choose $c_1,\ldots,c_m$ independently and uniformly modulo $N$,
+and compute
+
+$$
+c_0=-h_0^{-1}\sum_{i=1}^m c_i h_i.
+$$
+
+This acquires the public equation $\sum_i c_i h_i=0$ directly.
+For every fixed retained tuple, the free coefficients are in
+bijection with its coefficient hyperplane. Each output on that
+hyperplane has probability $N^{-m}$, compared with $N^{-(m+1)}$
+under independent uniform coefficients. Its exact likelihood ratio
+is $N$ on the hyperplane and zero elsewhere. Independent rows
+give ratio $N^r$.
+
+For an initially uniform relative-sign vector, a general joint cap
+$w(C,\sigma)\le K\pi(C)2^{-k}$ with normalized baseline weights
+$\pi$ gives simultaneous failure mass at most $K2^{-u}$ for $u$
+independent useful relations. The binary affine fibers are derived
+from surjectivity, fixing independent public reader coins first and
+averaging afterwards. Consequently the actual planted source gives
+
+$$
+\Pr(\text{success})\ge q-N^r2^{-u}
+$$
+
+for raw admission $q$. This replaces message cardinality by its
+actual likelihood ratio. Relation acquisition remains necessary.
+
+One row also has an exact local counting law. Put $k=m+1$ and
+$a_i=c_i h_i$ for $i\ge1$. At each prime $\ell\mid N$ these
+are independent uniform field elements. The quotient
+
+$$
+A_\ell=\mathbb F_\ell[X_0,\ldots,X_m]/
+          (X_i^2-R_i,\ \sum_i c_iX_i)
+$$
+
+has dimension $2Z_\ell$, where $Z_\ell$ counts zero-sum subsets
+of the $m$ free $a_i$. Distinct nonempty subset-sum maps are
+jointly uniform. For $M=2^m-1$ this gives
+
+$$
+\mathbb EZ_\ell=1+M/\ell,\qquad
+\mathrm{Var}(Z_\ell)=M(\ell-1)/\ell^2.
+$$
+
+CRT independence and Chebyshev imply
+$\Pr(\dim A_p=\dim A_q)\le N^2/(4M)$. Thus $m=2n$,
+$n=\mathrm{bitlength}(N)$, gives unequal local dimensions with
+probability at least $3/4$, even conditional on a fixed unit tuple.
+
+The explicit algebra still has a $2^k$ monomial presentation.
+Unequal local dimensions alone do not give a small computation:
+the deterministic Boolean quotient
+$(Y_i^2-Y_i,\sum_{i<n}2^iY_i)$ already has local dimensions
+$1+\lfloor(2^n-1)/\ell\rfloor$, which differ at $p,q$.
+Its ordinary basis is exponential as well. A compressed rank
+procedure is a separate algorithmic theorem.
+
+The [complete proof](../notes/planted-linear-source.md) includes the
+finite moments, the deterministic comparison and the cost distinction.
+The [Lean companion](../notes/planted-linear-source-formalization.md)
+checks the actual coefficient source, likelihood extraction, and
+single/paired subset-sum fibers. It does not assert the ordinary
+CRT and variance argument or a compressed quotient algorithm.
+The complete factorization bound of Section 390 is unchanged.
+
+## 392. Reusing prime representations at a proved expected cost
+
+An acquired ratio can have many different prime coordinates. The
+source can favor such ratios without using their unknown representation
+counts. Let $\mathcal P$ be the primes in $(N/2,N)$, let
+$S=\#\mathcal P$. For nonidentity unit squares $R$, write $n_R$
+for the number of distinct prime
+pairs $(u,v)$ with $u/v=R\pmod N$. Sampling a complete accepted
+pair induces the exact law
+
+$$
+\Pr(R=r)=n_r/Z,\qquad Z=\sum_rn_r.
+$$
+
+The four square classes give $Z\ge S^2/8$ when pairs with $u=v$
+are excluded. For $I=(N-1)/2$, a fresh interval denominator
+finds another representation after conditional mean $I/n_R$.
+The actual source weights cancel this reciprocal:
+
+$$
+\mathbb E[I/n_R]
+=I\,\#\{r:n_r>0\}/Z\le64n^2.
+$$
+
+The finite prime-population guard gives $S\ge N/(8n)$.
+A half-mass set of sufficiently large fibers, capped fresh proposals
+and complete epoch restarts then acquire $m$ distinct prime pairs,
+or a verified factor, in polynomial expected work in $(n,m)$.
+The coordinate output is guaranteed under the displayed finite
+guards. The retained square root keeps its full conditional fiber.
+
+For $k$ ratios, a column has one prime denominator and $k$ prime
+numerators. Allowing coordinate coincidences gives the exact count
+
+$$
+Z=\sum_a S_a^{k+1}\ge S^{k+1}/4^k,
+$$
+
+where $S_a$ are the four prime-class populations. The same argument
+acquires $m$ distinct columns, or a verified factor, at total expected cost
+$n^{O(k)}\mathrm{poly}(m)$.
+
+This source also applies after any reached history. For supplied
+unit squares $R_i=h_i^2$, draw public multipliers $t_i$ and test
+prime columns for
+
+$$
+R'_i=R_it_i^2,\qquad h'_i=h_it_i.
+$$
+
+Each admissible column has exactly $4^k$ multiplier preimages,
+independently of the supplied vector. Thus the same acquisition
+and restart bounds hold conditionally on the old history.
+All tests use public images and public multipliers; the old root
+fibers survive. Every returned binary certificate pulls back by
+the known correction:
+
+$$
+\left(d'\big/\prod_i t_i^{b_i}\right)^2
+ =\prod_iR_i^{b_i}
+\quad\text{if}\quad
+(d')^2=\prod_i(R'_i)^{b_i}.
+$$
+
+Independent aggregate rows can therefore be refreshed with this
+same conditional guarantee. Their true incidence in the original
+seeds is retained, including the even-exponent correction when
+rows overlap.
+
+The [single-ratio proof](../notes/repeated-prime-coordinate-source.md)
+and [joint-column proof](../notes/repeated-shared-prime-columns.md)
+give explicit guards, caps and terminal output laws. The
+[Lean companion](../notes/representation-reuse-formalization.md)
+derives the finite fiber weights, cancellation, half-mass bound
+and distinct-proposal count. The stochastic source and its
+private-fiber interpretation are ordinary proofs.
+
+For $k=O(\log^*n)$ this acquired source fits
+$n^{O(\log^*n)}\mathrm{poly}(m)$ work. It supplies coordinate
+choices for the same $k$ directions. A smaller complete factoring
+exponent requires those choices to produce a useful arithmetic
+contraction or enough relations in a common structure.
+
+## 393. A uniform smaller-input bound for one planted value
+
+Let $\overline T_A(m)$ bound the mean work of a correct complete
+integer factorer on every input of at most $m$ bits. The next
+construction chooses the point before the field. Its complete
+expected work is
+
+$$
+\mathbb E W_{\rm point}(N)
+\le P(n)\bigl(1+\overline T_A(s(n))\bigr),
+\qquad
+s(n)=8192\left\lceil\sqrt{n\,m_b}\right\rceil,
+\quad m_b=\mathrm{bitlength}(n).
+$$
+
+Here $P$ is a fixed polynomial, and the schedule is independent
+of any assumed exponent for $A$. The output is either a proper
+factor of the odd composite $N$, or a rationally eligible point,
+its complete rational factor records, and a newly sampled field
+form with one fully factored smooth value.
+
+Choose $d$ to be the least odd integer at least three with
+$1801600d^2m_b\ge n$, and take $\log_2B=100dm_b$.
+The top-to-bottom cutoff then has one step. The rational
+smoothness parameter stays in a fixed bounded interval, so
+capped proposals and fresh environments acquire the point
+with polynomial expected repetitions. Both rational coordinates
+sent to $A$ have at most $s(n)$ bits. No list of primes through
+$B$ is constructed.
+
+Hold the point fixed and use the exact conditioned coefficient
+sampler to plant its algebraic value. This value arrives with
+its factorization; it is not a further call to $A$. All failed
+point proposals, factorer calls, environments and coefficient
+trials are included in the displayed mean. The fixed-point field
+law is exactly the original raw law conditioned on the specified
+central smooth-value event.
+
+Consequently, for each fixed $\alpha>0$,
+
+$$
+\overline T_A(m)\le\exp(m^{\alpha+o(1)})
+\quad\Longrightarrow\quad
+\mathbb E W_{\rm point}(N)\le\exp(n^{\alpha/2+o(1)}).
+$$
+
+The current complete bound therefore gives
+$\exp(n^{1/6+o(1)})$ for this operation. The functional inequality
+is stronger than that one consequence: it states exactly which
+smaller operands are used, with one uniform schedule.
+
+To turn this into an improvement of the complete factoring
+exponent, the acquired values must supply enough useful relations
+in a shared structure. Repeating the operation samples a new field
+each time. The old private-shape and explicit-base costs, if retained
+at this degree, have logarithms of order $\sqrt{n\log n}$.
+The next task is therefore joint value acquisition and relation
+composition, rather than formal iteration of the scalar
+$\alpha/2$ expression.
+
+The [complete point-source proof](../notes/planted-point-exponent-transfer.md)
+gives the executable guards, conditional laws and mean-work argument.
+The [Lean companion](../notes/planted-point-parameters-formalization.md)
+checks the finite parameter margins, cutoff, coordinate quotient
+bound and scalar halving identity. It does not assert the analytic
+source theorem or its unproved composition into a complete factorer.
+
+## 394. A shared determinant source with one polynomial square test
+
+The next construction acquires many values in one field without
+factoring their large products. Let $d\ge3$ be odd and
+$1\le m\le d-1$. For pairwise nonproportional primitive points
+$P_i=(a_i,b_i)$ with $b_i\ne0$, put
+
+$$
+\Delta_{ij}=a_i b_j-a_j b_i,\qquad
+D_i=\prod_{j\ne i}\Delta_{ij},\qquad
+L_i=b_iX-a_iY,\qquad L=\prod_iL_i.
+$$
+
+Choose integral linear forms $U_i$ with $U_i(P_i)=1$.
+For the supplied modular root $r/Q$, retain the acquired unit
+conditions on $Q,b_i$ and $G(P_i)$, where $G=QX-rY$.
+The explicit forms
+
+$$
+B_i=U_i^{\,d-m+1}\prod_{j\ne i}L_j
+$$
+
+have evaluation matrix $\mathrm{diag}(D_i)$. Thus targets
+$v_i=|D_i|s_i^2$ have an acquired integral interpolant.
+Each pair determinant occurs twice:
+
+$$
+\prod_i v_i
+=\left(\prod_{i<j}|\Delta_{ij}|\prod_i s_i\right)^2.
+$$
+
+We can impose these square corrections and irreducibility together.
+Acquire a prime $\ell>144d^2$ avoiding $N$, the denominators and
+determinants. Sample nonzero $s_i$ over $\mathbb F_\ell$ and
+interpolate a uniform monic polynomial of degree $d$ with
+$h(a_i/b_i)=|D_i|b_i^{-d}s_i^2$. Retain the remaining free
+coefficients uniformly and test irreducibility.
+The [simultaneous-character count](../notes/irreducible-square-values.md)
+proves success at least $1/(2d)$. Its $2^m$-term expansion occurs
+only in the proof; each actual trial uses polynomial work.
+
+Correction by $L$ matches this irreducible reduction. A further
+$\ell L$ correction imposes the supplied root modulo $N$.
+The stated leading and derivative corrections preserve every target
+and supply the legal evaluation maps. Their coefficients have
+polynomial bit length. The resulting field is constructed jointly
+with all the targets; its law is explicitly specified by these
+operations.
+
+If complete target factorizations are wanted, factor the individual
+$\Delta_{ij}$ and the small $s_i$, then assemble the lists. At the
+endpoint of Section 393 this gives
+
+$$
+\mathbb E W_{\rm shared}
+\le\mathrm{poly}(n,m,d)
+ \left(1+\overline T_A(C\sqrt{n\,\mathrm{bitlength}(n)})\right)
+$$
+
+even for $m=d-1$. The one-field component therefore retains
+$\alpha/2$. The actual field construction itself needs none of
+these factorizations.
+
+For $N=pq$ with distinct odd primes, there is a concrete
+factorization-free trial using the acquired full-size prime batch.
+Take even $m\ge2$, distinct primes
+$v,u_1,\ldots,u_{m-1}$ and saved roots
+$h_i^2=R_i=u_i/v\pmod N$. Use the points $(v,1),(u_i,1)$,
+the root $0$, and degree $d=m+3$.
+With $U_i=Y$, the quotient used for the irreducible reduction is
+monic cubic. Both the root correction and the derivative repair
+have lower degree, so the final polynomial $f$ is monic and
+$f'(0)$ is a unit modulo $N$.
+Here the selected trial also includes the negative constant correction
+proved in Section 395. It preserves these properties and all exact
+targets, and makes the tested aggregate totally positive.
+
+In $K=\mathbb Q(\alpha)$ define the expanded element
+
+$$
+\gamma=(v-\alpha)\prod_i(u_i-\alpha).
+$$
+
+Its norm is the displayed integer square. Shared determinant edges
+also give even valuations at the controlled primes, as proved in
+the [local analysis](../notes/shared-determinant-target-parity.md).
+An exact test of whether this particular $\gamma$ is a square
+has polynomial cost in its expanded description.
+
+If $\zeta^2=\gamma$, then $\zeta$ is integral. The trace-dual identity
+gives an acquired integer polynomial $S$ with
+$\zeta f'(\alpha)=S(\alpha)$.
+Thus $S(0)/f'(0)$ is a legal public root of
+$v^m\prod_iR_i$. Dividing by $v^{m/2}$ gives a root for the
+nonzero all-ones seed parity. The saved-root comparison then
+returns a factor with conditional probability exactly one half.
+
+Let $\mu_{N,m}$ be the complete mean work of this trial and
+$\sigma_{N,m}$ its raw probability of returning a globally square
+aggregate under the corrected law of Section 395.
+The construction proves $\mu_{N,m}=\mathrm{poly}(n,m)$,
+including negative square tests. When $\sigma_{N,m}>0$, fresh
+repetitions have expected work at most
+
+$$
+                         \frac{2\mu_{N,m}}{\sigma_{N,m}}.
+$$
+
+The remaining estimate is the frequency of that event under this
+specific source. A square norm and the local pairings do not by
+themselves imply it. The common field, nonzero seed incidence,
+square decision and root reconstruction are acquired operations.
+
+The [source proof](../notes/shared-determinant-target-source.md)
+gives the complete construction and costs. The
+[Lean companion](../notes/shared-determinant-formalization.md)
+checks the interpolation, correction, determinant-product,
+seed-pullback and finite character-count statements.
+Weil's estimate, the number-field arguments and the probability
+and complexity proofs remain ordinary mathematics.
+
+## 395. Removing the real-sign obstruction from the selected source
+
+The canonical coefficient lift in Section 394 requires one further
+correction. Write its distinct integer nodes in increasing order,
+$N/2\lt a_1\lt\cdots\lt a_m\lt N$, with $m$ even, and put
+
+$$
+L(X)=\prod_i(X-a_i),\qquad
+\varepsilon_i=(-1)^{m-i}.
+$$
+
+Before the correction, the polynomial is exactly
+
+$$
+f_{\rm can}(X)=L(X)Q(X)
+  +\sum_i\varepsilon_i s_i^2\prod_{j\ne i}(X-a_j),
+$$
+
+where $Q$ is monic cubic with nonnegative integer coefficients
+and $1\le s_i\le\ell-1$. This particular lift cannot supply
+the intended square event for sufficiently large inputs.
+Indeed, at $x=a_1+1/2$ every node is at distance at least $1/2$,
+$L(x)\lt0$, and
+
+$$
+\frac{f_{\rm can}(x)}{L(x)}
+\ge x^3-2m(\ell-1)^2\gt0
+\qquad\text{if }N^3\gt16m(\ell-1)^2.
+$$
+
+Since $f_{\rm can}(a_1)=|D_1|s_1^2\gt0$, a real zero lies
+between $a_1$ and $x$. At that embedding $L(\alpha)$ is negative
+and hence is not a square. The guard holds eventually for every
+fixed polynomial choice of $m(n)$. This proves zero probability
+for the uncorrected square branch; earlier proper-gcd exits are
+separate.
+
+We repair it by a single public integer operation:
+
+$$
+K=1+\left\lfloor\frac{Q(N)+m\ell^2}{\ell N}\right\rfloor,
+\qquad
+f=f_{\rm can}-\ell NKL.
+$$
+
+This preserves every target value, all coefficients modulo $\ell$
+and $N$, monicity, irreducibility modulo $\ell$, the root at zero
+modulo $N$, and its derivative unit. Its coefficients still have
+polynomial bit length. No rejection or integer factorization is
+required.
+
+For $0\le x\le N$, the corrected cubic satisfies
+$Q(x)-\ell NK\lt-m\ell^2$. If $L(x)\lt0$, the two adjacent
+residues $\varepsilon_i s_i^2/(x-a_i)$ are both negative.
+Every other node is more than one unit away, so each remaining
+residue is at most $(\ell-1)^2$. Consequently
+
+$$
+\frac{f(x)}{L(x)}
+=Q(x)-\ell NK+\sum_i\frac{\varepsilon_i s_i^2}{x-a_i}
+\lt0.
+$$
+
+Thus $f(x)\gt0$ wherever $L(x)\lt0$. At a node, $f$ retains its
+positive prescribed value. Every real zero of the corrected $f$
+therefore has $L(x)\gt0$: the selected field element is totally
+positive.
+
+The source and the probability $\sigma_{N,m}$ in Section 394
+now include this deterministic correction. Its polynomial work
+leaves the bound $2\mu_{N,m}/\sigma_{N,m}$ unchanged in form.
+The remaining estimate concerns square frequency under this
+new law, including valuations at index primes and the global
+square class. Total positivity alone does not give that estimate.
+
+The [Lean proof](../notes/determinant-real-sign-formalization.md)
+checks the explicit floor choice, target and evaluation congruences,
+cubic and residue bounds, positivity at every actual root, and the
+ordered-image obstruction to a square. The sorted-node geometry,
+intermediate value argument, coefficient bounds and source law are
+proved in the [construction](../notes/shared-determinant-target-source.md)
+and [local analysis](../notes/shared-determinant-target-parity.md).
+
+## 396. Acquiring a square ideal at every finite prime
+
+We can also remove the finite odd valuations left by the previous
+source. The following modification acquires the square ideal itself
+in the written order, including at index primes, without factoring
+the determinants or computing a maximal order.
+
+Let $N=pq$ for distinct odd primes. Keep an even number $m\ge2$
+of acquired prime nodes and take $d=2m+1$.
+Use the same irreducible-polynomial sampler, now with target classes
+$D_i^2\bar s_i^2$. Lift each nonzero $\bar s_i$ by CRT to an integer
+$s_i\equiv1\pmod N$. These integers are units modulo $N\ell$.
+Set
+
+$$
+L_i=\prod_{j\ne i}(X-a_j),\qquad
+F_*=\sum_i D_i s_i^2L_i,\qquad S=\sum_i s_iL_i.
+$$
+
+Both $F_*(a_i)$ and $S(a_i)^2$ equal $D_i^2s_i^2$.
+Monic division therefore acquires $R\in\mathbb Z[X]$ with
+$S^2=F_*+LR$. After the irreducible reduction, root correction
+and derivative gate, the actual form is $F_{\rm pre}=F_*+LQ$,
+where $Q$ is monic of degree $m+1$ with nonnegative coefficients.
+
+Put
+
+$$
+P=\prod_{i<j}|a_i-a_j|,\qquad s=\prod_i s_i,\qquad M=Ps.
+$$
+
+The acquired unit conditions give $\gcd(M,N\ell)=1$.
+Divide $Q-R-1=LT+E$ with $\deg E\lt m$. For each coefficient,
+use extended Euclid to choose $0\le U_j\lt M$ satisfying
+$E_j+\ell N U_j\equiv0\pmod M$. The resulting integer
+polynomials $U,V$ give the exact identity
+
+$$
+F_0=F_{\rm pre}+\ell NLU
+   =S^2+LJ_0,\qquad J_0=1+LT+MV.
+$$
+
+This correction has degree below $d$, preserves every target
+and both coefficient reductions, and leaves the quotient's
+coefficients nonnegative. Apply Section 395's shift to that
+quotient, using a multiple of $\ell NM$ and the residue bound
+$\max_i|D_i|s_i^2$. The final form still satisfies
+
+$$
+F=S^2+LJ,\qquad J=1+LT+MV_1,
+$$
+
+and $\gamma=L(\alpha)$ is totally positive. The argument uses
+only monotonicity of a nonnegative-coefficient polynomial on
+$[0,N]$, so it applies to degree $m+1$ as well as to a cubic.
+
+Here is why the correction covers all finite primes. If a prime
+ideal divides $\gamma$, then $\alpha$ reduces to some $a_i$,
+so its rational prime divides $F(a_i)=D_i^2s_i^2$ and hence $M$.
+Thus $J(\alpha)\equiv1$ at that prime. The equation
+
+$$
+S(\alpha)^2=-\gamma J(\alpha)
+$$
+
+proves $v_{\mathfrak p}(\gamma)=2v_{\mathfrak p}(S(\alpha))$.
+No assumption about ramification or the order index occurs.
+
+There is a stronger certificate directly in
+$\mathcal O=\mathbb Z[\alpha]$. The exact norm is
+$\mathrm{Norm}(\gamma)=P^4s^2$, so $M^4=\mathrm{Norm}(\gamma)s^2$.
+The adjugate of multiplication by $\gamma$ acquires
+$W\in\mathcal O$ with $\gamma W=M^4$.
+Evaluate $T,V_1$ at $\alpha$, put $Z=MV_1(\alpha)$ and
+$B=1-Z+Z^2-Z^3$. Then
+
+$$
+1=J(\alpha)B+
+  \gamma\bigl(WV_1(\alpha)^4-T(\alpha)B\bigr).
+$$
+
+Consequently the explicitly generated ideal satisfies
+
+$$
+I=(\gamma,S(\alpha))\mathcal O,\qquad
+I^2=\gamma\mathcal O.
+$$
+
+This also proves its invertibility, with fractional inverse
+$\gamma^{-1}I$. Hermite normal form acquires a lattice basis.
+All matrices, coefficients and certificates have polynomial bit
+length in $(n,m)$; the entire construction has polynomial expected
+work, including the prime source and irreducibility retries.
+
+The square test and trace-dual readout of Section 394 still apply.
+Every correction is public, so the complete private-root fibers
+and the nonzero original-seed parity are preserved. For this new
+source, let $\sigma_{N,m}$ be the raw probability that $\gamma$
+is an element square and $\mu_{N,m}$ the complete trial mean.
+The bound remains $2\mu_{N,m}/\sigma_{N,m}$ when
+$\sigma_{N,m}\gt0$, with $\mu_{N,m}=\mathrm{poly}(n,m)$.
+The remaining question concerns the ideal-class and unit square
+classes under this source. An acquired square ideal and total
+positivity alone do not give an element square.
+
+The [complete construction](../notes/shared-determinant-even-ideal-source.md)
+gives the coefficient bounds, sampling law and explicit algorithms.
+The [Lean companion](../notes/determinant-ideal-formalization.md)
+proves the actual residue correction, Bezout certificate,
+ideal-square equality and higher-degree sign repair.
+
+## 397. Acquiring balanced prime coordinates with full root fibers
+
+There is also a direct source of correlated prime coordinates. Let
+$`N=pq`$ for distinct odd primes, put $`n=\mathrm{bitlength}(N)`$,
+and request any integer $`h\ge2`$. A source-or-factor algorithm has
+complete expected bit work $`n^{O(h)}`$. On its source branch it
+returns $`2h`$ distinct unit primes in $`(N/2,N)`$ satisfying
+
+$$
+\sum_{i=0}^{h-1}u_i=\sum_{i=h}^{2h-2}u_i+v,
+$$
+
+and retains $`k=2h-1`$ private roots with
+
+$$
+H_i^2=u_i/v\pmod N.
+$$
+
+Conditional on the declared public transcript, every one of the
+$`4^k`$ root tuples has the same mass. The source acquires the
+balanced correlation itself; it does not first sample independent
+prime ratios and assume their compatibility.
+
+Here is the complete counting argument. Handle the fixed range
+$`N\lt2^{200}`$ by finite fallback and set
+
+$$
+D=h(32n)^{2h},\qquad T=64h^2D.
+$$
+
+Trial divide through $`\min(T,\lfloor\sqrt N\rfloor)`$. If
+$`T\ge\sqrt N`$, this finds the smaller prime. Otherwise, on
+the no-factor branch both $`p,q\gt T`$ and $`N\gt T^2`$ hold.
+This covers every requested $`h`$, including values too large for
+the later prime-count argument.
+
+An epoch samples $`2h-2`$ uniform private parameters modulo $`N`$.
+Write
+
+$$
+Q=\sum_{i=1}^{h-1}s_i^2-\sum_{i=1}^{h-1}t_i^2,\qquad d=1+Q,
+$$
+
+and, when $`d`$ is a unit, form the stereographic coordinates
+
+$$
+H_0=(1-Q)/d,\qquad H_i^+=2s_i/d,\qquad H_i^-=2t_i/d.
+$$
+
+They satisfy the split-sphere equation. Require every coordinate
+and $`H_0^2-1`$ to be units. The latter square-only gate makes
+$`1+H_0`$ invertible at every choice of the first root. Conversely,
+every eligible point has the unique parameters
+$`s_i=H_i^+/(1+H_0)`$ and $`t_i=H_i^-/(1+H_0)`$; the recovered
+denominator is $`2/(1+H_0)`$. Thus the chart is a bijection on
+the gated locus, also over the composite residue ring.
+
+Independently choose an integer $`v\in(N/2,N)`$ uniformly. Compute
+the residues $`u_i=vH_i^2\bmod N`$, and require all $`2h`$
+coordinates to be distinct primes in the interval and to satisfy
+the displayed balance as an integer equality. Congruence alone
+does not imply that equality for general $`h`$; the exact test
+is part of every epoch.
+
+At least $`N/(8n)`$ primes lie in the interval under the fixed
+guard. A largest one of their four CRT character classes has
+$`\lvert A\rvert\ge N/(32n)`$. This class is a proof device,
+not a set found by the algorithm. Its ordered additive energy gives
+
+$$
+E_h(A)\ge\frac{\lvert A\rvert^{2h}}{hN}
+       \ge\frac{N^{2h-1}}{D}.
+$$
+
+Deleting tuples with repeated coordinates costs less than
+$`2h^2N^{2h-2}`$. This includes opposite-side equalities: their
+common coordinate is free and a remaining coefficient is still
+$`1`$ or $`-1`$ because $`h\ge2`$. The bad chart at a prime
+$`\ell\in\{p,q\}`$ is exactly $`u_0\equiv v\pmod\ell`$.
+The pair has at most $`N^2/\ell+N`$ choices, and the remaining
+balanced equation leaves at most $`2h-3`$ free coordinates.
+The total relative loss is therefore at most
+
+$$
+D(1/p+1/q)+(2h^2+2)D/N
+\lt 2D/T+(2h^2+2)D/T^2\lt\frac12.
+$$
+
+At least $`N^k/(2D)`$ good prime tuples remain. Each has exactly
+$`4^k`$ root tuples. All satisfy the split-sphere equation, and
+the square-only gate puts every root choice in the chart. Each
+root tuple has one parameter preimage. The raw proposal domain
+has size $`N^{k-1}\lvert(N/2,N)\cap\mathbb Z\rvert\lt N^k`$,
+so one epoch has success probability at least $`1/(2D)`$.
+
+Exact integer sampling and every failed gate have polynomial
+conditional mean work in $`(n,h)`$. Independent retries preserve
+the equal private fibers, including conditioning on earlier public
+failure outcomes. The retained epoch's chart intermediates stay
+private. Returning an earlier proper gcd can only shorten the
+reference rejection process. Trial division costs at most
+$`T\,\mathrm{poly}(n)`$, and the mean epoch count is at most
+$`2D`$. Both numerical parameters are $`n^{O(h)}`$, proving
+the complete source-or-factor bound, including all fallbacks.
+
+Taking $`h=O(\log^{\ast}n)`$ fits the intended slowly growing
+source budget. The balanced equation supplies the all-ones
+rational isotropic vector in the signed diagonal form. It does
+not acquire a maximal isotropic plane or a useful squareclass
+kernel, so no new complete factoring bound follows.
+
+The [source proof](../notes/balanced-prime-coordinate-source.md)
+specifies the public transcript and every rejection. Its
+[Lean companion](../notes/balanced-prime-coordinate-formalization.md)
+checks ten finite chart, inverse, compatibility, zero-carry and
+additive-energy statements. Prime supply, the deletion estimates,
+CRT root counts and the expected-work argument remain ordinary proofs.
+
+## 398. Prescribing an everywhere-unramified square class
+
+Two further choices sharpen the square-ideal source of Section 396.
+They retain polynomial expected work and apply already when
+$`m=2`$, so the field has degree five. The result is an explicit
+quadratic algebra unramified at every finite place and split at
+every real and dyadic place.
+
+Let $`N=pq`$ for distinct odd primes, let $`m\ge2`$ be even,
+and put $`k=m-1`$ and $`d=2m+1`$. First acquire all prime
+nodes in one residue class modulo eight. This has a direct
+polynomial source proof. Under the guards
+$`N\ge2^{200}`$ and $`N\ge256n(k+1)`$, the interval
+$`(N/2,N)`$ contains at least $`N/(8n)`$ primes.
+Partition them, for the proof only, by their four square classes
+modulo $`N`$ and four odd residue classes modulo eight.
+
+A uniform prime denominator belongs to a largest cell with
+probability at least $`1/16`$. With such a denominator, each row
+still has at least one thirty-second of all interval primes available
+after excluding earlier labels. Four private roots for each eligible
+ratio give proposal probability at least $`1/(64n)`$.
+Caps of $`128n\,\mathrm{bitlength}(2k)`$ per row give complete
+epoch probability at least $`1/32`$. The same caps charge bad
+denominators too. Failing either finite guard has a polynomial
+trial-division fallback. The source therefore acquires
+
+$$
+a_i\equiv a_1\pmod8
+$$
+
+with polynomial complete mean work and all original private fibers.
+No equidistribution of primes in a prescribed progression is assumed.
+
+Next make each calibration integer even. For the already sampled
+nonzero $`\bar s_i\pmod\ell`$, choose an odd $`t_i`$ with
+
+$$
+t_i\equiv(\bar s_i-1)N^{-1}\pmod\ell,\qquad
+0\le t_i\lt2\ell,\qquad s_i=1+Nt_i.
+$$
+
+Then $`s_i`$ is even, positive, a unit modulo $`N\ell`$,
+and still has the required reduction modulo $`\ell`$.
+Use the same squared targets, interpolants $`F_*,S_*`$,
+and identity $`S_*^2=F_*+LR`$ as before.
+
+The coefficient prescription now divides $`Q-R+1`$ by $`L`$,
+with this plus sign. The actual residue correction and the
+compatible negative constant shift give
+
+$$
+F=S_*^2+LJ,\qquad J=-1+LT+MV.
+$$
+
+Every exact target, the irreducible reduction, the root modulo
+$`N`$ and its derivative unit survive. The earlier real-sign
+argument still gives total positivity of $`\gamma=L(\alpha)`$.
+The adjusted geometric sum supplies the explicit square ideal:
+if $`\gamma W=M^4`$ and $`B=1+MV+(MV)^2+(MV)^3`$,
+with polynomials evaluated at $`\alpha`$, then
+
+$$
+1=\gamma(WV^4+TB)-JB,\qquad
+I=(\gamma,S_*(\alpha))\mathbb Z[\alpha],\qquad
+I^2=\gamma\mathbb Z[\alpha].
+$$
+
+If a prime ideal divides $`\gamma`$, its rational prime divides
+$`M`$, so $`J(\alpha)\equiv-1`$ there. The equation
+$`S_*(\alpha)^2=-\gamma J(\alpha)`$ gives even valuation.
+At an odd such prime, $`-J(\alpha)`$ is a local square by
+Hensel's lemma, so $`\gamma`$ itself is a local square.
+At an odd prime not dividing $`\gamma`$, the quadratic algebra
+is étale because $`4\gamma`$ is a unit.
+
+The places above two need both cases. Put
+$`e=v_{\mathfrak p}(2)\gt0`$. If $`\mathfrak p\mid\gamma`$
+and the minimum depth $`r=\min_i v_{\mathfrak p}(\alpha-a_i)`$
+were below $`3e`$, the node congruences would force every depth
+to equal $`r`$. Since all $`s_i`$ are even,
+
+$$
+v_{\mathfrak p}(S_*(\alpha))\ge e+(m-1)r,\qquad
+mr=2v_{\mathfrak p}(S_*(\alpha)).
+$$
+
+These imply $`0\ge2e+(m-2)r\gt0`$, a contradiction.
+Consequently
+
+$$
+v_{\mathfrak p}(\gamma)\ge3me\gt2e,\qquad
+v_{\mathfrak p}(M)\ge\left(3\binom m2+m\right)e\gt2e.
+$$
+
+Thus $`v_{\mathfrak p}(J(\alpha)+1)\gt2e`$, and Hensel's
+lemma makes $`-J(\alpha)`$, and hence $`\gamma`$, a square.
+If $`\mathfrak p\nmid\gamma`$, every factor is a unit and
+
+$$
+\frac{\gamma}{(\alpha-a_1)^m}
+ =\prod_i\left(1+\frac{a_1-a_i}{\alpha-a_1}\right)
+ \in1+8\mathcal O_{K_{\mathfrak p}}.
+$$
+
+This is also a square by the same Hensel inequality.
+For $`m=2`$, the two depth bounds are $`6e`$ and $`5e`$;
+no larger-degree hypothesis is needed.
+
+It follows that a nonsquare $`\gamma`$ defines a nontrivial
+everywhere-unramified quadratic extension, with the real places
+included. Hilbert class field theory identifies it with a nonzero
+character of the ordinary ideal class group. Equivalently, the
+square event is
+
+$$
+\chi_\gamma=0,\qquad
+\chi_\gamma\in
+\mathrm{Hom}\bigl(\mathrm{Cl}(K)/2\mathrm{Cl}(K),\mathbb F_2\bigr).
+$$
+
+Odd class number is sufficient, but the construction does not
+compute a class number or sample these characters uniformly.
+The character is not identified with the displayed ideal class
+$`[I]`$, nor is principality of $`I`$ equated with an element
+square. These distinctions matter for the probability estimate.
+
+All additional coefficient lengths and acquisition costs are
+polynomial in $`(n,m)`$. The previous square test and private-root
+comparison retain conditional factor probability $`1/2`$.
+For the actual revised law, let $`\sigma_{N,m}`$ be the raw
+probability that $`\chi_\gamma=0`$, before that comparison.
+The complete mean remains $`\mu_{N,m}=\mathrm{poly}(n,m)`$,
+and repetitions cost at most $`2\mu_{N,m}/\sigma_{N,m}`$ when
+$`\sigma_{N,m}\gt0`$. A useful lower bound for this particular
+vanishing event is the remaining arithmetic target.
+
+The [source proof](../notes/shared-determinant-unramified-source.md)
+gives the complete sampler, local proof and primary Hensel and
+class-field references. The
+[Lean companion](../notes/determinant-local-square-formalization.md)
+checks five finite correction, ideal, product and depth statements.
+The local-field and class-field consequences and source costs
+remain ordinary proofs.
+
+## 399. Computing the entire kernel in a supplied quadratic tower
+
+Let $`K_0=\mathbb Q`$ and
+$`K_j=K_{j-1}(\theta_j)`$, with $`\theta_j^2=\delta_j`$ nonsquare
+in $`K_{j-1}`$. Write $`t`$ for the depth, $`D=2^t`$ for the
+degree, and $`A,B`$ for the total tower and atom coordinate bit
+lengths. For any $`k`$ supplied nonzero atoms, there is a deterministic
+algorithm computing the entire binary square-product kernel, together
+with an exact root for each returned binary basis product, in work
+
+$$
+\mathrm{poly}(D,A,B,K_{\ast})[CK_{\ast}]^{O(t)},
+\qquad K_{\ast}=k+t+2.
+$$
+
+The exponent of the polynomial and the implicit constants are uniform.
+The depth-dependent factor is retained. In particular, polynomial
+external input bounds and $`t=O(\log^{\ast}n)`$ give
+$`n^{O(\log^{\ast}n)}`$ work for this supplied-data computation.
+
+At depth zero the rational kernel is obtained by gcd-free refinement,
+exact square tests and binary linear algebra. Pairwise coprime nonsquare
+bases are squareclass independent without finding their prime factors.
+The returned products have exact rational square roots.
+
+At one quadratic step $`K=F(\theta)`$, compute the actual norms of
+the atoms and recursively acquire their square-kernel basis
+$`b^{(1)},\ldots,b^{(r)}`$ with exact roots $`s_\ell`$. Set
+
+$$
+\gamma_\ell=\prod_i a_i^{b_i^{(\ell)}},\qquad
+N_{K/F}(\gamma_\ell)=s_\ell^2.
+$$
+
+Choose the sign so that $`\rho_\ell=\gamma_\ell+s_\ell\ne0`$,
+and put $`\kappa_\ell=\mathrm{Tr}_{K/F}(\gamma_\ell)+2s_\ell`$.
+Then $`\gamma_\ell\kappa_\ell=\rho_\ell^2`$ and
+$`\kappa_\ell\ne0`$, including when $`\gamma_\ell`$ is scalar.
+The second recursive call computes the kernel of
+$`\kappa_1,\ldots,\kappa_r,\delta`$ over $`F`$. Its returned
+root for a basis vector $`(e,f)`$ satisfies
+
+$$
+q_{e,f}^2=\left(\prod_\ell\kappa_\ell^{e_\ell}\right)\delta^f.
+$$
+
+Consequently $`(\prod_\ell\rho_\ell^{e_\ell})\theta^f/q_{e,f}`$
+squares to $`\prod_\ell\gamma_\ell^{e_\ell}`$. To obtain the
+literal binary product of the original atoms, divide this root by
+
+$$
+\prod_i a_i^{z_i},\qquad
+z_i=\left\lfloor\frac{\sum_\ell e_\ell b_i^{(\ell)}}2\right\rfloor.
+$$
+
+These exponents are at most $`r/2`$. This is an explicit XOR carry
+correction, not an enumeration of candidate subsets.
+
+Completeness follows because every square has square relative norm,
+and a scalar $`u\in F^\times`$ is square in $`K`$ exactly when
+$`u`$ or $`u\delta`$ is square in $`F`$. The choice of the
+discriminant bit is unique since $`\delta`$ is nonsquare. The map
+from the second kernel to the original binary labels is injective:
+a zero output first forces $`e=0`$ by first-pass independence,
+then $`f=0`$. Its basis therefore maps to a basis of the entire
+desired kernel. Empty kernels stop, and no zero denominator occurs.
+
+Here is the complete size control. A node has at most two children,
+each at smaller depth. Its second list has $`r+1\le s+1`$ entries
+for a parent width $`s`$. Thus every list has fewer than
+$`K_{\ast}`$ entries and the main tree has at most $`2D-1`$ nodes.
+If current atom and radicand heights are at most $`H\ge1`$, a child height is at
+most $`6K_{\ast}H`$. All reconstruction products at that node have
+height $`O(K_{\ast}^2H)`$, including the norm roots, second-pass
+roots and carries. One may start with
+
+$$
+U=C_0(B+DA+\log(D+1)+1),\qquad
+H_{\ast}=(6K_{\ast})^tU.
+$$
+
+The height-to-coordinate conversion is uniform in the tower. Let
+$`T`$ be the product of its coefficient denominators and scale
+$`\eta_j=T^{2^{j-1}}\theta_j`$. Their monomials form an explicit
+integral order with conjugate logarithmic sizes $`O(DA)`$. The
+integer trace Gram matrix is nonsingular, and its determinant and
+adjugate have polynomial bit length. For every constructed field
+element this gives the total reduced-coordinate bound
+
+$$
+L_{\mathrm{coord}}(x)
+\le C_1D^4\bigl(A+h(x)+\log(D+1)+1\bigr).
+$$
+
+Neither that determinant nor an integer norm is factored. Exact
+quadratic-pair arithmetic uses polynomially many rational operations
+in $`D`$, with reduced coordinates. Together with the intrinsic
+height bound $`O(K_{\ast}^2H_{\ast})`$ and the call count this
+proves the displayed bit cost. Proper field presentations can also
+be validated by one-element kernel calls at smaller depths, within
+the same bound. Final roots have height at most $`kU/2`$; that fact
+alone is not substituted for the intermediate-height analysis.
+
+The [complete algorithm](../notes/quadratic-tower-square-kernel.md)
+gives the induction, coordinate construction and all arithmetic cases.
+The [formal companion](../notes/quadratic-tower-kernel-formalization.md)
+checks ten actual norm-algebra statements and ten finite-envelope
+statements. The full reader induction, Weil-height arguments and bit
+complexity remain ordinary proofs. A factoring application still needs
+an acquired quadratic-tower source, legal modular specialization and a
+paid useful-kernel rate. The separate odd-degree unramified field is
+not an input to this theorem, and no complete factoring bound improves.
+
+## 400. Two unramified classes acquired in the same field
+
+Let $`N=pq`$ for distinct odd primes.
+Balanced prime coordinates make two simultaneous prescriptions possible.
+Apply the acquired four-coordinate source with the additional same-modulo-sixteen
+gate. Partitioning interval primes into their four square classes modulo
+$`N`$ and eight odd residue classes gives the complete source bound with
+$`D=2(256n)^4`$ and $`T=256D`$. After its paid finite prelude, an
+epoch succeeds with probability at least $`1/(2D)`$. Every one of the
+$`4^3`$ original private root tuples survives. All costs are polynomial.
+
+Sort a returned quadruple as $`a_1<a_3<a_4<a_2`$, where
+$`a_1+a_2=a_3+a_4=2z`$. The half-gaps
+
+$$
+ a=(a_4-a_3)/2,\qquad b=(a_2-a_1)/2
+$$
+
+are positive multiples of eight. The pair-difference gcd tests make them
+$`N`$-units or return a factor. Put
+
+$$
+ A=(X-z)^2-b^2,\quad B=(X-z)^2-a^2=A+c,\quad
+ c=b^2-a^2>0,\quad M=ab.
+$$
+
+The actual monic degree-thirteen form is
+
+$$
+ F=a^2-A+AB^2H
+   =a^2+A(-1+B^2H)
+   =b^2+B(-1+ABH),
+$$
+
+where $`H`$ is monic of degree seven and
+$`H\equiv AX^5\pmod M`$. Over an acquired auxiliary prime
+$`\ell>10^4`$, the progression modulo $`AB^2`$ has degree-six
+modulus and an invertible prescribed residue. The finite-field
+prime-polynomial estimate gives irreducibility probability at least
+$`1/26`$ for uniform monic $`H`$. Coefficientwise CRT acquires
+this reduction and the prescription modulo $`M`$ together.
+
+An affine correction to $`H`$ imposes the simple root at zero modulo
+$`N`$, or returns a proper factor. Subtracting a sufficiently large
+multiple of $`\ell NM`$ from its constant term then makes
+$`H<0`$ on $`[0,N]`$. If $`A(x)<0`$, the displayed form is positive.
+Every real root therefore has both $`A>0`$ and $`B=A+c>0`$.
+These are compatible operations on one polynomial.
+
+In $`K=\mathbb Q(\alpha)`$, the two elements
+$`\gamma_A=A(\alpha)`$ and $`\gamma_B=B(\alpha)`$ have norms
+$`a^4`$ and $`b^4`$. The identities give the two explicit invertible
+ideals $`(\gamma_A,a)^2=(\gamma_A)`$ and
+$`(\gamma_B,b)^2=(\gamma_B)`$. At a prime dividing an aggregate,
+its corresponding unit is minus one modulo that prime.
+At dyadic primes the half-gap divisibility and $`256\mid c`$
+give the stronger depth needed for Hensel lifting. Outside dyadic
+support, each aggregate is a square times an element of
+$`1+16\mathcal O_{K_v}`$. Thus both quadratic algebras are unramified
+at every finite place and split at every real and dyadic place.
+
+Three polynomial element-square tests acquire the entire kernel of
+these two classes: test $`\gamma_A`$, $`\gamma_B`$, and their product.
+Let $`r`$ be their class rank. The two retained seed-incidence rows are
+independent, so kernel-basis comparisons have exact conditional factor
+probability $`1-2^{-(2-r)}`$. In particular, equality of two nonzero
+classes is useful. Both classes need not vanish.
+
+Let $`\mu=\mathrm{poly}(n)`$ be the complete trial mean, and let
+$`\pi_0,\pi_1`$ be its raw probabilities of class rank zero and one.
+Earlier factor exits only improve the bound. Fresh repetitions cost at most
+
+$$
+                 \frac{\mu}{3\pi_0/4+\pi_1/2}
+                 \le \frac{2\mu}{\pi_0+\pi_1},
+$$
+
+when the denominator is positive. A fixed-degree exhaustive variant
+checks all $`\ell^7`$ auxiliary polynomials at polynomial cost and
+selects a useful member publicly before the private comparison.
+Its remaining event is coverage of the particular anchor batch by that
+finite menu. Neither a rank-drop rate nor a coverage rate is proved here.
+Before arithmetic specialization the two classes are independent, so
+there is no universal identity supplying their relation.
+
+The [complete source proof](../notes/balanced-two-block-unramified-source.md)
+includes the sampler, irreducibility estimate, local arguments and
+original-root corrections. The
+[Lean companion](../notes/balanced-block-formalization.md)
+checks five finite algebra, ideal and sign statements. The source law,
+local-field consequences and total expected-work proof are ordinary.
+
+## 401. The entire square kernel in an arbitrary supplied number field
+
+Supply a monic irreducible $`f\in\mathbb Z[X]`$ of degree $`D`$,
+$`K=\mathbb Q(\alpha)`$, and $`k`$ nonzero atoms in its rational power
+basis. Let $`A,B`$ bound the defining and atom descriptions, including
+degree and list length, and put $`s=v_2(D)`$. There is an unconditional
+Las Vegas algorithm acquiring the entire binary square-product kernel
+and an exact root of each literal basis product. Its complete expected
+bit work is
+
+$$
+ \mathrm{poly}(D!,A,B,k+1)[C(k+s+2)]^{O(s)}.
+$$
+
+For odd degree the direct reader has the stronger bound
+
+$$
+                 (D!)^{O(1)}\mathrm{poly}(A,B,k+1).
+$$
+
+All exponents in the polynomial factors are absolute. No integer
+factorization, maximal order, class group, fundamental units or GRH is
+an input. Negative answers and all prime-generation trials are charged.
+
+In odd degree, first acquire the rational kernel of the actual atom
+norms by gcd-free refinement. Every true square parity survives. For
+a retained nonsquare product $`\gamma`$, its norm is square and
+$`L=K(\sqrt\gamma)`$ has no quadratic rational subfield: a nonsquare rational
+$`c`$ gaining a root in this extension would give
+$`N(\gamma)/c^D\in\mathbb Q^{\times2}`$, forcing $`c`$ square because
+$`D`$ is odd. Stark's theorem therefore bounds the possible exceptional
+zero with the explicit factorial-in-degree gap. The effective
+Lagarias--Odlyzko estimate then supplies a dyadic interval of polynomial
+bit length in $`(D!),A,B,k`$ containing a paid supply of inert degree-one
+prime ideals.
+
+Sample rational integers in that interval, test primality exactly and
+factor the written defining polynomial modulo each admitted prime.
+Inspect all residue factors. Exclude one computed bad-prime integer,
+without factoring it, so every atom is a unit in every written residue
+field. Euler square characters give binary rows which annihilate every
+true square parity. A witness row cuts the selected nonsquare vector
+and reduces the candidate dimension. There are at most $`k`$ cuts and
+$`O(k^2)`$ global square tests. Testing the final generating basis
+certifies equality with the entire true kernel. The reader never scans
+$`2^k`$ subsets.
+
+For general degree, explicitly construct the normal closure $`M`$ and
+its full group $`G`$, with $`[M:\mathbb Q]\le D!`$. Let
+$`H=\mathrm{Gal}(M/K)`$. Construct a Sylow two-subgroup $`T`$ of $`H`$
+and a containing Sylow two-subgroup $`S`$ of $`G`$, using the explicit
+group table. Put $`E=M^T`$ and $`F=M^S`$. Then
+
+$$
+ [E:K]\text{ and }[F:\mathbb Q]\text{ are odd},
+ \qquad [E:F]=2^s.
+$$
+
+The subgroup chain from $`T`$ to $`S`$ acquires a proper quadratic tower
+from $`F`$ to $`E`$. Odd extension preserves the complete original
+kernel. If $`q=[E:K]`$ and $`\beta^2=\gamma\in K^\times`$, the literal
+root pullback is
+
+$$
+       \beta_K=\frac{N_{E/K}(\beta)}{\gamma^{(q-1)/2}},
+                         \qquad \beta_K^2=\gamma.
+$$
+
+The norm is computed by a relative multiplication determinant; normality
+of $`E/K`$ is unnecessary. Run the complete two-pass tower reader on
+these embedded atoms, using the following odd-field base reader.
+
+The acquired normal $`M`$ controls the base field $`F`$ without applying
+another factorial to its possibly large degree. An effectively computed
+$`B_M\ge1+\log|\Delta_M|`$ gives a real-zero gap
+$`1/(4B_M)`$ for $`\zeta_F`$: a closer zero would be simple in
+$`\zeta_M`$ and, by Stark's field-occurrence theorem, force a quadratic
+rational subfield inside odd-degree $`F`$. For
+$`L=F(\sqrt\gamma)`$, apply the signed prime-ideal theorem separately
+to $`F`$ and $`L`$. On a dyadic interval, the extension's exceptional
+term has the favorable negative sign. The difference
+$`\psi_F-\tfrac12\psi_L`$ cancels split primes and retains inert odd
+powers. Deleting higher powers, residue degrees and bad support gives
+raw rational-integer separating probability
+$`\Omega(1/(r\log x))`$, where $`r=[F:\mathbb Q]`$ and $`\log x`$ is
+polynomial in the acquired input, $`r`$ and $`B_M`$.
+
+The field construction is paid within $`\mathrm{poly}(D!,A)`$ work.
+Integral primitive generators stay bounded linear combinations of the
+original roots. Temporary adjunction bases, integral trace-power
+fixed-field bases and a bounded primitive-generator search have uniform
+conjugate bounds. One global integer trace-Gram estimate in $`M`$
+converts intrinsic heights into rational coordinate lengths, including
+every intermediate root. At most $`2^{s+1}-1\le2D`$ reader calls occur,
+with height envelope $`[C(k+s+2)]^s\mathrm{poly}(D!,A,B)`$. This proves
+the displayed complete bound, including final norm pullback.
+
+For polynomial external input bounds, the general acquired-input cost is
+
+$$
+ \exp(O(D\log(D+1)))\,n^{O(\log(D+1))}.
+$$
+
+Consequently $`D=2^{O(\log^{\ast}n)}`$ fits
+$`n^{O(\log^{\ast}n)}`$ work. The direct odd-degree reader is polynomial
+in $`n`$ when $`D\log(D+1)=O(\log n)`$.
+
+The [complete ordinary proof](../notes/number-field-square-kernel.md)
+includes field construction, analytic prime supply, all exact arithmetic
+and the expected-work calculation. The
+[formal companion](../notes/number-field-kernel-formalization.md)
+checks six actual norm-descent and seven finite-character statements.
+It does not formalize the analytic estimates or the complete machine
+cost. The theorem still requires acquired atoms, a retained private-root
+law, legal specialization and a useful-parity probability for factoring.
+No complete factoring exponent improves here.
+
+## 402. A flexible degree and smaller auxiliary factorization inputs
+
+For an odd composite $`N`$, let $`n=\mathrm{bitlength}(N)`$ and
+$`m_b=\mathrm{bitlength}(n)`$.
+Fix a polynomial-time computable odd schedule $`d=d(n)`$ with
+$`d\to\infty`$ and $`d^2m_b=o(n)`$. If $`A`$ is a correct complete
+integer factorer with uniform expected-work bound $`\overline T_A`$,
+there is a source-or-factor operation with complete expected cost
+
+$$
+ P_d(n)\left(1+\overline T_A\left(8\left\lfloor n/d\right\rfloor\right)\right).
+$$
+
+It returns a proper factor, or one eligible rational point with its
+factor records and a newly sampled field with one fully factored
+smooth value. The polynomial is fixed by the chosen schedule. No
+fallback calls $`A`$ on the original input.
+
+Keep $`\kappa=4504`$, and set
+
+$$
+ e_0=\left\lfloor\frac{n-5}{9008d}\right\rfloor-1,\quad
+ Y_0=2^{e_0},\quad B=Y_0/2,\quad V=Y_0^6,\quad
+ M=\lfloor N^{1/d}\rfloor.
+$$
+
+For a top prime $`p\in(Y_0,2Y_0]`$, the rational construction factors
+only $`b`$ and $`(rb-Qa)/p`$. Every rejected call obeys the same
+$`8\lfloor n/d\rfloor`$ bit bound. Increasing the cutoff to $`B`$
+keeps the rational smoothness parameter bounded:
+
+$$
+          \frac{\log(MV/p)}{\log B}\longrightarrow2\kappa+5.
+$$
+
+The direct interval estimate and the whole-box environment estimate
+therefore give polynomial expected rational acquisition. A finite
+proposal cap pays bad environments without assuming they can be
+recognized. Prime tests and all failed factorer calls are included.
+
+The coefficient heights must be recomputed at this degree. With
+$`E=2^{d^2m_b}`$, $`W=M^2V^2E^4`$ and
+$`H=2^{d+20}d^{10}WE^4`$, the actual estimate is
+
+$$
+ \log_2H=\left(2+\frac6\kappa\right)\frac nd
+                 +8d^2m_b+O(d+\log d)=o(n).
+$$
+
+Explicit integer guards consequently keep the relevant coefficients
+and content below $`N`$. The parity polynomial is acquired by uniform
+monic proposals over $`\mathbb F_2`$ and exact irreducibility tests,
+with mean at most $`2d`$ proposals. No exponential enumeration in
+the degree is retained.
+
+For the actual central endpoint $`X`$, put
+$`k_X=\mathrm{bitlength}(X)`$, $`h_X=\mathrm{bitlength}(k_X)`$, and
+
+$$
+       y(P)=2^{\min\{e_0-1,\lfloor(k_X-1)/h_X\rfloor\}}.
+$$
+
+The guards $`k_X^4\le y(P)`$ and $`y(P)^{h_X}\le X`$ eventually
+hold uniformly over the point box. The exact factored-shell sampler
+then has polynomial expected work. Keep the point fixed through all
+coefficient restarts. Conditional on the acquired environment, parity
+polynomial, and retained point, the returned raw form has exactly their coefficient
+law conditioned on its central value being odd and $`y(P)`$-smooth.
+This event may be smaller than the full $`B`$-smooth shell.
+
+The derivative rejection is bounded using the final free coefficient
+index, whose increment changes the derivative by a unit. Its finite
+guard gives rejection probability at most one half on every admitted
+input. Advance an independent trial divisor only between whole attempts
+to cover finitely many exceptional sizes without changing a retained
+point's proposal law. Summing conditional attempt costs proves the
+displayed expected-work bound.
+
+The [full source proof](../notes/degree-flexible-planted-point.md)
+gives the guards, exact laws and all rejected work.
+The [three Lean statements](../notes/flexible-point-formalization.md)
+check the adaptive cutoff and the literal floor operand bound.
+The analytic and expected-work arguments are ordinary proofs.
+
+This operation chooses a new field after the point. It does not
+acquire a useful batch in a fixed field. The retained sufficient
+shared-rank budget still contains $`B=\exp(\Theta(n/d))`$ rows;
+this is a cost in that proof, not a lower bound on other methods.
+Lowering the complete factoring exponent requires a source composition
+which also reduces that cost.
+
+## 403. Short prime clusters and two classes in degree seven
+
+For $`N=pq`$ with distinct odd primes and
+$`n=\mathrm{bitlength}(N)`$, there is a polynomial-mean source-or-factor
+operation returning three distinct known primes
+
+$$
+ v,u_1,u_2\in(N/2,N),\qquad u_i=v+\delta_i,
+ \qquad 0\lt\delta_i\le512n^2,
+ \qquad\delta_i\equiv0\pmod8.
+$$
+
+The retained roots $`h_i^2=u_i/v\bmod N`$ are independent and uniform
+on their complete fibers conditional on the public transcript. All
+three pair differences are polynomially bounded integers; their full
+prime-factor records are acquired in polynomial work.
+
+The actual sampler chooses distinct allowed offsets and a private
+uniform residue $`t`$, then uses the conic chart with denominator
+$`\delta_1t^2-\delta_2`$. Every eligible public prime triple has
+exactly sixteen accepted chart preimages. Partitioning a largest
+quadratic-character and residue cell into short bins gives raw
+acceptance at least $`1/(49152n^3)`$. This count uses the global
+dyadic prime count and a finite cubic-moment inequality; no prime-tuple
+estimate in every short interval is needed. Preprocessing, every gcd,
+failed primality test and rejected chart parameter are paid.
+
+Set $`a_0=0,a_i=\delta_i,g=-v`$ and
+$`L=\prod_{i=0}^2(X-a_i)`$. Acquire a small auxiliary prime $`\ell`$
+avoiding $`2N\delta_1\delta_2(\delta_1-\delta_2)`$. A monic quartic
+$`\bar Q`$ has $`1+\bar L\bar Q`$ irreducible over
+$`\mathbb F_\ell`$ with probability at least $`1/14`$ for
+$`\ell>10^4`$. Lift its quotient and remainder to obtain
+
+$$
+                   F=C^2+L(1+LT+CV),\qquad \deg F=7.
+$$
+
+Here $`T`$ is monic linear, $`\deg V\le2`$, and the explicit odd
+calibration $`C\equiv1\bmod2\ell N\delta_1\delta_2|\delta_1-\delta_2|`$
+is large enough for the real-sign bound. It has polynomial bit length
+and is never factored. Two coefficient corrections give
+$`F(g)=0,F'(g)=1\bmod N`$, preserving the exact targets
+$`F(a_i)=C^2`$, monicity and auxiliary irreducibility.
+
+In $`K=\mathbb Q(\alpha)`$, put $`x_i=\alpha-a_i`$. Euclid and
+monic division acquire explicit ideals in the written order satisfying
+
+$$
+                       (x_i,C)^2=(x_i).
+$$
+
+The identities also prove even valuations at every finite prime,
+including index primes. The atoms are dyadic units, and the node
+congruences make every ratio $`x_i/x_j`$ a dyadic square. The chosen
+calibration gives $`F>0`$ throughout the node hull, so the two products
+
+$$
+                 \gamma_1=x_0x_1,\qquad\gamma_2=x_0x_2
+$$
+
+are totally positive. Their quadratic algebras are everywhere
+unramified and split at all real and dyadic places. Their public images
+are $`v^2R_1,v^2R_2`$, giving independent original seed incidences.
+Three polynomial square tests acquire their entire binary kernel.
+An integral square root has legal trace-dual readout because
+$`F'(g)=1\bmod N`$; no unverified rational denominator is inverted.
+
+For useful kernel dimension $`r\in\{0,1,2\}`$, comparisons succeed
+with probability $`1-2^{-r}`$. Thus complete mean trial work
+$`\mu_N=\mathrm{poly}(n)`$ and raw probability
+$`\tau_N=\Pr(r>0)>0`$ give expected repetition at most
+$`2\mu_N/\tau_N`$. A useful lower bound for this particular
+$`\tau_N`$ remains to be proved; no complete exponent change follows
+from the source alone.
+
+The [cluster proof](../notes/short-prime-cluster-source.md) and
+[field construction](../notes/clustered-square-ideal-source.md) give
+the full algorithms, laws and costs. The
+[formal scope](../notes/clustered-source-formalization.md) checks
+fifteen conic-chart and five actual structured-form and ideal
+statements. Prime supply, local-field arguments and expected bit work
+are ordinary proofs.
+
+## 404. The clustered cubic: acquisition and its actual admission rate
+
+The [same clustered primes](../notes/short-prime-cluster-source.md)
+also acquire two unramified classes in a cubic field with one real
+embedding. Write $`L=X(X-\delta_1)(X-\delta_2)`$, $`g=-v`$ and
+$`H=512n^2`$. After the public derivative gate, choose a small prime
+$`\ell>2H^2`$, set $`B=4\ell N(H+1)^3`$, and acquire a uniform
+prime $`b\in(B,2B)`$. The odd lifts
+
+$$
+ a=a_{\mathrm{odd}}(b)+2Nj,\qquad 0\le j\lt\ell,
+ \qquad aL(g)=-b^2\pmod N
+$$
+
+are uniform modulo $`\ell`$. An elementary collision-conic count
+admits the irreducible cubic $`f=b^2+aL`$ with probability at least
+$`1/4`$ for every fixed $`b`$. Every source-or-factor cost is
+polynomial, and all sixteen original private root choices survive.
+
+The two ratios $`\gamma_i=(\alpha-\delta_i)/\alpha`$ have norm
+one and are positive at the unique real embedding. Their finite
+valuations are even: primes dividing $`a`$ give equal negative
+valuations to all three atoms; at the prime $`b`$ the distinct nodes
+give valuations zero or two. The ratios are dyadic squares because
+the nodes are congruent modulo eight. Their public images are exactly
+$`R_i`$. The reciprocal integral generator $`w=b^2/\alpha`$ has
+an acquired monic cubic presentation and a unit derivative at its
+public image. Clearing $`b^{e_1+e_2}`$ before trace-dual readout
+gives a legal root for each positive square test. This source has
+polynomial complete work before repetition.
+
+Its useful-event rate can also be proved. Put $`\theta=a\alpha`$
+and $`r_i=a\delta_i`$. A nonzero two-row kernel is equivalent to
+one of the three marked elements $`r_i-\theta`$ being a square.
+For the corresponding small integers $`c_i,e_i`$, the exact integral
+halving criterion is
+
+$$
+               s^4-2ac_i s^2-8ab s+a^2e_i^2=0.
+$$
+
+Every solution gives an acquired decomposition
+$`a=ur^3`$, $`ur\mid s`$, $`u^2\le16b`$ through the actual
+gcd $`\gcd(a,s)`$. Counting these shapes, then using the actual
+joint coefficient mass at most $`4/(\ell\Pi_B)`$, proves
+
+$$
+ \tau_N\le\mathrm{poly}(n)N^{-1/3}
+$$
+
+at the selected scale. Any larger polynomial-bit prime interval
+still has $`\tau_N\le N^{-1/4+o(1)}`$. For sufficiently large
+balanced inputs, the listed earlier gcd exits have probability at
+most $`\mathrm{poly}(n)N^{-1/2}`$. Consequently fresh repetition
+of this literal prime-calibrated procedure requires at least
+$`N^{1/3}/\mathrm{poly}(n)`$ expected work at the selected scale,
+or $`N^{1/4-o(1)}`$ over the allowed larger prime scales.
+These are bounds for this procedure and its coefficient law.
+
+The [source proof](../notes/clustered-cubic-unramified-source.md) and
+[admission audit](../notes/clustered-cubic-admission-bound.md) give
+the complete algorithms and counts. The
+[ten Lean statements](../notes/clustered-cubic-formalization.md)
+check actual cubic expressions and derivatives, finite count balances,
+and the gcd-derived cube core. The analytic, valuation and probability
+arguments are ordinary. The complete factoring bound is unchanged;
+an improved coefficient law needs its own useful-relation estimate.
+
+## 405. Exact square-kernel pooling across odd-degree fields
+
+Tensoring the independently acquired fields has an exact algebraic
+cost and an exact limitation. Let $`K_i/\mathbb Q`$ have odd degrees
+$`d_i`$, let $`x_i\ne0`$, and write $`n_i=\mathrm N_{K_i/\mathbb Q}(x_i)`$.
+In the full tensor algebra $`\mathcal A=\bigotimes_iK_i`$,
+
+$$
+ \prod_i\iota_i(x_i)\in\mathcal A^{\times2}
+ \quad\Longleftrightarrow\quad
+ x_in_i\in K_i^{\times2}\ \text{for every }i
+ \quad\text{and}\quad
+ \prod_i n_i\in\mathbb Q^{\times2}.
+$$
+
+Indeed, the total norm and each partial norm have odd exponents
+on the displayed factors. They give the required squareclasses.
+Conversely, roots $`u_i^2=x_in_i`$ and $`q^2=\prod_i n_i`$
+give the explicit root $`\prod_i\iota_i(u_i)/q`$.
+The tensor algebra can be a product of fields; the assertion concerns
+all its components.
+
+For supplied atom lists, compute each local kernel after multiplying
+each atom by its rational norm. Pool the norm columns of those
+kernel bases using rational squareclass arithmetic. This gives the
+entire tensor kernel. If the total local kernel dimension is $`w`$
+and the pooled norm matrix has rank $`r`$, its dimension is $`w-r`$.
+Binary basis changes carry their explicit even-exponent corrections.
+The root certificates remain products of separately written field
+elements, so the algorithm never expands a tensor basis of degree
+$`\prod_i d_i`$. Its complete expected work is
+
+$$
+                  \sum_i(d_i!)^{O(1)}\mathrm{poly}(L,k+1),
+$$
+
+where $`L`$ is the total written input length and $`k`$ the total
+number of atoms. The same argument over a supplied common odd-degree
+base replaces rational pooling by one kernel computation in that base.
+Legal modular evaluation keeps the actual norm-unit and derivative
+gates.
+
+For the paired square-cofactor source, every ratio already has square
+rational norm. Its full tensor kernel is therefore precisely the
+direct sum of the kernels in the separate fields. This pooling cannot
+turn their nonsquare fresh-field ratios into a cross-field relation.
+Acquiring compatible atoms in a common field or a controlled common
+subfield remains a source construction, with its own seed incidences
+and costs.
+
+The [algorithm and certificates](../notes/odd-field-norm-pooling.md)
+give the full proof and specialization conditions. The
+[four Lean statements](../notes/odd-field-norm-pooling-formalization.md)
+check the actual partial norm, reconstruction and two-field
+equivalences over an arbitrary base. The complete factoring exponent
+is unchanged.
+
+## 406. Common prime targets and original seed incidence
+
+Equal-value points must satisfy a geometric constraint before they
+can force a unit relation. Let $`d=2g+1`$, and suppose an integer
+binary form $`F`$ has nonzero leading coefficient $`A`$ and one
+real root. If $`g+2`$ points have denominators at least $`V>0`$,
+pairwise slope separation at least $`\delta>0`$, and absolute
+form values at most $`M`$, then
+
+$$
+                         M\ge |A|(V\delta/2)^d
+                            \ge(V\delta/2)^d.
+$$
+
+In the real factorization there are only $`g+1`$ centers: the
+real root and the real parts of the conjugate pairs. Some sampled
+slope is at least $`\delta/2`$ from every center. Multiplying the
+linear and quadratic factor bounds, then using homogeneity, proves
+the inequality. Thus the old separated rectangles cannot simply
+be extended to arbitrarily many small common targets.
+
+Compatibility and signature can nevertheless be acquired together.
+Let $`N=pq`$ for distinct odd primes. For one supplied unit square
+$`R=h^2\bmod N`$, after the gcd gates making five and
+$`2R^3+1`$ units modulo $`N`$, the
+[cubic compiler](../notes/prime-target-cubic-compiler.md) uses CRT
+to choose $`u=O(N)`$ and a positive odd $`k=O(N)`$ with
+$`u-5=R`$ and $`R^3+kR=1\bmod N`$. It acquires integer
+$`A,B`$ satisfying
+
+$$
+ 25A=1-u^3-ku,\qquad 5B=3u^2+k,
+ \qquad
+ F(X,Y)=AX^3+BX^2Y-3uXY^2+5Y^3.
+$$
+
+The identity $`F(5Y,X+uY)=5(X^3+kXY^2+Y^3)`$ gives
+three primitive points of value five. Reduction modulo two proves
+irreducibility, and $`j(Z)=Z^3+kZ-1`$ has one real root.
+The acquired map sends $`\eta=u-5/\alpha`$ to $`R`$.
+For a supplied seed the compiler has polynomial work and may return
+a factor or public rejection at its gcd gates. The standalone
+wrapper resamples fresh roots and has polynomial complete expected
+field-or-factor work. On its field branch all written heights
+are $`O(n)`$.
+
+The actual unit ratios are $`\eta`$ and $`\eta^3`$.
+If $`\eta=\beta^2`$, the integer symmetric functions of the
+conjugates of $`\beta`$ satisfy $`t^2=2s`$ and
+$`k=s^2-2t`$, forcing $`4\mid k`$. Hence $`\eta`$ is
+nonsquare for the acquired odd parameter. The binary kernel is
+exactly $`\{(0,0),(1,1)\}`$. Its nonzero relation compares the
+saved product $`h\,h^3`$ with the public value
+$`\psi(\eta^2)=R^2`$; these coincide. One complete root fiber
+has been preserved, but no second independent incidence acquired.
+
+The [geometry proof](../notes/real-center-point-bound.md) and compiler
+give the complete ordinary arguments. The
+[eight Lean statements](../notes/prime-target-geometry-formalization.md)
+check the finite separation bound, literal cubic formulas and trace
+divisibility. The next common-field construction must satisfy both
+the geometric conditions and independent original seed incidence.
+
+## 407. A paid angular batch with small determinant quotients
+
+Let $`\Omega`$ be one finite geometric point set of size $`T`$,
+and $`E\subseteq\Omega`$ one fixed eligible subset of size
+$`A\ge\delta_0T`$. Supply exact uniform geometric draws from
+$`\Omega`$ and its selected angular cells. If there are at most
+$`J`$ cells and $`\delta_0T\ge8mJ`$, a finite capped epoch
+acquires $`m`$ distinct eligible points in one cell with probability
+at least $`1/16`$.
+
+The selector is the first eligible point among
+$`\lceil2/\delta_0\rceil`$ global proposals. Discard that point
+after retaining its cell. In a cell with occupancies $`M_j,A_j`$,
+make at most $`\lceil8m/\delta_0\rceil`$ local proposals, accepting
+only new eligible points. Low-density cells consume at most half
+the eligible mass, and cells with $`A_j\lt2m`$ consume at most
+one quarter. Thus the selector finds a good cell with conditional
+probability at least one quarter. The two Markov cap bounds each
+give probability at least one half.
+
+If every proposal has uniform conditional mean work $`\mu`$,
+fresh repetitions on a promised good environment cost at most
+$`192\mu m/\delta_0`$ in complete mean. Without the density
+promise the finite epoch still returns a batch or FAIL; it does
+not wait indefinitely at a selected cell.
+
+For $`\Omega`$ a constant-facet polygon in
+$`a\equiv sb\bmod\ell`$, its exact cell draws use signed
+Euclidean floor sums and rank unranking. Only the selected cell
+is counted. No list of angular bins or numerical-size lattice
+table is expanded.
+
+Suppose $`0\le a/b\lt1`$, $`b\le c_bV`$ and
+$`T\ge c_TV^2/\ell`$. When $`\delta_0T\ge16m`$, choose
+
+$$
+                  J=\left\lfloor\frac{\delta_0T}{8m}\right\rfloor.
+$$
+
+Primitive distinct returned points then have nonzero determinants
+with the acquired bound
+
+$$
+ 0\lt\frac{|a_i b_j-a_j b_i|}{\ell}
+          \le\frac{16c_b^2}{c_T}\frac m{\delta_0}.
+$$
+
+All these quotient factorizations have additional work polynomial
+in $`m,\delta_0^{-1}`$. In particular they require no auxiliary
+factorer when those two parameters are polynomial in $`n`$.
+The same rational eligibility and uniform operand caps of the
+supplied point rectangle are retained. No smoothness estimate
+inside individual thin strips is needed.
+
+The successful ordered tuple is uniform without replacement
+conditional on its cell. If $`p_j`$ denotes the local cap's success
+probability, the final cell weights are proportional to $`A_jp_j`$.
+This is a new acquired correlated law. It does not prescribe
+$`F(P_i)`$, transfer a density between different seed-dependent
+eligible sets, or create independent original private roots.
+Those arithmetic source-composition requirements remain separate.
+
+The [ordinary algorithm](../notes/angular-cluster-point-source.md)
+gives the exact law, floor-sum construction, all failed work and
+the conditional rational-source specialization. Its
+[thirteen Lean statements](../notes/angular-cluster-formalization.md)
+derive the actual point-fiber and occupancy estimates. Probability,
+geometry and bit work remain ordinary proofs.
+
+## 408. Deterministic parent points and the calibrated unit condition
+
+The rational point stage admits a direct construction. Supply an odd
+prime $`Q`$, $`1\le r\lt Q`$, and distinct odd primes
+$`p_i\le P_{\max}\lt Q`$. Set
+$`b_{0,i}=[r^{-1}p_i]_Q`$. Of two shifts $`b_{0,i}+kQ`$
+with the desired parity and $`k\in\{1,2,3,4\}`$, one avoids
+divisibility by $`p_i`$. For that shift define
+
+$$
+                  b_i=b_{0,i}+kQ,\qquad
+                  a_i=\frac{rb_i-p_i}{Q}.
+$$
+
+These are primitive positive points with $`a_i\lt b_i\lt5Q`$,
+$`Qa_i-rb_i=-p_i`$ and rational cofactor one. Their determinants obey
+
+$$
+       QD_{ij}=p_jb_i-p_i b_j,\qquad
+                       0\lt |D_{ij}|\lt5P_{\max}.
+$$
+
+The construction has polynomial bit work and uses only the supplied
+labels. It therefore preserves the original private product-root law.
+A label appearing in a product is not thereby assigned an independent
+root choice.
+
+The root congruence sharpens the common-field geometry. Let
+$`F`$ be an irreducible integer binary form of odd degree
+$`d=2g+1\ge3`$, with one real embedding, at least $`g+2`$ of these
+points, equal positive values $`F(P_i)=v`$ and
+$`F(r,Q)=0\bmod N`$. Put $`q=\gcd_{i<j}|D_{ij}|\gt0`$.
+In the determinant-one chart
+$`E=(r,Q)`$, $`V=(-1/Q,0)`$, write
+$`P_i=(b_i/Q)E+p_iV`$. The leading coefficient is the actual
+nonzero integer $`A=F(r,Q)`$, so $`|A|\ge N`$.
+Weighted center avoidance gives
+
+$$
+                     v\ge N\left(\frac{q}{2P_{\max}}\right)^d.
+$$
+
+There is also an exact upper bound on the target when $`F`$ is
+primitive and its ratios
+$`(a_i-b_i\alpha)/(a_j-b_j\alpha)`$ are global units.
+Each ratio generates the field, so
+$`F(P_i-ZP_j)/v`$ is its integral minimal polynomial up to sign.
+Homogenize and substitute the integer adjugate of the matrix
+with columns $`P_i,-P_j`$. This shows that $`v`$ divides
+$`D_{ij}^d`$ times every coefficient of $`F`$.
+Primitivity gives $`v\mid D_{ij}^d`$, and hence $`v\mid q^d`$.
+Combining the two bounds proves
+
+$$
+                              N\le(2P_{\max})^d.
+$$
+
+The retained short-parent schedule has
+$`P_{\max}\le2^{e_0+1}`$ and $`d(e_0+2)\lt n-1`$.
+It therefore cannot supply this completion at its retained degree,
+whatever common target is chosen. The direct point construction remains
+valid. A common-field continuation must change the rational-value
+scale, degree or atom law.
+
+For $`m`$ supplied points and $`d\ge m-1`$, integer common targets
+can be acquired by Smith normal form of the point evaluation matrix.
+Its diagonal divisibility conditions give the least positive target.
+When $`d\ge m`$, $`\gcd(r,Q)=1`$ and all $`G(P_i)`$ are units
+modulo $`N`$, a polynomial vanishing at all the points then imposes
+the root modulo $`N`$. These operations have polynomial written
+cost; the desired signature and global-unit conditions need a joint
+source construction.
+
+The [point algorithm](../notes/deterministic-parent-point-source.md)
+and [calibrated argument](../notes/calibrated-prime-target-bound.md)
+give the complete proofs, including primitive content and modular
+unit conditions. The [nine Lean statements](../notes/deterministic-parent-formalization.md)
+check the actual point arithmetic and weighted inequalities.
+The number-field divisibility argument and Smith-normal-form
+algorithm remain ordinary proofs.
+
+## 409. A universal single-unit cubic source
+
+For every unit $R$ modulo an odd integer $N\ge3$, a nontrivial
+norm-one unit in a one-real cubic field can be acquired in deterministic
+polynomial bit work, together with its actual image $R$. This statement
+needs neither a point sampler nor a conditional field-admission event.
+
+Choose the positive odd representative
+
+$$
+ B\equiv-R^2-R^{-1}\pmod N,\qquad 1\le B\lt2N,
+$$
+
+and set
+
+$$
+ s=[R-B^2]_N,\qquad A=2B^2+2s,\qquad
+ f(X)=X^3-AX^2-BX-1.
+$$
+
+Here $A$ is even, $A\ge2B^2$, and $A\equiv2R\pmod N$.
+Thus $f$ reduces modulo two to the irreducible cubic $X^3+X+1$.
+Its discriminant satisfies
+
+$$
+ \begin{aligned}
+ \Delta&=A^2B^2+4B^3-4A^3-18AB-27\\
+       &\le-3A^3-16AB-27\lt0.
+ \end{aligned}
+$$
+
+Consequently $K=\mathbb Q(\theta)$, $f(\theta)=0$, has one real
+embedding. The literal equation
+
+$$
+                  \theta(\theta^2-A\theta-B)=1
+$$
+
+gives a global unit and its inverse in the written order, and the monic
+constant coefficient gives $\mathrm{Nm}(\theta)=1$. Its degree
+three makes it nontrivial. The congruences acquire both the public map
+and its derivative inverse:
+
+$$
+                    f(R)=0,\qquad f'(R)=R^{-1}\pmod N.
+$$
+
+All coefficients and output coordinates have $O(n)$ bits. Extended gcd,
+integer lifting and polynomial arithmetic pay the complete construction.
+For $N=pq$ with distinct odd primes, a fresh uniform unit $h$ gives
+$R=h^2$. The compiler uses only $(N,R)$, so $h$ remains uniform on
+all four roots conditional on the complete public record. If an exact
+field-square test returns $\beta^2=\theta$, the simple derivative
+permits trace-dual readout and the saved-root comparison succeeds with
+probability exactly $1/2$.
+
+There is also an integral compiler for supplied principal-anchor points.
+For a monic field polynomial with constant $P\ne0$, write
+$f=P+XQ$ and $Q=f_1+XT$. If $F(Pc,b)=P^2$ and
+$\gcd(b,P)=1$, the target forces $b+cf_1=Pt$ for an acquired
+integer $t$. The element $tQ(\alpha)-cT(\alpha)$ satisfies
+
+$$
+ \alpha^2\bigl(tQ(\alpha)-cT(\alpha)\bigr)=Pc-b\alpha
+$$
+
+and has norm one. It and its inverse lie in the written integer order;
+composite $P$ is allowed.
+
+The [full construction](../notes/principal-anchor-unit-compiler.md)
+gives the sampler law, legal readout and complete costs. The finite
+Lean companions check the acquired quotient, ring and norm certificates,
+the universal polynomial, its explicit inverse, the residue calibration,
+the reduction modulo two and the discriminant-expression inequality.
+Number-field interpretation, signature and expected-work statements
+remain ordinary proofs.
+
+This removes single-unit acquisition from the source requirements.
+The one-real cubic's norm-one unit group has rank one; a single
+nontrivial unit does not force a square relation. Acquiring a useful
+relation, with retained original seed incidence and a paid rate, remains
+the arithmetic task for improving the complete factoring bound.
+
+For the actual canonical coefficient choices, that square event now has
+an exact upper estimate. If $\theta=\beta^2$, choose
+$\mathrm{Nm}(\beta)=1$ and write its minimal polynomial as
+$Y^3-sY^2+tY-1$. Then
+
+$$
+ A=s^2-2t,\qquad B=2s-t^2,\qquad
+                 0\lt s\lt4N,\qquad |t|\lt\sqrt{8N}.
+$$
+
+Calibration forces the monic sextic congruence
+
+$$
+          (s^2-2t)^3+4(2s-t^2)(s^2-2t)+8=0\pmod N.
+$$
+
+For each $t$ there are at most 36 residue classes modulo $N=pq$
+and four integer lifts per class in the trace interval. Each pair
+determines $R$, so at most $1008\sqrt N$ unit-square inputs are admitted.
+Consequently $\sigma\le7560/\sqrt N$. In the literal fresh epoch
+with only the initial gcd and saved-root comparison as factor returns,
+the complete success probability is
+
+$$
+          \pi=\frac{p+q-2}{N}+\frac{\varphi(N)}{2N}\sigma.
+$$
+
+It requires $\Omega(\sqrt N)$ trials on balanced inputs. The
+[full audit](../notes/universal-cubic-square-admission.md) fixes that
+procedure and proves the count; five finite Lean statements check the
+trace bounds, calibrated sextic and actual finite-field root bounds.
+The estimate concerns this canonical source and procedure.
+
+## 410. Known square factors without a common lattice divisor
+
+The rational values in the calibrated bound can be increased without
+replacing the original parent primes or acquiring new private roots.
+The square factors must be chosen carefully: a factor shared by the
+whole list can disappear under an integer lattice normalization.
+
+For odd composite $`N`$, let $`m\ge2`$ distinct supplied prime parents
+$`p_i>3`$ satisfy
+$`p_i\le L=\lceil N^{1/d}\rceil`$, where $`d\ge3`$.
+Choose distinct odd auxiliary primes $`\ell_i`$, disjoint from every
+parent, and verify that all parents and auxiliaries are units modulo
+$`N`$ by gcd tests.
+They can be acquired by sieving to $`16(m+1)^2`$. Choose the least
+nonnegative exponents for which
+
+$$
+ z_i=\ell_i^{e_i},\qquad w_i=p_i z_i^2\ge L.
+$$
+
+Writing $`B=\max_i\ell_i`$, minimality gives
+$`L\le w_i<\ell_i^2L\le B^2L`$. Acquire an odd prime
+$`Q\in(B^2L,2B^2L]`$, with its gcd test returning a factor or
+verifying an $`N`$-unit, and choose $`1\le r<Q`$.
+For $`b_{0,i}=[r^{-1}w_i]_Q`$, three shifts
+$`b_{0,i}+(k_{0,i}+2j)Q`$, $`j=0,1,2`$, preserve any requested
+denominator parity and include a candidate divisible by neither
+$`p_i`$ nor $`\ell_i`$. Exact division then gives
+
+$$
+ a_i=\frac{rb_i-w_i}{Q},\qquad
+ Qa_i-rb_i=-w_i,\qquad
+ Q<b_i<7Q,\qquad \gcd(a_i,b_i)=1.
+$$
+
+The weights are pairwise coprime. For
+$`D_{ij}=a_i b_j-a_j b_i`$ and $`W=\max_iw_i`$, this implies
+
+$$
+ 0<|D_{ij}|<7W,\qquad \gcd(D_{ij},w_iw_j)=1.
+$$
+
+All expanded operands have $`O(n/d+\log(m+2))`$ bits. The
+auxiliary-prime sieve, exponent selection and point arithmetic have
+polynomial cost; acquisition of $`Q`$ has polynomial expected cost.
+The complete factor records of the weights are already known.
+The supplied parents retain their original acquisition cost.
+
+To see why coprimality matters, set $`E=(r,Q)`$ and choose an integer
+$`V`$ with $`\det(E,V)=1`$. Every point has the form
+$`P_i=c_iE+w_iV`$. Thus the lattice generated by $`E`$ and the
+points has index $`s=\gcd_iw_i`$. For a primitive irreducible odd
+degree-$`d`$ common-value form, substitution of $`[E,sV]`$
+introduces content dividing $`s^d`$. When the weights are
+$`N`$-units, removing that content preserves the root modulo
+$`N`$, the field and its global-unit ratios. The weighted center
+bound consequently uses the normalized values:
+
+$$
+ N\le\left(2\max_i\frac{w_i}{s}\right)^d
+$$
+
+under the one-real-embedding and point-count hypotheses of Section 408.
+Balanced parents scaled by powers of one common prime can therefore
+return to the old short-value obstruction. The distinct auxiliary
+construction has $`s=1`$ and spans $`\mathbb Z^2`$.
+
+If a later field completion gives raw unit images $`w_i/w_0`$,
+an original saved root of $`p_i/p_0`$ is multiplied by the known
+unit $`z_i/z_0`$. This bijection preserves every original root
+choice. The raw field units are retained; the rational correction
+is applied only during modular readout.
+
+The [complete point and normalization proof](../notes/known-square-parent-lifts.md)
+gives the prime-supply and size estimates. The
+[five Lean statements](../notes/known-square-parent-formalization.md)
+check the actual candidate selection, exact point, coprimalities and
+parity identities. Prime supply, the private-root law, lattice
+normalization and field interpretation remain ordinary proofs.
+The point construction meets the necessary rational-value scale;
+common-field compatibility, signature and useful relation acquisition
+still require a joint construction.
+
+## 411. An acquired common field at unit-rank equality
+
+There is now a polynomial construction of a common field for every
+list of distinct unit images. Let $`N\ge3`$ be odd and let
+$`R_1,\ldots,R_k`$, $`k\ge1`$, be distinct units modulo
+$`N`$, none equal to one. Put
+
+$$
+ w_0=1,\qquad w_i=[R_i]_N,\qquad d=2k+1.
+$$
+
+The weights are distinct positive units less than $`N`$.
+For an endpoint $`e`$ of this list define
+
+$$
+ P_e=w_e\prod_{j\ne e}w_j^2,\qquad
+ S_e=2\sum_jw_j^{-1}-w_e^{-1}\pmod N.
+$$
+
+If $`w_b`$ is the maximum, the gcd of $`w_b-1`$ with
+$`N`$ returns a proper factor or verifies a unit. On the remaining
+branch $`S_0-S_b=w_b^{-1}-1`$ is a unit. A gcd test therefore
+either returns a proper factor or selects an endpoint whose $`S_e`$
+is a unit; if $`S_0=0`$ modulo $`N`$, use the maximum.
+
+Acquire $`C_eP_e\equiv1\pmod N`$ and $`C_e\equiv2\pmod4`$
+by Chinese remaindering. Choose $`0<C_e<4N`$ at the minimum
+endpoint and $`-4N<C_e<0`$ at the maximum. Set
+
+$$
+ f_e(T)=1+C_e(T-w_e)\prod_{j\ne e}(T-w_j)^2.
+$$
+
+Every prescribed value is exactly one, while
+$`f_e(0)=0`$ and $`f_e'(0)=S_e`$ modulo $`N`$.
+The reciprocal polynomial is Eisenstein at two: its top coefficient
+is odd, every lower coefficient is even, and its constant coefficient
+$`C_e`$ is not divisible by four. Thus $`f_e`$ is irreducible.
+
+At the minimum endpoint the product is nonnegative for $`T\ge w_e`$.
+For $`T<w_e`$, its negative
+$`-(T-w_e)\prod_{j\ne e}(T-w_j)^2`$ is positive and strictly
+decreasing on $`T<w_e`$. Hence $`f_e`$ has exactly one real
+root there and none to the right. The maximum endpoint with $`C_e<0`$
+has the reflected argument. The resulting field
+$`K=\mathbb Q(\alpha)`$ has degree $`2k+1`$ and signature
+$`(1,k)`$.
+
+Its units are explicit:
+
+$$
+ \eta_i=\frac{w_i-\alpha}{1-\alpha},\qquad
+                       \eta_i\longmapsto R_i.
+$$
+
+The integer polynomial
+
+$$
+ -(1-Z)^d f_e\left(\frac{w_i-Z}{1-Z}\right)
+$$
+
+is monic, has constant coefficient $`-1`$, and annihilates
+$`\eta_i`$. Since $`\eta_i`$ generates $`K`$, it proves
+that each is a global norm-one unit. This argument does not require
+the nonmonic generator $`\alpha`$ to be integral.
+
+For a monic integral model take $`\gamma=C_e\alpha`$ and
+$`G(Y)=C_e^{d-1}f_e(Y/C_e)`$. The acquired derivative
+$`G'(0)=C_e^{d-2}S_e`$ is a unit modulo $`N`$.
+Consequently the trace-dual formula gives a valid specialization for
+any subsequently acquired integral square root, without factoring
+the discriminant or the order index.
+
+All field coefficients, unit coordinates and inverse certificates have
+polynomial bit length; the displayed coefficients have $`O(kn)`$
+bits. Gcds, Chinese remaindering and polynomial arithmetic pay the
+whole deterministic construction. All choices depend only on the
+public inputs. Thus, for $`N=pq`$ with distinct odd primes and a
+supplied joint full-fiber square-root law, the original $`4^k`$
+private choices are retained.
+No independently known square root of a prime label is assumed.
+
+The [complete proof](../notes/common-field-endpoint-source.md) also
+handles duplicate images, transports the construction to the earlier
+point coordinates, and derives the exact first square condition.
+The [five finite Lean statements](../notes/common-field-endpoint-formalization.md)
+check the actual polynomial values, derivative formulas, degree and
+reciprocal coefficient conditions. Two subsequent
+[field-algebra modules](../notes/endpoint-field-algebra-formalization.md)
+derive actual irreducibility over $\mathbb Z$ and $\mathbb Q$,
+then acquire monic integer annihilators for the endpoint ratio and its
+inverse and construct a unit in the integral closure. None of those
+conclusions is a supplied premise. Real signature, the norm-one
+identification, probability interpretation and bit work remain ordinary
+proofs.
+
+This construction supplies $`k`$ units in an ambient norm-one unit
+group of rank $`k`$. It acquires a shared field and the prescribed
+images at that count. A useful square parity, its frequency under this
+source, and its complete computation cost remain additional arithmetic
+questions; a rank surplus is not inferred from equality.
+
+## 412. Removing the local square obstruction at two
+
+The endpoint units have an exact local square criterion. Suppose their
+weights are odd, write $`d=2k+1`$ and $`C=2c`$ with $`c`$
+odd, and let $`L`$ be the unique completion above two. The reciprocal
+Eisenstein equation gives a uniformizer $`\pi=\alpha^{-1}`$, with
+$`v(\pi)=1`$ and $`v(2)=d`$. Then
+
+$$
+ \prod_{i=1}^k\eta_i^{e_i}\in L^{\times2}
+ \quad\Longleftrightarrow\quad
+ \sum_{i=1}^k e_i\,\frac{w_i-w_0}{2}=0\pmod2.
+$$
+
+Here is the nonsquare calculation behind the converse. Set
+$`t=\pi/(1-\pi)`$. The actual reciprocal product gives
+
+$$
+ t^d=-2cJ(t),\qquad J(t)\in1+\mathfrak p^{d+1}.
+$$
+
+For odd $`j<d`$, put $`\ell=(d+j)/2`$ and
+$`V=(1+t^\ell)^2`$. Direct expansion gives
+
+$$
+ \frac{1+2t^j}{V}-(1+2t^\ell)
+ =\frac{2(1+cJ)t^j-2t^\ell(V+1)}{V}.
+$$
+
+The error has valuation greater than $`2d`$. Hensel's lemma therefore
+identifies the squareclasses of $`1+2t^j`$ and $`1+2t^\ell`$.
+Starting at one, the exponent recurrence terminates at an even
+$`j_*<d`$. The final depth $`d+j_*`$ is odd and less than
+$`2d`$, which a square unit cannot have. Thus
+$`(1+\pi)/(1-\pi)=1+2t`$ is nonsquare. Replacing each odd
+weight by its representative $`1`$ or $`-1`$ modulo four
+changes the corresponding ratio by a unit of depth greater than
+$`2d`$, proving the displayed criterion.
+
+This local obstruction can be removed by an actual public change of
+the construction. Choose
+
+$$
+ w_0=1,\qquad 0<w_i<4N,\qquad
+ w_i\equiv R_i\pmod N,\qquad w_i\equiv1\pmod4.
+$$
+
+The largest weight still differs from one modulo $`N`$, so its
+gcd gate returns a factor or permits the same two-endpoint derivative
+selection. The field, signature and simple modular map are acquired
+as before, at polynomial cost. The original images and all supplied
+private-root choices are unchanged.
+
+Every resulting unit is square at two and positive at the unique real
+embedding. At odd finite primes its square-root extension is split or
+unramified because the unit has unit quadratic discriminant. Hence the
+generated global squareclasses give everywhere-unramified quadratic
+extensions. If their rank is $`r`$, class-field theory gives
+
+$$
+ r\le \dim_{\mathbb F_2}\mathrm{Cl}(K)[2],\qquad
+ \dim\ker\bigl(\mathbb F_2^k\longrightarrow K^\times/K^{\times2}\bigr)
+       =k-r.
+$$
+
+The [complete local proof](../notes/endpoint-dyadic-squareclasses.md)
+includes the exact terminal exponent and the public source law.
+The [four Lean statements](../notes/endpoint-dyadic-formalization.md)
+check the actual product, correction and comparison identities and
+termination of the finite exponent recurrence. Hensel's lemma,
+valuation theory, class-field correspondence and source costs remain
+ordinary proofs.
+
+Removing the local row does not by itself bound the global rank.
+There is a quantitative check for one specific continuation. Fix the
+weights and choose $`C=C_0\pm4Nt`$ uniformly over $`0\le t<T`$,
+keeping the endpoint sign. The
+[effective Hilbert-irreducibility calculation](../notes/endpoint-random-lift-square-bound.md)
+gives
+
+$$
+ \Pr(\ker\ne0)\le
+ \min\{1,A_0\,2^{591k+472}(\Lambda+1)^{10}/\sqrt T\},
+$$
+
+where $`A_0`$ is absolute and
+$`\Lambda=O(k^2(n+\log(k+2)))`$ when $`W<4N`$.
+For $`T=N`$ and $`k=O(\log n\,\log^{\ast}n)`$, this is
+$`n^{O(\log^{\ast}n)}/\sqrt N`$. With the corrected weights,
+the complementary event supplies $`k`$ independent unramified
+classes and therefore class-group two-rank at least $`k`$.
+This statement concerns the fresh uniform scalar law. It gives no
+estimate for the canonical coefficient or an acquired structured
+choice. Such a choice with a proved useful rate remains the arithmetic
+target.
+
+## 413. A square coefficient with a complete acquisition law
+
+The endpoint polynomial is irreducible for every integer coefficient
+of the selected sign. The congruence at two used in Section 411 is
+unnecessary for this conclusion. Between the $`k+1`$ integer
+nodes the polynomial is positive and takes the value one at each node.
+In an integer factorization, each factor must therefore have the same
+sign at every node, by IVT. Its node values are all one or all minus
+one. A factor of degree at most $`k`$ is then constant. Since the
+total degree is $`2k+1`$, a nontrivial factorization is impossible.
+Primitivity and Gauss's lemma give irreducibility over $`\mathbb Q`$.
+
+This permits a different, fully acquired coefficient law. Given units
+$`R_1,\ldots,R_k`$ modulo $`N=pq`$, with $`p,q`$ distinct
+odd primes, choose independent uniform public units $`t_i`$ and set
+$`R_i'=R_it_i^2`$. An image equal to one gives an immediate
+modular square certificate. A repeated image gives
+
+$$
+                    R_iR_j=(R_jt_j/t_i)^2\pmod N.
+$$
+
+Otherwise acquire distinct CRT lifts
+$`w_0=1`$, $`0<w_i<8N`$, with $`w_i=R_i'\pmod N`$
+and $`w_i=1\pmod8`$. Compute
+
+$$
+ S=1+2\sum_i(R_i')^{-1},\qquad
+ c=\left[\left(\prod_iR_i'\right)^{-1}\right]_N,\qquad C=c^2.
+$$
+
+A proper gcd of $`S`$ and $`N`$ gives a factor; $`S=0`$
+modulo $`N`$ causes a retry. On the unit branch,
+
+$$
+ f(X)=1+c^2(X-1)\prod_i(X-w_i)^2
+$$
+
+has the acquired simple root zero modulo $`N`$. It gives the same
+one-real field and global norm-one unit ratios as before, with images
+$`R_i'`$. Known products of the $`t_i`$ transport any resulting
+modular certificate back to the original inputs.
+
+The retry probability has a uniform bound for every fixed old input
+list. Condition on all public multipliers except the first. The
+equation $`S=0`$ specifies at most one value of $`R_1'`$.
+That image is uniform on a square coset of size $`\varphi(N)/4`$,
+so
+
+$$
+             \Pr(\text{retry})\le4/\varphi(N)\le1/2.
+$$
+
+Equivalently, after clearing the acquired inverses, the failed sum
+is the actual quadratic equation $`BR_1t_1^2+2=0`$. Its constant
+term is nonzero at both odd primes, giving at most two roots at each
+and at most four CRT labels. Collisions and proper gcds only reduce
+the retry set. The source returns a factor, a modular certificate or
+the field in at most two epochs in expectation. All operands and
+expanded coefficients have polynomial bit length; exact unit sampling
+also has constant mean overhead. Every choice is public, so the
+original complete saved-root fibers are retained.
+
+The modulo-eight lifts make every unit square at every dyadic place,
+without a reciprocal Eisenstein hypothesis. The defining
+identity
+
+$$
+                  C(1-\alpha)\prod_i(w_i-\alpha)^2=1
+$$
+
+forces $`v(1-\alpha)\le0`$ there. Hence
+$`v(\eta_i-1)\ge3v(2)>2v(2)`$, and Hensel applies.
+The real place is split by positivity; odd finite places are
+unramified because the elements are global units.
+
+There is also an acquired square coordinate. Put
+$`H=\prod_i(w_i-\alpha)`$, $`b=(cH)^{-1}`$ and
+$`U=\prod_i\eta_i`$. Then
+
+$$
+ b^2=1-\alpha,\qquad b\longmapsto1,\qquad
+ cb^{2k+1}U=1,\qquad (cb)U=b^{-2k}.
+$$
+
+Thus the normalized coordinate has the old product squareclass.
+The known square does not itself supply an additional original parity.
+The [complete source proof](../notes/endpoint-square-coefficient-source.md)
+includes the monic model, norms and private-root interpretation.
+The [twelve Lean statements](../notes/endpoint-square-coefficient-formalization.md)
+prove actual signed-coefficient irreducibility, the coordinate and
+calibration identities and the finite retry-root counts. Sampling,
+mean work, Hensel and number-field interpretations retain ordinary
+proofs. A favorable global-square rate on returned fields is still
+needed for this source to improve the complete factoring bound.
+
+## MS414. An explicit square-unit family with rational calibration
+
+The preceding construction admits a favorable subfamily whose global
+square can be written down. Choose positive integers $`x,c`$, and set
+
+$$
+ \delta=4x+4x^4c^2,\qquad
+ f(X)=1+c^2(X-1)(X-1-\delta)^2.
+$$
+
+Its irreducibility and unique real embedding follow from the same
+positive unit-value argument. In its field, put
+$`b=[c(1+\delta-\alpha)]^{-1}`$. Then
+$`cb(b^2+\delta)=1`$. The identity
+
+$$
+ (1-2xcb)^2-cb(b+2x^2c)^2=1-cb(b^2+\delta)
+$$
+
+shows that $`r=(1-2xcb)/(b+2x^2c)`$ satisfies
+$`r^2=cb`$. Its denominator is positive at the real embedding.
+The supplied global unit is therefore the square
+
+$$
+       \frac{1+\delta-\alpha}{1-\alpha}
+                   =\left(\frac1{br}\right)^2.
+$$
+
+Calibration at $`\alpha=0`$ requires
+$`4x^4c^3+(4x+1)c-1=0\pmod N`$. On the unit branch it
+has the rational normalization
+
+$$
+ B(t)=2t^2+2t+1,\qquad
+ t=\frac{x(1-2xc)}{1+2x^2c},\qquad
+ x=tB(t),\qquad cB(t)^2=1.
+$$
+
+Conversely, the last two identities imply calibration. The global root
+maps to $`B(t)`$. The simple-root gate is acquired by requiring
+$`B(t)^2+2`$ to be a unit; the factorization
+
+$$
+ B(t)^2+2=(1+2t^2)(3+4t+2t^2)
+$$
+
+also makes the normalization denominator a unit. Positive odd lifts
+$`x,c\lt2N`$ give weights one modulo eight and
+$`O(n)`$-bit expanded cubics. No requirement that $`x`$
+itself be square is needed.
+
+The good-image density has an elementary lower bound. Over an odd prime
+$`\ell\ge13`$, the equation
+$`tB(t)(B(t)^2+2)=0`$ excludes at most seven parameters.
+Each image of $`t\mapsto B(t)^2`$ has at most four preimages.
+Its good image consequently contains at least
+$`(\ell-7)/4\ge(\ell-1)/8`$ elements, a quarter of the
+nonzero squares. After trial division through eleven, CRT gives
+at least a $`1/16`$ fraction of the input square residues.
+
+This density identifies the inverse operation precisely. Starting with
+an independently retained root $`h`$, the public procedure must find
+a good $`t`$ for the supplied $`R=h^2=B(t)^2`$. On an
+actual successful inversion the original four-root law gives a proper
+factor with probability one half. If complete finite-attempt mean work
+is $`\mu_N`$ and actual acquisition probability is $`\rho_N`$,
+the expected factoring work is at most $`2\mu_N/\rho_N`$.
+An inverter succeeding on every admitted input, with charged termination
+on every input, would give $`32\mu_N`$. Choosing $`t`$
+first instead already knows the root $`B(t)`$ and does not
+supply this independent comparison.
+
+The [complete derivation](../notes/endpoint-rational-square-calibration.md)
+gives the unit, height and conditional-root arguments.
+The [eight finite Lean statements](../notes/endpoint-rational-calibration-formalization.md)
+check the actual global-square identity, both rational calibration
+directions, the unit-gate factorization and the actual quartic fibers.
+The deleted-parameter count, CRT probability and complete expected-work
+interpretation are ordinary proofs. The quartic still contains the
+original $`n`$-bit residue; the result supplies no smaller-input
+inversion algorithm.
+
+## MS415. Joint parameters in the complete expected-work bound
+
+A joint choice of the degree scale, coefficient spread, smoothness floor
+and cutoff recurrence improves the complete leading constant. For
+$`n=\mathrm{bitlength}(N)`$ and $`m_b=\mathrm{bitlength}(n)`$, use
+
+$$
+ d=\min\{d\ge3:d\text{ odd},\ 22906304d^3m_b\ge n\},\qquad
+ \kappa=4504,\qquad B=2^{2000dm_b},\qquad E=2^{2048d^2m_b},
+$$
+
+$$
+ e_0=\left\lfloor\frac{n-5}{2\kappa d}\right\rfloor-1,\qquad
+ e_{i+1}=\max\left\{2000dm_b,
+       \left\lceil\frac{e_i+11461000dm_b}{5732}\right\rceil\right\}.
+$$
+
+All coefficient windows, acquisition laws and executed caps are
+evaluated at these actual parameters. The new coefficient envelope is
+$`6\cdot11461000d^2m_b`$, with the explicit initial guard
+
+$$
+ 1471(6\cdot11461000d^2m_b+6de_0)\le n-1.
+$$
+
+The raw-value check and the strictly smaller recursive-input check remain
+executed. Rational density is at least $`e^{-3821\Lambda_b}`$,
+and the executed point-search cap is computed from the reference
+density bound $`2^{-15295dm_b}`$, where $`\Lambda_b=(\log2)dm_b`$.
+The coefficient, total-variation, environment and cutoff margins are
+strict. Keeping the sharp single algebraic-density loss in the
+same-level and incoming diagonal estimates gives a mean exponent at
+least $`(6716-o(1))\Lambda_b`$, above the retained $`1000\Lambda_b`$
+requirement. The older deliberately weaker mean estimate would not
+justify this tuple.
+
+The original character certificate and algebraic reconstruction remain
+part of the algorithm. In units of $`\Lambda_b`$, the complete
+direct-work, coordinate-call and raw-value-call coefficients are
+
+$$
+ (a_0,a_1,a_2)=\left(\frac{72935}{3},\frac{15044}{3},
+                                      \frac{60929}{3}\right).
+$$
+
+The original reconstruction coefficient $`24112`$ lies below
+$`a_0`$. The coordinate and raw-value children still have numerical
+caps $`\lceil\sqrt{2N}\rceil`$ and $`\lceil N^{1/1471}\rceil`$.
+The exact cube comparisons show
+
+$$
+ \frac{a_1}{1-2^{-1/3}}\lt a_0,\qquad
+ \frac{a_2}{1-1471^{-1/3}}\lt a_0.
+$$
+
+Since $`22906304=284^3`$, one has
+$`\Lambda_b=(1/284+o(1))\Lambda`$. Direct work now determines
+the complete closure threshold. The same fixed program therefore has
+expected work
+
+$$
+ \exp\left(\left(\frac{72935}{852}+o(1)\right)
+          (\log N)^{1/3}(\log\log N)^{2/3}\right),\qquad
+ 85\lt\frac{72935}{852}\lt86.
+$$
+
+The [complete proof](../notes/joint-parameter-complete-descent.md)
+rechecks the actual source ranges and means, counts all rejected
+proposals and smaller-input calls, and closes the uniformly conditional
+recurrence with the existing finite backup. The six
+[Lean statements](../notes/joint-parameter-ledger-formalization.md)
+verify the literal margins, five direct-work terms and exact recursive
+comparison threshold. The analytic and complete expected-work proof
+remains ordinary mathematics. This change lowers the leading constant
+within the one-third-scale construction; it supplies neither a lower
+growth exponent nor an inverse for the preceding rational calibration.
+
+## MS416. A paid class source with short public coefficients
+
+For a distinct odd semiprime, private ideal classes and their public
+squares can be acquired with polynomial expected bit work. No
+factorization subroutine is needed in this preparation. The unpreempted
+source retains the complete square-root fiber, and a public condition
+makes
+all three coefficients of the squared form short.
+
+Handle the fixed small range and a possible factor three first. For
+$`\nu\in\{1,3\}`$, let $`D_\nu`$ be the fundamental
+discriminant of $`\mathbb Q(\sqrt{-\nu N})`$ and put
+$`\Delta_\nu=|D_\nu|`$. Then
+$`N\le\Delta_\nu\le12N`$. At each raw trial choose the
+multiplier afresh, rather than committing to a possibly exceptional
+field for an unbounded rejection loop.
+
+For fixed $`D`$, put
+
+$$
+ A_D=\left\lfloor\sqrt{|D|/3}\right\rfloor,\qquad
+ L_D=\lfloor\log_2 A_D\rfloor,\qquad
+ Z_D=\sum_{j=0}^{L_D}2^j(j+1)=L_D2^{L_D+1}+1.
+$$
+
+Choose shell $`j`$ with weight $`2^j(j+1)/Z_D`$, then
+$`i\in\{0,\ldots,j\}`$, a uniform factored integer
+$`u\in[2^i,2^{i+1}-1]`$ and a uniform factored integer
+$`v\in[1,\lfloor(2^{j+1}-1)/u\rfloor]`$.
+The explicit thinning coin makes every retained ordered coprime pair
+have mass $`1/(2Z_D)`$. Factored integers are generated directly
+by an exact uniform generator. Split prime-power assignments to the
+two coprime factors encode local ideal orientations; ramified primes
+have one surviving assignment and inert primes have none. This avoids
+enumerating the possible roots of a highly composite norm.
+
+CRT and rejection to the canonical reduced domain give every proper
+class exactly the same raw mass $`1/(2Z_D)`$. The boundary
+conventions are included. No class number or empirical root count is
+computed in the algorithm.
+
+Tatuzawa's effective Theorem 1, with the common parameter
+$`\epsilon=1/n`$, permits at most one exception among these
+two primitive real characters. One of the two fields therefore has
+
+$$
+ L(1,\chi_D)>\frac1{40n},\qquad
+ h(D)>\frac{\sqrt{|D|}}{160n}.
+$$
+
+The sampler does not need to identify that field. It squares the saved
+private class $`I`$, reduces its public square to
+$`F=(a_F,b_F,c_F)`$, and retains it only if
+
+$$
+ a_F n^6\ge\lceil\sqrt{|D|}\rceil.
+$$
+
+The number of reduced classes with leading coefficient below $`X`$
+is at most $`X(1+\log X)`$. Since the two-torsion has at most
+eight elements, the discarded fraction of public squares in the good
+field is at most $`1280/n^4\lt1/2`$ for $`n\ge8`$.
+The complete raw acceptance probability is at least
+
+$$
+                         \frac1{2560n^2}.
+$$
+
+All raw proposals have polynomial conditional mean work, so the whole
+private preparation has polynomial expected work. For a retained
+public square, reduction and the guard give
+
+$$
+ |a_F|,\ |b_F|,\ |c_F|\le\sqrt{|D|}\,n^6.
+$$
+
+Optional complete factor records of those three public coefficients
+therefore use at most three calls on inputs of bit length
+$`\ell_{\rm pub}=\lceil n/2\rceil+6\mathrm{bitlength}(n)+3`$.
+These calls occur after source completion, outside the raw rejection
+loop. For a general integer factorer $`A`$, their combined cost
+with preparation is at most
+$`\mathrm{poly}(n)+3\mathcal T_A(\ell_{\rm pub})`$.
+
+The guard depends only on $`D,Y=I^2`$. In the unpreempted
+source, conditional on those public values, $`I`$ is exactly
+uniform on the whole class-square fiber. If a procedure given only
+$`D,Y`$ and fresh public coins obtains any verified half $`J`$,
+then $`IJ^{-1}`$ is uniform on the two-torsion. Exactly half of
+its ambiguous classes separate $`p`$ and $`q`$; the known
+prime-three and dyadic directions do not change that fraction. Gcds
+from the canonical ambiguous form give a proper factor with probability
+one half. Earlier factor exits are justified by coupling, rather than
+deleting classes and asserting that the remaining fiber is uniform.
+
+The [complete source proof](../notes/two-discriminant-class-source.md)
+gives the actual proposal, local roots, canonical rejection, effective
+normalization, costs and conditional law. Six
+[new Lean statements](../notes/two-discriminant-class-source-formalization.md)
+check the shell, thinning and coefficient arithmetic; the existing
+square-fiber equivalence is also Lean-checked. Analytic, ideal-class,
+sampling and expected-work statements have ordinary proofs.
+The source is proved for semiprimes. An independently acquired class
+half and an all-input extension are still required for a complete
+recursive factoring improvement; short coefficients alone supply
+neither.
+
+## MS417. The class source on arbitrary recursive inputs
+
+The preceding source now extends to arbitrary odd composite inputs
+after primality, perfect-power and small-factor preprocessing. It uses
+the orders of discriminants $`-\nu N`$ or $`-4\nu N`$, for
+$`\nu\in\{1,3\}`$, without finding their conductors. Repeated
+prime factors remain in the discriminant and in the eventual factor
+readout.
+
+Write $`D=f^2d`$ only in the proof. Combining the order and field
+class-number formulas cancels the unit-index correction and gives
+
+$$
+h(D)=\frac{\sqrt{|D|}}{\pi}L(1,\chi_d)
+ \prod_{\ell\mid f}\left(1-\frac{\chi_d(\ell)}{\ell}\right).
+$$
+
+For $`r`$ distinct conductor primes, the last product is at least
+$`1/(r+1)\ge1/n`$. Tatuzawa's common-parameter two-character
+argument consequently gives at least one of the two orders
+
+$$
+h(D)>\frac{\sqrt{|D|}}{160n^2}.
+$$
+
+The existing raw ideal source is valid in nonmaximal orders. It uses
+directly generated factored norms coprime to the discriminant, has
+polynomial mean cost per proposal, and gives class masses with ratio
+at most two. Redrawing the multiplier at each raw trial turns the
+class-number bound into polynomial expected acquisition work.
+
+Conductor primes require a different small-leading-coefficient count.
+The actual root multiplicities give
+
+$$
+C_D(X)\le4X(1+\log X)6^{\omega(|D|)}.
+$$
+
+Put $`b=\mathrm{bitlength}(|D|)`$ and choose the computable
+$`k=\max\{1,\lfloor(\mathrm{bitlength}(b)-1)/2\rfloor\}`$.
+Splitting prime divisors at $`2^k`$ proves
+
+$$
+\omega(|D|)\le K=2^k+\lfloor b/k\rfloor=O(b/\log b).
+$$
+
+With $`H=160n^2`$ and $`J=64H(b+1)12^K`$, retain the
+public reduced square only when
+$`a_FJ\ge\lceil\sqrt{|D|}\rceil`$. The ratio-two class law and
+$`|G_D[2]|\le2^{\omega(|D|)+1}`$ show that this removes at
+most one quarter of the good order's mass. Every retained public
+coefficient has absolute value at most $`\sqrt{|D|}J`$, hence
+bit length $`n/2+O(n/\log n)`$. The integer size check
+$`J^4\le|D|`$ gives a fixed contraction and holds eventually.
+
+The complete guarded raw rate is at least $`1/(163840n^4)`$.
+Private preparation therefore has polynomial expected work, with no
+integer factorer calls. Optional factor records of the three public
+coefficients cost at most three calls on the stated smaller inputs.
+
+In the unpreempted experiment, conditional on a public square, the
+saved half has probability ratio at most two on the entire fiber.
+Any verified half obtained independently from the public input gives
+an ambiguous class with that ratio bound. The arbitrary-order
+coprime-partition readout yields a proper factor with probability at
+least one third. Earlier factor exits can preempt by coupling.
+
+The [full proof](../notes/all-order-class-source.md) includes the
+actual source, conductor and root counts, public guard and all failed
+work. Four [Lean theorems](../notes/all-order-class-source-formalization.md)
+check the finite conductor Euler inequality and the actual
+prime-divisor cutoff. The analytic, ideal-class and probability
+arguments remain ordinary proofs.
+
+This closes the all-input source obligation left in MS416. The next
+arithmetic task is to acquire the independent class half. The
+preparation bound
+$`\mathrm{poly}(n)+3\mathcal T_A(n/2+O(n/\log n))`$
+does not itself supply a recurrence for complete factorization.
+
+The conic route also has a readout valid without squarefreeness. From
+a supplied primitive point
+
+$$
+u=Ax+By,\qquad u^2+mNy^2=Cz^2,
+\qquad \gcd(A,N)=\gcd(m,N)=1,
+$$
+
+two gcds return either a proper factor or a unit denominator.
+Indeed, if $`N\mid z`$, then $`N\mid u^2`$; having
+$`N\mid u`$ as well would force $`N\mid y^2`$, contradicting
+primitivity of $`x,y`$. A unit denominator gives
+$`(u/z)^2=C\pmod N`$. The two
+[Lean readout theorems](../notes/conic-primitive-readout-formalization.md)
+derive the gcd alternatives and the actual residue-ring identity.
+They do not acquire the point, whose cost remains part of the
+class-halving task.
+
+An odd square-product relation among represented values also supplies
+the point explicitly. Write $`Q(x,y)=ax^2+bxy+cy^2`$, with
+$`a>0`$ and $`D=b^2-4ac\lt 0`$. If $`2r+1`$ supplied nonzero vectors satisfy
+$`\prod_i Q(x_i,y_i)=z^2`$, form the integer coordinate product
+
+$$
+ U+V\sqrt D=\prod_i\bigl((2ax_i+by_i)+y_i\sqrt D\bigr).
+$$
+
+Then
+
+$$
+ Q(U-bV,2aV)=\bigl(2^{2r+1}a^{r+1}z\bigr)^2.
+$$
+
+Gcd normalization gives a primitive point. The existing rational
+squareclass kernel finds an odd relation, or certifies its absence
+from the supplied list, in polynomial written work without factoring
+those values. Four [Lean identities](../notes/quadratic-form-odd-norm-relations.md#formal-statements-and-verification)
+verify the actual product and integer decoder. Acquiring a list with
+a useful odd relation remains a separate arithmetic task.
+
+## MS418. Public shears and a conditional complete-cost bound
+
+A public determinant-one change of variables gives a uniform bound on
+the distinct prime divisors of the coefficient operands. Start with a
+primitive canonical reduced positive form
+
+$$
+ F(X,Y)=aX^2+bXY+cY^2,\qquad 0\lt a\le c,\qquad |b|\le a,
+ \qquad \max(a,|b|,c)\le2^{\lfloor5n/8\rfloor}.
+$$
+
+For $`n\ge256`$, put $`m_b=\mathrm{bitlength}(n)`$ and choose independent uniform
+$`t,u\in\{1,\ldots,2^{\lfloor n/128\rfloor}\}`$ and use
+
+$$
+ M(t,u)=\begin{pmatrix}1&t\\u&1+ut\end{pmatrix}.
+$$
+
+The supplied coefficients are
+
+$$
+ A=a+bu+cu^2,\qquad B=b+2cu+2tA,\qquad
+ C=c+t(b+2cu)+t^2A.
+$$
+
+They are positive, primitive and represent the same proper class.
+Their discriminant is unchanged, and their bit lengths are less than
+$`3n/4`$. The actual height bound is $`16HT^4`$, for
+$`H=\max(a,|b|,c)`$ and $`T=2^{\lfloor n/128\rfloor}`$.
+The all-order source's initial deterministic guards ensure the parent
+height bound eventually; a finite fallback handles failed size guards.
+
+For every prime $`p`$, each coefficient polynomial has at most
+$`4p`$ zeros over $`\mathbb F_p^2`$. The complete integer-box
+error is retained:
+
+$$
+ \Pr(p\mid Q)\le4/p+12/T\quad(p\le T),\qquad Q\in\{A,B,C\}.
+$$
+
+The primes above $`T`$ contribute at most 174 distinct divisors
+deterministically. An elementary positive Euler-product estimate gives
+$`\sum_{p\le T}1/p\le3\log n`$. Hence, uniformly over the
+fixed admitted parent form,
+
+$$
+ \mathbb E\omega(Q)\le12\log n+186.
+$$
+
+After all three complete coefficient factorizations, impose
+$`W=\omega(A)+\omega(B)+\omega(C)\le200m_b`$.
+The cap accepts with probability at least $`51/100`$.
+All three calls on every rejected shear remain charged. With a complete
+helper factorer $`A_{\rm help}`$, the actual mean cost is
+
+$$
+ \mathrm{poly}(n)+O\left(\mathcal T_{A_{\rm help}}
+                                      (\lfloor3n/4\rfloor)\right).
+$$
+
+The change, its retries and the cap use only public information, so
+the saved class-root fiber law is preserved. The supplied form is kept
+in its new nonreduced representation with its acquired records.
+
+There is also a conditional complete-cost consequence. Assume an
+additional public reader, on every promised input from this procedure,
+uses the supplied nonreduced form and its cached records, makes no
+additional factorization calls, has polynomial mean work per finite
+attempt, and returns a verified class root with uniformly
+inverse-polynomial probability. This reader has not been acquired.
+Its failed attempts can reuse the same records, so they multiply only
+local polynomial work.
+
+Under that hypothesis, fresh class-root comparisons at the same
+original integer separate every fixed pair of prime-power factors
+with conditional probability at least $`1/3`$. Gcd refinement and
+prime-power certification complete the input in
+$`O(\log(\omega(N)+1))`$ mean comparisons, without factorer calls
+on the split pieces. For each actual recursive coefficient, pointwise
+induction and Jensen give
+$`\mathbb E\log(\omega(Q)+1)=O(1+\log\log n)`$.
+This expectation is taken before accepting the shear cap, including
+every failed coefficient call.
+
+A nondecreasing comparison envelope can consequently be defined by
+
+$$
+ R(n)=(n+2)^B+C_0(1+\log\log(n+3))R(\lceil3n/4\rceil)
+$$
+
+above a fixed finite base range. It yields the conditional complete
+bound $`n^{O(1+\log\log\log n)}`$. The
+[full proof](../notes/random-shear-coefficient-source.md) states the
+reader hypothesis, all-input induction, power normalization, retained
+source law and complete costs. Six
+[Lean statements](../notes/random-shear-formalization.md) prove the
+literal transformation, inverse formulas, positivity and height;
+the averaging and conditional runtime arguments are ordinary proofs.
+This does not change the established unconditional complete bound.
+
+## MS419. A polynomial reader for arbitrary supplied number fields
+
+The earlier factorial dependence on the supplied field degree can now
+be removed. Cureton–Thorner's universal zero-free theorem states that
+every Dedekind zeta function is nonzero for $`\Re s>31/32`$ away
+from its pole. This yields deterministic polynomial bit work for the
+entire square-product kernel of arbitrary nonzero supplied elements,
+including exact roots for a basis. The degree is part of the input.
+
+Let $`K=\mathbb Q(\alpha)`$, with a supplied monic irreducible
+polynomial $`f`$ of degree $`d`$, and write
+$`a_i=p_i(\alpha)/q_i`$. Determinants acquire a single bound
+$`M`$ for the absolute discriminant of every quadratic extension
+$`K(\sqrt{\prod_i a_i^{e_i}})`$, for binary $`e`$.
+One nonzero integer $`Q`$ contains all bad rational prime support.
+Both have polynomial bit length; neither is factored.
+
+For the weight $`w(t)=t(1-t)`$ on $`[0,1]`$, the explicit
+formula gives, uniformly in the number field $`F`$,
+
+$$
+W_F(x)=x/6+O\left(x^{31/32}
+                  (\log|\Delta_F|+[F:\mathbb Q])\right).
+$$
+
+In $`W_K-\tfrac12W_{K(\sqrt\gamma)}`$, split primes cancel
+and inert odd powers remain. The main term $`x/12`$ dominates
+the error and the excluded prime powers at a numerical cutoff
+$`x=(C\Lambda)^{128}`$, where $`\Lambda`$ is polynomial
+in the written input and $`C`$ is absolute. Thus every nonsquare
+binary product has a degree-one inert prime below that same cutoff.
+
+Enumerate these rational primes and every linear root of
+$`f\bmod p`$, and evaluate the input atoms' quadratic characters.
+The resulting binary matrix has kernel exactly the global square-product
+kernel. Its numerical prime range is polynomial, so even exhaustive
+residue evaluation is polynomial. Doubling the cutoff and testing a
+kernel basis for global squareness gives an exact executable stopping
+rule without hardcoding an implicit analytic constant.
+
+The [complete proof](../notes/polynomial-number-field-square-kernel.md)
+pays for discriminants, excluded primes, enumeration, linear algebra,
+square testing and exact root coordinates. The
+[formal scope](../notes/polynomial-kernel-formalization.md) distinguishes
+two locally checked exhaustive-loop statements from the external Lean
+theorem and the ordinary analytic and bit-cost arguments.
+
+This opens polynomially growing degree for arbitrary supplied atoms.
+It does not prove that an acquired source has a useful dependency:
+the current unit-rank equalities and unramified-class frequency questions
+remain. The complete factoring exponent is still $`1/3`$.
