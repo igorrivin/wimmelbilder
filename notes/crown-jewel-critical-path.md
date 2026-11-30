@@ -46,10 +46,13 @@ probes. Their unresolved contraction rate is specific to that route,
 not a restriction on the staged construction being sought.
 
 The [supplied-field square kernel](polynomial-number-field-square-kernel.md)
-now has deterministic polynomial cost in the total written input,
-including growing field degree. This removes the earlier factorial
-degree charge for reading arbitrary atoms. Acquiring a useful dependency
-under an actual factoring source remains the next arithmetic task.
+has deterministic polynomial cost in the total written input, including
+growing field degree, using Cureton–Thorner's universal zero-free theorem.
+The [analytic derivation](smoothed-prime-ideal-estimate.md) supplies an
+explicit constant and cutoff; the external verification and five finite
+local claims have a separate [scope](polynomial-kernel-formalization.md).
+Acquiring a useful dependency under an actual factoring source remains
+the next arithmetic task.
 
 The [public shear](random-shear-coefficient-source.md) now supplies
 equivalent forms with fewer than $`3n/4`$ bits per coefficient and
@@ -295,16 +298,20 @@ still contains $`\exp(\Theta(n/d))`$. Optional factor records alone
 do not change that source probability.
 
 The [polynomial number-field reader](polynomial-number-field-square-kernel.md)
-now acquires the entire square-product kernel and exact basis roots in
+acquires the entire square-product kernel and exact basis roots in
 deterministic polynomial work in the total written input, including
-the field degree. A common discriminant bound and the published universal
-zero-free theorem give one polynomial numerical cutoff for all residue
-characters. The earlier factorial-degree construction remains recorded
-as history. This removes a computation cost for growing-degree sources;
-it does not provide the required useful-parity probability.
+the field degree, using the external universal zero-free theorem.
+The [analytic appendix](smoothed-prime-ideal-estimate.md) proves the
+smoothed error with constant 20 and the common cutoff
+$`X=(64\Lambda)^{64}`$ for all binary products. Integer traces and the
+original trace Gram matrix bound every extracted root's coordinates
+directly. The earlier factorial-degree construction remains independent
+of this new analytic input. The reader does not provide the required
+useful-parity probability.
 The [formal scope](polynomial-kernel-formalization.md) distinguishes
-two checked exhaustive-loop statements from the ordinary analytic and
-bit-cost proof and the external theorem's verification.
+five finite local claims—two exhaustive-loop and three weight, sum and
+cutoff claims—from the ordinary analytic and bit-cost proof and the
+external theorem's verification.
 
 The [exact norm-bootstrap audit](balanced-norm-bootstrap-audit.md)
 now gives a concrete check on the proposed next operation. The complete

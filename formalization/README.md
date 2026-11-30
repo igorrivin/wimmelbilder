@@ -2844,10 +2844,13 @@ proves two finite statements: the actual character-intersection loop
 equals the kernel of its coordinate map, and exhaustive separation is
 equivalent to exact recovery of the true subspace. The
 [polynomial supplied-field algorithm](../notes/polynomial-number-field-square-kernel.md)
-uses a polynomial numerical prime cutoff from the published universal
-zero-free theorem. Its analytic proof, arithmetic and bit costs remain
-ordinary; the [scope](../notes/polynomial-kernel-formalization.md)
-distinguishes the external Lean theorem from local finite verification.
+uses the explicit numerical cutoff $`X=(64\Lambda)^{64}`$ from the
+universal zero-free theorem. Its
+[analytic appendix](../notes/smoothed-prime-ideal-estimate.md) derives
+the error constant 20, uniformly in the field degree. Arithmetic and
+bit costs remain ordinary; the
+[scope](../notes/polynomial-kernel-formalization.md) distinguishes
+verification of the external theorem from local finite verification.
 No useful source-relation probability follows from this computation.
 
 [FullTwoSylowAnnihilator](Wimmelbilder/FullTwoSylowAnnihilator.lean)
@@ -2919,7 +2922,13 @@ $`n/512`$ with polynomial preparation for $`m=O(\log n)`$.
 Positivity, local ramification, source laws and costs are ordinary proofs;
 these two claims do not assert a useful relation or a complete factorer.
 
-The library now has 394 theorem-bearing modules
+[SmoothedZetaWeight](Wimmelbilder/SmoothedZetaWeight.lean) proves the
+actual complex weight comparison on the closed critical strip, its
+finite indexed sum, and the explicit three-term cutoff inequality.
+These three claims do not assert the infinite zero sum, contour shift,
+prime-ideal estimate or external nonvanishing theorem.
+
+The library now has 395 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

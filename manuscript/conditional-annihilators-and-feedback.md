@@ -34798,12 +34798,14 @@ This does not change the established unconditional complete bound.
 
 ## MS419. A polynomial reader for arbitrary supplied number fields
 
-The earlier factorial dependence on the supplied field degree can now
-be removed. Cureton–Thorner's universal zero-free theorem states that
-every Dedekind zeta function is nonzero for $`\Re s>31/32`$ away
-from its pole. This yields deterministic polynomial bit work for the
-entire square-product kernel of arbitrary nonzero supplied elements,
-including exact roots for a basis. The degree is part of the input.
+Using Cureton–Thorner's universal zero-free theorem, the earlier
+factorial dependence on the supplied field degree can be removed.
+The external theorem states that every Dedekind zeta function is
+nonzero for $`\Re s>31/32`$ away from its pole; its verification
+status is recorded in the [scope](../notes/polynomial-kernel-formalization.md).
+The resulting reader computes the entire square-product kernel of
+arbitrary nonzero supplied elements, including exact basis roots, in
+deterministic polynomial bit work. The degree is part of the input.
 
 Let $`K=\mathbb Q(\alpha)`$, with a supplied monic irreducible
 polynomial $`f`$ of degree $`d`$, and write
@@ -34813,35 +34815,48 @@ $`K(\sqrt{\prod_i a_i^{e_i}})`$, for binary $`e`$.
 One nonzero integer $`Q`$ contains all bad rational prime support.
 Both have polynomial bit length; neither is factored.
 
-For the weight $`w(t)=t(1-t)`$ on $`[0,1]`$, the explicit
-formula gives, uniformly in the number field $`F`$,
+For the weight $`w(t)=t(1-t)`$ on $`[0,1]`$, the
+[full analytic derivation](../notes/smoothed-prime-ideal-estimate.md)
+proves the explicit implication from the zero-free hypothesis:
 
 $$
-W_F(x)=x/6+O\left(x^{31/32}
-                  (\log|\Delta_F|+[F:\mathbb Q])\right).
+\left|W_F(x)-x/6\right|
+\le20x^{31/32}(\log|\Delta_F|+[F:\mathbb Q]),\qquad x\ge2.
 $$
 
 In $`W_K-\tfrac12W_{K(\sqrt\gamma)}`$, split primes cancel
 and inert odd powers remain. The main term $`x/12`$ dominates
-the error and the excluded prime powers at a numerical cutoff
-$`x=(C\Lambda)^{128}`$, where $`\Lambda`$ is polynomial
-in the written input and $`C`$ is absolute. Thus every nonsquare
-binary product has a degree-one inert prime below that same cutoff.
+the error and the deleted bad primes and prime powers at the explicit
+numerical cutoff
+
+$$
+\Lambda=2d+\lceil\log_2M\rceil+\lceil\log_2Q\rceil+2,
+\qquad X=(64\Lambda)^{64}.
+$$
+
+Thus every nonsquare binary product has a degree-one inert prime
+below the same polynomial cutoff, without enumerating the subsets.
 
 Enumerate these rational primes and every linear root of
 $`f\bmod p`$, and evaluate the input atoms' quadratic characters.
 The resulting binary matrix has kernel exactly the global square-product
 kernel. Its numerical prime range is polynomial, so even exhaustive
-residue evaluation is polynomial. Doubling the cutoff and testing a
-kernel basis for global squareness gives an exact executable stopping
-rule without hardcoding an implicit analytic constant.
+residue evaluation is polynomial. The explicit cutoff permits one
+complete scan. Testing a kernel basis for global squareness also gives
+a certified early stopping rule at smaller doubling cutoffs.
 
 The [complete proof](../notes/polynomial-number-field-square-kernel.md)
-pays for discriminants, excluded primes, enumeration, linear algebra,
-square testing and exact root coordinates. The
+pays for discriminants, excluded primes, enumeration, linear algebra
+and square testing. Root coordinates have a direct original-field
+bound: if $`\beta^2=\gamma`$ and $`q_e=\prod_{e_i=1}q_i`$,
+then $`q_e\beta`$ is integral. Its integer trace vector and the
+adjugate of the original power-basis trace Gram matrix express
+$`\beta`$ with coordinate denominators dividing
+$`q_e\mathrm{disc}(f)`$ and polynomial numerator bit lengths. The
 [formal scope](../notes/polynomial-kernel-formalization.md) distinguishes
-two locally checked exhaustive-loop statements from the external Lean
-theorem and the ordinary analytic and bit-cost arguments.
+five local finite claims—two exhaustive-loop statements and three
+complex-weight, finite-sum and explicit-cutoff statements—from the
+external theorem and the ordinary analytic and bit-cost arguments.
 
 This opens polynomially growing degree for arbitrary supplied atoms.
 It does not prove that an acquired source has a useful dependency:

@@ -46,10 +46,13 @@ Its further quantitative progress law is unproved. The
 to that specified source and schedule, not to general staged reductions.
 
 The [supplied-field kernel computation](polynomial-number-field-square-kernel.md)
-is now polynomial in the expanded field degree and all written atoms.
-The source must still supply a useful square dependency. In particular,
-this theorem computes relations among supplied elements; it does not
-acquire principal relations for a list of ideals or a public class half.
+is polynomial in the expanded field degree and all written atoms using
+Cureton–Thorner's universal zero-free theorem. Its explicit
+[analytic implication](smoothed-prime-ideal-estimate.md) and the
+[external and finite verification scope](polynomial-kernel-formalization.md)
+are separate. The source must still supply a useful square dependency.
+Computing relations among supplied elements does not acquire principal
+relations for a list of ideals or a public class half.
 
 The [public-shear analysis](random-shear-coefficient-source.md) now
 pays for short coefficients with few distinct prime factors in mean.
@@ -246,13 +249,17 @@ one-point conditional law does not imply that shared-field assertion.
 The [polynomial number-field square-kernel theorem](polynomial-number-field-square-kernel.md)
 supplies the entire kernel and exact roots for arbitrary acquired atoms
 in deterministic polynomial work in their total written size. The degree
-is included in that input bound. The universal zero-free theorem makes
-a fixed polynomial numerical prime range sufficient simultaneously for
-all binary products. Its analytic use and complete bit cost are ordinary
-proofs; [two local Lean statements](polynomial-kernel-formalization.md)
-check the finite exhaustive loop. The factoring obligation remains
-a useful-parity rate for the actual source, with its private law and
-legal specialization.
+is included in that input bound. From the external zero-free theorem,
+the [analytic appendix](smoothed-prime-ideal-estimate.md) derives the
+smoothed error constant 20 and the simultaneous numerical cutoff
+$`X=(64\Lambda)^{64}`$. The original trace Gram matrix bounds exact
+root coordinates through integral traces, with no expanded-field step.
+[Five local Lean claims](polynomial-kernel-formalization.md) check the
+two exhaustive-loop statements and the complex-weight, finite-sum and
+explicit-cutoff inequalities; analytic coverage, complete bit cost and
+external verification remain separate. The factoring obligation is
+still a useful-parity rate for the actual source, with its private law
+and legal specialization.
 
 For $`N=pq`$ with distinct odd primes, the
 [balanced two-block construction](balanced-two-block-unramified-source.md)

@@ -47,11 +47,13 @@ $`o_\ell(mu)=o_\ell(m)/\gcd(o_\ell(m),u)`$ saves repeated work; a
 quantitative progress law is still needed on that particular route.
 
 The [full supplied-field kernel](polynomial-number-field-square-kernel.md)
-can now be computed in deterministic polynomial work even with growing
-degree. The new bound uses the published universal zero-free theorem
-and a common prime range for all binary products. It resolves the
-computation cost; it does not force a nonzero useful parity in the
-acquired sources.
+can be computed in deterministic polynomial work even with growing
+degree, using Cureton–Thorner's universal zero-free theorem. The
+[analytic appendix](smoothed-prime-ideal-estimate.md) derives an explicit
+common prime cutoff; the [scope](polynomial-kernel-formalization.md)
+records external verification separately from five finite local claims.
+This computation does not force a nonzero useful parity in the acquired
+sources.
 
 There is a [paid public coefficient randomization](random-shear-coefficient-source.md)
 which preserves the supplied class and its private-root law pointwise.
@@ -253,14 +255,17 @@ composition, including the remaining support budget, is the next
 arithmetic operation needed for a complete exponent transfer.
 
 The [entire supplied-field square kernel](polynomial-number-field-square-kernel.md)
-now has deterministic polynomial cost in the total written input,
-with growing degree included. It enumerates a polynomial numerical
-prime range and extracts exact roots for the kernel basis; neither
-normal closures nor subset enumeration is needed. The common-field
-source still has to produce a useful dependency. The
-[finite Lean scope](polynomial-kernel-formalization.md) checks the actual
-exhaustive-character loop and separates its coverage hypothesis from
-the ordinary analytic proof that acquires it.
+has deterministic polynomial cost in the total written input, with
+growing degree included, using the external zero-free theorem. The
+[ordinary analytic proof](smoothed-prime-ideal-estimate.md) gives the
+smoothed error constant 20 and $`X=(64\Lambda)^{64}`$; neither normal
+closures nor subset enumeration is needed. Integral traces and the
+original trace Gram matrix give polynomial coordinates for the exact
+basis roots. The [finite Lean scope](polynomial-kernel-formalization.md)
+contains five local claims: two for the exhaustive loop and three for
+the complex weight, finite sum and explicit cutoff. Analytic coverage,
+bit cost and external verification remain separately documented.
+The common-field source still has to produce a useful dependency.
 
 For $`N=pq`$ with distinct odd primes, the
 [balanced two-block source](balanced-two-block-unramified-source.md)

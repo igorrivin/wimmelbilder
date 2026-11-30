@@ -33,8 +33,8 @@ Let $`L`$ include their total written bit length and $`d+k+1`$.
 The output is a binary basis of
 
 $$
-V=\left\{e\in\mathbb F_2^k:
-                 \prod_i a_i^{e_i}\in K^{\times2}\right\},
+V=\left\lbrace e\in\mathbb F_2^k:
+                 \prod_i a_i^{e_i}\in K^{\times2}\right\rbrace,
 $$
 
 with exact roots for its basis products, in $`\mathrm{poly}(L)`$
@@ -45,11 +45,11 @@ How can one prime list test all $`2^k`$ products without writing them?
 Compute by determinants the nonzero integers
 
 $$
-M=|\mathrm{disc}(f)|^2\,4^d
+M=|\mathrm{disc}(f)|^2 4^d
       \prod_i |N_{K/\mathbb Q}(p_i(\alpha))|
       \prod_i q_i^d,
 \qquad
-Q=\left|2\,\mathrm{disc}(f)
+Q=\left|2 \mathrm{disc}(f)
              \prod_i q_i\prod_iN_{K/\mathbb Q}(p_i(\alpha))\right|.
 $$
 
@@ -81,97 +81,93 @@ For a number field $`F`$ of degree $`r`$, define
 
 $$
 W_F(x)=\sum_{\mathfrak p}\sum_{j\ge1}
- \log N\mathfrak p\,w(N\mathfrak p^j/x),
+ \log N\mathfrak p w(N\mathfrak p^j/x),
 \qquad
 w(t)=
-\begin{cases}t(1-t),&0\le t\le1,\\0,&t>1.\end{cases}
+\begin{cases}
+t(1-t),&0\le t\le1,\\
+0,&t\gt1.
+\end{cases}
 $$
 
-The smoothed explicit formula and the fixed zero-free half-plane give
+The [smoothed explicit-formula proof](smoothed-prime-ideal-estimate.md)
+derives the following bound from the fixed zero-free half-plane:
 
 $$
-W_F(x)=x/6+
-       O\left(x^{31/32}(\log|\Delta_F|+r)\right),
+\left|W_F(x)-x/6\right|
+ \le20x^{31/32}(\log|\Delta_F|+r),
 \qquad x\ge2,                                      \qquad(1)
 $$
 
-with an absolute effective constant. The uniformity in $`r`$ is
-essential. Here is a direct derivation.
-
-The Mellin transform of $`w`$ is $`1/((s+1)(s+2))`$.
-Shift the logarithmic-derivative integral from $`\Re s=2`$ to
-$`\Re s=-1/2`$. The pole at one contributes $`x/6`$; the
-nontrivial zeros contribute
+The constant is absolute, including when the degree $`r`$ grows.
+The main simplification is the factor-one comparison
 
 $$
--\sum_\rho\frac{x^\rho}{(\rho+1)(\rho+2)}.
+\frac1{|(\rho+1)(\rho+2)|}
+ \le \Re\frac1{2-\rho},\qquad 0\le\Re\rho\le1.
 $$
 
-The standard zero count on unit height intervals is
-$`O(\log|\Delta_F|+r\log(|T|+2))`$, with an absolute constant.
-Summing against $`(1+T^2)^{-1}`$ gives
-
-$$
-\sum_\rho |(\rho+1)(\rho+2)|^{-1}\ll\log|\Delta_F|+r.
-$$
-
-Every numerator is at most $`x^{31/32}`$. The zero at zero
-contributes $`O(r)`$: the smoothing denominator is regular there,
-so no Euler–Kronecker constant enters. On the new line, the functional
-equation and the absolutely convergent logarithmic derivative on
-$`\Re s=3/2`$ bound the remaining integral by
-$`O(x^{-1/2}(\log|\Delta_F|+r))`$.
-These are the explicit-formula and zero-count ingredients of
-[Lagarias–Odlyzko, Sections 5–9](https://aareyanmanzoor.github.io/assets/articles/lagarias-odlyzko.pdf);
-the new theorem supplies the fixed zero-free bound. They prove (1)
-without a degree-dependent hidden constant.
+The real Hadamard identity at two bounds the sum on the right by
+$`\tfrac12\log|\Delta_F|+\tfrac32`$. Consequently the full
+zero contribution is bounded by this quantity times $`x^{31/32}`$.
+The appendix proves the contour shift, the exact zero-at-zero residue,
+and the remaining line bound $`x^{-1/2}(\log|\Delta_F|+15r)`$.
+Together they give (1) without an implicit constant or a degree-dependent
+zero-density estimate. The complex comparison and the numerical cutoff
+inequality below are also checked in
+[SmoothedZetaWeight](../formalization/Wimmelbilder/SmoothedZetaWeight.lean).
 
 In $`W_K(x)-\tfrac12W_E(x)`$, split-prime contributions cancel.
 An unramified inert prime contributes exactly its odd powers.
 Ramified primes contribute nonnegative terms supported above $`Q`$.
-The main term is $`x/12`$, with error
-$`O(x^{31/32}(\log M+2d))`$.
-
-Delete primes above divisors of $`Q`$, prime ideals of rational
-residue degree greater than one, and the remaining higher prime powers.
-Their total weight is
-
-$$
-O\left(d\log Q\log x+d\sqrt x\log x\right).
-$$
-
-For the first term there are at most $`\log_2Q`$ rational primes
-and at most $`d\log x`$ weight above each. In the second term the
-underlying rational prime is at most $`\sqrt x`$; the sum of residue
-degrees above any rational prime is at most $`d`$.
 Set
 
 $$
 \Lambda=2d+\lceil\log_2M\rceil+\lceil\log_2Q\rceil+2.
 $$
 
-For a sufficiently large absolute effective $`C`$, the numerical cutoff
+The main term is $`x/12`$, with error at most
+$`40\Lambda x^{31/32}`$. Delete all terms above primes dividing
+$`Q`$, and all terms above rational primes $`p\le\sqrt x`$.
+Each prime ideal contributes at most $`(\log x)/4`$ over all
+powers, because $`w\le1/4`$. There are at most $`d`$ prime
+ideals above each rational prime. The total deleted weight is therefore
+at most
 
 $$
-x=(C\Lambda)^{128}                                  \qquad(2)
+\Lambda^2\log x+\Lambda\sqrt x\log x.
 $$
 
-makes the main term larger than all errors. Every nonsquare binary
-product therefore has a degree-one inert prime ideal above some
-$`p\le x`$ with $`p\nmid Q`$. This bounds the numerical value of
-$`p`$ by a fixed polynomial in the input size.
+Take the explicit integer cutoff
 
-## The finite matrix and executable stopping rule
+$$
+B=64\Lambda,\qquad X=B^{64}.                         \qquad(2)
+$$
 
-For every odd prime $`p\le x`$ not dividing $`Q`$, scan every
+Using $`\log X\le64B`$, the three error bounds at $`X`$ are
+
+$$
+40\Lambda B^{62},\qquad64\Lambda^2B,\qquad64\Lambda B^{33}.
+$$
+
+They equal $`(5/8)B^{63}`$, $`B^3/64`$ and $`B^{34}`$.
+For $`B\ge64`$ each is at most $`X/64`$, so their sum is
+$`3X/64\lt X/12`$. Positive weight remains. Every nonsquare binary
+product thus has a degree-one inert prime above a rational prime
+$`p\le X`$ with $`p\nmid Q`$. The same explicit numerical
+prime cutoff works for all products.
+
+## The finite matrix and exact roots
+
+For every odd prime $`p\le X`$ not dividing $`Q`$, scan every
 $`r\in\mathbb F_p`$ with $`f(r)=0`$. For each pair, evaluate
 $`p_i(r)/q_i\in\mathbb F_p^\times`$ and let $`c_{p,r,i}`$ be
 zero for a square and one for a nonsquare. Euler's criterion computes
-these entries exactly. Let $`C_x`$ be the binary matrix of these rows.
+these entries exactly. Let $`C_X`$ be the binary matrix of these rows.
 Then
 
 $$
-\ker C_x=V.                                         \qquad(3)
+\ker C_X=V.                                         \qquad(3)
 $$
 
 A global square has zero character in every row: its square root is
@@ -182,30 +178,47 @@ degree-one ideal is one enumerated linear root of $`f\bmod p`$.
 Inertness gives a nonzero row character. This proves (3) for every
 vector without a probabilistic union bound.
 
-There are at most $`dx`$ rows. Even the simple scan through every
-residue at every prime uses only $`\mathrm{poly}(L,x)`$ bit work;
+There are at most $`dX`$ rows. Even the simple scan through every
+residue at every prime uses only $`\mathrm{poly}(L,X)`$ bit work;
 finite-field factorization is unnecessary. All products are indexed
 by binary vectors in the original list.
 
-The program need not hardcode the constant in (2). Scan primes at
-cutoffs $`2,4,8,\ldots`$, retain the row span, and at each cutoff
-test the products for a basis of its kernel. Stop when every basis
-product is globally square, returning their exact roots.
-
-This test is conclusive: squares were never removed, and products
-generated by square products remain square. By (2) it succeeds at a
-cutoff bounded by $`2(C\Lambda)^{128}`$. There are $`O(\log L)`$
-stages, and their total work is polynomial.
-
-Global square testing and extraction factor $`Y^2-\gamma`$ over
+Compute a basis of $`\ker C_X`$. For each basis product, extract
+an exact root by factoring $`Y^2-\gamma`$ over
 the explicit field using
 [A. K. Lenstra's deterministic polynomial algorithm](https://ir.cwi.nl/pub/2541/2541D.pdf).
-At most $`k`$ original-list products are tested per stage, so their
-heights are polynomial in $`L`$. An extracted root has half its
-product's absolute logarithmic height. The trace-Gram coordinate bound
-in the [earlier reader, Section 1](number-field-square-kernel.md) makes
-its rational power-basis length polynomial as well. Empty lists and
-zero-dimensional kernels satisfy the same stopping rule.
+At most $`k`$ original-list products are tested. Their
+coordinates and all factorization inputs have polynomial length.
+Here is also a direct bound on each returned root $`\beta^2=\gamma`$.
+The element $`y=q_e\beta`$ is integral because
+$`y^2=\eta\in\mathbb Z[\alpha]`$. The integer trace matrix
+
+$$
+G_{ij}=\mathrm{Tr}_{K/\mathbb Q}(\alpha^{i+j}),
+\qquad 0\le i,j<d,\qquad \det G=\mathrm{disc}(f)\ne0
+$$
+
+and the integer vector $`t_j=\mathrm{Tr}(y\alpha^j)`$ give
+the power-basis coordinate vector
+
+$$
+[\beta]=\frac{\mathrm{adj}(G) t}
+                  {q_e \mathrm{disc}(f)}.
+$$
+
+The Cauchy bound on the conjugates of $`\alpha`$ and
+$`|\sigma(y)|=\sqrt{|\sigma(\eta)|}`$ bound every numerator's
+bit length by a polynomial in $`L`$. The denominator is an
+explicit polynomial-bit integer; it is not factored. This proves the
+output-size bound in the original field, without a tower or integral
+basis computation. Empty lists and zero-dimensional kernels return
+the empty basis.
+
+The earlier doubling-cutoff stopping rule remains an optional implementation:
+true squares are never removed, and a candidate kernel is exact as soon
+as every basis product is globally square. That implication does not
+depend on the analytic estimate. Bound (2) now gives an explicit
+polynomial stopping range.
 
 ## Scope in the factoring discussion
 
@@ -227,11 +240,16 @@ The zero-free theorem is a published mathematical input. Its
 [pinned Lean solution](https://github.com/AxiomMath/DedekindZetaZeroFree/blob/09afbb4ce6570c1615d58509dc197fc9f0956b7d/Solution/DedekindZetaSolution.lean)
 states nonvanishing for every number field with no analytic premise.
 Its continuation agrees with the usual Dedekind zeta series on
-$`\Re s>1`$. This project does not import or locally rebuild that
-external library.
+$`\Re s>1`$. The external project is checked separately with its
+own pinned compiler and dependencies; it is not imported into this
+repository. The [verification record](polynomial-kernel-formalization.md)
+distinguishes source semantics from the fresh compiled theorem check.
 
 The finite exhaustive-character argument is checked separately in
-[ExhaustiveCharacterKernel](../formalization/Wimmelbilder/ExhaustiveCharacterKernel.lean);
+[ExhaustiveCharacterKernel](../formalization/Wimmelbilder/ExhaustiveCharacterKernel.lean).
+[SmoothedZetaWeight](../formalization/Wimmelbilder/SmoothedZetaWeight.lean)
+additionally proves the complex weight comparison, its finite sum,
+and the explicit cutoff inequality;
 the [verification scope](polynomial-kernel-formalization.md) records
 the local and external checks. The explicit formula, discriminant bounds, prime supply,
 arithmetic algorithms and bit complexity above are ordinary proofs;

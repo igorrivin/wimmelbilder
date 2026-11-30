@@ -405,6 +405,7 @@ MODULES = (
     'ShortResidueDerivative',
     'CarrySupportRemoval',
     'ShortHermiteRecords',
+    'SmoothedZetaWeight',
 )
 
 
