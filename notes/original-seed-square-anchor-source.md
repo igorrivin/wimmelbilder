@@ -1,0 +1,341 @@
+# A public square anchor retaining an original root fiber
+
+This working component gives an explicit public construction. Fix $`C_0>0`$. The input is an odd composite $`N`$ of
+$`n`$ bits, a public unit $`R\pmod N`$, and a retained private root
+$`h^2=R\pmod N`$. The construction uses only $`R`$, not $`h`$.
+Any supplied conditional root-fiber law is therefore preserved; for
+distinct odd semiprimes this includes the full four-root law.
+
+The result is a monic irreducible, totally complex field with one
+integral atom of image $`R^{-1}`$, and $`m`$ square-ideal helper records.
+Preparation has polynomial expected bit cost, with no integer-factorer
+calls except trial division of polynomially bounded integers. Original
+helper box/carry probes, and the short-square transition below, use
+$`O(\sqrt n \mathrm{polylog}(n))`$-bit recursive operands. This is
+an acquired source and transition, not a useful-hit or stopping theorem.
+
+## 1. Deterministic points and all parameters
+
+Put $`m_b=\mathrm{bitlength}(n)`$, $`V=n^8`$, $`B=\lceil\sqrt n\rceil`$,
+$`d_0=\lceil n/B\rceil`$, $`M=\lfloor N^{1/d_0}\rfloor`$, and
+$`1\le m\le C_0m_b`$. Acquire a prime $`3M/4<Q\le M`$ and gcd-test
+it against $`N`$. The effective prime-interval calculation in
+[the existing source](square-rational-cofactor-point-source.md#2-prime-supply-and-character-estimates)
+applies at $`M\ge2^{200}`$; uniform integer draws and deterministic
+primality tests have $`O(\log M)`$ mean trials. Choose any integer
+$`Q/2<r<Q`$, for example $`r=(Q+1)/2`$, and set $`g=r/Q`$.
+Acquire a prime $`V/2<b\le V`$ by trial division and gcd-test it against
+$`N`$. Bertrand's theorem supplies one; this entire search is polynomial
+in $`n`$, since $`V=n^8`$. A nonunit prime gives a proper factor.
+
+Let $`c`$ be the residue of $`rQ^{-1}b`$ in $`\lbrace 0,\ldots,7\rbrace`$, and set
+
+$$
+k=\lfloor b/(256m)\rfloor,\quad
+L_0=b(g-1/8),\quad a_0=c+8\lceil(L_0-c)/8\rceil,
+\quad a_i=a_0+8ki\quad(0\le i<m).
+$$
+
+Use $`P_i=(a_i,b)`$, $`G=QX-rY`$, $`L_i=bX-a_iY`$,
+$`G_i=rb-Qa_i=-G(P_i)>0`$, and $`L=\prod_iL_i`$.
+The guard $`V\ge1024m`$ gives $`b>512m`$ and $`k\ge b/(512m)`$.
+Since $`0\le a_0-L_0<8`$, direct substitution gives
+
+$$
+0<a_i<b,\quad bQ/16<G_i\le bQ/8,\quad
+|a_i/b-a_j/b|\ge1/(64m),\quad
+D_{ji}:=L_j(P_i)=8bk(i-j).
+$$
+
+Thus the points are primitive, have one coordinate cell modulo eight,
+and satisfy $`8\mid G_i`$. The anchor is separated from every point by
+$`g-a_i/b>1/16`$. Put $`\varepsilon=1/(64m)`$.
+Factor $`b,k`$ and $`1,\ldots,m-1`$ by trial division; this supplies
+every nonzero determinant factor list. Never factor $`G_i`$.
+Test $`\gcd(G_i,N)`$ and $`\gcd(D_{ji},N)`$. The guards
+$`QV<N`$, $`2V^2<N`$, and $`V<Q`$ ensure every nonunit gcd is proper.
+On the remaining branch all these numbers and $`Q,b`$ are $`N`$-units.
+
+Fix the effective AP exponent $`c_{\rm AP}\ge32`$ from the proved
+[blind one-or-two-prime sampler](two-prime-target-record-source.md#2-a-blind-one-or-two-prime-sampler),
+and write $`\sigma=2c_{\rm AP}`$. Its constants come from the effective
+Thorner--Zaman theorem, not an ineffective exceptional-zero estimate.
+Before choosing a polynomial, compute
+
+$$
+M_i=2b\prod_{j<i}|D_{ji}|,\quad X_i=M_i^{c_{\rm AP}},\quad
+S_{\max}=\max_i M_i^\sigma,\quad
+\lambda=L(E)=\prod_iG_i,\quad C=2Q\lambda^2,\quad Z_{\max}=C^\sigma,
+\quad \mathcal L=\sum_i\mathrm{bitlength}(G_i).
+$$
+
+Require $`C>\max(3,S_{\max})`$ and, for every $`i`$,
+
+$$
+384\mathcal L M_i \mathrm{bitlength}(X_i)^2\le X_i.
+$$
+
+Choose the least even $`d\ge2m+4`$ satisfying both
+
+$$
+Q^d\ge N^2Z_{\max}^2,\qquad Q^{d-2m-2}\ge3N.
+$$
+
+This degree is chosen before the polynomial or $`z`$ exists. All these
+guards are executable and eventual uniformly for $`m\le C_0m_b`$.
+Indeed $`\log_2Q=B+O(1)`$, $`\log C=O(m(B+\log V))`$, and
+
+$$
+d=2n/B+O(n/B^2+m+m\log V/B+1)=O(\sqrt n).
+$$
+
+Also retain $`d_0\ge3`$, $`M\ge2^{200}`$, and the displayed geometry
+guards. The excluded finite input range, depending only on $`C_0`$ and
+the effective AP constant, uses independent trial-division fallback.
+No guard failure invokes an unchanged-input recursive call.
+
+## 2. Short square values and jets without an anchor constraint
+
+Sample a monic binary irreducible polynomial of degree $`d`$ with
+constant coefficient one. The elementary count and deterministic
+modular-power tests in
+[the carry compiler](incremental-low-height-records.md#2-a-short-initial-polynomial-with-prescribed-anchor-residues)
+give mean at most $`d`$ trials and polynomial bit work. For its zero-one
+homogeneous lift $`F_h`$, scan $`t=0,1,2,3`$ so that
+$`F=F_h+2tY^d`$ has $`F(P_0)=1\pmod8`$. This works since $`b`$ is odd,
+$`d`$ is even, and $`F_h(P_0)`$ is odd. Initially $`\lVert F\rVert_1\le d+7`$.
+
+At stage $`i`$, acquire a unit square root of $`F(P_i)`$ modulo $`M_i`$.
+Only the known factors of $`b,D_{ji}`$ occur. At a prime dividing $`b`$,
+monicity gives the root $`a_i^{d/2}`$. At an odd determinant prime not
+dividing $`b`$, homogeneity transports the root from an earlier exact
+square value. Hensel lifting gives the full exponent in $`M_i`$.
+All points have the same coordinates modulo eight, so their current
+values are one modulo eight; ordinary bit lifting handles two.
+
+Apply the blind AP sampler in this unit class modulo $`M_i`$, but reject
+any returned prime dividing $`\prod_jG_j`$. This needs gcds, not that
+product's factorization. There are at most $`\mathcal L`$ bad primes.
+Because $`M_i`$ is even, every residue progression in
+$`(X_i/2,X_i]`$ has exactly $`X_i/(2M_i)`$ integers. The first prime
+candidate in the two-prime branch is uniform among $`X_i/2`$ integers;
+the second, conditional on any first candidate, has point mass
+$`2M_i/X_i`$. Including the blind coin, the whole raw removed mass is
+at most $`3\mathcal L M_i/X_i`$. The displayed finite guard and the
+unfiltered success bound $`1/(64\log^2X_i)`$ leave success at least
+$`1/(128\log^2X_i)`$. No prime equidistribution or uniform output law
+is asserted. Gcd-test each returned prime against $`N`$; nonunits are proper.
+
+The acquired list has $`\Omega(s_i)\le2`$, $`s_i\le M_i^\sigma`$,
+$`s_i^2=F(P_i)\pmod{M_i}`$, and $`\gcd(s_i,\prod G_j)=1`$.
+Its primes exceed $`X_i/2>2V^2`$, so they avoid all current and future
+$`b,D`$ support as well. Here $`\log s_i=O(m\log n)`$.
+
+With $`L_{<i}=\prod_{j<i}L_j`$, use the literal integer carry to acquire
+
+$$
+H_i(P_i)=\frac{s_i^2-F(P_i)}{2bL_{<i}(P_i)},\quad
+\deg H_i=d-i-1,\quad F\leftarrow F+2L_{<i}YH_i.
+$$
+
+The formula preserves old values, monicity and reduction modulo two.
+The common mod-eight cell preserves the required dyadic invariant.
+The carry estimate used throughout is
+$`\lVert H\rVert_1\le |H(a,b)|/b^e+2eb`$ for degree $`e`$ and primitive
+$`0<a\le b`$; it is an explicit digit algorithm, not a lattice oracle.
+
+Next acquire short exact jets with corrections
+$`2LL_{<i}YH_i`$, of carry degree $`d-m-i-1`$. The signed derivative
+multiplier at $`P_i`$ is
+
+$$
+K_i=2b^2\prod_{j\ne i}D_{ji}\prod_{j<i}D_{ji}.
+$$
+
+It is coprime to $`s_i`$. Among the least positive derivative residue
+modulo $`|K_i|`$ and its next two translates, one is coprime to $`s_i`$:
+each of its at most two primes forbids at most one candidate. This
+acquires $`0<D_i\le3|K_i|`$ and sets $`F_X(P_i)=D_i`$ exactly.
+All earlier jets and all values survive. Keeping the carry denominator,
+the correction's old-height multiplier is at most $`(8/\varepsilon)^i`$
+for a value update and $`2d(8/\varepsilon)^{m+i-1}`$ for a jet.
+The full recurrence also adds the previous height.
+Digit terms are at most $`4dV(2V)^{2m}`$. Consequently the resulting
+coefficient norm $`A_0`$ has $`\log A_0=O(m\log d+m^2\log(mn))`$.
+
+## 3. Composite square-root CRT and the square anchor
+
+Acquire a unit square root $`a_{\ast}^2=F(E)\pmod C`$ as follows.
+All primes common to two $`G_i`$ divide known $`D_{ji}`$: their gcd
+divides $`Q(a_i-a_j)`$, and $`Q`$ is coprime to every $`G_i`$.
+Form one known support set from $`2b\prod_{0\le j<i<m}|D_{ji}|`$,
+the union over all pairs. Strip every prime in this same global set
+from every $`G_i`$, obtaining pairwise coprime odd integers $`G_i'`$;
+discard factors equal to one. No unknown integer is factored.
+
+For each known support prime $`p`$ that occurs in some $`G_i`$, determine
+all $`v_p(G_i)`$ by division. The required exponent is
+$`2\sum_i v_p(G_i)`$, with one extra at two. At odd $`p`$, the congruence
+$`E=(Q/b)P_i\pmod p`$ supplies the nonzero root
+$`(Q/b)^{d/2}s_i`$; lift it to the required exponent. At two, the same
+congruence modulo eight and even $`d`$ give $`F(E)=1\pmod8`$.
+Bit lifting supplies its root. For each remaining $`G_i'`$, start with
+$`t=(Q/b)^{d/2}s_i\pmod{G_i'}`$. Since $`\gcd(2t,G_i')=1`$,
+
+$$
+t'=t+G_i'\left(\frac{F(E)-t^2}{G_i'}(2t)^{-1}\bmod G_i'\right)
+$$
+
+is a root modulo $`(G_i')^2`$. This Newton identity works over the
+composite modulus. Finally use $`r^{d/2}\pmod Q`$. These pairwise
+coprime moduli multiply to $`C`$, so integer CRT gives the claimed unit root.
+
+Since $`\gcd(N,C)=1`$, sample $`z\equiv a_{\ast}N^{-1}\pmod C`$ by the
+blind AP sampler. Then $`z\le Z_{\max}`$, $`\Omega(z)\le2`$, and
+every known prime of $`z`$ exceeds $`C>S_{\max}`$. Gcd-test them against
+$`N`$. They avoid $`Q,L(E)`$ and all target support. Put $`W=N^2z^2`$;
+then $`W=F(E)\pmod C`$ and $`W\le Q^d`$.
+
+Set $`e=d-2m-1`$. Carry the exact integer
+$`(W-F(E))/(2Q\lambda^2)`$ at $`E`$ in degree $`e`$, and add
+$`2L^2YH`$. Every point value and jet, monicity and parity survive.
+Writing $`\Lambda=\lVert L\rVert_1\le(2b)^m\le(2V)^m`$, the height estimate is
+
+$$
+A_1\le(1+K)A_0+K+4dQ\Lambda^2,\qquad
+K=\Lambda^2Q^{2m}/\lambda^2\le32^{2m}.
+$$
+
+This follows by retaining the denominator $`2Q\lambda^2`$ in the
+carry; the $`N^2z^2`$ term is bounded by $`Q^d`$, not written into a coefficient.
+
+For the derivative use $`2GL^2YH_1`$, with degree $`d-2m-2`$.
+Its exact increment in $`F_X(E)`$ is $`2Q^2\lambda^2H_1(E)`$.
+Choose $`0\le u_0<N`$ giving $`F_X(E)=R^{-1}\pmod N`$.
+Among $`u=u_0,u_0+N,u_0+2N`$, one also makes that derivative a unit
+at every prime of $`z`$: each of at most two primes forbids one
+candidate, since the step $`2Q^2\lambda^2N`$ is a unit and the prime exceeds three.
+Carry $`H_1(E)=u<3N`$. The degree guard gives
+
+$$
+A_2\le A_1+4M\Lambda^2(1+2dQ).
+$$
+
+This preserves $`F(E)=N^2z^2`$ and every old jet. No derivative,
+carry coefficient, or $`z`$-support integer requires factorization.
+
+## 4. Positivity, ideal certificates and legal original readout
+
+Apply the existing sparse positivity proof with nodes $`a_i/b,g`$,
+point jets $`D_i`$, anchor value $`W/Q^d>0`$, and height $`A_2`$.
+Explicitly, put $`B_g=\max(1,\lceil Q^d/W\rceil)`$,
+$`T_{\ast} =\max(1,\max_iD_i^2,d^2A_2^2B_g)`$,
+$`M_2=d^2A_2\cdot2^{2m+2}`$, and
+
+$$
+C_+=\max\lbrace (T_{\ast}+M_2)(2/\varepsilon)^{2m},
+                 4^{m+1}(A_2+1)^2\rbrace,\qquad
+f_+=f+2C_+(GL)^2(1+T^{d-2m-4}).
+$$
+
+The pointwise Taylor and tail proof in
+[the short-jet note](short-jet-complex-record-source.md#4-an-explicit-positive-correction-on-the-whole-real-line)
+makes $`f_+`$ positive on the whole real line. Its correction has degree
+$`d-2`$ and double zeros at every node. All values, jets, monicity and
+binary irreducibility survive. With $`H_+=\lVert f_+\rVert_1`$,
+$`H_+\le A_2+4C_+(2Q)^2(2V)^{2m}`$.
+Minimality of the prechosen degree gives $`\log B_g=O(mB+m\log V)`$,
+so $`\log H_+=O(mB+m^2\log(mn))`$. The sparse weight has norm two;
+there is no expanded-binomial $`O(d)`$ loss in this logarithm.
+
+Let $`\alpha`$ be the root in the final field. The unchanged values
+and simple derivative gates give the actual written-order certificates
+$`J_i^2=(\xi_i)`$, $`\xi_i=a_i-b\alpha`$, $`\mathrm{Nm}(\xi_i)=s_i^2`$.
+Likewise $`J=(Nz,\alpha-q)`$, with $`q=rQ^{-1}\pmod{(Nz)^2}`$,
+is invertible and $`J^2=(r-Q\alpha)`$. The gates at $`N`$ and the
+known primes of $`z`$ suffice; no factorization of $`N`$ is needed.
+
+The integral divided difference
+
+$$
+W_0(T)=\frac{N^2z^2-Q^df_+(T)}{r-QT}
+$$
+
+satisfies $`(r-Q\alpha)W_0(\alpha)=N^2z^2`$ and
+$`W_0(g)=F_X(E)=R^{-1}\pmod N`$. It has an even principal ideal,
+$`(W_0)=((Nz)J^{-1})^2`$, and polynomial written height, for example
+$`\lVert W_0\rVert_1\le dH_+Q^{d-1}`$. Its norm is not a short callback operand.
+If an integral product of these atoms has a global square root $`y`$,
+then $`y`$ is integral. The trace numerator
+$`S(T)=\mathrm{Tr}(y f_+(T)/(T-\alpha))\in\mathbb Z[T]`$ satisfies
+$`S(\alpha)=f_+'(\alpha)y`$. Hence $`y(g)=S(g)/f_+'(g)`$ is legal:
+$`f_+'(g)=Q^{1-d}R^{-1}`$ is a unit modulo $`N`$. No $`N`$ inverse is used.
+
+## 5. Actual smaller states, invoice and remaining stopping question
+
+Every nonzero box norm is at most $`H_+V^d`$. At an original helper,
+the acquired carry degree is $`\tau=\min\lbrace t\ge1:b^t\ge s_i\rbrace=O(m)`$,
+with norm bound $`H_+^\tau(1+2\tau b)^d`$. Thus box operands have
+$`O(\sqrt n\log n)`$ bits and helper carry operands have
+$`O(\sqrt n\log^2n)`$ bits for $`m\le C_0m_b`$. Their residual norms
+are integers after the known ideal divisor is removed. Rational carry
+numerators are at most $`M^\tau(1+2\tau b)`$ in absolute value.
+Keep $`\tau<d`$ and each literal bitlength bound at most $`\lfloor n/512\rfloor`$
+before a recursive call; these guards are eventual. No small-presentation
+claim for an arbitrary subsequent HNF ideal is imported.
+
+There is also an actual transition whenever a public-only field computation
+finds $`y^2=W_0(\alpha)\prod_i\xi_i^{e_i}`$ with binary $`e_i`$.
+For $`k=\sum_i e_i`$, retain privately
+
+$$
+h'=h\cdot y(g)Q^{\lceil k/2\rceil},\qquad
+(h')^2=U:=Q^{k\bmod2}\prod_i(-G_i)^{e_i}\pmod N.
+$$
+
+The signed integer $`U\ne0`$ is an $`N`$-unit with
+$`\mathrm{bitlength}(|U|)=O(m(B+\log V))`$. Its complete factorization
+is therefore a legitimate call to the new smaller-input algorithm.
+The multiplier from $`h`$ to $`h'`$ is public and a unit, so it permutes
+the full retained root fiber even conditional on the public history.
+No individual helper image needed a saved root. If $`U`$ is a positive
+integer square (equivalently the helper rational product is a square),
+its known root divided by $`y(g)Q^{\lceil k/2\rceil}`$ is a public root
+of $`R`$, enabling the usual comparison with $`h`$.
+
+Alternatively, for $`N=pq`$ with distinct odd primes and fresh
+conditionally uniform four-root fibers, hold $`Q,r,P_i`$ fixed across
+original-root epochs.
+Every admitted transition has its $`U`$ in one known pool of size at
+most $`2^m`$, polynomial for $`m\le C_0m_b`$. The existing
+[finite-image comparison](torsion-image-pooling.md#4-dictionary-algorithm-and-conditional-root-law)
+then applies to the retained full-fiber roots $`h'`$: no factorization
+of $`U`$ or rational-zero condition is needed for this collision use.
+It costs polynomially many admitted models, not a proved polynomial
+number of attempts to acquire those original-row hits.
+
+All preparation operations and their rejected AP/primality trials have
+polynomial expected work. Only polynomial-size $`b,k,j-i`$ are trial
+factored; $`G_i`$ are never factored, and target and $`z`$ factor lists
+come from the samplers. For a polynomial number of the stated probes
+and transitions, the complete invoice is
+$`\mathrm{poly}(n)(1+\overline T_{\rm new}(O(\sqrt n\log^2n)))`$.
+This includes the published
+[complete supplied-element square-kernel reader](polynomial-number-field-square-kernel.md):
+the field degree and the total written atom input here are polynomial.
+Additional candidate acquisition and any larger callback remain charged;
+the reader does not create omitted candidates.
+All new counting, CRT, height and analytic sampler inputs here are ordinary
+proofs; existing finite compiler identities are reused without claiming
+their formalization proves this source law.
+The two new identities in
+[DividedDifferenceSeed](../formalization/Wimmelbilder/DividedDifferenceSeed.lean)
+check the derivative calibration and inverse-seed root readout. Their
+[formal scope and verification](original-seed-square-anchor-formalization.md)
+are separate from the ordinary source and cost proof.
+
+The construction has not proved an original-row hit, a useful relation
+rate, or termination. In particular, a short $`U`$ still has modulus
+$`N`$: the next operator is not yet shown to cost only its bitlength.
+This exact missing composition is distinct from the paid source and
+the paid, fiber-preserving short-square transition above.

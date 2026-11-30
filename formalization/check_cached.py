@@ -406,6 +406,7 @@ MODULES = (
     'CarrySupportRemoval',
     'ShortHermiteRecords',
     'SmoothedZetaWeight',
+    'DividedDifferenceSeed',
 )
 
 

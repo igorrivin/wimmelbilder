@@ -1,5 +1,12 @@
 # Fixed-parent primitive records with subpower probe operands
 
+The later [original-seed square-anchor construction](original-seed-square-anchor-source.md)
+acquires an original saved-root row in polynomial expected preparation,
+with no preceding factorer calls. Its original-helper probes have
+$`O(\sqrt n\log^2n)`$-bit operands. That construction and this earlier
+fixed-parent schedule remain separate source laws; neither supplies a
+useful-hit or complete stopping theorem.
+
 This changes the integer schedule of the
 [primitive point](primitive-parent-point-source.md),
 [AP target](two-prime-target-record-source.md), and

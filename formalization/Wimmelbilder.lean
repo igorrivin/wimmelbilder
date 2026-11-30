@@ -393,3 +393,4 @@ import Wimmelbilder.ShortResidueDerivative
 import Wimmelbilder.CarrySupportRemoval
 import Wimmelbilder.ShortHermiteRecords
 import Wimmelbilder.SmoothedZetaWeight
+import Wimmelbilder.DividedDifferenceSeed

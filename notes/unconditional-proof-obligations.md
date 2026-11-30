@@ -1,15 +1,25 @@
 # The remaining proof obligations for unconditional factoring
 
-The active obligation is an actual stage transformation
-$`A_j\mapsto A_{j+1}`$ lowering the complete exponent, with smaller
-operands, returned certificates and total recursive work specified.
-The [uniform planted-record bound](planted-point-exponent-transfer.md)
-is already reusable as a component. Constant-fraction calls may use
-$`A_{j+1}`$ itself; the remaining work is a complete arithmetic
-assembly, rather than treating those calls as fixed old-stage costs.
+The main target is polynomial expected bit work, or
+$`n^{O(\log^{\ast}n)}`$, for a complete factoring algorithm.
+Recursive probes can call the new algorithm itself on strictly smaller
+integers. The complete bound must charge preparation, unsuccessful
+probes, useful-relation acquisition and final readout.
 
-For $`m=O(\log n)`$, the [subpower record schedule](subpower-record-probe-source.md)
-now uses $`A_j`$ only on $`O(n^{1/3})`$-bit source records. Its
+For $`m=O(\log n)`$, the
+[original-seed square anchor](original-seed-square-anchor-source.md)
+has polynomial expected preparation, with no preceding factorer calls.
+It places the supplied original root fiber and the helper records in one
+field. Original-helper carries and box probes have
+$`O(\sqrt n\log^2n)`$-bit recursive operands. A relation containing
+the original row transports its saved root to an explicit signed integer
+of $`O(\sqrt n\log n)`$ bits, without requiring the helper rational
+columns to cancel at that stage. The construction and transition are
+proved; a useful original-row hit and a complete stopping bound remain
+to be acquired.
+
+For $`m=O(\log n)`$, the earlier [subpower record schedule](subpower-record-probe-source.md)
+uses $`A_j`$ only on $`O(n^{1/3})`$-bit source records. Its
 linear box probes and original-record carry probes have
 $`O(n^{2/3}\log n)`$-bit norm operands, charged to the new stage
 $`A_{j+1}`$. The AP targets arrive fully factored; all rejected source

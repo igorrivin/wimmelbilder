@@ -2928,7 +2928,18 @@ finite indexed sum, and the explicit three-term cutoff inequality.
 These three claims do not assert the infinite zero sum, contour shift,
 prime-ideal estimate or external nonvanishing theorem.
 
-The library now has 395 theorem-bearing modules
+[DividedDifferenceSeed](Wimmelbilder/DividedDifferenceSeed.lean) derives
+an actual divided difference's value at the selected root by polynomial
+differentiation, and constructs the inverse and original root from a
+square root of the inverse seed. The
+[original-seed source](../notes/original-seed-square-anchor-source.md)
+has polynomial expected preparation and square-root-size recursive
+probe operands. Its counting, CRT acquisition, heights, ideal and
+private-fiber arguments are ordinary; the two finite claims and their
+checks have a separate [scope](../notes/original-seed-square-anchor-formalization.md).
+Neither claim asserts a useful original-row hit or recursive stopping.
+
+The library now has 396 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
