@@ -1,12 +1,19 @@
 # The remaining proof obligations for unconditional factoring
 
-The [full two-Sylow capture theorem](full-two-sylow-annihilator-capture.md)
-removes the odd-order readout restriction under its new source. Its
-[cached implementation](full-two-sylow-probe-cache.md) charges each
-prime-power update once and preserves the private fiber through public
-retries. The unproved input is the quantitative odd-order contraction
-or final one-prime smooth-order mass. Hasse-interval surjectivity
-specifies support, and does not establish that probability.
+The active obligation is an actual stage transformation
+$`A_j\mapsto A_{j+1}`$ lowering the complete exponent, with smaller
+operands, returned certificates and total recursive work specified.
+The [uniform planted-record bound](planted-point-exponent-transfer.md)
+is already reusable as a component. Constant-fraction calls may use
+$`A_{j+1}`$ itself; the remaining work is a complete arithmetic
+assembly, rather than treating those calls as fixed old-stage costs.
+
+On the separate [full two-Sylow route](full-two-sylow-annihilator-capture.md),
+the [cached implementation](full-two-sylow-probe-cache.md) preserves
+private fibers through public retries and charges each update once.
+Its further quantitative progress law is unproved. The
+[fixed-schedule audit](full-two-sylow-smooth-capture-bound.md) applies
+to that specified source and schedule, not to general staged reductions.
 
 The [supplied-field kernel computation](polynomial-number-field-square-kernel.md)
 is now polynomial in the expanded field degree and all written atoms.

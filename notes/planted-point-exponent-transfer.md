@@ -385,8 +385,16 @@ $$
 
 Its calls and retries are priced in the
 [bootstrap ledger](recursive-factorization-bootstrap.md) and
-subsequent complete retunings. For an auxiliary exponent
-$\alpha$ this gives $\max\{\alpha,1/3\}$, not a smaller exponent.
+subsequent complete retunings. A single composition with a fixed
+auxiliary factorer of exponent $\alpha$ gives
+$\max\{\alpha,1/3\}$. This is not a restriction on a new
+self-recursive stage: its constant-fraction calls can instead invoke
+that new stage on strictly smaller inputs, exactly as in the existing
+complete recursion. Their costs then form a recursive sum at the new
+scale; they do not have to retain the old exponent. The parent
+acquisition and call-count budget of the displayed epoch remains on
+the one-third scale.
+
 The new planted operation changes a different part of the
 algorithm: it removes algebraic rejection at one point by
 resampling field coefficients.

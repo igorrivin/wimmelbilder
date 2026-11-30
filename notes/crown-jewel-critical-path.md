@@ -1,13 +1,19 @@
 # Critical path to unconditional classical semiprime factoring
 
+The primary target is staged exponent reduction: construct a complete
+$`A_{j+1}`$ using $`A_j`$ on smaller inputs, then reuse that improved
+algorithm at the next stage. The
+[planted-record operation](planted-point-exponent-transfer.md) already
+has a uniform square-root bit-size reduction. Its complete assembly
+must be acquired and charged. Constant-fraction auxiliary calls can
+belong to the new stage itself, as in the existing complete recursion;
+they need not be charged at the preceding stage's exponent.
+
 The [full two-Sylow probe](full-two-sylow-annihilator-capture.md)
-handles even and odd local smooth orders with factor probability at
-least half its raw one-prime capture probability. The
-[cached update](full-two-sylow-probe-cache.md) reuses earlier public
-work: one short scalar multiplication extends both the annihilator
-point and its terminal half-scalar. The next exponent-reduction target
-is a paid rule forcing contraction of the remaining odd point order;
-the current source and readout do not yet bound that rate.
+and [cached update](full-two-sylow-probe-cache.md) remain one possible
+component: they handle even local orders and retain public work across
+probes. Their unresolved contraction rate is specific to that route,
+not a restriction on the staged construction being sought.
 
 The [supplied-field square kernel](polynomial-number-field-square-kernel.md)
 now has deterministic polynomial cost in the total written input,

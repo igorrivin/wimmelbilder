@@ -1,13 +1,20 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+The active target is an executable sequence of complete factorers
+$`A_j\mapsto A_{j+1}`$ with decreasing exponents. Each stage must reuse
+the preceding algorithm on its actual smaller operands and pay for
+reconstruction, failed attempts and all recursive calls. The
+[uniform planted-record operation](planted-point-exponent-transfer.md)
+already replaces its factorer input size by $`n^{1/2+o(1)}`$; assembling
+such records into a complete next stage is one concrete route.
+Constant-fraction preprocessing calls can use $`A_{j+1}`$ recursively,
+so their presence does not by itself retain the old exponent.
+
 The [full-parity elliptic probe](full-two-sylow-annihilator-capture.md)
-now has a [streamed state update](full-two-sylow-probe-cache.md), so
-successive odd prime-power probes do not rebuild earlier products or
-terminal scalars. Its exact residual update is
-$`o_\ell(mu)=o_\ell(m)/\gcd(o_\ell(m),u)`$.
-A recursive exponent improvement needs a paid choice of $`u`$ with
-quantitative contraction under the actual public history. This residual
-order is not itself a supplied integer-factorization operand.
+and its [streamed state update](full-two-sylow-probe-cache.md) are another
+candidate component. Their exact update
+$`o_\ell(mu)=o_\ell(m)/\gcd(o_\ell(m),u)`$ saves repeated work; a
+quantitative progress law is still needed on that particular route.
 
 The [full supplied-field kernel](polynomial-number-field-square-kernel.md)
 can now be computed in deterministic polynomial work even with growing
