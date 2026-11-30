@@ -8,16 +8,25 @@ is already reusable as a component. Constant-fraction calls may use
 $`A_{j+1}`$ itself; the remaining work is a complete arithmetic
 assembly, rather than treating those calls as fixed old-stage costs.
 
-The [incremental low-height source](incremental-low-height-records.md)
-now retains a fixed polylogarithmic number of exact square-norm
-records and their factor lists in one final field, with explicit
-square-root ideals in its written order.
-Initialization calls $`A_j`$ on $`n^{1/2+o(1)}`$-bit operands;
-every later box-norm probe has at most $`\lfloor n/256\rfloor`$
-bits and can call $`A_{j+1}`$ itself. Seven finite Lean claims check
-the update, carry and ideal algebra. This supplies the two levels of
-arithmetic for staged assembly; a complete useful-relation procedure
-and resulting factoring bound are not asserted.
+The [separated record compiler](short-residue-record-refinement.md)
+retains $`m=\lfloor d_0/100\rfloor=\Theta(\sqrt{n/\log n})`$
+exact square-norm records in one final field. The preceding factorer
+$`A_j`$ handles only square-root-size source and determinant operands.
+Selected target roots have at most $`\lfloor n/16384\rfloor`$ bits;
+every later box norm has at most $`\lfloor n/512\rfloor`$ bits.
+These calls can use the new complete stage $`A_{j+1}`$ itself.
+Short residue searches and separated slopes give the explicit height
+bounds; three new Lean claims check the finite derivative search.
+
+For the fixed-polylogarithmic-width variant, a
+[carry probe](carry-ideal-support-removal.md) constructs a new ideal
+representative coprime to the old ideal and transports its retained root.
+Its residual norm is another $`n/512`$-bit recursive operand; two new
+Lean claims check the actual ideal-generator equality. That probe's
+cost bound is not transferred to the growing-width variant. The
+construction and probe still need a complete useful-relation and
+stopping argument before they imply a lower factoring exponent.
+
 
 On the separate [full two-Sylow route](full-two-sylow-annihilator-capture.md),
 the [cached implementation](full-two-sylow-probe-cache.md) preserves

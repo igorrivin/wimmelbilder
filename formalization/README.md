@@ -2883,14 +2883,32 @@ written order; no maximal-order computation is used.
 the selected integer residue acquires an exact carry and that the
 recursive coefficient list has its prescribed homogeneous value.
 The [low-height construction](../notes/incremental-low-height-records.md)
-uses these carries to retain old records and the exact square anchor.
-For a fixed polylogarithmic record count, initialization uses
-square-root-size factorer operands; every later box norm has at most $\lfloor n/256\rfloor$ bits. Sampling, the
-binary-field construction, ideal acquisition, height and work bounds
-are ordinary proofs outside these seven finite claims. No complete
-factoring exponent or useful-relation frequency follows from them.
+uses these carries to retain old records and the exact prescribed anchor.
+Its ordinary CRT and height refinement bounds every later box norm by
+$`\lfloor n/512\rfloor`$ bits.
 
-The library now has 391 theorem-bearing modules
+[ShortResidueDerivative](Wimmelbilder/ShortResidueDerivative.lean)
+proves the explicit root of a unit-slope affine equation, derives two
+actual admissible integers for the bounded list of modular conditions,
+and proves the unit-separation test for the two remaining values.
+The [separated source refinement](../notes/short-residue-record-refinement.md)
+acquires $`\lfloor d_0/100\rfloor`$ records: old-stage factorer operands
+have square-root size, target-root factorizations use at most
+$`n/16384`$ bits, and later box norms use at most $`n/512`$ bits.
+The classical sieve, geometric source count, heights and complete
+component costs are ordinary mathematics, not claims of this module.
+
+[CarrySupportRemoval](Wimmelbilder/CarrySupportRemoval.lean)
+derives the actual generator equality for a carry probe and substitutes
+the acquired ideal-square identity. The
+[support-removal algorithm](../notes/carry-ideal-support-removal.md)
+uses it to acquire a coprime ideal representative, exact residual norm
+and transported root. Its $`n/512`$ probe bound retains the fixed
+polylogarithmic-width hypothesis. Fractional-ideal arithmetic and costs
+remain ordinary. No useful-relation frequency, general norm decrease,
+or lower complete factoring exponent is asserted by these five claims.
+
+The library now has 393 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

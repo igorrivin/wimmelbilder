@@ -15,6 +15,12 @@ box norm has fewer than $`n/512`$ bits, with an executable check on the
 actual final coefficients. This is an acquired smaller-input component,
 not a useful-relation probability or a complete recursive factorer.
 
+The [short-residue and separated-slope refinement](short-residue-record-refinement.md)
+extends the acquired width to $`\lfloor d_0/100\rfloor`$ with separate
+old-stage and new-stage calls. The
+[carry support-removal probe](carry-ideal-support-removal.md) gives a
+subsequent operation for this note's fixed-polylogarithmic-width mode.
+
 ## 1. Use the original paid point source
 
 Write $`n=\mathrm{bitlength}(N)`$, $`m_b=\mathrm{bitlength}(n)`$ for odd

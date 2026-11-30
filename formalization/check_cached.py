@@ -402,6 +402,8 @@ MODULES = (
     'IncrementalFieldRecords',
     'IncrementalSquareIdeal',
     'HomogeneousCarry',
+    'ShortResidueDerivative',
+    'CarrySupportRemoval',
 )
 
 
