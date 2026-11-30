@@ -33862,6 +33862,39 @@ nontrivial unit does not force a square relation. Acquiring a useful
 relation, with retained original seed incidence and a paid rate, remains
 the arithmetic task for improving the complete factoring bound.
 
+For the actual canonical coefficient choices, that square event now has
+an exact upper estimate. If $\theta=\beta^2$, choose
+$\mathrm{Nm}(\beta)=1$ and write its minimal polynomial as
+$Y^3-sY^2+tY-1$. Then
+
+$$
+ A=s^2-2t,\qquad B=2s-t^2,\qquad
+                 0\lt s\lt4N,\qquad |t|\lt\sqrt{8N}.
+$$
+
+Calibration forces the monic sextic congruence
+
+$$
+          (s^2-2t)^3+4(2s-t^2)(s^2-2t)+8=0\pmod N.
+$$
+
+For each $t$ there are at most 36 residue classes modulo $N=pq$
+and four integer lifts per class in the trace interval. Each pair
+determines $R$, so at most $1008\sqrt N$ unit-square inputs are admitted.
+Consequently $\sigma\le7560/\sqrt N$. In the literal fresh epoch
+with only the initial gcd and saved-root comparison as factor returns,
+the complete success probability is
+
+$$
+          \pi=\frac{p+q-2}{N}+\frac{\varphi(N)}{2N}\sigma.
+$$
+
+It requires $\Omega(\sqrt N)$ trials on balanced inputs. The
+[full audit](../notes/universal-cubic-square-admission.md) fixes that
+procedure and proves the count; five finite Lean statements check the
+trace bounds, calibrated sextic and actual finite-field root bounds.
+The estimate concerns this canonical source and procedure.
+
 ## 410. Known square factors without a common lattice divisor
 
 The rational values in the calibrated bound can be increased without

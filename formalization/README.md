@@ -2653,7 +2653,17 @@ these from prime supply, expected bit work, preservation of original
 private fibers and the common-lattice normalization argument. Compatible
 field values and useful relations are not conclusions of this module.
 
-The library now has 364 theorem-bearing modules
+[CanonicalCubicSquareCount](Wimmelbilder/CanonicalCubicSquareCount.lean)
+checks five statements for the actual canonical single-unit source:
+integer trace bounds, its calibrated sextic equation, monicity and degree
+six, at most six roots in a finite field, and at most 36 pairs of local
+roots. The [admission audit](../notes/universal-cubic-square-admission.md)
+uses these with ordinary minimal-polynomial, CRT and integer-lift arguments
+to bound its square probability by $7560/\sqrt N$. Its exact raw epoch
+probability includes the specified procedure's initial gcd exits. Neither
+this module nor the audit gives a lower bound for factoring in general.
+
+The library now has 365 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

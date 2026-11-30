@@ -21,6 +21,13 @@ one acquired unit does not force a square in its rank-one group.
 Multiple units must retain original independent incidences in a common
 structure, or the source must supply a proved square-event rate.
 
+The [actual canonical rate](universal-cubic-square-admission.md) is now
+bounded above by $7560/\sqrt N$. Its precisely specified fresh repetition
+requires $\Omega(\sqrt N)$ trials on balanced inputs even with the
+initial gcd exits included. A complete improvement therefore needs a
+different useful relation or arithmetic law, rather than more repetitions
+of this same single-unit test.
+
 The [deterministic point source](deterministic-parent-point-source.md)
 pays acquisition of primitive points for every supplied prime label.
 Its common-field continuation now has a sharper

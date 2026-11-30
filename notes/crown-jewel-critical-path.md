@@ -23,6 +23,13 @@ must acquire a useful square relation, for example through sufficiently
 many independently retained units in the same field. One unit in a
 rank-one group does not supply that relation.
 
+The [canonical-source admission audit](universal-cubic-square-admission.md)
+now bounds its actual global-square fraction by $7560/\sqrt N$.
+The specified fresh repetition, including its initial gcd exits, requires
+$\Omega(\sqrt N)$ trials on balanced inputs. Thus the next construction
+must change the joint relation or source law; repeating this one-unit
+test does not improve the complete bound.
+
 The [deterministic parent-point compiler](deterministic-parent-point-source.md)
 now gives primitive points with $`Qa_i-rb_i=-p_i`$, rational cofactor
 one and $`0\lt |D_{ij}|\lt5P_{\max}`$ in polynomial work.

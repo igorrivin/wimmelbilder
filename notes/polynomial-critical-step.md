@@ -22,6 +22,14 @@ unit in the same field, or a quantitatively favorable square event.
 The rank-one unit group supplies no relation from its single acquired
 unit, and independent-field tensoring does not repair that count.
 
+For its canonical coefficient choices, the
+[actual square-event count](universal-cubic-square-admission.md) is now
+at most $7560/\sqrt N$. The literal repetition algorithm, including its
+initial gcd exits, takes $\Omega(\sqrt N)$ trials on balanced inputs.
+The positive unit-acquisition theorem therefore needs a different
+common-field relation construction or a changed source law to yield a
+better factoring algorithm.
+
 The rational point operation can now be deterministic: each supplied
 prime parent gives a primitive point with cofactor one and small pair
 determinants. The [compiler](deterministic-parent-point-source.md)

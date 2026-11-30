@@ -317,6 +317,14 @@ second independent private direction. An overall factoring bound
 requires an additional acquired relation or a proved positive rate
 for the global-square event, neither of which is asserted here.
 
+The [actual canonical-source count](universal-cubic-square-admission.md)
+now proves that this square-event probability is at most
+$7560/\sqrt N$. Including the initial gcd exits, its specified fresh
+repetition procedure needs $\Omega(\sqrt N)$ trials on balanced inputs.
+This leaves the polynomial unit compiler intact and directs the next
+construction toward useful relations in a common field or a different
+arithmetic source law.
+
 The companion
 [`Wimmelbilder.UniversalCubicUnitSource`](../formalization/Wimmelbilder/UniversalCubicUnitSource.lean)
 has six public claims: `universal_cubic_monic_constant`,

@@ -362,3 +362,4 @@ import Wimmelbilder.CalibratedCenterBound
 import Wimmelbilder.PrincipalAnchorUnit
 import Wimmelbilder.UniversalCubicUnitSource
 import Wimmelbilder.KnownSquareParentPoints
+import Wimmelbilder.CanonicalCubicSquareCount
