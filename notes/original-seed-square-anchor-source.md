@@ -16,6 +16,9 @@ distinct odd semiprimes this includes the full four-root law.
 
 The result is a monic irreducible, totally complex field with one
 integral atom of image $`R^{-1}`$, and $`m`$ square-ideal helper records.
+Public root signs also make the anchor class trivial under every
+unramified quadratic character supplied by a ratio of two helpers.
+This controls these explicit characters; it does not acquire a class half.
 Preparation has polynomial expected bit cost, with no integer-factorer
 calls except trial division of polynomially bounded integers. Original
 helper box/carry probes, and the short-square transition below, use
@@ -36,30 +39,57 @@ Acquire a prime $`V/2<b\le V`$ by trial division and gcd-test it against
 $`N`$. Bertrand's theorem supplies one; this entire search is polynomial
 in $`n`$, since $`V=n^8`$. A nonunit prime gives a proper factor.
 
-Let $`c`$ be the residue of $`rQ^{-1}b`$ in $`\lbrace 0,\ldots,7\rbrace`$, and set
+Put $`L_0=b(g-1/8)`$ and reserve the disjoint slots
 
 $$
-k=\lfloor b/(256m)\rfloor,\quad
-L_0=b(g-1/8),\quad a_0=c+8\lceil(L_0-c)/8\rceil,
-\quad a_i=a_0+8ki\quad(0\le i<m).
+\mathcal I_i=\left[L_0+\frac{ib}{32m},
+L_0+\frac{ib}{32m}+\frac{b}{128m}\right],\qquad 0\le i<m.
 $$
+
+In each slot scan the integers in the residue class
+$`a\equiv Q^{-1}(br-24)\pmod{32}`$. Retain the first for which
+
+$$
+g_i=(br-Qa)/8,\qquad
+\gcd\left(g_i,\prod_{j<i}g_j\right)=1,
+$$
+
+and call it $`a_i`$. Each candidate has $`g_i\equiv3\pmod4`$.
+As $`a`$ increases by 32, $`g_i`$ decreases by $`4Q`$. This step
+is coprime to the product of the previous odd $`g_j`$, since
+$`8g_j\equiv br\ne0\pmod Q`$. Each prime of that product
+therefore excludes exactly one residue of the scan index.
+
+The proved [uniform consecutive-search bound](short-residue-record-refinement.md#1-the-uniform-consecutive-search-bound)
+finds a passing candidate in
+$`O((1+m(B+\log V))^4)=O(n^2\mathrm{polylog}(n))`$ trials.
+Indeed the number of relevant primes is at most
+$`\sum_{j<i}\log_2g_j=O(m(B+\log V))`$; their factorization is
+not needed for the gcd tests. Each slot has
+$`\Omega(n^8/m)`$ candidates, so all scans succeed eventually,
+uniformly for fixed $`C_0`$. Require $`V\ge16384m`$ and scan
+only inside the actual slot. An exhausted slot uses the finite-input
+fallback below. Only finitely many inputs can exhaust a slot, and
+the scan itself has polynomial cost. The algorithm needs no sieve
+constant as input.
 
 Use $`P_i=(a_i,b)`$, $`G=QX-rY`$, $`L_i=bX-a_iY`$,
-$`G_i=rb-Qa_i=-G(P_i)>0`$, and $`L=\prod_iL_i`$.
-The guard $`V\ge1024m`$ gives $`b>512m`$ and $`k\ge b/(512m)`$.
-Since $`0\le a_0-L_0<8`$, direct substitution gives
+$`G_i=rb-Qa_i=8g_i=-G(P_i)`$, and $`L=\prod_iL_i`$.
+The slots give
 
 $$
-0<a_i<b,\quad bQ/16<G_i\le bQ/8,\quad
-|a_i/b-a_j/b|\ge1/(64m),\quad
-D_{ji}:=L_j(P_i)=8bk(i-j).
+0<a_i<b,\quad 3bQ/32<G_i\le bQ/8,\quad
+|a_i/b-a_j/b|\ge3/(128m)>1/(64m)\quad(i\ne j),
+\qquad D_{ji}:=L_j(P_i)=b(a_i-a_j).
 $$
 
-Thus the points are primitive, have one coordinate cell modulo eight,
-and satisfy $`8\mid G_i`$. The anchor is separated from every point by
+Thus the points are primitive, have one coordinate cell modulo 32,
+and satisfy $`G_i\equiv24\pmod{32}`$. Their odd parts $`g_i`$ are
+pairwise coprime. The anchor is separated from every point by
 $`g-a_i/b>1/16`$. Put $`\varepsilon=1/(64m)`$.
-Factor $`b,k`$ and $`1,\ldots,m-1`$ by trial division; this supplies
-every nonzero determinant factor list. Never factor $`G_i`$.
+Trial-factor the actual positive differences $`|a_i-a_j|\le V`$.
+Together with the known prime $`b`$, these supply every nonzero
+determinant factor list in polynomial work. Never factor $`G_i`$.
 Test $`\gcd(G_i,N)`$ and $`\gcd(D_{ji},N)`$. The guards
 $`QV<N`$, $`2V^2<N`$, and $`V<Q`$ ensure every nonunit gcd is proper.
 On the remaining branch all these numbers and $`Q,b`$ are $`N`$-units.
@@ -187,36 +217,56 @@ coefficient norm $`A_0`$ has $`\log A_0=O(m\log d+m^2\log(mn))`$.
 
 ## 3. Composite square-root CRT and the square anchor
 
-Acquire a unit square root $`a_{\ast}^2=F(E)\pmod C`$ as follows.
-All primes common to two $`G_i`$ divide known $`D_{ji}`$: their gcd
-divides $`Q(a_i-a_j)`$, and $`Q`$ is coprime to every $`G_i`$.
-Form one known support set from $`2b\prod_{0\le j<i<m}|D_{ji}|`$,
-the union over all pairs. Strip every prime in this same global set
-from every $`G_i`$, obtaining pairwise coprime odd integers $`G_i'`$;
-discard factors equal to one. No unknown integer is factored.
-
-For each known support prime $`p`$ that occurs in some $`G_i`$, determine
-all $`v_p(G_i)`$ by division. The required exponent is
-$`2\sum_i v_p(G_i)`$, with one extra at two. At odd $`p`$, the congruence
-$`E=(Q/b)P_i\pmod p`$ supplies the nonzero root
-$`(Q/b)^{d/2}s_i`$; lift it to the required exponent. At two, the same
-congruence modulo eight and even $`d`$ give $`F(E)=1\pmod8`$.
-Bit lifting supplies its root. For each remaining $`G_i'`$, start with
-$`t=(Q/b)^{d/2}s_i\pmod{G_i'}`$. Since $`\gcd(2t,G_i')=1`$,
+The point construction makes the following factors pairwise coprime:
 
 $$
-t'=t+G_i'\left(\frac{F(E)-t^2}{G_i'}(2t)^{-1}\bmod G_i'\right)
+C=2Q\lambda^2=2^{6m+1}Q\prod_i g_i^2.
 $$
 
-is a root modulo $`(G_i')^2`$. This Newton identity works over the
-composite modulus. Finally use $`r^{d/2}\pmod Q`$. These pairwise
-coprime moduli multiply to $`C`$, so integer CRT gives the claimed unit root.
+Acquire a unit square root $`a_{\ast}^2=F(E)\pmod C`$ directly on
+these factors; no common-support stripping is needed. For each odd
+composite $`g_i`$, homogeneity gives the unit root
+$`t=(Q/b)^{d/2}s_i\pmod{g_i}`$. With an integer representative, set
+
+$$
+t'=t+g_i\left(\frac{F(E)-t^2}{g_i}(2t)^{-1}\bmod g_i\right).
+$$
+
+Direct squaring proves that this is a root modulo $`g_i^2`$.
+Compute its Jacobi symbol modulo $`g_i`$ by Euclid. Since
+$`g_i\equiv3\pmod4`$, exactly one of $`t'`$ and $`-t'`$ has
+Jacobi symbol $`+1`$. Select it. This needs no factorization of
+$`g_i`$ and works even when it is not squarefree.
+
+At two, homogeneity and the common coordinate cell give
+$`F(E)=1\pmod8`$; bit lifting supplies a root modulo $`2^{6m+1}`$.
+Use $`r^{d/2}\pmod Q`$ for the last component. Integer CRT gives
+the unit root with the additional certificates
+
+$$
+\left(\frac{a_{\ast}}{g_i}\right)=1\qquad(0\le i<m).
+$$
 
 Since $`\gcd(N,C)=1`$, sample $`z\equiv a_{\ast}N^{-1}\pmod C`$ by the
 blind AP sampler. Then $`Z_{\max}/2<z\le Z_{\max}`$, $`\Omega(z)\le2`$, and
 every known prime of $`z`$ exceeds $`C>S_{\max}`$. Gcd-test them against
 $`N`$. They avoid $`Q,L(E)`$ and all target support. Put $`W=N^2z^2`$;
 then $`W=F(E)\pmod C`$ and $`W\le Q^d`$.
+The sampler's bound is uniform over this selected unit class. Moreover
+$`Nz\equiv a_{\ast}\pmod{g_i}`$. For distinct $`j,k`$, quadratic
+reciprocity for Jacobi symbols gives
+
+$$
+\left(\frac{G_jG_k}{Nz}\right)
+=\left(\frac{g_jg_k}{Nz}\right)
+=\left(\frac{Nz}{g_jg_k}\right)
+=\left(\frac{a_{\ast}}{g_j}\right)
+ \left(\frac{a_{\ast}}{g_k}\right)=1.
+$$
+
+Here $`G_jG_k=64g_jg_k`$ and $`g_jg_k\equiv1\pmod4`$,
+so no condition on $`Nz\pmod4`$ is needed. All denominators are
+odd and all numerator-denominator gcds are one.
 
 Set $`e=d-2m-1`$. Carry the exact integer
 $`(W-F(E))/(2Q\lambda^2)`$ at $`E`$ in degree $`e`$, and add
@@ -285,6 +335,39 @@ Likewise $`J=(Nz,\alpha-q)`$, with $`q=rQ^{-1}\pmod{(Nz)^2}`$,
 is invertible and $`J^2=(r-Q\alpha)`$. The gates at $`N`$ and the
 known primes of $`z`$ suffice; no factorization of $`N`$ is needed.
 
+The root signs control genuine class characters. For distinct $`j,k`$,
+put $`u_{jk}=\xi_j/\xi_k`$. Its ideal valuations are even. At primes
+above two the $`\xi_i`$ are units, and the common mod-32 cell gives
+$`u_{jk}\in1+32\mathcal O_{K,2}`$, a local square by Hensel's
+inequality. There are no real places. Thus
+$`K(\sqrt{u_{jk}})/K`$ is everywhere unramified, possibly trivial.
+The [Hilbert class-field and Artin correspondence, Milne, Theorem 0.4
+and Chapter V, Section 3](https://www.jmilne.org/math/CourseNotes/CFT.pdf)
+gives a quadratic character of $`\mathrm{Cl}(\mathcal O_K)`$;
+pull it back to $`\mathrm{Pic}(\mathbb Z[\alpha])`$ by extension
+of invertible ideals. No class group or maximal order is computed.
+
+At every $`p\mid Nz`$, the simple anchor root splits off a
+$`\mathbb Z_p`$ branch of the local order. The ideal $`J`$ has
+exponent $`v_p(Nz)`$ on this degree-one branch and is a unit on
+the others. Possible index divisibility on other branches does not
+alter it. The ratio reduces there to $`G_j/G_k`$, so its Frobenius
+sign yields
+
+$$
+\chi_{jk}(J)=\prod_{p\mid Nz}
+\left(\frac{G_jG_k}{p}\right)^{v_p(Nz)}
+=\left(\frac{G_jG_k}{Nz}\right)=1.
+$$
+
+The equality is computable without factoring $`N`$. A value $`-1`$
+would have obstructed $`[J]\in2\mathrm{Pic}(\mathbb Z[\alpha])`$.
+The sign selection eliminates all these helper-ratio characters and
+their products. They need not be all quadratic class characters, so
+this does not assert membership in twice the full Picard group or
+construct a class half. The character interpretation is an ordinary
+proof, separate from the two finite Lean identities below.
+
 The integral divided difference
 
 $$
@@ -351,7 +434,8 @@ It costs polynomially many admitted models, not a proved polynomial
 number of attempts to acquire those original-row hits.
 
 All preparation operations and their rejected AP/primality trials have
-polynomial expected work. Only polynomial-size $`b,k,j-i`$ are trial
+polynomial expected work, including all point-selection gcd scans.
+Only polynomial-size $`b,a_i-a_j`$ are trial
 factored; $`G_i`$ are never factored, and target and $`z`$ factor lists
 come from the samplers. For a polynomial number of the stated probes
 and transitions, the complete invoice is
