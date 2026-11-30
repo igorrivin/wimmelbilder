@@ -2829,7 +2829,17 @@ interpretation, sampling costs and retained-root laws are ordinary
 proofs outside these five finite claims; no useful-relation frequency
 is proved.
 
-The library now has 384 theorem-bearing modules
+[MixedNormIdealHalf](Wimmelbilder/MixedNormIdealHalf.lean) proves
+three statements: the actual square-root ideal identity from quadratic
+and Bézout data, its conjugate-product inverse certificate, and the
+integer-exponent correction giving a half of the original class.
+The [mixed-power decoder](../notes/mixed-class-norm-relations.md)
+uses all mixed rows, including odd helper exponents, and the gcd-free
+rational kernel. HNF acquisition, automatic helper parity, bit costs and
+the retained source law are ordinary proofs; useful-relation frequency
+remains unproved.
+
+The library now has 385 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

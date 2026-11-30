@@ -13,6 +13,12 @@ $n/2+O(n/\log n)$. Its saved-class law retains probability ratio at most
 two on each full public square-root fiber. These are source results;
 no class-halving algorithm or canonical-residual hit rate is asserted.
 
+The [mixed-power decoder](mixed-class-norm-relations.md) can use the
+norms of all supplied classes $Y^eP_3^f$, including odd $f$. A
+square-product relation with odd total $e$ constructs a public half
+without factoring the norms; its useful-relation frequency remains
+unproved.
+
 ## 1. The selected orders
 
 Use the existing prelude: handle fewer than eight bits by trial

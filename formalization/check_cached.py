@@ -395,6 +395,7 @@ MODULES = (
     'ForcedSquareLattice',
     'ClassRootTransport',
     'FixedSplitPrimeTwists',
+    'MixedNormIdealHalf',
 )
 
 
