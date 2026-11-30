@@ -404,6 +404,7 @@ MODULES = (
     'HomogeneousCarry',
     'ShortResidueDerivative',
     'CarrySupportRemoval',
+    'ShortHermiteRecords',
 )
 
 

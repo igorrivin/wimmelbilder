@@ -22,6 +22,14 @@ of the new rational prime factors, inherit the old fixed smooth-base
 rank bound, or prove that a useful relation exists. In particular,
 polynomial preparation and inspection are not a complete factorer.
 
+The [short-derivative refinement](short-jet-complex-record-source.md)
+preserves these records while making the final field totally complex.
+It acquires short exact point derivatives before adding an explicit
+positive correction. Preparation remains polynomial, and both linear
+box norms and the carry-support probes retain their $`n/512`$ recursive
+input cap. The resulting ratio extensions are everywhere unramified;
+this statement does not supply a global relation or a stopping rate.
+
 ## 1. The point sampler and its finite guards
 
 Put $`\kappa=4504`$. Let the supplied parent be a verified odd prime
@@ -147,7 +155,7 @@ good-environment event left to average over.
 Gcd-test $`b`$ and $`rb-Qa`$ against $`N`$ before returning a point.
 Their strict positive bounds below $`N`$ make any nonunit gcd proper.
 After a separated batch, apply the same test to every nonzero
-$`D_{ij}=b_i a_j-a_i b_j`$, whose absolute value is below $`2V^2<N`$.
+$`D_{ij}=b_i a_j-a_i b_j`$, whose absolute value is below $`2V^2\lt N`$.
 Factor only returned $`b,c`$ and nontrivial $`|D_{ij}|`$, keeping
 canonical complete lists. Assemble the list for $`|G(P)|=pc`$
 from the known parent and that for $`c`$. Expanded products are not

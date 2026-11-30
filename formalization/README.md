@@ -2908,7 +2908,18 @@ polylogarithmic-width hypothesis. Fractional-ideal arithmetic and costs
 remain ordinary. No useful-relation frequency, general norm decrease,
 or lower complete factoring exponent is asserted by these five claims.
 
-The library now has 393 theorem-bearing modules
+[ShortHermiteRecords](Wimmelbilder/ShortHermiteRecords.lean) proves two
+literal polynomial corrections: a linear factor preserves its root value
+and gives the exact derivative increment, while a squared linear factor
+preserves both value and derivative. The
+[short-derivative construction](../notes/short-jet-complex-record-source.md)
+acquires the integer data and constructs a totally complex record field.
+Its ordinary height proof preserves both box and carry probe norms below
+$`n/512`$ with polynomial preparation for $`m=O(\log n)`$.
+Positivity, local ramification, source laws and costs are ordinary proofs;
+these two claims do not assert a useful relation or a complete factorer.
+
+The library now has 394 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
