@@ -34353,3 +34353,80 @@ The deleted-parameter count, CRT probability and complete expected-work
 interpretation are ordinary proofs. The quartic still contains the
 original $`n`$-bit residue; the result supplies no smaller-input
 inversion algorithm.
+
+## MS415. Joint parameters in the complete expected-work bound
+
+A joint choice of the degree scale, coefficient spread, smoothness floor
+and cutoff recurrence improves the complete leading constant. For
+$`n=\mathrm{bitlength}(N)`$ and $`m_b=\mathrm{bitlength}(n)`$, use
+
+$$
+ d=\min\{d\ge3:d\text{ odd},\ 22906304d^3m_b\ge n\},\qquad
+ \kappa=4504,\qquad B=2^{2000dm_b},\qquad E=2^{2048d^2m_b},
+$$
+
+$$
+ e_0=\left\lfloor\frac{n-5}{2\kappa d}\right\rfloor-1,\qquad
+ e_{i+1}=\max\left\{2000dm_b,
+       \left\lceil\frac{e_i+11461000dm_b}{5732}\right\rceil\right\}.
+$$
+
+All coefficient windows, acquisition laws and executed caps are
+evaluated at these actual parameters. The new coefficient envelope is
+$`6\cdot11461000d^2m_b`$, with the explicit initial guard
+
+$$
+ 1471(6\cdot11461000d^2m_b+6de_0)\le n-1.
+$$
+
+The raw-value check and the strictly smaller recursive-input check remain
+executed. Rational density is at least $`e^{-3821\Lambda_b}`$,
+and the executed point-search cap is computed from the reference
+density bound $`2^{-15295dm_b}`$, where $`\Lambda_b=(\log2)dm_b`$.
+The coefficient, total-variation, environment and cutoff margins are
+strict. Keeping the sharp single algebraic-density loss in the
+same-level and incoming diagonal estimates gives a mean exponent at
+least $`(6716-o(1))\Lambda_b`$, above the retained $`1000\Lambda_b`$
+requirement. The older deliberately weaker mean estimate would not
+justify this tuple.
+
+The original character certificate and algebraic reconstruction remain
+part of the algorithm. In units of $`\Lambda_b`$, the complete
+direct-work, coordinate-call and raw-value-call coefficients are
+
+$$
+ (a_0,a_1,a_2)=\left(\frac{72935}{3},\frac{15044}{3},
+                                      \frac{60929}{3}\right).
+$$
+
+The original reconstruction coefficient $`24112`$ lies below
+$`a_0`$. The coordinate and raw-value children still have numerical
+caps $`\lceil\sqrt{2N}\rceil`$ and $`\lceil N^{1/1471}\rceil`$.
+The exact cube comparisons show
+
+$$
+ \frac{a_1}{1-2^{-1/3}}\lt a_0,\qquad
+ \frac{a_2}{1-1471^{-1/3}}\lt a_0.
+$$
+
+Since $`22906304=284^3`$, one has
+$`\Lambda_b=(1/284+o(1))\Lambda`$. Direct work now determines
+the complete closure threshold. The same fixed program therefore has
+expected work
+
+$$
+ \exp\left(\left(\frac{72935}{852}+o(1)\right)
+          (\log N)^{1/3}(\log\log N)^{2/3}\right),\qquad
+ 85\lt\frac{72935}{852}\lt86.
+$$
+
+The [complete proof](../notes/joint-parameter-complete-descent.md)
+rechecks the actual source ranges and means, counts all rejected
+proposals and smaller-input calls, and closes the uniformly conditional
+recurrence with the existing finite backup. The six
+[Lean statements](../notes/joint-parameter-ledger-formalization.md)
+verify the literal margins, five direct-work terms and exact recursive
+comparison threshold. The analytic and complete expected-work proof
+remains ordinary mathematics. This change lowers the leading constant
+within the one-third-scale construction; it supplies neither a lower
+growth exponent nor an inverse for the preceding rational calibration.

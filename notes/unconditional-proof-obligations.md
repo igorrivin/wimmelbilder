@@ -1,5 +1,11 @@
 # The remaining proof obligations for unconditional factoring
 
+The [joint parameter proof](joint-parameter-complete-descent.md) lowers
+the complete leading constant to $`72935/852\lt86`$, retaining
+acquisition, failed work and reconstruction. Its exponent remains one
+third. The stronger targets still require the arithmetic operations
+and quantitative source estimates stated below.
+
 The [rational square-unit family](endpoint-rational-square-calibration.md)
 has a proved global square and a constant-density set of admitted input
 squares. Its remaining obligation is algorithmic: acquire a good

@@ -15,15 +15,15 @@ $$
 $$
 
 $$
-C=\frac{9344/30}{1-2^{-1/3}}
+C=\frac{72935}{852}
 $$
 
 $$
-1509 \lt C \lt 1510
+85 \lt C \lt 86
 $$
 
 This refines the leading constant of an external multilevel descent. The
-[complete cost proof](notes/smaller-degree-complete-descent.md) includes
+[complete cost proof](notes/joint-parameter-complete-descent.md) includes
 source acquisition, rejected attempts, recursive calls and reconstruction.
 The bound is asymptotic.
 

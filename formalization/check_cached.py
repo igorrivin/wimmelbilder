@@ -385,6 +385,7 @@ MODULES = (
     'EndpointSquareTransport',
     'EndpointSquareCalibration',
     'EndpointCalibrationFibers',
+    'JointParameterLedger',
 )
 
 

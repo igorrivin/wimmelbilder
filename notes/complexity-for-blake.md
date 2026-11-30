@@ -28,7 +28,18 @@ $`L_N[\alpha,c]=\exp((c+o(1))(\log N)^\alpha(\log\log N)^{1-\alpha})`$.
 | [Broader private shapes in one shared pool](broad-band-descent-ledger.md) | $`L_N[1/3,C_{\rm broad}]`$, $`C_{\rm broad}=(83120/3)/(1-1471^{-1/3})\lt 30378`$ | Same one-third growth, improved private source |
 | [Sharper elementary smoothness estimate](elementary-smoothness-density-retuning.md) | $`L_N[1/3,C_{\rm smooth}]`$, $`C_{\rm smooth}=(9344/3)/(1-2^{-1/3})\lt 15098`$ | Same one-third growth, smaller point-search cap |
 | [Smaller degree with a larger cutoff offset](smaller-degree-complete-descent.md) | $`L_N[1/3,C_{\rm degree}]`$, $`C_{\rm degree}=(9344/30)/(1-2^{-1/3})\lt 1510`$ | Same one-third growth; factor ten improvement in the complete leading constant |
+| [Joint degree, spread, base and cutoff choice](joint-parameter-complete-descent.md) | $`L_N[1/3,72935/852]`$, with $`85\lt72935/852\lt86`$ | Same one-third growth; complete repricing includes rejected proposals, both recursive call families and the original reconstruction |
 | Endpoint sought | $`n^{O(1)}`$ | A constant |
+
+The joint choice uses degree scale $`1/284`$, bottom exponent $`2000`$,
+coefficient-spread exponent $`2048`$ and cutoff parameters
+$`(11461000,5732)`$. It gives the complete coefficients
+$`(72935/3,15044/3,60929/3)`$ in units of $`\Lambda_b`$;
+the direct term binds after scaling by $`1/284`$. The
+[six Lean statements](joint-parameter-ledger-formalization.md) check
+the exact margins and ledger threshold. The density, incoming means,
+source laws and complete expected-work argument are ordinary proofs.
+This does not lower the growth exponent.
 
 The one-third bound uses the external arithmetic construction, with the
 recorded local normalization repair; it is not a new bound originating

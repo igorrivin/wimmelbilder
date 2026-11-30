@@ -2733,7 +2733,19 @@ keeps the deleted-parameter count, CRT density, conditional-root law
 and complete expected work separate. Forward calibration does not
 acquire an inverse for a supplied residue.
 
-The library now has 374 theorem-bearing modules
+[JointParameterLedger](Wimmelbilder/JointParameterLedger.lean) proves six
+exact arithmetic statements for the joint degree, coefficient-spread,
+smoothness and cutoff parameters. The direct-work term now dominates
+both derived recursive thresholds, and the three strict comparisons
+hold exactly above $`72935/852`$. The
+[complete cost proof](../notes/joint-parameter-complete-descent.md)
+retains the original acquisition, character and reconstruction work;
+its [formal scope](../notes/joint-parameter-ledger-formalization.md)
+keeps the analytic estimates and expected-work recurrence separate
+from these finite checked statements. The growth exponent remains
+one third.
+
+The library now has 375 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

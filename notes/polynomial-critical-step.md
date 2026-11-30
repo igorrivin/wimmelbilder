@@ -1,5 +1,11 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+The [complete joint-parameter descent](joint-parameter-complete-descent.md)
+has expected work $`L_N[1/3,72935/852]`$. Its entire cost is charged,
+but its growth exponent is still one third. The inverse operation and
+useful-source rate below remain the routes toward the requested
+polynomial or almost-polynomial bound.
+
 There is now an [explicit globally square subfamily](endpoint-rational-square-calibration.md).
 Its exact rational calibration reduces the next operation to
 $`(2t^2+2t+1)^2=R`$ for a supplied input square, with

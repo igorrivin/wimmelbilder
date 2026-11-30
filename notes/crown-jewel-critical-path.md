@@ -1,5 +1,12 @@
 # Critical path to unconditional classical semiprime factoring
 
+The strongest [complete cost bound](joint-parameter-complete-descent.md)
+is now $`L_N[1/3,72935/852]`$, with leading constant between 85 and 86.
+This joint parameter change retains all source work, rejected attempts,
+recursive calls and the original reconstruction. It improves the
+leading constant; lowering the growth exponent remains the active
+arithmetic target below.
+
 The [rationally calibrated square-unit family](endpoint-rational-square-calibration.md)
 now supplies an explicit global square, rather than only eligible unit
 classes. Its calibration is $`x=tB(t),\ c=B(t)^{-2}`$ with

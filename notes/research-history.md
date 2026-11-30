@@ -12,6 +12,16 @@ Use the [complexity table](complexity-for-blake.md) for complete cost
 comparisons and the [critical path](crown-jewel-critical-path.md) for
 the active construction and remaining theorem.
 
+## Later complete-bound update
+
+The [joint parameter choice](joint-parameter-complete-descent.md)
+gives complete expected work $`L_N[1/3,72935/852]`$, with
+$`85\lt72935/852\lt86`$. It replaces the earlier leading constant
+between 1509 and 1510 on the front page. The old bound and its proof
+remain valid and are preserved below and in the comparison table.
+The growth exponent is still one third; the polynomial and
+almost-polynomial targets remain open.
+
 ## Archived front-page narrative
 
 Exact algebraic methods for semiprime factorization, developed through mathematical proofs, Lean formalization and reproducible computation.
