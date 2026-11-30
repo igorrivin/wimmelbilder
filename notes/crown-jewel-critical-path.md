@@ -9,6 +9,16 @@ must be acquired and charged. Constant-fraction auxiliary calls can
 belong to the new stage itself, as in the existing complete recursion;
 they need not be charged at the preceding stage's exponent.
 
+For $`m=O(\log n)`$, the [subpower record schedule](subpower-record-probe-source.md)
+now uses $`A_j`$ only on $`O(n^{1/3})`$-bit source records. Its
+linear box probes and original-record carry probes have
+$`O(n^{2/3}\log n)`$-bit norm operands, charged to the new stage
+$`A_{j+1}`$. The AP targets arrive fully factored; all rejected source
+attempts are included. Thus preparation has exponent $`\alpha_j/3`$
+when $`A_j`$ has exponent $`\alpha_j`$. Completing the stage still
+requires a useful-relation and stopping bound, with the actual probe
+budget charged.
+
 The [separated record compiler](short-residue-record-refinement.md)
 retains $`m=\lfloor d_0/100\rfloor=\Theta(\sqrt{n/\log n})`$
 exact square-norm records in one final field. The preceding factorer
