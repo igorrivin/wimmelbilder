@@ -1,15 +1,15 @@
 """Verification and benchmark suite for full 2-Sylow capture (notes/full-two-sylow-annihilator-capture.md).
 
 Checks:
-1. Exact multivariate polynomial identities over Z (cleared denominators) matching all
-   ring theorems in formalization/Wimmelbilder/FullTwoSylowAnnihilator.lean:
+1. Eight families of exact multivariate polynomial identities over Z
+   (cleared denominators), supporting the finite Lean companion:
    - Circle identity 1 - (2t/(1+t^2))^2 = ((1-t^2)/(1+t^2))^2;
    - Prescribed point membership Y0^2 = R^3 + A R^2 + B R;
    - Constant and discriminant squares B = (R s r)^2 and A^2 - 4B = (R(s^2 - r^2))^2;
    - Four-factor discriminant decomposition s^2 - r^2 = 4(t1-t2)(t1+t2)(1-t1*t2)(1+t1*t2) z1^2 z2^2;
    - Explicit pre-halving Q0 = (u0, v0) in E with [2]Q0 = (R, Y0);
    - General 2-torsion order-4 pre-halving Q* = (e1 + z2*z3, z2*z3*(z2+z3)) with [2]Q* = (e1, 0);
-   - Fiber involutions sigma1, sigma2, sigma3 preserving (R, Y0, A, B) and negating h1, hB, hDelta;
+   - A numerator identity for fiber involution sigma1;
    - Nonzero 2-torsion discriminant root (2x + A)^2 - (A^2 - 4B) = 4(x^2 + A x + B).
 2. Exhaustive finite-field audit across primes 13 <= ell <= 47:
    - Exact accepted triple count |V_ell|;
@@ -18,8 +18,9 @@ Checks:
    - Explicit construction of Z/2Z x Z/4Z <= E(F_ell), 8 | #E(F_ell), and odd cofactor < ell / 4;
    - Geometric tournament inversion (Proposition 4.2(1)) and surjectivity onto all multiples
      of 8 in the Hasse interval for ell >= 23 (Proposition 4.2(2)).
-3. Exact conditional capture probability (32/32 = 1 or 16/32 = 1/2) across all eight 2-Sylow
-   branches on mod-N fibers, using unbiased rejection sampling in {0, ..., N - 1}^3.
+3. Selected CRT fixtures covering all eight 2-Sylow branches: for each
+   selected public pair, exhaust the 32-element local orbit at one prime
+   and check conditional capture (32/32 = 1 or 16/32 = 1/2).
 4. Reproducible head-to-head comparison against the Section 385 odd-only schedule.
 """
 
@@ -295,13 +296,13 @@ def ec_mul_checked(
 
 def build_odd_smooth_power(N: int, L: int) -> int:
     m = 1
-    for r in range(3, L + 1, 2):
+    for r in range(3, min(L, N) + 1, 2):
         if all(r % d != 0 for d in range(3, math.isqrt(r) + 1, 2)):
             pw, e = 1, 0
             while pw * r <= N:
                 pw *= r
                 e += 1
-            m *= r ** max(1, e)
+            m *= r ** e
     return m
 
 

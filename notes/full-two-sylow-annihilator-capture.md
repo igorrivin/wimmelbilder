@@ -7,9 +7,9 @@ on the [single-square curve](odd-annihilator-square-certificate.md)
 $E_A:y^2=x^3+Ax^2+Bx$ ($B=R^{-1}-R^2-AR$) at the prescribed point
 $P=(R,1)$, where $R\equiv h^2\pmod N$ hides a single private root $h$.
 Because $(0,0)\in E_A(\mathbb F_\ell)[2]$, the group order
-$\#E_A(\mathbb F_\ell)$ is always even, so a majority of coefficient draws
-give $P$ an **even** local order. Excluding $r=2$ from $M_{L,N}$ discards
-every curve on which the $L$-smooth local point order is even. Conversely,
+$\#E_A(\mathbb F_\ell)$ is always even. The odd scalar does not annihilate
+a point of even local order, although the old one-prime algorithm can
+still factor when the other local order is odd and smooth. Conversely,
 multiplying naively by $2^{\lfloor\log_2 N\rfloor}$ forfeits the saved-root
 readout whenever both prime factors of a balanced semiprime $N=pq$ reach
 the identity $O$ at the same positive $2$-adic step $e_p=e_q\ge1$: the
@@ -45,9 +45,10 @@ time forces $8\mid\#E(\mathbb F_\ell)$ on **every** accepted curve:
    $[2]Q_0=P\notin E(\mathbb F_\ell)[2]$, and—by a $3$-vertex tournament
    argument on the $2$-torsion roots—a subgroup isomorphic to
    $\mathbb Z/2\mathbb Z\times\mathbb Z/4\mathbb Z$. Hence
-   $8\mid\#E(\mathbb F_\ell)$ on **every** accepted draw (upgrading
-   [Section 383's](odd-order-curve-frequency.md) $\ge1/64$ eligibility
-   bound to $100\%$ of unit-gated draws), and the odd part $o_\ell$ of
+   $8\mid\#E(\mathbb F_\ell)$ on **every** accepted draw. This is a
+   property of the new source; [Section 383's](odd-order-curve-frequency.md)
+   $\ge1/64$ bound concerns odd point orders under a different source law.
+   The odd part $o_\ell$ of
    $\mathrm{ord}_\ell(P)$ satisfies
    $$o_\ell\;\le\;\frac{\#E(\mathbb F_\ell)}{8}
            \;\le\;\frac{\ell+1+2\sqrt\ell}{8}\;<\;\frac{\ell}{4}
@@ -72,20 +73,21 @@ time forces $8\mid\#E(\mathbb F_\ell)$ on **every** accepted curve:
    $L$-smooth of **any** parity (even or odd), and the extra $n$
    doublings add only $O(n^3)$ bit work to the $\mathrm{poly}(n,L)$ trial.
 
-**Scope and epistemic boundaries:** All finite commutative-ring and
-combinatorial identities are formalized in
+**Scope and epistemic boundaries:** Thirteen finite commutative-ring and
+indicator identities are formalized in
 [`formalization/Wimmelbilder/FullTwoSylowAnnihilator.lean`](../formalization/Wimmelbilder/FullTwoSylowAnnihilator.lean)
 (documented in [`notes/full-two-sylow-annihilator-formalization.md`](full-two-sylow-annihilator-formalization.md))
-and symbolically/exhaustively verified in
+and eight symbolic families, complete local fibers for the tested primes,
+and selected CRT-fiber controls are independently checked in
 [`code/check_full_two_sylow_capture.py`](../code/check_full_two_sylow_capture.py).
 As in [Section 385](slow-growth-one-sided-annihilator.md), this note
-establishes a strictly stronger reduction
+establishes the full-parity capture reduction for its new source
 $\mathbb ET_N\le P(n)+2\mu_N/\Pr(S_p\cup S_q)$ and a $4\times$ smaller
 odd cofactor bound, but does **not** claim an unconditional lower bound
 of the form $n^{-O(g(n))}$ on the one-prime $L$-smooth point-order rate
 $\Pr(S_p\cup S_q)$; the repository's unconditional complete factoring
-bound remains [$L_N[1/3,C_{\rm smooth}]$](elementary-smoothness-density-retuning.md)
-with $C_{\rm smooth}<15098$.
+bound remains [$L_N[1/3,72935/852]$](joint-parameter-complete-descent.md).
+No domination of the old source's smooth-order probability is asserted.
 
 ---
 
@@ -566,14 +568,14 @@ $x_0-\mu_1^2=w_2^2$, and $x_0-\mu_2^2=w_3^2$ for some
 $h_1,w_2,w_3\in\mathbb F_\ell^\times$ (nonvanishing because $y_0^2=x_0(x_0-\mu_1^2)(x_0-\mu_2^2)\ne0$).
 Since $(h_1w_2w_3)^2=y_0^2$, replacing $h_1$ by $-h_1$ if necessary
 achieves $h_1w_2w_3=y_0$; and replacing $\mu_i$ by $-\mu_i$ affects
-neither $\mu_i^2$ nor $y_0$. Now $(w_i/h_1)^2+(\mu_i/h_1)^2=1$ with
-$\mu_i/h_1\ne0$, so $(w_i/h_1)^2\ne1$, i.e. $1+w_i/h_1\ne0$ and
-$1-w_i/h_1\ne0$. Define
-$$t_i=\frac{\mu_i/h_1}{1+w_i/h_1}\in\mathbb F_\ell^\times\qquad(i=1,2).$$
-Using $(\mu_i/h_1)^2=1-(w_i/h_1)^2=(1-w_i/h_1)(1+w_i/h_1)$, we compute
-$$1+t_i^2=1+\frac{1-w_i/h_1}{1+w_i/h_1}=\frac{2}{1+w_i/h_1}\ne0,$$
+neither $\mu_i^2$ nor $y_0$. Now $(w_{i+1}/h_1)^2+(\mu_i/h_1)^2=1$ with
+$\mu_i/h_1\ne0$, so $(w_{i+1}/h_1)^2\ne1$, i.e. $1+w_{i+1}/h_1\ne0$ and
+$1-w_{i+1}/h_1\ne0$. Define
+$$t_i=\frac{\mu_i/h_1}{1+w_{i+1}/h_1}\in\mathbb F_\ell^\times\qquad(i=1,2).$$
+Using $(\mu_i/h_1)^2=1-(w_{i+1}/h_1)^2=(1-w_{i+1}/h_1)(1+w_{i+1}/h_1)$, we compute
+$$1+t_i^2=1+\frac{1-w_{i+1}/h_1}{1+w_{i+1}/h_1}=\frac{2}{1+w_{i+1}/h_1}\ne0,$$
 $$\frac{2t_i}{1+t_i^2}=\frac{\mu_i}{h_1},\qquad
-  \frac{1-t_i^2}{1+t_i^2}=\frac{w_i}{h_1}.$$
+  \frac{1-t_i^2}{1+t_i^2}=\frac{w_{i+1}}{h_1}.$$
 Hence $R=h_1^2=x_0$, $Rs^2=\mu_1^2$, $Rr^2=\mu_2^2$, and
 $Y_0=h_1^3(w_2/h_1)(w_3/h_1)=h_1w_2w_3=y_0$, with
 $Y_0B\Delta\ne0$, so $(h_1,t_1,t_2)\in\mathcal V_\ell$ realizes $(\mathcal E,\mathcal P)$.
@@ -589,8 +591,8 @@ elliptic curve $\mathcal E/\mathbb F_\ell$ with $\#\mathcal E(\mathbb F_\ell)=M$
 and $2\mathcal E(\mathbb F_\ell)\setminus\mathcal E(\mathbb F_\ell)[2]\ne\emptyset$:
 
 - **Ordinary case ($t\ne0$, so $\ell\nmid t$):** Let $\pi$ be a root of
-  $X^2-tX+\ell=0$ in an imaginary quadratic field $K=\mathbb Q(\pi)$ of
-  discriminant $t^2-4\ell<0$ (note $|t|=2\sqrt\ell$ cannot occur for prime
+  $X^2-tX+\ell=0$ in an imaginary quadratic field $K=\mathbb Q(\pi)$.
+  The order $\mathbb Z[\pi]$ has discriminant $t^2-4\ell<0$ (note $|t|=2\sqrt\ell$ cannot occur for prime
   $\ell$). Consider $\alpha=(\pi-1)/2\in K$. Its trace and norm are
   $$\mathrm{Tr}_{K/\mathbb Q}(\alpha)=\frac{t-2}{2}=\frac{\ell-1}{2}-4k\in\mathbb Z,
     \qquad

@@ -11,9 +11,9 @@ its general 2-torsion pre-halving witness, its three sign-flipping fiber
 involutions (`σ1`, `σ2`, `σ3`), all `2`-Sylow doubling-ladder square-root
 readouts, and the non-independent symmetric-difference/union capture identity.
 
-Note: Lean 4.35.0 is not installed on this local machine, so this companion
-module is kept unregistered in `Wimmelbilder.lean` and `check_cached.py` until
-kernel-checked against the pinned `.lake` cache. Finite-field orbit counting,
+This companion is checked separately from the registered umbrella; its
+verification receipt is recorded in the accompanying formalization note.
+Finite-field orbit counting,
 Hasse surjectivity, and probability/complexity bounds remain ordinary proofs in
 `notes/full-two-sylow-annihilator-capture.md`. -/
 
@@ -48,6 +48,7 @@ theorem two_sylow_prescribed_curve_point {R : Type*} [CommRing R]
       rw [← hs, ← hr]
     _ = (h1 ^ 2) ^ 3 + -(h1 ^ 2 * ((2 * t1 * z1) ^ 2 + (2 * t2 * z2) ^ 2)) * (h1 ^ 2) ^ 2 +
         (h1 ^ 2) ^ 2 * (2 * t1 * z1) ^ 2 * (2 * t2 * z2) ^ 2 * h1 ^ 2 := by ring
+    _ = _ := by ring
 
 /-- Both `B` and the quadratic discriminant `A^2 - 4B` are explicit squares. -/
 theorem two_sylow_constant_and_discriminant_squares {R : Type*} [CommRing R]
@@ -144,8 +145,9 @@ theorem two_sylow_explicit_prehalving {R : Type*} [CommRing R]
             (w1 * w2 * w3) * (2 * ((w1 + w2) * (w1 + w3) * (w2 + w3)) * z) := by ring
       _ = w1 * w2 * w3 := by rw [hz]; ring
 
-/-- Explicit order-4 witness `Q* = (e1 + z2*z3, z2*z3*(z2+z3))` doubling to `(e1, 0)`
-on `y^2 = (x - e1)(x - e2)(x - e3)` whenever `e1 - e2 = z2^2` and `e1 - e3 = z3^2`. -/
+/-- Coordinate witness `Q* = (e1 + z2*z3, z2*z3*(z2+z3))` doubling to `(e1, 0)`
+when the displayed tangent denominator is invertible. The ordinary proof uses
+distinct roots over an odd field to interpret this as exact order four. -/
 theorem two_sylow_torsion_prehalving {R : Type*} [CommRing R]
     (e1 z2 z3 z : R) :
     let e2 := e1 - z2 ^ 2

@@ -23,10 +23,13 @@ underlying [the full two-Sylow capture proof](full-two-sylow-annihilator-capture
    commutative ring with `2 * v0 * z = 1` and proves both curve
    membership `v0^2 = oddCertificateCurve A B u0` and exact doubling
    `[2]Q0 = (w1^2, w1*w2*w3) = (R, Y0)`.
-6. `two_sylow_torsion_prehalving`: Constructs the general order-`4`
-   witness `Q* = (e1 + z2*z3, z2*z3*(z2 + z3))` on
-   `y^2 = (x - e1)(x - e2)(x - e3)` whenever `e1 - e2 = z2^2` and
-   `e1 - e3 = z3^2`, proving `Q* ∈ E` and `[2]Q* = (e1, 0)`.
+6. `two_sylow_torsion_prehalving`: Constructs
+   `Q* = (e1 + z2*z3, z2*z3*(z2 + z3))` on
+   `y^2 = (x - e1)(x - e2)(x - e3)` when `e1 - e2 = z2^2` and
+   `e1 - e3 = z3^2`. It proves curve membership and the doubling
+   coordinates `[2]Q* = (e1, 0)` under the explicit inverse premise
+   `2*v*z = 1`. Exact order four uses the ordinary nonsingularity and
+   odd-field group interpretation.
 7. `two_sylow_involution_sigma1`, `two_sylow_involution_sigma2`, and
    `two_sylow_involution_sigma3`: Prove that the three local fiber
    involutions preserve the public tuple `(R, Y0, A, B)` while negating
@@ -51,10 +54,44 @@ squarefree CRT root extraction, and the Wald stopping-time / bit-complexity
 bounds remain ordinary proofs in
 [full-two-sylow-annihilator-capture.md](full-two-sylow-annihilator-capture.md).
 
-Lean `4.35.0` and the compiled Mathlib `.lake` cache are not installed in
-this local workspace, so `FullTwoSylowAnnihilator.lean` is intentionally
-left unregistered in `formalization/Wimmelbilder.lean` and
-`formalization/check_cached.py` until kernel-checked against the pinned
-cache. All thirteen ring and finite-set identities are independently
-verified symbolically over `ℤ` and exhaustively over finite fields in
-[`code/check_full_two_sylow_capture.py`](../code/check_full_two_sylow_capture.py).
+The companion target is checked separately from the registered umbrella
+using Lean `4.35.0` and the repository's exact dependency pins. Its
+thirteen `#print axioms` reports must each contain only `propext`,
+`Classical.choice`, and `Quot.sound`; a failed elaboration or `sorryAx`
+is rejected. The independent review receipt below records the result.
+
+The Python checker independently verifies eight symbolic families and
+all local fibers at ten primes from 13 through 47 (8,306 fibers).
+Its CRT capture controls use selected public representatives and exhaust
+the 32-element local orbit at one prime. They cover all eight branch tags,
+not every CRT fiber. Seeded benchmark rates are finite controls and do
+not prove a smooth-order frequency or a general runtime bound.
+
+## Independent review receipt
+
+The revised target passed a fresh check with Lean `4.35.0`, compiler
+commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`, and all nine exact
+repository dependency revisions. All thirteen axiom reports were checked
+against the three-name allowlist above; none contains `sorryAx` or a
+custom axiom. There were no warnings. One missing final ring-normalization
+step in `two_sylow_prescribed_curve_point` was completed during review;
+none of the thirteen statements changed.
+
+Source SHA-256:
+
+```text
+ccd6452950a665a98432d029fc27660c4fc2459dff6bf52f53ba5a7bc6344926
+```
+
+The independent target log is `/private/tmp/wimmelbilder-pr2-lean-check.log`,
+SHA-256
+`79ddbc0494273c7030273ae942d4f0f09a17488088c23af3317e5db0627e15b3`.
+The command for a normal pinned Lake checkout is:
+
+```sh
+lake env lean formalization/Wimmelbilder/FullTwoSylowAnnihilator.lean
+```
+
+The target remains separate from the registered umbrella until its
+subsequent integration; this receipt concerns the actual thirteen
+statements, not a whole elliptic-curve probability formalization.
