@@ -370,3 +370,5 @@ import Wimmelbilder.EndpointUnitIntegrality
 import Wimmelbilder.EndpointPositiveIrreducibility
 import Wimmelbilder.EndpointSquareCoefficient
 import Wimmelbilder.EndpointSquareTransport
+import Wimmelbilder.EndpointSquareCalibration
+import Wimmelbilder.EndpointCalibrationFibers

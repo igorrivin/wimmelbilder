@@ -34271,3 +34271,85 @@ calibration identities and the finite retry-root counts. Sampling,
 mean work, Hensel and number-field interpretations retain ordinary
 proofs. A favorable global-square rate on returned fields is still
 needed for this source to improve the complete factoring bound.
+
+## MS414. An explicit square-unit family with rational calibration
+
+The preceding construction admits a favorable subfamily whose global
+square can be written down. Choose positive integers $`x,c`$, and set
+
+$$
+ \delta=4x+4x^4c^2,\qquad
+ f(X)=1+c^2(X-1)(X-1-\delta)^2.
+$$
+
+Its irreducibility and unique real embedding follow from the same
+positive unit-value argument. In its field, put
+$`b=[c(1+\delta-\alpha)]^{-1}`$. Then
+$`cb(b^2+\delta)=1`$. The identity
+
+$$
+ (1-2xcb)^2-cb(b+2x^2c)^2=1-cb(b^2+\delta)
+$$
+
+shows that $`r=(1-2xcb)/(b+2x^2c)`$ satisfies
+$`r^2=cb`$. Its denominator is positive at the real embedding.
+The supplied global unit is therefore the square
+
+$$
+       \frac{1+\delta-\alpha}{1-\alpha}
+                   =\left(\frac1{br}\right)^2.
+$$
+
+Calibration at $`\alpha=0`$ requires
+$`4x^4c^3+(4x+1)c-1=0\pmod N`$. On the unit branch it
+has the rational normalization
+
+$$
+ B(t)=2t^2+2t+1,\qquad
+ t=\frac{x(1-2xc)}{1+2x^2c},\qquad
+ x=tB(t),\qquad cB(t)^2=1.
+$$
+
+Conversely, the last two identities imply calibration. The global root
+maps to $`B(t)`$. The simple-root gate is acquired by requiring
+$`B(t)^2+2`$ to be a unit; the factorization
+
+$$
+ B(t)^2+2=(1+2t^2)(3+4t+2t^2)
+$$
+
+also makes the normalization denominator a unit. Positive odd lifts
+$`x,c\lt2N`$ give weights one modulo eight and
+$`O(n)`$-bit expanded cubics. No requirement that $`x`$
+itself be square is needed.
+
+The good-image density has an elementary lower bound. Over an odd prime
+$`\ell\ge13`$, the equation
+$`tB(t)(B(t)^2+2)=0`$ excludes at most seven parameters.
+Each image of $`t\mapsto B(t)^2`$ has at most four preimages.
+Its good image consequently contains at least
+$`(\ell-7)/4\ge(\ell-1)/8`$ elements, a quarter of the
+nonzero squares. After trial division through eleven, CRT gives
+at least a $`1/16`$ fraction of the input square residues.
+
+This density identifies the inverse operation precisely. Starting with
+an independently retained root $`h`$, the public procedure must find
+a good $`t`$ for the supplied $`R=h^2=B(t)^2`$. On an
+actual successful inversion the original four-root law gives a proper
+factor with probability one half. If complete finite-attempt mean work
+is $`\mu_N`$ and actual acquisition probability is $`\rho_N`$,
+the expected factoring work is at most $`2\mu_N/\rho_N`$.
+An inverter succeeding on every admitted input, with charged termination
+on every input, would give $`32\mu_N`$. Choosing $`t`$
+first instead already knows the root $`B(t)`$ and does not
+supply this independent comparison.
+
+The [complete derivation](../notes/endpoint-rational-square-calibration.md)
+gives the unit, height and conditional-root arguments.
+The [eight finite Lean statements](../notes/endpoint-rational-calibration-formalization.md)
+check the actual global-square identity, both rational calibration
+directions, the unit-gate factorization and the actual quartic fibers.
+The deleted-parameter count, CRT probability and complete expected-work
+interpretation are ordinary proofs. The quartic still contains the
+original $`n`$-bit residue; the result supplies no smaller-input
+inversion algorithm.

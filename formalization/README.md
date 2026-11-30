@@ -2718,7 +2718,22 @@ keeps sampling, the mean-two-epoch law, Hensel, source costs and private
 fibers distinct from the checked statements. No favorable global-square
 rate follows merely from choosing a square coefficient.
 
-The library now has 372 theorem-bearing modules
+[EndpointSquareCalibration](Wimmelbilder/EndpointSquareCalibration.lean)
+proves both directions of the actual rational calibration, the public
+square root and gate factorization, and the favorable global square
+from its defining equation. Its ring statements use explicit inverse
+witnesses and do not require the parameter to be square.
+[EndpointCalibrationFibers](Wimmelbilder/EndpointCalibrationFibers.lean)
+proves that the literal quartic has degree four, bounds its actual
+fibers by four and relates the good-parameter set to its actual image.
+These eight conclusions support the
+[rational square-unit family](../notes/endpoint-rational-square-calibration.md).
+Its [formal scope](../notes/endpoint-rational-calibration-formalization.md)
+keeps the deleted-parameter count, CRT density, conditional-root law
+and complete expected work separate. Forward calibration does not
+acquire an inverse for a supplied residue.
+
+The library now has 374 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

@@ -1,5 +1,19 @@
 # Critical path to unconditional classical semiprime factoring
 
+The [rationally calibrated square-unit family](endpoint-rational-square-calibration.md)
+now supplies an explicit global square, rather than only eligible unit
+classes. Its calibration is $`x=tB(t),\ c=B(t)^{-2}`$ with
+$`B(t)=2t^2+2t+1`$. After trial division through eleven, at
+least $`1/16`$ of input squares admit a good parameter.
+The next operation on this branch is to find $`t`$ for a
+**supplied** $`R=B(t)^2`$, using only public data. A complete
+inverter on admitted images would give expected factoring work at most
+$`32\mu_N`$, provided its complete mean cost $`\mu_N`$
+is charged on all inputs. Choosing $`t`$ first already gives its
+root and does not preserve an independent original-root comparison.
+The quartic still contains an $`n`$-bit coefficient; a smaller
+recursive operand has not been acquired.
+
 A [square-coefficient source](endpoint-square-coefficient-source.md)
 is now acquired with polynomial mean work. Sign and unit-value arguments
 prove irreducibility for every integer coefficient of the selected sign,

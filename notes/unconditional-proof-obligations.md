@@ -1,5 +1,17 @@
 # The remaining proof obligations for unconditional factoring
 
+The [rational square-unit family](endpoint-rational-square-calibration.md)
+has a proved global square and a constant-density set of admitted input
+squares. Its remaining obligation is algorithmic: acquire a good
+$`t`$ satisfying $`(2t^2+2t+1)^2=R`$ for the supplied
+$`R`$, with complete expected work and success probability
+proved. At least $`1/16`$ of square residues admit such a
+parameter after trial division through eleven. The four-root law
+applies when the procedure uses the original $`R`$ and public
+randomness; it does not follow from first generating a parameter and
+saving its known root. A fixed polynomial degree does not shrink the
+written $`n`$-bit input.
+
 The [square-coefficient continuation](endpoint-square-coefficient-source.md)
 is fully acquired as a source: sign-based irreducibility allows the
 coefficient choice, and a public correction loop has at most two epochs

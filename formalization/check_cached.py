@@ -383,6 +383,8 @@ MODULES = (
     'EndpointPositiveIrreducibility',
     'EndpointSquareCoefficient',
     'EndpointSquareTransport',
+    'EndpointSquareCalibration',
+    'EndpointCalibrationFibers',
 )
 
 

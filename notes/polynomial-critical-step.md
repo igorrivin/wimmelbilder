@@ -1,5 +1,17 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+There is now an [explicit globally square subfamily](endpoint-rational-square-calibration.md).
+Its exact rational calibration reduces the next operation to
+$`(2t^2+2t+1)^2=R`$ for a supplied input square, with
+$`tB(t)(B(t)^2+2)`$ a unit. The good image occupies at least
+$`1/16`$ of the square residues after the fixed small-prime
+prelude. This is an existence density, not a successful inversion rate.
+The complete expected factoring cost is at most $`2\mu_N/\rho_N`$
+for an actual finite inverter with mean work $`\mu_N`$ and
+prescribed-image acquisition probability $`\rho_N`$.
+Forward rational parametrization supplies its own root and cannot
+replace that inverse operation.
+
 The [structured square-coefficient law](endpoint-square-coefficient-source.md)
 now has a complete source cost: a factor, modular certificate or field
 is returned in polynomial mean work, with at most two epochs on average.
