@@ -9,24 +9,28 @@ costs; fixed-round improvements with uncontrolled constants do not
 instantiate that criterion.
 
 The current concrete trial is the
-[source with an acquired square ideal](shared-determinant-even-ideal-source.md).
-For $N=pq$ with distinct odd primes and even $m\ge2$, it constructs
-a monic degree-$2m+1$ field, a totally positive aggregate $\gamma$,
-and an explicit invertible ideal $I$ in the written order satisfying
-$I^2=(\gamma)$. Its coefficient correction removes finite odd
-valuations at every prime, including index primes and two.
-The [Lean proof](determinant-ideal-formalization.md) establishes the
-actual ideal equality and the compatible sign correction.
+[source with an everywhere-unramified square class](shared-determinant-unramified-source.md).
+For $`N=pq`$ with distinct odd primes and even $`m\ge2`$, its
+polynomial expected construction returns a proper factor or a monic
+degree-$`2m+1`$ field and a totally positive aggregate $`\gamma`$ with an explicit
+invertible square ideal. Its quadratic algebra is unramified at all
+finite places and split at real and dyadic places. The degree-five
+case $`m=2`$ is included. The modulo-eight source and even lifts
+are acquired operations, with every failed proposal charged.
 
-The complete mean remains $\mu_{N,m}=\mathrm{poly}(n,m)$, including
-the element-square test. A positive test has conditional factor
-probability one half through the nonzero original-seed parity.
-Thus a fixed polynomial $m(n)$ and an inverse-polynomial lower bound
-on the raw element-square probability $\sigma_{N,m(n)}$ would finish
-this route. The next question concerns the remaining ideal-class
-and unit square classes under this actual source, with their
-acquisition and occurrence costs counted. The square ideal does
-not by itself provide an element square.
+The next estimate is the vanishing rate of the resulting quadratic
+character of the ordinary ideal class group under this specific law.
+The element-square test is already polynomial, and a positive test
+gives factor probability one half through the original nonzero seed
+parity. With complete mean $`\mu_{N,m}=\mathrm{poly}(n,m)`$ and
+raw vanishing probability $`\sigma_{N,m}`$, the bound is
+$`2\mu_{N,m}/\sigma_{N,m}`$ for positive $`\sigma_{N,m}`$.
+A polynomial $`m(n)`$ and an inverse-polynomial rate would finish
+this route. Odd class number is sufficient, but no frequency or
+uniform class-group distribution is supplied by the construction.
+The [Lean companion](determinant-local-square-formalization.md)
+checks the finite identities and local estimates; the class-field
+conclusion is an ordinary theorem.
 
 The first smaller-input component is now proved:
 [one planted field value](planted-point-exponent-transfer.md) costs

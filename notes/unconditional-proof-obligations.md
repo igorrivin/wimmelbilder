@@ -1,26 +1,28 @@
 # The remaining proof obligations for unconditional factoring
 
-The [square-ideal trial](shared-determinant-even-ideal-source.md)
-is fully acquired for $N=pq$ with distinct odd primes,
-at polynomial mean work $\mu_{N,m}$.
-For even $m\ge2$ it constructs a monic degree-$2m+1$ field, a
-totally positive aggregate $\gamma$, and an explicit invertible
-ideal $I$ in the written order with $I^2=(\gamma)$. Finite odd
-valuations, including at index primes and two, are removed by
-the actual coefficient prescription. No determinant factorization
-or maximal-order computation is needed.
-The element-square test and nonzero original-seed readout remain
-polynomial. The quantitative obligation is a useful lower bound for
-$\sigma_{N,m}$, the raw probability that $\gamma$ is an element square
-under this source, before the private-root comparison.
-When $\sigma_{N,m}\gt0$, repetition has expected work at most
-$2\mu_{N,m}/\sigma_{N,m}$.
-For polynomial $m(n)$, an inverse-polynomial rate would suffice;
-the broader target permits both factors within $n^{O(g(n))}$.
-The finite interpolation, coefficient prescription,
-[ideal equality and sign correction](determinant-ideal-formalization.md)
-are Lean-checked. The finite-field supply, field arithmetic, private
-law and complexity statements remain ordinary proofs.
+The [unramified-class trial](shared-determinant-unramified-source.md)
+is fully acquired for $`N=pq`$ with distinct odd primes, at
+polynomial mean work in $`(n,m)`$. For even $`m\ge2`$ it returns
+a proper factor or constructs a monic degree-$`2m+1`$ field, a totally positive aggregate
+$`\gamma`$, and an explicit invertible ideal $`I`$ with
+$`I^2=(\gamma)`$. Its quadratic algebra is unramified at all
+finite places and split at every real and dyadic place, including
+when $`m=2`$. No determinant factorization, maximal order or class
+number is required.
+
+The remaining event is that the particular ordinary class-group
+character defined by $`\gamma`$ is zero, equivalently that $`\gamma`$
+is an element square. Let $`\sigma_{N,m}`$ be its raw probability
+before the private comparison. The polynomial square test and the
+original-seed readout give expected work at most
+$`2\mu_{N,m}/\sigma_{N,m}`$ when $`\sigma_{N,m}\gt0`$.
+For polynomial $`m(n)`$, an inverse-polynomial rate suffices;
+the broader target permits both factors within $`n^{O(g(n))}`$.
+The [finite negative prescription and local estimates](determinant-local-square-formalization.md)
+are Lean-checked. Prime supply, Hensel lifting, class field theory,
+the private law and complete expected work remain ordinary proofs.
+An odd class number is sufficient, but no source-frequency theorem
+or identification of the character with $`[I]`$ is assumed.
 
 The requested next improvement is a smaller $\alpha$, potentially
 through a uniform bootstrap toward $n^{O(\log^*n)}$. The

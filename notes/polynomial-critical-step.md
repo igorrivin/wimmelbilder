@@ -7,25 +7,32 @@ states the needed uniform cost and shrinking-parameter conditions.
 The arithmetic task is to acquire such a reduction, including
 its common relation structure and every child it creates.
 
-The [square-ideal source](shared-determinant-even-ideal-source.md)
-now gives a stronger concrete trial for $N=pq$ with distinct odd primes.
-For even $m\ge2$, it acquires a prime batch, a monic field of degree
-$2m+1$, a totally positive element $\gamma$, and an explicit invertible
-ideal $I$ in the written order with $I^2=(\gamma)$. This includes
-every index prime and the prime two. The complete trial mean is
-$\mu_{N,m}=\mathrm{poly}(n,m)$; no determinant factorization or
-maximal-order computation is used. The [Lean statements](determinant-ideal-formalization.md)
-prove the actual coefficient correction, ideal equality and root signs.
+The [unramified-class source](shared-determinant-unramified-source.md)
+now gives a more specific trial for $`N=pq`$ with distinct odd primes.
+For even $`m\ge2`$ it returns a proper factor or constructs a
+monic degree-$`2m+1`$ field,
+a totally positive $`\gamma`$, and an explicit invertible ideal
+$`I`$ with $`I^2=(\gamma)`$. A paid sixteen-cell prime source,
+even CRT lifts and the negative-unit prescription make
+$`K[Z]/(Z^2-\gamma)`$ unramified at every finite place and split
+at every real and dyadic place. This already works for $`m=2`$,
+in degree five. Complete mean work is $`\mu_{N,m}=\mathrm{poly}(n,m)`$.
+No determinant factorization, maximal order or class number is acquired.
 
-The same polynomial element-square test and legal root readout apply.
-The selected original-seed parity is nonzero. Writing $\sigma_{N,m}$
-for the raw square-event probability under this new law, fresh
-repetitions cost at most $2\mu_{N,m}/\sigma_{N,m}$ when
-$\sigma_{N,m}\gt0$. The next estimate concerns the remaining element
-square class; finite odd valuations and real signs have now been
-removed by acquired operations. The ideal need not be principal, and
-even a principal ideal can leave a unit square class. No positive
-source rate is inferred from either fact.
+The remaining event is the vanishing of the particular quadratic
+character of the ordinary ideal class group determined by $`\gamma`$.
+It is equivalent to the same element-square test, and its raw
+probability under this source is $`\sigma_{N,m}`$. A positive test
+retains the nonzero original-seed parity and factor probability
+$`1/2`$, so fresh repetitions cost at most
+$`2\mu_{N,m}/\sigma_{N,m}`$ when $`\sigma_{N,m}\gt0`$.
+An odd class number is sufficient; neither the character's distribution
+nor an odd-class-number frequency is assumed. The character is not
+identified with the displayed ideal class $`[I]`$.
+The [five Lean statements](determinant-local-square-formalization.md)
+check the actual coefficient and ideal identities and finite local
+estimates. Hensel lifting, class field theory and complete source costs
+remain ordinary proofs.
 
 There is now an actual smaller-input operation. The
 [one-point field source](planted-point-exponent-transfer.md) has uniform

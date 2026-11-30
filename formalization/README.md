@@ -2476,7 +2476,15 @@ fibers, the public transcript law and the ordinary expected-work proof.
 The acquired correlation costs $n^{O(h)}$; a useful squareclass relation
 or maximal isotropic plane is not supplied by those statements.
 
-The library now has 342 theorem-bearing modules
+[DeterminantLocalSquare](Wimmelbilder/DeterminantLocalSquare.lean)
+proves the negative coefficient prescription and its ideal equality,
+the square-times-one-plus-eight factorization, and the finite
+equal-depth valuation contradiction.
+Its [scope note](../notes/determinant-local-square-formalization.md)
+separates these five statements from the ordinary local-field,
+class-field and complete-source arguments.
+
+The library now has 343 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

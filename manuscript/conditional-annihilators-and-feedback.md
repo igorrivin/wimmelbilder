@@ -32798,3 +32798,148 @@ specifies the public transcript and every rejection. Its
 checks ten finite chart, inverse, compatibility, zero-carry and
 additive-energy statements. Prime supply, the deletion estimates,
 CRT root counts and the expected-work argument remain ordinary proofs.
+
+## 398. Prescribing an everywhere-unramified square class
+
+Two further choices sharpen the square-ideal source of Section 396.
+They retain polynomial expected work and apply already when
+$`m=2`$, so the field has degree five. The result is an explicit
+quadratic algebra unramified at every finite place and split at
+every real and dyadic place.
+
+Let $`N=pq`$ for distinct odd primes, let $`m\ge2`$ be even,
+and put $`k=m-1`$ and $`d=2m+1`$. First acquire all prime
+nodes in one residue class modulo eight. This has a direct
+polynomial source proof. Under the guards
+$`N\ge2^{200}`$ and $`N\ge256n(k+1)`$, the interval
+$`(N/2,N)`$ contains at least $`N/(8n)`$ primes.
+Partition them, for the proof only, by their four square classes
+modulo $`N`$ and four odd residue classes modulo eight.
+
+A uniform prime denominator belongs to a largest cell with
+probability at least $`1/16`$. With such a denominator, each row
+still has at least one thirty-second of all interval primes available
+after excluding earlier labels. Four private roots for each eligible
+ratio give proposal probability at least $`1/(64n)`$.
+Caps of $`128n\,\mathrm{bitlength}(2k)`$ per row give complete
+epoch probability at least $`1/32`$. The same caps charge bad
+denominators too. Failing either finite guard has a polynomial
+trial-division fallback. The source therefore acquires
+
+$$
+a_i\equiv a_1\pmod8
+$$
+
+with polynomial complete mean work and all original private fibers.
+No equidistribution of primes in a prescribed progression is assumed.
+
+Next make each calibration integer even. For the already sampled
+nonzero $`\bar s_i\pmod\ell`$, choose an odd $`t_i`$ with
+
+$$
+t_i\equiv(\bar s_i-1)N^{-1}\pmod\ell,\qquad
+0\le t_i\lt2\ell,\qquad s_i=1+Nt_i.
+$$
+
+Then $`s_i`$ is even, positive, a unit modulo $`N\ell`$,
+and still has the required reduction modulo $`\ell`$.
+Use the same squared targets, interpolants $`F_*,S_*`$,
+and identity $`S_*^2=F_*+LR`$ as before.
+
+The coefficient prescription now divides $`Q-R+1`$ by $`L`$,
+with this plus sign. The actual residue correction and the
+compatible negative constant shift give
+
+$$
+F=S_*^2+LJ,\qquad J=-1+LT+MV.
+$$
+
+Every exact target, the irreducible reduction, the root modulo
+$`N`$ and its derivative unit survive. The earlier real-sign
+argument still gives total positivity of $`\gamma=L(\alpha)`$.
+The adjusted geometric sum supplies the explicit square ideal:
+if $`\gamma W=M^4`$ and $`B=1+MV+(MV)^2+(MV)^3`$,
+with polynomials evaluated at $`\alpha`$, then
+
+$$
+1=\gamma(WV^4+TB)-JB,\qquad
+I=(\gamma,S_*(\alpha))\mathbb Z[\alpha],\qquad
+I^2=\gamma\mathbb Z[\alpha].
+$$
+
+If a prime ideal divides $`\gamma`$, its rational prime divides
+$`M`$, so $`J(\alpha)\equiv-1`$ there. The equation
+$`S_*(\alpha)^2=-\gamma J(\alpha)`$ gives even valuation.
+At an odd such prime, $`-J(\alpha)`$ is a local square by
+Hensel's lemma, so $`\gamma`$ itself is a local square.
+At an odd prime not dividing $`\gamma`$, the quadratic algebra
+is étale because $`4\gamma`$ is a unit.
+
+The places above two need both cases. Put
+$`e=v_{\mathfrak p}(2)\gt0`$. If $`\mathfrak p\mid\gamma`$
+and the minimum depth $`r=\min_i v_{\mathfrak p}(\alpha-a_i)`$
+were below $`3e`$, the node congruences would force every depth
+to equal $`r`$. Since all $`s_i`$ are even,
+
+$$
+v_{\mathfrak p}(S_*(\alpha))\ge e+(m-1)r,\qquad
+mr=2v_{\mathfrak p}(S_*(\alpha)).
+$$
+
+These imply $`0\ge2e+(m-2)r\gt0`$, a contradiction.
+Consequently
+
+$$
+v_{\mathfrak p}(\gamma)\ge3me\gt2e,\qquad
+v_{\mathfrak p}(M)\ge\left(3\binom m2+m\right)e\gt2e.
+$$
+
+Thus $`v_{\mathfrak p}(J(\alpha)+1)\gt2e`$, and Hensel's
+lemma makes $`-J(\alpha)`$, and hence $`\gamma`$, a square.
+If $`\mathfrak p\nmid\gamma`$, every factor is a unit and
+
+$$
+\frac{\gamma}{(\alpha-a_1)^m}
+ =\prod_i\left(1+\frac{a_1-a_i}{\alpha-a_1}\right)
+ \in1+8\mathcal O_{K_{\mathfrak p}}.
+$$
+
+This is also a square by the same Hensel inequality.
+For $`m=2`$, the two depth bounds are $`6e`$ and $`5e`$;
+no larger-degree hypothesis is needed.
+
+It follows that a nonsquare $`\gamma`$ defines a nontrivial
+everywhere-unramified quadratic extension, with the real places
+included. Hilbert class field theory identifies it with a nonzero
+character of the ordinary ideal class group. Equivalently, the
+square event is
+
+$$
+\chi_\gamma=0,\qquad
+\chi_\gamma\in
+\mathrm{Hom}\bigl(\mathrm{Cl}(K)/2\mathrm{Cl}(K),\mathbb F_2\bigr).
+$$
+
+Odd class number is sufficient, but the construction does not
+compute a class number or sample these characters uniformly.
+The character is not identified with the displayed ideal class
+$`[I]`$, nor is principality of $`I`$ equated with an element
+square. These distinctions matter for the probability estimate.
+
+All additional coefficient lengths and acquisition costs are
+polynomial in $`(n,m)`$. The previous square test and private-root
+comparison retain conditional factor probability $`1/2`$.
+For the actual revised law, let $`\sigma_{N,m}`$ be the raw
+probability that $`\chi_\gamma=0`$, before that comparison.
+The complete mean remains $`\mu_{N,m}=\mathrm{poly}(n,m)`$,
+and repetitions cost at most $`2\mu_{N,m}/\sigma_{N,m}`$ when
+$`\sigma_{N,m}\gt0`$. A useful lower bound for this particular
+vanishing event is the remaining arithmetic target.
+
+The [source proof](../notes/shared-determinant-unramified-source.md)
+gives the complete sampler, local proof and primary Hensel and
+class-field references. The
+[Lean companion](../notes/determinant-local-square-formalization.md)
+checks five finite correction, ideal, product and depth statements.
+The local-field and class-field consequences and source costs
+remain ordinary proofs.

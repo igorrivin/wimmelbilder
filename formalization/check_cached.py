@@ -353,6 +353,7 @@ MODULES = (
     'DeterminantRealSign',
     'DeterminantIdealCorrection',
     'SplitSphereSource',
+    'DeterminantLocalSquare',
 )
 
 
