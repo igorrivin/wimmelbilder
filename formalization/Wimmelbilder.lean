@@ -345,3 +345,5 @@ import Wimmelbilder.QuadraticNormKernel
 import Wimmelbilder.QuadraticTowerBudget
 import Wimmelbilder.BalancedBlockSource
 import Wimmelbilder.NormSimpleRoot
+import Wimmelbilder.OddNormSquareDescent
+import Wimmelbilder.AdaptiveCharacterKernel

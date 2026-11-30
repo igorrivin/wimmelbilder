@@ -358,6 +358,8 @@ MODULES = (
     'QuadraticTowerBudget',
     'BalancedBlockSource',
     'NormSimpleRoot',
+    'OddNormSquareDescent',
+    'AdaptiveCharacterKernel',
 )
 
 

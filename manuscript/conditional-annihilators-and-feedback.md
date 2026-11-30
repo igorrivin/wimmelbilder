@@ -33148,3 +33148,120 @@ original-root corrections. The
 [Lean companion](../notes/balanced-block-formalization.md)
 checks five finite algebra, ideal and sign statements. The source law,
 local-field consequences and total expected-work proof are ordinary.
+
+## 401. The entire square kernel in an arbitrary supplied number field
+
+Supply a monic irreducible $`f\in\mathbb Z[X]`$ of degree $`D`$,
+$`K=\mathbb Q(\alpha)`$, and $`k`$ nonzero atoms in its rational power
+basis. Let $`A,B`$ bound the defining and atom descriptions, including
+degree and list length, and put $`s=v_2(D)`$. There is an unconditional
+Las Vegas algorithm acquiring the entire binary square-product kernel
+and an exact root of each literal basis product. Its complete expected
+bit work is
+
+$$
+ \mathrm{poly}(D!,A,B,k+1)[C(k+s+2)]^{O(s)}.
+$$
+
+For odd degree the direct reader has the stronger bound
+
+$$
+                 (D!)^{O(1)}\mathrm{poly}(A,B,k+1).
+$$
+
+All exponents in the polynomial factors are absolute. No integer
+factorization, maximal order, class group, fundamental units or GRH is
+an input. Negative answers and all prime-generation trials are charged.
+
+In odd degree, first acquire the rational kernel of the actual atom
+norms by gcd-free refinement. Every true square parity survives. For
+a retained nonsquare product $`\gamma`$, its norm is square and
+$`L=K(\sqrt\gamma)`$ has no quadratic rational subfield: a nonsquare rational
+$`c`$ gaining a root in this extension would give
+$`N(\gamma)/c^D\in\mathbb Q^{\times2}`$, forcing $`c`$ square because
+$`D`$ is odd. Stark's theorem therefore bounds the possible exceptional
+zero with the explicit factorial-in-degree gap. The effective
+Lagarias--Odlyzko estimate then supplies a dyadic interval of polynomial
+bit length in $`(D!),A,B,k`$ containing a paid supply of inert degree-one
+prime ideals.
+
+Sample rational integers in that interval, test primality exactly and
+factor the written defining polynomial modulo each admitted prime.
+Inspect all residue factors. Exclude one computed bad-prime integer,
+without factoring it, so every atom is a unit in every written residue
+field. Euler square characters give binary rows which annihilate every
+true square parity. A witness row cuts the selected nonsquare vector
+and reduces the candidate dimension. There are at most $`k`$ cuts and
+$`O(k^2)`$ global square tests. Testing the final generating basis
+certifies equality with the entire true kernel. The reader never scans
+$`2^k`$ subsets.
+
+For general degree, explicitly construct the normal closure $`M`$ and
+its full group $`G`$, with $`[M:\mathbb Q]\le D!`$. Let
+$`H=\mathrm{Gal}(M/K)`$. Construct a Sylow two-subgroup $`T`$ of $`H`$
+and a containing Sylow two-subgroup $`S`$ of $`G`$, using the explicit
+group table. Put $`E=M^T`$ and $`F=M^S`$. Then
+
+$$
+ [E:K]\text{ and }[F:\mathbb Q]\text{ are odd},
+ \qquad [E:F]=2^s.
+$$
+
+The subgroup chain from $`T`$ to $`S`$ acquires a proper quadratic tower
+from $`F`$ to $`E`$. Odd extension preserves the complete original
+kernel. If $`q=[E:K]`$ and $`\beta^2=\gamma\in K^\times`$, the literal
+root pullback is
+
+$$
+       \beta_K=\frac{N_{E/K}(\beta)}{\gamma^{(q-1)/2}},
+                         \qquad \beta_K^2=\gamma.
+$$
+
+The norm is computed by a relative multiplication determinant; normality
+of $`E/K`$ is unnecessary. Run the complete two-pass tower reader on
+these embedded atoms, using the following odd-field base reader.
+
+The acquired normal $`M`$ controls the base field $`F`$ without applying
+another factorial to its possibly large degree. An effectively computed
+$`B_M\ge1+\log|\Delta_M|`$ gives a real-zero gap
+$`1/(4B_M)`$ for $`\zeta_F`$: a closer zero would be simple in
+$`\zeta_M`$ and, by Stark's field-occurrence theorem, force a quadratic
+rational subfield inside odd-degree $`F`$. For
+$`L=F(\sqrt\gamma)`$, apply the signed prime-ideal theorem separately
+to $`F`$ and $`L`$. On a dyadic interval, the extension's exceptional
+term has the favorable negative sign. The difference
+$`\psi_F-\tfrac12\psi_L`$ cancels split primes and retains inert odd
+powers. Deleting higher powers, residue degrees and bad support gives
+raw rational-integer separating probability
+$`\Omega(1/(r\log x))`$, where $`r=[F:\mathbb Q]`$ and $`\log x`$ is
+polynomial in the acquired input, $`r`$ and $`B_M`$.
+
+The field construction is paid within $`\mathrm{poly}(D!,A)`$ work.
+Integral primitive generators stay bounded linear combinations of the
+original roots. Temporary adjunction bases, integral trace-power
+fixed-field bases and a bounded primitive-generator search have uniform
+conjugate bounds. One global integer trace-Gram estimate in $`M`$
+converts intrinsic heights into rational coordinate lengths, including
+every intermediate root. At most $`2^{s+1}-1\le2D`$ reader calls occur,
+with height envelope $`[C(k+s+2)]^s\mathrm{poly}(D!,A,B)`$. This proves
+the displayed complete bound, including final norm pullback.
+
+For polynomial external input bounds, the general acquired-input cost is
+
+$$
+ \exp(O(D\log(D+1)))\,n^{O(\log(D+1))}.
+$$
+
+Consequently $`D=2^{O(\log^{\ast}n)}`$ fits
+$`n^{O(\log^{\ast}n)}`$ work. The direct odd-degree reader is polynomial
+in $`n`$ when $`D\log(D+1)=O(\log n)`$.
+
+The [complete ordinary proof](../notes/number-field-square-kernel.md)
+includes field construction, analytic prime supply, all exact arithmetic
+and the expected-work calculation. The
+[formal companion](../notes/number-field-kernel-formalization.md)
+checks six actual norm-descent and seven finite-character statements.
+It does not formalize the analytic estimates or the complete machine
+cost. The theorem still requires acquired atoms, a retained private-root
+law, legal specialization and a useful-parity probability for factoring.
+No complete factoring exponent improves here.

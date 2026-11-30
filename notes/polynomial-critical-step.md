@@ -7,6 +7,22 @@ states the needed uniform cost and shrinking-parameter conditions.
 The arithmetic task is to acquire such a reduction, including
 its common relation structure and every child it creates.
 
+The [entire square kernel](number-field-square-kernel.md) can now be
+acquired for any supplied number field, with exact basis roots and
+complete expected work
+$`\mathrm{poly}(D!,A,B,k+1)[C(k+s+2)]^{O(s)}`$, where $`s=v_2(D)`$.
+The odd-degree direct reader costs
+$`(D!)^{O(1)}\mathrm{poly}(A,B,k+1)`$. Explicit field constructions,
+separating-prime trials and negative answers are included; there is
+no $`2^k`$ subset scan. Polynomial external inputs and
+$`D=2^{O(\log^{\ast}n)}`$ fit the slowly growing reader budget.
+Thus this kernel computation need not be left as an interface for
+slow-degree sources. The remaining arithmetic estimate must still
+supply a nonzero useful relation under their actual law.
+The [Lean scope](number-field-kernel-formalization.md) checks six
+actual norm-descent and seven finite-character statements; the
+complete algorithm, analytic prime supply and bit costs are ordinary.
+
 For $`N=pq`$ with distinct odd primes, the
 [balanced two-block source](balanced-two-block-unramified-source.md)
 now acquires two unramified classes in the same degree-thirteen field

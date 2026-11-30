@@ -1,5 +1,19 @@
 # The remaining proof obligations for unconditional factoring
 
+The [complete number-field square-kernel theorem](number-field-square-kernel.md)
+now supplies the reader for arbitrary acquired atoms: in degree $`D`$,
+with written bounds $`A,B`$, $`k`$ atoms and $`s=v_2(D)`$, its complete
+expected cost is $`\mathrm{poly}(D!,A,B,k+1)[C(k+s+2)]^{O(s)}`$.
+For odd degree the direct bound is
+$`(D!)^{O(1)}\mathrm{poly}(A,B,k+1)`$. Every field construction,
+negative answer and prime-generation trial is paid, and exact basis
+roots are returned without enumerating subsets. Polynomial external
+inputs with $`D=2^{O(\log^{\ast}n)}`$ fit the slowly growing budget.
+The [thirteen finite and algebraic Lean statements](number-field-kernel-formalization.md)
+do not assert the ordinary analytic or bit-cost proof. The factoring
+obligation is still a proved useful-parity rate for the actual acquired
+source, together with its private law and legal specialization.
+
 For $`N=pq`$ with distinct odd primes, the
 [balanced two-block construction](balanced-two-block-unramified-source.md)
 now returns a factor or acquires two unramified classes in one

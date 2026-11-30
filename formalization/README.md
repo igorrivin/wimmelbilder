@@ -2517,7 +2517,25 @@ separates these algebraic claims from the ordinary canonical-menu,
 coefficient-height, private-law and recurrence arguments. No useful
 source rate or complete factoring recurrence is supplied.
 
-The library now has 347 theorem-bearing modules
+[OddNormSquareDescent](Wimmelbilder/OddNormSquareDescent.lean)
+proves six actual norm and scalar-square descent statements. An odd-degree
+extension creates no new scalar square classes, with the explicit root
+$`N(\beta)/\gamma^r`$ in degree $`2r+1`$. A square-norm quadratic
+adjunction over such an extension also preserves original-base scalar
+square classes, including zero. The norm is Mathlib's multiplication
+determinant, not an assumed oracle.
+[AdaptiveCharacterKernel](Wimmelbilder/AdaptiveCharacterKernel.lean)
+proves seven statements for actual linear-character cuts: truth
+preservation, strict witness cuts, dimension charges, finite termination
+in the original label dimension, and a stopping span certificate.
+The [scope note](../notes/number-field-kernel-formalization.md) separates
+these thirteen statements from the ordinary complete number-field
+kernel algorithm, explicit closure and fixed-field construction, height
+control, analytic prime supply and expected bit-cost theorem. Supplied
+atoms of sufficiently slowly growing degree can be read within the
+slowly growing target budget; a useful source relation is still needed.
+
+The library now has 349 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

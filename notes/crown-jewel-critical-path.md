@@ -8,6 +8,21 @@ requires a shrinking arithmetic parameter and uniform conditional
 costs; fixed-round improvements with uncontrolled constants do not
 instantiate that criterion.
 
+The [complete number-field reader](number-field-square-kernel.md)
+now acquires the entire binary square-product kernel of supplied atoms,
+with exact roots and no subset enumeration. For degree $`D`$, written
+field/atom bounds $`A,B`$, $`k`$ atoms and $`s=v_2(D)`$, complete expected
+work is $`\mathrm{poly}(D!,A,B,k+1)[C(k+s+2)]^{O(s)}`$.
+Odd degree has direct cost $`(D!)^{O(1)}\mathrm{poly}(A,B,k+1)`$.
+All field construction, prime trials and negative answers are paid.
+With polynomial external inputs and $`D=2^{O(\log^{\ast}n)}`$, the
+reader fits $`n^{O(\log^{\ast}n)}`$ work. This removes the restriction
+to a supplied quadratic tower; it does not acquire atoms or a nonzero
+useful parity under a factoring source. The
+[formal scope](number-field-kernel-formalization.md) separates thirteen
+norm and finite-character claims from the ordinary full algorithm,
+analytic estimates and bit-cost theorem.
+
 The [exact norm-bootstrap audit](balanced-norm-bootstrap-audit.md)
 now gives a concrete check on the proposed next operation. The complete
 conic square criterion has polynomial written certificates, but its
