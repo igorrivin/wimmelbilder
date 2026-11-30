@@ -376,3 +376,4 @@ import Wimmelbilder.JointParameterLedger
 import Wimmelbilder.FactoredClassSource
 import Wimmelbilder.ConductorEulerBound
 import Wimmelbilder.PrimeDivisorCutoff
+import Wimmelbilder.ConicPrimitiveReadout

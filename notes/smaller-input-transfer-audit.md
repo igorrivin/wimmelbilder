@@ -164,6 +164,41 @@ $$
                            (U/z)^2=a\pmod N.
 $$
 
+There is a factor-or-root version without squarefreeness. More generally
+suppose the supplied primitive point satisfies
+
+$$
+u=Ax+By,\qquad
+u^2+mNy^2=Cz^2,\qquad
+\gcd(A,N)=\gcd(m,N)=\gcd(x,y)=1,\qquad N>1.
+$$
+
+Compute $`g=\gcd(z,N)`$. If $`g=1`$, an extended-gcd inverse
+gives $`(u/z)^2=C\pmod N`$. If $`1<g<N`$, it is already
+a proper factor. It remains to handle $`g=N`$.
+Then $`N\mid z`$ and the conic gives $`N\mid u^2`$,
+so $`d=\gcd(u,N)>1`$. If $`d=N`$ as well, writing
+$`u=Nu_0`$ and $`z=Nz_0`$ gives
+
+$$
+my^2=N(Cz_0^2-u_0^2).
+$$
+
+Since $`m`$ is coprime to $`N`$, we obtain $`N\mid y^2`$.
+Any prime divisor of $`N`$ then divides both $`y`$ and
+$`u`$, hence also $`x`$, contradicting primitivity.
+Thus $`1<d<N`$ in this last branch. The two gcds give a proper
+factor or an invertible denominator for every $`N>1`$.
+
+The two
+[Lean readout theorems](../formalization/Wimmelbilder/ConicPrimitiveReadout.lean)
+derive these actual gcd alternatives and the residue-ring root identity.
+Their [scope and checks](conic-primitive-readout-formalization.md) keep
+point acquisition separate. The operations have polynomial cost in the
+written point and equation; no bound on the cost of finding that point
+is inferred. This also covers the known multipliers in the
+[arbitrary-order source](all-order-class-source.md).
+
 For an odd positive denominator $`z`$, the supplied point gives a particularly
 simple polynomial halving construction. Complete $`(x,y)`$
 to a determinant-one basis. The transformed
@@ -216,3 +251,9 @@ construction: change the norm source so that useful prime-ideal support
 is actually shared, or acquire a conic certificate independently of
 the supplied half using a proved smaller-input operation. The inspected
 norm-factorization and conic-reduction steps alone supply neither.
+
+The separate [factored-norm disclosure calculation](factored-norm-disclosure.md)
+tests whether the saved source's already-factored norm can supply a
+useful partial certificate. Its reconstruction has polynomial mean
+work, but its actual alternative-half probability is too small.
+That source-specific count stays in the working notes.

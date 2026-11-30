@@ -2770,7 +2770,16 @@ keeps the class-number, local-root, sampling and expected-work proofs
 separate. The source pays for arbitrary composite inputs and short
 public coefficients; it does not acquire a class half.
 
-The library now has 378 theorem-bearing modules
+[ConicPrimitiveReadout](Wimmelbilder/ConicPrimitiveReadout.lean) proves
+the actual denominator-gcd alternatives for a primitive integral conic
+point, without assuming squarefreeness of the modulus. Its second
+theorem gives the residue root from a denominator inverse.
+The [readout proof](../notes/smaller-input-transfer-audit.md#2-class-halving-the-short-coefficient-is-not-the-missing-certificate)
+and [formal scope](../notes/conic-primitive-readout-formalization.md)
+separate this polynomial written-input operation from acquiring the
+point or a new class half.
+
+The library now has 379 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

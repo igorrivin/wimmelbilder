@@ -389,6 +389,7 @@ MODULES = (
     'FactoredClassSource',
     'ConductorEulerBound',
     'PrimeDivisorCutoff',
+    'ConicPrimitiveReadout',
 )
 
 

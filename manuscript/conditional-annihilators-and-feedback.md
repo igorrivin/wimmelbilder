@@ -34617,3 +34617,21 @@ arithmetic task is to acquire the independent class half. The
 preparation bound
 $`\mathrm{poly}(n)+3\mathcal T_A(n/2+O(n/\log n))`$
 does not itself supply a recurrence for complete factorization.
+
+The conic route also has a readout valid without squarefreeness. From
+a supplied primitive point
+
+$$
+u=Ax+By,\qquad u^2+mNy^2=Cz^2,
+\qquad \gcd(A,N)=\gcd(m,N)=1,
+$$
+
+two gcds return either a proper factor or a unit denominator.
+Indeed, if $`N\mid z`$, then $`N\mid u^2`$; having
+$`N\mid u`$ as well would force $`N\mid y^2`$, contradicting
+primitivity of $`x,y`$. A unit denominator gives
+$`(u/z)^2=C\pmod N`$. The two
+[Lean readout theorems](../notes/conic-primitive-readout-formalization.md)
+derive the gcd alternatives and the actual residue-ring identity.
+They do not acquire the point, whose cost remains part of the
+class-halving task.
