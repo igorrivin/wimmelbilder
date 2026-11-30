@@ -7,7 +7,26 @@ The unconditional polynomial expected factoring theorem is not yet proved.
 The [detailed critical path](crown-jewel-critical-path.md) retains
 the earlier alternatives and their derivations.
 
-The minimal certificate is public $(e,d)$ with some odd $e_i$ and
+The sufficient event has been weakened to
+[capture at either prime](slow-growth-one-sided-annihilator.md).
+The saved-root/gcd procedure gives success at least half the
+raw union probability, without local independence. For a
+complete mean $\mu_N$ and union rate $\pi_N$, the immediate
+$n^{O(g(n))}$ target is
+$\log\mu_N+\log(1/\pi_N)=O(g(n)\log n)$.
+Joint odd annihilation is therefore not a required event.
+
+The [character theorem](odd-order-curve-frequency.md) does
+prove joint odd-order eligibility at rate at least $1/64$ and
+existence of an odd annihilator $m<N$. The scalar is not acquired.
+For the explicit odd smooth-order multiple, a one-prime
+smoothness rate under the actual source is still needed;
+an alternative generator must provide its own paid capture law.
+The [parameter-degree count](prescribed-point-division-polynomials.md)
+rules out frequent joint admission from small numerical scalar
+menus, not all short-encoded or one-prime methods.
+
+A sufficient certificate at both primes is public $(e,d)$ with some odd $e_i$ and
 $d^2=\prod_iR_i^{e_i}$, preserving the complete conditional private
 root fibers. Polynomial bit lengths suffice for its verification
 and the probability-$1/2$ comparison. Cubic interpolation is a

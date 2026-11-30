@@ -1,5 +1,35 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+The current sufficient target is
+[one-prime capture](slow-growth-one-sided-annihilator.md).
+For a public proposal $d$ and a fresh saved square $R=h^2$,
+first test $\gcd(d^2-R,N)$. A root modulo one prime gives a
+factor directly; a root modulo both gives probability $1/2$
+by comparison with the saved $h$. In the elliptic implementation,
+an odd scalar need annihilate $P$ at only one prime.
+Writing $\pi_N$ for that raw union event and $\mu_N$ for the
+complete trial mean, the bound is $P(n)+2\mu_N/\pi_N$.
+
+The intermediate target $n^{O(g(n))}$, including
+$g(n)=1+\log_2^*n$, permits
+$\log\mu_N+\log(1/\pi_N)=O(g(n)\log n)$.
+The explicit odd smooth-order multiple in the linked program has
+polynomial cost in $(n,L)$, so $L=n^{O(g(n))}$ fits this allowance.
+Its one-prime smooth-order rate is not proved. No improved
+annihilator generator with the required paid rate has yet been
+acquired; specifying this schedule does not lower the complete bound.
+
+One source question is now settled. The
+[character count](odd-order-curve-frequency.md) proves odd order
+at both primes with probability at least $1/64$, and an odd
+annihilator below $N$ exists on that event. This is not a gate
+the algorithm must recognize. The
+[division-polynomial theorem](prescribed-point-division-polynomials.md)
+shows why small numerical scalars do not exploit it: an adaptive
+output $m\le M$ has joint-annihilation probability at most
+$M^5/(16N)$ under raw coefficient sampling. Large scalars represented
+in binary, and one-prime factor exits, are distinct questions.
+
 The endpoint can be stated without a number field. For saved
 $h_i^2=R_i$, publicly acquire a unit $d$ and integer exponents $e_i$
 with some $e_i$ odd such that

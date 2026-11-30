@@ -31583,3 +31583,179 @@ $2\mu_N/\rho_N$, including all rejected candidates. Bounding this
 ratio for an actual public annihilator procedure is the remaining
 positive estimate. Nonsingularity alone supplies no odd-order or
 smooth-order probability.
+
+## 383. Odd point order has a uniform positive frequency
+
+The odd-order condition in the prescribed-point family has a
+constant lower bound. Trial division through eleven leaves
+$p,q\ge13$. At a prime $\ell$, let $\chi$ be the quadratic
+character and write $\Delta=A^2-4B$. The sufficient local event is
+
+$$
+                            \chi(B)=\chi(\Delta)=-1.
+$$
+
+Here $(0,0)$ is the only nonidentity two-torsion point. Translation
+by it sends $x$ to $B/x$, reversing the sign of $\chi(x)$.
+The doubling formula puts every finite nonidentity double at a
+square abscissa. The positive-sign set and doubling image both
+have half the group order, so they coincide. The two-torsion point
+is not a double; consequently the two-primary subgroup has order
+two, and the doubling image is the odd-order subgroup.
+Since $R$ is a square, $P=(R,1)$ belongs to that subgroup.
+
+This event can be counted for every fixed $R$, including exceptional
+parameters. Let $I_\ell(R)$ count its coefficient values. The sums
+$\sum_A\chi(B)=0$ and $\sum_A\chi(\Delta)=-1$ are elementary.
+If $R^3\ne1$, the cubic $B\Delta$ is separable. Its zeros contribute
+no erroneous indicator weight: a zero of either factor makes the
+other a nonzero square. Hasse therefore gives
+
+$$
+ I_\ell(R)=\frac{\ell+1+\sum_A\chi(B\Delta)}4
+                \ge\frac{\ell+1-2\sqrt\ell}{4}\ge\frac\ell8.
+$$
+
+If $R^3=1$, then $B\Delta=-RA^2(A+4R)$. The character sum is
+$-\chi(-1)$, and the common zero $A=0$ contributes one correction.
+Thus $I_\ell(R)=(\ell-\chi(-1))/4\ge\ell/8$ in this case as well.
+The literal torsion translation and common-zero-corrected finite
+count are [Lean-checked](../notes/odd-order-character-count-formalization.md);
+the group and Hasse arguments are ordinary.
+
+Uniform $A\bmod N$ has independent local residues. Hence odd
+order at both primes occurs with probability at least $1/64$.
+The sufficient event already passes the nonsingularity test, so
+the same lower bound holds after its reference rejection sampling.
+On this event each local point order is less than its prime:
+it is at most half the elliptic group order, and Hasse bounds
+that half strictly below $\ell$. An odd common annihilator
+$m=\mathrm{lcm}(o_p,o_q)<N$ therefore exists.
+
+The [full count](../notes/odd-order-curve-frequency.md) is uniform
+in the fixed saved square and preserves its full root fiber.
+It proves frequent existence of a short certificate. It does
+not give the program either point order or their least common
+multiple.
+
+## 384. Exact parameter degree distinguishes small scalars from short scalars
+
+Let $\Psi_m(A)$ be the division polynomial evaluated at the
+prescribed point. Translate $x=R+X$, putting
+$D=A+3R$ and $C=RD+R^{-1}-R^2$. The curve becomes
+$y^2=X^3+DX^2+CX+1$ and the point is $(0,1)$. Its initial values are
+
+$$
+ \Psi_1=1,\quad \Psi_2=2,\quad
+ \Psi_3=4D-C^2,\quad \Psi_4=4(4DC-C^3-8).
+$$
+
+The division-polynomial recurrences give, for every odd $m$,
+
+$$
+ \deg_A\Psi_m=\frac{m^2-1}{4},\qquad
+ \mathrm{lc}_A(\Psi_m)=(-1)^{(m-1)/2}R^{(m^2-1)/4}.
+$$
+
+In the recurrence for $\Psi_{2j+1}$, one summand has degree
+$j(j+1)$ and the other degree $j(j+1)-3$; parity decides which
+one is larger. Their leading terms cannot cancel. The even
+recurrence supplies the complementary degree bound and, in
+characteristic zero, leading coefficient
+$(-1)^{m/2-1}mR^{(m^2-4)/4}$. The odd leading coefficient
+remains a unit at every odd prime, even when that prime divides
+$m$. Thus the parameter degree survives those reductions.
+
+For a fixed odd $m$ and uniform $A\bmod N$, the probability
+of nonsingularity and annihilation at both primes is consequently
+at most $(m^2-1)^2/(16N)$. A menu fixed before $A$ pays the
+sum of these bounds. Any adaptive choice with numerical output
+$1\le m\le M$ therefore has raw joint-admission probability
+at most $M^5/(16N)$. Conditioning on the actual nonsingularity
+gate costs at most $25/4$.
+
+These bounds concern numerical scalar ranges. Testing an acquired
+scalar still takes polynomial work in its bit length; neither a
+dense polynomial expansion nor enumeration of all smaller scalars
+is necessary. At $m=3$ the exact identity is
+
+$$
+ R^2\Psi_3(A)=4R^3-[R^2(A+2R)-1]^2.
+$$
+
+Acquiring a root coefficient already gives a public square root
+of $R$. The [degree proof](../notes/prescribed-point-division-polynomials.md)
+states the full recurrences, reductions and source conditioning.
+It excludes no general method for acquiring large scalars with
+short encodings, and it does not bound earlier proper-gcd exits.
+
+## 385. One-prime capture is the sufficient acquisition target
+
+The acquisition target can be weaker than a square certificate
+at both primes. For a fresh saved unit root $h^2=R$ with its
+full conditional four-element fiber, let a public procedure propose
+$d$. Compute $c=\gcd(d^2-R,N)$. A proper $c$ factors immediately.
+If $c=N$, the comparison $\gcd(h-d,N)$ succeeds with probability
+$1/2$. Thus a public root modulo either prime suffices, with
+success at least half its raw capture probability. All proposal,
+verification and comparison work must be included in the cost.
+
+The elliptic source gives a concrete instance of this weaker target.
+Use an unrestricted fresh square $R$, choose the coefficient $A$,
+and pass the nonsingularity gate. Let a public procedure return
+an odd scalar $m$, or a factor or failure. Define $H_\ell$ at
+the moment the procedure returns $m$ by $[m]P=O$ at $\ell$;
+later factor exits during scalar verification remain in this event.
+Put $\pi_N=\Pr(H_p\cup H_q)$ on the raw complete trial.
+
+On exactly one local annihilation, the gcd-tested scalar algorithm
+must return a proper factor: its no-factor states are affine at
+both primes or the identity at both, so it cannot finish with
+the required mismatch. On two local annihilations it returns
+a factor or the public square root from Section 382. Consequently
+
+$$
+ \Pr(\text{trial succeeds})
+   \ge\Pr(H_p\mathbin\triangle H_q)
+           +\tfrac12\Pr(H_p\cap H_q)
+   \ge\tfrac12\pi_N.
+$$
+
+No independence of the local events is used. Fresh trials, with
+complete mean work $\mu_N$, give
+
+$$
+                       \mathbb E T_N\le P(n)+\frac{2\mu_N}{\pi_N},
+$$
+
+where $P$ pays preprocessing. A target $n^{O(g(n))}$ therefore
+requires only
+$\log\mu_N+\log(1/\pi_N)=O(g(n)\log n)$.
+For example $g(n)=1+\log_2^*n$ permits both the cost exponent
+and the inverse-probability exponent to grow at that rate.
+Polynomial cost per attempt is not imposed separately.
+
+One explicit schedule uses
+
+$$
+ M_{L,N}=\prod_{\substack{r\le L\\r\ \mathrm{odd\ prime}}}
+                              r^{\lfloor\log_r N\rfloor}.
+$$
+
+Sieving and integer powering construct it with $O(nL)$ bits.
+Its construction and scalar verification have cost polynomial
+in $(n,L)$. Every odd local point order below $N$ with prime
+factors at most $L$ divides it. That order bound follows already
+from the elementary point count and rational two-torsion:
+the even group order is at most $2\ell$, so its odd part is
+at most $\ell<N$.
+
+Taking $L=n^{O(g(n))}$ fits the proposed work allowance. The
+remaining rate for this specific schedule is that the global
+nonsingularity gate passes and at least one local point order
+is odd and $L$-smooth, with raw probability
+$n^{-O(g(n))}$ under the actual coefficient source. Section 383
+proves no smooth-order estimate. A different public generator
+may avoid smoothness; it must still pay its complete work and
+capture rate. The [complete one-prime program](../notes/slow-growth-one-sided-annihilator.md)
+states the fresh-root, stopping and cost conditions.

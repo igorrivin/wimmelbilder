@@ -2336,7 +2336,14 @@ doubling formula. Its
 [scope note](../notes/odd-annihilator-certificate-formalization.md)
 keeps odd-annihilator acquisition and the probability law separate.
 
-The library now has 317 theorem-bearing modules
+[OddOrderCharacterCount](Wimmelbilder/OddOrderCharacterCount.lean)
+checks the literal torsion translation and the finite sign count
+including the common-zero correction. Its
+[scope note](../notes/odd-order-character-count-formalization.md)
+separates these identities from the group, Hasse and probability
+arguments.
+
+The library now has 318 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

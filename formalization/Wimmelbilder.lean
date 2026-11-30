@@ -315,3 +315,4 @@ import Wimmelbilder.ConicCubicSource
 import Wimmelbilder.ManyAnchorCubic
 import Wimmelbilder.JointSquareFeedback
 import Wimmelbilder.OddAnnihilatorCertificate
+import Wimmelbilder.OddOrderCharacterCount

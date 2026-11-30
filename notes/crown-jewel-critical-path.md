@@ -1,6 +1,24 @@
 # Critical path to unconditional classical semiprime factoring
 
-The shortest endpoint is a public square-root certificate for an
+The active acquisition target is now
+[one-prime capture at a paid rate](slow-growth-one-sided-annihilator.md).
+A public square-root proposal at either prime suffices through
+a gcd and the existing saved-root comparison. The elliptic
+implementation likewise needs an odd annihilator at only one
+prime, with raw union probability $\pi_N$ and complete trial
+mean $\mu_N$. The bound is $P(n)+2\mu_N/\pi_N$; the nearer
+$n^{O(g(n))}$ target allows the sum of its two logarithmic
+charges to be $O(g(n)\log n)$.
+
+The [odd-order count](odd-order-curve-frequency.md) closes
+eligibility for a constant fraction of the existing curve draws.
+It supplies short existence, not the annihilator. The concrete
+odd smooth-order schedule fits $L=n^{O(g(n))}$ work allowances,
+but has no proved one-prime rate of the required size.
+This is the next positive acquisition estimate to improve or
+replace; no new complete factoring bound is claimed.
+
+The joint square-root interface remains available for an
 odd-incidence product of saved squares, with their full conditional
 private fibers retained. The [focused roadmap](polynomial-critical-step.md)
 states this interface directly; it permits exponents of polynomial

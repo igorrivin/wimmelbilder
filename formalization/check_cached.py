@@ -328,6 +328,7 @@ MODULES = (
     'ManyAnchorCubic',
     'JointSquareFeedback',
     'OddAnnihilatorCertificate',
+    'OddOrderCharacterCount',
 )
 
 
