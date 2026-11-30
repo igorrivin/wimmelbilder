@@ -33356,3 +33356,87 @@ shared-rank budget still contains $`B=\exp(\Theta(n/d))`$ rows;
 this is a cost in that proof, not a lower bound on other methods.
 Lowering the complete factoring exponent requires a source composition
 which also reduces that cost.
+
+## 403. Short prime clusters and two classes in degree seven
+
+For $`N=pq`$ with distinct odd primes and
+$`n=\mathrm{bitlength}(N)`$, there is a polynomial-mean source-or-factor
+operation returning three distinct known primes
+
+$$
+ v,u_1,u_2\in(N/2,N),\qquad u_i=v+\delta_i,
+ \qquad 0\lt\delta_i\le512n^2,
+ \qquad\delta_i\equiv0\pmod8.
+$$
+
+The retained roots $`h_i^2=u_i/v\bmod N`$ are independent and uniform
+on their complete fibers conditional on the public transcript. All
+three pair differences are polynomially bounded integers; their full
+prime-factor records are acquired in polynomial work.
+
+The actual sampler chooses distinct allowed offsets and a private
+uniform residue $`t`$, then uses the conic chart with denominator
+$`\delta_1t^2-\delta_2`$. Every eligible public prime triple has
+exactly sixteen accepted chart preimages. Partitioning a largest
+quadratic-character and residue cell into short bins gives raw
+acceptance at least $`1/(49152n^3)`$. This count uses the global
+dyadic prime count and a finite cubic-moment inequality; no prime-tuple
+estimate in every short interval is needed. Preprocessing, every gcd,
+failed primality test and rejected chart parameter are paid.
+
+Set $`a_0=0,a_i=\delta_i,g=-v`$ and
+$`L=\prod_{i=0}^2(X-a_i)`$. Acquire a small auxiliary prime $`\ell`$
+avoiding $`2N\delta_1\delta_2(\delta_1-\delta_2)`$. A monic quartic
+$`\bar Q`$ has $`1+\bar L\bar Q`$ irreducible over
+$`\mathbb F_\ell`$ with probability at least $`1/14`$ for
+$`\ell>10^4`$. Lift its quotient and remainder to obtain
+
+$$
+                   F=C^2+L(1+LT+CV),\qquad \deg F=7.
+$$
+
+Here $`T`$ is monic linear, $`\deg V\le2`$, and the explicit odd
+calibration $`C\equiv1\bmod2\ell N\delta_1\delta_2|\delta_1-\delta_2|`$
+is large enough for the real-sign bound. It has polynomial bit length
+and is never factored. Two coefficient corrections give
+$`F(g)=0,F'(g)=1\bmod N`$, preserving the exact targets
+$`F(a_i)=C^2`$, monicity and auxiliary irreducibility.
+
+In $`K=\mathbb Q(\alpha)`$, put $`x_i=\alpha-a_i`$. Euclid and
+monic division acquire explicit ideals in the written order satisfying
+
+$$
+                       (x_i,C)^2=(x_i).
+$$
+
+The identities also prove even valuations at every finite prime,
+including index primes. The atoms are dyadic units, and the node
+congruences make every ratio $`x_i/x_j`$ a dyadic square. The chosen
+calibration gives $`F>0`$ throughout the node hull, so the two products
+
+$$
+                 \gamma_1=x_0x_1,\qquad\gamma_2=x_0x_2
+$$
+
+are totally positive. Their quadratic algebras are everywhere
+unramified and split at all real and dyadic places. Their public images
+are $`v^2R_1,v^2R_2`$, giving independent original seed incidences.
+Three polynomial square tests acquire their entire binary kernel.
+An integral square root has legal trace-dual readout because
+$`F'(g)=1\bmod N`$; no unverified rational denominator is inverted.
+
+For useful kernel dimension $`r\in\{0,1,2\}`$, comparisons succeed
+with probability $`1-2^{-r}`$. Thus complete mean trial work
+$`\mu_N=\mathrm{poly}(n)`$ and raw probability
+$`\tau_N=\Pr(r>0)>0`$ give expected repetition at most
+$`2\mu_N/\tau_N`$. A useful lower bound for this particular
+$`\tau_N`$ remains to be proved; no complete exponent change follows
+from the source alone.
+
+The [cluster proof](../notes/short-prime-cluster-source.md) and
+[field construction](../notes/clustered-square-ideal-source.md) give
+the full algorithms, laws and costs. The
+[formal scope](../notes/clustered-source-formalization.md) checks
+fifteen conic-chart and five actual structured-form and ideal
+statements. Prime supply, local-field arguments and expected bit work
+are ordinary proofs.

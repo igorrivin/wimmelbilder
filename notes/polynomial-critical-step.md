@@ -1,7 +1,20 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+The [clustered prime source](short-prime-cluster-source.md) now pays
+the acquisition of two original saved seeds with polynomially short,
+fully factored pair determinants. Its modulo-eight version supplies
+[two everywhere-unramified classes in degree seven](clustered-square-ideal-source.md)
+at polynomial complete mean work, with all sixteen private root
+choices retained. Their complete useful kernel needs only three
+polynomial square tests. If its nonzero probability under this exact
+law is $`\tau_N>0`$, fresh repetition costs at most
+$`2\mu_N/\tau_N`$, where $`\mu_N=\mathrm{poly}(n)`$.
+The needed rate is still an arithmetic theorem; square ideals do not
+imply element squares. The [Lean scope](clustered-source-formalization.md)
+checks fifteen chart and five structured-form and ideal statements.
+
 The active improvement is a smaller growth exponent $\alpha$,
-with $n^{O(\log^*n)}$ as a useful intermediate target. The
+with $n^{O(\log^{\ast}n)}$ as a useful intermediate target. The
 [shared-work recurrence](log-star-shared-bootstrap.md) already
 states the needed uniform cost and shrinking-parameter conditions.
 The arithmetic task is to acquire such a reduction, including
@@ -303,7 +316,7 @@ recursive descent cannot assume that these parents are smaller.
 
 The [growing shared-prime source](many-shared-prime-seeds.md) now
 acquires $k$ seeds in $2^{O(k^2)}n^{2k+O(1)}$ expected work.
-For $k=O(\log^*n)$ this pays an $n^{O(\log^*n)}$ seed batch,
+For $k=O(\log^{\ast}n)$ this pays an $n^{O(\log^{\ast}n)}$ seed batch,
 with all $4^k$ conditional private root choices. This is the
 source cost, before acquiring useful relations.
 
@@ -815,7 +828,7 @@ Under polynomial data and complete-proposal work caps, a uniform
 conditional useful-trial rate at least $n^{-a(n)}$ gives
 $n^{a(n)+O(1)}$ charged expected work. Polynomially many helpers
 are allowed; the intermediate target now asks for
-$a(n)=O(\log^*n)$. The
+$a(n)=O(\log^{\ast}n)$. The
 [integer range](paired-helper-integer-range.md) and
 [modulus-squared discriminant lift](paired-helper-residue-condition.md)
 are paid necessary tests; their acceptance is not a useful-model
@@ -3036,7 +3049,7 @@ reducible integer completion for each signed exponent triple.
 This supplies an actual noncritical search, rather than assuming
 component selection at arbitrary parameters. For polynomial $s,E_*$,
 the next desired rate of a proper factor or an admitted candidate is
-$n^{-O(\log^* n)}$. Alternatively the [log-star queue bound](log-star-shared-bootstrap.md)
+$n^{-O(\log^{\ast} n)}$. Alternatively the [log-star queue bound](log-star-shared-bootstrap.md)
 applies if a shared recursion reduces an active parameter by a logarithm
 at each level, with uniformly polynomial conditional work and child
 count. Both need an arithmetic theorem for the actual source;

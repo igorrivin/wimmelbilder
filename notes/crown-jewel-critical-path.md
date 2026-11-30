@@ -1,9 +1,23 @@
 # Critical path to unconditional classical semiprime factoring
 
+The [short prime cluster](short-prime-cluster-source.md) now acquires
+three prime coordinates in a polynomial window with both complete
+saved-root fibers, at polynomial expected work. It supplies
+[two unramified classes in one degree-seven field](clustered-square-ideal-source.md),
+with independent original seed incidences and an actual polynomial
+construction of their square ideals. Three polynomial square tests
+find the useful kernel. For its raw nonzero probability $`\tau_N`$,
+the complete repetition bound, when $`\tau_N>0`$, is $`2\mu_N/\tau_N`$ with
+$`\mu_N=\mathrm{poly}(n)`$. The next arithmetic estimate must bound
+that probability or acquire a source bias that improves it; local
+conditions and short determinants alone supply no such bound.
+The [twenty Lean statements](clustered-source-formalization.md) check
+the conic chart and actual ideal algebra.
+
 The current priority is an actual bootstrap lowering $\alpha$,
 rather than another optimization of the leading constant.
 The intended slowly growing bound is written directly as
-$n^{O(\log^*n)}$. Its [existing recursive criterion](log-star-shared-bootstrap.md)
+$n^{O(\log^{\ast}n)}$. Its [existing recursive criterion](log-star-shared-bootstrap.md)
 requires a shrinking arithmetic parameter and uniform conditional
 costs; fixed-round improvements with uncontrolled constants do not
 instantiate that criterion.
@@ -275,7 +289,7 @@ parities does not remove this loss.
 
 The parallel [growing prime-anchor source](many-shared-prime-seeds.md)
 pays $2^{O(k^2)}n^{2k+O(1)}$ for $k$ complete seed rows.
-At $k=O(\log^*n)$ its source cost is $n^{O(\log^*n)}$.
+At $k=O(\log^{\ast}n)$ its source cost is $n^{O(\log^{\ast}n)}$.
 The next positive estimate must pay useful relations under a changed
 joint law, not infer them from the number of seeds or units.
 No complete factoring exponent is changed by these two components.
@@ -656,7 +670,7 @@ data and complete-proposal work,
 a uniform reached-history useful rate $\rho_N\ge n^{-a(n)}$
 now gives $n^{a(n)+O(1)}$ complete expected work. Polynomially
 many helpers are allowed. The intermediate target needs
-$a(n)=O(\log^*n)$; it no longer needs a logarithmic-star helper
+$a(n)=O(\log^{\ast}n)$; it no longer needs a logarithmic-star helper
 cap. The source gates and finite menus still supply no such rate.
 
 The starting constructive branch uses
@@ -1114,7 +1128,7 @@ $s\ge12$ therefore exhausts all reducible completions and, in the
 natural shift range, every component meeting the current rank bound.
 The next target is useful admission of these actual candidates outside
 the excluded band below, at
-rate $n^{-O(\log^* n)}$. A separate
+rate $n^{-O(\log^{\ast} n)}$. A separate
 [log-star queue theorem](log-star-shared-bootstrap.md) gives the same
 scale from a paid shared recursion with a logarithmically decreasing
 active parameter. Neither arithmetic conclusion follows from the
@@ -1132,7 +1146,7 @@ The next source theorem must respect the stronger
 [sparse-pattern restriction](sparse-exponent-irreducibility.md):
 even $s\ge7h+4d+11$ forces irreducibility, where $h$ counts
 noncommon slots and $d=\max(0,-b,b-s-1)$.
-Thus increasing only $O(\log^*n)$ isolated supports cannot give
+Thus increasing only $O(\log^{\ast}n)$ isolated supports cannot give
 natural-window admission for a faster-growing seed count. The
 two-supported natural window is empty for even $s\ge26$.
 

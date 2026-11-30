@@ -2545,7 +2545,20 @@ $`8\lfloor n/d\rfloor`$. The
 integer statements from the ordinary source law, analytic supply,
 expected work and shared-field composition question.
 
-The library now has 350 theorem-bearing modules
+[ConicClusterSource](Wimmelbilder/ConicClusterSource.lean) proves fifteen
+commutative-ring statements for the short prime cluster: the actual
+forward conic, unique line parameter, square-only unit gates, shifted
+roots and a complete inverse chart with explicit denominator inverses.
+[ClusteredSquareIdeal](Wimmelbilder/ClusteredSquareIdeal.lean) proves
+five structured-form and ideal statements, including the actual
+equality $`(x,C)^2=(x)`$ and its pair-product consequence. The
+[scope note](../notes/clustered-source-formalization.md) separates these
+twenty statements from the ordinary prime count, private-root law,
+degree-seven field acquisition, local arguments and bit-cost proof.
+The source retains two independent original seed incidences; a positive
+useful-kernel frequency is still needed for a complete factoring bound.
+
+The library now has 352 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

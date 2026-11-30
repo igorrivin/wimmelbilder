@@ -361,6 +361,8 @@ MODULES = (
     'OddNormSquareDescent',
     'AdaptiveCharacterKernel',
     'FlexiblePointParameters',
+    'ConicClusterSource',
+    'ClusteredSquareIdeal',
 )
 
 

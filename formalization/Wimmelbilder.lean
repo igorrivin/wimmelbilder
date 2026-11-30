@@ -348,3 +348,5 @@ import Wimmelbilder.NormSimpleRoot
 import Wimmelbilder.OddNormSquareDescent
 import Wimmelbilder.AdaptiveCharacterKernel
 import Wimmelbilder.FlexiblePointParameters
+import Wimmelbilder.ConicClusterSource
+import Wimmelbilder.ClusteredSquareIdeal

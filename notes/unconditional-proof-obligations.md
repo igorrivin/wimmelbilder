@@ -1,5 +1,19 @@
 # The remaining proof obligations for unconditional factoring
 
+An acquired [short prime cluster](short-prime-cluster-source.md) now
+retains two complete original seed fibers with polynomially bounded,
+fully factored pair differences. Its same-modulo-eight version gives
+[two unramified classes in one degree-seven field](clustered-square-ideal-source.md)
+at polynomial complete mean cost. Their actual written-order square
+ideals, local splitting and independent saved-seed incidences are
+proved. The remaining quantitative obligation is a useful lower bound
+for $`\tau_N=\Pr(\text{nonzero useful kernel})`$ under this source.
+Three polynomial square tests and legal readout give complete expected
+work at most $`2\mu_N/\tau_N`$ when $`\tau_N>0`$;
+$`\mu_N=\mathrm{poly}(n)`$ includes every failed proposal.
+The [twenty finite Lean statements](clustered-source-formalization.md)
+do not assume a class-group distribution or a positive source rate.
+
 The [flexible point-source theorem](degree-flexible-planted-point.md)
 now pays a genuine smaller-input operation:
 $`P_d(n)(1+\overline T_A(8\lfloor n/d\rfloor))`$ expected work for a
@@ -73,7 +87,7 @@ An odd class number is sufficient, but no source-frequency theorem
 or identification of the character with $`[I]`$ is assumed.
 
 The requested next improvement is a smaller $\alpha$, potentially
-through a uniform bootstrap toward $n^{O(\log^*n)}$. The
+through a uniform bootstrap toward $n^{O(\log^{\ast}n)}$. The
 [repeated prime-column construction](repeated-shared-prime-columns.md)
 now supplies an actual conditional source at every reached vector,
 using public square corrections and preserving its private fibers.
@@ -225,8 +239,8 @@ recursive parents must not be inferred from this improvement.
 
 Two further source costs are also paid. The
 [growing prime-anchor batch](many-shared-prime-seeds.md) costs
-$2^{O(k^2)}n^{2k+O(1)}$, hence $n^{O(\log^*n)}$ at
-$k=O(\log^*n)$, with full conditional private fibers.
+$2^{O(k^2)}n^{2k+O(1)}$, hence $n^{O(\log^{\ast}n)}$ at
+$k=O(\log^{\ast}n)$, with full conditional private fibers.
 The [conic joint source](conic-joint-cubic-source.md) acquires
 two units and one common cubic in polynomial expected work.
 For that fixed conic, however, the
@@ -821,7 +835,7 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 |---|---|---|
 | Public square images → acquired supported exponent → completion | Polynomial expected source of full conditional private-root fibers and $E=1$, with automatic helper rank one; exact signatures are acquired | Canonical shifts $0\le b\le s+1$ have empty whole no-real family for $s\ge11$. Change the source/pattern/range or acquire an eligible smaller component |
 | Several helpers → exact rank exceptions → retained signature family | All deficient parameters are acquired and removed in $\mathcal L^{O(m^2+1)}$ work; remaining components all have full helper rank | Prove nonemptiness at a useful fixed-input rate for an actual paid source, or use a different component target |
-| Two supported directions → component norm polynomials → complete even-source reducibility selector | Every component has degree at least $s$, and every completion is squarefree for $s\ge6$. With even $s$, each signed triple has at most one acquired rational candidate; both zero-slope patterns are irreducible for all parameters | Bound useful fixed-input admission of these fully tested candidates at rate $n^{-O(\log^* n)}$. The completion-parameter search is exhausted; the critical family is empty |
+| Two supported directions → component norm polynomials → complete even-source reducibility selector | Every component has degree at least $s$, and every completion is squarefree for $s\ge6$. With even $s$, each signed triple has at most one acquired rational candidate; both zero-slope patterns are irreducible for all parameters | Bound useful fixed-input admission of these fully tested candidates at rate $n^{-O(\log^{\ast} n)}$. The completion-parameter search is exhausted; the critical family is empty |
 | Acquired candidate → quartic norm square → actual factors | Reducibility is exactly a nonzero degree-at-most-four polynomial square; a polynomial gcd recovers both irreducible factors | The small degree does not give a source rate; congruence and full-root component eligibility remain essential |
 | Free CRT offset → polynomial compatibility equations → finite complete search | Every potentially admissible positive integer offset is acquired within each nonzero-equation branch; source residue data remain invariant | Resolve any retained polynomial-identity branches or prove useful admission in the acquired finite branches; offset variation cannot repair a failed residue vector |
 | Sparse common pattern → Laurent zero count → irreducibility | For even $s$, $s\ge7h+4d+11$ excludes all reducible completions, for arbitrary exceptional exponents and $d=\max(0,-b,b-s-1)$ | Use at least $7h+4d\ge s-10$, or change the remainder family. Two-supported natural-window admission is impossible for even $s\ge26$ |
@@ -830,7 +844,7 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 | Dense block exponents → complete reducibility selector and nonnegative interval | At $k\ge4$, each exponent pair has at most one reducible completion candidate; repeated factors and an optional low-degree square-root interpolant remain available | Prove a useful full-trial rate $n^{-g(n)}$ for a slowly growing $g$, or acquire a different completion family with a better charged mean |
 | Actual clustered source → nonnegative interpolation → empty natural range | For $s\ge12$ and $0\le b\le s+1$, every integer exceptional pair is excluded; reciprocal product identities and the scalar bracket consequences are Lean-checked | Use the noncritical reducibility selector, shifts outside this range or a changed acquired source; increasing the exceptional-exponent cap or reseeding cannot revive the excluded event |
 | Shared recursive states → conditional work-and-potential budget → total expectation | If conditional local work divided by $P(n)$ plus newly scheduled potential is at most removed potential, expected total is at most $P(n)V_0$ | Acquire an actual arithmetic recursion obeying the budget with all retries and lookups paid, and prove its output law |
-| Logarithmically shrinking active states → log-star depth | At fixed ambient $n$, uniform conditional work and child means at most $n^C$ give $n^{O(\log^* n)}$ when every child parameter is at most the ceiling logarithm of its parent | Acquire this active-parameter reduction and preserve the actual output law; no existing source step supplies it automatically |
+| Logarithmically shrinking active states → log-star depth | At fixed ambient $n$, uniform conditional work and child means at most $n^C$ give $n^{O(\log^{\ast} n)}$ when every child parameter is at most the ceiling logarithm of its parent | Acquire this active-parameter reduction and preserve the actual output law; no existing source step supplies it automatically |
 | Independent square images → growing-degree norm-one units → exact relation | The rank requirement is $\Omega(\sqrt{n/\log n})$ at polynomial expanded height. Local candidates and full joint selection are polynomial for a canonical base, distinct images and one shared endpoint window. Exact relation readout is polynomial also in growing degree. | Independent-base field admission is at most $(20(s-1)+1)/\lvert\mathrm{QR}_N\rvert$ for $s>43$. Acquire a useful joint base-and-target source or a changed family, preserving a private-root direction and charging all work |
 | Retuned ranges → changed auxiliary cap → exact recurrence closure | $q_*=8192$, $\kappa=16384$ and moment order $\lceil1000A\rceil$ preserve the arithmetic estimates; exact closure gives $L_N[1/3,C_*]$, $C_*=32880/(1-2^{-1/3})<159380$ | The rational-coordinate call term is binding for this ledger; a growth-exponent improvement needs lower acquisition cost |
 | Smaller private shapes → rechecked conductor and value ranges → new complete ledger | $\kappa=12004$, raw cap $N^{1/3922}$ and coefficients $(73484,24120,73282)$ give $L_N[1/3,24120/(1-2^{-1/3})]$ | A further reduction of this parameter needs a revised conductor-range argument; the retained sufficient inequality is not an algorithmic lower bound |
