@@ -119,6 +119,16 @@ $$
 Q^d\ge N^2Z_{\max}^2.
 $$
 
+Also retain the executable guards
+
+$$
+S_{\max}^2\le b^d,\qquad 6b^{4m-2}\le b^{d-1}.
+$$
+
+They bound the normalized point values and jets used below. Both are
+eventual under the stated schedule, since their logarithms on the left
+are $`O(m\log n)`$, while $`d\log b=\Theta(\sqrt n\log n)`$.
+
 The other degree guards follow. Each $`G_i>Q`$, so
 $`C>Q^{2m+1}`$ and $`Z_{\max}\ge Q^{m+2}`$.
 Consequently $`d\ge2m+4`$ and
@@ -208,12 +218,13 @@ It is coprime to $`s_i`$. Among the least positive derivative residue
 modulo $`|K_i|`$ and its next two translates, one is coprime to $`s_i`$:
 each of its at most two primes forbids at most one candidate. This
 acquires $`0<D_i\le3|K_i|`$ and sets $`F_X(P_i)=D_i`$ exactly.
-All earlier jets and all values survive. Keeping the carry denominator,
-the correction's old-height multiplier is at most $`(8/\varepsilon)^i`$
-for a value update and $`2d(8/\varepsilon)^{m+i-1}`$ for a jet.
-The full recurrence also adds the previous height.
-Digit terms are at most $`4dV(2V)^{2m}`$. Consequently the resulting
-coefficient norm $`A_0`$ has $`\log A_0=O(m\log d+m^2\log(mn))`$.
+All earlier jets and all values survive. Since
+$`|K_i|\le2b^{4m-2}`$, the guards give
+$`s_i^2/b^d\le1`$ and $`D_i/b^{d-1}\le1`$.
+The carry estimate bounds each new coefficient bit length by the
+previous one plus $`O((d+m)\log V+\log S_{\max}+\log d)`$.
+The $`2m`$ updates therefore have polynomial written size. Section 4
+compresses their final height in one operation.
 
 ## 3. Composite square-root CRT and the square anchor
 
@@ -271,43 +282,103 @@ odd and all numerator-denominator gcds are one.
 Set $`e=d-2m-1`$. Carry the exact integer
 $`(W-F(E))/(2Q\lambda^2)`$ at $`E`$ in degree $`e`$, and add
 $`2L^2YH`$. Every point value and jet, monicity and parity survive.
-Writing $`\Lambda=\lVert L\rVert_1\le(2b)^m\le(2V)^m`$, the height estimate is
-
-$$
-A_1\le(1+K)A_0+K+4dQ\Lambda^2,\qquad
-K=\Lambda^2Q^{2m}/\lambda^2\le32^{2m}.
-$$
-
-This follows by retaining the denominator $`2Q\lambda^2`$ in the
-carry; the $`N^2z^2`$ term is bounded by $`Q^d`$, not written into a coefficient.
+All integers in this feasibility carry have polynomial bit length;
+the final height bound will not depend on its intermediate coefficients.
 
 For the derivative use $`2GL^2YH_1`$, with degree $`d-2m-2`$.
-Its exact increment in $`F_X(E)`$ is $`2Q^2\lambda^2H_1(E)`$.
-Choose $`0\le u_0<N`$ giving $`F_X(E)=R^{-1}\pmod N`$.
-Among $`u=u_0,u_0+N,u_0+2N`$, one also makes that derivative a unit
+Its exact increment in $`F_X(E)`$ is $`M_EH_1(E)`$, where
+$`M_E=2Q^2\lambda^2=QC`$. Since $`\gcd(M_E,N)=1`$, CRT acquires
+$`0<D_E^{(0)}<NM_E`$ in the two classes
+
+$$
+D_E^{(0)}\equiv F_X(E)\pmod{M_E},\qquad
+D_E^{(0)}\equiv R^{-1}\pmod N.
+$$
+
+Among $`D_E^{(0)},D_E^{(0)}+NM_E,D_E^{(0)}+2NM_E`$, one is a unit
 at every prime of $`z`$: each of at most two primes forbids one
-candidate, since the step $`2Q^2\lambda^2N`$ is a unit and the prime exceeds three.
-Carry $`H_1(E)=u<3N`$. The degree guard gives
+candidate, since the step $`NM_E`$ is a unit and these primes exceed
+three. Call the selected value $`D_E`$ and carry the signed integer
+$`H_1(E)=(D_E-F_X(E))/M_E`$. Then $`F_X(E)=D_E`$ exactly,
+$`0<D_E<3NQC`$, and
 
 $$
-A_2\le A_1+4M\Lambda^2(1+2dQ).
+\frac{D_E}{Q^{d-1}}
+\lt\frac{3Q^2}{NC^{2\sigma-1}}
+\le\frac{3}{8NQ}\lt1.
 $$
 
+Here $`Q^d\ge N^2C^{2\sigma}`$, $`C\ge2Q`$ and $`\sigma\ge2`$.
+The primitive-point carry accepts signed integers and has polynomial
+written cost even if the intermediate quotient is large.
 This preserves $`F(E)=N^2z^2`$ and every old jet. No derivative,
 carry coefficient, or $`z`$-support integer requires factorization.
 
 ## 4. Positivity, ideal certificates and legal original readout
 
+First compress the feasible polynomial globally. Write
+$`f_*(T)=F(T,1)`$, $`k=2m+2`$, and
+
+$$
+P(T)=(QT-r)^2\prod_i(bT-a_i)^2.
+$$
+
+Compute exact quotient and remainder over $`\mathbb Q`$:
+
+$$
+f_*(T)-T^d=P(T)H(T)+R_0(T),\qquad \deg R_0\lt k.
+$$
+
+Round each coefficient of $`H`$ to a nearest even integer $`2z_j`$,
+with a fixed tie rule, and put $`Z(T)=\sum_jz_jT^j`$. The integer polynomial
+
+$$
+f_c=f_*-2PZ=(T^d+R_0)+P(H-2Z)
+$$
+
+preserves every exact value and first derivative, monicity, and reduction
+modulo two. Indeed $`\deg H\le d-k-1`$, and $`P`$ has a double zero
+at every node. This is a change of the defining polynomial during
+compilation; no isomorphism of the intermediate number fields is asserted.
+
+Here is a direct bound on the computed remainder. At the $`m+1`$ nodes
+$`x_j\in\lbrace g,a_0/b,\ldots,a_{m-1}/b\rbrace`$, define
+$`\ell_j(T)=\prod_{h\ne j}(T-x_h)/(x_j-x_h)`$.
+Their separation gives $`\lVert\ell_j\rVert_1\le(2/\varepsilon)^m`$
+and $`|\ell_j'(x_j)|\le m/\varepsilon`$.
+The Hermite value and derivative cardinal polynomials are
+$`(1-2\ell_j'(x_j)(T-x_j))\ell_j^2`$ and
+$`(T-x_j)\ell_j^2`$. Their norms are at most
+$`(1+4m/\varepsilon)(2/\varepsilon)^{2m}`$ and
+$`2(2/\varepsilon)^{2m}`$, respectively.
+Every normalized value and derivative of $`f_*`$ has absolute value
+at most one. The data of $`R_0`$ are those of $`f_*-T^d`$, bounded
+by $`2`$ and $`d+1`$. Thus, since every coefficient of $`H-2Z`$
+has absolute value at most one,
+
+$$
+A:=\lVert f_c\rVert_1
+\le1+(m+1)(2d+4+8m/\varepsilon)(2/\varepsilon)^{2m}
+       +(d-k)(2Q)^2(2V)^{2m}.
+$$
+
+We used $`\lVert P\rVert_1\le(2Q)^2(2V)^{2m}`$.
+Consequently $`\log A=O(B+m\log V+m\log m+\log d)`$.
+The algorithm only needs rational polynomial division and exact rational
+rounding; the Hermite formula proves its bound. Division has at most
+$`d`$ steps and denominators bounded by powers of the integer leading
+coefficient of $`P`$, so its entire written bit cost is polynomial.
+
 Apply the existing sparse positivity proof with nodes $`a_i/b,g`$,
-point jets $`D_i`$, anchor value $`W/Q^d>0`$, and height $`A_2`$.
+point jets $`D_i`$, anchor value $`W/Q^d>0`$, and height $`A`$.
 Explicitly, put $`B_g=\max(1,\lceil Q^d/W\rceil)`$,
-$`T_{\ast} =\max(1,\max_iD_i^2,d^2A_2^2B_g)`$,
-$`M_2=d^2A_2\cdot2^{2m+2}`$, and
+$`T_{\ast} =\max(1,\max_iD_i^2,d^2A^2B_g)`$,
+$`M_2=d^2A\cdot2^{2m+2}`$, and
 
 $$
 C_+=\max\lbrace (T_{\ast}+M_2)(2/\varepsilon)^{2m},
-                 4^{m+1}(A_2+1)^2\rbrace,\qquad
-f_+=f+2C_+(GL)^2(1+T^{d-2m-4}).
+                 4^{m+1}(A+1)^2\rbrace,\qquad
+f_+=f_c+2C_+P(1+T^{d-2m-4}).
 $$
 
 The pointwise Taylor and tail proof in
@@ -315,7 +386,7 @@ The pointwise Taylor and tail proof in
 makes $`f_+`$ positive on the whole real line. Its correction has degree
 $`d-2`$ and double zeros at every node. All values, jets, monicity and
 binary irreducibility survive. With $`H_+=\lVert f_+\rVert_1`$,
-$`H_+\le A_2+4C_+(2Q)^2(2V)^{2m}`$.
+$`H_+\le A+4C_+(2Q)^2(2V)^{2m}`$.
 The common output interval now controls the anchor sharply. Minimality
 of the prechosen even degree and $`z>Z_{\max}/2`$ give
 
@@ -325,7 +396,9 @@ Q^d<N^2Z_{\max}^2Q^2,\qquad
 $$
 
 Thus $`\log B_g=O(B)`$ and
-$`\log H_+=O(B+m^2\log(mn))`$. The sparse weight has norm two;
+$`\log H_+=O(B+m\log V+m\log m+\log d)`$.
+This global compression removes the quadratic-in-$`m`$ height recurrence.
+The sparse weight has norm two;
 there is no expanded-binomial $`O(d)`$ loss in this logarithm.
 
 Let $`\alpha`$ be the root in the final field. The unchanged values
@@ -392,7 +465,7 @@ with norm bound $`H_+^\tau(1+2\tau b)^d`$. The refined height gives
 
 $$
 \tau\log H_+ + d\log(1+2\tau b)
- =O\bigl(mB+m^3\log(mn)+d\log(nm)\bigr).
+ =O\bigl(mB+m^2\log(mn)+d\log(nm)\bigr).
 $$
 
 Thus both box and original helper carry operands have
