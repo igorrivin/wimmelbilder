@@ -99,8 +99,9 @@ so $2^{n-1}\le N<2^n$.
 1. **Deterministic preprocessing ($O(n^2)$ bit work):**
    - Test $2\mid N$ and trial divide $N$ by $3,5,7,11$. If a proper
      divisor is found, return it immediately.
-   - Compute $s_0=\lfloor\sqrt N\rfloor$ by integer Newton/binary search
-     in $O(n^2)$ bit operations; if $s_0^2=N$, return $s_0$.
+   - Compute $s_0=\lfloor\sqrt N\rfloor$ by the digit-by-digit integer
+     square-root algorithm in $O(n^2)$ schoolbook bit operations;
+     if $s_0^2=N$, return $s_0$.
    - On the remaining semiprime branch, $N=pq$ for **distinct primes
      $13\le p<q$**, and $\gcd(6,N)=1$.
 
@@ -874,8 +875,8 @@ $$M_{L,N}=\prod_{\substack{3\le r\le L\\r\text{ prime}}}r^{\lfloor\log_r N\rfloo
 ### Corollary 6.2 (Unrestricted one-prime $L$-smoothness reduction)
 
 *For every semiprime $N=pq$ with distinct primes $p,q\ge13$ and every
-cutoff $L\ge3$, the complete $2$-Sylow algorithm with $m=M_{L,N}$ runs
-in unconditional expected bit work*
+cutoff $L\ge3$ for which the displayed capture probability is positive,
+the complete $2$-Sylow algorithm with $m=M_{L,N}$ has expected bit work*
 $$\mathbb ET_N\;\le\;O(n^2)+\frac{O(L^2n^2+Ln^3)}{\Pr_{\mathcal V_p\times\mathcal V_q}\bigl(\mathrm{ord}_p(P)\text{ is }L\text{-smooth }\lor\ \mathrm{ord}_q(P)\text{ is }L\text{-smooth}\bigr)}.$$
 *In particular, for any slowly growing target function $g(n)\ge1$ (such
 as $g(n)=1+\log_2^*n$), choosing $L=\lceil n^{Cg(n)}\rceil$ reduces an

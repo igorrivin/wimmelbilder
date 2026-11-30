@@ -31760,6 +31760,44 @@ may avoid smoothness; it must still pay its complete work and
 capture rate. The [complete one-prime program](../notes/slow-growth-one-sided-annihilator.md)
 states the fresh-root, stopping and cost conditions.
 
+### Full two-Sylow capture and retained probe state
+
+The [full-parity source and ladder](../notes/full-two-sylow-annihilator-capture.md)
+strengthen the elliptic readout under a new source with exact local
+32-element fibers. Every accepted curve has an order-eight subgroup;
+its local odd point-order part is less than $`\ell/4`$. If
+$`\Pi_N(L)`$ is the raw probability that the source gate passes and
+at least one local point order is $`L`$-smooth, of either parity, the factor probability is
+at least $`\Pi_N(L)/2`$. This uses no independence of the two local
+events and does not assert domination of the previous source law.
+
+The [cached implementation](../notes/full-two-sylow-probe-cache.md)
+keeps $`C_m=[m]P`$ and $`H_m=[(m+1)/2]P`$. For the next odd
+multiplier $`u`$, one scalar $`D=[(u-1)/2]C_m`$ gives
+
+$$
+ C_{mu}=C_m+[2]D,\qquad H_{mu}=H_m+D.
+$$
+
+The terminal torsion translate uses $`H_m+[\tau](0,0)`$, with
+$`\tau=((m+1)/2)\bmod2`$ determined by $`m\bmod4`$.
+Thus neither an expanded annihilator integer nor a repeated terminal
+scalar multiplication is required. Each prime power is processed once;
+with $`J`$ checkpoints the complete work is
+$`O(n^3(\pi(L)+J+1)+L\log(L+2)\log\log(L+3))`$.
+Once-only preprocessing is charged outside the independent-epoch
+quotient. Thirteen finite source/readout claims and three actual
+cache identities are Lean-checked; source probabilities, elliptic
+group interpretation and bit costs retain their stated ordinary scope.
+
+For each fixed local group the residual odd order satisfies
+$`o_\ell(mu)=o_\ell(m)/\gcd(o_\ell(m),u)`$.
+The unresolved recursive step is to acquire useful multipliers at a
+proved cost and conditional rate. The order-eight subgroup saves a
+constant number of bits; it does not by itself lower the complete
+factoring exponent. The complete bound remains
+$`L_N[1/3,72935/852]`$.
+
 ## 386. The entire quadratic square-class kernel has a polynomial algorithm
 
 Let $\tau,\nu\in\mathbb Z$ and $K=\mathbb Q[\lambda]$ with

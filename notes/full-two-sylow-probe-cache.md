@@ -201,3 +201,9 @@ new dependency builds. Source SHA-256:
 The target log is
 `/private/tmp/wimmelbilder-elliptic-probe-cache-revised-check.log`,
 SHA-256 `6226e828166a5e134a2f284ee0ad26307f3532d4c6fcd477a70286581fb25606`.
+
+After copying to its canonical registered module path, the target was
+checked again under `Wimmelbilder.EllipticProbeCache`; all three axiom
+reports passed the same allowlist. The canonical-target log is
+`/private/tmp/wimmelbilder-pr2-cache-canonical.log`, SHA-256
+`92b29a9e208113991496d7651af2b68e847b92be3b98e6f45781817642946ffb`.

@@ -92,6 +92,12 @@ The command for a normal pinned Lake checkout is:
 lake env lean formalization/Wimmelbilder/FullTwoSylowAnnihilator.lean
 ```
 
-The target remains separate from the registered umbrella until its
-subsequent integration; this receipt concerns the actual thirteen
-statements, not a whole elliptic-curve probability formalization.
+The target is included in the registered umbrella and cached checker.
+This receipt concerns the actual thirteen statements, not a whole
+elliptic-curve probability formalization.
+
+The subsequent umbrella-only check passed all 388 registered modules
+using the prechecked target artifacts and all nine exact pins, without
+rebuilding dependencies. Its log is
+`/private/tmp/wimmelbilder-pr2-388-umbrella.log`, SHA-256
+`447f6a45cf8997be5be22ced5ea4ca8f7037b749c46bcdf9c82eff5668ace27b`.

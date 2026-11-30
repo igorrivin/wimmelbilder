@@ -1,5 +1,14 @@
 # A one-prime acquisition target at a slowly growing exponent
 
+The [full two-Sylow extension](full-two-sylow-annihilator-capture.md)
+now captures local smooth point orders of either parity under a new
+exact-fiber curve source. Its [streamed implementation](full-two-sylow-probe-cache.md)
+retains both point states, processes each odd prime power once, and
+supplies every terminal half-scalar from the cache. The original source
+and proof below remain valid. The new source has its own raw capture
+probability; no comparison of the two smooth-order probabilities is
+assumed.
+
 Write $n=\mathrm{bitlength}(N)$, where $N=pq$ has distinct odd
 prime factors. The target here is expected work
 

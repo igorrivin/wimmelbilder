@@ -1,5 +1,14 @@
 # Critical path to unconditional classical semiprime factoring
 
+The [full two-Sylow probe](full-two-sylow-annihilator-capture.md)
+handles even and odd local smooth orders with factor probability at
+least half its raw one-prime capture probability. The
+[cached update](full-two-sylow-probe-cache.md) reuses earlier public
+work: one short scalar multiplication extends both the annihilator
+point and its terminal half-scalar. The next exponent-reduction target
+is a paid rule forcing contraction of the remaining odd point order;
+the current source and readout do not yet bound that rate.
+
 The [supplied-field square kernel](polynomial-number-field-square-kernel.md)
 now has deterministic polynomial cost in the total written input,
 including growing field degree. This removes the earlier factorial

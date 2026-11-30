@@ -69,10 +69,16 @@ symbolic families, all 8,306 local fibers at ten primes from 13 through
 `/private/tmp/wimmelbilder-pr2-final-check.log`, SHA-256
 `946cafac330704e3483c8df757288a6892f6f31f84021bb8c8a52825f6da9228`.
 These finite controls do not establish an asymptotic source probability.
+The Python verifier retains the expanded-product reference schedule;
+the streamed refinement below is specified and proved separately.
 
 The three cache identities have a separate pinned Lean check and
 independent ordinary-proof reviews. Their scope and exact source hash
 are in the [cache note](full-two-sylow-probe-cache.md).
+Both modules are registered. A subsequent umbrella-only check passed
+all 388 registered imports with all nine pins; its log is
+`/private/tmp/wimmelbilder-pr2-388-umbrella.log`, SHA-256
+`447f6a45cf8997be5be22ced5ea4ca8f7037b749c46bcdf9c82eff5668ace27b`.
 
 ## Consequences for the factoring discussion
 

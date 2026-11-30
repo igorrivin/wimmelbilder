@@ -2850,7 +2850,23 @@ ordinary; the [scope](../notes/polynomial-kernel-formalization.md)
 distinguishes the external Lean theorem from local finite verification.
 No useful source-relation probability follows from this computation.
 
-The library now has 386 theorem-bearing modules
+[FullTwoSylowAnnihilator](Wimmelbilder/FullTwoSylowAnnihilator.lean)
+proves thirteen finite ring and indicator identities for the
+[full two-Sylow elliptic source](../notes/full-two-sylow-annihilator-capture.md).
+The actual source fibers, elliptic-group interpretation, Hasse-order
+surjectivity and stopping cost are ordinary proofs; the
+[verification scope](../notes/full-two-sylow-annihilator-formalization.md)
+records the fresh pinned checks and finite-control limits. No smooth-order
+density or smaller complete factoring exponent follows from the module.
+
+[EllipticProbeCache](Wimmelbilder/EllipticProbeCache.lean)
+proves three actual abelian-group identities for extending both cached
+point multiples with one short scalar multiplication and translating the
+half-scalar by a point killed by two. The
+[streamed-probe proof](../notes/full-two-sylow-probe-cache.md) charges the
+public updates and states the remaining residual-order progress question.
+
+The library now has 388 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
