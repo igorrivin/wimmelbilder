@@ -1,5 +1,16 @@
 # The remaining proof obligations for unconditional factoring
 
+The [odd-field tensor theorem](odd-field-norm-pooling.md) settles
+the full-tensor composition question for supplied atoms. Its complete
+kernel computation costs the sum of local readers and one base
+computation. Square-norm source ratios in separate fields have no
+additional cross-field kernel. For these ratios, a larger full
+tensor of independently completed lists cannot supply new directions.
+An acquired common structure is one route to useful joint incidences;
+a different atom law may instead support nontrivial norm pooling.
+The [finite Lean proof](odd-field-norm-pooling-formalization.md)
+uses actual multiplication matrices and determinant norms.
+
 For the [cubic source](clustered-cubic-unramified-source.md), the
 [actual admission bound](clustered-cubic-admission-bound.md) is now
 $`\tau_N\le\mathrm{poly}(n)N^{-1/3}`$ under its specified prime

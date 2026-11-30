@@ -1,5 +1,15 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+The [complete odd-field tensor kernel](odd-field-norm-pooling.md)
+can now be acquired without multiplying field degrees. For the
+existing square-norm ratios, however, it is exactly the direct sum
+of the separate kernels. New cross-field directions from these
+ratios need additional acquired structure, such as a shared field,
+shared base or compatible component. This conclusion does not
+exclude rational norm pooling for a different atom law. Every
+source must preserve its original seed incidences and pay its
+actual acquisition before a smaller-input recurrence follows.
+
 The [cubic variant](clustered-cubic-unramified-source.md) acquires
 both original seed directions as unramified classes at polynomial
 cost, but its [coefficient-law audit](clustered-cubic-admission-bound.md)

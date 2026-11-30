@@ -2581,7 +2581,19 @@ admission estimate. A cheap field construction supplies no favorable
 kernel rate: the specified prime-calibrated law has the proved small
 admission bound recorded in that audit.
 
-The library now has 355 theorem-bearing modules
+[OddTensorSquareKernel](Wimmelbilder/OddTensorSquareKernel.lean)
+proves four statements over an arbitrary base field: the actual
+partial determinant norm of a pure tensor, explicit square-root
+reconstruction, the complete two-field square criterion for odd
+degrees, and its square-norm specialization. The tensor algebra
+need not be a field. The
+[scope note](../notes/odd-field-norm-pooling-formalization.md)
+separates these algebraic proofs from the ordinary many-field kernel
+algorithm, certificate sizes and modular evaluation. Square-norm
+lists in separate fields acquire no new cross-field relations in
+the full tensor algebra; a common selected component is different.
+
+The library now has 356 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

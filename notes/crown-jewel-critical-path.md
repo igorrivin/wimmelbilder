@@ -1,5 +1,17 @@
 # Critical path to unconditional classical semiprime factoring
 
+The [odd-field tensor calculation](odd-field-norm-pooling.md) now
+computes the full square kernel at the sum of the separate reader
+costs. It also fixes the next source choice: the actual square-norm
+ratios from independently acquired fields have a direct-sum kernel.
+They do not acquire new cross-field relations through the full tensor.
+To obtain new cross-field directions from these square-norm ratios, the construction
+must acquire additional shared structure, such as a controlled common
+field, subfield or compatible component, with its actual costs and
+original seed incidences. Other atom laws may have nontrivial rational
+norm pooling. The [four checked statements](odd-field-norm-pooling-formalization.md)
+derive this criterion from the actual determinant norm.
+
 The [clustered cubic](clustered-cubic-unramified-source.md) now supplies
 two original saved-seed incidences in a field with one real embedding,
 at polynomial construction and readout cost. Its

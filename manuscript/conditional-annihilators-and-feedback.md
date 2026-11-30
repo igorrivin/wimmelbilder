@@ -33508,3 +33508,60 @@ check actual cubic expressions and derivatives, finite count balances,
 and the gcd-derived cube core. The analytic, valuation and probability
 arguments are ordinary. The complete factoring bound is unchanged;
 an improved coefficient law needs its own useful-relation estimate.
+
+## 405. Exact square-kernel pooling across odd-degree fields
+
+Tensoring the independently acquired fields has an exact algebraic
+cost and an exact limitation. Let $`K_i/\mathbb Q`$ have odd degrees
+$`d_i`$, let $`x_i\ne0`$, and write $`n_i=\mathrm N_{K_i/\mathbb Q}(x_i)`$.
+In the full tensor algebra $`\mathcal A=\bigotimes_iK_i`$,
+
+$$
+ \prod_i\iota_i(x_i)\in\mathcal A^{\times2}
+ \quad\Longleftrightarrow\quad
+ x_in_i\in K_i^{\times2}\ \text{for every }i
+ \quad\text{and}\quad
+ \prod_i n_i\in\mathbb Q^{\times2}.
+$$
+
+Indeed, the total norm and each partial norm have odd exponents
+on the displayed factors. They give the required squareclasses.
+Conversely, roots $`u_i^2=x_in_i`$ and $`q^2=\prod_i n_i`$
+give the explicit root $`\prod_i\iota_i(u_i)/q`$.
+The tensor algebra can be a product of fields; the assertion concerns
+all its components.
+
+For supplied atom lists, compute each local kernel after multiplying
+each atom by its rational norm. Pool the norm columns of those
+kernel bases using rational squareclass arithmetic. This gives the
+entire tensor kernel. If the total local kernel dimension is $`w`$
+and the pooled norm matrix has rank $`r`$, its dimension is $`w-r`$.
+Binary basis changes carry their explicit even-exponent corrections.
+The root certificates remain products of separately written field
+elements, so the algorithm never expands a tensor basis of degree
+$`\prod_i d_i`$. Its complete expected work is
+
+$$
+                  \sum_i(d_i!)^{O(1)}\mathrm{poly}(L,k+1),
+$$
+
+where $`L`$ is the total written input length and $`k`$ the total
+number of atoms. The same argument over a supplied common odd-degree
+base replaces rational pooling by one kernel computation in that base.
+Legal modular evaluation keeps the actual norm-unit and derivative
+gates.
+
+For the paired square-cofactor source, every ratio already has square
+rational norm. Its full tensor kernel is therefore precisely the
+direct sum of the kernels in the separate fields. This pooling cannot
+turn their nonsquare fresh-field ratios into a cross-field relation.
+Acquiring compatible atoms in a common field or a controlled common
+subfield remains a source construction, with its own seed incidences
+and costs.
+
+The [algorithm and certificates](../notes/odd-field-norm-pooling.md)
+give the full proof and specialization conditions. The
+[four Lean statements](../notes/odd-field-norm-pooling-formalization.md)
+check the actual partial norm, reconstruction and two-field
+equivalences over an arbitrary base. The complete factoring exponent
+is unchanged.

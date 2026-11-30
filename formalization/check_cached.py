@@ -366,6 +366,7 @@ MODULES = (
     'CubicConicUnitParity',
     'ClusteredCubicSource',
     'CubicHalvingCore',
+    'OddTensorSquareKernel',
 )
 
 
