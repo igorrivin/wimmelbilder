@@ -378,6 +378,8 @@ MODULES = (
     'CanonicalCubicSquareCount',
     'CommonFieldEndpointSource',
     'EndpointDyadicSquareclasses',
+    'EndpointIrreducibility',
+    'EndpointUnitIntegrality',
 )
 
 

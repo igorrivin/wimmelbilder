@@ -365,3 +365,5 @@ import Wimmelbilder.KnownSquareParentPoints
 import Wimmelbilder.CanonicalCubicSquareCount
 import Wimmelbilder.CommonFieldEndpointSource
 import Wimmelbilder.EndpointDyadicSquareclasses
+import Wimmelbilder.EndpointIrreducibility
+import Wimmelbilder.EndpointUnitIntegrality

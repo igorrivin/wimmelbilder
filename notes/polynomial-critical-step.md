@@ -23,6 +23,9 @@ The unresolved arithmetic is a useful relation under this actual law,
 or an extra useful direction at the same rank. A square identity alone
 does not suffice if its construction fixes the saved root: the note's
 two-node calculation exhibits that distinction explicitly.
+The [field-algebra proofs](endpoint-field-algebra-formalization.md)
+now derive actual rational irreducibility and global-unit integrality
+in Lean, without assuming those conclusions.
 
 Known squares now give a paid way to change the rational-value scale.
 The [distinct-auxiliary construction](known-square-parent-lifts.md)

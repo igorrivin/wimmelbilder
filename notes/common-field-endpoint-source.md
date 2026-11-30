@@ -96,6 +96,10 @@ both $`C_e`$ and $`1-C_eP_e`$. Eisenstein and reversal therefore
 prove irreducibility over $`\mathbb Q`$. No field rejection loop
 is present.
 
+The [actual irreducibility proof](endpoint-field-algebra-formalization.md)
+is now formalized over both $`\mathbb Z`$ and $`\mathbb Q`$;
+the coefficient congruence, rather than irreducibility, is its premise.
+
 For the minimum endpoint, $`h_e(T)\ge0`$ when $`T\ge w_e`$,
 so $`f_e(T)\ge1`$ there. For $`T<w_e`$,
 
@@ -153,6 +157,12 @@ desired images:
 $$
                        \eta_i\longmapsto w_i/w_0=R_i.
 $$
+
+The [global-unit formalization](endpoint-field-algebra-formalization.md)
+now derives integrality of this actual ratio and its inverse from the
+two value-one equations and the field root. It constructs a unit in
+the actual integral closure. The norm-one identification above remains
+an ordinary proof.
 
 For general weights, it gives their actual ratios. If
 $`w_i=p_i z_i^2`$ arose from the

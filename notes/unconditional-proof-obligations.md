@@ -22,6 +22,10 @@ this construction. What remains is a useful square parity with paid
 probability and computation, or more useful directions without raising
 the rank by the same amount. The two-node square equation is explicit;
 its modular calibration is not acquired by factoring a small determinant.
+Actual integer/rational irreducibility and actual global units in the
+integral closure are now [Lean-proved](endpoint-field-algebra-formalization.md).
+Signature, norm-one identification, source probabilities and costs retain
+their ordinary proofs; the useful-rate obligation is unchanged.
 
 The [known-square parent lifts](known-square-parent-lifts.md) acquire
 the larger rational values required by the calibrated test while

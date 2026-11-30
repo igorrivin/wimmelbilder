@@ -2669,8 +2669,10 @@ values, calibrated derivative, separation of the two endpoint derivatives,
 degree and leading coefficient, and coefficient conditions for its
 reciprocal to be Eisenstein at two. The
 [scope note](../notes/common-field-endpoint-formalization.md) separates
-these finite proofs from Chinese remaindering, irreducibility, signature,
-global units, legal specialization, private-root fibers and bit work.
+these finite proofs from Chinese remaindering, signature, the norm-one
+identification, legal specialization, private-root fibers and bit work.
+The two field-algebra modules below now formalize actual irreducibility
+and global-unit integrality.
 The ordinary construction acquires a common field for any list of unit
 images, or returns a factor. It supplies as many units as the ambient
 unit rank; no useful-kernel probability is asserted.
@@ -2685,7 +2687,21 @@ from the ordinary local-field and Hensel arguments. Together they give
 an exact local squareclass row and a public CRT variation removing it.
 No class-group rank bound or useful global-square rate is assumed.
 
-The library now has 367 theorem-bearing modules
+[EndpointIrreducibility](Wimmelbilder/EndpointIrreducibility.lean)
+proves two actual irreducibility statements for the endpoint polynomial,
+over the integers and the rationals, from its coefficient congruence.
+[EndpointUnitIntegrality](Wimmelbilder/EndpointUnitIntegrality.lean)
+proves three statements deriving monic annihilators, integrality of the
+actual endpoint ratio and its inverse, and a unit in the actual integral
+closure. Neither desired conclusion is a supplied premise. The
+[field-algebra scope](../notes/endpoint-field-algebra-formalization.md)
+gives the hypotheses and the isolated official dependency build.
+Signature, norm-one interpretation, probabilities and costs remain
+ordinary proofs. The full cached check uses `endpoint-irred-overlay`
+before the other Mathlib overlays; standard Lake builds resolve its
+same pinned dependencies normally.
+
+The library now has 369 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

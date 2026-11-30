@@ -5,6 +5,11 @@ defines the actual product polynomial used by the
 [common-field construction](common-field-endpoint-source.md).
 Its five public statements belong to `SemiprimeDiscussion`.
 
+The subsequent [field-algebra proofs](endpoint-field-algebra-formalization.md)
+derive actual irreducibility over the integers and rationals, and actual
+global units in the integral closure, in two additional modules. The
+table below states the scope of the original coefficient module.
+
 | Theorem | Checked conclusion |
 | --- | --- |
 | `endpoint_source_values` | The defined polynomial equals one at every supplied node, and its value at zero is the actual endpoint-product expression. |
@@ -22,9 +27,11 @@ conditions are derived.
 The derivative separation theorem excludes two full-modulus zero
 derivatives. The ordinary gcd algorithm additionally handles proper
 factors and selects a unit derivative. The Chinese-remainder acquisition
-of the scalar, application of Eisenstein, the one-real signature, global
-norm-one units, trace-dual specialization and polynomial bit work are
-ordinary proofs. So are the conditional private-root law, the ambient
+of the scalar, the one-real signature, the norm-one identification,
+trace-dual specialization and polynomial bit work remain ordinary proofs.
+The separate field-algebra modules now formalize actual irreducibility
+and global-unit integrality, as linked above.
+Ordinary proofs also give the conditional private-root law, the ambient
 rank count and the two-node square criterion. No global square-event
 probability or complete factoring bound is claimed by this module.
 

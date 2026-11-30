@@ -31,7 +31,11 @@ directions without a matching rank increase. For
 $`k=O(g(n)\log n)`$, testing the $`2^k`$ products individually
 costs $`n^{O(g(n))}`$. An inverse-$`n^{O(g(n))}`$ useful rate
 would therefore close that expected-work target.
-The five finite polynomial certificates are Lean-checked.
+The five finite polynomial certificates are Lean-checked. Five further
+[field-algebra theorems](endpoint-field-algebra-formalization.md) now
+derive actual integer/rational irreducibility and actual global units
+in the integral closure. They verify the acquired algebraic structure;
+the useful-relation rate remains the arithmetic target.
 
 The [known-square point construction](known-square-parent-lifts.md)
 now raises supplied short parent values to at least

@@ -34065,8 +34065,13 @@ handles duplicate images, transports the construction to the earlier
 point coordinates, and derives the exact first square condition.
 The [five finite Lean statements](../notes/common-field-endpoint-formalization.md)
 check the actual polynomial values, derivative formulas, degree and
-reciprocal coefficient conditions. Irreducibility, real signature,
-global units, probability interpretation and bit work remain ordinary
+reciprocal coefficient conditions. Two subsequent
+[field-algebra modules](../notes/endpoint-field-algebra-formalization.md)
+derive actual irreducibility over $\mathbb Z$ and $\mathbb Q$,
+then acquire monic integer annihilators for the endpoint ratio and its
+inverse and construct a unit in the integral closure. None of those
+conclusions is a supplied premise. Real signature, the norm-one
+identification, probability interpretation and bit work remain ordinary
 proofs.
 
 This construction supplies $`k`$ units in an ambient norm-one unit
