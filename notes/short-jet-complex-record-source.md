@@ -14,6 +14,12 @@ All its point, factor, coprimality, separation and finite fallback
 rules remain in force. The original supplied private-root fibers are
 preserved; roots of arbitrary newly factored cofactors are not acquired.
 
+The [two-prime target variant](two-prime-target-record-source.md) supplies
+the target factor lists directly. It permits
+$`B=m_b^2\lceil\sqrt{m_b}\rceil`$ with the same positive correction and
+both $`n/512`$ recursive caps; each short derivative then needs at most
+three candidates. The proof below retains its original default schedule.
+
 ## 1. Input records and the degree choice
 
 Write $`E=(r,Q)`$, $`G=QX-rY`$, and $`P_i=(a_i,b_i)`$.
@@ -114,12 +120,12 @@ Keep the actual denominator $`M_i`$ in the carry estimate.
 The multiplier of $`dH_{r_1}`$ is at most
 
 $$
-\frac{\|G\|_1\|L\|_1\|L_{\lt i}\|_1 b_i^{q-1}}
+\frac{\lVert G\rVert_1\lVert L\rVert_1\lVert L_{\lt i}\rVert_1 b_i^{q-1}}
  {|G_i|\prod_{j\ne i}|D_{ji}|\prod_{j\lt i}|D_{ji}|}
 \le64(8/\varepsilon)^{q-1}.
 $$
 
-This uses $`\|G\|_1\le2M`$, $`\|L\|_1\le(2V)^m`$,
+This uses $`\lVert G\rVert_1\le2M`$, $`\lVert L\rVert_1\le(2V)^m`$,
 $`|G_i|\ge MV/16`$ and $`|D_{ji}|\ge\varepsilon V^2/4`$.
 All powers of $`V`$ multiplying the old height cancel. The coefficient
 of $`D_i`$ is the same fraction divided by $`b_i^{d-1}`$, so is no
@@ -172,12 +178,12 @@ Write $`E_\varepsilon=1/\varepsilon`$ and compute
 
 $$
 B_g=\max(1,\lceil Q^d/W\rceil),\qquad
-T_* =\max(1,\max_iD_i^2,d^2H^2B_g),\qquad M_2=d^2H2^d,
+T_{\ast} =\max(1,\max_iD_i^2,d^2H^2B_g),\qquad M_2=d^2H2^d,
 $$
 
 $$
-C=\max\{(T_*+M_2)(2E_\varepsilon)^{2m},
-             4^{m+1}(H+1)^2\},
+C=\max\lbrace (T_{\ast}+M_2)(2E_\varepsilon)^{2m},
+             4^{m+1}(H+1)^2\rbrace,
 \qquad f_+(T)=f(T)+2CA(T)^2(1+T^2)^k.
 $$
 
@@ -188,12 +194,12 @@ At a point zero $`z=a_i/b_i`$, put $`v=f(z)>0`$. Then
 
 $$
 \frac{f'(z)^2}{v}
-=\frac{D_i^2}{s_i^2b_i^{d-2}}\le D_i^2\le T_*.
+=\frac{D_i^2}{s_i^2b_i^{d-2}}\le D_i^2\le T_{\ast}.
 $$
 
 At the anchor zero, $`v=W/Q^d>0`$ and
 $`|f'(r/Q)|\le dH`$, so the same ratio is at most
-$`d^2H^2B_g\le T_*`$.
+$`d^2H^2B_g\le T_{\ast}`$.
 On $`[-2,2]`$ we also have $`|f''|\le M_2`$.
 
 For any $`x\in[-2,2]`$, choose the nearest zero $`z`$ of $`A`$
@@ -205,8 +211,8 @@ $`|A(x)|^2\ge u^2(\varepsilon/2)^{2m}`$.
 Taylor's theorem and $`|f'(z)|u\le v/2+f'(z)^2u^2/(2v)`$ yield
 
 $$
-f(x)\ge v/2-(T_*+M_2)u^2/2,
-\qquad f_+(x)\ge v/2+3(T_*+M_2)u^2/2>0.
+f(x)\ge v/2-(T_{\ast}+M_2)u^2/2,
+\qquad f_+(x)\ge v/2+3(T_{\ast}+M_2)u^2/2\gt0.
 $$
 
 For $`|x|\ge2`$, all zeros of $`A`$ lie in $`(0,1)`$, so

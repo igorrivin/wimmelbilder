@@ -30,6 +30,12 @@ box norms and the carry-support probes retain their $`n/512`$ recursive
 input cap. The resulting ratio extensions are everywhere unramified;
 this statement does not supply a global relation or a stopping rate.
 
+The [two-prime target sampler](two-prime-target-record-source.md) returns
+each target root with at most two known prime factors. It removes target
+factorization and the coprime-shift search, and permits
+$`B=m_b^2\lceil\sqrt{m_b}\rceil`$ while preserving polynomial preparation
+and both later recursive norm caps. Its target law is specified separately.
+
 ## 1. The point sampler and its finite guards
 
 Put $`\kappa=4504`$. Let the supplied parent be a verified odd prime
@@ -104,7 +110,7 @@ $`\gcd(a,b)\lt V`$. The infinite main term is
 $$
 \frac{A_{\rm geom}}{2p}(1-1/p)
 \prod_{\ell\ne2,p}(1-\ell^{-2})
-=\frac{A_{\rm geom}}p\,
+=\frac{A_{\rm geom}}p
 \frac{p/(p+1)}{2\zeta(2)(1-1/4)},
 $$
 
@@ -239,7 +245,7 @@ $$
 
 $$
 \mathrm{bitlength}(s_i)=O(B+i\log V+\log n)=O(mB+\log n),
-\qquad \log\|F_{\rm final}\|_1=O(mB+m^2\log(mn)).
+\qquad \log\lVert F_{\rm final}\rVert_1=O(mB+m^2\log(mn)).
 $$
 
 The support products and roughness primorial through $`n^3`$ have
@@ -248,7 +254,7 @@ Also $`d\log_2V\le(3/\kappa+o(1))n`$ while the log-height is
 polylogarithmic, so the actual check
 
 $$
-\mathrm{bitlength}(\|F_{\rm final}\|_1)
+\mathrm{bitlength}(\lVert F_{\rm final}\rVert_1)
 +d\lceil\log_2V\rceil+1\le\lfloor n/512\rfloor
 $$
 
