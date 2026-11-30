@@ -6,26 +6,54 @@ Lean-checked mathematics.
 Write $N=pq$ and $n=\lceil\log_2N\rceil$. Complexity bounds concern
 each fixed semiprime; expectation is over the algorithm's randomness.
 
-## Complete bound
+## Complete factorization bound
 
 The strongest complete bound recorded here is expected bit work
 
 $$
-L_N[1/3,C]
-=\exp\!\left((C+o(1))(\log N)^{1/3}(\log\log N)^{2/3}\right),
-\qquad 1509<C<1510.
+\exp((C+o(1))(\log N)^{1/3}(\log\log N)^{2/3})
 $$
 
-Here $C=(9344/30)/(1-2^{-1/3})$. This refines the leading constant
-of an external multilevel-descent construction. The
+$$
+C=\frac{9344/30}{1-2^{-1/3}}
+$$
+
+$$
+1509 \lt C \lt 1510
+$$
+
+This refines the leading constant of an external multilevel descent. The
 [complete cost proof](notes/smaller-degree-complete-descent.md) includes
 source acquisition, rejected attempts, recursive calls and reconstruction.
 The bound is asymptotic.
 
+## One point and a new field
+
+The [smaller-input source](notes/planted-point-exponent-transfer.md) returns
+a verified factor or an eligible point with a fully factored value in a
+newly sampled field, in expected work
+
+$$
+\exp(n^{1/6+o(1)})
+$$
+
+This is a component acquisition bound, not a complete factorization bound.
+
 ## Current target
 
-The working target is $n^{O(\log^*n)}$ expected bit work, or better.
-Here $\log^*$ counts iterated logarithms. This target remains open.
+The open target is expected bit work
+
+$$
+n^{O(\log^{\ast} n)}
+$$
+
+or the stronger polynomial bound
+
+$$
+n^{O(1)}.
+$$
+
+Here the star denotes iterated logarithms. Both targets remain open.
 
 Several acquired algebraic structures already have polynomial readout.
 The remaining arithmetic task is to prove a useful relation rate with
@@ -37,14 +65,8 @@ active construction, its exact remaining estimate and alternative routes.
 ## Read the mathematics
 
 The [manuscript](manuscript/conditional-annihilators-and-feedback.md)
-contains the mathematical development. The repository is organized as:
-
-| Directory | Contents |
-|---|---|
-| `manuscript/` | Exposition and proofs |
-| `formalization/` | Lean statements with explicit hypotheses |
-| `code/` | Algorithms, independent checks and saved computations |
-| `notes/` | Derivations, research decisions and detailed history |
+contains the mathematical development. Proof sources are in `formalization/`,
+executable work and saved results in `code/`, and working derivations in `notes/`.
 
 ## Reproduce
 
