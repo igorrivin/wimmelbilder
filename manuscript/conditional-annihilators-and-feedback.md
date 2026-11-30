@@ -32569,3 +32569,114 @@ ordered-image obstruction to a square. The sorted-node geometry,
 intermediate value argument, coefficient bounds and source law are
 proved in the [construction](../notes/shared-determinant-target-source.md)
 and [local analysis](../notes/shared-determinant-target-parity.md).
+
+## 396. Acquiring a square ideal at every finite prime
+
+We can also remove the finite odd valuations left by the previous
+source. The following modification acquires the square ideal itself
+in the written order, including at index primes, without factoring
+the determinants or computing a maximal order.
+
+Let $N=pq$ for distinct odd primes. Keep an even number $m\ge2$
+of acquired prime nodes and take $d=2m+1$.
+Use the same irreducible-polynomial sampler, now with target classes
+$D_i^2\bar s_i^2$. Lift each nonzero $\bar s_i$ by CRT to an integer
+$s_i\equiv1\pmod N$. These integers are units modulo $N\ell$.
+Set
+
+$$
+L_i=\prod_{j\ne i}(X-a_j),\qquad
+F_*=\sum_i D_i s_i^2L_i,\qquad S=\sum_i s_iL_i.
+$$
+
+Both $F_*(a_i)$ and $S(a_i)^2$ equal $D_i^2s_i^2$.
+Monic division therefore acquires $R\in\mathbb Z[X]$ with
+$S^2=F_*+LR$. After the irreducible reduction, root correction
+and derivative gate, the actual form is $F_{\rm pre}=F_*+LQ$,
+where $Q$ is monic of degree $m+1$ with nonnegative coefficients.
+
+Put
+
+$$
+P=\prod_{i<j}|a_i-a_j|,\qquad s=\prod_i s_i,\qquad M=Ps.
+$$
+
+The acquired unit conditions give $\gcd(M,N\ell)=1$.
+Divide $Q-R-1=LT+E$ with $\deg E\lt m$. For each coefficient,
+use extended Euclid to choose $0\le U_j\lt M$ satisfying
+$E_j+\ell N U_j\equiv0\pmod M$. The resulting integer
+polynomials $U,V$ give the exact identity
+
+$$
+F_0=F_{\rm pre}+\ell NLU
+   =S^2+LJ_0,\qquad J_0=1+LT+MV.
+$$
+
+This correction has degree below $d$, preserves every target
+and both coefficient reductions, and leaves the quotient's
+coefficients nonnegative. Apply Section 395's shift to that
+quotient, using a multiple of $\ell NM$ and the residue bound
+$\max_i|D_i|s_i^2$. The final form still satisfies
+
+$$
+F=S^2+LJ,\qquad J=1+LT+MV_1,
+$$
+
+and $\gamma=L(\alpha)$ is totally positive. The argument uses
+only monotonicity of a nonnegative-coefficient polynomial on
+$[0,N]$, so it applies to degree $m+1$ as well as to a cubic.
+
+Here is why the correction covers all finite primes. If a prime
+ideal divides $\gamma$, then $\alpha$ reduces to some $a_i$,
+so its rational prime divides $F(a_i)=D_i^2s_i^2$ and hence $M$.
+Thus $J(\alpha)\equiv1$ at that prime. The equation
+
+$$
+S(\alpha)^2=-\gamma J(\alpha)
+$$
+
+proves $v_{\mathfrak p}(\gamma)=2v_{\mathfrak p}(S(\alpha))$.
+No assumption about ramification or the order index occurs.
+
+There is a stronger certificate directly in
+$\mathcal O=\mathbb Z[\alpha]$. The exact norm is
+$\mathrm{Norm}(\gamma)=P^4s^2$, so $M^4=\mathrm{Norm}(\gamma)s^2$.
+The adjugate of multiplication by $\gamma$ acquires
+$W\in\mathcal O$ with $\gamma W=M^4$.
+Evaluate $T,V_1$ at $\alpha$, put $Z=MV_1(\alpha)$ and
+$B=1-Z+Z^2-Z^3$. Then
+
+$$
+1=J(\alpha)B+
+  \gamma\bigl(WV_1(\alpha)^4-T(\alpha)B\bigr).
+$$
+
+Consequently the explicitly generated ideal satisfies
+
+$$
+I=(\gamma,S(\alpha))\mathcal O,\qquad
+I^2=\gamma\mathcal O.
+$$
+
+This also proves its invertibility, with fractional inverse
+$\gamma^{-1}I$. Hermite normal form acquires a lattice basis.
+All matrices, coefficients and certificates have polynomial bit
+length in $(n,m)$; the entire construction has polynomial expected
+work, including the prime source and irreducibility retries.
+
+The square test and trace-dual readout of Section 394 still apply.
+Every correction is public, so the complete private-root fibers
+and the nonzero original-seed parity are preserved. For this new
+source, let $\sigma_{N,m}$ be the raw probability that $\gamma$
+is an element square and $\mu_{N,m}$ the complete trial mean.
+The bound remains $2\mu_{N,m}/\sigma_{N,m}$ when
+$\sigma_{N,m}\gt0$, with $\mu_{N,m}=\mathrm{poly}(n,m)$.
+The remaining question concerns the ideal-class and unit square
+classes under this source. An acquired square ideal and total
+positivity alone do not give an element square.
+
+The [complete construction](../notes/shared-determinant-even-ideal-source.md)
+gives the coefficient bounds, sampling law and explicit algorithms.
+The [Lean companion](../notes/determinant-ideal-formalization.md)
+proves the actual residue correction, Bezout certificate,
+ideal-square equality and higher-degree sign repair.

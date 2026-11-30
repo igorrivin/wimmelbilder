@@ -338,3 +338,4 @@ import Wimmelbilder.SharedDeterminantSource
 import Wimmelbilder.SharedDeterminantProduct
 import Wimmelbilder.SquarePatternCount
 import Wimmelbilder.DeterminantRealSign
+import Wimmelbilder.DeterminantIdealCorrection

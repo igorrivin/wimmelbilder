@@ -2459,7 +2459,14 @@ Its [scope note](../notes/determinant-real-sign-formalization.md)
 separates these six finite claims from the sorted-node geometry,
 coefficient and complexity arguments, and global-square frequency.
 
-The library now has 340 theorem-bearing modules
+[DeterminantIdealCorrection](Wimmelbilder/DeterminantIdealCorrection.lean)
+constructs the actual coefficient-residue correction and explicit
+Bezout certificate, proves the ideal-square equality in a commutative
+ring, and extends the real-sign correction to higher degree.
+Its [scope note](../notes/determinant-ideal-formalization.md) records
+the six finite claims and the ordinary acquisition steps.
+
+The library now has 341 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

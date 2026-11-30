@@ -7,28 +7,25 @@ states the needed uniform cost and shrinking-parameter conditions.
 The arithmetic task is to acquire such a reduction, including
 its common relation structure and every child it creates.
 
-The [shared determinant construction](shared-determinant-target-source.md)
-now gives a concrete trial for $N=pq$ with distinct odd primes,
-with polynomial mean work in $(n,m)$.
-For even $m\ge2$, it acquires a prime batch, one monic field of degree
-$m+3$, and an explicit element $\gamma$ with square rational norm.
-The trial includes the explicit negative constant shift of its cubic
-quotient, which makes $\gamma$ totally positive. The earlier canonical
-lift has square probability zero under the proved size guard; it has
-been replaced, not assigned a conjectural positive rate.
-It decides whether $\gamma$ is a square in that field and legally
-reads a root on success. The resulting original-seed parity is
-already nonzero. Let $\sigma_{N,m}$ be the raw probability of that
-square event, and $\mu_{N,m}$ the complete trial mean, including
-negative tests. Fresh repetitions cost at most
-$2\mu_{N,m}/\sigma_{N,m}$ when $\sigma_{N,m}>0$.
-The next estimate concerns this corrected distribution, including
-its index-prime and global square classes. The construction and
-the square test no longer require an unknown field-sharing operation.
-The [six Lean statements](determinant-real-sign-formalization.md)
-verify the finite correction and its root-sign conclusion. A useful
-next arithmetic construction must control the remaining classes while
-retaining the original nonzero seed parity.
+The [square-ideal source](shared-determinant-even-ideal-source.md)
+now gives a stronger concrete trial for $N=pq$ with distinct odd primes.
+For even $m\ge2$, it acquires a prime batch, a monic field of degree
+$2m+1$, a totally positive element $\gamma$, and an explicit invertible
+ideal $I$ in the written order with $I^2=(\gamma)$. This includes
+every index prime and the prime two. The complete trial mean is
+$\mu_{N,m}=\mathrm{poly}(n,m)$; no determinant factorization or
+maximal-order computation is used. The [Lean statements](determinant-ideal-formalization.md)
+prove the actual coefficient correction, ideal equality and root signs.
+
+The same polynomial element-square test and legal root readout apply.
+The selected original-seed parity is nonzero. Writing $\sigma_{N,m}$
+for the raw square-event probability under this new law, fresh
+repetitions cost at most $2\mu_{N,m}/\sigma_{N,m}$ when
+$\sigma_{N,m}\gt0$. The next estimate concerns the remaining element
+square class; finite odd valuations and real signs have now been
+removed by acquired operations. The ideal need not be principal, and
+even a principal ideal can leave a unit square class. No positive
+source rate is inferred from either fact.
 
 There is now an actual smaller-input operation. The
 [one-point field source](planted-point-exponent-transfer.md) has uniform

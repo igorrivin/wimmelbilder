@@ -1,0 +1,272 @@
+import Wimmelbilder.DeterminantRealSign
+import Mathlib.Algebra.Polynomial.Eval.Coeff
+import Mathlib.RingTheory.Ideal.Operations
+import Mathlib.RingTheory.Ideal.Span
+
+namespace SemiprimeDiscussion
+
+set_option autoImplicit false
+open Polynomial
+open scoped BigOperators
+
+/-! The acquired coefficient-residue correction and an actual square
+ideal certificate. Monic-division identities are explicit input
+certificates; the correction, Bezout relation and ideal equality are
+derived. Number-field norm acquisition remains ordinary. -/
+
+noncomputable def determinantCoeffMap (f : ℤ → ℤ) (hf : f 0 = 0)
+    (E : ℤ[X]) : ℤ[X] :=
+  ⟨⟨E.toFinsupp.coeff.mapRange f hf⟩⟩
+
+private theorem determinantCoeffMap_coeff (f : ℤ → ℤ) (hf : f 0 = 0)
+    (E : ℤ[X]) (j : ℕ) :
+    (determinantCoeffMap f hf E).coeff j = f (E.coeff j) := by
+  rfl
+
+noncomputable def determinantResidueCorrection (E : ℤ[X]) (u M : ℤ) : ℤ[X] :=
+  determinantCoeffMap (fun e => (-u * e) % M) (by simp) E
+
+noncomputable def determinantResidueQuotient (E : ℤ[X]) (a u b M : ℤ) : ℤ[X] :=
+  determinantCoeffMap (fun e => b * e - a * ((-u * e) / M)) (by simp) E
+
+/-- Actual least-residue coefficients acquire the correction and its
+integer quotient. The nonnegative coefficients and their original
+support are conclusions, not supplied congruence data. -/
+theorem determinant_residue_correction (E : ℤ[X]) (a u b M : ℤ)
+    (hM : 0 < M) (hu : a * u + M * b = 1) :
+    E + C a * determinantResidueCorrection E u M =
+      C M * determinantResidueQuotient E a u b M ∧
+    (∀ j, 0 ≤ (determinantResidueCorrection E u M).coeff j ∧
+      (determinantResidueCorrection E u M).coeff j < M) ∧
+    (∀ j, E.coeff j = 0 → (determinantResidueCorrection E u M).coeff j = 0) := by
+  have hc (j : ℕ) :
+      (determinantResidueCorrection E u M).coeff j = (-u * E.coeff j) % M := by
+    rfl
+  refine ⟨?_, ?_, ?_⟩
+  · ext j
+    simp only [coeff_add, coeff_C_mul, hc, determinantResidueQuotient,
+      determinantCoeffMap_coeff]
+    have hd := congrArg (fun z : ℤ => a * z) (Int.mul_ediv_add_emod (-u * E.coeff j) M)
+    have hb := congrArg (fun z : ℤ => z * E.coeff j) hu
+    nlinarith only [hd, hb]
+  · intro j
+    rw [hc]
+    exact ⟨Int.emod_nonneg _ (ne_of_gt hM), Int.emod_lt_of_pos _ hM⟩
+  · intro j hj
+    simp [hc, hj]
+
+/-- The acquired correction gives the literal square-plus-kernel form.
+An additional constant shift divisible by M retains that certificate.
+The two division identities are the actual computed quotient/remainder
+certificates, not the desired corrected identity. -/
+theorem determinant_polynomial_ideal_correction
+    (Fstar S L Q R T E : ℤ[X]) (a u b M K : ℤ)
+    (hM : 0 < M) (hu : a * u + M * b = 1)
+    (hS : S ^ 2 = Fstar + L * R)
+    (hdivision : Q - R - 1 = L * T + E) :
+    Fstar + L * Q + C a * L * determinantResidueCorrection E u M -
+        C (a * M * K) * L =
+      S ^ 2 + L * (1 + L * T + C M *
+        (determinantResidueQuotient E a u b M - C (a * K))) ∧
+    (∀ x : ℤ, L.eval x = 0 →
+      (Fstar + L * Q + C a * L * determinantResidueCorrection E u M -
+        C (a * M * K) * L).eval x = Fstar.eval x) := by
+  have hcorr := (determinant_residue_correction E a u b M hM hu).1
+  constructor
+  · have hQ : Q = R + 1 + L * T + E := by
+      calc
+        Q = (Q - R - 1) + R + 1 := by ring
+        _ = _ := by rw [hdivision]; ring
+    rw [hQ]
+    calc
+      _ = (Fstar + L * R) + L *
+          (1 + L * T + (E + C a * determinantResidueCorrection E u M) -
+            C (a * M * K)) := by ring
+      _ = S ^ 2 + L *
+          (1 + L * T + C M * determinantResidueQuotient E a u b M -
+            C (a * M * K)) := by rw [← hS, hcorr]
+      _ = _ := by simp only [map_mul]; ring
+  · intro x hx
+    simp [hx]
+
+section IdealCertificate
+variable {R : Type*} [CommRing R]
+
+def determinantGeometricInverse (M V : R) : R :=
+  1 - M * V + (M * V) ^ 2 - (M * V) ^ 3
+
+/-- The fourth-power divisibility supplies an explicit Bezout inverse
+of J modulo gamma, followed by an explicit reverse square-ideal witness. -/
+theorem determinant_order_bezout (gamma S J M T V W : R)
+    (hJ : J = 1 + gamma * T + M * V)
+    (hM : M ^ 4 = gamma * W) (hS : S ^ 2 = -gamma * J) :
+    gamma * (W * V ^ 4 - T * determinantGeometricInverse M V) +
+        J * determinantGeometricInverse M V = 1 ∧
+    gamma = gamma ^ 2 * (W * V ^ 4 - T * determinantGeometricInverse M V) -
+      S ^ 2 * determinantGeometricInverse M V := by
+  have hb : gamma * (W * V ^ 4 - T * determinantGeometricInverse M V) +
+        J * determinantGeometricInverse M V = 1 := by
+    calc
+      _ = 1 + (gamma * W - M ^ 4) * V ^ 4 := by
+        rw [hJ]
+        unfold determinantGeometricInverse
+        ring
+      _ = 1 := by rw [hM]; ring
+  refine ⟨hb, ?_⟩
+  calc
+    gamma = gamma * (gamma * (W * V ^ 4 - T * determinantGeometricInverse M V) +
+        J * determinantGeometricInverse M V) := by rw [hb, mul_one]
+    _ = _ := by rw [hS]; ring
+
+/-- The ideal generated by the actual two elements really squares to
+the principal ideal. No ideal parity, invertibility, valuation or
+maximal-order premise is assumed. This holds in any commutative ring. -/
+theorem determinant_square_ideal (gamma S J M T V W : R)
+    (hJ : J = 1 + gamma * T + M * V)
+    (hM : M ^ 4 = gamma * W) (hS : S ^ 2 = -gamma * J) :
+    (Ideal.span ({gamma, S} : Set R)) ^ 2 = Ideal.span ({gamma} : Set R) := by
+  let I : Ideal R := Ideal.span {gamma, S}
+  change I ^ 2 = Ideal.span {gamma}
+  rw [pow_two]
+  apply le_antisymm
+  · apply Ideal.mul_le.mpr
+    intro x hx y hy
+    obtain ⟨u, v, rfl⟩ := Ideal.mem_span_pair.mp hx
+    obtain ⟨u', v', rfl⟩ := Ideal.mem_span_pair.mp hy
+    apply Ideal.mem_span_singleton.mpr
+    refine ⟨gamma * u * u' + S * (u * v' + v * u') - J * v * v', ?_⟩
+    calc
+      (u * gamma + v * S) * (u' * gamma + v' * S) =
+          gamma * (gamma * u * u' + S * (u * v' + v * u') - J * v * v') +
+            v * v' * (S ^ 2 + gamma * J) := by ring
+      _ = _ := by rw [hS]; ring
+  · apply Submodule.span_le.mpr
+    intro z hz
+    have hz' : z = gamma := Set.mem_singleton_iff.mp hz
+    subst z
+    have hg : gamma ∈ I := Ideal.subset_span (by simp)
+    have hs : S ∈ I := Ideal.subset_span (by simp)
+    have hgg : gamma ^ 2 ∈ I * I := by
+      simpa only [pow_two] using Ideal.mul_mem_mul hg hg
+    have hss : S ^ 2 ∈ I * I := by
+      simpa only [pow_two] using Ideal.mul_mem_mul hs hs
+    have hh := (I * I).sub_mem
+      ((I * I).mul_mem_right (W * V ^ 4 - T * determinantGeometricInverse M V) hgg)
+      ((I * I).mul_mem_right (determinantGeometricInverse M V) hss)
+    rw [← (determinant_order_bezout gamma S J M T V W hJ hM hS).2] at hh
+    exact hh
+
+end IdealCertificate
+
+section PositiveShift
+variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {m d : ℕ}
+
+def determinantNonnegativePolynomial (q : Fin d → R) (x : R) : R :=
+  ∑ i, q i * x ^ (i : ℕ)
+
+def determinantGeneralForm (a c : Fin m → R) (q : Fin d → R)
+    (shift x : R) : R :=
+  realSignKernel a x * (determinantNonnegativePolynomial q x - shift) +
+    realSignTail a c x
+
+/-- The actual finite polynomial with nonnegative coefficients is
+monotone on the required interval, in every degree. Its endpoint value
+therefore acquires the same strict floor-selected shift as the cubic. -/
+theorem determinant_polynomial_shift_bound [FloorRing R]
+    (q : Fin d → R) (N M B x : R)
+    (hq : ∀ i, 0 ≤ q i) (hx : 0 ≤ x) (hxN : x ≤ N) (hM : 0 < M) :
+    determinantNonnegativePolynomial q x ≤ determinantNonnegativePolynomial q N ∧
+    determinantNonnegativePolynomial q x - M *
+      (realSignShift (determinantNonnegativePolynomial q N) B M : R) < -B := by
+  have hle : determinantNonnegativePolynomial q x ≤ determinantNonnegativePolynomial q N := by
+    apply Finset.sum_le_sum
+    intro i _
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hx hxN (i : ℕ)) (hq i)
+  exact ⟨hle, determinant_floor_shift _ B M _ hM hle⟩
+
+omit [LinearOrder R] [IsStrictOrderedRing R] in
+private theorem determinantGeneralForm_node (a c : Fin m → R) (q : Fin d → R)
+    (shift : R) (i : Fin m) :
+    determinantGeneralForm a c q shift (a i) =
+      c i * ∏ j ∈ Finset.univ.erase i, (a i - a j) := by
+  classical
+  have hz : realSignKernel a (a i) = 0 := by
+    apply Finset.prod_eq_zero (Finset.mem_univ i)
+    simp
+  rw [determinantGeneralForm, hz, zero_mul, zero_add]
+  unfold realSignTail
+  apply Finset.sum_eq_single i
+  · intro j _ hji
+    have hi : i ∈ Finset.univ.erase j :=
+      Finset.mem_erase.mpr ⟨Ne.symm hji, Finset.mem_univ i⟩
+    have hzero : (∏ k ∈ Finset.univ.erase j, (a i - a k)) = 0 := by
+      apply Finset.prod_eq_zero hi
+      simp
+    rw [hzero, mul_zero]
+  · simp
+
+omit [LinearOrder R] [IsStrictOrderedRing R] in
+private theorem determinantGeneralForm_factorization (a c : Fin m → R)
+    (q : Fin d → R) (shift x : R) (hn : ∀ i, x - a i ≠ 0) :
+    determinantGeneralForm a c q shift x = realSignKernel a x *
+      (determinantNonnegativePolynomial q x - shift + ∑ i, c i / (x - a i)) := by
+  classical
+  have hterm (i : Fin m) :
+      c i * (∏ j ∈ Finset.univ.erase i, (x - a j)) =
+        realSignKernel a x * (c i / (x - a i)) := by
+    have hp := Finset.mul_prod_erase Finset.univ (fun j => x - a j) (Finset.mem_univ i)
+    dsimp [realSignKernel]
+    rw [← hp]
+    field_simp [hn i]
+  unfold determinantGeneralForm realSignTail
+  simp_rw [hterm]
+  rw [← Finset.mul_sum]
+  ring
+
+/-- The positive-root repair works for the acquired higher-degree
+quotient. Individual residue geometry and coefficient bounds are
+premises; repaired form positivity and the root sign are conclusions. -/
+theorem determinant_general_centered_root_positive [FloorRing R]
+    (a c : Fin m → R) (q : Fin d → R) (N M C x : R)
+    (hq : ∀ i, 0 ≤ q i) (hM : 0 < M) (hC : 0 ≤ C)
+    (hc : ∀ i, |c i| ≤ C)
+    (htarget : ∀ i, 0 < c i * ∏ j ∈ Finset.univ.erase i, (a i - a j))
+    (hgap : realSignKernel a x < 0 →
+      0 ≤ x ∧ x ≤ N ∧ ∃ l r : Fin m,
+        a l < x ∧ x < a r ∧ c l ≤ 0 ∧ 0 ≤ c r ∧
+          ∀ i, i ≠ l → i ≠ r → 1 ≤ |x - a i|)
+    (hroot : determinantGeneralForm a c q
+      (M * (realSignShift (determinantNonnegativePolynomial q N) ((m : R) * C) M : R))
+      x = 0) : 0 < realSignKernel a x := by
+  classical
+  have hn : ∀ i, x - a i ≠ 0 := by
+    intro i hi
+    have hxi : x = a i := sub_eq_zero.mp hi
+    have ht := htarget i
+    rw [hxi, determinantGeneralForm_node] at hroot
+    linarith
+  have hk : realSignKernel a x ≠ 0 :=
+    Finset.prod_ne_zero_iff.mpr (fun i _ => hn i)
+  by_contra hpos
+  have hneg : realSignKernel a x < 0 := lt_of_le_of_ne (le_of_not_gt hpos) hk
+  obtain ⟨hx, hxN, l, r, hl, hr, hcl, hcr, hsep⟩ := hgap hneg
+  have hshift := (determinant_polynomial_shift_bound q N M ((m : R) * C) x hq hx hxN hM).2
+  have htail := determinant_signed_tail_bound a c x C l r hC hc hl hr hcl hcr hsep
+  have hinside : determinantNonnegativePolynomial q x - M *
+      (realSignShift (determinantNonnegativePolynomial q N) ((m : R) * C) M : R) +
+        ∑ i, c i / (x - a i) < 0 := by linarith
+  rw [determinantGeneralForm_factorization a c q _ x hn] at hroot
+  have hp := mul_pos_of_neg_of_neg hneg hinside
+  linarith
+
+end PositiveShift
+
+#print axioms determinant_residue_correction
+#print axioms determinant_polynomial_ideal_correction
+#print axioms determinant_order_bezout
+#print axioms determinant_square_ideal
+#print axioms determinant_polynomial_shift_bound
+#print axioms determinant_general_centered_root_positive
+
+end SemiprimeDiscussion

@@ -1,25 +1,25 @@
 # The remaining proof obligations for unconditional factoring
 
-The [shared determinant trial](shared-determinant-target-source.md)
-is now fully acquired for $N=pq$ with distinct odd primes,
+The [square-ideal trial](shared-determinant-even-ideal-source.md)
+is fully acquired for $N=pq$ with distinct odd primes,
 at polynomial mean work $\mu_{N,m}$.
-For even $m\ge2$ it constructs one monic degree-$m+3$ field, tests
-one explicit aggregate for being a square, and pulls a positive
-answer back to a nonzero original-seed parity. No norm factor
-records are required by this trial.
-Its final negative constant shift makes the aggregate totally
-positive at polynomial cost and preserves the exact targets and
-modular identities. Without that correction, the canonical lift
-has square probability zero under the proved size guard.
-Its open quantitative obligation is a lower bound for the raw
-square probability $\sigma_{N,m}$ under the corrected source.
-When $\sigma_{N,m}>0$, repetition has expected work at most
+For even $m\ge2$ it constructs a monic degree-$2m+1$ field, a
+totally positive aggregate $\gamma$, and an explicit invertible
+ideal $I$ in the written order with $I^2=(\gamma)$. Finite odd
+valuations, including at index primes and two, are removed by
+the actual coefficient prescription. No determinant factorization
+or maximal-order computation is needed.
+The element-square test and nonzero original-seed readout remain
+polynomial. The quantitative obligation is a useful lower bound for
+$\sigma_{N,m}$, the raw probability that $\gamma$ is an element square
+under this source, before the private-root comparison.
+When $\sigma_{N,m}\gt0$, repetition has expected work at most
 $2\mu_{N,m}/\sigma_{N,m}$.
 For polynomial $m(n)$, an inverse-polynomial rate would suffice;
 the broader target permits both factors within $n^{O(g(n))}$.
-The finite interpolation, product, sign-count and
-[real-sign correction](determinant-real-sign-formalization.md) are
-Lean-checked. The finite-field supply, field arithmetic, private
+The finite interpolation, coefficient prescription,
+[ideal equality and sign correction](determinant-ideal-formalization.md)
+are Lean-checked. The finite-field supply, field arithmetic, private
 law and complexity statements remain ordinary proofs.
 
 The requested next improvement is a smaller $\alpha$, potentially

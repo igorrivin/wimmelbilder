@@ -351,6 +351,7 @@ MODULES = (
     'SharedDeterminantProduct',
     'SquarePatternCount',
     'DeterminantRealSign',
+    'DeterminantIdealCorrection',
 )
 
 

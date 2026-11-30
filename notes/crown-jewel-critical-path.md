@@ -9,27 +9,24 @@ costs; fixed-round improvements with uncontrolled constants do not
 instantiate that criterion.
 
 The current concrete trial is the
-[shared determinant source](shared-determinant-target-source.md).
-For $N=pq$ with distinct odd primes and even $m\ge2$,
-it acquires the common monic field and a nonzero original-seed
-parity in polynomial expected work, then performs one polynomial
-global-square test. A mandatory negative constant shift now makes
-the tested element totally positive while preserving all targets and
-modular identities. The discarded canonical lift has square probability
-zero under its explicit size guard.
-The exact source-rate target for the corrected law is
-$\sigma_{N,m}$, the probability that the tested aggregate is a
-square in the returned field. The complete mean is
-$\mu_{N,m}=\mathrm{poly}(n,m)$; a positive square test gives
-conditional factor probability one half.
-Thus a fixed polynomial choice of $m(n)$ and an inverse-polynomial
-lower bound on $\sigma_{N,m(n)}$ would finish this semiprime route.
-Square rational norm, acquired total positivity and the proved
-good-prime valuation pairing
-are acquired properties; they do not replace that lower bound.
-The [finite sign correction](determinant-real-sign-formalization.md)
-is Lean-checked. The next construction must control index-prime and
-global square classes with a proved cost and useful occurrence rate.
+[source with an acquired square ideal](shared-determinant-even-ideal-source.md).
+For $N=pq$ with distinct odd primes and even $m\ge2$, it constructs
+a monic degree-$2m+1$ field, a totally positive aggregate $\gamma$,
+and an explicit invertible ideal $I$ in the written order satisfying
+$I^2=(\gamma)$. Its coefficient correction removes finite odd
+valuations at every prime, including index primes and two.
+The [Lean proof](determinant-ideal-formalization.md) establishes the
+actual ideal equality and the compatible sign correction.
+
+The complete mean remains $\mu_{N,m}=\mathrm{poly}(n,m)$, including
+the element-square test. A positive test has conditional factor
+probability one half through the nonzero original-seed parity.
+Thus a fixed polynomial $m(n)$ and an inverse-polynomial lower bound
+on the raw element-square probability $\sigma_{N,m(n)}$ would finish
+this route. The next question concerns the remaining ideal-class
+and unit square classes under this actual source, with their
+acquisition and occurrence costs counted. The square ideal does
+not by itself provide an element square.
 
 The first smaller-input component is now proved:
 [one planted field value](planted-point-exponent-transfer.md) costs
