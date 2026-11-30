@@ -386,6 +386,7 @@ MODULES = (
     'EndpointSquareCalibration',
     'EndpointCalibrationFibers',
     'JointParameterLedger',
+    'FactoredClassSource',
 )
 
 

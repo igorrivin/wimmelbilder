@@ -34430,3 +34430,110 @@ comparison threshold. The analytic and complete expected-work proof
 remains ordinary mathematics. This change lowers the leading constant
 within the one-third-scale construction; it supplies neither a lower
 growth exponent nor an inverse for the preceding rational calibration.
+
+## MS416. A paid class source with short public coefficients
+
+For a distinct odd semiprime, private ideal classes and their public
+squares can be acquired with polynomial expected bit work. No
+factorization subroutine is needed in this preparation. The unpreempted
+source retains the complete square-root fiber, and a public condition
+makes
+all three coefficients of the squared form short.
+
+Handle the fixed small range and a possible factor three first. For
+$`\nu\in\{1,3\}`$, let $`D_\nu`$ be the fundamental
+discriminant of $`\mathbb Q(\sqrt{-\nu N})`$ and put
+$`\Delta_\nu=|D_\nu|`$. Then
+$`N\le\Delta_\nu\le12N`$. At each raw trial choose the
+multiplier afresh, rather than committing to a possibly exceptional
+field for an unbounded rejection loop.
+
+For fixed $`D`$, put
+
+$$
+ A_D=\left\lfloor\sqrt{|D|/3}\right\rfloor,\qquad
+ L_D=\lfloor\log_2 A_D\rfloor,\qquad
+ Z_D=\sum_{j=0}^{L_D}2^j(j+1)=L_D2^{L_D+1}+1.
+$$
+
+Choose shell $`j`$ with weight $`2^j(j+1)/Z_D`$, then
+$`i\in\{0,\ldots,j\}`$, a uniform factored integer
+$`u\in[2^i,2^{i+1}-1]`$ and a uniform factored integer
+$`v\in[1,\lfloor(2^{j+1}-1)/u\rfloor]`$.
+The explicit thinning coin makes every retained ordered coprime pair
+have mass $`1/(2Z_D)`$. Factored integers are generated directly
+by an exact uniform generator. Split prime-power assignments to the
+two coprime factors encode local ideal orientations; ramified primes
+have one surviving assignment and inert primes have none. This avoids
+enumerating the possible roots of a highly composite norm.
+
+CRT and rejection to the canonical reduced domain give every proper
+class exactly the same raw mass $`1/(2Z_D)`$. The boundary
+conventions are included. No class number or empirical root count is
+computed in the algorithm.
+
+Tatuzawa's effective Theorem 1, with the common parameter
+$`\epsilon=1/n`$, permits at most one exception among these
+two primitive real characters. One of the two fields therefore has
+
+$$
+ L(1,\chi_D)>\frac1{40n},\qquad
+ h(D)>\frac{\sqrt{|D|}}{160n}.
+$$
+
+The sampler does not need to identify that field. It squares the saved
+private class $`I`$, reduces its public square to
+$`F=(a_F,b_F,c_F)`$, and retains it only if
+
+$$
+ a_F n^6\ge\lceil\sqrt{|D|}\rceil.
+$$
+
+The number of reduced classes with leading coefficient below $`X`$
+is at most $`X(1+\log X)`$. Since the two-torsion has at most
+eight elements, the discarded fraction of public squares in the good
+field is at most $`1280/n^4\lt1/2`$ for $`n\ge8`$.
+The complete raw acceptance probability is at least
+
+$$
+                         \frac1{2560n^2}.
+$$
+
+All raw proposals have polynomial conditional mean work, so the whole
+private preparation has polynomial expected work. For a retained
+public square, reduction and the guard give
+
+$$
+ |a_F|,\ |b_F|,\ |c_F|\le\sqrt{|D|}\,n^6.
+$$
+
+Optional complete factor records of those three public coefficients
+therefore use at most three calls on inputs of bit length
+$`\ell_{\rm pub}=\lceil n/2\rceil+6\mathrm{bitlength}(n)+3`$.
+These calls occur after source completion, outside the raw rejection
+loop. For a general integer factorer $`A`$, their combined cost
+with preparation is at most
+$`\mathrm{poly}(n)+3\mathcal T_A(\ell_{\rm pub})`$.
+
+The guard depends only on $`D,Y=I^2`$. In the unpreempted
+source, conditional on those public values, $`I`$ is exactly
+uniform on the whole class-square fiber. If a procedure given only
+$`D,Y`$ and fresh public coins obtains any verified half $`J`$,
+then $`IJ^{-1}`$ is uniform on the two-torsion. Exactly half of
+its ambiguous classes separate $`p`$ and $`q`$; the known
+prime-three and dyadic directions do not change that fraction. Gcds
+from the canonical ambiguous form give a proper factor with probability
+one half. Earlier factor exits are justified by coupling, rather than
+deleting classes and asserting that the remaining fiber is uniform.
+
+The [complete source proof](../notes/two-discriminant-class-source.md)
+gives the actual proposal, local roots, canonical rejection, effective
+normalization, costs and conditional law. Six
+[new Lean statements](../notes/two-discriminant-class-source-formalization.md)
+check the shell, thinning and coefficient arithmetic; the existing
+square-fiber equivalence is also Lean-checked. Analytic, ideal-class,
+sampling and expected-work statements have ordinary proofs.
+The source is proved for semiprimes. An independently acquired class
+half and an all-input extension are still required for a complete
+recursive factoring improvement; short coefficients alone supply
+neither.

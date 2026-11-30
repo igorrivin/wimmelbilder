@@ -2745,7 +2745,19 @@ keeps the analytic estimates and expected-work recurrence separate
 from these finite checked statements. The growth exponent remains
 one third.
 
-The library now has 375 theorem-bearing modules
+[FactoredClassSource](Wimmelbilder/FactoredClassSource.lean) proves six
+finite arithmetic statements for the two-discriminant class source:
+the literal shell sum, its size and weight bounds, a valid thinning
+coin, the exact proposal-mass cancellation and the integer coefficient
+bound from the public guard. The
+[complete source proof](../notes/two-discriminant-class-source.md)
+uses directly generated factorizations and an effective two-character
+class-number bound to pay for private preparation in polynomial mean
+work. Its [formal scope](../notes/two-discriminant-class-source-formalization.md)
+keeps the analytic, ideal-root, conditional-law and runtime proofs
+separate. It supplies no class-halving algorithm.
+
+The library now has 376 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

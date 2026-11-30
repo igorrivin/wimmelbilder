@@ -6,6 +6,17 @@ but its growth exponent is still one third. The inverse operation and
 useful-source rate below remain the routes toward the requested
 polynomial or almost-polynomial bound.
 
+A [fully paid class source](two-discriminant-class-source.md) now
+supplies a private class $`I`$ and its public square $`Y=I^2`$.
+Its unpreempted experiment has exact uniform conditional root fibers;
+earlier factors are coupled as successes. Its preparation has
+polynomial mean work without numerical factorization calls; a public
+guard makes every displayed coefficient $`n/2+O(\log n)`$ bits.
+The missing arithmetic step is to obtain a class half from $`D,Y`$
+with the required complete cost. The usual conic certificate still
+contains a modular root at the original discriminant. Neither the
+source nor its short coefficient records acquire that certificate.
+
 There is now an [explicit globally square subfamily](endpoint-rational-square-calibration.md).
 Its exact rational calibration reduces the next operation to
 $`(2t^2+2t+1)^2=R`$ for a supplied input square, with

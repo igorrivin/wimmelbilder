@@ -7,6 +7,20 @@ recursive calls and the original reconstruction. It improves the
 leading constant; lowering the growth exponent remains the active
 arithmetic target below.
 
+The [two-discriminant class source](two-discriminant-class-source.md)
+now pays for private class preparation in polynomial expected work,
+without a factoring subroutine. In its unpreempted experiment, the
+public square retains the complete class-square ambiguity, and a public
+guard bounds all three displayed
+coefficients by $`\sqrt{|D|}\,n^6`$. Optional coefficient factor records
+therefore require only three $`n/2+O(\log n)`$-bit calls after source
+completion. The next operation is an independently acquired class half.
+The inspected conic constructions still require data at the original
+discriminant;
+the short coefficients alone do not supply that operation. This source
+is proved for semiprimes, so a general recursive factorer also needs an
+all-input extension.
+
 The [rationally calibrated square-unit family](endpoint-rational-square-calibration.md)
 now supplies an explicit global square, rather than only eligible unit
 classes. Its calibration is $`x=tB(t),\ c=B(t)^{-2}`$ with
