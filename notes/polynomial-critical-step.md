@@ -50,6 +50,18 @@ This supplies fresh coordinate choices for an adaptive construction.
 A proposed contraction must also preserve or acquire its useful
 arithmetic relations; coordinate repetition alone supplies no new rank.
 
+The [balanced prime source](balanced-prime-coordinate-source.md) also
+acquires an exact additive correlation without an independent prime-ratio
+law. Its complete source-or-factor mean is $`n^{O(h)}`$ for every
+$`h\ge2`$, and its source branch retains all $`4^{2h-1}`$ saved-root
+tuples. An explicit finite fallback covers parameters too large for the
+prime-count argument. For $`h=O(\log^{\ast}n)`$ this is an acquired
+component within the target budget. The next construction must turn
+its one rational isotropic vector into useful arithmetic relations;
+neither a maximal isotropic plane nor a complete exponent transfer is
+assumed. The [formal scope](balanced-prime-coordinate-formalization.md)
+separates ten finite statements from the ordinary source proof.
+
 The [complete descent now has a smaller degree](smaller-degree-complete-descent.md):
 $L_N[1/3,(9344/30)/(1-2^{-1/3})]$, with constant below 1510.
 The actual acquisition and recursion costs decrease together by a

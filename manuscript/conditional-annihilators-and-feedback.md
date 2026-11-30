@@ -32680,3 +32680,121 @@ gives the coefficient bounds, sampling law and explicit algorithms.
 The [Lean companion](../notes/determinant-ideal-formalization.md)
 proves the actual residue correction, Bezout certificate,
 ideal-square equality and higher-degree sign repair.
+
+## 397. Acquiring balanced prime coordinates with full root fibers
+
+There is also a direct source of correlated prime coordinates. Let
+$`N=pq`$ for distinct odd primes, put $`n=\mathrm{bitlength}(N)`$,
+and request any integer $`h\ge2`$. A source-or-factor algorithm has
+complete expected bit work $`n^{O(h)}`$. On its source branch it
+returns $`2h`$ distinct unit primes in $`(N/2,N)`$ satisfying
+
+$$
+\sum_{i=0}^{h-1}u_i=\sum_{i=h}^{2h-2}u_i+v,
+$$
+
+and retains $`k=2h-1`$ private roots with
+
+$$
+H_i^2=u_i/v\pmod N.
+$$
+
+Conditional on the declared public transcript, every one of the
+$`4^k`$ root tuples has the same mass. The source acquires the
+balanced correlation itself; it does not first sample independent
+prime ratios and assume their compatibility.
+
+Here is the complete counting argument. Handle the fixed range
+$`N\lt2^{200}`$ by finite fallback and set
+
+$$
+D=h(32n)^{2h},\qquad T=64h^2D.
+$$
+
+Trial divide through $`\min(T,\lfloor\sqrt N\rfloor)`$. If
+$`T\ge\sqrt N`$, this finds the smaller prime. Otherwise, on
+the no-factor branch both $`p,q\gt T`$ and $`N\gt T^2`$ hold.
+This covers every requested $`h`$, including values too large for
+the later prime-count argument.
+
+An epoch samples $`2h-2`$ uniform private parameters modulo $`N`$.
+Write
+
+$$
+Q=\sum_{i=1}^{h-1}s_i^2-\sum_{i=1}^{h-1}t_i^2,\qquad d=1+Q,
+$$
+
+and, when $`d`$ is a unit, form the stereographic coordinates
+
+$$
+H_0=(1-Q)/d,\qquad H_i^+=2s_i/d,\qquad H_i^-=2t_i/d.
+$$
+
+They satisfy the split-sphere equation. Require every coordinate
+and $`H_0^2-1`$ to be units. The latter square-only gate makes
+$`1+H_0`$ invertible at every choice of the first root. Conversely,
+every eligible point has the unique parameters
+$`s_i=H_i^+/(1+H_0)`$ and $`t_i=H_i^-/(1+H_0)`$; the recovered
+denominator is $`2/(1+H_0)`$. Thus the chart is a bijection on
+the gated locus, also over the composite residue ring.
+
+Independently choose an integer $`v\in(N/2,N)`$ uniformly. Compute
+the residues $`u_i=vH_i^2\bmod N`$, and require all $`2h`$
+coordinates to be distinct primes in the interval and to satisfy
+the displayed balance as an integer equality. Congruence alone
+does not imply that equality for general $`h`$; the exact test
+is part of every epoch.
+
+At least $`N/(8n)`$ primes lie in the interval under the fixed
+guard. A largest one of their four CRT character classes has
+$`\lvert A\rvert\ge N/(32n)`$. This class is a proof device,
+not a set found by the algorithm. Its ordered additive energy gives
+
+$$
+E_h(A)\ge\frac{\lvert A\rvert^{2h}}{hN}
+       \ge\frac{N^{2h-1}}{D}.
+$$
+
+Deleting tuples with repeated coordinates costs less than
+$`2h^2N^{2h-2}`$. This includes opposite-side equalities: their
+common coordinate is free and a remaining coefficient is still
+$`1`$ or $`-1`$ because $`h\ge2`$. The bad chart at a prime
+$`\ell\in\{p,q\}`$ is exactly $`u_0\equiv v\pmod\ell`$.
+The pair has at most $`N^2/\ell+N`$ choices, and the remaining
+balanced equation leaves at most $`2h-3`$ free coordinates.
+The total relative loss is therefore at most
+
+$$
+D(1/p+1/q)+(2h^2+2)D/N
+\lt 2D/T+(2h^2+2)D/T^2\lt\frac12.
+$$
+
+At least $`N^k/(2D)`$ good prime tuples remain. Each has exactly
+$`4^k`$ root tuples. All satisfy the split-sphere equation, and
+the square-only gate puts every root choice in the chart. Each
+root tuple has one parameter preimage. The raw proposal domain
+has size $`N^{k-1}\lvert(N/2,N)\cap\mathbb Z\rvert\lt N^k`$,
+so one epoch has success probability at least $`1/(2D)`$.
+
+Exact integer sampling and every failed gate have polynomial
+conditional mean work in $`(n,h)`$. Independent retries preserve
+the equal private fibers, including conditioning on earlier public
+failure outcomes. The retained epoch's chart intermediates stay
+private. Returning an earlier proper gcd can only shorten the
+reference rejection process. Trial division costs at most
+$`T\,\mathrm{poly}(n)`$, and the mean epoch count is at most
+$`2D`$. Both numerical parameters are $`n^{O(h)}`$, proving
+the complete source-or-factor bound, including all fallbacks.
+
+Taking $`h=O(\log^{\ast}n)`$ fits the intended slowly growing
+source budget. The balanced equation supplies the all-ones
+rational isotropic vector in the signed diagonal form. It does
+not acquire a maximal isotropic plane or a useful squareclass
+kernel, so no new complete factoring bound follows.
+
+The [source proof](../notes/balanced-prime-coordinate-source.md)
+specifies the public transcript and every rejection. Its
+[Lean companion](../notes/balanced-prime-coordinate-formalization.md)
+checks ten finite chart, inverse, compatibility, zero-carry and
+additive-energy statements. Prime supply, the deletion estimates,
+CRT root counts and the expected-work argument remain ordinary proofs.

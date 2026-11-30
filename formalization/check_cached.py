@@ -352,6 +352,7 @@ MODULES = (
     'SquarePatternCount',
     'DeterminantRealSign',
     'DeterminantIdealCorrection',
+    'SplitSphereSource',
 )
 
 

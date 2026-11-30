@@ -2466,7 +2466,17 @@ ring, and extends the real-sign correction to higher degree.
 Its [scope note](../notes/determinant-ideal-formalization.md) records
 the six finite claims and the ordinary acquisition steps.
 
-The library now has 341 theorem-bearing modules
+[SplitSphereSource](Wimmelbilder/SplitSphereSource.lean) proves ten
+finite statements for the balanced prime-coordinate source: weighted
+stereographic algebra and both inverse certificates, root-square and
+label compatibility, the zero-carry criterion, and finite additive energy.
+Its [scope note](../notes/balanced-prime-coordinate-formalization.md)
+separates these statements from prime supply, deletion counts, CRT root
+fibers, the public transcript law and the ordinary expected-work proof.
+The acquired correlation costs $n^{O(h)}$; a useful squareclass relation
+or maximal isotropic plane is not supplied by those statements.
+
+The library now has 342 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

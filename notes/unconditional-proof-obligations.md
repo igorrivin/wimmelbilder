@@ -33,6 +33,17 @@ guards fail. A recursive
 composition must still produce a useful arithmetic contraction,
 with all branch counts, common-field requirements and retries paid.
 
+A [balanced prime-coordinate batch](balanced-prime-coordinate-source.md)
+is now acquired at $`n^{O(h)}`$ expected work, including its finite
+fallback. Its $`2h`$ distinct primes satisfy an exact balanced integer
+sum and retain every $`4^{2h-1}`$ conditional private root tuple. This
+is a proved correlated source for $`h=O(\log^{\ast}n)`$ within the
+slowly growing budget. The remaining obligation is to acquire useful
+squareclass relations or further isotropic structure from that actual
+law; the all-ones isotropic vector alone does not imply either. Its
+[ten finite Lean statements](balanced-prime-coordinate-formalization.md)
+do not replace that arithmetic construction.
+
 An actual [one-point transfer](planted-point-exponent-transfer.md)
 now has the uniform bound
 $P(n)(1+\overline T_A(8192\lceil\sqrt{n\,\mathrm{bitlength}(n)}\rceil))$.

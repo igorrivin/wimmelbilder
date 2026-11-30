@@ -49,6 +49,17 @@ factor is an allowed alternative output outside the column guards. The next
 composition must make these choices reduce an arithmetic parameter,
 or supply enough relations in a common structure at the improved cost.
 
+An actual [balanced prime-coordinate source](balanced-prime-coordinate-source.md)
+now acquires a different correlation. For every requested $`h\ge2`$,
+it returns a factor or $`2h`$ distinct full-size unit primes with an
+exact balanced integer sum, in $`n^{O(h)}`$ expected bit work. All
+$`4^{2h-1}`$ private root choices survive the public law. The chart
+and finite additive energy are [Lean-checked](balanced-prime-coordinate-formalization.md);
+prime supply, exclusions and the complete source cost are ordinary proofs.
+Thus $`h=O(\log^{\ast}n)`$ fits the intended source budget. The acquired
+all-ones isotropic vector does not supply a maximal isotropic plane or
+a useful squareclass kernel; that arithmetic composition remains open.
+
 The [degree-and-cutoff retuning](smaller-degree-complete-descent.md)
 lowers the strongest complete bound here to
 $L_N[1/3,(9344/30)/(1-2^{-1/3})]$, with constant between 1509 and 1510.
