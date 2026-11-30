@@ -2839,7 +2839,18 @@ rational kernel. HNF acquisition, automatic helper parity, bit costs and
 the retained source law are ordinary proofs; useful-relation frequency
 remains unproved.
 
-The library now has 385 theorem-bearing modules
+[ExhaustiveCharacterKernel](Wimmelbilder/ExhaustiveCharacterKernel.lean)
+proves two finite statements: the actual character-intersection loop
+equals the kernel of its coordinate map, and exhaustive separation is
+equivalent to exact recovery of the true subspace. The
+[polynomial supplied-field algorithm](../notes/polynomial-number-field-square-kernel.md)
+uses a polynomial numerical prime cutoff from the published universal
+zero-free theorem. Its analytic proof, arithmetic and bit costs remain
+ordinary; the [scope](../notes/polynomial-kernel-formalization.md)
+distinguishes the external Lean theorem from local finite verification.
+No useful source-relation probability follows from this computation.
+
+The library now has 386 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

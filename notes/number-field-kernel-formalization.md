@@ -1,5 +1,11 @@
 # Formal scope of the complete number-field square kernel
 
+This records the earlier norm/tower reader. The
+[new exhaustive reader](polynomial-kernel-formalization.md) has
+deterministic polynomial dependence on the expanded field degree,
+with its finite Lean scope and external analytic input documented
+separately. The thirteen statements below remain unchanged.
+
 The [ordinary algorithm](number-field-square-kernel.md) acquires the
 entire binary square-product kernel of supplied nonzero number-field
 elements and an exact root for each returned basis product. For degree

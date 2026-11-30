@@ -1,5 +1,12 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+The [full supplied-field kernel](polynomial-number-field-square-kernel.md)
+can now be computed in deterministic polynomial work even with growing
+degree. The new bound uses the published universal zero-free theorem
+and a common prime range for all binary products. It resolves the
+computation cost; it does not force a nonzero useful parity in the
+acquired sources.
+
 There is a [paid public coefficient randomization](random-shear-coefficient-source.md)
 which preserves the supplied class and its private-root law pointwise.
 Its three factorization operands contract, and their expected distinct
@@ -199,21 +206,15 @@ it does not supply repeated useful rows in a common field. That
 composition, including the remaining support budget, is the next
 arithmetic operation needed for a complete exponent transfer.
 
-The entire square kernel can be
-acquired for any supplied number field, with exact basis roots and
-complete expected work
-$`\mathrm{poly}(D!,A,B,k+1)[C(k+s+2)]^{O(s)}`$, where $`s=v_2(D)`$.
-The odd-degree direct reader costs
-$`(D!)^{O(1)}\mathrm{poly}(A,B,k+1)`$. Explicit field constructions,
-separating-prime trials and negative answers are included; there is
-no $`2^k`$ subset scan. Polynomial external inputs and
-$`D=2^{O(\log^{\ast}n)}`$ fit the slowly growing reader budget.
-Thus this kernel computation need not be left as an interface for
-slow-degree sources. The remaining arithmetic estimate must still
-supply a nonzero useful relation under their actual law.
-The [Lean scope](number-field-kernel-formalization.md) checks six
-actual norm-descent and seven finite-character statements; the
-complete algorithm, analytic prime supply and bit costs are ordinary.
+The [entire supplied-field square kernel](polynomial-number-field-square-kernel.md)
+now has deterministic polynomial cost in the total written input,
+with growing degree included. It enumerates a polynomial numerical
+prime range and extracts exact roots for the kernel basis; neither
+normal closures nor subset enumeration is needed. The common-field
+source still has to produce a useful dependency. The
+[finite Lean scope](polynomial-kernel-formalization.md) checks the actual
+exhaustive-character loop and separates its coverage hypothesis from
+the ordinary analytic proof that acquires it.
 
 For $`N=pq`$ with distinct odd primes, the
 [balanced two-block source](balanced-two-block-unramified-source.md)

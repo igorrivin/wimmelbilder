@@ -1,5 +1,12 @@
 # The complete square-parity kernel in a supplied number field
 
+The [polynomial reader](polynomial-number-field-square-kernel.md) now
+improves the degree dependence below to deterministic polynomial work
+in the total written input, using the universal fixed zero-free
+half-plane of Cureton–Thorner. The earlier theorem and its proof are
+preserved here; their factorial degree costs are no longer the best
+supplied-field bound.
+
 For supplied nonzero elements of a number field, one can acquire the
 entire binary square-product kernel, including an exact square root
 for each basis product, by an unconditional Las Vegas algorithm.

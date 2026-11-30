@@ -396,6 +396,7 @@ MODULES = (
     'ClassRootTransport',
     'FixedSplitPrimeTwists',
     'MixedNormIdealHalf',
+    'ExhaustiveCharacterKernel',
 )
 
 

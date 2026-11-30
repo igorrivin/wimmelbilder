@@ -1,5 +1,11 @@
 # The remaining proof obligations for unconditional factoring
 
+The [supplied-field kernel computation](polynomial-number-field-square-kernel.md)
+is now polynomial in the expanded field degree and all written atoms.
+The source must still supply a useful square dependency. In particular,
+this theorem computes relations among supplied elements; it does not
+acquire principal relations for a list of ideals or a public class half.
+
 The [public-shear analysis](random-shear-coefficient-source.md) now
 pays for short coefficients with few distinct prime factors in mean.
 Its conditional complete-cost proof needs a public root-producing
@@ -192,19 +198,16 @@ acquire enough useful relations together, without reintroducing the
 retained sufficient $`\exp(\Theta(n/d))`$ row budget. The source's
 one-point conditional law does not imply that shared-field assertion.
 
-The [complete number-field square-kernel theorem](number-field-square-kernel.md)
-now supplies the reader for arbitrary acquired atoms: in degree $`D`$,
-with written bounds $`A,B`$, $`k`$ atoms and $`s=v_2(D)`$, its complete
-expected cost is $`\mathrm{poly}(D!,A,B,k+1)[C(k+s+2)]^{O(s)}`$.
-For odd degree the direct bound is
-$`(D!)^{O(1)}\mathrm{poly}(A,B,k+1)`$. Every field construction,
-negative answer and prime-generation trial is paid, and exact basis
-roots are returned without enumerating subsets. Polynomial external
-inputs with $`D=2^{O(\log^{\ast}n)}`$ fit the slowly growing budget.
-The [thirteen finite and algebraic Lean statements](number-field-kernel-formalization.md)
-do not assert the ordinary analytic or bit-cost proof. The factoring
-obligation is still a proved useful-parity rate for the actual acquired
-source, together with its private law and legal specialization.
+The [polynomial number-field square-kernel theorem](polynomial-number-field-square-kernel.md)
+supplies the entire kernel and exact roots for arbitrary acquired atoms
+in deterministic polynomial work in their total written size. The degree
+is included in that input bound. The universal zero-free theorem makes
+a fixed polynomial numerical prime range sufficient simultaneously for
+all binary products. Its analytic use and complete bit cost are ordinary
+proofs; [two local Lean statements](polynomial-kernel-formalization.md)
+check the finite exhaustive loop. The factoring obligation remains
+a useful-parity rate for the actual source, with its private law and
+legal specialization.
 
 For $`N=pq`$ with distinct odd primes, the
 [balanced two-block construction](balanced-two-block-unramified-source.md)

@@ -383,3 +383,4 @@ import Wimmelbilder.ForcedSquareLattice
 import Wimmelbilder.ClassRootTransport
 import Wimmelbilder.FixedSplitPrimeTwists
 import Wimmelbilder.MixedNormIdealHalf
+import Wimmelbilder.ExhaustiveCharacterKernel

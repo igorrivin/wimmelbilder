@@ -1,5 +1,11 @@
 # Critical path to unconditional classical semiprime factoring
 
+The [supplied-field square kernel](polynomial-number-field-square-kernel.md)
+now has deterministic polynomial cost in the total written input,
+including growing field degree. This removes the earlier factorial
+degree charge for reading arbitrary atoms. Acquiring a useful dependency
+under an actual factoring source remains the next arithmetic task.
+
 The [public shear](random-shear-coefficient-source.md) now supplies
 equivalent forms with fewer than $`3n/4`$ bits per coefficient and
 uniform mean $`O(\log n)`$ distinct coefficient primes. Its public
@@ -243,20 +249,17 @@ their terminal squareclass support; the retained sufficient row budget
 still contains $`\exp(\Theta(n/d))`$. Optional factor records alone
 do not change that source probability.
 
-The complete reader
-now acquires the entire binary square-product kernel of supplied atoms,
-with exact roots and no subset enumeration. For degree $`D`$, written
-field/atom bounds $`A,B`$, $`k`$ atoms and $`s=v_2(D)`$, complete expected
-work is $`\mathrm{poly}(D!,A,B,k+1)[C(k+s+2)]^{O(s)}`$.
-Odd degree has direct cost $`(D!)^{O(1)}\mathrm{poly}(A,B,k+1)`$.
-All field construction, prime trials and negative answers are paid.
-With polynomial external inputs and $`D=2^{O(\log^{\ast}n)}`$, the
-reader fits $`n^{O(\log^{\ast}n)}`$ work. This removes the restriction
-to a supplied quadratic tower; it does not acquire atoms or a nonzero
-useful parity under a factoring source. The
-[formal scope](number-field-kernel-formalization.md) separates thirteen
-norm and finite-character claims from the ordinary full algorithm,
-analytic estimates and bit-cost theorem.
+The [polynomial number-field reader](polynomial-number-field-square-kernel.md)
+now acquires the entire square-product kernel and exact basis roots in
+deterministic polynomial work in the total written input, including
+the field degree. A common discriminant bound and the published universal
+zero-free theorem give one polynomial numerical cutoff for all residue
+characters. The earlier factorial-degree construction remains recorded
+as history. This removes a computation cost for growing-degree sources;
+it does not provide the required useful-parity probability.
+The [formal scope](polynomial-kernel-formalization.md) distinguishes
+two checked exhaustive-loop statements from the ordinary analytic and
+bit-cost proof and the external theorem's verification.
 
 The [exact norm-bootstrap audit](balanced-norm-bootstrap-audit.md)
 now gives a concrete check on the proposed next operation. The complete
