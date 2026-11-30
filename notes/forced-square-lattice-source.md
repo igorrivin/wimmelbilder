@@ -22,6 +22,11 @@ reduction does not preserve a Jacobi sign imposed on an earlier point.
 The identities below specify the actual operation whose joint
 distribution needs to be studied.
 
+The [fixed split-prime source](fixed-split-prime-class-source.md)
+acquires an explicit norm-three correction ideal in every returned
+order, preserving the class-source bounds. Choosing a fixed correction
+does not by itself establish the useful-relation frequency here.
+
 ## Lift the acquired discriminant root
 
 Represent the supplied primitive unramified ideal by a form

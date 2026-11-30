@@ -11,6 +11,11 @@ $$
 This supplies smaller coefficient inputs even when they are not
 semiprimes. It does not compute a new class half from those coefficients.
 
+The [fixed split-prime variant](fixed-split-prime-class-source.md)
+selects two different public multipliers while preserving the bounds
+below. It additionally acquires an explicit norm-three correction
+ideal with a certified nonsquare class, without a small-prime search.
+
 ## 1. Two orders with one effective class-number bound
 
 Handle the finite range of fewer than eight bits by trial division,

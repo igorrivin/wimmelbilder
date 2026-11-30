@@ -2813,7 +2813,23 @@ derive short reduced values with an explicit square correction.
 Ideal interpretation, reduction, bit costs and useful-relation
 frequency are outside these five finite identities.
 
-The library now has 382 theorem-bearing modules
+[ClassRootTransport](Wimmelbilder/ClassRootTransport.lean) proves two
+literal residue-ring identities: transporting an acquired unit root of
+a form's leading coefficient to a represented value when the
+discriminant vanishes, and acquiring the transported root's inverse
+from an inverse of that value.
+[FixedSplitPrimeTwists](Wimmelbilder/FixedSplitPrimeTwists.lean) proves
+the actual two-multiplier menu from coprimality with six, the
+discriminant of the norm-three form, and the mod-four obstruction to a
+primitive norm-three point. The
+[working source proof and scope](../notes/fixed-split-prime-class-source.md)
+acquire a fixed split correction ideal with a certified nonsquare
+class while preserving the class sampler's bounds. Class-group
+interpretation, sampling costs and retained-root laws are ordinary
+proofs outside these five finite claims; no useful-relation frequency
+is proved.
+
+The library now has 384 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

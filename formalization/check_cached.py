@@ -393,6 +393,8 @@ MODULES = (
     'RandomShearForm',
     'QuadraticFormNormRelations',
     'ForcedSquareLattice',
+    'ClassRootTransport',
+    'FixedSplitPrimeTwists',
 )
 
 

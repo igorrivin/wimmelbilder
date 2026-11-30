@@ -380,3 +380,5 @@ import Wimmelbilder.ConicPrimitiveReadout
 import Wimmelbilder.RandomShearForm
 import Wimmelbilder.QuadraticFormNormRelations
 import Wimmelbilder.ForcedSquareLattice
+import Wimmelbilder.ClassRootTransport
+import Wimmelbilder.FixedSplitPrimeTwists
