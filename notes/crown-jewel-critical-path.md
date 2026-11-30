@@ -9,6 +9,17 @@ must be acquired and charged. Constant-fraction auxiliary calls can
 belong to the new stage itself, as in the existing complete recursion;
 they need not be charged at the preceding stage's exponent.
 
+The [incremental low-height source](incremental-low-height-records.md)
+now retains a fixed polylogarithmic number of exact square-norm
+records and their factor lists in one final field, with explicit
+square-root ideals in its written order.
+Initialization calls $`A_j`$ on $`n^{1/2+o(1)}`$-bit operands;
+every later box-norm probe has at most $`\lfloor n/256\rfloor`$
+bits and can call $`A_{j+1}`$ itself. Seven finite Lean claims check
+the update, carry and ideal algebra. This supplies the two levels of
+arithmetic for staged assembly; a complete useful-relation procedure
+and resulting factoring bound are not asserted.
+
 The [full two-Sylow probe](full-two-sylow-annihilator-capture.md)
 and [cached update](full-two-sylow-probe-cache.md) remain one possible
 component: they handle even local orders and retain public work across

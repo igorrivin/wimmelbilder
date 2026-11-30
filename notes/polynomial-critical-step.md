@@ -10,6 +10,17 @@ such records into a complete next stage is one concrete route.
 Constant-fraction preprocessing calls can use $`A_{j+1}`$ recursively,
 so their presence does not by itself retain the old exponent.
 
+The [incremental low-height source](incremental-low-height-records.md)
+now retains a fixed polylogarithmic number of exact square-norm
+records and their factor lists in one final field, with explicit
+square-root ideals in its written order.
+Initialization calls $`A_j`$ on $`n^{1/2+o(1)}`$-bit operands;
+every later box-norm probe has at most $`\lfloor n/256\rfloor`$
+bits and can call $`A_{j+1}`$ itself. Seven finite Lean claims check
+the update, carry and ideal algebra. This supplies the two levels of
+arithmetic for staged assembly; a complete useful-relation procedure
+and resulting factoring bound are not asserted.
+
 The [full-parity elliptic probe](full-two-sylow-annihilator-capture.md)
 and its [streamed state update](full-two-sylow-probe-cache.md) are another
 candidate component. Their exact update

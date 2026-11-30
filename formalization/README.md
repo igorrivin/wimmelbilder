@@ -2866,7 +2866,31 @@ half-scalar by a point killed by two. The
 [streamed-probe proof](../notes/full-two-sylow-probe-cache.md) charges the
 public updates and states the remaining residual-order progress question.
 
-The library now has 388 theorem-bearing modules
+[IncrementalFieldRecords](Wimmelbilder/IncrementalFieldRecords.lean)
+proves four actual polynomial statements: the correcting seed's values,
+the next value and retained records, characteristic-two and axis
+preservation, and monicity with exact degree. The
+[incremental compiler](../notes/incremental-field-records.md) acquires
+its integer data and charges the complete factorer calls.
+
+[IncrementalSquareIdeal](Wimmelbilder/IncrementalSquareIdeal.lean)
+derives the two-generator ideal-square identity from literal Taylor
+and Bezout equations. The [square-record source](../notes/incremental-square-ideal-records.md)
+acquires those equations and the explicit fractional inverse in the
+written order; no maximal-order computation is used.
+
+[HomogeneousCarry](Wimmelbilder/HomogeneousCarry.lean) proves that
+the selected integer residue acquires an exact carry and that the
+recursive coefficient list has its prescribed homogeneous value.
+The [low-height construction](../notes/incremental-low-height-records.md)
+uses these carries to retain old records and the exact square anchor.
+For a fixed polylogarithmic record count, initialization uses
+square-root-size factorer operands; every later box norm has at most $\lfloor n/256\rfloor$ bits. Sampling, the
+binary-field construction, ideal acquisition, height and work bounds
+are ordinary proofs outside these seven finite claims. No complete
+factoring exponent or useful-relation frequency follows from them.
+
+The library now has 391 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

@@ -399,6 +399,9 @@ MODULES = (
     'ExhaustiveCharacterKernel',
     'FullTwoSylowAnnihilator',
     'EllipticProbeCache',
+    'IncrementalFieldRecords',
+    'IncrementalSquareIdeal',
+    'HomogeneousCarry',
 )
 
 
