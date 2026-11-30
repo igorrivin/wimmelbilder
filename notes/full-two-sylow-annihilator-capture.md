@@ -878,8 +878,12 @@ $$M_{L,N}=\prod_{\substack{3\le r\le L\\r\text{ prime}}}r^{\lfloor\log_r N\rfloo
 cutoff $L\ge3$ for which the displayed capture probability is positive,
 the complete $2$-Sylow algorithm with $m=M_{L,N}$ has expected bit work*
 $$\mathbb ET_N\;\le\;O(n^2)+\frac{O(L^2n^2+Ln^3)}{\Pr_{\mathcal V_p\times\mathcal V_q}\bigl(\mathrm{ord}_p(P)\text{ is }L\text{-smooth }\lor\ \mathrm{ord}_q(P)\text{ is }L\text{-smooth}\bigr)}.$$
-*In particular, for any slowly growing target function $g(n)\ge1$ (such
-as $g(n)=1+\log_2^*n$), choosing $L=\lceil n^{Cg(n)}\rceil$ reduces an
-$n^{O(g(n))}$ expected factoring bound to proving that at least one local
-point order $\mathrm{ord}_\ell(P)$ (even or odd, with odd part already
-guaranteed $<\ell/4$) is $L$-smooth with probability $n^{-O(g(n))}$.*
+
+For $g(n)\ge1$, the suggested sufficient target of probability
+$n^{-O(g(n))}$ at $L=n^{O(g(n))}$ is excluded for this source on balanced semiprimes when
+$(g(n)\log n)^2=o(n)$. The [small-cutoff bound](full-two-sylow-smooth-capture-bound.md)
+proves that its smooth-order event has probability at most
+$\exp(-\Omega(n/(g(n)\log n)))$ in that regime. The displayed runtime
+upper bound remains valid, but this event cannot supply its proposed
+almost-polynomial rate. Early factor exits and other annihilator
+selection rules require their own analysis.

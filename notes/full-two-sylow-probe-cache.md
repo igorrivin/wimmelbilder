@@ -178,6 +178,17 @@ under the actual public history. The current streamed implementation
 removes repeated work and the expanded annihilator integer. It does
 not supply that probability bound or a smaller-input recurrence.
 
+For the actual fresh source, the [small-cutoff estimate](full-two-sylow-smooth-capture-bound.md)
+now bounds $`\Pi_N(n^{g(n)})`$ above by
+$`\exp(-\Omega(n/(g(n)\log n)))`$ on balanced semiprimes when
+$`(g(n)\log n)^2=o(n)`$. Thus an inverse-polynomial rate for this
+smooth-order event is excluded at the intended slow cutoffs. Any main
+prefix built only from odd multipliers supported on primes at most a
+fixed $`L`$ can annihilate only an originally $`L`$-smooth local point.
+Progress beyond this event must use other prime support, another source
+law, or other factor paths. The estimate does not bound early gcds or
+the cached helper scalars, and proves no complete-runtime lower bound.
+
 ## Finite formal scope
 
 The companion [EllipticProbeCache.lean](../formalization/Wimmelbilder/EllipticProbeCache.lean) verifies the actual abelian-group
