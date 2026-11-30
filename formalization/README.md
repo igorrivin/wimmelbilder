@@ -2343,7 +2343,36 @@ including the common-zero correction. Its
 separates these identities from the group, Hasse and probability
 arguments.
 
-The library now has 318 theorem-bearing modules
+[QuadraticSquareClassKernel](Wimmelbilder/QuadraticSquareClassKernel.lean)
+formalizes quadratic norm descent and the complete second-pass
+square-class criterion for every finite subset, using an explicit
+quadratic basis. Together with
+[GcdFreeSquareClasses](Wimmelbilder/GcdFreeSquareClasses.lean), which
+identifies the full signed rational criterion with binary matrix
+equations, and
+[KernelParityLift](Wimmelbilder/KernelParityLift.lean), which retains
+the exact even-exponent correction, it supplies the algebraic
+equivalences for the two-rational-pass kernel calculation.
+[QuadraticKernelComposition](Wimmelbilder/QuadraticKernelComposition.lean)
+composes these with the original row exponents.
+[The scope note](../notes/quadratic-squareclass-kernel-formalization.md)
+separates these checked equivalences from the ordinary algorithm and
+bit-cost proof.
+
+[QuadraticSquareExtraction](Wimmelbilder/QuadraticSquareExtraction.lean)
+proves the coordinate square test, its converse reconstruction and
+specialization. [CycleConicSource](Wimmelbilder/CycleConicSource.lean)
+constructs the parameter and indexed root-fiber equivalences, including
+the exact product cardinality over a commutative ring.
+
+[QuadraticSquareClassDeficit](Wimmelbilder/QuadraticSquareClassDeficit.lean)
+proves the accompanying rank-nullity deduction with the valuation and
+quadratic genus bounds retained as explicit arithmetic hypotheses.
+Its pinned dimension dependencies can be compiled locally in a separate
+overlay when they are absent from the supplied cache; no package
+revision is changed.
+
+The library now has 325 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

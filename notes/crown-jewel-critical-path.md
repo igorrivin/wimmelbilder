@@ -1,5 +1,14 @@
 # Critical path to unconditional classical semiprime factoring
 
+The [complete quadratic square-class kernel](quadratic-squareclass-kernel.md)
+is now obtained by two rational kernel calculations with polynomial
+written-input cost. Its [Lean formulation](quadratic-squareclass-kernel-formalization.md)
+checks norm descent, the discriminant column, signed rational parity,
+and exact correction to the original rows. Consequently a growing
+number of acquired rows incurs no exponential subset-enumeration cost.
+The arithmetic task is their useful kernel frequency under the actual
+source, with every acquired row and failed attempt charged.
+
 The active acquisition target is now
 [one-prime capture at a paid rate](slow-growth-one-sided-annihilator.md).
 A public square-root proposal at either prime suffices through

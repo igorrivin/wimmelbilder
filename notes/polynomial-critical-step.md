@@ -1,5 +1,15 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+For supplied elements in one quadratic field, the
+[complete square-class kernel](quadratic-squareclass-kernel.md) is now
+acquired in polynomial bit work by two rational square-class calculations.
+The first uses norms; the second uses their rational representatives
+and the discriminant. Exact root reconstruction retains the even-exponent
+correction. The [Lean statements](quadratic-squareclass-kernel-formalization.md)
+prove the algebraic equivalences and signed rational matrix criterion.
+This removes exponential subset enumeration from the growing-row
+readout; the source must still supply a nonzero useful parity.
+
 The current sufficient target is
 [one-prime capture](slow-growth-one-sided-annihilator.md).
 For a public proposal $d$ and a fresh saved square $R=h^2$,

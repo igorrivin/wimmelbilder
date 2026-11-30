@@ -329,6 +329,13 @@ MODULES = (
     'JointSquareFeedback',
     'OddAnnihilatorCertificate',
     'OddOrderCharacterCount',
+    'CycleConicSource',
+    'QuadraticSquareExtraction',
+    'KernelParityLift',
+    'GcdFreeSquareClasses',
+    'QuadraticSquareClassKernel',
+    'QuadraticKernelComposition',
+    'QuadraticSquareClassDeficit',
 )
 
 

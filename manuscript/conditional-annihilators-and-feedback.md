@@ -31759,3 +31759,83 @@ proves no smooth-order estimate. A different public generator
 may avoid smoothness; it must still pay its complete work and
 capture rate. The [complete one-prime program](../notes/slow-growth-one-sided-annihilator.md)
 states the fresh-root, stopping and cost conditions.
+
+## 386. The entire quadratic square-class kernel has a polynomial algorithm
+
+Let $\tau,\nu\in\mathbb Z$ and $K=\mathbb Q[\lambda]$ with
+$\lambda^2-\tau\lambda+\nu=0$ and nonsquare
+$\Delta=\tau^2-4\nu$. Supply $k$ nonzero elements $r_i\in K$
+in this rational basis. The complete space
+
+$$
+ V=\{b\in\mathbb F_2^k:\prod_i r_i^{b_i}\in K^{\times2}\}
+$$
+
+and an exact square root for every output basis product are acquired
+by two rational square-class computations. No subset enumeration or
+integer factorization is required.
+
+First compute the rational square-class kernel of the nonzero norms.
+For its binary basis columns $b^{(j)}$, acquire
+$\gamma_j=\prod_i r_i^{b_i^{(j)}}$ and a rational
+$s_j$ with $s_j^2=\mathrm{Nm}(\gamma_j)$.
+Every desired parity lies in this first kernel.
+
+Each $\gamma_j$ has a rational representative of its square class.
+If it is rational, use $\kappa_j=\rho_j=\gamma_j$.
+Otherwise put
+
+$$
+ \kappa_j=\mathrm{Tr}(\gamma_j)+2s_j,\qquad
+ \rho_j=\gamma_j+s_j,\qquad
+ \gamma_j\kappa_j=\rho_j^2.
+$$
+
+These are nonzero. A scalar is a square in $K$ precisely when
+it or its product with $\Delta$ is a rational square. The second
+calculation is therefore the rational square-class kernel of
+$\kappa_1,\ldots,\kappa_w,\Delta$.
+For any returned relation
+$q^2=\prod_j\kappa_j^{e_j}\Delta^f$, the element
+
+$$
+ \widetilde\beta
+ =\frac{\prod_j\rho_j^{e_j}(2\lambda-\tau)^f}{q}
+$$
+
+squares to $\prod_j\gamma_j^{e_j}$. Set
+$a_i=\sum_j b_i^{(j)}e_j$ and divide $\widetilde\beta$ by
+$\prod_i r_i^{\lfloor a_i/2\rfloor}$ to obtain the exact root
+of the original binary product indexed by $a_i\bmod2$.
+This retains the square factor created by binary addition.
+
+The projected second kernel is exactly $V$. Surjectivity follows
+from norm necessity and the scalar criterion; injectivity follows
+from independence of the first basis and nonsquareness of $\Delta$.
+Thus a basis computation suffices, even when its dimension grows.
+
+For rational inputs, separate signs, numerators and denominators.
+Repeated gcd splitting produces pairwise-coprime positive bases.
+Its sum-of-logarithms potential decreases at each nontrivial split.
+After dropping exact square bases, the remaining nonsquare bases
+and a sign row give the complete binary matrix: each base has an
+odd prime valuation absent from every other base. These prime
+valuations are proof witnesses and need not be computed.
+
+Let $B$ be the total written input length. First-basis products
+have $O(kB)$-bit coordinates; second-basis products and the
+corrected roots have $O(k^2B)$-bit coordinates. Gcd refinement,
+binary elimination and exact rational square testing therefore
+have polynomial total bit work. The conservative elementary bound
+$O((1+k^2B)^6)$ pays the full calculation and written output.
+
+The [complete proof](../notes/quadratic-squareclass-kernel.md)
+also gives a legal specialization by integral traces and an explicit
+discriminant-unit gate. The
+[Lean formulation](../notes/quadratic-squareclass-kernel-formalization.md)
+checks the norm descent, complete second-pass criterion, rational
+matrix equivalences and exact parity correction.
+The bit-operation accounting remains an ordinary algorithmic proof.
+This theorem acquires the whole kernel for supplied elements;
+it does not assert that an arithmetic source supplies a nonzero
+useful parity with the required frequency.

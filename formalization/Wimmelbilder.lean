@@ -316,3 +316,10 @@ import Wimmelbilder.ManyAnchorCubic
 import Wimmelbilder.JointSquareFeedback
 import Wimmelbilder.OddAnnihilatorCertificate
 import Wimmelbilder.OddOrderCharacterCount
+import Wimmelbilder.CycleConicSource
+import Wimmelbilder.QuadraticSquareExtraction
+import Wimmelbilder.KernelParityLift
+import Wimmelbilder.GcdFreeSquareClasses
+import Wimmelbilder.QuadraticSquareClassKernel
+import Wimmelbilder.QuadraticKernelComposition
+import Wimmelbilder.QuadraticSquareClassDeficit
