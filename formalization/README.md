@@ -2393,7 +2393,15 @@ uses these finite statements in an ordinary real-power and series
 argument; those analytic estimates and their asymptotic source
 interpretation are not asserted by these Lean modules.
 
-The library now has 329 theorem-bearing modules
+[RelativeSignMass](Wimmelbilder/RelativeSignMass.lean) derives the
+cardinality of an actual surjective binary linear fiber, bounds its
+unnormalized rational mass, proves the one-half success criterion
+under a point-mass cap, and sums the joint failure masses of disclosure
+labels. It assumes neither uniformity after each disclosure nor a
+fiber cardinality conclusion. The [scope note](../notes/relative-sign-mass-formalization.md)
+keeps the source-law and factor-extraction interpretation separate.
+
+The library now has 330 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

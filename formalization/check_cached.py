@@ -340,6 +340,7 @@ MODULES = (
     'PooledQuadraticCertificates',
     'SquareClassPivotWeight',
     'SquareClassCountBound',
+    'RelativeSignMass',
 )
 
 

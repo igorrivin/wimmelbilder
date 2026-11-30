@@ -1,5 +1,15 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+The [relative-sign criterion](relative-sign-mass.md) permits a quantified
+sampling bias. If the retained $k$ relative bits have point mass at most
+$2^{-(k-c)}$, acquiring $u\ge c+1$ independent useful relations gives
+success at least one half. Starting from uniform relative signs, $M$
+additional disclosure labels give the average bound $q-M2^{-u}$
+for raw admission $q$.
+Both bounds account for the original seed projection and all
+root-dependent disclosures. They provide a test for a proposed biased
+source, with its actual acquisition and label costs still to be bounded.
+
 The auxiliary source must now be arithmetically biased.
 The [small-representative count](square-class-small-representatives.md)
 proves that fresh uniform unit-square values have alignment probability

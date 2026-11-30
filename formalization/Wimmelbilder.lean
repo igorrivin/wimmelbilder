@@ -327,3 +327,4 @@ import Wimmelbilder.TwoPassKernelRank
 import Wimmelbilder.PooledQuadraticCertificates
 import Wimmelbilder.SquareClassPivotWeight
 import Wimmelbilder.SquareClassCountBound
+import Wimmelbilder.RelativeSignMass

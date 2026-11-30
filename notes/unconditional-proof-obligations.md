@@ -7,6 +7,15 @@ The unconditional polynomial expected factoring theorem is not yet proved.
 The [detailed critical path](crown-jewel-critical-path.md) retains
 the earlier alternatives and their derivations.
 
+Full four-root uniformity is sufficient but is not required by the
+[new relative-sign bound](relative-sign-mass.md). The exact obligations
+for a biased source can be a point-mass cap and useful rank $u\ge c+1$,
+or, starting from uniform relative signs, an additional label bound
+$M$ with raw admission $q$ and $M2^{-u}\le q/2$.
+The finite inequalities are checked in Lean.
+Proving the actual source law, acquiring the relations, and charging all
+attempts remain arithmetic and algorithmic tasks.
+
 For the [pooled quadratic construction](pooled-quadratic-blocks.md),
 the normalization, shared rational kernel and exact root readout now
 have polynomial written-input work. The useful dimension is

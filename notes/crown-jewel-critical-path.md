@@ -1,5 +1,15 @@
 # Critical path to unconditional classical semiprime factoring
 
+For a biased construction, [relative-sign mass](relative-sign-mass.md)
+replaces the sufficient full-root uniformity requirement by a precise
+weaker condition. A deficit of at most $c$ relative bits is compatible
+with one-half extraction when the useful relation rank is at least
+$c+1$. Starting from uniform relative signs, the joint-label version
+retains raw admission explicitly.
+The next construction must prove its own sign/disclosure law and produce
+more useful relations than that law can absorb; copied helper directions
+are included in the accounting.
+
 The next shared operation is [pooling independent quadratic blocks](pooled-quadratic-blocks.md).
 Integral norm descent supplies an integer unit twist and its public
 twisted root for each row. One rational matrix then combines all blocks,

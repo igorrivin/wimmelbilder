@@ -31989,3 +31989,82 @@ arithmetic source nor other factor exits. The
 states the sampling and conditioning explicitly. Its finite weighted
 projection and counting steps are Lean-checked; the real-power,
 series and asymptotic estimates remain ordinary analytic proofs.
+
+## 389. Biased sources can be assessed through relative signs
+
+The source condition needed by extraction can be weaker than uniformity
+over every retained root. Fix the complete public transcript before
+the first comparison, and choose reference roots for the proof.
+Let $\sigma_i\in\mathbb F_2$ be the difference between the retained
+root's sign at $p$ and its sign at $q$. For $u$ independent useful
+relations, their binary row matrix gives a surjective map
+$L:\mathbb F_2^k\to\mathbb F_2^u$.
+
+The public choices of comparison roots determine an offset $b$.
+A comparison gives a proper gcd exactly when its two local equality
+tests disagree. All comparisons therefore fail precisely when
+
+$$
+ L\sigma=b,\qquad \#L^{-1}(b)=2^{k-u}.
+$$
+
+If the conditional point mass of $\sigma$ is at most
+$2^{-(k-c)}$, summing over this fiber gives
+
+$$
+ \Pr(\text{success})\ge 1-2^{c-u}.
+$$
+
+Thus $u\ge c+1$ suffices for success at least one half. The sign
+bits need not be independent. The useful rank is measured after
+projection to the original independent retained seeds.
+
+This weaker requirement has a concrete example. Replacing each
+retained $h_i$ by $\min(h_i,N-h_i)$ changes only its global sign,
+so its relative sign is unchanged. In the cyclic conic source,
+adjusting the hidden $a_{i+1}$ by the same sign also preserves every
+published $R_i,t_i$. The full root tuple now has fewer choices,
+while its relative-sign law and extraction probability are preserved.
+This normalization supplies no new arithmetic relation.
+
+There is an average version for bounded disclosure. Start with a
+public transcript under which $\sigma$ is uniform. Permit an extra
+root-dependent label with at most $M$ possible values. For every
+sign vector $x$ and label $\ell$,
+
+$$
+ \Pr(\sigma=x,\ell)\le 2^{-k}.
+$$
+
+Suppose the public reader returns $u$ independent useful relations
+on admission event $E$, choosing its rows and roots after seeing
+the label. Each admitted label has at most $2^{k-u}$ failing sign
+vectors. Hence
+
+$$
+ \Pr(E\text{ and all comparisons fail})\le M2^{-u},\qquad
+ \Pr(\text{success})\ge\Pr(E)-M2^{-u}.
+$$
+
+This includes rare admission. If $\Pr(E)\ge q$ and
+$M2^{-u}\le q/2$, extraction succeeds with probability at least
+$q/2$. In particular, $M\le n^{Cg(n)}$ and $q\ge n^{-Bg(n)}$
+allow $u\ge(B+C)g(n)\log_2 n+1$. Every additional retained-root-dependent
+choice must be included in the label count.
+
+A public enumeration of all labels is a separate input. If it is
+available and the reader can be reproduced from public data and a
+label, trying all labels costs a factor $M$ and preserves the
+original root law. A bound on conditional support size does not
+by itself provide such an enumeration.
+
+For a fresh complete attempt of mean cost $\mu_N$, either source
+criterion with raw admitted mass at least $q$ gives restart work
+at most $2\mu_N/q$. This charges construction, disclosures, rejection
+and readout. It is a criterion for an actual biased construction,
+not an assertion that the required admission rate has been acquired.
+The [complete argument](../notes/relative-sign-mass.md) keeps the
+conditioning and seed incidence explicit. The
+[Lean statements](../notes/relative-sign-mass-formalization.md)
+derive the fiber cardinality and check the finite rational-weight
+bounds.
