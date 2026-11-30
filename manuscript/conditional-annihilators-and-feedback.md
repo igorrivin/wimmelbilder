@@ -32439,6 +32439,9 @@ With $U_i=Y$, the quotient used for the irreducible reduction is
 monic cubic. Both the root correction and the derivative repair
 have lower degree, so the final polynomial $f$ is monic and
 $f'(0)$ is a unit modulo $N$.
+Here the selected trial also includes the negative constant correction
+proved in Section 395. It preserves these properties and all exact
+targets, and makes the tested aggregate totally positive.
 
 In $K=\mathbb Q(\alpha)$ define the expanded element
 
@@ -32462,7 +32465,8 @@ returns a factor with conditional probability exactly one half.
 
 Let $\mu_{N,m}$ be the complete mean work of this trial and
 $\sigma_{N,m}$ its raw probability of returning a globally square
-aggregate. The construction proves $\mu_{N,m}=\mathrm{poly}(n,m)$,
+aggregate under the corrected law of Section 395.
+The construction proves $\mu_{N,m}=\mathrm{poly}(n,m)$,
 including negative square tests. When $\sigma_{N,m}>0$, fresh
 repetitions have expected work at most
 
@@ -32482,3 +32486,86 @@ checks the interpolation, correction, determinant-product,
 seed-pullback and finite character-count statements.
 Weil's estimate, the number-field arguments and the probability
 and complexity proofs remain ordinary mathematics.
+
+## 395. Removing the real-sign obstruction from the selected source
+
+The canonical coefficient lift in Section 394 requires one further
+correction. Write its distinct integer nodes in increasing order,
+$N/2\lt a_1\lt\cdots\lt a_m\lt N$, with $m$ even, and put
+
+$$
+L(X)=\prod_i(X-a_i),\qquad
+\varepsilon_i=(-1)^{m-i}.
+$$
+
+Before the correction, the polynomial is exactly
+
+$$
+f_{\rm can}(X)=L(X)Q(X)
+  +\sum_i\varepsilon_i s_i^2\prod_{j\ne i}(X-a_j),
+$$
+
+where $Q$ is monic cubic with nonnegative integer coefficients
+and $1\le s_i\le\ell-1$. This particular lift cannot supply
+the intended square event for sufficiently large inputs.
+Indeed, at $x=a_1+1/2$ every node is at distance at least $1/2$,
+$L(x)\lt0$, and
+
+$$
+\frac{f_{\rm can}(x)}{L(x)}
+\ge x^3-2m(\ell-1)^2\gt0
+\qquad\text{if }N^3\gt16m(\ell-1)^2.
+$$
+
+Since $f_{\rm can}(a_1)=|D_1|s_1^2\gt0$, a real zero lies
+between $a_1$ and $x$. At that embedding $L(\alpha)$ is negative
+and hence is not a square. The guard holds eventually for every
+fixed polynomial choice of $m(n)$. This proves zero probability
+for the uncorrected square branch; earlier proper-gcd exits are
+separate.
+
+We repair it by a single public integer operation:
+
+$$
+K=1+\left\lfloor\frac{Q(N)+m\ell^2}{\ell N}\right\rfloor,
+\qquad
+f=f_{\rm can}-\ell NKL.
+$$
+
+This preserves every target value, all coefficients modulo $\ell$
+and $N$, monicity, irreducibility modulo $\ell$, the root at zero
+modulo $N$, and its derivative unit. Its coefficients still have
+polynomial bit length. No rejection or integer factorization is
+required.
+
+For $0\le x\le N$, the corrected cubic satisfies
+$Q(x)-\ell NK\lt-m\ell^2$. If $L(x)\lt0$, the two adjacent
+residues $\varepsilon_i s_i^2/(x-a_i)$ are both negative.
+Every other node is more than one unit away, so each remaining
+residue is at most $(\ell-1)^2$. Consequently
+
+$$
+\frac{f(x)}{L(x)}
+=Q(x)-\ell NK+\sum_i\frac{\varepsilon_i s_i^2}{x-a_i}
+\lt0.
+$$
+
+Thus $f(x)\gt0$ wherever $L(x)\lt0$. At a node, $f$ retains its
+positive prescribed value. Every real zero of the corrected $f$
+therefore has $L(x)\gt0$: the selected field element is totally
+positive.
+
+The source and the probability $\sigma_{N,m}$ in Section 394
+now include this deterministic correction. Its polynomial work
+leaves the bound $2\mu_{N,m}/\sigma_{N,m}$ unchanged in form.
+The remaining estimate concerns square frequency under this
+new law, including valuations at index primes and the global
+square class. Total positivity alone does not give that estimate.
+
+The [Lean proof](../notes/determinant-real-sign-formalization.md)
+checks the explicit floor choice, target and evaluation congruences,
+cubic and residue bounds, positivity at every actual root, and the
+ordered-image obstruction to a square. The sorted-node geometry,
+intermediate value argument, coefficient bounds and source law are
+proved in the [construction](../notes/shared-determinant-target-source.md)
+and [local analysis](../notes/shared-determinant-target-parity.md).

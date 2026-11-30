@@ -13,15 +13,23 @@ The current concrete trial is the
 For $N=pq$ with distinct odd primes and even $m\ge2$,
 it acquires the common monic field and a nonzero original-seed
 parity in polynomial expected work, then performs one polynomial
-global-square test. Its exact source-rate target is
+global-square test. A mandatory negative constant shift now makes
+the tested element totally positive while preserving all targets and
+modular identities. The discarded canonical lift has square probability
+zero under its explicit size guard.
+The exact source-rate target for the corrected law is
 $\sigma_{N,m}$, the probability that the tested aggregate is a
 square in the returned field. The complete mean is
 $\mu_{N,m}=\mathrm{poly}(n,m)$; a positive square test gives
 conditional factor probability one half.
 Thus a fixed polynomial choice of $m(n)$ and an inverse-polynomial
 lower bound on $\sigma_{N,m(n)}$ would finish this semiprime route.
-Square rational norm and the proved good-prime valuation pairing
+Square rational norm, acquired total positivity and the proved
+good-prime valuation pairing
 are acquired properties; they do not replace that lower bound.
+The [finite sign correction](determinant-real-sign-formalization.md)
+is Lean-checked. The next construction must control index-prime and
+global square classes with a proved cost and useful occurrence rate.
 
 The first smaller-input component is now proved:
 [one planted field value](planted-point-exponent-transfer.md) costs

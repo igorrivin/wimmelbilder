@@ -12,15 +12,23 @@ now gives a concrete trial for $N=pq$ with distinct odd primes,
 with polynomial mean work in $(n,m)$.
 For even $m\ge2$, it acquires a prime batch, one monic field of degree
 $m+3$, and an explicit element $\gamma$ with square rational norm.
+The trial includes the explicit negative constant shift of its cubic
+quotient, which makes $\gamma$ totally positive. The earlier canonical
+lift has square probability zero under the proved size guard; it has
+been replaced, not assigned a conjectural positive rate.
 It decides whether $\gamma$ is a square in that field and legally
 reads a root on success. The resulting original-seed parity is
 already nonzero. Let $\sigma_{N,m}$ be the raw probability of that
 square event, and $\mu_{N,m}$ the complete trial mean, including
 negative tests. Fresh repetitions cost at most
 $2\mu_{N,m}/\sigma_{N,m}$ when $\sigma_{N,m}>0$.
-The next estimate concerns this specified distribution, including
+The next estimate concerns this corrected distribution, including
 its index-prime and global square classes. The construction and
 the square test no longer require an unknown field-sharing operation.
+The [six Lean statements](determinant-real-sign-formalization.md)
+verify the finite correction and its root-sign conclusion. A useful
+next arithmetic construction must control the remaining classes while
+retaining the original nonzero seed parity.
 
 There is now an actual smaller-input operation. The
 [one-point field source](planted-point-exponent-transfer.md) has uniform

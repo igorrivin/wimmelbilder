@@ -455,9 +455,120 @@ changes the derivative at zero by the unit $\ell L(0,1)$ and has
 univariate degree $m+1<d$, so it preserves monicity, all target
 values, the irreducible reduction and the root at zero. The resulting
 $F(X,1)$ is a monic irreducible integer polynomial with content one
-and $F'(0)$ an $N$-unit. Thus this acquires a single common field
-and a legal specialization at zero in polynomial expected work in
-$(n,m)$, with no leading-coefficient or content factor in the norm.
+and $F'(0)$ an $N$-unit. One further public correction, given next,
+is part of the selected trial. It preserves all these properties
+and removes an obstruction at the real embeddings.
+The [Lean companion](determinant-real-sign-formalization.md) checks
+the finite shift, residue bound and resulting root positivity.
+
+### 7.1. A finite correction of the real signs
+
+Order the integer nodes as $a_1<\cdots<a_m$. This only permutes the
+point records; it does not change their retained seed incidence.
+Write $L(X)=\prod_i(X-a_i)$ and
+
+$$
+\varepsilon_i=\mathrm{sgn}(D_i)=(-1)^{m-i}.
+$$
+
+Before this last correction the literal polynomial is
+
+$$
+f_{\rm can}(X)=L(X)Q(X)
+       +\sum_i\varepsilon_i s_i^2\prod_{j\ne i}(X-a_j),
+$$
+
+where $Q$ is monic cubic with nonnegative integer coefficients.
+Indeed its coefficients come from the canonical lift of $S_0$,
+the nonnegative root correction $\ell c_0$, and the possible
+derivative repair $+\ell X$.
+
+Put
+
+$$
+B=m\ell^2,\qquad
+K=1+\left\lfloor\frac{Q(N)+B}{\ell N}\right\rfloor,\qquad
+f=f_{\rm can}-\ell NKL.
+$$
+
+The corresponding homogeneous correction is
+$-\ell NKLY^3$. It vanishes at every prescribed point, is zero
+coefficientwise modulo both $\ell$ and $N$, and has degree $m<d$
+after setting $Y=1$. Thus it preserves monicity, every exact target,
+irreducibility modulo $\ell$, the root at zero modulo $N$, and the
+derivative unit. This is a deterministic operation on the public data.
+
+Let $Q_-=Q-\ell NK$. Since $Q$ has nonnegative coefficients,
+for every $0\le x\le N$,
+
+$$
+Q_-(x)\le Q(N)-\ell NK<-m\ell^2.
+$$
+
+We prove that $f$ has no real zero where $L$ is negative.
+Such a point lies in $(a_i,a_{i+1})$ for an odd $i$.
+Away from the nodes the exact quotient is
+
+$$
+\frac{f(x)}{L(x)}
+   =Q_-(x)+\sum_j\frac{\varepsilon_j s_j^2}{x-a_j}.
+$$
+
+The two adjacent-node terms are both negative:
+$\varepsilon_i=-1$, $\varepsilon_{i+1}=1$, and their
+denominators have opposite signs. Every other node is at
+distance greater than one, since the nodes are distinct integers.
+Its term is therefore at most $(\ell-1)^2<\ell^2$.
+Consequently the whole sum is less than $(m-2)\ell^2$, and
+
+$$
+\frac{f(x)}{L(x)}<0,\qquad f(x)>0
+                         \quad\text{whenever }L(x)<0.
+$$
+
+At a node, $f(a_i)=|D_i|s_i^2>0$. Outside the node hull,
+$L$ is positive because $m$ is even. It follows that every
+real root $\alpha_*$ of $f$ satisfies $L(\alpha_*)>0$.
+Thus the field element $\gamma=L(\alpha)$ used below is
+totally positive.
+
+The integer $K$ and the correction coefficients have polynomial
+bit length in $(n,m)$: evaluating the cubic at $N$ and doing
+one integer division adds $O(n+\log m+\log\ell)$ bits.
+No rejection, integer factorization or unproved probability
+estimate is used. The corrected field law is exactly the public
+pushforward including this final operation. Total positivity does
+not imply a square in that field.
+
+For clarity, this correction is necessary for the displayed
+canonical lift, not merely optional. If
+
+$$
+                         N^3>16m(\ell-1)^2,
+$$
+
+put $x=a_1+1/2$. Then $a_1<x<a_2$, $L(x)<0$, and all
+node distances are at least $1/2$. For the uncorrected polynomial,
+
+$$
+\frac{f_{\rm can}(x)}{L(x)}
+ \ge x^3-2m(\ell-1)^2>0.
+$$
+
+Hence $f_{\rm can}(x)<0$ while $f_{\rm can}(a_1)>0$.
+The intermediate value theorem gives a real root in this interval,
+where $L$ is negative. The uncorrected aggregate is therefore
+not a square. This guard eventually holds uniformly for any fixed
+polynomial choice of $m(n)$, since the acquired $\ell$ is polynomial
+in $(n,m)$. The assertion concerns this uncorrected square branch;
+earlier proper-gcd exits are separate.
+
+### 7.2. The actual square test and retained seed parity
+
+Use the corrected monic polynomial $f$ for the field and for every
+following operation. This acquires a single common field and a legal
+specialization at zero in polynomial expected work in $(n,m)$,
+with no leading-coefficient or content factor in the norm.
 
 Let the points' first coordinates be $a_1=v,a_{i+1}=u_i$, and define
 the explicit nonzero field element
@@ -512,4 +623,5 @@ not prove a lower bound for the global-square event. If its raw
 probability is $\sigma_N$, the verified comparison supplies success
 at least $\sigma_N/2$, with earlier proper-factor exits only helping.
 The acquisition is proved; the required frequency of useful squares
-remains the arithmetic question.
+under the corrected, totally positive source remains the arithmetic
+question. No success rate from the discarded canonical lift is used.

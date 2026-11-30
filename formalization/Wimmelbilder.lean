@@ -337,3 +337,4 @@ import Wimmelbilder.PlantedPointParameters
 import Wimmelbilder.SharedDeterminantSource
 import Wimmelbilder.SharedDeterminantProduct
 import Wimmelbilder.SquarePatternCount
+import Wimmelbilder.DeterminantRealSign

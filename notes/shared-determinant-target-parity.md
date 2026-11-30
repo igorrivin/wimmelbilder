@@ -15,7 +15,8 @@ and legal modular readout can then all be paid polynomially.
 General supplied points still require the actual seed projection.
 The full-size prime instance in Section 8 already supplies a
 nonzero all-ones projection and the complete private fibers; its
-only unproved event is the frequency of a global square.
+final public lift also makes the aggregate totally positive.
+Its only unproved event is the frequency of a global square.
 
 ## 1. Inputs and normalization
 
@@ -415,6 +416,70 @@ monicity. Thus this selected field has $e=A=1$ exactly.
 The target values, reduction modulo $\ell$, and root at
 zero are all preserved throughout.
 
+The canonical quotient lift alone is unsuitable for the square
+event. To see the issue, sort the selected integer nodes as
+$0<a_1<\cdots<a_m<N$, and write the polynomial after these
+gates as
+
+$$
+ f_{\rm can}(X)=L(X)\mathcal Q(X)+F_*(X).
+$$
+
+Here $\mathcal Q$ is a monic cubic with nonnegative lower
+coefficients: the canonical lift, root correction and possible
+derivative correction all have that property. Away from the nodes,
+
+$$
+ \frac{F_*(x)}{L(x)}
+       =\sum_{i=1}^m\frac{(-1)^i s_i^2}{x-a_i},
+$$
+
+because $m$ is even. At $x=a_1+1/2$, this sum has absolute
+value at most $2m(\ell-1)^2$, while $\mathcal Q(x)>N^3/8$
+for the full-size prime nodes. Thus
+$N^3>16m(\ell-1)^2$ forces $f_{\rm can}(x)<0$, although
+$f_{\rm can}(a_1)>0$. A real root between these points has
+$L(\alpha)<0$. The canonical-lift experiment consequently has
+zero global-square probability under this guard; it is not the
+selected trial below.
+
+The actual trial applies the following deterministic correction
+before forming its final field:
+
+$$
+ B_{\rm shift}=m\ell^2,\qquad c_{\rm shift}=\ell N,\qquad
+ k_{\rm shift}
+   =\left\lfloor\frac{\mathcal Q(N)+B_{\rm shift}}{c_{\rm shift}}\right\rfloor+1,
+$$
+
+$$
+ F_{\rm new}=F_{\rm can}-c_{\rm shift}k_{\rm shift}\,LY^3.
+$$
+
+It preserves every target, monicity, the reduction modulo $\ell$,
+and every coefficient modulo $N$, including the derivative guard.
+For $0\le x\le N$, the new quotient obeys
+$\mathcal Q(x)-c_{\rm shift}k_{\rm shift}<-m\ell^2$.
+Every interval on which $L<0$ is $(a_i,a_{i+1})$ for odd $i$.
+The two adjacent summands in $F_*/L$ are both negative there.
+All other nodes have distance greater than one, so the remaining
+summands have sum at most $(m-2)(\ell-1)^2$.
+It follows that $F_{\rm new}/L<0$ throughout each such interval,
+and hence $F_{\rm new}>0$ there. Outside the node hull $L>0$,
+and no node is a root because its target is positive. Therefore
+every real root of the final polynomial has $L(\alpha)>0$:
+the selected aggregate is totally positive.
+
+The canonical coefficient bounds give
+$\mathcal Q(N)<N^3+\ell N^2+3\ell N$.
+Thus $k_{\rm shift}$ has $O(n+\log(2m)+\log\ell)$ bits,
+and multiplying its displayed scalar by $L$ preserves polynomial
+coefficient height and work in $(n,m)$. No factorization is used.
+This explicit change of public field law removes the real-sign
+obstruction; it does not prove that the remaining square class
+is trivial. In the selected instance below, $F,f,K$ and $\alpha$
+refer to the corrected form and its field.
+
 If the square test gives $\beta^2=\gamma$, put
 
 $$
@@ -480,10 +545,11 @@ returns either a factor or distinct unit primes
 $v,u_1,\ldots,u_k\in(N/2,N)$, with independent complete
 saved fibers $h_i^2=R_i=u_i/v\bmod N$. Use the $m$ points
 $(v,1),(u_1,1),\ldots,(u_k,1)$ and the monic degree
-$d=m+3$ construction above. It requires no determinant
+$d=m+3$ construction above, including its final negative
+constant shift. It requires no determinant
 factor records and no repeated-column search.
 
-Its actual aggregate satisfies
+Its actual aggregate is totally positive and satisfies
 
 $$
                   \psi(\gamma)=v^m\prod_{i=1}^kR_i.

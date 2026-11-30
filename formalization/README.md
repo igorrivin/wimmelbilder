@@ -2452,7 +2452,14 @@ The [scope note](../notes/shared-determinant-formalization.md)
 separates these 24 finite statements from the ordinary finite-field
 source, field-square decision, retained-root law and work estimates.
 
-The library now has 339 theorem-bearing modules
+[DeterminantRealSign](Wimmelbilder/DeterminantRealSign.lean) proves the
+explicit floor shift, interpolation-value preservation, residue bounds
+and resulting positivity at every real root of the corrected form.
+Its [scope note](../notes/determinant-real-sign-formalization.md)
+separates these six finite claims from the sorted-node geometry,
+coefficient and complexity arguments, and global-square frequency.
+
+The library now has 340 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

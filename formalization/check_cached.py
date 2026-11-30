@@ -350,6 +350,7 @@ MODULES = (
     'SharedDeterminantSource',
     'SharedDeterminantProduct',
     'SquarePatternCount',
+    'DeterminantRealSign',
 )
 
 

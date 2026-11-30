@@ -6,6 +6,10 @@ with many determinant-product targets. The
 and the [finite-field sampling proof](irreducible-square-values.md)
 explain the arithmetic and complete work. Three Lean modules check
 24 finite statements used in those proofs.
+The subsequent [real-sign correction](determinant-real-sign-formalization.md)
+adds six checked statements and is part of the selected prime-seed trial.
+The unshifted canonical lift has a proved negative real image under
+its size guard; its square-event probability is then zero.
 
 ## Actual interpolation and seed incidence
 

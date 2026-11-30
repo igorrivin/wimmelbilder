@@ -7,12 +7,18 @@ For even $m\ge2$ it constructs one monic degree-$m+3$ field, tests
 one explicit aggregate for being a square, and pulls a positive
 answer back to a nonzero original-seed parity. No norm factor
 records are required by this trial.
+Its final negative constant shift makes the aggregate totally
+positive at polynomial cost and preserves the exact targets and
+modular identities. Without that correction, the canonical lift
+has square probability zero under the proved size guard.
 Its open quantitative obligation is a lower bound for the raw
-square probability $\sigma_{N,m}$ under this specified source.
-Repetition has expected work at most $2\mu_{N,m}/\sigma_{N,m}$.
+square probability $\sigma_{N,m}$ under the corrected source.
+When $\sigma_{N,m}>0$, repetition has expected work at most
+$2\mu_{N,m}/\sigma_{N,m}$.
 For polynomial $m(n)$, an inverse-polynomial rate would suffice;
 the broader target permits both factors within $n^{O(g(n))}$.
-The finite interpolation, product and sign-count identities are
+The finite interpolation, product, sign-count and
+[real-sign correction](determinant-real-sign-formalization.md) are
 Lean-checked. The finite-field supply, field arithmetic, private
 law and complexity statements remain ordinary proofs.
 
