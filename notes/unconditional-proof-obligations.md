@@ -1,5 +1,29 @@
 # The remaining proof obligations for unconditional factoring
 
+For $`N=pq`$ with distinct odd primes, the
+[balanced two-block construction](balanced-two-block-unramified-source.md)
+now returns a factor or acquires two unramified classes in one
+degree-thirteen field at polynomial complete mean work. Its three
+polynomial square tests acquire the full kernel on those two generators.
+The two original seed incidences are independent, giving success
+$`3/4`$ at class rank zero and $`1/2`$ at rank one.
+
+The current quantitative obligation is therefore a lower bound on
+the raw rank-drop probability under this particular source:
+
+$$
+ \mathbb E W\le\frac{\mu}{3\pi_0/4+\pi_1/2},
+ \qquad \mu=\mathrm{poly}(n),\qquad \pi_0+\pi_1>0.
+$$
+
+The finite auxiliary polynomial menu can instead be exhausted within
+polynomial work; then its actual coverage probability is the needed
+estimate. Neither generic class-group averages nor the existence of
+two explicit square ideals supplies that estimate. The
+[five checked finite statements](balanced-block-formalization.md)
+prove the form, prescriptions, ideal equalities, correction and sign
+implication. The complete source law and local arguments are ordinary.
+
 The [unramified-class trial](shared-determinant-unramified-source.md)
 is fully acquired for $`N=pq`$ with distinct odd primes, at
 polynomial mean work in $`(n,m)`$. For even $`m\ge2`$ it returns

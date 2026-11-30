@@ -7,7 +7,25 @@ states the needed uniform cost and shrinking-parameter conditions.
 The arithmetic task is to acquire such a reduction, including
 its common relation structure and every child it creates.
 
-The [unramified-class source](shared-determinant-unramified-source.md)
+For $`N=pq`$ with distinct odd primes, the
+[balanced two-block source](balanced-two-block-unramified-source.md)
+now acquires two unramified classes in the same degree-thirteen field
+with polynomial complete mean work, or returns a factor. Testing both
+classes and their product is polynomial. Their original seed-incidence
+rows are independent, so class rank $`r`$ gives comparison success
+$`1-2^{-(2-r)}`$. The unpaid estimate is the actual probability of
+$`r<2`$, including the case of equal nonzero classes.
+
+Writing $`\pi_0,\pi_1`$ for the raw rank-zero and rank-one probabilities,
+the resulting bound is $`\mu/(3\pi_0/4+\pi_1/2)`$, with
+$`\mu=\mathrm{poly}(n)`$, when $`\pi_0+\pi_1>0`$.
+Exhausting the polynomial-size auxiliary
+menu gives another fully acquired variant; its corresponding coverage
+rate still needs proof. The [finite Lean core](balanced-block-formalization.md)
+does not assume either rate. A common field and local unramifiedness
+alone do not force a useful global relation.
+
+The single-element [unramified-class source](shared-determinant-unramified-source.md)
 now gives a more specific trial for $`N=pq`$ with distinct odd primes.
 For even $`m\ge2`$ it returns a proper factor or constructs a
 monic degree-$`2m+1`$ field,

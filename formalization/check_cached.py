@@ -356,6 +356,7 @@ MODULES = (
     'DeterminantLocalSquare',
     'QuadraticNormKernel',
     'QuadraticTowerBudget',
+    'BalancedBlockSource',
 )
 
 

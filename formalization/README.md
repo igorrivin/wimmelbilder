@@ -2499,7 +2499,16 @@ acquired-input algorithm has cost polynomial in its explicit data
 times a factor with exponent proportional to tower depth; it supplies
 no useful-kernel frequency or new complete factoring bound.
 
-The library now has 345 theorem-bearing modules
+[BalancedBlockSource](Wimmelbilder/BalancedBlockSource.lean) proves
+five finite statements for two balanced blocks: both presentations
+of the actual defining form, its root prescriptions, both square-ideal
+equalities, the affine correction and simultaneous pointwise positivity.
+The [scope note](../notes/balanced-block-formalization.md) separates
+these from the ordinary polynomial field-or-factor source, auxiliary
+irreducibility count and local-field arguments. The three element-square
+tests are polynomial; the frequency of a useful relation is not supplied.
+
+The library now has 346 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

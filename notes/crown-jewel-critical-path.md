@@ -8,7 +8,26 @@ requires a shrinking arithmetic parameter and uniform conditional
 costs; fixed-round improvements with uncontrolled constants do not
 instantiate that criterion.
 
-The current concrete trial is the
+For $`N=pq`$ with distinct odd primes, the new
+[two-block trial](balanced-two-block-unramified-source.md)
+acquires two unramified classes in one monic degree-thirteen field,
+or returns a factor, at polynomial complete mean work. Balanced prime
+anchors make the two prescriptions compatible. Three polynomial square
+tests find their complete two-generator kernel. If $`r`$ is the class
+rank, the retained independent incidences give factor probability
+$`1-2^{-(2-r)}`$. Thus the next estimate is a rank-drop rate, rather
+than a requirement that both individual classes vanish.
+
+For raw probabilities $`\pi_0,\pi_1`$ of rank zero and one, complete
+mean $`\mu=\mathrm{poly}(n)`$ gives the repeated-work bound
+$`\mu/(3\pi_0/4+\pi_1/2)`$ when $`\pi_0+\pi_1>0`$.
+The polynomial-size auxiliary menu can
+also be exhausted, replacing the random-member event by coverage of
+the actual anchor batch. Neither rate is supplied by shared field
+membership alone. The [five Lean statements](balanced-block-formalization.md)
+check the actual common form and its ideal and sign consequences.
+
+The single-class alternative is the
 [source with an everywhere-unramified square class](shared-determinant-unramified-source.md).
 For $`N=pq`$ with distinct odd primes and even $`m\ge2`$, its
 polynomial expected construction returns a proper factor or a monic

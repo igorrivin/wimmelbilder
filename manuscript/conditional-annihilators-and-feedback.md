@@ -33056,3 +33056,95 @@ complexity remain ordinary proofs. A factoring application still needs
 an acquired quadratic-tower source, legal modular specialization and a
 paid useful-kernel rate. The separate odd-degree unramified field is
 not an input to this theorem, and no complete factoring bound improves.
+
+## 400. Two unramified classes acquired in the same field
+
+Let $`N=pq`$ for distinct odd primes.
+Balanced prime coordinates make two simultaneous prescriptions possible.
+Apply the acquired four-coordinate source with the additional same-modulo-sixteen
+gate. Partitioning interval primes into their four square classes modulo
+$`N`$ and eight odd residue classes gives the complete source bound with
+$`D=2(256n)^4`$ and $`T=256D`$. After its paid finite prelude, an
+epoch succeeds with probability at least $`1/(2D)`$. Every one of the
+$`4^3`$ original private root tuples survives. All costs are polynomial.
+
+Sort a returned quadruple as $`a_1<a_3<a_4<a_2`$, where
+$`a_1+a_2=a_3+a_4=2z`$. The half-gaps
+
+$$
+ a=(a_4-a_3)/2,\qquad b=(a_2-a_1)/2
+$$
+
+are positive multiples of eight. The pair-difference gcd tests make them
+$`N`$-units or return a factor. Put
+
+$$
+ A=(X-z)^2-b^2,\quad B=(X-z)^2-a^2=A+c,\quad
+ c=b^2-a^2>0,\quad M=ab.
+$$
+
+The actual monic degree-thirteen form is
+
+$$
+ F=a^2-A+AB^2H
+   =a^2+A(-1+B^2H)
+   =b^2+B(-1+ABH),
+$$
+
+where $`H`$ is monic of degree seven and
+$`H\equiv AX^5\pmod M`$. Over an acquired auxiliary prime
+$`\ell>10^4`$, the progression modulo $`AB^2`$ has degree-six
+modulus and an invertible prescribed residue. The finite-field
+prime-polynomial estimate gives irreducibility probability at least
+$`1/26`$ for uniform monic $`H`$. Coefficientwise CRT acquires
+this reduction and the prescription modulo $`M`$ together.
+
+An affine correction to $`H`$ imposes the simple root at zero modulo
+$`N`$, or returns a proper factor. Subtracting a sufficiently large
+multiple of $`\ell NM`$ from its constant term then makes
+$`H<0`$ on $`[0,N]`$. If $`A(x)<0`$, the displayed form is positive.
+Every real root therefore has both $`A>0`$ and $`B=A+c>0`$.
+These are compatible operations on one polynomial.
+
+In $`K=\mathbb Q(\alpha)`$, the two elements
+$`\gamma_A=A(\alpha)`$ and $`\gamma_B=B(\alpha)`$ have norms
+$`a^4`$ and $`b^4`$. The identities give the two explicit invertible
+ideals $`(\gamma_A,a)^2=(\gamma_A)`$ and
+$`(\gamma_B,b)^2=(\gamma_B)`$. At a prime dividing an aggregate,
+its corresponding unit is minus one modulo that prime.
+At dyadic primes the half-gap divisibility and $`256\mid c`$
+give the stronger depth needed for Hensel lifting. Outside dyadic
+support, each aggregate is a square times an element of
+$`1+16\mathcal O_{K_v}`$. Thus both quadratic algebras are unramified
+at every finite place and split at every real and dyadic place.
+
+Three polynomial element-square tests acquire the entire kernel of
+these two classes: test $`\gamma_A`$, $`\gamma_B`$, and their product.
+Let $`r`$ be their class rank. The two retained seed-incidence rows are
+independent, so kernel-basis comparisons have exact conditional factor
+probability $`1-2^{-(2-r)}`$. In particular, equality of two nonzero
+classes is useful. Both classes need not vanish.
+
+Let $`\mu=\mathrm{poly}(n)`$ be the complete trial mean, and let
+$`\pi_0,\pi_1`$ be its raw probabilities of class rank zero and one.
+Earlier factor exits only improve the bound. Fresh repetitions cost at most
+
+$$
+                 \frac{\mu}{3\pi_0/4+\pi_1/2}
+                 \le \frac{2\mu}{\pi_0+\pi_1},
+$$
+
+when the denominator is positive. A fixed-degree exhaustive variant
+checks all $`\ell^7`$ auxiliary polynomials at polynomial cost and
+selects a useful member publicly before the private comparison.
+Its remaining event is coverage of the particular anchor batch by that
+finite menu. Neither a rank-drop rate nor a coverage rate is proved here.
+Before arithmetic specialization the two classes are independent, so
+there is no universal identity supplying their relation.
+
+The [complete source proof](../notes/balanced-two-block-unramified-source.md)
+includes the sampler, irreducibility estimate, local arguments and
+original-root corrections. The
+[Lean companion](../notes/balanced-block-formalization.md)
+checks five finite algebra, ideal and sign statements. The source law,
+local-field consequences and total expected-work proof are ordinary.
