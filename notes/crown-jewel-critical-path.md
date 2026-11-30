@@ -1,5 +1,18 @@
 # Critical path to unconditional classical semiprime factoring
 
+The [clustered cubic](clustered-cubic-unramified-source.md) now supplies
+two original saved-seed incidences in a field with one real embedding,
+at polynomial construction and readout cost. Its
+[actual admission calculation](clustered-cubic-admission-bound.md)
+proves $`\tau_N\le\mathrm{poly}(n)N^{-1/3}`$ for its specified
+prime-calibrated law. On large balanced inputs, counting its earlier
+gcd exits also gives the lower bound $`N^{1/3}/\mathrm{poly}(n)`$
+for the expected work of fresh repetition of that procedure. The next source must change
+the coefficient law or the arithmetic operation. The acquired cube
+core $`a=ur^3`$ makes that next constraint explicit; it does not
+supply a favorable rate. The [ten checked claims](clustered-cubic-formalization.md)
+cover the finite source algebra and actual gcd decomposition.
+
 The [short prime cluster](short-prime-cluster-source.md) now acquires
 three prime coordinates in a polynomial window with both complete
 saved-root fibers, at polynomial expected work. It supplies

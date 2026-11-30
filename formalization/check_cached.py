@@ -364,6 +364,8 @@ MODULES = (
     'ConicClusterSource',
     'ClusteredSquareIdeal',
     'CubicConicUnitParity',
+    'ClusteredCubicSource',
+    'CubicHalvingCore',
 )
 
 

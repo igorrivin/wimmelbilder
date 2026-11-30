@@ -2568,7 +2568,20 @@ supplies the ordinary source law, number-field interpretation and
 resulting zero one-row square kernel. This concerns the stated family;
 it does not exclude other modular readouts or factor exits.
 
-The library now has 353 theorem-bearing modules
+[ClusteredCubicSource](Wimmelbilder/ClusteredCubicSource.lean) proves
+six finite source statements: the cubic collision identity and fiber
+balances, the actual reciprocal monic model and its derivatives, an
+explicit derivative inverse and denominator clearing.
+[CubicHalvingCore](Wimmelbilder/CubicHalvingCore.lean) proves four
+integer statements, deriving the cube decomposition from the actual
+gcd of the halving slope and the coefficient. The
+[scope note](../notes/clustered-cubic-formalization.md) separates these
+ten claims from the ordinary polynomial cubic source and its actual
+admission estimate. A cheap field construction supplies no favorable
+kernel rate: the specified prime-calibrated law has the proved small
+admission bound recorded in that audit.
+
+The library now has 355 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

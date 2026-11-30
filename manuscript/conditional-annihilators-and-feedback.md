@@ -33440,3 +33440,71 @@ the full algorithms, laws and costs. The
 fifteen conic-chart and five actual structured-form and ideal
 statements. Prime supply, local-field arguments and expected bit work
 are ordinary proofs.
+
+## 404. The clustered cubic: acquisition and its actual admission rate
+
+The [same clustered primes](../notes/short-prime-cluster-source.md)
+also acquire two unramified classes in a cubic field with one real
+embedding. Write $`L=X(X-\delta_1)(X-\delta_2)`$, $`g=-v`$ and
+$`H=512n^2`$. After the public derivative gate, choose a small prime
+$`\ell>2H^2`$, set $`B=4\ell N(H+1)^3`$, and acquire a uniform
+prime $`b\in(B,2B)`$. The odd lifts
+
+$$
+ a=a_{\mathrm{odd}}(b)+2Nj,\qquad 0\le j\lt\ell,
+ \qquad aL(g)=-b^2\pmod N
+$$
+
+are uniform modulo $`\ell`$. An elementary collision-conic count
+admits the irreducible cubic $`f=b^2+aL`$ with probability at least
+$`1/4`$ for every fixed $`b`$. Every source-or-factor cost is
+polynomial, and all sixteen original private root choices survive.
+
+The two ratios $`\gamma_i=(\alpha-\delta_i)/\alpha`$ have norm
+one and are positive at the unique real embedding. Their finite
+valuations are even: primes dividing $`a`$ give equal negative
+valuations to all three atoms; at the prime $`b`$ the distinct nodes
+give valuations zero or two. The ratios are dyadic squares because
+the nodes are congruent modulo eight. Their public images are exactly
+$`R_i`$. The reciprocal integral generator $`w=b^2/\alpha`$ has
+an acquired monic cubic presentation and a unit derivative at its
+public image. Clearing $`b^{e_1+e_2}`$ before trace-dual readout
+gives a legal root for each positive square test. This source has
+polynomial complete work before repetition.
+
+Its useful-event rate can also be proved. Put $`\theta=a\alpha`$
+and $`r_i=a\delta_i`$. A nonzero two-row kernel is equivalent to
+one of the three marked elements $`r_i-\theta`$ being a square.
+For the corresponding small integers $`c_i,e_i`$, the exact integral
+halving criterion is
+
+$$
+               s^4-2ac_i s^2-8ab s+a^2e_i^2=0.
+$$
+
+Every solution gives an acquired decomposition
+$`a=ur^3`$, $`ur\mid s`$, $`u^2\le16b`$ through the actual
+gcd $`\gcd(a,s)`$. Counting these shapes, then using the actual
+joint coefficient mass at most $`4/(\ell\Pi_B)`$, proves
+
+$$
+ \tau_N\le\mathrm{poly}(n)N^{-1/3}
+$$
+
+at the selected scale. Any larger polynomial-bit prime interval
+still has $`\tau_N\le N^{-1/4+o(1)}`$. For sufficiently large
+balanced inputs, the listed earlier gcd exits have probability at
+most $`\mathrm{poly}(n)N^{-1/2}`$. Consequently fresh repetition
+of this literal prime-calibrated procedure requires at least
+$`N^{1/3}/\mathrm{poly}(n)`$ expected work at the selected scale,
+or $`N^{1/4-o(1)}`$ over the allowed larger prime scales.
+These are bounds for this procedure and its coefficient law.
+
+The [source proof](../notes/clustered-cubic-unramified-source.md) and
+[admission audit](../notes/clustered-cubic-admission-bound.md) give
+the complete algorithms and counts. The
+[ten Lean statements](../notes/clustered-cubic-formalization.md)
+check actual cubic expressions and derivatives, finite count balances,
+and the gcd-derived cube core. The analytic, valuation and probability
+arguments are ordinary. The complete factoring bound is unchanged;
+an improved coefficient law needs its own useful-relation estimate.

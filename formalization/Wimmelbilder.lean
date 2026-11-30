@@ -351,3 +351,5 @@ import Wimmelbilder.FlexiblePointParameters
 import Wimmelbilder.ConicClusterSource
 import Wimmelbilder.ClusteredSquareIdeal
 import Wimmelbilder.CubicConicUnitParity
+import Wimmelbilder.ClusteredCubicSource
+import Wimmelbilder.CubicHalvingCore

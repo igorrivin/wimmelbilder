@@ -1,5 +1,17 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+The [cubic variant](clustered-cubic-unramified-source.md) acquires
+both original seed directions as unramified classes at polynomial
+cost, but its [coefficient-law audit](clustered-cubic-admission-bound.md)
+now proves $`\tau_N\le\mathrm{poly}(n)N^{-1/3}`$.
+Including the listed earlier gcd exits gives at least
+$`N^{1/3}/\mathrm{poly}(n)`$ expected work for this literal procedure
+on large balanced inputs. Every admitted global relation supplies an
+actual gcd-derived cube shape $`a=ur^3`$, with $`u^2\le16b`$.
+The next acquisition must deliberately improve this source law or
+produce a different arithmetic contraction. This estimate does not
+transfer to the degree-seven source or to a different coefficient law.
+
 The [clustered prime source](short-prime-cluster-source.md) now pays
 the acquisition of two original saved seeds with polynomially short,
 fully factored pair determinants. Its modulo-eight version supplies

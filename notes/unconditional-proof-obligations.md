@@ -1,5 +1,17 @@
 # The remaining proof obligations for unconditional factoring
 
+For the [cubic source](clustered-cubic-unramified-source.md), the
+[actual admission bound](clustered-cubic-admission-bound.md) is now
+$`\tau_N\le\mathrm{poly}(n)N^{-1/3}`$ under its specified prime
+coefficient law. The complete literal procedure, including its earlier
+gcd exits, requires at least $`N^{1/3}/\mathrm{poly}(n)`$ expected
+work on sufficiently large balanced inputs. A useful cube shape
+$`a=ur^3`$ can be recovered from any positive test by an actual gcd;
+the next positive operation must acquire a different coefficient law
+with a proved useful rate. The [finite Lean core](clustered-cubic-formalization.md)
+checks that decomposition and the source algebra. These bounds do not
+rule out the other acquired source laws or general factoring methods.
+
 An acquired [short prime cluster](short-prime-cluster-source.md) now
 retains two complete original seed fibers with polynomially bounded,
 fully factored pair differences. Its same-modulo-eight version gives
