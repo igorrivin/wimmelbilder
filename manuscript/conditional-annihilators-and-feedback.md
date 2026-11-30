@@ -32143,3 +32143,75 @@ The [Lean companion](../notes/degree-scaled-ledger-formalization.md)
 checks the finite scaled comparisons and numerical margins;
 the analytic acquisition and expected-work proof remains ordinary
 mathematics.
+
+## 391. Planted linear coefficients and likelihood-weighted extraction
+
+Let $N=pq$ for distinct odd primes and retain units
+$h_0,\ldots,h_m$, with published squares $R_i=h_i^2$.
+Choose $c_1,\ldots,c_m$ independently and uniformly modulo $N$,
+and compute
+
+$$
+c_0=-h_0^{-1}\sum_{i=1}^m c_i h_i.
+$$
+
+This acquires the public equation $\sum_i c_i h_i=0$ directly.
+For every fixed retained tuple, the free coefficients are in
+bijection with its coefficient hyperplane. Each output on that
+hyperplane has probability $N^{-m}$, compared with $N^{-(m+1)}$
+under independent uniform coefficients. Its exact likelihood ratio
+is $N$ on the hyperplane and zero elsewhere. Independent rows
+give ratio $N^r$.
+
+For an initially uniform relative-sign vector, a general joint cap
+$w(C,\sigma)\le K\pi(C)2^{-k}$ with normalized baseline weights
+$\pi$ gives simultaneous failure mass at most $K2^{-u}$ for $u$
+independent useful relations. The binary affine fibers are derived
+from surjectivity, fixing independent public reader coins first and
+averaging afterwards. Consequently the actual planted source gives
+
+$$
+\Pr(\text{success})\ge q-N^r2^{-u}
+$$
+
+for raw admission $q$. This replaces message cardinality by its
+actual likelihood ratio. Relation acquisition remains necessary.
+
+One row also has an exact local counting law. Put $k=m+1$ and
+$a_i=c_i h_i$ for $i\ge1$. At each prime $\ell\mid N$ these
+are independent uniform field elements. The quotient
+
+$$
+A_\ell=\mathbb F_\ell[X_0,\ldots,X_m]/
+          (X_i^2-R_i,\ \sum_i c_iX_i)
+$$
+
+has dimension $2Z_\ell$, where $Z_\ell$ counts zero-sum subsets
+of the $m$ free $a_i$. Distinct nonempty subset-sum maps are
+jointly uniform. For $M=2^m-1$ this gives
+
+$$
+\mathbb EZ_\ell=1+M/\ell,\qquad
+\mathrm{Var}(Z_\ell)=M(\ell-1)/\ell^2.
+$$
+
+CRT independence and Chebyshev imply
+$\Pr(\dim A_p=\dim A_q)\le N^2/(4M)$. Thus $m=2n$,
+$n=\mathrm{bitlength}(N)$, gives unequal local dimensions with
+probability at least $3/4$, even conditional on a fixed unit tuple.
+
+The explicit algebra still has a $2^k$ monomial presentation.
+Unequal local dimensions alone do not give a small computation:
+the deterministic Boolean quotient
+$(Y_i^2-Y_i,\sum_{i<n}2^iY_i)$ already has local dimensions
+$1+\lfloor(2^n-1)/\ell\rfloor$, which differ at $p,q$.
+Its ordinary basis is exponential as well. A compressed rank
+procedure is a separate algorithmic theorem.
+
+The [complete proof](../notes/planted-linear-source.md) includes the
+finite moments, the deterministic comparison and the cost distinction.
+The [Lean companion](../notes/planted-linear-source-formalization.md)
+checks the actual coefficient source, likelihood extraction, and
+single/paired subset-sum fibers. It does not assert the ordinary
+CRT and variance argument or a compressed quotient algorithm.
+The complete factorization bound of Section 390 is unchanged.

@@ -23,6 +23,14 @@ The finite inequalities are checked in Lean.
 Proving the actual source law, acquiring the relations, and charging all
 attempts remain arithmetic and algorithmic tasks.
 
+An actual [planted linear source](planted-linear-source.md) now gives
+the joint likelihood cap $N^r$ for $r$ coefficient rows, so its failure
+allowance is $N^r2^{-u}$ rather than a count of all public messages.
+The source does not acquire the required multiplicative relations.
+Unequal local dimensions in a short quotient presentation are also
+insufficient: a deterministic Boolean example supplies that condition
+already, while the full monomial basis remains exponential.
+
 For the [pooled quadratic construction](pooled-quadratic-blocks.md),
 the normalization, shared rational kernel and exact root readout now
 have polynomial written-input work. The useful dimension is

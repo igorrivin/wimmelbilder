@@ -9,6 +9,15 @@ question on the arithmetic source. Further degree changes must be
 balanced against rational density, coefficient width and cutoff costs;
 the scaled ledger alone supplies none of those estimates.
 
+The [planted linear source](planted-linear-source.md) gives a concrete
+likelihood bound: $r$ public coefficient rows cost a factor $N^r$,
+so acquired rank $u$ gives comparison loss at most $N^r2^{-u}$.
+It also separates compact presentations from acquired operations.
+One planted row gives unequal local quotient dimensions at constant
+rate, and a Boolean presentation does so deterministically; expanding
+either quotient still has exponential cost. A compressed dimension
+algorithm must be supplied and priced.
+
 For a biased construction, [relative-sign mass](relative-sign-mass.md)
 replaces the sufficient full-root uniformity requirement by a precise
 weaker condition. A deficit of at most $c$ relative bits is compatible

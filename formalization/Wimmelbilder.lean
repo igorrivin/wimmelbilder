@@ -329,3 +329,6 @@ import Wimmelbilder.SquareClassPivotWeight
 import Wimmelbilder.SquareClassCountBound
 import Wimmelbilder.RelativeSignMass
 import Wimmelbilder.DegreeScaledLedger
+import Wimmelbilder.PlantedLinearSource
+import Wimmelbilder.RelativeSignLikelihood
+import Wimmelbilder.PlantedSubsetFiber

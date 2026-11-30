@@ -2409,7 +2409,19 @@ and integer cutoff, and the rational parameter margins. The
 these six finite theorems from the analytic acquisition and complete
 expected-work proof.
 
-The library now has 331 theorem-bearing modules
+[PlantedLinearSource](Wimmelbilder/PlantedLinearSource.lean) defines an
+actual uniform coefficient-hyperplane source over a finite commutative
+ring and derives its exact pushforward mass and row likelihood ratio.
+[RelativeSignLikelihood](Wimmelbilder/RelativeSignLikelihood.lean)
+replaces a label-cardinality bound by normalized baseline weights,
+giving failure mass at most $K2^{-u}$ under a joint likelihood cap.
+[PlantedSubsetFiber](Wimmelbilder/PlantedSubsetFiber.lean) derives
+uniform single and paired subset-sum fibers from actual incidence-map
+surjectivity. The [scope note](../notes/planted-linear-source-formalization.md)
+separates these 23 finite theorems from the ordinary moment and CRT
+argument, and from the unacquired compressed quotient-rank operation.
+
+The library now has 334 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

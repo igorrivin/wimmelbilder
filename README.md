@@ -10,6 +10,12 @@ adjusting its cutoff recurrence lowers the preceding leading constant
 by a factor of ten; the acquisition proof and expected-cost analysis
 remain included.
 
+The [planted linear source](notes/planted-linear-source.md) has an exact
+likelihood ratio $N$ per coefficient row, regardless of row length.
+Its finite source and extraction bounds are Lean-checked. It also
+clarifies why a short algebra presentation with unequal local dimensions
+does not yet supply an efficient dimension computation.
+
 A [shorter thematic edition](clean/README.md) collects the earlier collar,
 binomial and tensor constructions, with a separate checked Lean library.
 

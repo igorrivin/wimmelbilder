@@ -18,6 +18,15 @@ Both bounds account for the original seed projection and all
 root-dependent disclosures. They provide a test for a proposed biased
 source, with its actual acquisition and label costs still to be bounded.
 
+An [actual planted coefficient source](planted-linear-source.md) permits
+a richer message: $r$ linear rows have likelihood ratio at most $N^r$,
+independent of their written length. Thus its success criterion is
+$q-N^r2^{-u}$. The finite source and likelihood bounds are Lean-checked.
+Its local quotient dimensions differ at constant probability, but a
+deterministic short Boolean presentation already has that property.
+The operation still needed is efficient relation acquisition or an
+explicitly priced way to use the particular quotient presentation.
+
 The auxiliary source must now be arithmetically biased.
 The [small-representative count](square-class-small-representatives.md)
 proves that fresh uniform unit-square values have alignment probability

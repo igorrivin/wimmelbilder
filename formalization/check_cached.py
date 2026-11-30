@@ -342,6 +342,9 @@ MODULES = (
     'SquareClassCountBound',
     'RelativeSignMass',
     'DegreeScaledLedger',
+    'PlantedLinearSource',
+    'RelativeSignLikelihood',
+    'PlantedSubsetFiber',
 )
 
 
