@@ -2401,7 +2401,15 @@ labels. It assumes neither uniformity after each disclosure nor a
 fiber cardinality conclusion. The [scope note](../notes/relative-sign-mass-formalization.md)
 keeps the source-law and factor-extraction interpretation separate.
 
-The library now has 330 theorem-bearing modules
+[DegreeScaledLedger](Wimmelbilder/DegreeScaledLedger.lean) proves the
+exact change of variable for the three scaled recurrence comparisons,
+their binding coordinate threshold, the one-tenth threshold bracket
+and integer cutoff, and the rational parameter margins. The
+[scope note](../notes/degree-scaled-ledger-formalization.md) distinguishes
+these six finite theorems from the analytic acquisition and complete
+expected-work proof.
+
+The library now has 331 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

@@ -4,6 +4,12 @@ Exact algebraic methods for semiprime factorization, developed through mathemati
 
 The aim is an unconditional classical algorithm that recovers the factors of every semiprime $N=pq$ in polynomial expected bit work, measured in $n=\lceil\log_2 N\rceil$. A deterministic polynomial bound would also meet the aim; no unproved acquisition or progress assumption may remain in the final theorem.
 
+The [latest complete descent bound](notes/smaller-degree-complete-descent.md)
+is $L_N[1/3,C]$ with $1509<C<1510$. Reducing the field degree and
+adjusting its cutoff recurrence lowers the preceding leading constant
+by a factor of ten; the acquisition proof and expected-cost analysis
+remain included.
+
 A [shorter thematic edition](clean/README.md) collects the earlier collar,
 binomial and tensor constructions, with a separate checked Lean library.
 
@@ -114,13 +120,15 @@ retries and a corrected intermediate tail estimate; the Lean scope is
 the finite algebraic components. This is an asymptotic bound, with no
 finite-size efficiency claim.
 
-The current [complete cost proof](notes/elementary-smoothness-density-retuning.md)
-gives $L_N[1/3,C_{\rm smooth}]$, where
-$C_{\rm smooth}=(9344/3)/(1-2^{-1/3})$ and
-$15097<C_{\rm smooth}<15098$.
+The current [complete cost proof](notes/smaller-degree-complete-descent.md)
+gives $L_N[1/3,C_{\rm degree}]$, where
+$C_{\rm degree}=(9344/30)/(1-2^{-1/3})$ and
+$1509<C_{\rm degree}<1510$.
 One shared field pool supports broader prime ranges; a product-count
 bound reduces the private attempts, and an elementary Dickman
-inequality reduces the point-search cap. The original certificate,
+inequality reduces the point-search cap. A smaller degree with a
+larger cutoff offset then divides the complete leading constant by ten.
+The original certificate,
 failed searches and every recursive call remain charged.
 The one-third exponent is unchanged. The coordinate-recursion term
 now determines the largest comparison, while raw-value work remains

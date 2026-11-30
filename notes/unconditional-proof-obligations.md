@@ -1,5 +1,12 @@
 # The remaining proof obligations for unconditional factoring
 
+The current [complete proved descent bound](smaller-degree-complete-descent.md)
+is $L_N[1/3,(9344/30)/(1-2^{-1/3})]$, with leading constant below 1510.
+It uses a smaller degree and a larger cutoff offset, with the actual
+density, operand guards and all recursive work rechecked. Its finite
+scaled-ledger comparisons are Lean-checked. Reaching a smaller growth
+exponent still requires a different acquisition estimate.
+
 The [focused roadmap](polynomial-critical-step.md) identifies the
 remaining estimate: acquire useful relations under a proved joint law,
 with all source work and failed attempts included.
@@ -475,6 +482,12 @@ count also lowers its attempt budget. The finite threshold
 is Lean-checked; no full analytic complexity formalization
 is inferred from it.
 
+The [smaller-degree program](smaller-degree-complete-descent.md)
+divides these three complete coefficients by ten, giving constant
+$(9344/30)/(1-2^{-1/3})<1510$. Its revised density and height
+proofs retain the same recursive child bounds. The coordinate term
+continues to control the complete comparison.
+
 The [bottom-prime recognizer](implicit-base-recognition.md)
 is now available without an explicit list of primes at most $B$.
 Its verified factor records and adaptive coupling give the needed
@@ -700,6 +713,7 @@ The remaining case is $N=pq$, with distinct odd primes $p<q$.
 | Separate character moments → larger rational range → repriced recursive ledger | Rational moment $8/3$, algebraic moment $12/5$, $\kappa=4504$ and $q_*=4097$ give $L_N[1/3,9120/(1-2^{-1/3})]$ | This closes the revised conductor-range argument and lowers the complete constant below $44208$; the one-third exponent and useful-matrix acquisition task remain |
 | Shared broad-parent pool → near-$k$ products → complete changed source | Every required band is covered; the product-count bound gives probability at least $\exp(-(2+o(1))k\log k)$ and complete bound $L_N[1/3,(83120/3)/(1-1471^{-1/3})]$ with constant below $30378$ | Raw-value acquisition now binds. Improve its paid density or joint evaluation to reduce that term; changing the growth exponent requires a further acquisition theorem |
 | Elementary Dickman iteration → smaller executed search cap → repriced recursion | The same source permits $p_{\rm den}=2^{-8204dm_b}$ and complete bound $L_N[1/3,(9344/3)/(1-2^{-1/3})]$ with constant below $15098$ | Coordinate recursion again binds. A better shape source, cheaper recognition or smaller column count must retain all field, raw-value and base costs; the growth exponent is unchanged |
+| Smaller field degree → larger cutoff offset → rechecked acquisition | $1000d^3m_b\ge n$, offset $512dm_b$, and a checked operand guard give complete bound $L_N[1/3,(9344/30)/(1-2^{-1/3})]$ with constant below $1510$ | Every source and recursive cost is retained. Further parameter changes must reprice rational density and coefficient width; changing the growth exponent needs an acquisition improvement |
 | Actual top pair law → smaller pool → complete recurrence | The normalized top-count second moment is polynomial; an explicit subleading pool retains dense-parent coverage and closes at $L_N[1/3,27\,000\,000\,000]$ with all original readout costs | Lower the remaining complete parent and acquisition growth; the one-third exponent is unchanged |
 | Shared roots → visible relation parities → independent factor tests | The exact atom kernel acquires every seed-visible relation. A visible rank surplus of $r$ gives failure at most $2^{-r}$; reused vertex quotients have an exact forest compression. | Acquire additional arithmetic rows with a paid growth law for the seed-visible rank; repeating selected quotients requires their changed public distribution to be analyzed |
 | Public seed squares → mixed-signature atoms → compatible extra row | The quadratic family is acquired in polynomial expected work with signature $(1,m)$ and exact norm/ideal identities. A two-coordinate contraction verifies the next quadratic; degree-seven unit images cover every square with probability greater than $2/5$, with short binary-exponent descriptions. | Acquire a compatible extra independent row or useful representation, charging failed searches and noncoverage; coverage and short descriptions do not compute the exponents |

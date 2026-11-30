@@ -328,3 +328,4 @@ import Wimmelbilder.PooledQuadraticCertificates
 import Wimmelbilder.SquareClassPivotWeight
 import Wimmelbilder.SquareClassCountBound
 import Wimmelbilder.RelativeSignMass
+import Wimmelbilder.DegreeScaledLedger

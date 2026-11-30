@@ -19,7 +19,8 @@ $L_N[\alpha,c]=\exp((c+o(1))(\log N)^\alpha(\log\log N)^{1-\alpha})$.
 | [Smaller private-shape parameter](minimal-shape-parameter-retuning.md) | $L_N[1/3,C_{12004}]$, $C_{12004}=24120/(1-2^{-1/3})<116918$ | Same one-third growth, smaller complete constant |
 | [Separate rational and algebraic character estimates](rational-character-range-retuning.md) | $L_N[1/3,C_{4504}]$, $C_{4504}=9120/(1-2^{-1/3})<44208$ | Same one-third growth, smaller acquisition constant |
 | [Broader private shapes in one shared pool](broad-band-descent-ledger.md) | $L_N[1/3,C_{\rm broad}]$, $C_{\rm broad}=(83120/3)/(1-1471^{-1/3})<30378$ | Same one-third growth, improved private source |
-| [Sharper elementary smoothness estimate](elementary-smoothness-density-retuning.md) | $L_N[1/3,C_{\rm smooth}]$, $C_{\rm smooth}=(9344/3)/(1-2^{-1/3})<15098$ | Same one-third growth, strongest complete bound here |
+| [Sharper elementary smoothness estimate](elementary-smoothness-density-retuning.md) | $L_N[1/3,C_{\rm smooth}]$, $C_{\rm smooth}=(9344/3)/(1-2^{-1/3})<15098$ | Same one-third growth, smaller point-search cap |
+| [Smaller degree with a larger cutoff offset](smaller-degree-complete-descent.md) | $L_N[1/3,C_{\rm degree}]$, $C_{\rm degree}=(9344/30)/(1-2^{-1/3})<1510$ | Same one-third growth; factor ten improvement in the complete leading constant |
 | Endpoint sought | $n^{O(1)}$ | A constant |
 
 The one-third bound uses the external arithmetic construction, with the
@@ -61,6 +62,16 @@ with the same field and point laws. The complete coefficients become
 $(34562/3,9344/3,33956/3)$. Coordinate recursion again binds;
 the finite comparison threshold is Lean-checked. The density
 and complete expected-work arguments remain ordinary proofs.
+
+The [degree retuning](smaller-degree-complete-descent.md) then uses
+$1000d^3m_b\ge n$ and cutoff offset $512dm_b$. The larger coefficient
+envelope is $3072d^2m_b$; the recomputed rational density is at least
+$e^{-4\Lambda_b}$, which still fits the same point-search cap.
+The new initial integer guard retains the exact raw child cap 1471.
+Since $\Lambda_b\sim\Lambda/10$, all three complete coefficients are
+divided by ten. The [Lean companion](degree-scaled-ledger-formalization.md)
+checks the scaled comparisons and numerical margins. The acquisition
+and uniformly conditional expected-work proofs are ordinary mathematics.
 
 The acquired source and readout operations give the following
 conditional targets:

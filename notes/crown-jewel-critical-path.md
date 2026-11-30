@@ -1,5 +1,14 @@
 # Critical path to unconditional classical semiprime factoring
 
+The [degree-and-cutoff retuning](smaller-degree-complete-descent.md)
+lowers the strongest complete bound here to
+$L_N[1/3,(9344/30)/(1-2^{-1/3})]$, with constant between 1509 and 1510.
+All acquisition, recursion and reconstruction work is retained.
+This settles a complete-cost improvement while leaving the exponent
+question on the arithmetic source. Further degree changes must be
+balanced against rational density, coefficient width and cutoff costs;
+the scaled ledger alone supplies none of those estimates.
+
 For a biased construction, [relative-sign mass](relative-sign-mass.md)
 replaces the sufficient full-root uniformity requirement by a precise
 weaker condition. A deficit of at most $c$ relative bits is compatible
@@ -632,6 +641,13 @@ constant reduction in that now nonbinding raw-search term.
 For the broader shapes, any new variable-degree analysis must
 use their actual $d\log d$ and band-width losses; the earlier
 $d\log n$ budget was for the original narrow family.
+
+That degree analysis now has a completed improvement:
+the [smaller-degree program](smaller-degree-complete-descent.md)
+uses $1000d^3m_b\ge n$ and offset $512dm_b$, retaining the actual
+broad-shape loss and the revised rational density. Its complete
+constant is $C_{\rm smooth}/10<1510$. The growth exponent remains
+one third.
 
 The [implicit bottom-base recognizer](implicit-base-recognition.md)
 now removes explicit prime enumeration from the $B$-smoothness

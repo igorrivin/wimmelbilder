@@ -32068,3 +32068,78 @@ conditioning and seed incidence explicit. The
 [Lean statements](../notes/relative-sign-mass-formalization.md)
 derive the fiber cardinality and check the finite rational-weight
 bounds.
+
+## 390. A smaller degree lowers the complete leading constant
+
+The degree and cutoff offset can be retuned together. Write
+$n=\mathrm{bitlength}(N)$, $m_b=\mathrm{bitlength}(n)$ and keep
+$\kappa=4504$, $q_*=4097$, $b_0=100$. Choose
+
+$$
+d=\min\{d\ge3:d\text{ odd},\ 1000d^3m_b\ge n\},\qquad
+e_{i+1}=\max\left\{100dm_b,
+\left\lceil\frac{e_i+512dm_b}{4097}\right\rceil\right\}.
+$$
+
+The original coefficient windows are evaluated at these actual
+parameters. Their envelope becomes $3072d^2m_b$, because
+
+$$
+8+1000(3+6/4504)<3072=6\cdot512.
+$$
+
+The larger offset then retains the algebraic smoothness bound
+$u\le6\cdot4097d$. The rational smoothness argument is now at most
+$[10(1+3/4504)+o(1)]d$. Applying the growing-step Dickman estimate
+gives rational density at least $e^{-4\Lambda_b}$, where
+$\Lambda_b=(\log2)dm_b$. Its loss fits the existing executed
+point-search cap:
+
+$$
+8194+4<8204,\qquad
+\tau_\ell/|\Omega_\ell|\ge2^{-8204dm_b}.
+$$
+
+The incoming means retain a strict exponential margin. At
+$\xi=\log Y/\Lambda_b\ge100$, the conservative lower coefficient is
+$11\xi-4-2(3072+6\xi)/100$, whose minimum is $1022.56>1000$.
+The rational conductor ratio is unchanged. For the algebraic
+endpoint comparison, keeping $\log(HM)$ at both endpoints proves
+$x_-\ge x_+^{1/2}$ without the former sufficient restriction
+$\log(HM)\le d\log Y$. The normalized value-law errors still vanish,
+since $1000/4504<4$.
+
+The raw recursive operand is controlled by an explicit initial guard,
+
+$$
+1471(3072d^2m_b+6de_0)\le n-1.
+$$
+
+It eventually passes because $d^2m_b/n\to0$ and
+$1471\cdot3<4504$. Together with the point envelope it keeps
+the raw child bound $\lceil N^{1/1471}\rceil$.
+The coordinate child bound remains $\lceil\sqrt{2N}\rceil$.
+All finite failures and all recursive calls remain charged.
+
+In units of $\Lambda_b$, the complete recurrence coefficients are
+still $(34562/3,9344/3,33956/3)$. Now
+$\Lambda_b\sim\Lambda(N)/10$, so each coefficient is divided by ten
+in the final comparison. Coordinate recursion still binds, giving
+
+$$
+\mathbb E T(N)=
+O\!\left(\exp\bigl((C_{\rm degree}+o(1))\Lambda(N)\bigr)\right),
+\qquad
+C_{\rm degree}=\frac{9344/30}{1-2^{-1/3}},
+\qquad 1509<C_{\rm degree}<1510.
+$$
+
+This reduces the complete leading constant by a factor of ten and
+retains the one-third growth exponent. The
+[full parameter proof](../notes/smaller-degree-complete-descent.md)
+checks the actual source, conditional moments, propagation and
+guards before applying the existing recursive bootstrap.
+The [Lean companion](../notes/degree-scaled-ledger-formalization.md)
+checks the finite scaled comparisons and numerical margins;
+the analytic acquisition and expected-work proof remains ordinary
+mathematics.

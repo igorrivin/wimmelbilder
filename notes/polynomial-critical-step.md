@@ -1,5 +1,13 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+The [complete descent now has a smaller degree](smaller-degree-complete-descent.md):
+$L_N[1/3,(9344/30)/(1-2^{-1/3})]$, with constant below 1510.
+The actual acquisition and recursion costs decrease together by a
+factor of ten in the leading constant. The exponent remains one third;
+private-coordinate acquisition still controls this complete recurrence.
+The next exponent improvement must change that acquisition balance or
+supply the useful relations by a different paid construction.
+
 The [relative-sign criterion](relative-sign-mass.md) permits a quantified
 sampling bias. If the retained $k$ relative bits have point mass at most
 $2^{-(k-c)}$, acquiring $u\ge c+1$ independent useful relations gives
@@ -494,6 +502,12 @@ cheaper coordinate recognition or a smaller paid column count
 can reduce it while retaining the raw-value and base costs; further
 reduction of only the point-search cap would leave this
 coordinate threshold unchanged.
+
+The [degree-and-cutoff change](smaller-degree-complete-descent.md)
+reduces the actual degree and all complete coefficients by a factor
+of ten, yielding constant below 1510. It pays the changed rational
+density and retains the raw child cap through an explicit integer guard.
+The coordinate term still binds.
 
 The concrete tensor target is an acquired count-and-select operation
 for the actual relation candidates, returning verified factor lists

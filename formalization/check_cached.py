@@ -341,6 +341,7 @@ MODULES = (
     'SquareClassPivotWeight',
     'SquareClassCountBound',
     'RelativeSignMass',
+    'DegreeScaledLedger',
 )
 
 
