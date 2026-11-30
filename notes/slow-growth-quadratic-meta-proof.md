@@ -1,13 +1,14 @@
 # Meta-proof for a slowly growing exponent
 
-Fix $n=\mathrm{bitlength}(N)$ and $g(n)=1+\log_2^*n$. The target
+Let $N=pq$ with distinct odd primes. Fix $n=\mathrm{bitlength}(N)$
+and $g(n)=1+\log_2^*n$. The target
 throughout is $\mathbb E T_N\le n^{O(g(n))}$. A polynomial exponent
 is not required.
 
 The argument has one dimension budget:
-$
+$$
                   k>v+\omega(|D_K|)+1.
-$
+$$
 Here $k$ is the number of acquired rows in one quadratic field,
 $v$ is their valuation-parity rank at **all** finite prime ideals,
 and $D_K$ is its fundamental discriminant. The dimension and
@@ -29,12 +30,12 @@ uniform on their $4^k$ choices. Acquisition work, rejected families,
 and the written coordinate lengths are all charged.
 
 Define the linear map
-$
+$$
  \nu:\mathbb F_2^k\longrightarrow\bigoplus_{\mathfrak p}\mathbb F_2,
  \qquad \nu(e)_{\mathfrak p}
        =\sum_i e_i v_{\mathfrak p}(x_i)\pmod2,
  \qquad v=\dim\mathrm{im}(\nu).
-$
+$$
 The sum ranges over every finite prime ideal, including those above
 two. This is a proof statistic; the eventual algorithm need not
 factor ideals to compute it.
@@ -42,15 +43,15 @@ factor ideals to compute it.
 ## 2. The square-class dimension deduction
 
 Let
-$
+$$
  S_2(K)=\{x\in K^\times:(x)=\mathfrak a^2\}/K^{\times2}.
-$
+$$
 There is an exact sequence
-$
+$$
  1\longrightarrow\mathcal O_K^\times/\mathcal O_K^{\times2}
  \longrightarrow S_2(K)
  \longrightarrow\mathrm{Cl}(K)[2]\longrightarrow1.
-$
+$$
 The last map sends $x$ to the class of the unique ideal whose square
 is $(x)$. Surjectivity follows from the definition of two-torsion.
 If that ideal is $(y)$, then $x/y^2$ is a unit, proving exactness.
@@ -59,9 +60,9 @@ The unit square-class dimension is two in the real quadratic case
 and one in the imaginary case. If $t=\omega(|D_K|)$, genus theory
 gives narrow class-group two-rank $t-1$; the ordinary group is a
 quotient. Consequently
-$
+$$
                       \dim S_2(K)\le t+1.
-$
+$$
 The exact-sequence formulation is described in
 [Dummit–Voight, Section 3](https://arxiv.org/html/1702.00092v2#S3).
 The narrow quadratic rank formula is
@@ -69,12 +70,12 @@ The narrow quadratic rank formula is
 
 Now $\ker\nu$ has dimension $k-v$, and its image in
 $K^\times/K^{\times2}$ lies in $S_2(K)$. Thus
-$
+$$
  k>v+t+1
  \quad\Longrightarrow\quad
  \exists e\in\{0,1\}^k\setminus\{0\},\quad
                  \prod_i x_i^{e_i}=y^2\text{ for some }y\in K.
-$
+$$
 This is the linear deduction being formulated in
 [QuadraticSquareClassDeficit.lean](../formalization/Wimmelbilder/QuadraticSquareClassDeficit.lean).
 The arithmetic identification with ideal valuations and the genus
@@ -196,11 +197,11 @@ Include that calculation and all rejected proposals in the attempt cost.
 If its conditional mean is at most $n^{A g(n)}$, and its actual
 conditional probability of the dimension inequality is at least
 $n^{-B g(n)}$, fresh attempts give
-$
+$$
  \mathbb E T_N
  \le\mathrm{poly}(n)+2n^{(A+B)g(n)}
  =n^{O(g(n))}.
-$
+$$
 Attempt duration may depend on its outcome. The bounds must hold
 uniformly after every reached history, and a failed root comparison
 is followed by a fresh retained family.
@@ -209,9 +210,9 @@ is followed by a fresh retained family.
 
 It remains to acquire the stated family at those written heights
 and complete costs, with
-$
+$$
  \Pr\{k-v-\omega(|D_K|)-1>0\}\ge n^{-O(g(n))}.
-$
+$$
 The [cycle conic source](cycle-conic-known-root-source.md) proves its
 root law and sampling work; its transfer matrices give a common
 quadratic algebra. Its conic identities and fiber reconstruction
@@ -220,9 +221,9 @@ are formulated in
 
 For cyclic monodromy based at $i$ with lower-left entry $C_i$, the
 actual norm formula is
-$
+$$
                   \mathrm N(r_i)=t_i^2 C_{i+1}/C_i.
-$
+$$
 Thus the continuants can contribute independent valuation
 directions. Low ramification alone does not establish the dimension
 inequality.
