@@ -186,6 +186,13 @@ acquired point values may enlarge the augmented span. Establishing that
 enlargement at a paid rate is the next arithmetic question for this
 route.
 
+The [square-divisor lattice construction](forced-square-lattice-source.md)
+supplies an explicit map $`Q(P_i)=s_i^2 A_i`$ to reduced values
+$`A_i\le\sqrt{|D|/3}`$. The rational kernel can use these short values;
+its selected square root is multiplied by the known $`s_i`$ before
+the integral decoder. A useful-relation frequency remains to be proved
+for the actual choices of correction ideals.
+
 ## Formal statements and verification
 
 [QuadraticFormNormRelations.lean](../formalization/Wimmelbilder/QuadraticFormNormRelations.lean)

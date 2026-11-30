@@ -392,6 +392,7 @@ MODULES = (
     'ConicPrimitiveReadout',
     'RandomShearForm',
     'QuadraticFormNormRelations',
+    'ForcedSquareLattice',
 )
 
 

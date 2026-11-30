@@ -2802,7 +2802,18 @@ No integer factor records are needed for that algorithm. Gcd
 normalization, runtime and the acquisition of useful point values
 remain ordinary statements; no source success rate is asserted.
 
-The library now has 381 theorem-bearing modules
+[ForcedSquareLattice](Wimmelbilder/ForcedSquareLattice.lean) proves
+five statements for the actual square-divisor construction: composite
+discriminant-root lifting, acquisition of a form root by a gcd inverse,
+the quotient form's pullback and discriminant, primitive-coordinate
+preservation under a determinant-one substitution, and the shear
+identity for different representatives of the same residue root.
+The [working proof and scope](../notes/forced-square-lattice-source.md)
+derive short reduced values with an explicit square correction.
+Ideal interpretation, reduction, bit costs and useful-relation
+frequency are outside these five finite identities.
+
+The library now has 382 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
