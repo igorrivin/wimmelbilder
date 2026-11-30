@@ -344,3 +344,4 @@ import Wimmelbilder.DeterminantLocalSquare
 import Wimmelbilder.QuadraticNormKernel
 import Wimmelbilder.QuadraticTowerBudget
 import Wimmelbilder.BalancedBlockSource
+import Wimmelbilder.NormSimpleRoot

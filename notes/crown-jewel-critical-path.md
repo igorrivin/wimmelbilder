@@ -8,6 +8,18 @@ requires a shrinking arithmetic parameter and uniform conditional
 costs; fixed-round improvements with uncontrolled constants do not
 instantiate that criterion.
 
+The [exact norm-bootstrap audit](balanced-norm-bootstrap-audit.md)
+now gives a concrete check on the proposed next operation. The complete
+conic square criterion has polynomial written certificates, but its
+simple modular root already acquires a square root on the original
+$`N`$. Using an original-size factorer there is not a smaller child;
+planting the saved root fixes that row's relative sign. These conclusions
+concern the stated construction, not all possible source laws.
+A complete uniform recurrence at the existing
+$`O(\sqrt{n\log n})`$ child size would already close polynomially.
+The [four checked finite statements](norm-simple-root-formalization.md)
+make the denominator and common-sign steps explicit.
+
 For $`N=pq`$ with distinct odd primes, the new
 [two-block trial](balanced-two-block-unramified-source.md)
 acquires two unramified classes in one monic degree-thirteen field,

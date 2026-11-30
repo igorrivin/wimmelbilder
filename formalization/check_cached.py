@@ -357,6 +357,7 @@ MODULES = (
     'QuadraticNormKernel',
     'QuadraticTowerBudget',
     'BalancedBlockSource',
+    'NormSimpleRoot',
 )
 
 

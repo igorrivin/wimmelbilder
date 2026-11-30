@@ -2508,7 +2508,16 @@ these from the ordinary polynomial field-or-factor source, auxiliary
 irreducibility count and local-field arguments. The three element-square
 tests are polynomial; the frequency of a useful relation is not supplied.
 
-The library now has 346 theorem-bearing modules
+[NormSimpleRoot](Wimmelbilder/NormSimpleRoot.lean) proves four finite
+statements used in the norm-based bootstrap audit. The differentiated
+norm identity supplies an actual denominator inverse and modular root;
+the integral-domain theorem preserves one global sign under a common
+ring map. The [scope note](../notes/norm-simple-root-formalization.md)
+separates these algebraic claims from the ordinary canonical-menu,
+coefficient-height, private-law and recurrence arguments. No useful
+source rate or complete factoring recurrence is supplied.
+
+The library now has 347 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
