@@ -1,5 +1,10 @@
 # Research status
 
+This cumulative log retains earlier stages and their then-current targets.
+For the present result and route, start with the [front page](../README.md).
+The [critical path](crown-jewel-critical-path.md) and
+[complexity table](complexity-for-blake.md) are maintained separately.
+
 The research question is whether structured sources or coefficient-dependent dynamics can lead to a probabilistic algorithm whose expected bit complexity is polynomial in the bit length of a semiprime. A successful conditional reduction is progress toward this question; it is not a proof that the condition can be obtained efficiently.
 
 ## Current priority: prove polynomial expected work
