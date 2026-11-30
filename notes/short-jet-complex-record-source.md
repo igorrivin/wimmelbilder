@@ -22,6 +22,12 @@ $`B=m_b^2\lceil\sqrt{m_b}\rceil`$ with the same positive correction and
 both $`n/512`$ recursive caps; each short derivative then needs at most
 three candidates. The proof below retains its original default schedule.
 
+The [fixed-parent subpower variant](subpower-record-probe-source.md)
+uses the same interpolation and sparse positivity proof with a polynomial
+point box. Its old-stage preparation operands have $`O(n^{1/3})`$ bits;
+both later norm-call types have $`O(n^{2/3}\log n)`$ bits. This is a
+separate parameter choice, with its seed and stopping scope stated there.
+
 ## 1. Input records and the degree choice
 
 Write $`E=(r,Q)`$, $`G=QX-rY`$, and $`P_i=(a_i,b_i)`$.

@@ -36,6 +36,13 @@ factorization and the coprime-shift search, and permits
 $`B=m_b^2\lceil\sqrt{m_b}\rceil`$ while preserving polynomial preparation
 and both later recursive norm caps. Its target law is specified separately.
 
+The [fixed-parent subpower schedule](subpower-record-probe-source.md)
+instead uses geometric parent three and a polynomial point box.
+It factors $`O(n^{1/3})`$-bit preparation operands with the old stage,
+while later probe operands have $`O(n^{2/3}\log n)`$ bits. This changes
+the cost tradeoff; it acquires neither a private root of three nor
+independent parent directions.
+
 ## 1. The point sampler and its finite guards
 
 Put $`\kappa=4504`$. Let the supplied parent be a verified odd prime
