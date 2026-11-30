@@ -113,6 +113,19 @@ number of acquired rows incurs no exponential subset-enumeration cost.
 The arithmetic task is their useful kernel frequency under the actual
 source, with every acquired row and failed attempt charged.
 
+The [tower extension](quadratic-tower-square-kernel.md) now computes
+the entire supplied kernel, with exact binary-product roots, in any
+proper quadratic tower over $`\mathbb Q`$. For depth $`t`$, degree
+$`D=2^t`$, input lengths $`A,B`$ and $`K_{\ast}=k+t+2`$, its work is
+$`\mathrm{poly}(D,A,B,K_{\ast})[CK_{\ast}]^{O(t)}`$.
+No $`2^k`$ subset scan or integer factorization occurs. Polynomial
+input bounds and $`t=O(\log^{\ast}n)`$ fit the slowly growing budget.
+The [formal scope](quadratic-tower-kernel-formalization.md) separates
+twenty norm and finite-budget statements from the ordinary reader and
+height proof. This requires an acquired quadratic tower, not the
+separate odd-degree source field; useful source rank and legal modular
+specialization remain to be proved for a factoring application.
+
 The active acquisition target is now
 [one-prime capture at a paid rate](slow-growth-one-sided-annihilator.md).
 A public square-root proposal at either prime suffices through

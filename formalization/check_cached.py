@@ -354,6 +354,8 @@ MODULES = (
     'DeterminantIdealCorrection',
     'SplitSphereSource',
     'DeterminantLocalSquare',
+    'QuadraticNormKernel',
+    'QuadraticTowerBudget',
 )
 
 

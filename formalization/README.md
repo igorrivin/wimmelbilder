@@ -2484,7 +2484,22 @@ Its [scope note](../notes/determinant-local-square-formalization.md)
 separates these five statements from the ordinary local-field,
 class-field and complete-source arguments.
 
-The library now has 343 theorem-bearing modules
+[QuadraticNormKernel](Wimmelbilder/QuadraticNormKernel.lean) constructs
+the norm from an actual quadratic basis, proves its multiplicativity
+and nonvanishing, and proves exact norm-kernel descent. Its ten
+statements provide the relative first pass used at each tower level.
+[QuadraticTowerBudget](Wimmelbilder/QuadraticTowerBudget.lean) proves
+ten finite list-envelope, call-tree and height-envelope statements.
+The list envelope bounds the actual second-pass width; it is not a
+typed implementation of the recursive field algorithm. The
+[scope note](../notes/quadratic-tower-kernel-formalization.md) separates
+these twenty statements from the ordinary complete-kernel induction,
+number-field height and coordinate bounds, and bit-cost proof. The
+acquired-input algorithm has cost polynomial in its explicit data
+times a factor with exponent proportional to tower depth; it supplies
+no useful-kernel frequency or new complete factoring bound.
+
+The library now has 345 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

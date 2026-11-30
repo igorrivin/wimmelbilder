@@ -32943,3 +32943,116 @@ class-field references. The
 checks five finite correction, ideal, product and depth statements.
 The local-field and class-field consequences and source costs
 remain ordinary proofs.
+
+## 399. Computing the entire kernel in a supplied quadratic tower
+
+Let $`K_0=\mathbb Q`$ and
+$`K_j=K_{j-1}(\theta_j)`$, with $`\theta_j^2=\delta_j`$ nonsquare
+in $`K_{j-1}`$. Write $`t`$ for the depth, $`D=2^t`$ for the
+degree, and $`A,B`$ for the total tower and atom coordinate bit
+lengths. For any $`k`$ supplied nonzero atoms, there is a deterministic
+algorithm computing the entire binary square-product kernel, together
+with an exact root for each returned binary basis product, in work
+
+$$
+\mathrm{poly}(D,A,B,K_{\ast})[CK_{\ast}]^{O(t)},
+\qquad K_{\ast}=k+t+2.
+$$
+
+The exponent of the polynomial and the implicit constants are uniform.
+The depth-dependent factor is retained. In particular, polynomial
+external input bounds and $`t=O(\log^{\ast}n)`$ give
+$`n^{O(\log^{\ast}n)}`$ work for this supplied-data computation.
+
+At depth zero the rational kernel is obtained by gcd-free refinement,
+exact square tests and binary linear algebra. Pairwise coprime nonsquare
+bases are squareclass independent without finding their prime factors.
+The returned products have exact rational square roots.
+
+At one quadratic step $`K=F(\theta)`$, compute the actual norms of
+the atoms and recursively acquire their square-kernel basis
+$`b^{(1)},\ldots,b^{(r)}`$ with exact roots $`s_\ell`$. Set
+
+$$
+\gamma_\ell=\prod_i a_i^{b_i^{(\ell)}},\qquad
+N_{K/F}(\gamma_\ell)=s_\ell^2.
+$$
+
+Choose the sign so that $`\rho_\ell=\gamma_\ell+s_\ell\ne0`$,
+and put $`\kappa_\ell=\mathrm{Tr}_{K/F}(\gamma_\ell)+2s_\ell`$.
+Then $`\gamma_\ell\kappa_\ell=\rho_\ell^2`$ and
+$`\kappa_\ell\ne0`$, including when $`\gamma_\ell`$ is scalar.
+The second recursive call computes the kernel of
+$`\kappa_1,\ldots,\kappa_r,\delta`$ over $`F`$. Its returned
+root for a basis vector $`(e,f)`$ satisfies
+
+$$
+q_{e,f}^2=\left(\prod_\ell\kappa_\ell^{e_\ell}\right)\delta^f.
+$$
+
+Consequently $`(\prod_\ell\rho_\ell^{e_\ell})\theta^f/q_{e,f}`$
+squares to $`\prod_\ell\gamma_\ell^{e_\ell}`$. To obtain the
+literal binary product of the original atoms, divide this root by
+
+$$
+\prod_i a_i^{z_i},\qquad
+z_i=\left\lfloor\frac{\sum_\ell e_\ell b_i^{(\ell)}}2\right\rfloor.
+$$
+
+These exponents are at most $`r/2`$. This is an explicit XOR carry
+correction, not an enumeration of candidate subsets.
+
+Completeness follows because every square has square relative norm,
+and a scalar $`u\in F^\times`$ is square in $`K`$ exactly when
+$`u`$ or $`u\delta`$ is square in $`F`$. The choice of the
+discriminant bit is unique since $`\delta`$ is nonsquare. The map
+from the second kernel to the original binary labels is injective:
+a zero output first forces $`e=0`$ by first-pass independence,
+then $`f=0`$. Its basis therefore maps to a basis of the entire
+desired kernel. Empty kernels stop, and no zero denominator occurs.
+
+Here is the complete size control. A node has at most two children,
+each at smaller depth. Its second list has $`r+1\le s+1`$ entries
+for a parent width $`s`$. Thus every list has fewer than
+$`K_{\ast}`$ entries and the main tree has at most $`2D-1`$ nodes.
+If current atom and radicand heights are at most $`H\ge1`$, a child height is at
+most $`6K_{\ast}H`$. All reconstruction products at that node have
+height $`O(K_{\ast}^2H)`$, including the norm roots, second-pass
+roots and carries. One may start with
+
+$$
+U=C_0(B+DA+\log(D+1)+1),\qquad
+H_{\ast}=(6K_{\ast})^tU.
+$$
+
+The height-to-coordinate conversion is uniform in the tower. Let
+$`T`$ be the product of its coefficient denominators and scale
+$`\eta_j=T^{2^{j-1}}\theta_j`$. Their monomials form an explicit
+integral order with conjugate logarithmic sizes $`O(DA)`$. The
+integer trace Gram matrix is nonsingular, and its determinant and
+adjugate have polynomial bit length. For every constructed field
+element this gives the total reduced-coordinate bound
+
+$$
+L_{\mathrm{coord}}(x)
+\le C_1D^4\bigl(A+h(x)+\log(D+1)+1\bigr).
+$$
+
+Neither that determinant nor an integer norm is factored. Exact
+quadratic-pair arithmetic uses polynomially many rational operations
+in $`D`$, with reduced coordinates. Together with the intrinsic
+height bound $`O(K_{\ast}^2H_{\ast})`$ and the call count this
+proves the displayed bit cost. Proper field presentations can also
+be validated by one-element kernel calls at smaller depths, within
+the same bound. Final roots have height at most $`kU/2`$; that fact
+alone is not substituted for the intermediate-height analysis.
+
+The [complete algorithm](../notes/quadratic-tower-square-kernel.md)
+gives the induction, coordinate construction and all arithmetic cases.
+The [formal companion](../notes/quadratic-tower-kernel-formalization.md)
+checks ten actual norm-algebra statements and ten finite-envelope
+statements. The full reader induction, Weil-height arguments and bit
+complexity remain ordinary proofs. A factoring application still needs
+an acquired quadratic-tower source, legal modular specialization and a
+paid useful-kernel rate. The separate odd-degree unramified field is
+not an input to this theorem, and no complete factoring bound improves.

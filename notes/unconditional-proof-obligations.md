@@ -98,6 +98,18 @@ cost divided by the probability of such a useful output, under the
 retained conditional root law. Requiring all blocks to lie in one
 quadratic field is unnecessary for this operation.
 
+For an acquired proper quadratic tower, the
+[complete kernel algorithm](quadratic-tower-square-kernel.md) now
+returns all binary square parities and exact basis roots with work
+$`\mathrm{poly}(D,A,B,K_{\ast})[CK_{\ast}]^{O(t)}`$,
+where $`D=2^t`$ and $`K_{\ast}=k+t+2`$. Polynomial input lengths and
+$`t=O(\log^{\ast}n)`$ fit the slowly growing readout budget. There is
+no $`2^k`$ seed-subset search, but the depth factor is not removed.
+The remaining factoring obligations are to acquire such a tower and
+useful atoms at a paid rate, preserve the private law, and supply legal
+modular evaluation. This reader does not process the separate odd-degree
+unramified field or supply its character-vanishing probability.
+
 The sufficient event has been weakened to
 [capture at either prime](slow-growth-one-sided-annihilator.md).
 The saved-root/gcd procedure gives success at least half the

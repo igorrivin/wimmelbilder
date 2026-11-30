@@ -127,6 +127,20 @@ prove the algebraic equivalences and signed rational matrix criterion.
 This removes exponential subset enumeration from the growing-row
 readout; the source must still supply a nonzero useful parity.
 
+There is now a complete [quadratic-tower reader](quadratic-tower-square-kernel.md)
+for supplied nonzero atoms. Its deterministic work is
+$`\mathrm{poly}(D,A,B,K_{\ast})[CK_{\ast}]^{O(t)}`$, with
+$`D=2^t`$, $`K_{\ast}=k+t+2`$ and explicit tower/atom lengths $`A,B`$.
+It returns a basis of every square parity and literal exact roots,
+including XOR carries, using at most $`2D-1`$ recursive calls. The
+depth-dependent factor is part of the bound. For polynomial input
+sizes and $`t=O(\log^{\ast}n)`$ it fits the intended component budget.
+The [twenty formal statements](quadratic-tower-kernel-formalization.md)
+cover actual norm algebra and finite envelopes; the complete algorithm
+and number-field bit-cost proof are ordinary. A useful input source
+and legal specialization remain separate. The odd-degree unramified
+construction is not a quadratic-tower input to this theorem.
+
 The current sufficient target is
 [one-prime capture](slow-growth-one-sided-annihilator.md).
 For a public proposal $d$ and a fresh saved square $R=h^2$,

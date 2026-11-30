@@ -341,3 +341,5 @@ import Wimmelbilder.DeterminantRealSign
 import Wimmelbilder.DeterminantIdealCorrection
 import Wimmelbilder.SplitSphereSource
 import Wimmelbilder.DeterminantLocalSquare
+import Wimmelbilder.QuadraticNormKernel
+import Wimmelbilder.QuadraticTowerBudget
