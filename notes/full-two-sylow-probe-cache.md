@@ -185,9 +185,11 @@ $`(g(n)\log n)^2=o(n)`$. Thus an inverse-polynomial rate for this
 smooth-order event is excluded at the intended slow cutoffs. Any main
 prefix built only from odd multipliers supported on primes at most a
 fixed $`L`$ can annihilate only an originally $`L`$-smooth local point.
-Progress beyond this event must use other prime support, another source
-law, or other factor paths. The estimate does not bound early gcds or
-the cached helper scalars, and proves no complete-runtime lower bound.
+Sections 4–5 of the same note further bound all factor exits of the
+specified fixed schedules, including early gcds and cached helper
+scalars, without assuming those scalars smooth. A new source or a
+proved operation using fresh curve data is needed beyond that model;
+general adaptive multiplier generators remain outside the bound.
 
 ## Finite formal scope
 

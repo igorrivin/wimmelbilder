@@ -3,13 +3,15 @@
 The [full two-Sylow source](full-two-sylow-annihilator-capture.md) and its
 [streamed probes](full-two-sylow-probe-cache.md) capture every local
 smooth-order case. Under their actual sampling law, the probability of
-that event satisfies the upper bound below. In particular, its proposed
-inverse-polynomial rate at slowly growing cutoffs is false on balanced
-semiprimes. This is an ordinary proof, not a new Lean theorem.
+that event satisfies the upper bound in Sections 1–3. In particular,
+its proposed inverse-polynomial rate at slowly growing cutoffs is false
+on balanced semiprimes. Sections 4–5 also bound every factor exit of
+the specified fixed reference schedule, including its early gcds.
+These are ordinary proofs, not new Lean theorems.
 
-It bounds the smooth-order event only. It gives no upper bound on all
-factor exits and no lower bound on the algorithm's complete runtime.
-The capture theorem and the cache identities remain valid.
+The fixed-schedule result does not apply to an arbitrary multiplier
+generator depending on the fresh curve, or to general adaptive
+operations. The capture theorem and the cache identities remain valid.
 
 All logarithms in this note are natural. Write $U_L(a)$ for the largest
 $L$-smooth divisor of $a$, and $V_L(a)=a/U_L(a)$.
@@ -180,10 +182,176 @@ This implication holds even when the multipliers depend on earlier
 public probes. It does not require substituting a fresh-source law
 after adaptive conditioning.
 
-The next arithmetic target is therefore progress using multipliers
-with prime factors beyond this cap, a different source law, or a
-successful factor path not covered by point annihilation. The cache
-still avoids repeated prefixes and preserves the saved-root law.
-Early gcd exits, the auxiliary half-scalar states $H_m$, and other
-non-annihilation paths are outside this estimate; no complete-runtime
-lower bound follows.
+Early gcd exits and the auxiliary half-scalar states $H_m$ are outside
+the estimate in Sections 1–3. The next sections treat them for a fixed
+schedule without assuming that the relevant scalars are smooth. They
+still do not bound general adaptive methods or other source laws.
+
+## 4. Any predetermined scalar or menu
+
+For every subset $S$ of the Hasse interval, the counting argument in
+Section 2, now allowing all $M/4$ points of $2E$, gives
+
+$$
+\Pr_{\mathcal V_p}(|E(\mathbb F_p)|\in S)
+\le\frac{507 A_p^3}{\pi\sqrt p}|S|,
+\qquad A_p=1+\tfrac12\log(4p).
+$$
+
+Fix a positive integer $B$ and $0<k<2^B$ independently of the fresh local source. For $Y>1$,
+if $\mathrm{ord}(P)\mid k$ but its order is not $Y$-smooth, some prime
+$r>Y$ divides both $k$ and $|E(\mathbb F_p)|$. There are fewer than
+$B\log2/\log Y$ such distinct primes, and at most $4\sqrt p/r+1$
+Hasse orders divisible by each one. Consequently
+
+$$
+\Pr_{\mathcal V_p}(\mathrm{ord}(P)\mid k)
+\le q_p(Y)+\frac{507 A_p^3}{\pi}
+\frac{B\log2}{\log Y}\left(\frac4Y+\frac1{\sqrt p}\right).
+$$
+
+This counts possible prime divisors; no algorithm factors $k$.
+Put $t=\sqrt{\log p}$ and $Y=e^{t/8}$. For $t\ge32$, the hypotheses
+of Section 2 hold, so its first term is at most
+$2^{14}A_p^3e^{-2t+2\log2/t}$. Substitution and
+$\pi>3$, $\log2<1$ give
+
+$$
+\boxed{
+\Pr_{\mathcal V_p}(\mathrm{ord}(P)\mid k)
+\le2^{15}B A_p^3e^{-t/8}
+\le2^{15}B t^6e^{-t/8}.
+}
+$$
+
+For example, after bounding both exponentials by $e^{-t/8}$, the
+coefficient to absorb is at most $2^{14}+4056B\cdot5/(3\cdot32)$,
+which is less than $2^{15}B$. A predetermined menu of $J$ positive
+scalars below $2^B$ adds a factor $J$ by a union bound. Independently
+randomized menus satisfy the same bound after conditioning on the
+menu, with deterministic bounds $B,J$.
+
+Thus $\log B,\log J=o(\sqrt{\log p})$ make all such scalar events
+collectively have probability $\exp(-\Omega(\sqrt{\log p}))$.
+This includes predetermined shifted scalars such as $(m+1)/2$,
+regardless of their prime factorization. If $2T=O$, then
+$[k](P+T)=O$ implies $[2k]P=O$, so a torsion translation costs only
+one extra bit in the scalar bound.
+
+The independence from the fresh source is essential. A choice
+$k=k(E,P)$ cannot be treated as fixed by conditioning on its output.
+
+## 5. Every factor exit of the specified fixed schedule
+
+Consider `run_two_sylow_trial` in the
+[reference checker](../code/check_full_two_sylow_capture.py), with a
+fixed positive odd argument $m$, the default ladder length
+$n=\mathrm{bitlength}(N)$, and an exactly uniform raw private triple.
+The audited code SHA-256 is
+
+```text
+277d71936e277daece3a3852e5b939511e233e6f4da320fdf4a8009e1e28fb9f
+```
+
+This is a mathematical source law; the seeded finite checks do not
+establish it experimentally. The multiplier is fixed independently
+of that fresh triple. This restriction includes the displayed
+deterministic smooth schedule, but not the full theorem's arbitrary
+public generator $\mathcal G$.
+
+**Source gates.** A factor here requires a local triple outside at
+least one accepted set. Since
+
+$$
+\frac{|\mathcal V_\ell|}{\ell^3}
+\ge(1-1/\ell)(1-5/\ell)(1-9/\ell)
+\ge1-15/\ell,
+$$
+
+all such raw exits have total probability at most $15/p+15/q$.
+
+**Group arithmetic.** Label each state by $[a]P+\varepsilon T$,
+where $T=(0,0)$, $2T=O$, and $\varepsilon\in\{0,1\}$.
+Before the first proper gcd, the checked adder represents valid
+points at both primes. `None` means $O$ at both, not at just one.
+Its identity shortcuts preserve the formal sum of labels even when
+a nonzero scalar happens to evaluate to $O$.
+
+For inputs $U=[a]P+\varepsilon T$ and $V=[b]P+\eta T$, a proper
+gcd of $x(V)-x(U)$ gives $U=\pm V$ at a dividing prime. Thus
+$[2(a-b)]P=O$ or $[2(a+b)]P=O$ there. In the global equal-abscissa
+branch, a proper gcd of $y(U)+y(V)$ gives $[2(a+b)]P=O$.
+A proper gcd of $2y(U)$ gives $[2a]P=O$.
+
+A nonzero integer witness can always be selected. If $a=b$, equality
+$U=V$ either requires $T=O$, impossible on the source gate, or holds
+at both primes and makes the abscissa gcd $N$, not proper. The case
+$a=-b$, $U=-V$, is identical. Likewise, $a+b=0$ makes the ordinate
+sum either impossible to vanish or zero at both primes. If $a=0$,
+an affine $U$ is $T$ and has ordinate zero at both primes. Normal
+`gcd=N` sign and tangent branches are not counted as rare exits.
+
+**All other returns.** The post-ladder coordinate gcds and all four
+saved-root comparisons occur only after $[m]P=O$ or
+$[2^em]P=O$, $1\le e\le n$. Their fixed terminal scalars are included
+in the menu. The two half-point denominator tests, if proper, give
+the witness $2h=m+1$, where $h=(m+1)/2$; they are in fact units on
+their valid terminal branches. Translation by $T$ has chord
+denominator $-R$, already a source-gated unit. This exhausts the
+reference trial's factor returns.
+
+The menu is predetermined. Binary scalar multiplication has fixed
+bit decisions and formal partial sums. Identity, inverse and tangent
+branches change formulas or stop execution, not these formal labels.
+Include both possible helper multiplications by $h$, on $P$ and on
+$P+T$, and all $n$ possible ladder positions before drawing the source.
+For $b=\mathrm{bitlength}(m)$ there are at most $6b+n+1$ labelled
+additions. Adding their nonzero witnesses and the terminal tests gives
+the loose valid bounds
+
+$$
+J\le100(b+n+1),\qquad 0<k_j<2^B,\qquad B=b+n+4.
+$$
+
+Apply Section 4 to this entire menu on the fresh draw, without
+conditioning on which branch is reached. With
+$t_\ell=\sqrt{\log\ell}\ge32$, the actual raw probability $s_N$ of
+returning a verified proper factor is at most
+
+$$
+\boxed{
+s_N\le\frac{15}{p}+\frac{15}{q}
++2^{15}JB\left(t_p^6e^{-t_p/8}+t_q^6e^{-t_q/8}\right).
+}
+$$
+
+For the specified **fixed streamed schedule**, separately from the
+reference Python implementation, the same labels apply to each
+cached update and each predetermined checkpoint. Starting at $m_0=1$
+with odd multipliers $u_i$, the additional label for its one scalar
+operation is $[(u_i-1)m_{i-1}/2]P$. The translated half is
+$H_{m_i}+[\tau_i]T$, with $\tau_i$ fixed by $m_i\bmod4$.
+For $c$ checkpoints, one may use
+
+$$
+J=O\left(\sum_i\mathrm{bitlength}(u_i)+s+(n+1)c\right),
+\qquad B\le n+\sum_i\mathrm{bitlength}(u_i)+4,
+$$
+
+where $s$ is the number of multipliers. The same raw bound follows.
+No exponentially branching label tree is introduced by the adder.
+
+On balanced inputs, $\log B,\log J=o(\sqrt n)$ therefore give
+$s_N\le\exp(-\Omega(\sqrt n))$ for these fixed programs. Independent
+restarts require at least $\exp(\Omega(\sqrt n))$ expected raw trials
+(or infinitely many if $s_N=0$). For the fixed smooth schedule and
+at most one checkpoint per processed prime,
+$\log B,\log J=O(\log n+\log(L+2))$, so this applies in particular
+to $L=n^{g(n)}$ when $g(n)\log n=o(\sqrt n)$.
+
+The next arithmetic target requires a different source, operations
+outside this fixed scalar model, or multipliers selected using the
+fresh curve data with a proved charged rate. The cache still saves
+repeated work. This result is not a lower bound for arbitrary
+adaptive multiplier generators or for integer factorization in
+general; the strongest established complete bound is unchanged.

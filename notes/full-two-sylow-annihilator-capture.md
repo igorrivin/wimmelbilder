@@ -885,5 +885,6 @@ $(g(n)\log n)^2=o(n)$. The [small-cutoff bound](full-two-sylow-smooth-capture-bo
 proves that its smooth-order event has probability at most
 $\exp(-\Omega(n/(g(n)\log n)))$ in that regime. The displayed runtime
 upper bound remains valid, but this event cannot supply its proposed
-almost-polynomial rate. Early factor exits and other annihilator
-selection rules require their own analysis.
+almost-polynomial rate. Sections 4–5 of that note also bound every
+factor exit of the fixed reference schedule, including its early gcds.
+They do not cover arbitrary curve-dependent annihilator selection.
