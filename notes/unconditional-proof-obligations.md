@@ -1,11 +1,31 @@
 # The remaining proof obligations for unconditional factoring
 
 The [focused roadmap](polynomial-critical-step.md) identifies the
-remaining source construction: correlated points carrying two complete
-saved seeds, with a proved useful admission probability and paid cost.
+remaining estimate: acquire useful relations under a proved joint law,
+with all source work and failed attempts included.
 The unconditional polynomial expected factoring theorem is not yet proved.
 The [detailed critical path](crown-jewel-critical-path.md) retains
 the earlier alternatives and their derivations.
+
+Standalone prime seed acquisition is now polynomial in $(n,k)$
+through the [full-size source](full-size-prime-seed-source.md).
+It retains all $4^k$ conditional private choices and has complete
+batch success at least $1/8$ per acquired denominator under its
+guards. The coordinates are primes in $(N/2,N)$, so smaller
+recursive parents must not be inferred from this improvement.
+
+Two further source costs are also paid. The
+[growing prime-anchor batch](many-shared-prime-seeds.md) costs
+$2^{O(k^2)}n^{2k+O(1)}$, hence $n^{O(\log^*n)}$ at
+$k=O(\log^*n)$, with full conditional private fibers.
+The [conic joint source](conic-joint-cubic-source.md) acquires
+two units and one common cubic in polynomial expected work.
+For that fixed conic, however, the
+[square-admission theorem](conic-cubic-square-admission.md)
+gives the upper bound $O(\log N/N)$ for every nonzero original
+square parity. It includes the totally real fields through an
+explicit Pell count. These source theorems do not discharge a
+useful-relation rate or improve the complete factoring bound.
 
 The [shared-prime source](shared-prime-coordinate-source.md)
 acquires two seed rows in polynomial expected work. The

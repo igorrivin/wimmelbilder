@@ -30838,3 +30838,331 @@ The next construction must correlate the point corrections,
 change the incidence or field representation, or otherwise leave
 these hypotheses. The polynomial shared-prime source and exact
 monic cubic decision remain available for that construction.
+
+## 374. A growing batch with one prime denominator
+
+The shared-prime construction extends to a growing number of saved
+roots, with its dimension cost included. Let $k\ge2$, $d=k+1$ and
+
+$$
+ A_k=48d(5d)^k64^d,\qquad
+ H=\left\lfloor\left(\frac{N^k}{A_kn^k}\right)^{1/d}\right\rfloor.
+$$
+
+The integer implementation uses a quotient and an integer $d$th
+root. Assume the executable guards
+$H\ge2^{200}$, $H\ge64dn$, $H^2\ge2^n$ and $3dH<N$.
+Given $k$ independent private proposals $h_i$, construct the
+rank-$d$ lattice $x_i\equiv h_i^2z\pmod N$ and find an exact
+shortest vector. Accept distinct unit prime coordinates
+$(u_1,\ldots,u_k,v)$ in $(H/2,H]$.
+
+LLL reduction followed by an explicit coefficient search pays
+for this shortest-vector step. If $b_1,\ldots,b_d$ is a reduced
+basis, every shortest vector $\sum z_i b_i$ satisfies
+
+$$
+ |z_i|\le2^d+\frac12\sum_{j>i}|z_j|
+       \le2^d(3/2)^{d-i}<2^{2d}.
+$$
+
+There are at most $2^{2d^2+2d}$ vectors in the resulting integer
+box. Every comparison and primality test has polynomial bit cost.
+
+The prime count gives at least $S\ge H/(8n)\ge8d$ unit primes
+in the interval. One of their four square classes has at least
+$S/4$ members, so at least $(H/(64n))^d$ ordered distinct
+tuples give square ratios $u_i/v$.
+For a tuple with a short independent competitor, the actual
+equations
+
+$$
+ u_i v'-u_i'v=Nk_i,\qquad |k_i|\le2dH^2/N
+$$
+
+give an injective record $(v,v',k_1,\ldots,k_k)$. A multiple
+$v'=cv$ would force the entire vector to be a multiple, using
+the guard $3dH<N$. Otherwise $v$ is prime and coprime to $v'$;
+each coordinate is recovered modulo $v$ in an interval shorter
+than $v$. Counting these records bounds the bad tuples by
+
+$$
+ \frac{24d(5d)^kH^{2d}}{nN^k}
+       \le\frac{H^d}{2\cdot64^d n^d}.
+$$
+
+At least the same quantity on the right remains good. These
+primitive tuples are unique shortest vectors up to sign and
+therefore have distinct public ratio vectors. Each vector has
+exactly $4^k$ private preimages. The floor inequality
+$N^k\le2^dA_kH^dn^k$ consequently gives raw acceptance at least
+
+$$
+             \frac1{256\cdot32^kA_k n^{2k+1}}.
+$$
+
+All rejected proposals are included. The complete expected
+seed-or-factor cost is
+
+$$
+                       2^{O(k^2)}n^{2k+O(1)}.
+$$
+
+For each fixed $C$, the guards hold uniformly for
+$2\le k\le C\log_2^*n$ once $n$ is sufficiently large.
+Indeed
+$H\ge N^{2/3}/(5120dn)$ eventually, while
+$3dH/N\le3dN^{-1/d}$ tends to zero uniformly in that range.
+The finite exceptional range has a charged total fallback.
+Thus $k=O(\log^*n)$ gives $n^{O(\log^*n)}$ expected source work.
+Conditional on all public output, the saved roots retain their
+independent four-element fibers. This is a seed acquisition
+bound; a useful relation among those seeds is a further operation.
+The [complete growing-batch proof](../notes/many-shared-prime-seeds.md)
+records the floor bounds, finite guards and coordinate recovery.
+
+## 375. Two complete conic seeds in one cubic
+
+There is also a direct correlated construction of two units in
+one field. After trial division through five, assume $p,q\ge7$.
+For a uniform private parameter $t$, use the unit gates for
+$t$, $1+5t^2$ and $1-5t^2$, and put
+
+$$
+ u=\frac{2t}{1+5t^2},\qquad
+ v=\frac{1-5t^2}{1+5t^2}\pmod N.
+$$
+
+Then $5u^2+v^2=1$. Publish only $r=u^2$ and $s=v^2$,
+keeping the parameter, roots and denominator data private.
+Every unit point of the conic has the unique inverse parameter
+$t=u/(1+v)$. Thus each public pair has exactly sixteen
+equally likely private preimages, one for every independent
+choice of its two four-element root fibers.
+
+At each prime at least two thirds of the unit parameters pass:
+there are at most two excluded values when the prime is three
+modulo four, and at most four otherwise. Since
+$\varphi(N)/N>3/4$, raw conic success is at least $1/3$.
+Every failed proposal and inversion is paid in polynomial expected
+bit work; proper gcds are earlier factor exits.
+
+Choose the public integer $1\le b\le N$ satisfying
+
+$$
+ b\,r(1-5r)=1-r^3-25r^2\pmod N,
+ \qquad J_b(T)=T^3+(25-5b)T^2+bT-1.
+$$
+
+Then $J_b(r)=0$. Both parity cases of $b$ give an irreducible
+cubic modulo two, so $J_b$ defines an actual cubic field.
+For its root $\beta$, the elements
+$\eta_1=\beta$ and $\eta_2=1-5\beta$ have norm one.
+Their inverse certificates are
+
+$$
+ \beta^{-1}=\beta^2+(25-5b)\beta+b,\qquad
+ (1-5\beta)^{-1}=126+(630-125b)\beta+25\beta^2.
+$$
+
+They lie in the same explicit order and specialize through
+$\beta\mapsto r$ to $u^2$ and $v^2$. The field, common map,
+unit certificates and retained private law are all acquired
+with polynomial expected work.
+
+The signature has an exact classification. For $b\le4$, set
+$a=5(5-b)\ge5$. Then
+$J_b(-a/2)=a(a^2-4b)/8-1>0$, while $J_b(0)<0$;
+there are two negative roots and one positive root.
+For $b\ge6$, set $a=5(b-5)\ge5$. The signs at
+$0,1/5,a/2,+\infty$ alternate, since
+$J_b(1/5)=1/125$ and
+$J_b(a/2)=-a(a^2-4b)/8-1<0$.
+There are three positive roots. Only $b=5$ gives one real
+embedding, through the strictly increasing cubic $T^3+5T-1$.
+
+Each fixed $b$ permits at most three residues $r$ at either
+prime. The accepted conic image set has at least
+$(p-1)(q-1)/36$ members and is uniform. In particular
+
+$$
+                       \Pr(b=5)\le432/N.
+$$
+
+On that branch $\eta_2=\beta^3$, and comparison of $v$ with
+$u^3$ gives factor probability $1/2$. The branch selection
+uses only public data and preserves all sixteen private pairs.
+
+There is a third affine unit,
+$\eta_3=1-(b-5)\beta$, with $\eta_2\eta_3=\beta^3$.
+Its available root is $u^3/v$. These three roots have only two
+independent private directions, and the displayed relation
+evaluates to $u^{-3}v(u^3/v)=1$ identically.
+The [source proof](../notes/conic-joint-cubic-source.md) gives the
+full law and signature argument. The conic reconstruction,
+public cubic root and unit identities are
+[Lean-checked](../notes/conic-cubic-source-formalization.md).
+
+## 376. The full square test for this conic reduces to a Pell count
+
+The totally real branch does not supply a larger useful event
+through another original square parity. For $b\ge6$, all three
+conjugates of $\beta$ are positive, whereas $1-5\beta$ has
+one positive and two negative conjugates. Neither $\eta_2$
+nor $\beta\eta_2$ can be a square in the field. The only
+remaining nonzero parity is $\beta$.
+
+Suppose $\beta=\gamma^2$ in the cubic field. The square root is
+an integral unit and generates the same field, so its minimal
+polynomial is
+
+$$
+                    T^3+aT^2+cT+\varepsilon,\qquad
+                    a,c\in\mathbb Z,\quad\varepsilon=\pm1.
+$$
+
+Squaring the three conjugates gives
+
+$$
+       25-5b=2c-a^2,\qquad b=c^2-2a\varepsilon.
+$$
+
+Eliminating $b$ yields the actual Pell equation
+
+$$
+                (5c+1)^2-5(a+5\varepsilon)^2=1.
+$$
+
+Write $y=a+5\varepsilon$. Then $y^2=5c^2+2c$ and
+$b=c^2+10-2\varepsilon y$. For $|c|\ge1$,
+$|y|\le3|c|$, hence
+
+$$
+                    b\ge(|c|-3)^2+1.
+$$
+
+The case $c=0$ is immediate. Thus $1\le b\le N$ forces
+$|c|,|5c+1|,|y|=O(\sqrt N)$.
+
+Only $O(\log N)$ integer Pell solutions occur in that box.
+To see this without a fundamental-unit algorithm, orient a
+nontrivial solution as $\alpha=x+y\sqrt5>1$ with $x,y>0$.
+The quotient of two such solutions is another integral
+norm-one element. If the quotient exceeds one, its positive
+$\sqrt5$ coefficient is an integer at least one, so the
+quotient exceeds two. The oriented solutions are therefore
+multiplicatively separated in an interval of size $O(\sqrt N)$.
+Restoring the signs and $\varepsilon$ changes the count by
+only a constant factor.
+
+Consequently only $O(\log N)$ values of $b$ can make $\beta$
+a square. Adding the five remaining coefficient values and
+using the fixed-$b$ conic count from Section 375 gives
+
+$$
+ \Pr\left(\exists\,e\in\mathbb F_2^2\setminus\{0\}:
+                  \eta_1^{e_1}\eta_2^{e_2}\in K^{\times2}\right)
+                         =O(\log N/N).
+$$
+
+The probability is under the acquired conic law; uniformity of
+the integer coefficient $b$ is neither claimed nor used.
+Any exact unit relation with a nonzero parity is included,
+since its even powers supply a square root of that parity.
+Earlier gcd factor exits are outside this estimate.
+The [complete square-admission proof](../notes/conic-cubic-square-admission.md)
+gives explicit constants and the rational square certificate.
+The joint-field source is therefore paid, but this fixed
+coefficient/image law still has exponentially small useful
+admission in the bit length.
+
+## 377. Full-size prime coordinates remove the lattice cost
+
+If smaller parent primes are not required, a different sampler
+acquires any polynomial-size batch in polynomial expected work.
+Let $\mathcal P$ be the primes in $(N/2,N)$ and $S=|\mathcal P|$.
+For a distinct-odd-prime semiprime, every member of this interval
+is a unit modulo $N$. Under the integer guards
+
+$$
+                   N\ge2^{200},\qquad N\ge64n(k+1),
+$$
+
+the dyadic prime estimate gives $S\ge N/(8n)$.
+
+Choose $v$ uniformly from $\mathcal P$ by uniform integer
+rejection and exact primality testing. This takes $O(n)$
+candidate tests in expectation. No prime list is enumerated.
+Partition $\mathcal P$ into its four square classes modulo $N$.
+Some class contains at least $S/4$ primes. The probability that
+the selected $v$ belongs to such a largest class is at least
+$1/4$, without identifying that class.
+
+For each row draw a fresh private $h\in\{1,\ldots,N-1\}$ and
+compute the least nonnegative residue
+
+$$
+                            u=vh^2\bmod N.
+$$
+
+Accept the row when $u$ is a prime in $(N/2,N)$ different from
+$v$ and the previous numerators. Save $h$ privately and publish
+the prime $u$. No gcd of $h$ is needed: a nonunit $h$ cannot
+produce a prime in this interval.
+
+Conditional on a largest-class denominator, at most $k+1$
+primes have been excluded at any row. At least $S/8$ eligible
+primes remain. Each has exactly four private preimages, so
+the conditional success probability of every fresh row proposal
+is at least
+
+$$
+                  \frac{4(S/8)}{N-1}\ge\frac1{16n}.
+$$
+
+Cap each row at $L=32n\,\mathrm{bitlength}(2k)$ proposals.
+Its conditional timeout probability is at most $1/(2k)$.
+A union bound over the rows gives batch completion probability
+at least $1/2$ for a largest-class denominator. Restart the
+whole batch with a fresh denominator on any timeout.
+Each denominator attempt therefore completes with probability
+at least $1/8$. This bound includes the possibility that
+another denominator's class is too small to finish.
+
+Let $P(n)$ bound primality testing, modular arithmetic and the
+mean work of a bounded-integer draw. Comparing a candidate with
+the previous labels costs at most $O(kn)$ additional bit
+operations. The unconditional mean work per denominator attempt is
+
+$$
+       O\bigl(nP(n)+kn\log(2k)(P(n)+kn)\bigr).
+$$
+
+The fixed caps pay for every unfavorable denominator and failed
+row. Fresh attempts consequently give polynomial expected work
+in $(n,k)$; no independence between an attempt's cost and
+success is required.
+
+For a fixed denominator, the completed public numerators are
+uniform ordered distinct samples from its prime square class
+with $v$ removed. They are not independent public samples.
+Conditional on the complete public batch, however, every one
+of the $4^k$ saved-root tuples is equally likely. The proposal
+tests and timeout decisions depend on the private values only
+through their squared residues. Optional proper-gcd exits may
+return a factor earlier without changing this conditional law.
+
+The guards give a uniform source-or-factor algorithm for all
+$k\ge1$. If $N<2^{200}$, a fixed finite fallback suffices.
+If $N<64n(k+1)$, trial division through $\sqrt N$ costs
+polynomial work in $(n,k)$, since
+$\sqrt N<8\sqrt{n(k+1)}$. Thus no large-$k$ guard failure
+is hidden in the expected bound.
+
+This [full-size source](../notes/full-size-prime-seed-source.md)
+improves the standalone batch cost of Section 374. Its primes
+have size comparable to $N$, so it does not replace that
+section's smaller-coordinate guarantee in a recursive descent.
+The acquired data are still saved seeds and known prime
+incidence. A useful relation or global-square event must be
+acquired and paid separately.

@@ -2303,7 +2303,18 @@ Its four [checked statements](../notes/prime-anchor-witness-formalization.md)
 leave prime populations, shortest-vector acquisition, source probability
 and expected bit work to the ordinary proof.
 
-The library now has 313 theorem-bearing modules
+[ConicCubicSource](Wimmelbilder/ConicCubicSource.lean) derives
+the conic parametrization and its reconstruction, the cubic root
+from the public coefficient equation, two explicit unit inverses,
+and the derived third-unit relation. Its sixth statement derives
+the Pell equation and square-certificate identity from the actual
+coefficient equations. These six
+[checked statements](../notes/conic-cubic-source-formalization.md)
+leave source counts, private laws, minimal-polynomial arguments,
+signatures, Pell-solution counts and expected work to the ordinary
+proofs.
+
+The library now has 314 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

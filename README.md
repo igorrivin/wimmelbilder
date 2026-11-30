@@ -7,7 +7,7 @@ The aim is an unconditional classical algorithm that recovers the factors of eve
 A [shorter thematic edition](clean/README.md) collects the earlier collar,
 binomial and tensor constructions, with a separate checked Lean library.
 
-The latest [controlled source](notes/adjacent-seed-square-candidates.md)
+A [controlled source](notes/adjacent-seed-square-candidates.md)
 acquires $k=(s-1)/2$ independent seed parities whose unit products are
 positive at every real embedding and squares in the completion above two.
 A public choice of coefficient lifts enforces these conditions without
@@ -154,8 +154,16 @@ now acquires two complete saved seeds with one prime denominator.
 Its three-dimensional lattice proof gives raw acceptance at least
 $2^{-41}n^{-5}$ for distinct-odd-prime semiprimes after explicit
 fixed-range guards. No recursive coordinate factorization is needed.
-The three-class point construction preserves both independent
-conditional private-root fibers.
+The [growing batch](notes/many-shared-prime-seeds.md) acquires $k$
+such seeds in $2^{O(k^2)}n^{2k+O(1)}$ expected work, preserving
+all $4^k$ conditional private root choices. Thus $k=O(\log^*n)$
+costs $n^{O(\log^*n)}$ at the source stage.
+If smaller prime sizes are unnecessary, a
+[full-size source](notes/full-size-prime-seed-source.md) improves
+this to polynomial expected work in $n$ and $k$. It samples a
+prime denominator and uses capped square-and-primality searches.
+All $4^k$ private choices remain; the primes are now in $(N/2,N)$,
+so this version gives no size reduction for recursive descent.
 
 The [three-anchor cubic decision](notes/three-anchor-cubic-acquisition.md)
 pays every integer interpolation and signature test in polynomial
@@ -165,10 +173,17 @@ probability $1/2$. A complete attempt has polynomial mean cost.
 The [admission count](notes/independent-anchor-admission-bound.md)
 now shows that the preferred shared-prime point law admits such a field with
 probability at most $\mathrm{poly}(n)/N$. A charged-work cutoff
-also covers selectors with occasional large outputs. The next
-source must correlate the point corrections while preserving the
-two saved-root fibers; the seed source, monic map and exact cubic
-decision remain available.
+also covers selectors with occasional large outputs.
+
+A [correlated conic source](notes/conic-joint-cubic-source.md)
+now acquires two norm-one units in one cubic and both full saved-root
+fibers in polynomial expected work. Joint compatibility is explicit.
+The [square-admission calculation](notes/conic-cubic-square-admission.md)
+then identifies its remaining loss: real signs and a Pell equation
+restrict useful square parities to $O(\log N)$ coefficient values,
+giving probability at most $O(\log N/N)$ under this fixed conic law.
+The next source must change that arithmetic distribution. These
+component bounds do not lower the complete factoring bound above.
 
 A [dense-fiber sampler](notes/affine-coefficient-fiber-sampling.md)
 now handles a growing number of supplied coefficient constraints under

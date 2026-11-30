@@ -1,4 +1,40 @@
-# The polynomial critical step: correlated point acquisition
+# The polynomial critical step: useful relations under an acquired source law
+
+Standalone seed acquisition is now polynomial even for a growing
+batch. The [full-size prime source](full-size-prime-seed-source.md)
+acquires $k$ saved roots with distinct known prime ratios and
+one common denominator in polynomial expected work in $(n,k)$,
+preserving all $4^k$ conditional private choices. It uses primes
+in $(N/2,N)$. A new useful-relation construction may use this
+batch without paying a growing-dimensional lattice search;
+recursive descent cannot assume that these parents are smaller.
+
+The [growing shared-prime source](many-shared-prime-seeds.md) now
+acquires $k$ seeds in $2^{O(k^2)}n^{2k+O(1)}$ expected work.
+For $k=O(\log^*n)$ this pays an $n^{O(\log^*n)}$ seed batch,
+with all $4^k$ conditional private root choices. This is the
+source cost, before acquiring useful relations.
+
+The [conic construction](conic-joint-cubic-source.md) also closes
+joint compatibility for a specific correlated law. In polynomial
+expected work it returns one irreducible cubic, two norm-one units,
+their common specialization and two full private fibers.
+Its [complete original-parity test](conic-cubic-square-admission.md)
+has a sparse useful event: for $b\ge6$, signs leave only $\beta$
+as a possible nonzero square parity, and $\beta$ being a square
+forces a Pell certificate. Only $O(\log N)$ coefficients
+$1\le b\le N$ qualify. Their total probability is
+$O(\log N/N)$ under the actual conic law.
+
+Thus merely adding the derived third affine unit, choosing another
+reader for the same two parities, or repeating this fixed conic
+sampler does not supply the desired admission bound. The next
+construction must change the coefficient/image law or acquire a
+new independent seed direction. Its complete expected cost and
+useful probability must be bounded together. The existing field,
+square and private-comparison operations remain available.
+
+The preceding three-anchor route and its precise scope follow.
 
 The shared-prime seed source and exact cubic decision are now acquired.
 The [admission count](independent-anchor-admission-bound.md) proves that

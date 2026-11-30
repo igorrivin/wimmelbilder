@@ -1,8 +1,32 @@
 # Critical path to unconditional classical semiprime factoring
 
-The [focused roadmap](polynomial-critical-step.md) now targets a
-correlated point source. The previous independent-point admission
-rate has an upper bound, not a pending inverse-polynomial estimate.
+The [full-size prime source](full-size-prime-seed-source.md) now
+pays polynomial expected work in $(n,k)$ for $k$ saved seeds,
+their known prime coordinates and a shared prime denominator.
+It retains all $4^k$ conditional private choices. The primes
+are in $(N/2,N)$, so this is available for standalone relation
+construction but supplies no recursive reduction in parent size.
+The source side of a polynomial-size batch therefore needs no
+growing-dimensional shortest-vector search.
+
+The [focused roadmap](polynomial-critical-step.md) distinguishes
+acquired common-field compatibility from useful relation admission.
+The new [conic source](conic-joint-cubic-source.md) pays the former
+in polynomial expected work with two full saved-root fibers.
+The [Pell calculation](conic-cubic-square-admission.md) bounds all
+useful original square parities for this fixed law by
+$O(\log N/N)$; changing a reader for the same original square
+parities does not remove this loss.
+
+The parallel [growing prime-anchor source](many-shared-prime-seeds.md)
+pays $2^{O(k^2)}n^{2k+O(1)}$ for $k$ complete seed rows.
+At $k=O(\log^*n)$ its source cost is $n^{O(\log^*n)}$.
+The next positive estimate must pay useful relations under a changed
+joint law, not infer them from the number of seeds or units.
+No complete factoring exponent is changed by these two components.
+
+The earlier independent-point admission rate also has an upper
+bound, not a pending inverse-polynomial estimate:
 
 1. [Shared-prime seeds](shared-prime-coordinate-source.md) are acquired
    in polynomial expected work, with raw probability at least
