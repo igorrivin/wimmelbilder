@@ -372,6 +372,8 @@ MODULES = (
     'AngularClusterSampling',
     'DeterministicParentPoints',
     'CalibratedCenterBound',
+    'PrincipalAnchorUnit',
+    'UniversalCubicUnitSource',
 )
 
 

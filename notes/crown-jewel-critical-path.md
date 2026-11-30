@@ -1,5 +1,15 @@
 # Critical path to unconditional classical semiprime factoring
 
+The [universal cubic unit source](principal-anchor-unit-compiler.md)
+now acquires one nontrivial norm-one global unit for **every** supplied
+unit residue in deterministic polynomial bit work. Its field has one real
+embedding, its coefficients have $O(n)$ bits, and its public evaluation
+map has a unit derivative. A saved square-root fiber is preserved exactly.
+Thus acquiring a single unit needs no admission estimate. The next source
+must acquire a useful square relation, for example through sufficiently
+many independently retained units in the same field. One unit in a
+rank-one group does not supply that relation.
+
 The [deterministic parent-point compiler](deterministic-parent-point-source.md)
 now gives primitive points with $`Qa_i-rb_i=-p_i`$, rational cofactor
 one and $`0\lt |D_{ij}|\lt5P_{\max}`$ in polynomial work.

@@ -1,5 +1,15 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+Acquisition of one unit is now fully paid for arbitrary input residues.
+The [direct cubic source](principal-anchor-unit-compiler.md) constructs
+a one-real cubic and a nontrivial norm-one unit with any prescribed unit
+image, a simple public map, and $O(n)$-bit coefficients, in polynomial
+work. Its public choices preserve a supplied saved-root fiber. The
+arithmetic target is a useful relation: another independently retained
+unit in the same field, or a quantitatively favorable square event.
+The rank-one unit group supplies no relation from its single acquired
+unit, and independent-field tensoring does not repair that count.
+
 The rational point operation can now be deterministic: each supplied
 prime parent gives a primitive point with cofactor one and small pair
 determinants. The [compiler](deterministic-parent-point-source.md)

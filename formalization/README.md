@@ -2627,7 +2627,22 @@ separates these nine proofs from source costs, private product-root
 incidence, the number-field interpretation and the ordinary
 primitive-form argument for global units.
 
-The library now has 361 theorem-bearing modules
+[PrincipalAnchorUnit](Wimmelbilder/PrincipalAnchorUnit.lean) checks five
+public statements deriving an integer quotient from an actual homogeneous
+square target, constructing its integral unit candidate, and proving a
+norm-one unit from the two explicit norm values. Its private helper proves
+the homogeneous coefficient expansion.
+[UniversalCubicUnitSource](Wimmelbilder/UniversalCubicUnitSource.lean)
+checks six statements for the direct cubic: monicity and constant term,
+the explicit unit inverse, the actual root and derivative calibration,
+the polynomial reduction modulo two, absence of roots in that field,
+and negativity of the displayed discriminant expression. The
+[ordinary proof and formal scope](../notes/principal-anchor-unit-compiler.md)
+give irreducibility, signature, the actual polynomial-cost source,
+the retained private-root law and conditional readout. These two modules
+do not assert a useful square-event rate or a complete factoring bound.
+
+The library now has 363 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

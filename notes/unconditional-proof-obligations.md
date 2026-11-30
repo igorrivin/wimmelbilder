@@ -1,5 +1,15 @@
 # The remaining proof obligations for unconditional factoring
 
+The [universal one-unit source](principal-anchor-unit-compiler.md)
+removes single-unit acquisition from the obligations: every prescribed
+unit residue has a polynomial-bit, one-real cubic presentation with a
+nontrivial norm-one global unit and an automatically simple public map.
+All choices use only that residue and preserve its complete saved-root
+fiber. The remaining obligation is a useful relation with complete cost:
+one acquired unit does not force a square in its rank-one group.
+Multiple units must retain original independent incidences in a common
+structure, or the source must supply a proved square-event rate.
+
 The [deterministic point source](deterministic-parent-point-source.md)
 pays acquisition of primitive points for every supplied prime label.
 Its common-field continuation now has a sharper

@@ -33778,3 +33778,86 @@ unit conditions. The [nine Lean statements](../notes/deterministic-parent-formal
 check the actual point arithmetic and weighted inequalities.
 The number-field divisibility argument and Smith-normal-form
 algorithm remain ordinary proofs.
+
+## 409. A universal single-unit cubic source
+
+For every unit $R$ modulo an odd integer $N\ge3$, a nontrivial
+norm-one unit in a one-real cubic field can be acquired in deterministic
+polynomial bit work, together with its actual image $R$. This statement
+needs neither a point sampler nor a conditional field-admission event.
+
+Choose the positive odd representative
+
+$$
+ B\equiv-R^2-R^{-1}\pmod N,\qquad 1\le B\lt2N,
+$$
+
+and set
+
+$$
+ s=[R-B^2]_N,\qquad A=2B^2+2s,\qquad
+ f(X)=X^3-AX^2-BX-1.
+$$
+
+Here $A$ is even, $A\ge2B^2$, and $A\equiv2R\pmod N$.
+Thus $f$ reduces modulo two to the irreducible cubic $X^3+X+1$.
+Its discriminant satisfies
+
+$$
+ \begin{aligned}
+ \Delta&=A^2B^2+4B^3-4A^3-18AB-27\\
+       &\le-3A^3-16AB-27\lt0.
+ \end{aligned}
+$$
+
+Consequently $K=\mathbb Q(\theta)$, $f(\theta)=0$, has one real
+embedding. The literal equation
+
+$$
+                  \theta(\theta^2-A\theta-B)=1
+$$
+
+gives a global unit and its inverse in the written order, and the monic
+constant coefficient gives $\mathrm{Nm}(\theta)=1$. Its degree
+three makes it nontrivial. The congruences acquire both the public map
+and its derivative inverse:
+
+$$
+                    f(R)=0,\qquad f'(R)=R^{-1}\pmod N.
+$$
+
+All coefficients and output coordinates have $O(n)$ bits. Extended gcd,
+integer lifting and polynomial arithmetic pay the complete construction.
+For $N=pq$ with distinct odd primes, a fresh uniform unit $h$ gives
+$R=h^2$. The compiler uses only $(N,R)$, so $h$ remains uniform on
+all four roots conditional on the complete public record. If an exact
+field-square test returns $\beta^2=\theta$, the simple derivative
+permits trace-dual readout and the saved-root comparison succeeds with
+probability exactly $1/2$.
+
+There is also an integral compiler for supplied principal-anchor points.
+For a monic field polynomial with constant $P\ne0$, write
+$f=P+XQ$ and $Q=f_1+XT$. If $F(Pc,b)=P^2$ and
+$\gcd(b,P)=1$, the target forces $b+cf_1=Pt$ for an acquired
+integer $t$. The element $tQ(\alpha)-cT(\alpha)$ satisfies
+
+$$
+ \alpha^2\bigl(tQ(\alpha)-cT(\alpha)\bigr)=Pc-b\alpha
+$$
+
+and has norm one. It and its inverse lie in the written integer order;
+composite $P$ is allowed.
+
+The [full construction](../notes/principal-anchor-unit-compiler.md)
+gives the sampler law, legal readout and complete costs. The finite
+Lean companions check the acquired quotient, ring and norm certificates,
+the universal polynomial, its explicit inverse, the residue calibration,
+the reduction modulo two and the discriminant-expression inequality.
+Number-field interpretation, signature and expected-work statements
+remain ordinary proofs.
+
+This removes single-unit acquisition from the source requirements.
+The one-real cubic's norm-one unit group has rank one; a single
+nontrivial unit does not force a square relation. Acquiring a useful
+relation, with retained original seed incidence and a paid rate, remains
+the arithmetic task for improving the complete factoring bound.
