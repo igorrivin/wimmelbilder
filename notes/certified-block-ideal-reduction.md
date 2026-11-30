@@ -14,6 +14,12 @@ This is the cost of the stated search and accepted reductions, not a
 claim that a block
 contains a strict reduction or a useful global relation.
 
+The [low-degree lattice source](short-lattice-ideal-probes.md) also
+supplies the invertible residual ideals and cochains required here.
+It supports larger retained states and a chosen ideal factor in the
+next probe. This reduction uses those certificates without requiring
+the finite-quotient source's first-layer property.
+
 ## 1. Acquire a factor matrix in the original order
 
 Supply integral nonzero invertible ideals $`K_1,\ldots,K_q`$ in an

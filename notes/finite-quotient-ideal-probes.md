@@ -11,6 +11,13 @@ small-norm ideal can be reused after an accepted recombination. A probe
 may introduce a larger residual ideal; no decrease or useful-hit rate
 is asserted here.
 
+For larger retained ideals, the
+[low-degree lattice source](short-lattice-ideal-probes.md) gives a
+different acquired probe: an ideal of $`n^{1/2+o(1)}`$ norm bits has
+$`n^{3/4+o(1)}`$-bit probe norms in the original-seed field. That
+source also forces a previously acquired ideal factor, but does not
+claim the first-layer property proved below.
+
 ## 1. Written-order input and output
 
 Let $`f\in\mathbb Z[X]`$ be monic irreducible of degree $`D`$, let
