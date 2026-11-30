@@ -21,6 +21,15 @@ old-stage and new-stage calls. The
 [carry support-removal probe](carry-ideal-support-removal.md) gives a
 subsequent operation for this note's fixed-polylogarithmic-width mode.
 
+A [primitive-point source alternative](primitive-parent-point-source.md)
+removes the rational smoothness filter and its good-environment theorem.
+With its different degree schedule and $`m=O(\log n)`$, preparation
+and bounded-list inspection are polynomial using the existing complete
+one-third factorer; later box probes keep the $`n/512`$ bound.
+Every prime column of the arbitrary rational cofactors is retained.
+That alternative acquires no new private seed or useful-relation rate.
+The endpoint schedule below remains a separate valid source choice.
+
 ## 1. Use the original paid point source
 
 Write $`n=\mathrm{bitlength}(N)`$, $`m_b=\mathrm{bitlength}(n)`$ for odd

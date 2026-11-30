@@ -17,6 +17,14 @@ record count with two actual factorer-input levels: the old procedure
 handles square-root-size inputs, while the new stage can handle the
 remaining calls recursively on strict constant fractions of the input.
 
+The [primitive-only point source](primitive-parent-point-source.md)
+uses these same target and carry algorithms with a different rational
+schedule. For $`m=O(\log n)`$ its construction operands have
+$`O((\log n)^{5/2})`$ bits, making preparation polynomial with the
+existing complete one-third factorer while retaining the $`n/512`$
+later-probe cap. Its arbitrary cofactor prime columns remain in the
+incidence data; the old fixed smooth-base rank statement is not used.
+
 ## 1. The uniform consecutive-search bound
 
 For a positive integer $`W`$, let $`r=\omega(W)`$. There is an absolute
