@@ -1,5 +1,14 @@
 # The remaining proof obligations for unconditional factoring
 
+The [public-shear analysis](random-shear-coefficient-source.md) now
+pays for short coefficients with few distinct prime factors in mean.
+Its conditional complete-cost proof needs a public root-producing
+reader that consumes the supplied nonreduced form and its cached
+factor records, with every operation at the original discriminant
+charged. Source, shear and factorization records do not establish
+that reader. The displayed triple-logarithmic exponent is conditional
+and does not replace the established complete bound.
+
 The [joint parameter proof](joint-parameter-complete-descent.md) lowers
 the complete leading constant to $`72935/852\lt86`$, retaining
 acquisition, failed work and reconstruction. Its exponent remains one

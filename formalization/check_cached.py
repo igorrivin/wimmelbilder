@@ -390,6 +390,7 @@ MODULES = (
     'ConductorEulerBound',
     'PrimeDivisorCutoff',
     'ConicPrimitiveReadout',
+    'RandomShearForm',
 )
 
 

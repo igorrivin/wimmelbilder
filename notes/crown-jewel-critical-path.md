@@ -1,5 +1,15 @@
 # Critical path to unconditional classical semiprime factoring
 
+The [public shear](random-shear-coefficient-source.md) now supplies
+equivalent forms with fewer than $`3n/4`$ bits per coefficient and
+uniform mean $`O(\log n)`$ distinct coefficient primes. Its public
+cap has constant admission, with rejected factorizations fully charged.
+The same note gives a precise sufficient class-root reader hypothesis
+and a conditional $`n^{O(1+\log\log\log n)}`$ complete-cost proof.
+That reader must work on the supplied nonreduced representation and
+its records under the stated cost bound. The reader has not been
+acquired, so this calculation does not change the complete bound below.
+
 The strongest [complete cost bound](joint-parameter-complete-descent.md)
 is now $`L_N[1/3,72935/852]`$, with leading constant between 85 and 86.
 This joint parameter change retains all source work, rejected attempts,

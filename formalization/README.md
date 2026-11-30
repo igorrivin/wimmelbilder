@@ -2779,7 +2779,19 @@ and [formal scope](../notes/conic-primitive-readout-formalization.md)
 separate this polynomial written-input operation from acquiring the
 point or a new class half.
 
-The library now has 379 theorem-bearing modules
+[RandomShearForm](Wimmelbilder/RandomShearForm.lean) proves six
+statements about the actual public change of variables: substitution,
+discriminant preservation, inverse coefficient formulas, simultaneous
+zero equivalence, positive coefficients and the integer height bound.
+The [source proof](../notes/random-shear-coefficient-source.md)
+uses this change to bound the mean number of distinct coefficient
+primes uniformly and to price every rejected coefficient factorization.
+Its [formal scope](../notes/random-shear-formalization.md) separates
+those ordinary estimates and a conditional complete-cost calculation
+from the six checked algebraic statements. The required public
+class-root reader remains unacquired.
+
+The library now has 380 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

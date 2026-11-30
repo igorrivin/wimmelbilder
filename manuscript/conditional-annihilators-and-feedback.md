@@ -34635,3 +34635,103 @@ $`(u/z)^2=C\pmod N`$. The two
 derive the gcd alternatives and the actual residue-ring identity.
 They do not acquire the point, whose cost remains part of the
 class-halving task.
+
+## MS418. Public shears and a conditional complete-cost bound
+
+A public determinant-one change of variables gives a uniform bound on
+the distinct prime divisors of the coefficient operands. Start with a
+primitive canonical reduced positive form
+
+$$
+ F(X,Y)=aX^2+bXY+cY^2,\qquad 0\lt a\le c,\qquad |b|\le a,
+ \qquad \max(a,|b|,c)\le2^{\lfloor5n/8\rfloor}.
+$$
+
+For $`n\ge256`$, put $`m_b=\mathrm{bitlength}(n)`$ and choose independent uniform
+$`t,u\in\{1,\ldots,2^{\lfloor n/128\rfloor}\}`$ and use
+
+$$
+ M(t,u)=\begin{pmatrix}1&t\\u&1+ut\end{pmatrix}.
+$$
+
+The supplied coefficients are
+
+$$
+ A=a+bu+cu^2,\qquad B=b+2cu+2tA,\qquad
+ C=c+t(b+2cu)+t^2A.
+$$
+
+They are positive, primitive and represent the same proper class.
+Their discriminant is unchanged, and their bit lengths are less than
+$`3n/4`$. The actual height bound is $`16HT^4`$, for
+$`H=\max(a,|b|,c)`$ and $`T=2^{\lfloor n/128\rfloor}`$.
+The all-order source's initial deterministic guards ensure the parent
+height bound eventually; a finite fallback handles failed size guards.
+
+For every prime $`p`$, each coefficient polynomial has at most
+$`4p`$ zeros over $`\mathbb F_p^2`$. The complete integer-box
+error is retained:
+
+$$
+ \Pr(p\mid Q)\le4/p+12/T\quad(p\le T),\qquad Q\in\{A,B,C\}.
+$$
+
+The primes above $`T`$ contribute at most 174 distinct divisors
+deterministically. An elementary positive Euler-product estimate gives
+$`\sum_{p\le T}1/p\le3\log n`$. Hence, uniformly over the
+fixed admitted parent form,
+
+$$
+ \mathbb E\omega(Q)\le12\log n+186.
+$$
+
+After all three complete coefficient factorizations, impose
+$`W=\omega(A)+\omega(B)+\omega(C)\le200m_b`$.
+The cap accepts with probability at least $`51/100`$.
+All three calls on every rejected shear remain charged. With a complete
+helper factorer $`A_{\rm help}`$, the actual mean cost is
+
+$$
+ \mathrm{poly}(n)+O\left(\mathcal T_{A_{\rm help}}
+                                      (\lfloor3n/4\rfloor)\right).
+$$
+
+The change, its retries and the cap use only public information, so
+the saved class-root fiber law is preserved. The supplied form is kept
+in its new nonreduced representation with its acquired records.
+
+There is also a conditional complete-cost consequence. Assume an
+additional public reader, on every promised input from this procedure,
+uses the supplied nonreduced form and its cached records, makes no
+additional factorization calls, has polynomial mean work per finite
+attempt, and returns a verified class root with uniformly
+inverse-polynomial probability. This reader has not been acquired.
+Its failed attempts can reuse the same records, so they multiply only
+local polynomial work.
+
+Under that hypothesis, fresh class-root comparisons at the same
+original integer separate every fixed pair of prime-power factors
+with conditional probability at least $`1/3`$. Gcd refinement and
+prime-power certification complete the input in
+$`O(\log(\omega(N)+1))`$ mean comparisons, without factorer calls
+on the split pieces. For each actual recursive coefficient, pointwise
+induction and Jensen give
+$`\mathbb E\log(\omega(Q)+1)=O(1+\log\log n)`$.
+This expectation is taken before accepting the shear cap, including
+every failed coefficient call.
+
+A nondecreasing comparison envelope can consequently be defined by
+
+$$
+ R(n)=(n+2)^B+C_0(1+\log\log(n+3))R(\lceil3n/4\rceil)
+$$
+
+above a fixed finite base range. It yields the conditional complete
+bound $`n^{O(1+\log\log\log n)}`$. The
+[full proof](../notes/random-shear-coefficient-source.md) states the
+reader hypothesis, all-input induction, power normalization, retained
+source law and complete costs. Six
+[Lean statements](../notes/random-shear-formalization.md) prove the
+literal transformation, inverse formulas, positivity and height;
+the averaging and conditional runtime arguments are ordinary proofs.
+This does not change the established unconditional complete bound.

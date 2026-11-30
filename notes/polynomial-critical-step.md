@@ -1,5 +1,15 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+There is a [paid public coefficient randomization](random-shear-coefficient-source.md)
+which preserves the supplied class and its private-root law pointwise.
+Its three factorization operands contract, and their expected distinct
+prime counts are $`O(\log n)`$. Using this actual child distribution,
+the note closes a conditional complete recurrence at
+$`n^{O(1+\log\log\log n)}`$. This particular estimate assumes a
+uniformly successful public class-root procedure on the supplied
+nonreduced form with cached coefficient records. That arithmetic
+procedure remains an explicit unproved hypothesis.
+
 The [complete joint-parameter descent](joint-parameter-complete-descent.md)
 has expected work $`L_N[1/3,72935/852]`$. Its entire cost is charged,
 but its growth exponent is still one third. The inverse operation and
