@@ -1,5 +1,20 @@
 # Critical path to unconditional classical semiprime factoring
 
+The next joint source must control both point geometry and original
+seed incidence. The [real-center bound](real-center-point-bound.md)
+requires $`M\ge(V\delta/2)^d`$ for $`(d+3)/2`$ common bounded
+values with denominators at least $`V`$ and slopes separated by
+$`\delta`$ in a field with one real embedding. Narrow angular
+clusters or unequal denominators remain available. The
+[explicit cubic compiler](prime-target-cubic-compiler.md) acquires
+three primitive prime targets and the required signature in polynomial
+work, but its two units are $`\eta,\eta^3`$ from one saved square.
+Their kernel has zero incidence on that original seed. Thus a
+bootstrap needs a paid joint construction preserving independent
+seed choices, not only a count of equal-value points. The
+[eight finite proofs](prime-target-geometry-formalization.md)
+check the geometric inequalities and actual cubic algebra.
+
 The [odd-field tensor calculation](odd-field-norm-pooling.md) now
 computes the full square kernel at the sum of the separate reader
 costs. It also fixes the next source choice: the actual square-norm

@@ -367,6 +367,8 @@ MODULES = (
     'ClusteredCubicSource',
     'CubicHalvingCore',
     'OddTensorSquareKernel',
+    'RealCenterValueBound',
+    'PrimeTargetCubic',
 )
 
 

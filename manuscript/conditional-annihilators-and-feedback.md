@@ -33565,3 +33565,66 @@ give the full proof and specialization conditions. The
 check the actual partial norm, reconstruction and two-field
 equivalences over an arbitrary base. The complete factoring exponent
 is unchanged.
+
+## 406. Common prime targets and original seed incidence
+
+Equal-value points must satisfy a geometric constraint before they
+can force a unit relation. Let $`d=2g+1`$, and suppose an integer
+binary form $`F`$ has nonzero leading coefficient $`A`$ and one
+real root. If $`g+2`$ points have denominators at least $`V>0`$,
+pairwise slope separation at least $`\delta>0`$, and absolute
+form values at most $`M`$, then
+
+$$
+                         M\ge |A|(V\delta/2)^d
+                            \ge(V\delta/2)^d.
+$$
+
+In the real factorization there are only $`g+1`$ centers: the
+real root and the real parts of the conjugate pairs. Some sampled
+slope is at least $`\delta/2`$ from every center. Multiplying the
+linear and quadratic factor bounds, then using homogeneity, proves
+the inequality. Thus the old separated rectangles cannot simply
+be extended to arbitrarily many small common targets.
+
+Compatibility and signature can nevertheless be acquired together.
+Let $`N=pq`$ for distinct odd primes. For one supplied unit square
+$`R=h^2\bmod N`$, after the gcd gates making five and
+$`2R^3+1`$ units modulo $`N`$, the
+[cubic compiler](../notes/prime-target-cubic-compiler.md) uses CRT
+to choose $`u=O(N)`$ and a positive odd $`k=O(N)`$ with
+$`u-5=R`$ and $`R^3+kR=1\bmod N`$. It acquires integer
+$`A,B`$ satisfying
+
+$$
+ 25A=1-u^3-ku,\qquad 5B=3u^2+k,
+ \qquad
+ F(X,Y)=AX^3+BX^2Y-3uXY^2+5Y^3.
+$$
+
+The identity $`F(5Y,X+uY)=5(X^3+kXY^2+Y^3)`$ gives
+three primitive points of value five. Reduction modulo two proves
+irreducibility, and $`j(Z)=Z^3+kZ-1`$ has one real root.
+The acquired map sends $`\eta=u-5/\alpha`$ to $`R`$.
+For a supplied seed the compiler has polynomial work and may return
+a factor or public rejection at its gcd gates. The standalone
+wrapper resamples fresh roots and has polynomial complete expected
+field-or-factor work. On its field branch all written heights
+are $`O(n)`$.
+
+The actual unit ratios are $`\eta`$ and $`\eta^3`$.
+If $`\eta=\beta^2`$, the integer symmetric functions of the
+conjugates of $`\beta`$ satisfy $`t^2=2s`$ and
+$`k=s^2-2t`$, forcing $`4\mid k`$. Hence $`\eta`$ is
+nonsquare for the acquired odd parameter. The binary kernel is
+exactly $`\{(0,0),(1,1)\}`$. Its nonzero relation compares the
+saved product $`h\,h^3`$ with the public value
+$`\psi(\eta^2)=R^2`$; these coincide. One complete root fiber
+has been preserved, but no second independent incidence acquired.
+
+The [geometry proof](../notes/real-center-point-bound.md) and compiler
+give the complete ordinary arguments. The
+[eight Lean statements](../notes/prime-target-geometry-formalization.md)
+check the finite separation bound, literal cubic formulas and trace
+divisibility. The next common-field construction must satisfy both
+the geometric conditions and independent original seed incidence.

@@ -2593,7 +2593,19 @@ algorithm, certificate sizes and modular evaluation. Square-norm
 lists in separate fields acquire no new cross-field relations in
 the full tensor algebra; a common selected component is different.
 
-The library now has 356 theorem-bearing modules
+[RealCenterValueBound](Wimmelbilder/RealCenterValueBound.lean) checks
+finite center avoidance, the resulting factored-value lower bound,
+and its homogeneous form with an actual nonzero integer leading
+coefficient. [PrimeTargetCubic](Wimmelbilder/PrimeTargetCubic.lean)
+checks the literal cubic transformation, three common values,
+modular root equivalence, unit identities and integer trace
+divisibility. The [joint scope](../notes/prime-target-geometry-formalization.md)
+separates these eight proofs from real factorization, the acquired
+CRT source, signature, probability and bit work. The source preserves
+one complete private root fiber; its two units have zero useful
+kernel incidence on that one fiber.
+
+The library now has 358 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

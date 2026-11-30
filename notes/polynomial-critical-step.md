@@ -1,5 +1,18 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+The common-field route now has an exact geometric test and an
+explicit compatibility construction. The
+[separated-point inequality](real-center-point-bound.md) prevents
+simply retaining all old separated rectangles at small common
+targets. The [cubic compiler](prime-target-cubic-compiler.md)
+acquires three prime targets and one real embedding in polynomial
+work, but its two global units are powers of the same saved input.
+The sole nonzero kernel vector loses that input's incidence.
+The next arithmetic step must therefore acquire independent
+original incidences together with the common field. Neither
+geometric feasibility nor a unit-rank deficit alone proves the
+required useful probability.
+
 The [complete odd-field tensor kernel](odd-field-norm-pooling.md)
 can now be acquired without multiplying field degrees. For the
 existing square-norm ratios, however, it is exactly the direct sum
