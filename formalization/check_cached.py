@@ -407,6 +407,7 @@ MODULES = (
     'ShortHermiteRecords',
     'SmoothedZetaWeight',
     'DividedDifferenceSeed',
+    'FiniteIdealProbe',
 )
 
 

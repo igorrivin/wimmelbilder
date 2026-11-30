@@ -1,5 +1,13 @@
 # A public square anchor retaining an original root fiber
 
+The [finite-quotient probe](finite-quotient-ideal-probes.md) later
+acquires a first-layer element directly from an updated small-norm HNF
+ideal, without restoring its original linear presentation. The
+[certified block procedure](certified-block-ideal-reduction.md) searches
+an explicit same-order cone for smaller retained representatives.
+These are bounded operations; a useful original-row hit and a complete
+stopping law remain separate obligations.
+
 This working component gives an explicit public construction. Fix $`C_0>0`$. The input is an odd composite $`N`$ of
 $`n`$ bits, a public unit $`R\pmod N`$, and a retained private root
 $`h^2=R\pmod N`$. The construction uses only $`R`$, not $`h`$.

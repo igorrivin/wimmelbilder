@@ -2939,7 +2939,30 @@ private-fiber arguments are ordinary; the two finite claims and their
 checks have a separate [scope](../notes/original-seed-square-anchor-formalization.md).
 Neither claim asserts a useful original-row hit or recursive stopping.
 
-The library now has 396 theorem-bearing modules
+[FiniteIdealProbe](Wimmelbilder/FiniteIdealProbe.lean) proves evaluated
+annihilation by polynomial factors along an ideal filtration, and
+preservation of a generated ideal under actual polynomial remainder.
+The [finite-quotient probe](../notes/finite-quotient-ideal-probes.md)
+uses these steps to acquire a short first-layer element for an invertible
+HNF ideal in the written monogenic order, given its norm factorization.
+The finite-module generator, sampling costs and norm invoice are ordinary
+proofs. The accompanying
+[certified block reduction](../notes/certified-block-ideal-reduction.md)
+minimizes norm over an acquired same-order cone and preserves the full
+cochain; it does not assume an overorder factorization supplies that cone.
+Neither the two finite claims nor these bounded procedures prove a
+useful relation or a complete stopping bound.
+
+The new target and its canonical import passed Lean 4.35.0 with all
+nine dependency pins and the standard axiom reports. The 397-module
+umbrella then passed from a snapshot containing exactly the registered
+sources, reusing the checked targets and dependencies. Its receipt is
+`/private/tmp/wimmelbilder-finite-ideal-397-umbrella.log`, SHA-256
+`a9f00990a7d59f0668c27e15bbcb91ff913a44903c3286d58ad91bc932964290`.
+This was an umbrella check, without an external-project import or a
+rebuild of earlier proofs.
+
+The library now has 397 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
