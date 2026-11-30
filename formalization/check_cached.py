@@ -338,6 +338,8 @@ MODULES = (
     'QuadraticSquareClassDeficit',
     'TwoPassKernelRank',
     'PooledQuadraticCertificates',
+    'SquareClassPivotWeight',
+    'SquareClassCountBound',
 )
 
 

@@ -2383,7 +2383,17 @@ the original binary exponents. No common field for the blocks is a
 premise. The [scope note](../notes/pooled-quadratic-formalization.md)
 separates these proofs from the ordinary algorithm and source estimates.
 
-The library now has 327 theorem-bearing modules
+[SquareClassPivotWeight](Wimmelbilder/SquareClassPivotWeight.lean)
+proves the weighted finite projection bound from an actual injective
+pivot projection. [SquareClassCountBound](Wimmelbilder/SquareClassCountBound.lean)
+proves separable finite counting and a direct integer-pair majorant for
+the count of square multiples. The
+[counting proof](../notes/square-class-small-representatives.md)
+uses these finite statements in an ordinary real-power and series
+argument; those analytic estimates and their asymptotic source
+interpretation are not asserted by these Lean modules.
+
+The library now has 329 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

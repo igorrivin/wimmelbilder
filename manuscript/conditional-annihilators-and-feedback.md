@@ -31934,3 +31934,58 @@ give every denominator and projection explicitly.
 The [Lean proofs](../notes/pooled-quadratic-formalization.md)
 check the two-sign identities, pooled root reconstruction and exact
 rank formulas.
+
+## 388. Uniform auxiliary squares cannot supply the slowly growing rate
+
+Let $A\subseteq\mathbb Q^\times/\mathbb Q^{\times2}$ have binary
+dimension $r$, and let $C_X(A)$ count positive integers at most
+$X\ge1$ whose classes lie in $A$. The positive classes project
+injectively onto at most $r$ prime coordinates. For their positive
+squarefree representatives $d$ and $s>0$, omitting other prime
+factors gives
+
+$$
+ \sum_{[d]\in A_+}d^{-s}
+ \le\prod_{j=1}^r(1+(j+1)^{-s}).
+$$
+
+Every integer in the class of $d$ is $dm^2$. For
+$1/2<s<1$, sum the bound
+$1\le X^s d^{-s}m^{-2s}$ over $dm^2\le X$. Hence
+
+$$
+ C_X(A)\le X^s\zeta(2s)
+                   \prod_{j=1}^r(1+(j+1)^{-s}).
+$$
+
+Take an integer $L\ge4$ with $r\le2^L$ and $s=1-1/L$.
+Elementary decreasing-sum estimates give
+$\sum_{j\le r}(j+1)^{-s}\le L+1$ and $\zeta(2s)\le3$.
+Thus $C_X(A)/X\le3e^{L+1}X^{-1/L}$.
+
+Now fix the old pool before drawing a fresh uniform unit $z$
+modulo a distinct odd semiprime $N$. Expose $z$ and the least
+positive residue of $z^2$ as a known-root auxiliary. Every unit
+square has four preimages. Its probability of belonging to the old
+total class space, and therefore of making a useful helper
+alignment, is at most
+
+$$
+ \frac{4C_N(A)}{\varphi(N)}
+ \le27e^{L+1}N^{-1/L}.
+$$
+
+For rank at most $n^{C g(n)}$, choose
+$L=O(g(n)\log n)$. The last bound is
+$\exp(O(g(n)\log n)-\Omega(n/(g(n)\log n)))$.
+It remains too small after $n^{B g(n)}$ adaptive fresh proposals
+when $(g(n)\log n)^2=o(n)$, including $g(n)=1+\log_2^*n$.
+The uniformity over past pools justifies that adaptive union bound.
+
+This excludes this particular uniform auxiliary law as the missing
+acquisition estimate. It excludes neither a genuinely biased
+arithmetic source nor other factor exits. The
+[counting proof](../notes/square-class-small-representatives.md)
+states the sampling and conditioning explicitly. Its finite weighted
+projection and counting steps are Lean-checked; the real-power,
+series and asymptotic estimates remain ordinary analytic proofs.

@@ -1,5 +1,14 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+The auxiliary source must now be arithmetically biased.
+The [small-representative count](square-class-small-representatives.md)
+proves that fresh uniform unit-square values have alignment probability
+at most $27e^{L+1}N^{-1/L}$ for an old class space of rank at most
+$2^L$, $L\ge4$. For rank $n^{O(g(n))}$ this is too small for the
+requested slowly growing exponent. The estimate is uniform over
+past adaptive pools; it concerns this source and does not bound
+other factor exits.
+
 Independent fields can now [share their rational squareclasses](pooled-quadratic-blocks.md).
 The polynomial procedure normalizes every descended row to an integer
 unit twist, pools those twists and the public discriminants, and computes

@@ -5,7 +5,19 @@ and $g(n)=1+\log_2^*n$. The target
 throughout is $\mathbb E T_N\le n^{O(g(n))}$. A polynomial exponent
 is not required.
 
-The argument has one dimension budget:
+The complete two-pass calculation now gives an exact rank diagnostic.
+If the first norm matrix has rank $r_1$ and the second augmented
+matrix has rank $r_2$, the global-square kernel has dimension
+$k-r_1+1-r_2$. With $w$ row coordinates and a known-root helper
+matrix $D$, the row projection has dimension
+$w+\mathrm{rank}(D)-\mathrm{rank}[\kappa,D]$.
+The [Lean rank statements](../formalization/Wimmelbilder/TwoPassKernelRank.lean)
+make those linear-algebra hypotheses explicit.
+Any further incidence map to the actually retained root directions
+must also be applied; formal rows are not automatically independent
+retained directions.
+
+A sufficient arithmetic route to such a deficit has the dimension budget
 $$
                   k>v+\omega(|D_K|)+1.
 $$
@@ -240,3 +252,9 @@ The next arithmetic proof must bound this actual valuation deficit,
 or change the source to share its valuation directions while
 retaining the root directions. Field degree, norm one, or a count
 of formal rows cannot replace that estimate.
+
+For the exact matrix route, the corresponding target is instead a
+nonzero useful projection with the same complete cost and probability
+bounds. The [uniform auxiliary proposal](square-class-small-representatives.md)
+cannot supply that rate at affordable rank; an arithmetically biased
+source needs its own acquisition proof.

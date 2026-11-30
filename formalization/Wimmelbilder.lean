@@ -325,3 +325,5 @@ import Wimmelbilder.QuadraticKernelComposition
 import Wimmelbilder.QuadraticSquareClassDeficit
 import Wimmelbilder.TwoPassKernelRank
 import Wimmelbilder.PooledQuadraticCertificates
+import Wimmelbilder.SquareClassPivotWeight
+import Wimmelbilder.SquareClassCountBound
