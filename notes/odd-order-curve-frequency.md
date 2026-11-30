@@ -1,5 +1,13 @@
 # Constant odd-order frequency for the prescribed-point curve
 
+The [full two-Sylow source](full-two-sylow-annihilator-capture.md)
+has a readout for smooth point orders of either parity and forces an
+order-eight subgroup on every accepted curve. That is a different
+source from the uniform-coefficient family below. The constant
+odd-order frequency proved here remains specific to this family;
+useful smooth-order frequency for the new source is still an explicit
+arithmetic obligation.
+
 The [odd-annihilator reader](odd-annihilator-square-certificate.md)
 uses a public unit square $R=h^2$ and the curve family
 

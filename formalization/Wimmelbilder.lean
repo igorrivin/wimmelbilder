@@ -384,3 +384,5 @@ import Wimmelbilder.ClassRootTransport
 import Wimmelbilder.FixedSplitPrimeTwists
 import Wimmelbilder.MixedNormIdealHalf
 import Wimmelbilder.ExhaustiveCharacterKernel
+import Wimmelbilder.FullTwoSylowAnnihilator
+import Wimmelbilder.EllipticProbeCache

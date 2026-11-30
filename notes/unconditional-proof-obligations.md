@@ -1,5 +1,13 @@
 # The remaining proof obligations for unconditional factoring
 
+The [full two-Sylow capture theorem](full-two-sylow-annihilator-capture.md)
+removes the odd-order readout restriction under its new source. Its
+[cached implementation](full-two-sylow-probe-cache.md) charges each
+prime-power update once and preserves the private fiber through public
+retries. The unproved input is the quantitative odd-order contraction
+or final one-prime smooth-order mass. Hasse-interval surjectivity
+specifies support, and does not establish that probability.
+
 The [supplied-field kernel computation](polynomial-number-field-square-kernel.md)
 is now polynomial in the expanded field degree and all written atoms.
 The source must still supply a useful square dependency. In particular,

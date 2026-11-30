@@ -397,6 +397,8 @@ MODULES = (
     'FixedSplitPrimeTwists',
     'MixedNormIdealHalf',
     'ExhaustiveCharacterKernel',
+    'FullTwoSylowAnnihilator',
+    'EllipticProbeCache',
 )
 
 

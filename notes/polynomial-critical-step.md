@@ -1,5 +1,14 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+The [full-parity elliptic probe](full-two-sylow-annihilator-capture.md)
+now has a [streamed state update](full-two-sylow-probe-cache.md), so
+successive odd prime-power probes do not rebuild earlier products or
+terminal scalars. Its exact residual update is
+$`o_\ell(mu)=o_\ell(m)/\gcd(o_\ell(m),u)`$.
+A recursive exponent improvement needs a paid choice of $`u`$ with
+quantitative contraction under the actual public history. This residual
+order is not itself a supplied integer-factorization operand.
+
 The [full supplied-field kernel](polynomial-number-field-square-kernel.md)
 can now be computed in deterministic polynomial work even with growing
 degree. The new bound uses the published universal zero-free theorem
