@@ -30435,3 +30435,406 @@ $\mathbb E T_N\le2\mu_N/s_N$ when $s_N>0$.
 All failed joint constructions belong in $\mu_N$.
 This identifies the new rate to prove without assigning it an
 unjustified inverse-polynomial value.
+
+## 369. Two private seeds with a shared prime coordinate
+
+The two seeds can share a prime denominator at polynomial expected
+cost. Let $n$ be the bit length of a distinct-odd-prime semiprime
+$N$, set $C_0=2^{27}$, and acquire
+
+$$
+ H=\left\lfloor\sqrt[3]{\left\lfloor
+                    \frac{N^2}{C_0n^2}\right\rfloor}\right\rfloor.
+$$
+
+Use the fixed-range guards
+$H\ge2^{200}$, $H\ge768n$, $H^2\ge2^n$, $5H<N$ and
+$8C_0H^3n^2\ge N^2$. They are integer tests and hold eventually.
+Draw independent private $h_1,h_2$ uniformly from $1,\ldots,N-1$,
+return proper gcds, and release $R_i=h_i^2\bmod N$.
+The acquired lattice is
+
+$$
+ \Lambda=\{(x_1,x_2,z)\in\mathbb Z^3:
+                      x_i-R_i z\equiv0\pmod N,\ i=1,2\},
+ \qquad \det\Lambda=N^2.
+$$
+
+Find its exact shortest vector and accept only three distinct unit
+prime coordinates $(u_1,u_2,v)$ in $(H/2,H]$, with positive
+orientation. Exact shortest-vector acquisition is polynomial here.
+After $3/4$-LLL reduction, the Gram--Schmidt bounds show that a vector
+of length at most the first basis vector has integer coordinates
+$|z_1|\le3$, $|z_2|,|z_3|\le2$. Comparing the 175 coefficient
+vectors in that box, excluding zero, therefore finds a shortest
+vector exactly.
+
+Let $S$ count unit primes in $(H/2,H]$. The explicit prime bounds
+give $S\ge H/(8n)\ge96$. Sorting those primes into their four
+square classes gives at least
+
+$$
+                 S^3/32\ge H^3/(16384n^3)
+$$
+
+ordered triples of distinct primes in one class. Their ratios
+$u_1/v,u_2/v$ are squares modulo $N$. We must count the triples
+which the actual shortest-vector rule recognizes.
+
+For a competing independent vector $(u'_1,u'_2,v')$ of no greater
+length, all its coordinates have absolute value at most $2H$ and
+
+$$
+          u_i v'-u_i'v=Nk_i,\qquad |k_i|\le4H^2/N.
+$$
+
+If $v\mid v'$, write $v'=cv$ with $|c|\le3$.
+The unit condition on $v$ and $5H<N$ force $u_i'=cu_i$,
+contradicting independence. Otherwise $v$ is prime and invertible
+relative to $v'$. For fixed $(v,v',k_1,k_2)$, the two congruences
+determine $u_i$ modulo $v$. Each interval has length less than
+$v$, so both $u_i$ and then both $u_i'$ are unique.
+
+The prime bound and $H^2\ge2^n$ give at most $8H/n$ choices
+for $v$. There are at most $5H$ choices for $v'$. Thus the
+number of bad triples is bounded by the number of witnesses,
+
+$$
+ \frac{40H^2}{n}(8H^2/N+1)^2
+       \le\frac{3240H^6}{nN^2}
+       \le\frac{H^3}{32768n^3}.
+$$
+
+The last step uses $C_0H^3n^2\le N^2$ and
+$3240\cdot32768<C_0$.
+At least $H^3/(32768n^3)$ prime triples are consequently unique
+shortest vectors up to sign. Primitivity excludes shorter parallel
+vectors. Distinct good triples give distinct ratio pairs.
+
+The [finite witness proof](../notes/prime-anchor-witness-formalization.md)
+derives the multiple-coordinate exclusion, determinant bounds,
+coordinate uniqueness and finite counting injection in Lean.
+Prime populations, shortest-vector acquisition and probability
+remain ordinary parts of the source proof.
+
+Each ratio pair has sixteen private preimages, so the actual
+raw acceptance probability is at least
+
+$$
+ \frac{16H^3}{32768n^3(N-1)^2}
+       \ge\frac1{2^{41}n^5}.
+$$
+
+All proposals, primality tests and reduction work are charged.
+The [complete source proof](../notes/shared-prime-coordinate-source.md)
+therefore gives polynomial expected work. Its accepted public images
+have a new joint distribution. Conditional on those images and every
+later public decision, the two saved roots still have the exact
+independent four-by-four fiber law.
+
+## 370. Three point classes for the two shared seeds
+
+Use the prime labels $A_0=v$, $A_1=u_1$, $A_2=u_2$ from
+Section 369, and retain the free scale $M=N^2$. The point source
+can supply all three nonzero classes modulo two while keeping the
+slopes separated. With $V=\lfloor M/8\rfloor$, use
+
+$$
+ 5V/8<b\le21V/32,\qquad
+ I_0=(8,9]MV/128,\quad I_1=(11,12]MV/128,\quad
+ I_2=(15,16]MV/128
+$$
+
+for $A_i z_i^2$. Choose the parities of $(a_i,b_i)$ to be
+$(0,1),(1,1),(1,0)$; the even-denominator class uses an odd
+prime root $z_i=l_i$. The other two classes use $z_i=l_i$ or
+$2l_i$ as before. Every returned triple is primitive, has slope
+gaps greater than $1/64$, and has all pairwise determinants odd.
+
+The same construction also works for a product of two known
+prime labels. In that case incorporate $\gcd(b,A)=1$ into the
+denominator set before applying the character bound. Inclusion--
+exclusion has at most four arithmetic progressions, each with
+the interval character estimate. Only $l\mid b$ remains to be
+removed afterward, at a relative cost $O(A\log M/M)$.
+
+For the preferred three-prime application the common environment
+error is
+
+$$
+ O\left(\frac{H^{3/2}(\log M)^3}{M}\right)
+                    =O\left(\frac{(\log N)^3}{Nn}\right)=o(1).
+$$
+
+The [three-class source proof](../notes/composite-label-point-source.md)
+charges the finite-bit caps and environment restarts. Its mean work
+is polynomial, uniformly over the acquired labels. Conditional on
+the returned environment, the three point laws are the product of
+their actual uniform eligible laws.
+
+For the acquired values $G_i=-A_i z_i^2$,
+
+$$
+       G_i/G_0=R_i(z_i/z_0)^2,\qquad
+       h_i'=h_i z_i/z_0,\qquad i=1,2.
+$$
+
+The shared public denominator preserves the independent private
+fibers. We now have a polynomial expected-work source for all three
+anchors of two complete seed rows.
+
+## 371. Deciding the common cubic for an acquired triple
+
+For the three anchors put $D_{ij}=\det(P_i,P_j)$,
+$L_i=b_iX-a_iY$ and $K=L_0L_1L_2$.
+The integer cubic evaluation matrix at the three points has rank
+three. Its full integer kernel is $\mathbb ZK$: the three
+primitive linear factors divide every vanishing cubic, and their
+product is primitive. Integer normal form therefore decides a
+common target and acquires the entire affine family in polynomial
+bit work.
+
+There is one sufficient target to test. Put
+$q=\gcd(|D_{01}|,|D_{02}|)$ and $g=q^2$, both positive and odd.
+Every allowed common target divides $g$. Scaling its form by
+the positive odd integer $g/v$ preserves the field, signature
+and parity. The scaling need not be invertible modulo $N$:
+Section 372 constructs a monic common order and its map without
+dividing by $q$ or by the content. Thus choosing $g$ loses no
+solution among these common-divisor targets and requires no
+divisor search. A proper $\gcd(q,N)$ may be returned immediately.
+
+If the integer evaluation system $F(P_i)=g$ is feasible, write
+all its solutions as $F_g+tK$. The three nonzero point classes
+make parity automatic: an odd equal-value cubic has values one
+at all three nonzero points of $\mathbb F_2^2$, so its reduction
+is one of the two irreducible cubics. Adding
+$K\bmod2=XY(X+Y)$ exchanges them. Exactly one parity of $t$
+selects $E=X^3+XY^2+Y^3$.
+
+The monic map needs only $qF(r,Q)\equiv0\pmod N$.
+Set $\delta=\gcd(q,N)$ and $m=N/\delta$; this is equivalent
+to $F(r,Q)\equiv0\pmod m$.
+Since $K(r,Q)=-G_0G_1G_2$ is a verified unit, the condition
+determines one residue of $t$ modulo $m$.
+Combining it with parity gives the complete progression
+
+$$
+                    F_j=F_*+2mjK,\qquad j\in\mathbb Z.
+$$
+
+Acquire its integer discriminant polynomial $\Delta(j)$. It is a
+quartic with leading coefficient
+
+$$
+                        (2m)^4(D_{01}D_{02}D_{12})^2>0.
+$$
+
+Increasing the parameter no longer guarantees a negative
+discriminant. There is nevertheless a complete polynomial-bit
+test for a negative value at an integer.
+
+Compute the squarefree part of $\Delta'$ and its Sturm sequence.
+A strict Cauchy bound has polynomial bit length. Bisect only
+intervals containing critical roots, recording exact splitting
+roots separately, until the occupied intervals have width at
+most $1/4$. There are at most three occupied intervals per level
+and only polynomially many levels. Nearby roots may remain in
+the same interval.
+
+Test the integers at distance at most one from these intervals
+or recorded roots. This is a constant-size list. An integer
+minimizer of $\Delta$ exists because its leading coefficient
+is positive. If it were farther than one from every critical
+root, the derivative would have a constant nonzero sign between
+its two neighboring integers, and one neighbor would be smaller.
+The list therefore contains a minimizer. Exact evaluations decide
+whether any integer gives $\Delta(j)<0$ and acquire one when it
+exists. No root-separation estimate or long parameter scan is used.
+
+Every admitted form now supplies both norm-one units and one
+common modular map. The [complete decision proof](../notes/three-anchor-cubic-acquisition.md)
+includes the integral normalization and common monic-order map.
+The reader of Section 368 then applies to the actual two seed rows.
+Thus every full attempt, including rejected interpolation and
+signature tests, has a proved mean cost $C_N=\mathrm{poly}(n)$.
+If $\sigma_N$ is its joint public admission probability, the
+expected factoring consequence is
+
+$$
+                       \mathbb E T_N\le 2C_N/\sigma_N
+                       \qquad(\sigma_N>0).
+$$
+
+The admission event concerns two concrete tests: integer common
+values and a negative integer value of the acquired quartic.
+Parity, target divisors and the signature search itself no longer
+contribute unbounded searches. Section 373 bounds the joint
+admission rate under the independent point law.
+
+## 372. The arithmetic left inside the admission event
+
+The common-value condition has a useful normalization. In integer
+unimodular coordinates with $P_0=(1,0)$, write
+$P_i=(u_i,qd_i)$, where $q$ is their determinant gcd.
+Thus $\gcd(d_1,d_2)=1$. Primitivity makes both $u_i$ units modulo
+$q^2$.
+
+If $H(P_0)=H(P_1)=H(P_2)=q^2$, the common-value divisibility
+theorem gives $q\mid d_i h_1$ for $i=1,2$.
+A Bezout combination gives $q\mid h_1$. Write
+
+$$
+ H=q^2X^3+qBX^2Y+CXY^2+EY^3,\qquad
+ J=X^3+BX^2Y+CXY^2+qEY^3.
+$$
+
+Then $H(X,qY)=q^2J(X,Y)$ and
+
+$$
+                         J(u_1,d_1)=J(u_2,d_2)=1.
+$$
+
+In particular $d_i\mid u_i^3-1$. These are derived arithmetic
+constraints on the acquired points; their frequency has not been
+estimated by the coefficient sampler.
+The [finite Lean proof](../notes/three-anchor-cubic-formalization.md)
+derives the coefficient divisibility, normalized values and local
+congruences, and checks the determinant-square discriminant identity.
+
+There is also a direct common map. If
+$(r,Q)=R P_0+S Q_0$ in the same unimodular coordinates, then
+$S=G_0$ is a verified unit modulo $N$ and
+
+$$
+                    J(qR,S)=qF(r,Q),\qquad
+                    G_i=u_iS-qd_iR.
+$$
+
+Consequently $qF(r,Q)\equiv0\pmod N$ supplies the root
+$\beta_0=qR/S$ of the monic cubic. Evaluation
+$\mathbb Z[\beta]\to\mathbb Z/N\mathbb Z$ sends both actual units
+$u_i-d_i\beta$ to $G_i/G_0$. Their inverses lie in the same order
+by the integer adjugate formula. No content or determinant
+inverse is used. The finite Lean statements also derive this
+identity and specialization over rings with zero divisors.
+If $N\mid q$, the monic root is zero and the source-root
+congruence imposes no restriction on the parameter.
+
+Choosing a field first and uniformly retrying the third point
+does not solve this rate problem. For a fixed one-real cubic
+$F$ with leading coefficient $A\ne0$, coefficient bound $C\ge1$,
+and point coordinates bounded by $V$, put
+
+$$
+ U=8|A|V^3(1+C)^3,\qquad B_0=\mathrm{bitlength}(U).
+$$
+
+The norm formula and Cauchy bound place the real image of every
+norm-one point ratio to the fixed anchor in $[U^{-1},U]$.
+The $1/33$ logarithmic gap of Section 368 allows at most
+$66B_0+1$ such ratios. The point-to-ratio map is injective.
+A fresh uniform eligible point from $\mathcal E$ therefore
+succeeds with probability at most $(66B_0+1)/|\mathcal E|$.
+For the earlier prime-coordinate scale this is at most
+$\mathrm{poly}(\log N)N^{-7/4}$ on its good environment.
+The [support proof](../notes/fixed-cubic-point-support.md) fixes
+the field before the fresh draw; it makes no claim against a
+joint choice of field and points.
+
+The source, integer decision and reader are now explicit operations.
+The following count identifies what must change in their joint
+distribution before an inverse-polynomial admission claim is possible.
+
+## 373. Independent point corrections have a small joint admission rate
+
+The field may be chosen after all three points, but the current
+independent point law still has admission probability at most
+$\mathrm{poly}(n)/N$ for a polynomial-height one-real cubic.
+
+Fix a uniform polynomial bound $B_*(n)$ on
+$\mathrm{bitlength}(1+C)$, where $C\ge1$ bounds the absolute
+coefficients of both unit characteristic polynomials returned by
+the current selector. Such a bound follows from the fixed-dimensional
+normal forms, the polynomial-bit quartic witness and the monic order
+construction. Put $E=132B_*+1$. Every admitted field supplies
+
+$$
+               \eta_1^{e_1}\eta_2^{e_2}=1,\qquad
+               0<|e_1|,|e_2|\le E.
+$$
+
+Both exponents are nonzero. An anchor ratio cannot equal one
+without its point equalling $P_0$, because the cubic root is
+irrational. A norm-one unit in this field has no nontrivial
+torsion, so a one-coordinate relation is impossible.
+
+Condition on the labels, a good environment, and the first two
+points. The third prime $l_2$ is uniform on its eligible set,
+and its required image is $x_2=c_2l_2^2$ for a fixed unit
+$c_2$ modulo $N$. Each possible exponent pair forces
+
+$$
+                         l_2^{2|e_2|}=c_{e_1,e_2}\pmod N.
+$$
+
+Over each prime factor there are at most $2|e_2|$ roots.
+Thus there are at most $4E^2$ residue classes modulo $N$.
+This upper bound uses no factorization in the algorithm.
+Set $X_2=M/\sqrt{A_2}\ge N$. The third prime interval has
+length at most $X_2$, so each residue has at most $2X_2/N$
+representatives. Union over at most $(2E+1)^2$ exponent pairs
+and divide by the proved eligible population
+
+$$
+                    |\mathcal E_2|
+                 \ge\frac{X_2}{4800\cdot16384\log M}.
+$$
+
+The resulting conditional admission probability is at most
+
+$$
+             \frac{8(4800\cdot16384)E^2(2E+1)^2\log M}{N}.
+$$
+
+This union permits any subsequently chosen field with the stated
+height bound. It does not hold the field fixed during the count.
+
+The bad-environment probability before completion is
+$\varepsilon_N=O((\log N)^3/(Nn))$. A raw environment completes
+the three point searches with probability at least $1/4$ after
+fixed range guards. Completion weights are at most one, so the
+returned environment has bad mass at most $4\varepsilon_N$.
+The exact product law on each fixed completed environment persists.
+Averaging the conditional estimate gives
+
+$$
+                          \sigma_N\le\frac{\mathrm{poly}(n)}{N}.
+$$
+
+An expected-work selector with occasional large outputs does not
+restore an inverse-polynomial rate under this point law. Let $T$
+be its charged attempt work, including the materialized binary
+characteristic-polynomial certificates,
+and let $\mathbb E T=W_N$. For any cutoff $L\ge1$, the event
+of admission with $T\le L$ is contained in the same bounded-relation
+union, with $E=132(L+1)+1$. The point law is not conditioned on
+the work cutoff. Markov's inequality therefore gives
+
+$$
+ \sigma_N\le \frac{W_N}{L}
+       +C\frac{(L+1)^4\log M}{N}+4\varepsilon_N.
+$$
+
+Taking $L=\lceil N^{1/5}\rceil$ gives
+$\sigma_N\le\mathrm{poly}(n)N^{-1/5}$ whenever $W_N$ is
+polynomial. No independence of work and admission is assumed.
+
+The [complete admission bound](../notes/independent-anchor-admission-bound.md)
+specifies the source conditioning and encoding.
+It concerns common-field admission, not earlier proper-factor
+exits or the complexity of all factoring algorithms.
+The next construction must correlate the point corrections,
+change the incidence or field representation, or otherwise leave
+these hypotheses. The polynomial shared-prime source and exact
+monic cubic decision remain available for that construction.

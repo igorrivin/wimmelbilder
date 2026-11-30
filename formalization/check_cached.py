@@ -322,6 +322,8 @@ MODULES = (
     'CommonValueBinaryForm',
     'BroadSquareCofactor',
     'CubicUnitSpecialization',
+    'ThreeAnchorCubic',
+    'PrimeAnchorWitness',
 )
 
 

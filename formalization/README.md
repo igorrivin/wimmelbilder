@@ -2285,7 +2285,25 @@ under the source perturbation. Its four
 leave signature acquisition, common-ring maps, source laws and bit
 costs to the ordinary proof.
 
-The library now has 311 theorem-bearing modules
+[ThreeAnchorCubic](Wimmelbilder/ThreeAnchorCubic.lean) derives
+the common coefficient divisibility from two actual cubic values,
+normalizes those values to one, proves their local cubic congruences,
+acquires the monic source identity and its specialization without
+inverting the determinant, and computes the discriminant of three
+linear factors. Its six
+[checked statements](../notes/three-anchor-cubic-formalization.md)
+leave point acquisition, integer normal forms, signature selection,
+conditional laws and bit costs to the ordinary proofs.
+
+[PrimeAnchorWitness](Wimmelbilder/PrimeAnchorWitness.lean) derives
+the short multiple-coordinate exclusion, bounds determinant quotients,
+recovers coordinates from actual Bezout and quotient data, and counts
+the resulting finite witness records by an acquired injection.
+Its four [checked statements](../notes/prime-anchor-witness-formalization.md)
+leave prime populations, shortest-vector acquisition, source probability
+and expected bit work to the ordinary proof.
+
+The library now has 313 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

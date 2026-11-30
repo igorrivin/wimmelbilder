@@ -1,49 +1,46 @@
 # Critical path to unconditional classical semiprime factoring
 
-The [proof-obligation map](unconditional-proof-obligations.md) gives the
-quantified endpoint, the current dependencies and the acceptance tests
-for the next construction. This note supplies their detailed derivations.
+The [focused roadmap](polynomial-critical-step.md) now targets a
+correlated point source. The previous independent-point admission
+rate has an upper bound, not a pending inverse-polynomial estimate.
 
-The current route separates three proved component constructions
-from one joint source requirement.
+1. [Shared-prime seeds](shared-prime-coordinate-source.md) are acquired
+   in polynomial expected work, with raw probability at least
+   $2^{-41}n^{-5}$ after fixed range guards and two independent
+   conditional private-root fibers.
+2. [Three-class points](composite-label-point-source.md) have a
+   polynomial source with explicit square corrections. Its independent
+   eligible-point law is fully specified, but the
+   [admission theorem](independent-anchor-admission-bound.md) bounds
+   its one-real-cubic admission by $\mathrm{poly}(n)/N$ for bounded
+   polynomial output height. Polynomial mean-work selectors with
+   rare large outputs still have rate at most
+   $\mathrm{poly}(n)N^{-1/5}$ under that point law.
+3. [Cubic decision](three-anchor-cubic-acquisition.md) is polynomial
+   on supplied points, including failed proposals. The maximal target
+   needs no divisor search; parity is automatic; the
+   [monic order](three-anchor-determinant-normalization.md) needs no
+   content or determinant inverse. An exact quartic test acquires a
+   one-real member whenever the full progression contains one.
+4. The [elementary reader](elementary-cubic-unit-readout.md) acquires
+   a primitive relation and gives conditional factor probability
+   $1/2$ under the retained two complete private fibers.
 
-1. The [prime-coordinate seed source](prime-coordinate-private-source.md)
-   and [square-cofactor points](square-rational-cofactor-point-source.md)
-   acquire each complete seed row in polynomial expected work.
-   The coordinate source has probability at least
-   $1/[3200(\log N)^2]$ per trial after the stated fixed preprocessing
-   and range guards. The known square cofactors remove
-   rational parity columns while preserving the full saved-root law.
-2. The [flexible cubic construction](flexible-scale-unit-source.md)
-   admits one pair with constant coefficient probability, a common
-   modular map, and polynomial coefficient length. An explicit
-   public perturbation makes its discriminant negative. Thus this
-   pair lies in a cubic field with one real embedding at polynomial
-   expected component cost.
-3. The [elementary reader](elementary-cubic-unit-readout.md)
-   finds a primitive relation between two norm-one units in the
-   same such cubic using polynomial exact arithmetic. Under the
-   common map and two independent conditional root fibers, its
-   factor-extraction probability is $1/2$.
+The unfinished positive construction lies between steps 1 and 3:
+choose correlated point corrections with the actual seed incidences
+and a proved useful admission rate. The bounded-relation argument
+permits changing that joint law; it does not give a general lower
+bound on factoring or count earlier proper-factor exits.
+For full mean work $\mu_N$ and admission probability $s_N>0$,
+the reader gives $2\mu_N/s_N$. A polynomial ratio is the endpoint;
+a proved slower ratio could improve the current complete bound.
 
-The remaining source requirement is to acquire two independently
-seeded units **in that same field**, with the common map and
-signature certified. Constructing each field separately does not
-meet it. Four prescribed point values determine a unique rational
-cubic, so the joint integer compatibility and acceptance rate
-cannot be inferred from the one-pair sampler. Its signature
-perturbation only preserves two prescribed points.
-
-For independent full trials with mean work $\mu_N$ and joint
-acquisition probability $s_N>0$, the reader gives
-$\mathbb E T_N\le2\mu_N/s_N$. Bounding this ratio is the current
-arithmetic task. The [focused roadmap](polynomial-critical-step.md)
-states the exact next construction. These component improvements
-do not yet alter the complete bound of the
-[smoothness refinement](elementary-smoothness-density-retuning.md).
-The earlier [count-weighted sampler](strong-center-fiber-mixture.md)
-remains available for compatible target families satisfying its
-stronger center and mesh guards.
+For this next source, the monic equations $J(u_i,d_i)=1$ and
+local conditions $d_i\mid u_i^3-1$ give concrete compatibility
+requirements. The retained independent point law, even followed
+by adaptive field selection, cannot be assigned the desired rate.
+All completed components remain reusable. The complete factoring
+bound is still the [smoothness refinement](elementary-smoothness-density-retuning.md).
 
 The [distilled-edition review](distilled-edition-review.md) verifies the
 selected earlier routes and their reorganized Lean library. The shorter

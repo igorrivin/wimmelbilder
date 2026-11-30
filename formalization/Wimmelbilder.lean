@@ -309,3 +309,5 @@ import Wimmelbilder.PointPairArithmetic
 import Wimmelbilder.CommonValueBinaryForm
 import Wimmelbilder.BroadSquareCofactor
 import Wimmelbilder.CubicUnitSpecialization
+import Wimmelbilder.ThreeAnchorCubic
+import Wimmelbilder.PrimeAnchorWitness

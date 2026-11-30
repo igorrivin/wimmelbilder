@@ -149,19 +149,26 @@ leading coefficients. This removes discriminant support from the
 paired field rank, leaving at most $d-1$ free directions per field.
 The [enlarged point source](notes/square-rational-cofactor-point-source.md)
 now supplies explicit square rational cofactors in polynomial expected
-work. A [prime-coordinate seed](notes/prime-coordinate-private-source.md)
-has acceptance at least $1/(3200(\log N)^2)$ for distinct-odd-prime
-semiprimes beyond a fixed initial range, and requires no recursive
-coordinate factorization. Each seed can be placed in its own cubic
-field with one real embedding, using polynomial-size coefficients
-and a common-map certificate.
+work. The [shared-prime source](notes/shared-prime-coordinate-source.md)
+now acquires two complete saved seeds with one prime denominator.
+Its three-dimensional lattice proof gives raw acceptance at least
+$2^{-41}n^{-5}$ for distinct-odd-prime semiprimes after explicit
+fixed-range guards. No recursive coordinate factorization is needed.
+The three-class point construction preserves both independent
+conditional private-root fibers.
 
-The [elementary cubic reader](notes/elementary-cubic-unit-readout.md)
-finds an odd relation between two norm-one units in the same such
-field by polynomially many exact product comparisons. The next
-construction must acquire that common field for two independent
-complete saved seeds, with a proved total expected cost. Separate
-one-pair fields do not supply this joint construction.
+The [three-anchor cubic decision](notes/three-anchor-cubic-acquisition.md)
+pays every integer interpolation and signature test in polynomial
+work. It obtains a common cubic and both units whenever the acquired
+progression admits one; the elementary reader then gives factor
+probability $1/2$. A complete attempt has polynomial mean cost.
+The [admission count](notes/independent-anchor-admission-bound.md)
+now shows that the preferred shared-prime point law admits such a field with
+probability at most $\mathrm{poly}(n)/N$. A charged-work cutoff
+also covers selectors with occasional large outputs. The next
+source must correlate the point corrections while preserving the
+two saved-root fibers; the seed source, monic map and exact cubic
+decision remain available.
 
 A [dense-fiber sampler](notes/affine-coefficient-fiber-sampling.md)
 now handles a growing number of supplied coefficient constraints under

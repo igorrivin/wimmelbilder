@@ -1,40 +1,39 @@
 # The remaining proof obligations for unconditional factoring
 
-This map records the current reductions and their proof scope, including
-the [checked public cutoff cover](public-even-root-cover-formalization.md).
-The [detailed critical path](crown-jewel-critical-path.md) contains the
-derivations. **The unconditional polynomial-time theorem is not proved.**
-The missing acquisition theorem below can contain the full unresolved
-difficulty; calling it one obligation does not make it a routine step.
+The [focused roadmap](polynomial-critical-step.md) identifies the
+remaining source construction: correlated points carrying two complete
+saved seeds, with a proved useful admission probability and paid cost.
+The unconditional polynomial expected factoring theorem is not yet proved.
+The [detailed critical path](crown-jewel-critical-path.md) retains
+the earlier alternatives and their derivations.
 
-For the current planted-value route, the
-[prime-coordinate source](prime-coordinate-private-source.md)
-acquires each complete private seed in polynomial expected work.
-The [square-cofactor source](square-rational-cofactor-point-source.md)
-preserves that seed and removes rational parity columns. The
-[flexible cubic source](flexible-scale-unit-source.md) places its
-pair in a cubic with a common modular map and one real embedding,
-again at polynomial expected component cost.
+The [shared-prime source](shared-prime-coordinate-source.md)
+acquires two seed rows in polynomial expected work. The
+[three-class source](composite-label-point-source.md) acquires their
+points, but its independent conditional law has a proved
+[small field-admission rate](independent-anchor-admission-bound.md):
+$\sigma_N\le\mathrm{poly}(n)/N$ for the current polynomial-height
+selector, and at most $\mathrm{poly}(n)N^{-1/5}$ for polynomial
+mean-work selectors with the stated explicit certificate costs.
+These bounds concern admission, not early factor exits or arbitrary
+factoring algorithms.
 
-The [elementary cubic reader](elementary-cubic-unit-readout.md)
-then needs two independently seeded norm-one units in the **same**
-field. It finds a primitive relation in polynomial exact arithmetic
-and gives factor-extraction probability $1/2$ under the two full
-conditional private-root fibers. No fundamental-unit or regulator
-algorithm is assumed.
+The [exact cubic decision](three-anchor-cubic-acquisition.md)
+pays every supplied-point interpolation, root and signature test.
+Its single maximal common target and automatic parity introduce no
+extra selection search. The [monic order](three-anchor-determinant-normalization.md)
+provides both units and one map without content or determinant
+inverses. The [reader](elementary-cubic-unit-readout.md) gives the
+odd relation and conditional factor probability $1/2$.
 
-The outstanding constructor must acquire that joint two-seed
-field, signature and common map. Separate polynomial one-pair
-constructions do not prove its probability. With full-trial mean
-work $\mu_N$ and joint acquisition probability $s_N>0$, the
-required estimate is $\mu_N/s_N\le n^{O(1)}$ for each fixed
-semiprime input; a slower proved estimate would give the
-corresponding expected bound via $2\mu_N/s_N$.
-The [focused roadmap](polynomial-critical-step.md) records the
-four-point interpolation boundary and possible joint alternatives.
-The earlier [strong-center mixture](strong-center-fiber-mixture.md)
-provides guarded fiber weighting, but does not acquire this joint
-source.
+A new source must therefore alter the joint point law or another
+explicit hypothesis of the admission bound, preserve a proved useful
+private-root law, and pay all failed acquisitions. If its complete
+mean work is $\mu_N$ and useful admission probability is $s_N>0$,
+these acquired operations give $\mathbb E T_N\le2\mu_N/s_N$.
+The required positive theorem bounds that ratio; assigning an
+inverse-polynomial rate to the existing independent sampler would
+contradict the proved admission count.
 
 There is now a second readout interface for a new source constructor.
 The [finite-order theorem](order-fiber-square-readout.md) needs no
