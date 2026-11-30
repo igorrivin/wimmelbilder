@@ -7,6 +7,17 @@ The unconditional polynomial expected factoring theorem is not yet proved.
 The [detailed critical path](crown-jewel-critical-path.md) retains
 the earlier alternatives and their derivations.
 
+For the [pooled quadratic construction](pooled-quadratic-blocks.md),
+the normalization, shared rational kernel and exact root readout now
+have polynomial written-input work. The useful dimension is
+$w+\dim D-\dim A$ for independent original seeds, with helper-only
+relations removed by projection. A unit helper discriminant with an
+acquired public root and class in $A\setminus D$ adds one useful
+old-seed direction. The source obligation is a bound on complete acquisition
+cost divided by the probability of such a useful output, under the
+retained conditional root law. Requiring all blocks to lie in one
+quadratic field is unnecessary for this operation.
+
 The sufficient event has been weakened to
 [capture at either prime](slow-growth-one-sided-annihilator.md).
 The saved-root/gcd procedure gives success at least half the

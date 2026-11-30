@@ -323,3 +323,5 @@ import Wimmelbilder.GcdFreeSquareClasses
 import Wimmelbilder.QuadraticSquareClassKernel
 import Wimmelbilder.QuadraticKernelComposition
 import Wimmelbilder.QuadraticSquareClassDeficit
+import Wimmelbilder.TwoPassKernelRank
+import Wimmelbilder.PooledQuadraticCertificates

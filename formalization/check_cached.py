@@ -336,6 +336,8 @@ MODULES = (
     'QuadraticSquareClassKernel',
     'QuadraticKernelComposition',
     'QuadraticSquareClassDeficit',
+    'TwoPassKernelRank',
+    'PooledQuadraticCertificates',
 )
 
 

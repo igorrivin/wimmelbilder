@@ -2372,7 +2372,18 @@ Its pinned dimension dependencies can be compiled locally in a separate
 overlay when they are absent from the supplied cache; no package
 revision is changed.
 
-The library now has 325 theorem-bearing modules
+[TwoPassKernelRank](Wimmelbilder/TwoPassKernelRank.lean) constructs the
+actual kernel projection and proves its exact rank sum. Its pooled
+version identifies the vertical kernel with the helper-column kernel,
+so dependent helpers contribute their rank rather than their number.
+[PooledQuadraticCertificates](Wimmelbilder/PooledQuadraticCertificates.lean)
+proves the two integral descent identities, their local nonvanishing
+alternative, the shared unit-group root formula, and its correction to
+the original binary exponents. No common field for the blocks is a
+premise. The [scope note](../notes/pooled-quadratic-formalization.md)
+separates these proofs from the ordinary algorithm and source estimates.
+
+The library now has 327 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

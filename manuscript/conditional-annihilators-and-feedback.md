@@ -31839,3 +31839,98 @@ The bit-operation accounting remains an ordinary algorithmic proof.
 This theorem acquires the whole kernel for supplied elements;
 it does not assert that an arithmetic source supplies a nonzero
 useful parity with the required frequency.
+
+## 387. Pooling quadratic blocks through rational square classes
+
+We can retain blocks from different quadratic fields and share their
+rational square classes. The first norm calculation stays within each
+field. The resulting rows admit an integral normalization that makes
+their later combination explicit modulo $N$.
+
+For one such row write $\gamma=P(\lambda)/S(\lambda)$, with
+$P,S\in\mathbb Z[X]$ and $S(L)$ a unit at the supplied specialization.
+Both $\gamma(L)$ and $S(L)$ are units. Set
+
+$$
+ \alpha=\gamma S(\lambda)^2=P(\lambda)S(\lambda),\qquad
+ t=\mathrm{Tr}(\alpha),\qquad \mathrm{Nm}(\alpha)=s^2.
+$$
+
+The norm is a nonzero integer rational square, so an exact square
+test acquires an integer $s$. The characteristic equation gives
+
+$$
+ \alpha(t+2s)=(\alpha+s)^2,\qquad
+ \alpha(t-2s)=(\alpha-s)^2.
+$$
+
+At an odd prime dividing $N$, the two scalars $t+2s,t-2s$ cannot
+both vanish: that would give $t=s=0$ and then $\alpha(L)^2=0$.
+A gcd test of the first scalar therefore either finds a proper
+factor, selects that scalar as a unit, or shows that the second
+scalar is a unit. The chosen integer $\kappa$ and sign give an
+explicit public residue
+
+$$
+ a=(\alpha\pm s)(L)/S(L),\qquad a^2=\gamma(L)\kappa.
+$$
+
+Apply this to every norm-kernel basis row in every block. Let $w$
+be their total number. Block $b$ also supplies a public unit
+$\delta_b$ with $\delta_b^2=\Delta_b$. One rational square-class
+calculation on the integers $\kappa_j,\Delta_b$ now suffices.
+For a returned relation
+
+$$
+ q^2=\prod_j\kappa_j^{e_j}\prod_b\Delta_b^{f_b},
+$$
+
+the integer $q$ is a unit modulo $N$, and
+
+$$
+ \widetilde d=\frac{\prod_j a_j^{e_j}\prod_b\delta_b^{f_b}}{q},
+ \qquad
+ \widetilde d^2=\prod_j\gamma_j(L_j)^{e_j}\pmod N.
+$$
+
+The known even-exponent correction returns a root for the original
+binary product. Each identity is evaluated in its own block before
+multiplication modulo $N$. No common field or compatible map from
+a compositum is needed.
+
+The shared matrix also tells us precisely what has been gained.
+Let $D$ be the rational square-class span of the discriminants,
+and let $A$ be the span of those classes and all $\kappa_j$.
+Projecting its kernel onto the $w$ row coordinates gives a space $U$
+with
+
+$$
+ \dim U=w+\dim D-\dim A.
+$$
+
+Relations among the helper columns are accounted for by this projection.
+The original block basis matrices are independent, so they preserve
+the dimension of the returned seed parities. A more general supplied
+seed-incidence map requires its further projection.
+
+This gives a concrete local move. Adding a helper class in
+$A\setminus D$ raises $\dim D$ without raising $\dim A$, and hence
+adds one useful parity among the existing seeds. A helper outside
+$A$ raises both ranks; a helper already in $D$ raises neither.
+The same matrix calculation tests these alternatives and supplies
+the root when the gain occurs.
+
+All normalization, gcd tests, matrix work and written root outputs
+have polynomial cost in the expanded input. Under the complete
+conditional saved-root law, $r$ independent useful parities acquired
+before the first comparison give success $1-2^{-r}$. Thus a fresh
+complete attempt of mean cost $\mu_N$, producing a nonzero useful
+projection with probability $\sigma_N$, has restart bound
+$2\mu_N/\sigma_N$. The arithmetic task is to bound this paid ratio
+for an actual source of blocks or helper classes.
+
+The [construction and cost proof](../notes/pooled-quadratic-blocks.md)
+give every denominator and projection explicitly.
+The [Lean proofs](../notes/pooled-quadratic-formalization.md)
+check the two-sign identities, pooled root reconstruction and exact
+rank formulas.

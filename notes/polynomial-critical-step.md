@@ -1,5 +1,17 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+Independent fields can now [share their rational squareclasses](pooled-quadratic-blocks.md).
+The polynomial procedure normalizes every descended row to an integer
+unit twist, pools those twists and the public discriminants, and computes
+the exact useful projection of the kernel. With $w$ row directions,
+helper span $D$ and total span $A$, its dimension is $w+\dim D-\dim A$
+for independent original seeds. Acquiring a unit helper discriminant
+with a public root and class in $A\setminus D$ is a precise sufficient
+next move. If a fresh complete attempt has mean cost $\mu_N$ and
+probability $\sigma_N$ of a nonzero useful output, the saved-root law
+gives expected work at most $2\mu_N/\sigma_N$. Both quantities include
+all block proposals, rejected gates and shared matrix work.
+
 For supplied elements in one quadratic field, the
 [complete square-class kernel](quadratic-squareclass-kernel.md) is now
 acquired in polynomial bit work by two rational square-class calculations.

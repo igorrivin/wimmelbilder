@@ -1,5 +1,17 @@
 # Critical path to unconditional classical semiprime factoring
 
+The next shared operation is [pooling independent quadratic blocks](pooled-quadratic-blocks.md).
+Integral norm descent supplies an integer unit twist and its public
+twisted root for each row. One rational matrix then combines all blocks,
+with no need to construct a common number field. Its useful dimension
+is exactly $w+\dim D-\dim A$ for independent original seeds, where
+$D$ is the helper span and $A$ the span of all columns. A unit helper
+discriminant with an acquired public root and class in $A\setminus D$
+increases that dimension by one. This gives a concrete arithmetic acquisition
+target whose complete proposal cost and occurrence probability must be
+bounded together. The [Lean proofs](pooled-quadratic-formalization.md)
+check the actual rank and root identities.
+
 The [complete quadratic square-class kernel](quadratic-squareclass-kernel.md)
 is now obtained by two rational kernel calculations with polynomial
 written-input cost. Its [Lean formulation](quadratic-squareclass-kernel-formalization.md)
