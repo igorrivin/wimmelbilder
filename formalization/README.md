@@ -2605,7 +2605,18 @@ CRT source, signature, probability and bit work. The source preserves
 one complete private root fiber; its two units have zero useful
 kernel incidence on that one fiber.
 
-The library now has 358 theorem-bearing modules
+[AngularClusterSampling](Wimmelbilder/AngularClusterSampling.lean)
+proves thirteen finite statements for the capped angular sampler:
+actual occupancy and point-fiber sums, low-density and small-cell mass
+bounds, quarter good-cell mass, and remaining distinct-point density.
+The [scope note](../notes/angular-cluster-formalization.md) separates
+these from the ordinary exact polygon draws, capped random process,
+successful-batch law, determinant bounds and bit costs. The sampler
+acquires many points in one narrow cell under a supplied density
+promise. Compatible field values and new independent saved-root
+incidences remain separate source requirements.
+
+The library now has 359 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

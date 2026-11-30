@@ -33628,3 +33628,72 @@ give the complete ordinary arguments. The
 check the finite separation bound, literal cubic formulas and trace
 divisibility. The next common-field construction must satisfy both
 the geometric conditions and independent original seed incidence.
+
+## 407. A paid angular batch with small determinant quotients
+
+Let $`\Omega`$ be one finite geometric point set of size $`T`$,
+and $`E\subseteq\Omega`$ one fixed eligible subset of size
+$`A\ge\delta_0T`$. Supply exact uniform geometric draws from
+$`\Omega`$ and its selected angular cells. If there are at most
+$`J`$ cells and $`\delta_0T\ge8mJ`$, a finite capped epoch
+acquires $`m`$ distinct eligible points in one cell with probability
+at least $`1/16`$.
+
+The selector is the first eligible point among
+$`\lceil2/\delta_0\rceil`$ global proposals. Discard that point
+after retaining its cell. In a cell with occupancies $`M_j,A_j`$,
+make at most $`\lceil8m/\delta_0\rceil`$ local proposals, accepting
+only new eligible points. Low-density cells consume at most half
+the eligible mass, and cells with $`A_j\lt2m`$ consume at most
+one quarter. Thus the selector finds a good cell with conditional
+probability at least one quarter. The two Markov cap bounds each
+give probability at least one half.
+
+If every proposal has uniform conditional mean work $`\mu`$,
+fresh repetitions on a promised good environment cost at most
+$`192\mu m/\delta_0`$ in complete mean. Without the density
+promise the finite epoch still returns a batch or FAIL; it does
+not wait indefinitely at a selected cell.
+
+For $`\Omega`$ a constant-facet polygon in
+$`a\equiv sb\bmod\ell`$, its exact cell draws use signed
+Euclidean floor sums and rank unranking. Only the selected cell
+is counted. No list of angular bins or numerical-size lattice
+table is expanded.
+
+Suppose $`0\le a/b\lt1`$, $`b\le c_bV`$ and
+$`T\ge c_TV^2/\ell`$. When $`\delta_0T\ge16m`$, choose
+
+$$
+                  J=\left\lfloor\frac{\delta_0T}{8m}\right\rfloor.
+$$
+
+Primitive distinct returned points then have nonzero determinants
+with the acquired bound
+
+$$
+ 0\lt\frac{|a_i b_j-a_j b_i|}{\ell}
+          \le\frac{16c_b^2}{c_T}\frac m{\delta_0}.
+$$
+
+All these quotient factorizations have additional work polynomial
+in $`m,\delta_0^{-1}`$. In particular they require no auxiliary
+factorer when those two parameters are polynomial in $`n`$.
+The same rational eligibility and uniform operand caps of the
+supplied point rectangle are retained. No smoothness estimate
+inside individual thin strips is needed.
+
+The successful ordered tuple is uniform without replacement
+conditional on its cell. If $`p_j`$ denotes the local cap's success
+probability, the final cell weights are proportional to $`A_jp_j`$.
+This is a new acquired correlated law. It does not prescribe
+$`F(P_i)`$, transfer a density between different seed-dependent
+eligible sets, or create independent original private roots.
+Those arithmetic source-composition requirements remain separate.
+
+The [ordinary algorithm](../notes/angular-cluster-point-source.md)
+gives the exact law, floor-sum construction, all failed work and
+the conditional rational-source specialization. Its
+[thirteen Lean statements](../notes/angular-cluster-formalization.md)
+derive the actual point-fiber and occupancy estimates. Probability,
+geometry and bit work remain ordinary proofs.

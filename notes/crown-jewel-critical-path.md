@@ -1,5 +1,17 @@
 # Critical path to unconditional classical semiprime factoring
 
+The [angular batch](angular-cluster-point-source.md) now acquires many
+distinct points in one narrow cell at $`O(m/\delta_0)`$ geometric
+proposals under the fixed eligible set's actual density promise.
+The computed cell count gives $`|D_{ij}|/\ell\le C m/\delta_0`$,
+so all quotient factor records are polynomial when $`m,\delta_0^{-1}`$
+are polynomial. This changes the acquired point geometry without a
+thin-strip smoothness estimate. The next compiler still needs compatible
+common values and independent original seed incidences; this batch
+does not supply either by changing the eligibility predicate. The
+[thirteen finite Lean claims](angular-cluster-formalization.md) check
+the occupancy and actual point-fiber estimates.
+
 The next joint source must control both point geometry and original
 seed incidence. The [real-center bound](real-center-point-bound.md)
 requires $`M\ge(V\delta/2)^d`$ for $`(d+3)/2`$ common bounded

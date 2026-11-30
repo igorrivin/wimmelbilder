@@ -1,5 +1,15 @@
 # The remaining proof obligations for unconditional factoring
 
+The [capped angular sampler](angular-cluster-point-source.md) now pays
+for many clustered rational points, including exact geometric draws,
+failed proposals and full small determinant-quotient records. Its
+$`192\mu m/\delta_0`$ mean and $`|D_{ij}|/\ell\le C m/\delta_0`$
+bound apply to one fixed eligible set under its supplied density
+promise. The next obligation is a common-field value compiler and an
+independent original-seed coupling for that actual returned law.
+Neither density for a different exact-value predicate nor new private
+root choices follow from this geometric acquisition theorem.
+
 A common-field point construction has two explicit obligations.
 Its coordinates must satisfy the
 [real-center value bound](real-center-point-bound.md), and its

@@ -1,5 +1,15 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+An actual [angular point batch](angular-cluster-point-source.md) now
+keeps the rational predicate and operand cap while acquiring $`m`$
+points in one narrow cell. Its complete conditional mean is at most
+$`192\mu m/\delta_0`$; every determinant quotient is at most
+$`C m/\delta_0`$ and is completely factored at polynomial additional
+cost in those parameters. This resolves a point-stage operation.
+The remaining composition must prescribe compatible field values and
+retain enough independent original seed directions. The proof uses
+one fixed eligible set and does not change it to an exact Thue equation.
+
 The common-field route now has an exact geometric test and an
 explicit compatibility construction. The
 [separated-point inequality](real-center-point-bound.md) prevents

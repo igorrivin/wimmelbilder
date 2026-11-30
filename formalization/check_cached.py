@@ -369,6 +369,7 @@ MODULES = (
     'OddTensorSquareKernel',
     'RealCenterValueBound',
     'PrimeTargetCubic',
+    'AngularClusterSampling',
 )
 
 
