@@ -2535,7 +2535,17 @@ control, analytic prime supply and expected bit-cost theorem. Supplied
 atoms of sufficiently slowly growing degree can be read within the
 slowly growing target budget; a useful source relation is still needed.
 
-The library now has 349 theorem-bearing modules
+[FlexiblePointParameters](Wimmelbilder/FlexiblePointParameters.lean)
+proves three finite bounds for the degree-flexible point source:
+the actual adaptive minimum cutoff has its two dyadic upper bounds;
+integer exponent bounds imply its lower sampling guard; and the
+literal degree-dependent floor gives the operand cap
+$`8\lfloor n/d\rfloor`$. The
+[scope note](../notes/flexible-point-formalization.md) separates these
+integer statements from the ordinary source law, analytic supply,
+expected work and shared-field composition question.
+
+The library now has 350 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

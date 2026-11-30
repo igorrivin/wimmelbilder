@@ -33265,3 +33265,94 @@ It does not formalize the analytic estimates or the complete machine
 cost. The theorem still requires acquired atoms, a retained private-root
 law, legal specialization and a useful-parity probability for factoring.
 No complete factoring exponent improves here.
+
+## 402. A flexible degree and smaller auxiliary factorization inputs
+
+For an odd composite $`N`$, let $`n=\mathrm{bitlength}(N)`$ and
+$`m_b=\mathrm{bitlength}(n)`$.
+Fix a polynomial-time computable odd schedule $`d=d(n)`$ with
+$`d\to\infty`$ and $`d^2m_b=o(n)`$. If $`A`$ is a correct complete
+integer factorer with uniform expected-work bound $`\overline T_A`$,
+there is a source-or-factor operation with complete expected cost
+
+$$
+ P_d(n)\left(1+\overline T_A\left(8\left\lfloor n/d\right\rfloor\right)\right).
+$$
+
+It returns a proper factor, or one eligible rational point with its
+factor records and a newly sampled field with one fully factored
+smooth value. The polynomial is fixed by the chosen schedule. No
+fallback calls $`A`$ on the original input.
+
+Keep $`\kappa=4504`$, and set
+
+$$
+ e_0=\left\lfloor\frac{n-5}{9008d}\right\rfloor-1,\quad
+ Y_0=2^{e_0},\quad B=Y_0/2,\quad V=Y_0^6,\quad
+ M=\lfloor N^{1/d}\rfloor.
+$$
+
+For a top prime $`p\in(Y_0,2Y_0]`$, the rational construction factors
+only $`b`$ and $`(rb-Qa)/p`$. Every rejected call obeys the same
+$`8\lfloor n/d\rfloor`$ bit bound. Increasing the cutoff to $`B`$
+keeps the rational smoothness parameter bounded:
+
+$$
+          \frac{\log(MV/p)}{\log B}\longrightarrow2\kappa+5.
+$$
+
+The direct interval estimate and the whole-box environment estimate
+therefore give polynomial expected rational acquisition. A finite
+proposal cap pays bad environments without assuming they can be
+recognized. Prime tests and all failed factorer calls are included.
+
+The coefficient heights must be recomputed at this degree. With
+$`E=2^{d^2m_b}`$, $`W=M^2V^2E^4`$ and
+$`H=2^{d+20}d^{10}WE^4`$, the actual estimate is
+
+$$
+ \log_2H=\left(2+\frac6\kappa\right)\frac nd
+                 +8d^2m_b+O(d+\log d)=o(n).
+$$
+
+Explicit integer guards consequently keep the relevant coefficients
+and content below $`N`$. The parity polynomial is acquired by uniform
+monic proposals over $`\mathbb F_2`$ and exact irreducibility tests,
+with mean at most $`2d`$ proposals. No exponential enumeration in
+the degree is retained.
+
+For the actual central endpoint $`X`$, put
+$`k_X=\mathrm{bitlength}(X)`$, $`h_X=\mathrm{bitlength}(k_X)`$, and
+
+$$
+       y(P)=2^{\min\{e_0-1,\lfloor(k_X-1)/h_X\rfloor\}}.
+$$
+
+The guards $`k_X^4\le y(P)`$ and $`y(P)^{h_X}\le X`$ eventually
+hold uniformly over the point box. The exact factored-shell sampler
+then has polynomial expected work. Keep the point fixed through all
+coefficient restarts. Conditional on the acquired environment, parity
+polynomial, and retained point, the returned raw form has exactly their coefficient
+law conditioned on its central value being odd and $`y(P)`$-smooth.
+This event may be smaller than the full $`B`$-smooth shell.
+
+The derivative rejection is bounded using the final free coefficient
+index, whose increment changes the derivative by a unit. Its finite
+guard gives rejection probability at most one half on every admitted
+input. Advance an independent trial divisor only between whole attempts
+to cover finitely many exceptional sizes without changing a retained
+point's proposal law. Summing conditional attempt costs proves the
+displayed expected-work bound.
+
+The [full source proof](../notes/degree-flexible-planted-point.md)
+gives the guards, exact laws and all rejected work.
+The [three Lean statements](../notes/flexible-point-formalization.md)
+check the adaptive cutoff and the literal floor operand bound.
+The analytic and expected-work arguments are ordinary proofs.
+
+This operation chooses a new field after the point. It does not
+acquire a useful batch in a fixed field. The retained sufficient
+shared-rank budget still contains $`B=\exp(\Theta(n/d))`$ rows;
+this is a cost in that proof, not a lower bound on other methods.
+Lowering the complete factoring exponent requires a source composition
+which also reduces that cost.

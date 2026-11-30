@@ -347,3 +347,4 @@ import Wimmelbilder.BalancedBlockSource
 import Wimmelbilder.NormSimpleRoot
 import Wimmelbilder.OddNormSquareDescent
 import Wimmelbilder.AdaptiveCharacterKernel
+import Wimmelbilder.FlexiblePointParameters

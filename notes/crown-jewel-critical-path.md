@@ -9,6 +9,19 @@ costs; fixed-round improvements with uncontrolled constants do not
 instantiate that criterion.
 
 The [complete number-field reader](number-field-square-kernel.md)
+is now complemented by a
+[degree-flexible one-point source](degree-flexible-planted-point.md).
+For a fixed polynomial-time computable odd schedule $`d\to\infty`$
+with $`d^2\mathrm{bitlength}(n)=o(n)`$, the latter costs
+$`P_d(n)(1+\overline T_A(8\lfloor n/d\rfloor))`$ in complete mean.
+The larger rational cutoff and adaptive algebraic shell are acquired
+operations. Each point still receives a newly sampled field. The next
+operation must acquire useful points together in one field, or reduce
+their terminal squareclass support; the retained sufficient row budget
+still contains $`\exp(\Theta(n/d))`$. Optional factor records alone
+do not change that source probability.
+
+The complete reader
 now acquires the entire binary square-product kernel of supplied atoms,
 with exact roots and no subset enumeration. For degree $`D`$, written
 field/atom bounds $`A,B`$, $`k`$ atoms and $`s=v_2(D)`$, complete expected

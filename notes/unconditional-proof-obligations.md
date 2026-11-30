@@ -1,5 +1,15 @@
 # The remaining proof obligations for unconditional factoring
 
+The [flexible point-source theorem](degree-flexible-planted-point.md)
+now pays a genuine smaller-input operation:
+$`P_d(n)(1+\overline T_A(8\lfloor n/d\rfloor))`$ expected work for a
+factor or one new field record. Here $`d`$ is a fixed polynomial-time
+computable odd schedule tending to infinity with
+$`d^2\mathrm{bitlength}(n)=o(n)`$. A complete bootstrap must also
+acquire enough useful relations together, without reintroducing the
+retained sufficient $`\exp(\Theta(n/d))`$ row budget. The source's
+one-point conditional law does not imply that shared-field assertion.
+
 The [complete number-field square-kernel theorem](number-field-square-kernel.md)
 now supplies the reader for arbitrary acquired atoms: in degree $`D`$,
 with written bounds $`A,B`$, $`k`$ atoms and $`s=v_2(D)`$, its complete

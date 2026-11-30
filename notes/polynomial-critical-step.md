@@ -8,6 +8,17 @@ The arithmetic task is to acquire such a reduction, including
 its common relation structure and every child it creates.
 
 The [entire square kernel](number-field-square-kernel.md) can now be
+combined with a more flexible acquired component:
+[one point and its newly sampled field](degree-flexible-planted-point.md)
+cost $`P_d(n)(1+\overline T_A(8\lfloor n/d\rfloor))`$ for any fixed
+polynomial-time computable odd $`d\to\infty`$ with
+$`d^2\mathrm{bitlength}(n)=o(n)`$. All rejected calls have the same
+operand bound. The construction changes the field after the point;
+it does not supply repeated useful rows in a common field. That
+composition, including the remaining support budget, is the next
+arithmetic operation needed for a complete exponent transfer.
+
+The entire square kernel can be
 acquired for any supplied number field, with exact basis roots and
 complete expected work
 $`\mathrm{poly}(D!,A,B,k+1)[C(k+s+2)]^{O(s)}`$, where $`s=v_2(D)`$.

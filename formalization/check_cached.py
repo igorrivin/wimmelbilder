@@ -360,6 +360,7 @@ MODULES = (
     'NormSimpleRoot',
     'OddNormSquareDescent',
     'AdaptiveCharacterKernel',
+    'FlexiblePointParameters',
 )
 
 

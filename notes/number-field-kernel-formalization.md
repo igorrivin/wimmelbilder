@@ -144,9 +144,9 @@ receipts, can be run locally with
 python3 formalization/check_cached.py \
   --lean /Users/sasha/rumor/round13_sources/lean-4.35.0-darwin_aarch64/bin/lean \
   --packages /Users/sasha/rumor/round13_sources/IsaacRudich-SubexponentialDeterministicFactoring-c91cc3f/.lake/packages \
+  --dependency-overlay .lake/odd-norm-overlay \
   --dependency-overlay .lake/quadratic-deficit-overlay \
-  --dependency-overlay .lake/derivative-overlay \
-  --dependency-overlay .lake/odd-norm-overlay
+  --dependency-overlay .lake/derivative-overlay
 ```
 
 These cache locations are local configuration, not new dependency pins.
