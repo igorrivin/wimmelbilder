@@ -363,6 +363,7 @@ MODULES = (
     'FlexiblePointParameters',
     'ConicClusterSource',
     'ClusteredSquareIdeal',
+    'CubicConicUnitParity',
 )
 
 

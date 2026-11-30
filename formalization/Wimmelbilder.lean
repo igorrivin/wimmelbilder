@@ -350,3 +350,4 @@ import Wimmelbilder.AdaptiveCharacterKernel
 import Wimmelbilder.FlexiblePointParameters
 import Wimmelbilder.ConicClusterSource
 import Wimmelbilder.ClusteredSquareIdeal
+import Wimmelbilder.CubicConicUnitParity

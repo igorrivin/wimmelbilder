@@ -22,6 +22,16 @@ requires a shrinking arithmetic parameter and uniform conditional
 costs; fixed-round improvements with uncontrolled constants do not
 instantiate that criterion.
 
+The [conic unit-source audit](conic-unit-source-parity.md) closes one
+specific unit-first candidate. It acquires a one-real cubic and a
+norm-one unit with a complete four-root modular fiber at polynomial
+mean work, but its supplied unit is never a field square. The exact
+integer trace equations force an even parameter, whereas this source
+uses an odd parameter. Five finite Lean statements check the identities
+and parity argument. The active joint-source task must supply another
+independent useful direction; this candidate's inverses or powers do
+not add one.
+
 The [complete number-field reader](number-field-square-kernel.md)
 is now complemented by a
 [degree-flexible one-point source](degree-flexible-planted-point.md).

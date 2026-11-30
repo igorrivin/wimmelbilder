@@ -2558,7 +2558,17 @@ degree-seven field acquisition, local arguments and bit-cost proof.
 The source retains two independent original seed incidences; a positive
 useful-kernel frequency is still needed for a complete factoring bound.
 
-The library now has 352 theorem-bearing modules
+[CubicConicUnitParity](Wimmelbilder/CubicConicUnitParity.lean)
+checks five finite statements for a conic-generated cubic: its literal
+unit inverse, the equation for the actual squared-coordinate element,
+both symmetric identities for three squared roots, the integer
+trace-parity implication, and the discriminant sign identity.
+The [working source audit](../notes/conic-unit-source-parity.md)
+supplies the ordinary source law, number-field interpretation and
+resulting zero one-row square kernel. This concerns the stated family;
+it does not exclude other modular readouts or factor exits.
+
+The library now has 353 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
