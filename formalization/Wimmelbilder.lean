@@ -374,3 +374,5 @@ import Wimmelbilder.EndpointSquareCalibration
 import Wimmelbilder.EndpointCalibrationFibers
 import Wimmelbilder.JointParameterLedger
 import Wimmelbilder.FactoredClassSource
+import Wimmelbilder.ConductorEulerBound
+import Wimmelbilder.PrimeDivisorCutoff

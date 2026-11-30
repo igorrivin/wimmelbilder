@@ -2757,7 +2757,20 @@ work. Its [formal scope](../notes/two-discriminant-class-source-formalization.md
 keeps the analytic, ideal-root, conditional-law and runtime proofs
 separate. It supplies no class-halving algorithm.
 
-The library now has 376 theorem-bearing modules
+[ConductorEulerBound](Wimmelbilder/ConductorEulerBound.lean) proves the
+finite product inequality and the positive Euler-factor lower bound
+used for an unknown conductor.
+[PrimeDivisorCutoff](Wimmelbilder/PrimeDivisorCutoff.lean) bounds the
+cardinality of an actual finite product set and then the actual set of
+distinct prime divisors. Its cutoff is computed from bit length alone.
+These four conclusions support the
+[arbitrary-order class source](../notes/all-order-class-source.md).
+The [formal scope](../notes/all-order-class-source-formalization.md)
+keeps the class-number, local-root, sampling and expected-work proofs
+separate. The source pays for arbitrary composite inputs and short
+public coefficients; it does not acquire a class half.
+
+The library now has 378 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

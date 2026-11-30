@@ -34537,3 +34537,83 @@ The source is proved for semiprimes. An independently acquired class
 half and an all-input extension are still required for a complete
 recursive factoring improvement; short coefficients alone supply
 neither.
+
+## MS417. The class source on arbitrary recursive inputs
+
+The preceding source now extends to arbitrary odd composite inputs
+after primality, perfect-power and small-factor preprocessing. It uses
+the orders of discriminants $`-\nu N`$ or $`-4\nu N`$, for
+$`\nu\in\{1,3\}`$, without finding their conductors. Repeated
+prime factors remain in the discriminant and in the eventual factor
+readout.
+
+Write $`D=f^2d`$ only in the proof. Combining the order and field
+class-number formulas cancels the unit-index correction and gives
+
+$$
+h(D)=\frac{\sqrt{|D|}}{\pi}L(1,\chi_d)
+ \prod_{\ell\mid f}\left(1-\frac{\chi_d(\ell)}{\ell}\right).
+$$
+
+For $`r`$ distinct conductor primes, the last product is at least
+$`1/(r+1)\ge1/n`$. Tatuzawa's common-parameter two-character
+argument consequently gives at least one of the two orders
+
+$$
+h(D)>\frac{\sqrt{|D|}}{160n^2}.
+$$
+
+The existing raw ideal source is valid in nonmaximal orders. It uses
+directly generated factored norms coprime to the discriminant, has
+polynomial mean cost per proposal, and gives class masses with ratio
+at most two. Redrawing the multiplier at each raw trial turns the
+class-number bound into polynomial expected acquisition work.
+
+Conductor primes require a different small-leading-coefficient count.
+The actual root multiplicities give
+
+$$
+C_D(X)\le4X(1+\log X)6^{\omega(|D|)}.
+$$
+
+Put $`b=\mathrm{bitlength}(|D|)`$ and choose the computable
+$`k=\max\{1,\lfloor(\mathrm{bitlength}(b)-1)/2\rfloor\}`$.
+Splitting prime divisors at $`2^k`$ proves
+
+$$
+\omega(|D|)\le K=2^k+\lfloor b/k\rfloor=O(b/\log b).
+$$
+
+With $`H=160n^2`$ and $`J=64H(b+1)12^K`$, retain the
+public reduced square only when
+$`a_FJ\ge\lceil\sqrt{|D|}\rceil`$. The ratio-two class law and
+$`|G_D[2]|\le2^{\omega(|D|)+1}`$ show that this removes at
+most one quarter of the good order's mass. Every retained public
+coefficient has absolute value at most $`\sqrt{|D|}J`$, hence
+bit length $`n/2+O(n/\log n)`$. The integer size check
+$`J^4\le|D|`$ gives a fixed contraction and holds eventually.
+
+The complete guarded raw rate is at least $`1/(163840n^4)`$.
+Private preparation therefore has polynomial expected work, with no
+integer factorer calls. Optional factor records of the three public
+coefficients cost at most three calls on the stated smaller inputs.
+
+In the unpreempted experiment, conditional on a public square, the
+saved half has probability ratio at most two on the entire fiber.
+Any verified half obtained independently from the public input gives
+an ambiguous class with that ratio bound. The arbitrary-order
+coprime-partition readout yields a proper factor with probability at
+least one third. Earlier factor exits can preempt by coupling.
+
+The [full proof](../notes/all-order-class-source.md) includes the
+actual source, conductor and root counts, public guard and all failed
+work. Four [Lean theorems](../notes/all-order-class-source-formalization.md)
+check the finite conductor Euler inequality and the actual
+prime-divisor cutoff. The analytic, ideal-class and probability
+arguments remain ordinary proofs.
+
+This closes the all-input source obligation left in MS416. The next
+arithmetic task is to acquire the independent class half. The
+preparation bound
+$`\mathrm{poly}(n)+3\mathcal T_A(n/2+O(n/\log n))`$
+does not itself supply a recurrence for complete factorization.

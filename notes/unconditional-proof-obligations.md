@@ -6,16 +6,16 @@ acquisition, failed work and reconstruction. Its exponent remains one
 third. The stronger targets still require the arithmetic operations
 and quantitative source estimates stated below.
 
-The [two-discriminant sampler](two-discriminant-class-source.md) removes
-the private class-source cost on a semiprime branch. It uses exact
-factored-integer generation, an explicit finite normalizer and two
-primitive characters to avoid an unidentified class-number exception.
-In the unpreempted experiment, a public-only guard preserves the root
-fiber and makes all three public coefficients short. The remaining
-class-halving step must use
-only public input, with every original-discriminant operation charged.
-The source does not extend the recursive argument to arbitrary integer
-children without a separate all-input theorem.
+The [arbitrary-order source](all-order-class-source.md) now removes
+both private class-source cost and the semiprime-only restriction on
+that source. It uses unknown-conductor quadratic orders, exact factored
+norm generation and two primitive characters. Its public guard gives
+$`n/2+O(n/\log n)`$-bit coefficients while preserving the complete
+unpreempted class-half fiber with probability ratio at most two.
+The remaining operation is an independently acquired class half;
+original-discriminant work and complete recursive completion must be
+charged. The smaller coefficient inputs alone are not a factoring
+recurrence.
 
 The [rational square-unit family](endpoint-rational-square-calibration.md)
 has a proved global square and a constant-density set of admitted input

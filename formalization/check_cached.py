@@ -387,6 +387,8 @@ MODULES = (
     'EndpointCalibrationFibers',
     'JointParameterLedger',
     'FactoredClassSource',
+    'ConductorEulerBound',
+    'PrimeDivisorCutoff',
 )
 
 

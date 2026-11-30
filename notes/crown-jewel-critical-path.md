@@ -7,19 +7,19 @@ recursive calls and the original reconstruction. It improves the
 leading constant; lowering the growth exponent remains the active
 arithmetic target below.
 
-The [two-discriminant class source](two-discriminant-class-source.md)
-now pays for private class preparation in polynomial expected work,
-without a factoring subroutine. In its unpreempted experiment, the
-public square retains the complete class-square ambiguity, and a public
-guard bounds all three displayed
-coefficients by $`\sqrt{|D|}\,n^6`$. Optional coefficient factor records
-therefore require only three $`n/2+O(\log n)`$-bit calls after source
-completion. The next operation is an independently acquired class half.
-The inspected conic constructions still require data at the original
-discriminant;
-the short coefficients alone do not supply that operation. This source
-is proved for semiprimes, so a general recursive factorer also needs an
-all-input extension.
+The [class source on arbitrary inputs](all-order-class-source.md)
+now has polynomial expected preparation work, without factoring the
+input or its conductor. In its unpreempted experiment, each public
+square retains the full class-half fiber with probability ratio at
+most two. A public guard makes every displayed coefficient
+$`n/2+O(n/\log n)`$ bits. Optional complete coefficient records need
+only three calls at that size after source completion. The
+[semiprime source](two-discriminant-class-source.md) retains its sharper
+$`n/2+O(\log n)`$ cap and exact uniform fibers.
+The next operation is an independently acquired class half, with its
+complete cost charged. The inspected conic constructions still need
+original-discriminant data; the source and its coefficient factorizations
+do not yet acquire that operation.
 
 The [rationally calibrated square-unit family](endpoint-rational-square-calibration.md)
 now supplies an explicit global square, rather than only eligible unit
