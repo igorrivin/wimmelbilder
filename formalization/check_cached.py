@@ -326,6 +326,8 @@ MODULES = (
     'PrimeAnchorWitness',
     'ConicCubicSource',
     'ManyAnchorCubic',
+    'JointSquareFeedback',
+    'OddAnnihilatorCertificate',
 )
 
 

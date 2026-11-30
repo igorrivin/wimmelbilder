@@ -2323,7 +2323,20 @@ supplies the extra divisibility step for four anchors; interpolation,
 field norms, source laws, the three-unit reader and all bit costs
 remain ordinary proofs.
 
-The library now has 315 theorem-bearing modules
+[JointSquareFeedback](Wimmelbilder/JointSquareFeedback.lean)
+checks the three literal square corrections with one common
+translation and proves preservation of their pairwise differences.
+The [scope note](../notes/joint-square-feedback-formalization.md)
+separates these ring identities from the ordinary distribution and
+probability arguments.
+
+[OddAnnihilatorCertificate](Wimmelbilder/OddAnnihilatorCertificate.lean)
+checks the prescribed curve point and the square identity for its
+doubling formula. Its
+[scope note](../notes/odd-annihilator-certificate-formalization.md)
+keeps odd-annihilator acquisition and the probability law separate.
+
+The library now has 317 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

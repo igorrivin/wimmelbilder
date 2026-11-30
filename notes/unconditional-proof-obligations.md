@@ -7,6 +7,26 @@ The unconditional polynomial expected factoring theorem is not yet proved.
 The [detailed critical path](crown-jewel-critical-path.md) retains
 the earlier alternatives and their derivations.
 
+The minimal certificate is public $(e,d)$ with some odd $e_i$ and
+$d^2=\prod_iR_i^{e_i}$, preserving the complete conditional private
+root fibers. Polynomial bit lengths suffice for its verification
+and the probability-$1/2$ comparison. Cubic interpolation is a
+sufficient acquisition interface, not a necessary step in the endpoint.
+The [joint-feedback bound](joint-feedback-degree-bound.md) now
+excludes polynomial-size predetermined menus of polynomial-degree rational corrections as a
+frequent source of polynomially bounded odd relations under the
+specified independent and prime-batch laws. The explicitly iterated
+elliptic map lies outside that degree scope, but still needs a
+proved rate for its actual order events and fully charged schedule.
+
+The [odd-annihilator interface](odd-annihilator-square-certificate.md)
+now acquires a curve with a prescribed point from one saved square.
+The public odd-annihilator reader is polynomial in the scalar bit
+length and retains factor probability $1/2$. What remains unpaid
+is acquisition of a verified odd annihilator at a useful joint rate.
+The constant-probability nonsingularity gate does not imply a
+constant probability of odd order or smooth order.
+
 The current common-field interface now requires three norm-one
 units in any cubic, rather than two units in a one-real cubic.
 The [elementary reader and four-anchor test](three-seed-cubic-interface.md)

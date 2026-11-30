@@ -31439,3 +31439,147 @@ gives finite guards, populations, caps and the complete
 conditioning calculation. The next source must change the
 joint law of the actual images while passing the integral
 and modular compatibility tests.
+
+## 381. Joint feedback is constrained by its degree
+
+Allow all three public square corrections to depend on all three
+input images. Write $Y_i=X_i(P_i/Q_i)^2$, where the polynomials
+$P_i,Q_i$ have total degree at most $D$ and all evaluated factors
+are units. Fix these polynomials before drawing this input tuple;
+their evaluations may use every coordinate. The corrected saved roots retain their complete
+independent fibers, even though the public outputs are dependent.
+
+For a relation vector $e$ with $|e_i|\le E$ and some odd entry,
+clearing the denominators in $\prod_iY_i^{e_i}=1$ gives a polynomial
+of degree at most $\delta=3E(2D+1)$. It is nonzero over each
+prime factor: at a variable with odd exponent, the valuation of
+$\prod_iX_i^{e_i}(P_i/Q_i)^{2e_i}$ is odd, whereas the valuation
+of one is zero. A product-grid root count on independent uniform
+quadratic residues therefore gives probability at most
+$4\delta^2/\varphi(N)$ for this relation. Taking the union over
+the exponent box yields
+
+$$
+ \Pr(\text{an admitted odd relation})
+       \le \min\left(1,\frac{2^{11}E^5(2D+1)^2}{N}\right).
+$$
+
+A fixed menu of $M_0$ maps adds a factor $M_0$. The reference
+three-row prime sampler adds at most $8L^3$, where $L$ is its
+raw proposal cap per row. To see this, expose all three proposal
+arrays before testing them. A returned tuple occupies one of
+$L^3$ index triples, each governed by the original square law
+on its unit branch. Average over the denominator first, then
+divide by the epoch completion probability, at least $1/8$.
+This pays the rejection bias without assigning a uniform law
+to the returned prime coordinates.
+
+Thus polynomial degree, menu size, proposal cap and relation bounds still
+give inverse-exponential admission in the bit length, even with
+joint feedback. This is a statement about these specified maps
+and source laws. Polynomial execution time permits much larger
+algebraic degree and many more rational branches.
+
+There is an explicit example of that distinction. For
+$s_1=R_1+R_2+R_3$, $s_2=R_1R_2+R_1R_3+R_2R_3$,
+$s_3=R_1R_2R_3$, put
+
+$$
+ C=4s_1s_3-s_2^2,\qquad
+ P_i=R_i^2(R_j-R_k)^2+2s_3(R_j+R_k)-3R_j^2R_k^2.
+$$
+
+On the unit gates the three corrections give the same translation,
+
+$$
+ R_i'=R_i(P_i/C)^2=R_i+T,\qquad
+ T=\frac{8s_3(s_2^3-4s_1s_2s_3+8s_3^2)}{C^2}.
+$$
+
+These identities and preservation of all pairwise differences are
+[Lean-checked](../notes/joint-square-feedback-formalization.md).
+The iterated map is elliptic tripling in translated coordinates.
+For this interpretation, require all three pairwise differences
+to be units, so the local curves are nonsingular.
+For fresh uniform squares, condition on their two differences.
+The resulting point is uniform on $H\setminus J$, where
+$H=2E(\mathbb F_\ell)$ and $J=H[2]$. If
+$g_t$ is the kernel size of multiplication by $3^t$ on $H$,
+the exact cumulative local gate-hit probability is
+
+$$
+                         \frac{|J|(g_t-1)}{|H|-|J|}.
+$$
+
+Every retained output is uniform on $3^tH\setminus J$.
+Iteration exhausts the $3$-primary subgroup; successive steps
+are not fresh trials with a fixed success probability.
+The [complete feedback proof](../notes/joint-feedback-degree-bound.md)
+also gives the actual weighted curve distribution and a first-hit
+formula across both prime factors. A useful lower bound for a
+paid curve and exponent schedule remains the positive estimate
+needed by this branch.
+
+## 382. An odd point annihilator gives a public square root
+
+There is a simpler sufficient certificate than a common cubic.
+For public square images $R_i=h_i^2$, acquire public integers
+$e_i$, with some $e_i$ odd, and a unit $d$ satisfying
+$d^2=\prod_iR_i^{e_i}$. If the saved roots retain their complete
+conditional independent fibers, $d^{-1}\prod_i h_i^{e_i}$ is
+uniform on the four roots of one. One gcd then succeeds with
+probability $1/2$. Binary powering requires polynomial bit
+lengths for the exponents, not polynomial numerical magnitudes.
+
+One saved square already permits a concrete implementation of
+this interface from an odd elliptic annihilator. After trial
+division by two and three, fix a unit square $R=h^2$. Choose
+public $A$ uniformly modulo $N$ and set
+
+$$
+ B=R^{-1}-R^2-AR,\qquad
+ E_A:\ y^2=x^3+Ax^2+Bx,\qquad P=(R,1).
+$$
+
+The coefficient equation places $P$ on the curve. At either
+prime, $B=0$ excludes at most one value of $A$, and
+$A^2-4B=(A+2R)^2-4R^{-1}=0$ excludes at most two.
+The nonsingularity gate therefore has probability at least
+$(1-3/p)(1-3/q)\ge4/25$. Curve acquisition has polynomial
+expected work and preserves the four saved-root choices.
+
+Now acquire and verify a positive odd integer $m$ with
+$[m]P=O$. Scalar multiplication uses actual gcd tests before
+every inverse; a proper gcd is an earlier factor exit.
+On the verified no-factor branch, put
+$Q=[(m+1)/2]P=(u,v)$. Then $[2]Q=P$ at both primes, so
+$Q$ is finite and $v$ is a unit. The literal doubling identity is
+
+$$
+ (3u^2+2Au+B)^2-4(u^3+Au^2+Bu)(A+2u)=(u^2-B)^2.
+$$
+
+Consequently
+
+$$
+                   d=\frac{u^2-B}{2v},\qquad d^2=R\pmod N.
+$$
+
+The prescribed-point and doubling identities are
+[Lean-checked](../notes/odd-annihilator-certificate-formalization.md).
+All choices leading to $d$ are public, so comparison with the
+saved $h$ gives the exact factor probability $1/2$.
+Verification and readout cost $O((1+\mathrm{bitlength}(m))n^3)$
+bit operations with conservative arithmetic. The
+[complete argument](../notes/odd-annihilator-square-certificate.md)
+specifies the scalar algorithm, both-prime verification and all
+source conditioning.
+
+This closes curve acquisition and readout for the new interface.
+It does not acquire the odd annihilator. If complete attempts
+cost mean $\mu_N$ and reach a verified odd annihilator with
+probability $\rho_N>0$, their expected factoring work is at most
+$2\mu_N/\rho_N$, including all rejected candidates. Bounding this
+ratio for an actual public annihilator procedure is the remaining
+positive estimate. Nonsingularity alone supplies no odd-order or
+smooth-order probability.

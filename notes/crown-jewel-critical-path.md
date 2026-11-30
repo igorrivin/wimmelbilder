@@ -1,5 +1,32 @@
 # Critical path to unconditional classical semiprime factoring
 
+The shortest endpoint is a public square-root certificate for an
+odd-incidence product of saved squares, with their full conditional
+private fibers retained. The [focused roadmap](polynomial-critical-step.md)
+states this interface directly; it permits exponents of polynomial
+bit length and does not require a cubic field.
+
+The [one-seed odd-annihilator construction](odd-annihilator-square-certificate.md)
+provides a concrete sufficient target. Its coefficient feedback
+acquires a curve and a known point in polynomial expected work.
+A verified odd point annihilator gives a public square root by
+doubling, then factor probability $1/2$. The next acquisition
+estimate must pay every attempted annihilator and bound the rate
+at which one annihilates the point at both primes; earlier gcd
+exits are additional successes.
+
+The new [joint-feedback theorem](joint-feedback-degree-bound.md)
+excludes fixed polynomial-degree rational square corrections, or
+a polynomial-size menu fixed before the input tuple, from the
+independent or capped-prime input law as a frequent source of
+polynomially bounded odd relations. It allows joint dependence
+on every input coordinate. Short circuits of large degree and
+genuinely different acquired source laws remain outside its scope.
+The explicit elliptic iteration has such a short circuit, but its
+exact group law reduces the next question to a paid order-frequency
+estimate. Repeated tripling alone only saturates one primary subgroup.
+No complete factoring bound changes at this stage.
+
 The current cubic target uses
 [three complete seeds and four anchors](three-seed-cubic-interface.md).
 Three norm-one units give an exact odd relation in polynomial

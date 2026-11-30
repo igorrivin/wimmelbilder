@@ -1,5 +1,50 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+The endpoint can be stated without a number field. For saved
+$h_i^2=R_i$, publicly acquire a unit $d$ and integer exponents $e_i$
+with some $e_i$ odd such that
+
+$$
+                         d^2=\prod_iR_i^{e_i}\pmod N.
+$$
+
+Conditional on the complete public transcript, the saved roots must
+still be uniform on their full independent fibers. Then
+$d^{-1}\prod_i h_i^{e_i}$ is uniform on the four roots of one,
+and one gcd gives a factor with probability $1/2$. Only the
+**bit lengths** of the exponents need to be polynomial. A cubic
+unit construction is one sufficient way to acquire this certificate.
+The required estimate is complete attempt mean divided by certificate
+probability, $\mu_N/s_N\le n^{O(1)}$.
+
+A concrete version now uses just one saved square:
+[acquire an odd point annihilator](odd-annihilator-square-certificate.md).
+For public $R=h^2$, choose $A$ and set
+$B=R^{-1}-R^2-AR$, so $P=(R,1)$ lies on
+$y^2=x^3+Ax^2+Bx$. Nonsingularity costs constant expected
+attempts. A verified public odd $m$ with $[m]P=O$ gives
+$Q=[(m+1)/2]P$ and the public root
+$(x(Q)^2-B)/(2y(Q))$ of $R$. Curve construction and this
+reader are paid; acquisition of $m$, including all unsuccessful
+choices and its actual joint rate, is the next positive theorem.
+
+The [joint-feedback bound](joint-feedback-degree-bound.md) narrows
+the current search. Even corrections depending on all three input
+images have admission at most $\mathrm{poly}(n)/N$ when they use
+a polynomial-size menu of polynomial-degree rational formulas and
+seek numerically polynomial-sized odd relations. The proof also pays
+the actual prime-batch rejection law. Merely allowing dependence
+among the corrected images does not escape this bound.
+
+A short elliptic-tripling circuit does escape the degree hypothesis.
+Its common translation and invariant differences are
+[Lean-checked](joint-square-feedback-formalization.md). Its exact
+fresh-square input law, however, shows that repeated tripling only
+exhausts the $3$-primary subgroup. The next positive theorem for this
+branch must specify a public curve/exponent schedule and bound its
+paid success probability. Growing degree or counting more iterations
+does not supply that estimate.
+
 The current cubic interface is
 [three saved seeds in one cubic](three-seed-cubic-interface.md).
 It has no signature gate. Three norm-one global units have an
