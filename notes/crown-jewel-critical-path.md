@@ -1,5 +1,18 @@
 # Critical path to unconditional classical semiprime factoring
 
+The [known-square point construction](known-square-parent-lifts.md)
+now raises supplied short parent values to at least
+$`L=\lceil N^{1/d}\rceil`$ using distinct small auxiliary primes.
+It acquires primitive points and all square corrections with
+$`O(n/d+\log(m+2))`$-bit operands and polynomial expected work.
+The weights are pairwise coprime, so the points and the prescribed root
+span the entire integer lattice. This distinction matters: a common
+auxiliary base can be removed by a lattice normalization, restoring the
+old short-value bound. The remaining common-field construction must
+acquire compatible values, a useful signature and independent original
+unit incidences together. The five finite point claims are Lean-checked;
+this operation alone changes no complete factoring exponent.
+
 The [universal cubic unit source](principal-anchor-unit-compiler.md)
 now acquires one nontrivial norm-one global unit for **every** supplied
 unit residue in deterministic polynomial bit work. Its field has one real

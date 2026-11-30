@@ -1,5 +1,17 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+Known squares now give a paid way to change the rational-value scale.
+The [distinct-auxiliary construction](known-square-parent-lifts.md)
+acquires pairwise coprime values $`w_i=p_i\ell_i^{2e_i}`$ at
+scale $`\lceil N^{1/d}\rceil`$, with only
+$`O(n/d+\log(m+2))`$ bits per expanded operand. Its public square
+corrections preserve the original saved-root incidences. A shared
+auxiliary factor would normalize away; the acquired integer lattice
+here has index one. The next step is an actual common-field completion
+of these points, or another source with the same useful incidences.
+Neither compatible integer values alone nor the absence of this
+particular lattice collapse supplies the required relation rate.
+
 Acquisition of one unit is now fully paid for arbitrary input residues.
 The [direct cubic source](principal-anchor-unit-compiler.md) constructs
 a one-real cubic and a nontrivial norm-one unit with any prescribed unit

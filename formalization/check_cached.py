@@ -374,6 +374,7 @@ MODULES = (
     'CalibratedCenterBound',
     'PrincipalAnchorUnit',
     'UniversalCubicUnitSource',
+    'KnownSquareParentPoints',
 )
 
 

@@ -1,5 +1,16 @@
 # The remaining proof obligations for unconditional factoring
 
+The [known-square parent lifts](known-square-parent-lifts.md) acquire
+the larger rational values required by the calibrated test while
+retaining short expanded operands and the original private directions.
+Distinct auxiliary primes give pairwise coprime weights and a primitive
+joint lattice; using one shared auxiliary base can lose the gain under
+normalization. The point operation, prime supply and rational corrections
+are paid. The obligation is now to acquire common field values, signature
+and sufficiently many useful unit directions under one actual source law.
+No auxiliary integer factorization is used in the point operation, so
+its existence alone is not a recursive improvement in the exponent.
+
 The [universal one-unit source](principal-anchor-unit-compiler.md)
 removes single-unit acquisition from the obligations: every prescribed
 unit residue has a polynomial-bit, one-real cubic presentation with a

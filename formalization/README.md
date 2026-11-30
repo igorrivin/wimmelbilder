@@ -2642,7 +2642,18 @@ give irreducibility, signature, the actual polynomial-cost source,
 the retained private-root law and conditional readout. These two modules
 do not assert a useful square-event rate or a complete factoring bound.
 
-The library now has 363 theorem-bearing modules
+[KnownSquareParentPoints](Wimmelbilder/KnownSquareParentPoints.lean)
+checks five finite statements for parent values multiplied by known
+squares. Three parity-preserving candidates acquire the actual primitive
+point; checked coprimality of the parent and auxiliary bases gives
+pairwise coprime whole targets and determinants coprime to both targets.
+The module also checks the size bounds and the modulo-eight identity.
+The [scope note](../notes/known-square-parent-formalization.md) separates
+these from prime supply, expected bit work, preservation of original
+private fibers and the common-lattice normalization argument. Compatible
+field values and useful relations are not conclusions of this module.
+
+The library now has 364 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
