@@ -5,7 +5,9 @@ It first prescribes small exact derivatives at the retained points, then
 makes the defining polynomial positive on the entire real line. The
 result is a newly constructed totally complex field with the same
 integer record values and public modular images. Both later box norms
-and the existing carry probes retain their smaller-input bounds.
+and the existing carry probes retain their smaller-input bounds. A
+two-term positive weight keeps the final coefficient bit length
+polylogarithmic as well.
 
 Use the primitive source's default $`B=m_b\lceil\sqrt{m_b}\rceil`$,
 $`m_b=\mathrm{bitlength}(n)`$, $`d_0=\lceil n/B\rceil`$, and
@@ -178,17 +180,17 @@ Write $`E_\varepsilon=1/\varepsilon`$ and compute
 
 $$
 B_g=\max(1,\lceil Q^d/W\rceil),\qquad
-T_{\ast} =\max(1,\max_iD_i^2,d^2H^2B_g),\qquad M_2=d^2H2^d,
+T_{\ast} =\max(1,\max_iD_i^2,d^2H^2B_g),\qquad M_2=d^2H2^{2m+2},
 $$
 
 $$
 C=\max\lbrace (T_{\ast}+M_2)(2E_\varepsilon)^{2m},
              4^{m+1}(H+1)^2\rbrace,
-\qquad f_+(T)=f(T)+2CA(T)^2(1+T^2)^k.
+\qquad f_+(T)=f(T)+2CA(T)^2(1+T^{2k}).
 $$
 
 The corresponding homogeneous degree-$`d`$ update is exactly
-$`F_+=F_c+2C(GL)^2(X^2+Y^2)^kY^2`$.
+$`F_+=F_c+2C(GL)^2(X^{2k}+Y^{2k})Y^2`$.
 These are integer computations; there is no real-root search.
 At a point zero $`z=a_i/b_i`$, put $`v=f(z)>0`$. Then
 
@@ -200,19 +202,30 @@ $$
 At the anchor zero, $`v=W/Q^d>0`$ and
 $`|f'(r/Q)|\le dH`$, so the same ratio is at most
 $`d^2H^2B_g\le T_{\ast}`$.
-On $`[-2,2]`$ we also have $`|f''|\le M_2`$.
 
 For any $`x\in[-2,2]`$, choose the nearest zero $`z`$ of $`A`$
-and put $`u=|x-z|`$. Every other zero is at distance at least
+and put $`u=|x-z|`$, $`M_x=\max(1,|x|)`$ and
+$`w_x=1+x^{2k}`$. Every point $`t`$ on the segment joining $`x`$
+and $`z\in(0,1)`$ satisfies $`|t|\le M_x\le2`$. Since
+$`d-2=2k+2m+2`$ and $`M_x^{2k}\le w_x`$, the Taylor remainder
+has the pointwise bound
+
+$$
+|f''(t)|\le d^2H M_x^{d-2}
+\le d^2H2^{2m+2}w_x=M_2w_x.
+$$
+
+Every other zero of $`A`$ is at distance at least
 $`\varepsilon/2`$ from $`x`$: otherwise the nearest-zero inequality
 and the triangle inequality would violate their separation.
 Since all integer linear leading coefficients are at least one,
 $`|A(x)|^2\ge u^2(\varepsilon/2)^{2m}`$.
-Taylor's theorem and $`|f'(z)|u\le v/2+f'(z)^2u^2/(2v)`$ yield
+Taylor's theorem, $`w_x\ge1`$ and
+$`|f'(z)|u\le v/2+f'(z)^2u^2/(2v)`$ yield
 
 $$
-f(x)\ge v/2-(T_{\ast}+M_2)u^2/2,
-\qquad f_+(x)\ge v/2+3(T_{\ast}+M_2)u^2/2\gt0.
+f(x)\ge v/2-(T_{\ast}+M_2)w_xu^2/2,
+\qquad f_+(x)\ge v/2+3(T_{\ast}+M_2)w_xu^2/2\gt0.
 $$
 
 For $`|x|\ge2`$, all zeros of $`A`$ lie in $`(0,1)`$, so
@@ -220,7 +233,7 @@ $`|A(x)|\ge(|x|/2)^h`$. Monicity and even degree give
 
 $$
 f(x)\ge |x|^{d-2}(x^2-H|x|-H),\qquad
-2CA(x)^2(1+x^2)^k\ge2C4^{-h}|x|^{d-2}.
+2CA(x)^2(1+x^{2k})\ge2C4^{-h}|x|^{d-2}.
 $$
 
 The first bracket is at least $`-H^2/4-H`$, while
@@ -258,13 +271,15 @@ ratios are global units or global squares.
 Put $`H_+=\|f_+\|_1`$. The actual coefficient bound is
 
 $$
-H_+\le H+2C(2Q)^2(2V)^{2m}2^k.
+H_+\le H+4C(2Q)^2(2V)^{2m}.
 $$
 
+Here $`\lVert 1+T^{2k}\rVert_1=2`$, including $`k=0`$.
 Eventually $`B_g\le UQ^2+1`$, since $`W\ge N`$ and
 $`Q^d\lt NUQ^2`$. Consequently
-$`\log C=O(d+\mathrm{polylog}(n))`$ and
-$`\log H_+=O(d+\mathrm{polylog}(n))=o(n)`$.
+$`\log C=O(mB+m^2\log(mn))`$ and
+$`\log H_+=O(mB+m^2\log(mn))=\mathrm{polylog}(n)`$.
+The fixed AP constant is included when using the two-prime variant.
 Every later box norm has at most
 $`(3/\kappa+o(1))n\lt n/512`$ bits. Before invoking its recursive callback,
 test the actual integer guard

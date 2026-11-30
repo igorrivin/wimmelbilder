@@ -217,19 +217,21 @@ have polynomial expected written cost. The point sampler continues to
 charge every failed epoch.
 
 The separated carries and derivative phase retain polylogarithmic
-log-height. After the proved positive correction,
+log-height. The two-term positive correction in the
+[short-derivative proof](short-jet-complex-record-source.md#4-an-explicit-positive-correction-on-the-whole-real-line)
+retains this bound in the final field:
 
 $$
 d=d_0+O(m)+o(d_0),\qquad
-\log H_+=O(d+\mathrm{polylog}(n)),\qquad
+\log H_+=O(mB+m^2\log(mn)),\qquad
 d\log_2V\le(3/\kappa+o(1))n.
 $$
 
-For the support-removal carry its degree satisfies $`\tau=O(m+1)`$,
-and
+For the support-removal carry its degree satisfies $`\tau=O(m+1)`$.
+Hence
 
 $$
-\tau d=O(nm/B)=O(n/m_b^{3/2})=o(n),\qquad
+\tau\log H_+=\mathrm{polylog}(n)=o(n),\qquad
 d\log_2(2\tau)=o(n).
 $$
 
