@@ -332,3 +332,5 @@ import Wimmelbilder.DegreeScaledLedger
 import Wimmelbilder.PlantedLinearSource
 import Wimmelbilder.RelativeSignLikelihood
 import Wimmelbilder.PlantedSubsetFiber
+import Wimmelbilder.RepresentationReuse
+import Wimmelbilder.PlantedPointParameters

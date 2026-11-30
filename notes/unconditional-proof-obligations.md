@@ -1,5 +1,26 @@
 # The remaining proof obligations for unconditional factoring
 
+The requested next improvement is a smaller $\alpha$, potentially
+through a uniform bootstrap toward $n^{O(\log^*n)}$. The
+[repeated prime-column construction](repeated-shared-prime-columns.md)
+now supplies an actual conditional source at every reached vector,
+using public square corrections and preserving its private fibers.
+Its $n^{O(k)}\mathrm{poly}(m)$ cost is proved. The
+source can instead return a verified factor when the finite column
+guards fail. A recursive
+composition must still produce a useful arithmetic contraction,
+with all branch counts, common-field requirements and retries paid.
+
+An actual [one-point transfer](planted-point-exponent-transfer.md)
+now has the uniform bound
+$P(n)(1+\overline T_A(8192\lceil\sqrt{n\,\mathrm{bitlength}(n)}\rceil))$.
+Thus an auxiliary exponent $\alpha$ gives $\alpha/2$ for this
+record generator. To obtain a complete exponent transfer, the
+records must compose into enough useful relations, with the field
+sharing and rational corrections acquired at the same cost.
+The finite parameter margins are Lean-checked; the point-source
+law and full component mean are ordinary proofs.
+
 The current [complete proved descent bound](smaller-degree-complete-descent.md)
 is $L_N[1/3,(9344/30)/(1-2^{-1/3})]$, with leading constant below 1510.
 It uses a smaller degree and a larger cutoff offset, with the actual

@@ -1,5 +1,35 @@
 # Critical path to unconditional classical semiprime factoring
 
+The current priority is an actual bootstrap lowering $\alpha$,
+rather than another optimization of the leading constant.
+The intended slowly growing bound is written directly as
+$n^{O(\log^*n)}$. Its [existing recursive criterion](log-star-shared-bootstrap.md)
+requires a shrinking arithmetic parameter and uniform conditional
+costs; fixed-round improvements with uncontrolled constants do not
+instantiate that criterion.
+
+The first smaller-input component is now proved:
+[one planted field value](planted-point-exponent-transfer.md) costs
+$P(n)(1+\overline T_A(8192\lceil\sqrt{n\,\mathrm{bitlength}(n)}\rceil))$.
+Its fixed-exponent consequence is $\alpha\mapsto\alpha/2$.
+The next construction must acquire a sufficiently large compatible
+family of these values in one shared relation structure. For a
+common field, this requires a joint coefficient source, controlled
+height and signature, and useful seed incidence after rational
+corrections. The old private-shape and base costs cannot simply be
+carried into this larger-degree schedule: their logarithms would
+grow on the square-root scale.
+
+An acquired ingredient is now
+[history-uniform prime-column refresh](repeated-shared-prime-columns.md).
+Public square corrections allow every reached vector of $k$ unit
+squares to enter the proved repeated-column source at
+$n^{O(k)}\mathrm{poly}(m)$ expected work. All original seed
+directions survive with explicit certificate pullback; a verified
+factor is an allowed alternative output outside the column guards. The next
+composition must make these choices reduce an arithmetic parameter,
+or supply enough relations in a common structure at the improved cost.
+
 The [degree-and-cutoff retuning](smaller-degree-complete-descent.md)
 lowers the strongest complete bound here to
 $L_N[1/3,(9344/30)/(1-2^{-1/3})]$, with constant between 1509 and 1510.

@@ -32215,3 +32215,153 @@ checks the actual coefficient source, likelihood extraction, and
 single/paired subset-sum fibers. It does not assert the ordinary
 CRT and variance argument or a compressed quotient algorithm.
 The complete factorization bound of Section 390 is unchanged.
+
+## 392. Reusing prime representations at a proved expected cost
+
+An acquired ratio can have many different prime coordinates. The
+source can favor such ratios without using their unknown representation
+counts. Let $\mathcal P$ be the primes in $(N/2,N)$, let
+$S=\#\mathcal P$. For nonidentity unit squares $R$, write $n_R$
+for the number of distinct prime
+pairs $(u,v)$ with $u/v=R\pmod N$. Sampling a complete accepted
+pair induces the exact law
+
+$$
+\Pr(R=r)=n_r/Z,\qquad Z=\sum_rn_r.
+$$
+
+The four square classes give $Z\ge S^2/8$ when pairs with $u=v$
+are excluded. For $I=(N-1)/2$, a fresh interval denominator
+finds another representation after conditional mean $I/n_R$.
+The actual source weights cancel this reciprocal:
+
+$$
+\mathbb E[I/n_R]
+=I\,\#\{r:n_r>0\}/Z\le64n^2.
+$$
+
+The finite prime-population guard gives $S\ge N/(8n)$.
+A half-mass set of sufficiently large fibers, capped fresh proposals
+and complete epoch restarts then acquire $m$ distinct prime pairs,
+or a verified factor, in polynomial expected work in $(n,m)$.
+The coordinate output is guaranteed under the displayed finite
+guards. The retained square root keeps its full conditional fiber.
+
+For $k$ ratios, a column has one prime denominator and $k$ prime
+numerators. Allowing coordinate coincidences gives the exact count
+
+$$
+Z=\sum_a S_a^{k+1}\ge S^{k+1}/4^k,
+$$
+
+where $S_a$ are the four prime-class populations. The same argument
+acquires $m$ distinct columns, or a verified factor, at total expected cost
+$n^{O(k)}\mathrm{poly}(m)$.
+
+This source also applies after any reached history. For supplied
+unit squares $R_i=h_i^2$, draw public multipliers $t_i$ and test
+prime columns for
+
+$$
+R'_i=R_it_i^2,\qquad h'_i=h_it_i.
+$$
+
+Each admissible column has exactly $4^k$ multiplier preimages,
+independently of the supplied vector. Thus the same acquisition
+and restart bounds hold conditionally on the old history.
+All tests use public images and public multipliers; the old root
+fibers survive. Every returned binary certificate pulls back by
+the known correction:
+
+$$
+\left(d'\big/\prod_i t_i^{b_i}\right)^2
+ =\prod_iR_i^{b_i}
+\quad\text{if}\quad
+(d')^2=\prod_i(R'_i)^{b_i}.
+$$
+
+Independent aggregate rows can therefore be refreshed with this
+same conditional guarantee. Their true incidence in the original
+seeds is retained, including the even-exponent correction when
+rows overlap.
+
+The [single-ratio proof](../notes/repeated-prime-coordinate-source.md)
+and [joint-column proof](../notes/repeated-shared-prime-columns.md)
+give explicit guards, caps and terminal output laws. The
+[Lean companion](../notes/representation-reuse-formalization.md)
+derives the finite fiber weights, cancellation, half-mass bound
+and distinct-proposal count. The stochastic source and its
+private-fiber interpretation are ordinary proofs.
+
+For $k=O(\log^*n)$ this acquired source fits
+$n^{O(\log^*n)}\mathrm{poly}(m)$ work. It supplies coordinate
+choices for the same $k$ directions. A smaller complete factoring
+exponent requires those choices to produce a useful arithmetic
+contraction or enough relations in a common structure.
+
+## 393. A uniform smaller-input bound for one planted value
+
+Let $\overline T_A(m)$ bound the mean work of a correct complete
+integer factorer on every input of at most $m$ bits. The next
+construction chooses the point before the field. Its complete
+expected work is
+
+$$
+\mathbb E W_{\rm point}(N)
+\le P(n)\bigl(1+\overline T_A(s(n))\bigr),
+\qquad
+s(n)=8192\left\lceil\sqrt{n\,m_b}\right\rceil,
+\quad m_b=\mathrm{bitlength}(n).
+$$
+
+Here $P$ is a fixed polynomial, and the schedule is independent
+of any assumed exponent for $A$. The output is either a proper
+factor of the odd composite $N$, or a rationally eligible point,
+its complete rational factor records, and a newly sampled field
+form with one fully factored smooth value.
+
+Choose $d$ to be the least odd integer at least three with
+$1801600d^2m_b\ge n$, and take $\log_2B=100dm_b$.
+The top-to-bottom cutoff then has one step. The rational
+smoothness parameter stays in a fixed bounded interval, so
+capped proposals and fresh environments acquire the point
+with polynomial expected repetitions. Both rational coordinates
+sent to $A$ have at most $s(n)$ bits. No list of primes through
+$B$ is constructed.
+
+Hold the point fixed and use the exact conditioned coefficient
+sampler to plant its algebraic value. This value arrives with
+its factorization; it is not a further call to $A$. All failed
+point proposals, factorer calls, environments and coefficient
+trials are included in the displayed mean. The fixed-point field
+law is exactly the original raw law conditioned on the specified
+central smooth-value event.
+
+Consequently, for each fixed $\alpha>0$,
+
+$$
+\overline T_A(m)\le\exp(m^{\alpha+o(1)})
+\quad\Longrightarrow\quad
+\mathbb E W_{\rm point}(N)\le\exp(n^{\alpha/2+o(1)}).
+$$
+
+The current complete bound therefore gives
+$\exp(n^{1/6+o(1)})$ for this operation. The functional inequality
+is stronger than that one consequence: it states exactly which
+smaller operands are used, with one uniform schedule.
+
+To turn this into an improvement of the complete factoring
+exponent, the acquired values must supply enough useful relations
+in a shared structure. Repeating the operation samples a new field
+each time. The old private-shape and explicit-base costs, if retained
+at this degree, have logarithms of order $\sqrt{n\log n}$.
+The next task is therefore joint value acquisition and relation
+composition, rather than formal iteration of the scalar
+$\alpha/2$ expression.
+
+The [complete point-source proof](../notes/planted-point-exponent-transfer.md)
+gives the executable guards, conditional laws and mean-work argument.
+The [Lean companion](../notes/planted-point-parameters-formalization.md)
+checks the finite parameter margins, cutoff, coordinate quotient
+bound and scalar halving identity. It does not assert the analytic
+source theorem or its unproved composition into a complete factorer.

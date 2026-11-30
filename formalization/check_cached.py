@@ -345,6 +345,8 @@ MODULES = (
     'PlantedLinearSource',
     'RelativeSignLikelihood',
     'PlantedSubsetFiber',
+    'RepresentationReuse',
+    'PlantedPointParameters',
 )
 
 

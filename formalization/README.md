@@ -2421,7 +2421,24 @@ surjectivity. The [scope note](../notes/planted-linear-source-formalization.md)
 separates these 23 finite theorems from the ordinary moment and CRT
 argument, and from the unacquired compressed quotient-rank operation.
 
-The library now has 334 theorem-bearing modules
+[RepresentationReuse](Wimmelbilder/RepresentationReuse.lean) derives
+the size-biased pushforward from actual finite fibers, the exact
+reciprocal-cost cancellation, a half-mass set of large fibers, and
+the remaining uniform-proposal mass after distinct outputs are removed.
+Its [scope note](../notes/representation-reuse-formalization.md)
+separates these four finite statements from the acquired prime-column
+sources and their expected-work analysis.
+
+[PlantedPointParameters](Wimmelbilder/PlantedPointParameters.lean) checks
+the endpoint's rational margins, its actual single-cutoff formula,
+the square-root bound on the integer coordinate quotient, and the
+scalar halving identity. The
+[scope note](../notes/planted-point-parameters-formalization.md)
+distinguishes these four finite statements from the ordinary uniform
+one-point acquisition proof. Iterating the scalar identity is not a
+proof that the record generator can replace a complete factorer.
+
+The library now has 336 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

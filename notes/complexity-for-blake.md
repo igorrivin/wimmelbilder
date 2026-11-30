@@ -5,6 +5,13 @@ the arithmetic theorem still needed from the established reductions.
 All polynomial bounds sought there are uniform in the fixed input $N$;
 only the algorithm's randomness is averaged.
 
+The active target is to lower the growth exponent $\alpha$.
+For the slower-growing intermediate target, write
+$n^{O(\log^*n)}=\exp(O(\log n\,\log^*n))$ explicitly:
+$\log^*n$ counts iterated logarithms and is not $\log\log n$.
+Fixed-parameter $L_N[\alpha,c]$ notation is retained for the
+complete bounds in the first table.
+
 The [recursive bootstrap](recursive-factorization-bootstrap.md) now gives
 the reviewed external multilevel-descent bound below. Write
 $L_N[\alpha,c]=\exp((c+o(1))(\log N)^\alpha(\log\log N)^{1-\alpha})$.
@@ -84,6 +91,8 @@ proposal with its exact rational tests, respectively.
 
 | Acquired data or mean estimate | Readout or expected-work bound |
 |---|---|
+| [One-point smaller-input transfer](planted-point-exponent-transfer.md) | Uniform complete mean $P(n)(1+\overline T_A(8192\lceil\sqrt{n\,\mathrm{bitlength}(n)}\rceil))$ for a factor or a new field with one factored value. An auxiliary exponent $\alpha$ becomes $\alpha/2$ for this operation; the current factorer gives $\exp(n^{1/6+o(1)})$. A complete factorer still needs joint acquisition and useful relations in a shared structure. Four finite parameter statements are Lean-checked; source and mean-work proofs are ordinary |
+| [Repeated prime coordinates](repeated-prime-coordinate-source.md) and [shared columns with public square corrections](repeated-shared-prime-columns.md) | The source returns $m$ distinct prime representations of one saved square, or a verified factor, in polynomial expected work. For any reached $k$-tuple of unit squares, public square corrections acquire $m$ shared prime columns (or a verified factor when the finite column guards fail) in $n^{O(k)}\mathrm{poly}(m)$ conditional expected work, preserving all original private fibers and explicit parity pullback. Thus $k=O(\log^*n)$ fits the intended source budget. Repetition supplies coordinate choices, not new seed directions or a field-admission rate |
 | [Planted linear coefficients](planted-linear-source.md) | Each directly sampled coefficient hyperplane has exact likelihood ratio $N$, and $r$ independent rows have ratio $N^r$. Thus raw admission $q$ and $u$ acquired independent useful relations give success at least $q-N^r2^{-u}$. The finite source, likelihood extraction and subset-sum fibers are Lean-checked. A one-row quotient has unequal local dimensions with probability at least $3/4$ at $k=2n+1$, but its explicit basis has $2^k$ entries. A deterministic Boolean presentation already gives unequal dimensions; no efficient compressed dimension comparison follows |
 | [Biased relative signs and bounded disclosure](relative-sign-mass.md) | A source with relative-sign point mass at most $2^{-(k-c)}$ and $u\ge c+1$ independent useful relations has success at least $1/2$. Alternatively, starting from uniform relative signs, $M$ additional disclosure labels and raw admission $q$ give success at least $q-M2^{-u}$. The finite fiber and rational-mass bounds are Lean-checked. Source acquisition, disclosure and total cost remain charged |
 | [Uniform auxiliary square values](square-class-small-representatives.md) | For any old rational class space of rank $r\le2^L$, $L\ge4$, useful alignment is at most $27e^{L+1}N^{-1/L}$. At rank $n^{O(g(n))}$ this is below the needed rate for slowly growing $g$, including iterated logarithms. The finite weighted projection/counting steps are Lean-checked; real-power and series estimates are ordinary. An arithmetically biased source is needed for this route |

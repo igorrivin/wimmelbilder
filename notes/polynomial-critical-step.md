@@ -1,5 +1,35 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+The active improvement is a smaller growth exponent $\alpha$,
+with $n^{O(\log^*n)}$ as a useful intermediate target. The
+[shared-work recurrence](log-star-shared-bootstrap.md) already
+states the needed uniform cost and shrinking-parameter conditions.
+The arithmetic task is to acquire such a reduction, including
+its common relation structure and every child it creates.
+
+There is now an actual smaller-input operation. The
+[one-point field source](planted-point-exponent-transfer.md) has uniform
+complete mean work
+$P(n)(1+\overline T_A(8192\lceil\sqrt{n\,\mathrm{bitlength}(n)}\rceil))$.
+It converts an auxiliary exponent $\alpha$ into $\alpha/2$ for one
+new field and one factored value. The immediate question is whether
+many such values can be acquired together in one field, with enough
+useful original-seed relations. Sampling a new field for every point
+does not supply that composition. Its coefficient compatibility,
+height, signature, rational corrections and useful relation rank
+must be proved under the same paid source.
+
+The [repeated-column source](repeated-shared-prime-columns.md)
+now works at every reached vector of unit squares after explicit
+public square corrections. It costs $n^{O(k)}\mathrm{poly}(m)$ for
+$m$ columns of $k$ retained directions. The corrections preserve
+the private fibers and pull certificates back to the old directions.
+Outside the explicit finite column guards the procedure may instead
+return a verified factor.
+This supplies fresh coordinate choices for an adaptive construction.
+A proposed contraction must also preserve or acquire its useful
+arithmetic relations; coordinate repetition alone supplies no new rank.
+
 The [complete descent now has a smaller degree](smaller-degree-complete-descent.md):
 $L_N[1/3,(9344/30)/(1-2^{-1/3})]$, with constant below 1510.
 The actual acquisition and recursion costs decrease together by a
