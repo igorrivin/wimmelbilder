@@ -1,5 +1,18 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+The local condition at two is now exact:
+$`\sum_i e_i(w_i-w_0)/2=0\pmod2`$ for odd weights.
+The [public CRT variation](endpoint-dyadic-squareclasses.md) makes
+every weight one modulo four and removes that row without using a
+private sign. This leaves a global relation problem in an
+everywhere-unramified family. The
+[uniform scalar-lift calculation](endpoint-random-lift-square-bound.md)
+gives an upper bound proportional to the inverse square root of the
+interval length, with its full degree and height factors included.
+Taking $`T=N`$ cannot supply the desired slow-growth rate at the
+stated width. The next source must acquire a useful structured
+choice, with its actual probability and total work proved.
+
 The [endpoint construction](common-field-endpoint-source.md) now
 acquires all supplied unit images in one field, or returns a proper
 factor, with polynomial construction work and a simple evaluation map

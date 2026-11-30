@@ -2675,7 +2675,17 @@ The ordinary construction acquires a common field for any list of unit
 images, or returns a factor. It supplies as many units as the ambient
 unit rank; no useful-kernel probability is asserted.
 
-The library now has 366 theorem-bearing modules
+[EndpointDyadicSquareclasses](Wimmelbilder/EndpointDyadicSquareclasses.lean)
+checks four finite statements for the endpoint units: the actual
+odd-weight product identity, the square-removal identity, the
+modulo-four weight comparison, and termination of the exponent
+recurrence at an even exponent below the field degree. The
+[scope note](../notes/endpoint-dyadic-formalization.md) separates these
+from the ordinary local-field and Hensel arguments. Together they give
+an exact local squareclass row and a public CRT variation removing it.
+No class-group rank bound or useful global-square rate is assumed.
+
+The library now has 367 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

@@ -1,5 +1,17 @@
 # The remaining proof obligations for unconditional factoring
 
+The [modulo-four source variation](endpoint-dyadic-squareclasses.md)
+now makes every supplied endpoint unit a square in the completion at
+two, at polynomial cost and with the original private fibers intact.
+The remaining global squareclasses give everywhere-unramified
+quadratic extensions. Their number is controlled by the two-rank of
+the class group of the actual produced field; an adequate bound or
+another acquired global relation is still required. Broad uniform
+scalar lifts have the [proved upper bound](endpoint-random-lift-square-bound.md)
+$`c\,2^{591k+472}(\Lambda+1)^{10}/\sqrt T`$ on useful parities
+for fixed weights. This limits that particular proposal law and
+does not bound the canonical or an adaptive scalar law.
+
 Arbitrary unit images can now be acquired in a
 [single one-real field](common-field-endpoint-source.md), or a proper
 factor is returned, with polynomial written work, an acquired simple map

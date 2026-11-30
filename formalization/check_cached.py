@@ -377,6 +377,7 @@ MODULES = (
     'KnownSquareParentPoints',
     'CanonicalCubicSquareCount',
     'CommonFieldEndpointSource',
+    'EndpointDyadicSquareclasses',
 )
 
 

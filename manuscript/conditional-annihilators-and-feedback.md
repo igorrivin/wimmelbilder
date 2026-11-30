@@ -34074,3 +34074,99 @@ group of rank $`k`$. It acquires a shared field and the prescribed
 images at that count. A useful square parity, its frequency under this
 source, and its complete computation cost remain additional arithmetic
 questions; a rank surplus is not inferred from equality.
+
+## 412. Removing the local square obstruction at two
+
+The endpoint units have an exact local square criterion. Suppose their
+weights are odd, write $`d=2k+1`$ and $`C=2c`$ with $`c`$
+odd, and let $`L`$ be the unique completion above two. The reciprocal
+Eisenstein equation gives a uniformizer $`\pi=\alpha^{-1}`$, with
+$`v(\pi)=1`$ and $`v(2)=d`$. Then
+
+$$
+ \prod_{i=1}^k\eta_i^{e_i}\in L^{\times2}
+ \quad\Longleftrightarrow\quad
+ \sum_{i=1}^k e_i\,\frac{w_i-w_0}{2}=0\pmod2.
+$$
+
+Here is the nonsquare calculation behind the converse. Set
+$`t=\pi/(1-\pi)`$. The actual reciprocal product gives
+
+$$
+ t^d=-2cJ(t),\qquad J(t)\in1+\mathfrak p^{d+1}.
+$$
+
+For odd $`j<d`$, put $`\ell=(d+j)/2`$ and
+$`V=(1+t^\ell)^2`$. Direct expansion gives
+
+$$
+ \frac{1+2t^j}{V}-(1+2t^\ell)
+ =\frac{2(1+cJ)t^j-2t^\ell(V+1)}{V}.
+$$
+
+The error has valuation greater than $`2d`$. Hensel's lemma therefore
+identifies the squareclasses of $`1+2t^j`$ and $`1+2t^\ell`$.
+Starting at one, the exponent recurrence terminates at an even
+$`j_*<d`$. The final depth $`d+j_*`$ is odd and less than
+$`2d`$, which a square unit cannot have. Thus
+$`(1+\pi)/(1-\pi)=1+2t`$ is nonsquare. Replacing each odd
+weight by its representative $`1`$ or $`-1`$ modulo four
+changes the corresponding ratio by a unit of depth greater than
+$`2d`$, proving the displayed criterion.
+
+This local obstruction can be removed by an actual public change of
+the construction. Choose
+
+$$
+ w_0=1,\qquad 0<w_i<4N,\qquad
+ w_i\equiv R_i\pmod N,\qquad w_i\equiv1\pmod4.
+$$
+
+The largest weight still differs from one modulo $`N`$, so its
+gcd gate returns a factor or permits the same two-endpoint derivative
+selection. The field, signature and simple modular map are acquired
+as before, at polynomial cost. The original images and all supplied
+private-root choices are unchanged.
+
+Every resulting unit is square at two and positive at the unique real
+embedding. At odd finite primes its square-root extension is split or
+unramified because the unit has unit quadratic discriminant. Hence the
+generated global squareclasses give everywhere-unramified quadratic
+extensions. If their rank is $`r`$, class-field theory gives
+
+$$
+ r\le \dim_{\mathbb F_2}\mathrm{Cl}(K)[2],\qquad
+ \dim\ker\bigl(\mathbb F_2^k\longrightarrow K^\times/K^{\times2}\bigr)
+       =k-r.
+$$
+
+The [complete local proof](../notes/endpoint-dyadic-squareclasses.md)
+includes the exact terminal exponent and the public source law.
+The [four Lean statements](../notes/endpoint-dyadic-formalization.md)
+check the actual product, correction and comparison identities and
+termination of the finite exponent recurrence. Hensel's lemma,
+valuation theory, class-field correspondence and source costs remain
+ordinary proofs.
+
+Removing the local row does not by itself bound the global rank.
+There is a quantitative check for one specific continuation. Fix the
+weights and choose $`C=C_0\pm4Nt`$ uniformly over $`0\le t<T`$,
+keeping the endpoint sign. The
+[effective Hilbert-irreducibility calculation](../notes/endpoint-random-lift-square-bound.md)
+gives
+
+$$
+ \Pr(\ker\ne0)\le
+ \min\{1,A_0\,2^{591k+472}(\Lambda+1)^{10}/\sqrt T\},
+$$
+
+where $`A_0`$ is absolute and
+$`\Lambda=O(k^2(n+\log(k+2)))`$ when $`W<4N`$.
+For $`T=N`$ and $`k=O(\log n\,\log^{\ast}n)`$, this is
+$`n^{O(\log^{\ast}n)}/\sqrt N`$. With the corrected weights,
+the complementary event supplies $`k`$ independent unramified
+classes and therefore class-group two-rank at least $`k`$.
+This statement concerns the fresh uniform scalar law. It gives no
+estimate for the canonical coefficient or an acquired structured
+choice. Such a choice with a proved useful rate remains the arithmetic
+target.

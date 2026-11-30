@@ -1,5 +1,24 @@
 # Critical path to unconditional classical semiprime factoring
 
+The [exact dyadic calculation](endpoint-dyadic-squareclasses.md) now
+removes a local obstruction in this source. Publicly choosing
+$`w_i\equiv R_i\pmod N`$ and $`w_i\equiv1\pmod4`$ preserves
+the original images and private fibers in polynomial work. All supplied
+units are then locally square at two and positive at the real place;
+their global squareclasses are everywhere unramified.
+If the constructed field's class-group two-rank is below $`k`$, a
+useful parity follows. No such bound for this actual family is known.
+The [fresh uniform lift bound](endpoint-random-lift-square-bound.md)
+shows why broad random scalar lifts do not supply it: for fixed weights,
+their useful probability is at most
+$`c\,2^{591k+472}(\Lambda+1)^{10}/\sqrt T`$, with the explicit
+coefficient-height bound $`\Lambda`$ in that note.
+For $`T=N`$ and $`k=O(\log n\,\log^{\ast}n)`$, this is too
+small for the desired slow-growth expected-work bound.
+This statement does not estimate the canonical scalar choice.
+The next arithmetic construction must choose useful global relations
+with a paid rate while retaining the original root law.
+
 A [common field for an arbitrary list](common-field-endpoint-source.md)
 is now acquired in deterministic polynomial work. For $`k\ge1`$
 distinct unit residues different from one, the construction returns
@@ -8,8 +27,10 @@ $`k`$ norm-one units having exactly those images. It acquires a
 simple modular map and preserves the supplied original root fibers.
 The ambient unit rank is $`k`$, so the next arithmetic target is
 a useful square parity under this actual source, or additional useful
-directions without a matching rank increase. The existing cost of an
-entire square-kernel computation must also be charged for growing degree.
+directions without a matching rank increase. For
+$`k=O(g(n)\log n)`$, testing the $`2^k`$ products individually
+costs $`n^{O(g(n))}`$. An inverse-$`n^{O(g(n))}`$ useful rate
+would therefore close that expected-work target.
 The five finite polynomial certificates are Lean-checked.
 
 The [known-square point construction](known-square-parent-lifts.md)
