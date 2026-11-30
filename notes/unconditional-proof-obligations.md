@@ -1,5 +1,21 @@
 # The remaining proof obligations for unconditional factoring
 
+The [shared determinant trial](shared-determinant-target-source.md)
+is now fully acquired for $N=pq$ with distinct odd primes,
+at polynomial mean work $\mu_{N,m}$.
+For even $m\ge2$ it constructs one monic degree-$m+3$ field, tests
+one explicit aggregate for being a square, and pulls a positive
+answer back to a nonzero original-seed parity. No norm factor
+records are required by this trial.
+Its open quantitative obligation is a lower bound for the raw
+square probability $\sigma_{N,m}$ under this specified source.
+Repetition has expected work at most $2\mu_{N,m}/\sigma_{N,m}$.
+For polynomial $m(n)$, an inverse-polynomial rate would suffice;
+the broader target permits both factors within $n^{O(g(n))}$.
+The finite interpolation, product and sign-count identities are
+Lean-checked. The finite-field supply, field arithmetic, private
+law and complexity statements remain ordinary proofs.
+
 The requested next improvement is a smaller $\alpha$, potentially
 through a uniform bootstrap toward $n^{O(\log^*n)}$. The
 [repeated prime-column construction](repeated-shared-prime-columns.md)
@@ -15,9 +31,9 @@ An actual [one-point transfer](planted-point-exponent-transfer.md)
 now has the uniform bound
 $P(n)(1+\overline T_A(8192\lceil\sqrt{n\,\mathrm{bitlength}(n)}\rceil))$.
 Thus an auxiliary exponent $\alpha$ gives $\alpha/2$ for this
-record generator. To obtain a complete exponent transfer, the
-records must compose into enough useful relations, with the field
-sharing and rational corrections acquired at the same cost.
+record generator. The shared determinant source extends the
+factored-record claim to a growing batch in one field; its
+factorization-free prime-seed variant gives the trial above.
 The finite parameter margins are Lean-checked; the point-source
 law and full component mean are ordinary proofs.
 

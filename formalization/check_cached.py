@@ -347,6 +347,9 @@ MODULES = (
     'PlantedSubsetFiber',
     'RepresentationReuse',
     'PlantedPointParameters',
+    'SharedDeterminantSource',
+    'SharedDeterminantProduct',
+    'SquarePatternCount',
 )
 
 

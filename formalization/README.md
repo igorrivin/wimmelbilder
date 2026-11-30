@@ -2438,7 +2438,21 @@ distinguishes these four finite statements from the ordinary uniform
 one-point acquisition proof. Iterating the scalar identity is not a
 proof that the record generator can replace a complete factorer.
 
-The library now has 336 theorem-bearing modules
+[SharedDeterminantSource](Wimmelbilder/SharedDeterminantSource.lean)
+derives the simultaneous determinant-multiple interpolation values,
+their preservation under the explicit common kernel, the modular-root
+correction and the prime-batch root pullback.
+[SharedDeterminantProduct](Wimmelbilder/SharedDeterminantProduct.lean)
+counts every unordered determinant twice and retains the literal
+square calibration factors.
+[SquarePatternCount](Wimmelbilder/SquarePatternCount.lean) derives
+the finite sign-pattern count from an actual product expansion,
+with character-sum bounds as explicit hypotheses.
+The [scope note](../notes/shared-determinant-formalization.md)
+separates these 24 finite statements from the ordinary finite-field
+source, field-square decision, retained-root law and work estimates.
+
+The library now has 339 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

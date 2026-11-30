@@ -7,17 +7,32 @@ states the needed uniform cost and shrinking-parameter conditions.
 The arithmetic task is to acquire such a reduction, including
 its common relation structure and every child it creates.
 
+The [shared determinant construction](shared-determinant-target-source.md)
+now gives a concrete trial for $N=pq$ with distinct odd primes,
+with polynomial mean work in $(n,m)$.
+For even $m\ge2$, it acquires a prime batch, one monic field of degree
+$m+3$, and an explicit element $\gamma$ with square rational norm.
+It decides whether $\gamma$ is a square in that field and legally
+reads a root on success. The resulting original-seed parity is
+already nonzero. Let $\sigma_{N,m}$ be the raw probability of that
+square event, and $\mu_{N,m}$ the complete trial mean, including
+negative tests. Fresh repetitions cost at most
+$2\mu_{N,m}/\sigma_{N,m}$ when $\sigma_{N,m}>0$.
+The next estimate concerns this specified distribution, including
+its index-prime and global square classes. The construction and
+the square test no longer require an unknown field-sharing operation.
+
 There is now an actual smaller-input operation. The
 [one-point field source](planted-point-exponent-transfer.md) has uniform
 complete mean work
 $P(n)(1+\overline T_A(8192\lceil\sqrt{n\,\mathrm{bitlength}(n)}\rceil))$.
 It converts an auxiliary exponent $\alpha$ into $\alpha/2$ for one
-new field and one factored value. The immediate question is whether
-many such values can be acquired together in one field, with enough
-useful original-seed relations. Sampling a new field for every point
-does not supply that composition. Its coefficient compatibility,
-height, signature, rational corrections and useful relation rank
-must be proved under the same paid source.
+new field and one factored value. The determinant construction now
+extends that optional factored-record bound to $m$ comparable to
+the field degree: it factors the individual pair determinants and
+assembles their products. Its full-size-prime variant needs no
+such factor records. The remaining estimate is the useful square
+frequency under that actual source.
 
 The [repeated-column source](repeated-shared-prime-columns.md)
 now works at every reached vector of unit squares after explicit

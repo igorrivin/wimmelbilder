@@ -8,17 +8,31 @@ requires a shrinking arithmetic parameter and uniform conditional
 costs; fixed-round improvements with uncontrolled constants do not
 instantiate that criterion.
 
+The current concrete trial is the
+[shared determinant source](shared-determinant-target-source.md).
+For $N=pq$ with distinct odd primes and even $m\ge2$,
+it acquires the common monic field and a nonzero original-seed
+parity in polynomial expected work, then performs one polynomial
+global-square test. Its exact source-rate target is
+$\sigma_{N,m}$, the probability that the tested aggregate is a
+square in the returned field. The complete mean is
+$\mu_{N,m}=\mathrm{poly}(n,m)$; a positive square test gives
+conditional factor probability one half.
+Thus a fixed polynomial choice of $m(n)$ and an inverse-polynomial
+lower bound on $\sigma_{N,m(n)}$ would finish this semiprime route.
+Square rational norm and the proved good-prime valuation pairing
+are acquired properties; they do not replace that lower bound.
+
 The first smaller-input component is now proved:
 [one planted field value](planted-point-exponent-transfer.md) costs
 $P(n)(1+\overline T_A(8192\lceil\sqrt{n\,\mathrm{bitlength}(n)}\rceil))$.
 Its fixed-exponent consequence is $\alpha\mapsto\alpha/2$.
-The next construction must acquire a sufficiently large compatible
-family of these values in one shared relation structure. For a
-common field, this requires a joint coefficient source, controlled
-height and signature, and useful seed incidence after rational
-corrections. The old private-shape and base costs cannot simply be
-carried into this larger-degree schedule: their logarithms would
-grow on the square-root scale.
+The determinant source now acquires a compatible family of as many
+as $d-1$ factored values at that same component exponent. Its
+alternative full-size-prime trial omits norm factor records and
+has polynomial mean work. The old private-shape and explicit-base
+costs are not inserted into this new source. Its own global-square
+frequency is the remaining arithmetic estimate.
 
 An acquired ingredient is now
 [history-uniform prime-column refresh](repeated-shared-prime-columns.md).

@@ -334,3 +334,6 @@ import Wimmelbilder.RelativeSignLikelihood
 import Wimmelbilder.PlantedSubsetFiber
 import Wimmelbilder.RepresentationReuse
 import Wimmelbilder.PlantedPointParameters
+import Wimmelbilder.SharedDeterminantSource
+import Wimmelbilder.SharedDeterminantProduct
+import Wimmelbilder.SquarePatternCount

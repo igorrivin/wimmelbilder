@@ -32365,3 +32365,120 @@ The [Lean companion](../notes/planted-point-parameters-formalization.md)
 checks the finite parameter margins, cutoff, coordinate quotient
 bound and scalar halving identity. It does not assert the analytic
 source theorem or its unproved composition into a complete factorer.
+
+## 394. A shared determinant source with one polynomial square test
+
+The next construction acquires many values in one field without
+factoring their large products. Let $d\ge3$ be odd and
+$1\le m\le d-1$. For pairwise nonproportional primitive points
+$P_i=(a_i,b_i)$ with $b_i\ne0$, put
+
+$$
+\Delta_{ij}=a_i b_j-a_j b_i,\qquad
+D_i=\prod_{j\ne i}\Delta_{ij},\qquad
+L_i=b_iX-a_iY,\qquad L=\prod_iL_i.
+$$
+
+Choose integral linear forms $U_i$ with $U_i(P_i)=1$.
+For the supplied modular root $r/Q$, retain the acquired unit
+conditions on $Q,b_i$ and $G(P_i)$, where $G=QX-rY$.
+The explicit forms
+
+$$
+B_i=U_i^{\,d-m+1}\prod_{j\ne i}L_j
+$$
+
+have evaluation matrix $\mathrm{diag}(D_i)$. Thus targets
+$v_i=|D_i|s_i^2$ have an acquired integral interpolant.
+Each pair determinant occurs twice:
+
+$$
+\prod_i v_i
+=\left(\prod_{i<j}|\Delta_{ij}|\prod_i s_i\right)^2.
+$$
+
+We can impose these square corrections and irreducibility together.
+Acquire a prime $\ell>144d^2$ avoiding $N$, the denominators and
+determinants. Sample nonzero $s_i$ over $\mathbb F_\ell$ and
+interpolate a uniform monic polynomial of degree $d$ with
+$h(a_i/b_i)=|D_i|b_i^{-d}s_i^2$. Retain the remaining free
+coefficients uniformly and test irreducibility.
+The [simultaneous-character count](../notes/irreducible-square-values.md)
+proves success at least $1/(2d)$. Its $2^m$-term expansion occurs
+only in the proof; each actual trial uses polynomial work.
+
+Correction by $L$ matches this irreducible reduction. A further
+$\ell L$ correction imposes the supplied root modulo $N$.
+The stated leading and derivative corrections preserve every target
+and supply the legal evaluation maps. Their coefficients have
+polynomial bit length. The resulting field is constructed jointly
+with all the targets; its law is explicitly specified by these
+operations.
+
+If complete target factorizations are wanted, factor the individual
+$\Delta_{ij}$ and the small $s_i$, then assemble the lists. At the
+endpoint of Section 393 this gives
+
+$$
+\mathbb E W_{\rm shared}
+\le\mathrm{poly}(n,m,d)
+ \left(1+\overline T_A(C\sqrt{n\,\mathrm{bitlength}(n)})\right)
+$$
+
+even for $m=d-1$. The one-field component therefore retains
+$\alpha/2$. The actual field construction itself needs none of
+these factorizations.
+
+For $N=pq$ with distinct odd primes, there is a concrete
+factorization-free trial using the acquired full-size prime batch.
+Take even $m\ge2$, distinct primes
+$v,u_1,\ldots,u_{m-1}$ and saved roots
+$h_i^2=R_i=u_i/v\pmod N$. Use the points $(v,1),(u_i,1)$,
+the root $0$, and degree $d=m+3$.
+With $U_i=Y$, the quotient used for the irreducible reduction is
+monic cubic. Both the root correction and the derivative repair
+have lower degree, so the final polynomial $f$ is monic and
+$f'(0)$ is a unit modulo $N$.
+
+In $K=\mathbb Q(\alpha)$ define the expanded element
+
+$$
+\gamma=(v-\alpha)\prod_i(u_i-\alpha).
+$$
+
+Its norm is the displayed integer square. Shared determinant edges
+also give even valuations at the controlled primes, as proved in
+the [local analysis](../notes/shared-determinant-target-parity.md).
+An exact test of whether this particular $\gamma$ is a square
+has polynomial cost in its expanded description.
+
+If $\zeta^2=\gamma$, then $\zeta$ is integral. The trace-dual identity
+gives an acquired integer polynomial $S$ with
+$\zeta f'(\alpha)=S(\alpha)$.
+Thus $S(0)/f'(0)$ is a legal public root of
+$v^m\prod_iR_i$. Dividing by $v^{m/2}$ gives a root for the
+nonzero all-ones seed parity. The saved-root comparison then
+returns a factor with conditional probability exactly one half.
+
+Let $\mu_{N,m}$ be the complete mean work of this trial and
+$\sigma_{N,m}$ its raw probability of returning a globally square
+aggregate. The construction proves $\mu_{N,m}=\mathrm{poly}(n,m)$,
+including negative square tests. When $\sigma_{N,m}>0$, fresh
+repetitions have expected work at most
+
+$$
+                         \frac{2\mu_{N,m}}{\sigma_{N,m}}.
+$$
+
+The remaining estimate is the frequency of that event under this
+specific source. A square norm and the local pairings do not by
+themselves imply it. The common field, nonzero seed incidence,
+square decision and root reconstruction are acquired operations.
+
+The [source proof](../notes/shared-determinant-target-source.md)
+gives the complete construction and costs. The
+[Lean companion](../notes/shared-determinant-formalization.md)
+checks the interpolation, correction, determinant-product,
+seed-pullback and finite character-count statements.
+Weil's estimate, the number-field arguments and the probability
+and complexity proofs remain ordinary mathematics.
