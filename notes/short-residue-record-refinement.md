@@ -151,8 +151,10 @@ s_0^2=F(P_i)\pmod{M_i},\qquad \gcd(s_0,M_i)=1.
 $$
 
 The inductive unit condition needed here is preserved by the search
-below. The first-stage dyadic argument and subsequent mod-eight
-argument are exactly those of the original compiler.
+below. The compiler's initial point calibration gives
+$`F_0(P_1)=1\pmod8`$; after the first target is planted the same
+congruence follows at every other point from the common mod-eight
+coordinate cell. The same square-root bit lifting applies throughout.
 
 Put $`T=n^3`$ and sieve the primes at most $`T`$. A proper gcd of any
 such prime with $`N`$ is an immediate factor. Prime inputs and prime
@@ -414,30 +416,32 @@ $`2^{5e_0+O(1)}`$, whereas $`mn^2`$ is polynomial in $`n`$.
 Also $`me^{-n/256}\to0`$. Thus the source caps and polynomial
 expected-work proof apply uniformly over this whole width range.
 
-Use the current local-CRT anchor of the low-height compiler:
-$`U=Q2^K R_{\rm odd}`$, with
-$`K=\max(3,1+\max_i v_2(|G(P_i)|))`$ and the odd radical
-$`R_{\rm odd}`$ of $`\prod_i|G(P_i)|`$.
-Its prescribed value obeys
+Use the current mod-eight initialization and CRT anchor of the
+low-height compiler: $`U=8Q R_{\rm odd}`$, where $`R_{\rm odd}`$
+is the odd radical of $`\prod_i|G(P_i)|`$. The monic lift
+$`\overline F`$ has the acquired value $`\overline F(P_1)=1\pmod8`$.
+Its prescribed anchor obeys
 
 $$
 0\lt W\lt NU\le Q^d,\qquad W=0\pmod N,
-\quad W=1\pmod{2^K R_{\rm odd}},\quad W=r^d\pmod Q.
+\quad W=1\pmod{R_{\rm odd}},\quad W=r^d\pmod Q,
+\quad W=\overline F(E)\pmod8.
 $$
 
-The degree $`d`$ is the least power of two at least $`m+2`$
+The degree $`d`$ is the least even integer at least $`\max(4,m+2)`$
 with $`Q^d\ge NU`$. Since
-$`K+\log R_{\rm odd}\le3+m(\log M+\log V)`$ and
+$`\log R_{\rm odd}\le m(\log M+\log V)`$ and
 $`\log Q\ge n/d_0-3`$ eventually, the unrounded threshold divided
 by $`d_0`$ has uniform upper limit at most
 $`1+(1+3/\kappa)/100\lt1.015`$.
-Power-of-two rounding therefore makes the executable guard
+Rounding up to an even integer adds less than two. In particular
+the existing conservative executable guard
 
 $$
 100d\le203d_0
 $$
 
-eventual, without assuming a favorable rounding phase.
+is still eventual; the following child-size bounds need no change.
 Under it, $`d\log V\le609n/(100\kappa)`$.
 
 The local target modulus satisfies
@@ -477,7 +481,7 @@ C_h=\mathrm{bitlength}(16dmM)+7m
 $$
 
 The first check is eventual because the initial carry gives
-$`H_0\le7dQ`$. Also $`d_0^2m_b/n\to1/K_0`$, and hence
+$`H_0\le18dQ`$. Also $`d_0^2m_b/n\to1/K_0`$, and hence
 $`\limsup C_h/n\le3/(20000K_0)\lt1/16384`$ uniformly in this
 width range. All remaining contributions to that ratio tend to zero.
 The guards in Section 3 hold eventually too:

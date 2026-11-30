@@ -74,55 +74,72 @@ $`G(P_i)=-rb_i\pmod Q`$. No expanded product is newly factored.
 
 ## 2. A short initial polynomial with prescribed anchor residues
 
-Algebraically any even power-of-two degree $`d\ge m+2`$ works. Define
+Algebraically any even degree $`d\ge\max(4,m+2)`$ works. Define
 
 $$
-K=\max\left(3,1+\max_i v_2(|G(P_i)|)\right),\qquad
 R_{\rm odd}=\prod_{\substack{\ell\mid R_G\\\ell\ne2}}\ell,
-\qquad U=Q2^K R_{\rm odd}.
+\qquad U=8Q R_{\rm odd}.
 $$
 
 The known factor lists acquire these integers. Choose the least such
-power-of-two degree satisfying $`Q^d\ge NU`$. The bound is independent
+even degree satisfying $`Q^d\ge NU`$. The bound is independent
 of the subsequent CRT residue. Since
 
 $$
-K+\log_2R_{\rm odd}\le3+\sum_i\log_2|G(P_i)|,
+\log_2R_{\rm odd}\le\sum_i\log_2|G(P_i)|,
 $$
 
-the unrounded degree threshold is $`d_0+O(m)+o(d_0)`$. Power-of-two
-rounding gives $`d\lt2d_0+O(m)+o(d_0)`$.
+the degree is $`d=d_0+O(m)+o(d_0)`$ for the stated fixed
+polylogarithmic record count; rounding up to an even integer adds
+less than two.
 
-Acquire an irreducible binary polynomial $`h`$ of degree $`d`$ with
-$`h'(r\bmod2)=0`$, deterministically as follows. The
-[explicit binary-field construction](explicit-binary-field-polynomials.md)
-supplies $`\mathbb F_{2^d}`$. Its absolute trace kernel has dimension
-$`d-1`$. The unique maximal proper subfield, fixed by
-$`\mathrm{Frob}^{d/2}`$, has dimension $`d/2`$ and lies in that kernel.
-Since $`d\ge4`$, Gaussian elimination finds a trace-zero element
-outside the subfield. Its degree is $`d`$, and its minimal polynomial
-has zero trace coefficient and constant coefficient one. Take its
-reciprocal, then substitute $`T+(r\bmod2)`$. This preserves monicity
-and irreducibility and gives the required zero derivative. All field
-matrices and minimal-polynomial coefficients are acquired in polynomial
-work in $`d`$; no irreducibility sampling assumption is used.
+Sample uniformly a monic binary polynomial $`h`$ of degree $`d`$ with constant
+coefficient one, and test irreducibility by modular polynomial powers
+and gcds. The expected number of trials is at most $`d`$. Indeed, in
+$`\mathbb F_{2^d}`$ every element of degree less than $`d`$ lies in a
+proper subfield of degree at most $`d/2`$. Their union has at most
 
-The moduli $`N`$, $`Q`$ and $`2^K R_{\rm odd}`$ are pairwise coprime:
-all support primes were tested against $`N`$, and $`Q\nmid R_G`$.
-One CRT computation therefore acquires
+$$
+\sum_{j=1}^{d/2}2^j=2^{d/2+1}-2\le2^{d-1}
+$$
+
+elements. Hence at least $`2^{d-1}/d`$ monic irreducibles of degree
+$`d`$ exist, all with constant coefficient one. There are
+$`2^{d-1}`$ candidates in the sampled set. Each test has polynomial
+bit cost in $`d`$: check $`T^{2^d}=T\pmod h`$ and, for each prime
+$`\ell\mid d`$, check
+$`\gcd(h,T^{2^{d/\ell}}-T)=1`$. Repeated squaring computes these
+remainders; factoring the degree by trial division also costs
+polynomial work in $`d`$. This count charges every rejected polynomial
+and needs no prescribed trace or derivative.
+
+Let $`F_h`$ be the homogeneous monic zero-one lift of $`h`$.
+Both $`F_h(P_1)`$ and $`F_h(E)`$ are odd, since $`b_1,Q`$ are odd
+and an irreducible binary polynomial of degree greater than one
+has no binary root. Because $`d`$ is even, $`b_1^d=1\pmod8`$.
+Choose $`c\in\{0,1,2,3\}`$ so that
+
+$$
+\overline F=F_h+2cY^d,\qquad \overline F(P_1)=1\pmod8.
+$$
+
+This is a scan of four residues and $`\|\overline F\|_1\le d+7`$.
+The moduli $`N,Q,8,R_{\rm odd}`$ are pairwise coprime: all support
+primes were tested against $`N`$, and $`Q\nmid R_G`$.
+One CRT computation acquires
 
 $$
 0\lt W\lt NU\le Q^d,\qquad
-W=0\pmod N,\qquad W=1\pmod{2^K R_{\rm odd}},\qquad
-W=r^d\pmod Q.
+W=0\pmod N,\qquad W=1\pmod{R_{\rm odd}},\qquad
+W=r^d\pmod Q,\qquad W=\overline F(E)\pmod8.
 $$
 
-Positivity follows because the residue modulo $`2^K`$ is one. No
-factorization of $`N`$ is used. The anchor need not be an integer square;
-its known local square roots are sufficient below.
-Let $`F_h`$ be the homogeneous monic zero-one lift of $`h`$. Then
-$`W-F_h(E)`$ is divisible by $`2Q`$: it is even, and both values equal
-$`r^d`$ modulo $`Q`$. Write $`T=(W-F_h(E))/(2Q)`$.
+Positivity follows because its residue modulo eight is odd. No
+factorization of $`N`$ is used. The anchor supplies roots at the
+recorded odd support primes; the point calibration above supplies
+the dyadic roots directly. Since both anchor values equal
+$`r^d`$ modulo $`Q`$, the integer
+$`T=(W-\overline F(E))/(8Q)`$ is acquired exactly.
 
 The following elementary carry is used here and at every extension.
 For primitive $`(a,b)`$ with $`0\lt a\le b`$, degree $`e`$ and integer $`t`$,
@@ -146,13 +163,14 @@ $$
 These follow by unwinding the displayed integer recurrence, using
 $`|a/b|\le1`$, without a small-coefficient existence oracle.
 
-Apply it at $`(r,Q)`$, $`e=d-1`$, $`t=T`$, and put $`F_0=F_h+2YH`$.
-This is homogeneous, monic, has reduction $`h`$, and has exact value
-$`F_0(E)=W`$. Moreover $`|F_h(E)|\le(d+1)Q^d`$ gives
-$`|T|/Q^{d-1}\le(d+2)/2`$. Thus
+Apply it at $`(r,Q)`$, $`e=d-1`$, $`t=T`$, and put
+$`F_0=\overline F+8YH`$. This is homogeneous, monic, has reduction
+$`h`$, and satisfies both $`F_0(E)=W`$ and $`F_0(P_1)=1\pmod8`$.
+The bounds $`|\overline F(E)|\le(d+7)Q^d`$ and $`W\le Q^d`$ give
+$`|T|/Q^{d-1}\le(d+8)/8`$. Thus
 
 $$
-H_0=\|F_0\|_1\le2d+3+4(d-1)Q=O(dQ).
+H_0=\|F_0\|_1\le2d+15+16(d-1)Q\le18dQ.
 $$
 
 ## 3. Extend by square targets without a modular coefficient
@@ -175,23 +193,15 @@ primes of $`Z`$, and test the two short lifts $`s_i,s_i+T_i`$ against
 $`N`$. This acquires a positive $`N`$-unit $`s_i\lt 2T_i`$ coprime to $`Z`$,
 or a proper factor, without adding $`N`$ to the CRT modulus.
 
-There is a necessary first-stage dyadic detail. If $`G(P_1)`$ is even,
-put $`k=v_2(G(P_1))`$ and work in $`\mathbb Z_2`$ with
-$`\lambda=b_1/Q`$. Both denominators are odd. The acquired condition
-$`h'(r)=0`$ makes $`F_X(E)`$ even. Taylor expansion at $`\lambda E`$
-therefore gives
-
-$$
-F(P_1)=\lambda^dW\pmod{2^{k+1}}:
-$$
-
-the linear error has depth at least $`k+1`$, and the higher errors
-have depth at least $`2k\ge k+1`$. This supplies exactly the extra
-factor two in $`M_1`$: $`W=1\pmod{2^{k+1}}`$ by the choice of $`K`$,
-so $`\lambda^{d/2}`$ is an acquired root modulo $`2^{k+1}`$. If
-$`G(P_1)`$ is odd only an odd root modulo two is needed. After planting $`s_1^2`$, all other same-cell values are
-$`1\pmod8`$, so the previous bit-lifting argument handles every later
-power of two. No generic modular square-root oracle is used.
+The first point already has $`F_0(P_1)=1\pmod8`$. This gives a
+square root modulo every required power of two by the ordinary
+bit-lifting algorithm. Explicitly, from an odd root $`u`$ modulo
+$`2^k`$, $`k\ge3`$, choose between $`u`$ and $`u+2^{k-1}`$ to
+correct the square modulo $`2^{k+1}`$. For smaller powers reduce
+the root one modulo eight. After planting $`s_1^2`$, all other
+same-cell values are again $`1\pmod8`$, so the identical algorithm
+applies at every subsequent step. No derivative at the anchor or
+generic modular square-root oracle is required.
 
 Factor $`s_i`$ with $`A`$ and set $`v_i=s_i^2`$. The integer
 
@@ -275,10 +285,11 @@ For every later integer pair with $`|a|,|b|\le V`$,
 $$
 |F_{\rm final}(a,b)|\le H_{\rm final}V^d,
 \qquad
-d\log_2V\le(6/\kappa+o(1))n\lt n/512-o(n).
+d\log_2V\le(3/\kappa+o(1))n\lt n/512-o(n).
 $$
 
-The last inequality uses $`6/4504\lt 1/512`$. It is made executable by
+The last inequality uses $`3/4504\lt 1/512`$. We retain the existing
+child-size cap. It is made executable by
 testing the actual final coefficient norm and the guard
 
 $$
@@ -320,6 +331,8 @@ log `/private/tmp/wimmelbilder-incremental-391-umbrella.log`, SHA-256
 `a723a2198ddcabfc4336293a2e3fd73ebe67cd44de50082de227d3c139755a71`.
 The pending external-theorem draft is excluded from that integration.
 
-The prescribed-anchor refinement changes the ordinary CRT and
-height arguments. It leaves the two checked carry claims and the
-391-module formal integration source unchanged.
+The prescribed-anchor and mod-eight refinements change the ordinary
+CRT, irreducible-polynomial acquisition and height arguments. They
+use the same checked carry recurrence with an initial multiplier
+eight, and leave both Lean claims and the 391-module formal
+integration source unchanged.
