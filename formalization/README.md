@@ -2791,7 +2791,18 @@ those ordinary estimates and a conditional complete-cost calculation
 from the six checked algebraic statements. The required public
 class-root reader remains unacquired.
 
-The library now has 380 theorem-bearing modules
+[QuadraticFormNormRelations](Wimmelbilder/QuadraticFormNormRelations.lean)
+proves four statements for a binary form with an arbitrary integer
+middle coefficient: the embedding norm, multiplication with its
+anchor correction, the norm of an actual recursive product, and an
+explicit nonzero integer conic point from an odd square-product
+relation. The [supplied-list algorithm and scope](../notes/quadratic-form-odd-norm-relations.md)
+combine this decoder with the existing gcd-free squareclass kernel.
+No integer factor records are needed for that algorithm. Gcd
+normalization, runtime and the acquisition of useful point values
+remain ordinary statements; no source success rate is asserted.
+
+The library now has 381 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

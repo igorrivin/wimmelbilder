@@ -34636,6 +34636,28 @@ derive the gcd alternatives and the actual residue-ring identity.
 They do not acquire the point, whose cost remains part of the
 class-halving task.
 
+An odd square-product relation among represented values also supplies
+the point explicitly. Write $`Q(x,y)=ax^2+bxy+cy^2`$, with
+$`a>0`$ and $`D=b^2-4ac\lt 0`$. If $`2r+1`$ supplied nonzero vectors satisfy
+$`\prod_i Q(x_i,y_i)=z^2`$, form the integer coordinate product
+
+$$
+ U+V\sqrt D=\prod_i\bigl((2ax_i+by_i)+y_i\sqrt D\bigr).
+$$
+
+Then
+
+$$
+ Q(U-bV,2aV)=\bigl(2^{2r+1}a^{r+1}z\bigr)^2.
+$$
+
+Gcd normalization gives a primitive point. The existing rational
+squareclass kernel finds an odd relation, or certifies its absence
+from the supplied list, in polynomial written work without factoring
+those values. Four [Lean identities](../notes/quadratic-form-odd-norm-relations.md#formal-statements-and-verification)
+verify the actual product and integer decoder. Acquiring a list with
+a useful odd relation remains a separate arithmetic task.
+
 ## MS418. Public shears and a conditional complete-cost bound
 
 A public determinant-one change of variables gives a uniform bound on

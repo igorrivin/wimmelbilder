@@ -391,6 +391,7 @@ MODULES = (
     'PrimeDivisorCutoff',
     'ConicPrimitiveReadout',
     'RandomShearForm',
+    'QuadraticFormNormRelations',
 )
 
 
