@@ -71,7 +71,9 @@ and `Quot.sound`; the root-readout lemma uses only `propext`.
 There were no warnings, placeholders, source patches or new dependency
 builds. The source received independent literal mathematical reviews.
 
-Frozen source SHA-256:
+Source SHA-256 values at the module-396 publication:
+The later common-interval sampler sharpens the ordinary height bound;
+the Lean source and these verification artifacts are unchanged.
 
 ```text
 326b455970130de31e9f09e645f982e17cd754fe3832bdbb32eda0225cd5c8d8  DividedDifferenceSeed.lean

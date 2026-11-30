@@ -75,11 +75,16 @@ $$
 384\mathcal L M_i \mathrm{bitlength}(X_i)^2\le X_i.
 $$
 
-Choose the least even $`d\ge2m+4`$ satisfying both
+Choose the least even $`d`$ satisfying
 
 $$
-Q^d\ge N^2Z_{\max}^2,\qquad Q^{d-2m-2}\ge3N.
+Q^d\ge N^2Z_{\max}^2.
 $$
+
+The other degree guards follow. Each $`G_i>Q`$, so
+$`C>Q^{2m+1}`$ and $`Z_{\max}\ge Q^{m+2}`$.
+Consequently $`d\ge2m+4`$ and
+$`Q^{d-2m-2}\ge N^2Q^2\ge3N`$.
 
 This degree is chosen before the polynomial or $`z`$ exists. All these
 guards are executable and eventual uniformly for $`m\le C_0m_b`$.
@@ -116,12 +121,21 @@ values are one modulo eight; ordinary bit lifting handles two.
 Apply the blind AP sampler in this unit class modulo $`M_i`$, but reject
 any returned prime dividing $`\prod_jG_j`$. This needs gcds, not that
 product's factorization. There are at most $`\mathcal L`$ bad primes.
-Because $`M_i`$ is even, every residue progression in
-$`(X_i/2,X_i]`$ has exactly $`X_i/(2M_i)`$ integers. The first prime
-candidate in the two-prime branch is uniform among $`X_i/2`$ integers;
-the second, conditional on any first candidate, has point mass
-$`2M_i/X_i`$. Including the blind coin, the whole raw removed mass is
-at most $`3\mathcal L M_i/X_i`$. The displayed finite guard and the
+Write $`Y_i=X_i^2`$. Because $`M_i`$ is even, the one-prime
+branch has point mass $`2M_i/Y_i`$, and the raw first candidate in the
+two-prime branch has point mass $`2/X_i`$. Conditional on that candidate,
+the second progression has at least $`x/(2M_i)-1\ge x/(4M_i)`$
+integers, where $`X_i\le x\lt2X_i`$. Its point mass is therefore at
+most $`4M_i/X_i`$. Including the fair coin, the whole raw removed mass is
+at most
+
+$$
+\mathcal L\left(\frac{M_i}{Y_i}+\frac1{X_i}
+                         +\frac{2M_i}{X_i}\right)
+\le\frac{3\mathcal L M_i}{X_i}.
+$$
+
+The displayed finite guard and the
 unfiltered success bound $`1/(64\log^2X_i)`$ leave success at least
 $`1/(128\log^2X_i)`$. No prime equidistribution or uniform output law
 is asserted. Gcd-test each returned prime against $`N`$; nonunits are proper.
@@ -191,7 +205,7 @@ composite modulus. Finally use $`r^{d/2}\pmod Q`$. These pairwise
 coprime moduli multiply to $`C`$, so integer CRT gives the claimed unit root.
 
 Since $`\gcd(N,C)=1`$, sample $`z\equiv a_{\ast}N^{-1}\pmod C`$ by the
-blind AP sampler. Then $`z\le Z_{\max}`$, $`\Omega(z)\le2`$, and
+blind AP sampler. Then $`Z_{\max}/2<z\le Z_{\max}`$, $`\Omega(z)\le2`$, and
 every known prime of $`z`$ exceeds $`C>S_{\max}`$. Gcd-test them against
 $`N`$. They avoid $`Q,L(E)`$ and all target support. Put $`W=N^2z^2`$;
 then $`W=F(E)\pmod C`$ and $`W\le Q^d`$.
@@ -244,8 +258,16 @@ makes $`f_+`$ positive on the whole real line. Its correction has degree
 $`d-2`$ and double zeros at every node. All values, jets, monicity and
 binary irreducibility survive. With $`H_+=\lVert f_+\rVert_1`$,
 $`H_+\le A_2+4C_+(2Q)^2(2V)^{2m}`$.
-Minimality of the prechosen degree gives $`\log B_g=O(mB+m\log V)`$,
-so $`\log H_+=O(mB+m^2\log(mn))`$. The sparse weight has norm two;
+The common output interval now controls the anchor sharply. Minimality
+of the prechosen even degree and $`z>Z_{\max}/2`$ give
+
+$$
+Q^d<N^2Z_{\max}^2Q^2,\qquad
+\frac{Q^d}{N^2z^2}<4Q^2,\qquad B_g\le4Q^2.
+$$
+
+Thus $`\log B_g=O(B)`$ and
+$`\log H_+=O(B+m^2\log(mn))`$. The sparse weight has norm two;
 there is no expanded-binomial $`O(d)`$ loss in this logarithm.
 
 Let $`\alpha`$ be the root in the final field. The unchanged values
@@ -275,9 +297,15 @@ $`f_+'(g)=Q^{1-d}R^{-1}`$ is a unit modulo $`N`$. No $`N`$ inverse is used.
 
 Every nonzero box norm is at most $`H_+V^d`$. At an original helper,
 the acquired carry degree is $`\tau=\min\lbrace t\ge1:b^t\ge s_i\rbrace=O(m)`$,
-with norm bound $`H_+^\tau(1+2\tau b)^d`$. Thus box operands have
-$`O(\sqrt n\log n)`$ bits and helper carry operands have
-$`O(\sqrt n\log^2n)`$ bits for $`m\le C_0m_b`$. Their residual norms
+with norm bound $`H_+^\tau(1+2\tau b)^d`$. The refined height gives
+
+$$
+\tau\log H_+ + d\log(1+2\tau b)
+ =O\bigl(mB+m^3\log(mn)+d\log(nm)\bigr).
+$$
+
+Thus both box and original helper carry operands have
+$`O(\sqrt n\log n)`$ bits for $`m\le C_0m_b`$. Their residual norms
 are integers after the known ideal divisor is removed. Rational carry
 numerators are at most $`M^\tau(1+2\tau b)`$ in absolute value.
 Keep $`\tau<d`$ and each literal bitlength bound at most $`\lfloor n/512\rfloor`$
@@ -319,7 +347,7 @@ polynomial expected work. Only polynomial-size $`b,k,j-i`$ are trial
 factored; $`G_i`$ are never factored, and target and $`z`$ factor lists
 come from the samplers. For a polynomial number of the stated probes
 and transitions, the complete invoice is
-$`\mathrm{poly}(n)(1+\overline T_{\rm new}(O(\sqrt n\log^2n)))`$.
+$`\mathrm{poly}(n)(1+\overline T_{\rm new}(O(\sqrt n\log n)))`$.
 This includes the published
 [complete supplied-element square-kernel reader](polynomial-number-field-square-kernel.md):
 the field degree and the total written atom input here are polynomial.

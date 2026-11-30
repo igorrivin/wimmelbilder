@@ -59,8 +59,20 @@ at $`u=\log2`$ use $`(\log2)^{-3/5}\lt 2`$ and
 $`\log(C\log2)\le\sqrt C`$. Thus the error ratio is at least
 $`C/(1+2\sqrt C)\ge\sqrt C/3`$, and the relative error is at most
 $`Ae^{-c\sqrt C/3}\le1/2`$. The displayed prime bound follows.
-This uses the effective theorem, not its ineffective Remark 1.2.
-No numerical value of the absolute constant is asserted here.
+The same bound holds with $`X`$ replaced by every real $`x\ge X`$.
+The lower bound $`x/(2q)\ge x^{32/37+1/100}`$ persists as $`x`$
+increases. For the error, writing
+$`v=\log x`$, the ratio
+
+$$
+\frac{v}{\log q+v^{2/5}(\log v)^{1/5}}
+$$
+
+is increasing for $`v\ge C\log q`$: the derivative numerator is
+$`\log q+v^{2/5}(\log v)^{1/5}(3/5-1/(5\log v))>0`$.
+The same exceptional character, depending only on $`q`$, applies at
+all these endpoints. This uses the effective theorem, not its ineffective
+Remark 1.2. No numerical value of the absolute constant is asserted here.
 
 The checked author PDF is version 2, SHA-256
 `588ec896e0820c3620175b25da58850efbefc67b71227acac1d5c3fa4f6b3b09`.
@@ -85,41 +97,48 @@ terminal bound. Both repairs preserve effectivity and the stated theorem.
 
 ## 2. A blind one-or-two-prime sampler
 
-Given $`q\ge2`$ and $`\gcd(a,q)=1`$, compute $`X=q^C`$ once.
-Each independent trial flips a fair coin.
+Given $`q\ge2`$ and $`\gcd(a,q)=1`$, compute $`X=q^C`$ and
+$`Y=X^2`$ once. Each independent trial flips a fair coin.
 
-* In the first branch, draw one uniform integer $`v\in I`$ with
+* In the first branch, draw one uniform integer $`v\in(Y/2,Y]`$ with
   $`v\equiv a\pmod q`$. Return $`s=v`$ if it is prime.
-* In the second branch, draw one uniform integer $`u\in I`$.
-  If it is prime, compute $`b=au^{-1}\pmod q`$ and draw one
-  uniform integer $`v\in I`$ with $`v\equiv b\pmod q`$.
+* In the second branch, draw one uniform integer $`u\in(X/2,X]`$.
+  If it is prime, compute $`b=au^{-1}\pmod q`$ and $`x=Y/u`$.
+  Draw one uniform integer $`v\in(x/2,x]`$ with $`v\equiv b\pmod q`$.
   Return $`s=uv`$ if $`v`$ is prime. Otherwise end the trial.
 
-There is one candidate per indicated draw; an unsuccessful class never
-creates an inner prime-search loop. Euclid supplies the inverse because
-$`u\gt X/2\gt q`$. Use an exact deterministic polynomial-time
+Both branches return $`Y/2<s\le Y`$. There is one candidate per
+indicated draw; an unsuccessful class never creates an inner prime-search
+loop. Euclid supplies the inverse because $`u\gt X/2\gt q`$.
+Use an exact deterministic polynomial-time
 [primality test](https://annals.math.princeton.edu/2004/160-2/p12).
 The complete returned factor list is $`[v]`$ or $`[u,v]`$;
 if $`u=v`$, retain exponent two.
 
-Each class has at most $`X/(2q)+1\le X/q`$ integer candidates in $`I`$.
-Its exact first and last progression indices are computable by integer
-division. Fair-bit rejection samples each finite interval uniformly,
-with fewer than two binary words on average. A favorable-class draw is
-prime with probability at least
+Every endpoint is an explicit rational number. For a residue
+$`b\pmod q`$, the progression indices in $`(x/2,x]`$ run from
+$`\lfloor(x/2-b)/q\rfloor+1`$ to $`\lfloor(x-b)/q\rfloor`$.
+Integer division computes both exactly. Fair-bit rejection samples each
+finite interval uniformly, with fewer than two binary words on average.
+
+For $`X\le x\lt2X`$, a class contains at most
+$`x/(2q)+1\le3x/(4q)`$ candidates, since $`X\ge4q`$.
+The favorable-class bound therefore gives conditional prime probability
 
 $$
-\frac{q}{4\varphi(q)\log X}\ge\frac1{4\log X}.
+\frac{q}{3\varphi(q)\log x}
+\ge\frac1{3\log(2X)}\ge\frac1{4\log X},
 $$
 
-If $`a`$ is favorable, the first branch suffices. Otherwise
-$`\chi(a)=+1`$. The negative classes are exactly half the unit group,
-so the prime bound summed over them gives at least
-$`X/(8\log X)`$ negative-character primes in $`I`$.
+where $`X\ge8`$. If $`a`$ is favorable, the first branch at endpoint
+$`Y`$ instead gives probability at least $`1/(8\log X)`$ before
+the fair coin. Otherwise $`\chi(a)=+1`$. The negative classes are
+exactly half the unit group, so the bound at $`X`$ supplies at least
+$`X/(8\log X)`$ negative-character primes in $`(X/2,X]`$.
 The raw integer $`u`$ is one of these with probability at least
-$`1/(8\log X)`$. Then $`\chi(au^{-1})=-1`$, so the second draw
-is favorable. In all cases a complete trial succeeds with probability
-at least
+$`1/(8\log X)`$. Then $`\chi(au^{-1})=-1`$, and its endpoint
+$`x=Y/u\in[X,2X)`$ is covered by the uniform bound just proved.
+In all cases a complete trial succeeds with probability at least
 
 $$
 \frac1{64(\log X)^2}.
@@ -130,7 +149,7 @@ mean bit cost is polynomial in $`\log X`$ on every trial-reach event,
 so expected total work is polynomial in $`\log q`$. The output satisfies
 
 $$
-s\equiv a\pmod q,\qquad 1\lt s\le q^{2C},\qquad \Omega(s)\le2,
+s\equiv a\pmod q,\qquad q^{2C}/2\lt s\le q^{2C},\qquad \Omega(s)\le2,
 $$
 
 and every output prime exceeds $`q`$. No factorization of $`q`$,
