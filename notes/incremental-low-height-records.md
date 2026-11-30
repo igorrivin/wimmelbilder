@@ -1,16 +1,17 @@
-# Incremental records with an exact square anchor and low height
+# Incremental records with a CRT anchor and low height
 
 This working construction refines the
 [incremental square-ideal records](incremental-square-ideal-records.md).
-It preserves an exact square value at the public anchor and uses
-rational-base carries for each extension. It acquires one final monic
+It preserves an exact value at the public anchor, with known square
+roots at the recorded support primes, and uses rational-base carries
+for each extension. It acquires one final monic
 field, the same explicit square-ideal records, and a bound on **every**
 later norm evaluated in the point box. The original endpoint rational
 source suffices; no retuning of its smoothness parameter is needed.
 
 For a fixed polylogarithmic record count, all construction factorer
 operands have $`n^{1/2+o(1)}`$ bits. Eventually every subsequent nonzero
-box norm has fewer than $`n/256`$ bits, with an executable check on the
+box norm has fewer than $`n/512`$ bits, with an executable check on the
 actual final coefficients. This is an acquired smaller-input component,
 not a useful-relation probability or a complete recursive factorer.
 
@@ -65,21 +66,26 @@ $$
 Thus $`\gcd(Z,N)=1`$. Also $`Q\nmid G(P_i)`$, since $`0\lt b_i\lt Q`$ and
 $`G(P_i)=-rb_i\pmod Q`$. No expanded product is newly factored.
 
-## 2. A short initial polynomial with an exact square anchor
+## 2. A short initial polynomial with prescribed anchor residues
 
-Algebraically any even power-of-two degree $`d\ge m+2`$ works. For the
-low-height conclusion choose the least such power satisfying
+Algebraically any even power-of-two degree $`d\ge m+2`$ works. Define
 
 $$
-Q^d\ge(2NQ R_G)^2.
+K=\max\left(3,1+\max_i v_2(|G(P_i)|)\right),\qquad
+R_{\rm odd}=\prod_{\substack{\ell\mid R_G\\\ell\ne2}}\ell,
+\qquad U=Q2^K R_{\rm odd}.
 $$
 
-This test precedes the following construction; its bound does not
-depend on the subsequently chosen residue representative. Since
-$`\log_2R_G\le m(\log_2M+\log_2V)`$, the unrounded degree threshold
-is $`2d_0+O(m)+o(d_0)`$. Power-of-two rounding gives
-$`d\lt 4d_0+O(m)+o(d_0)`$. In particular this low-height degree need not
-be the minimal degree $`O(m)`$ of the earlier square-ideal compiler.
+The known factor lists acquire these integers. Choose the least such
+power-of-two degree satisfying $`Q^d\ge NU`$. The bound is independent
+of the subsequent CRT residue. Since
+
+$$
+K+\log_2R_{\rm odd}\le3+\sum_i\log_2|G(P_i)|,
+$$
+
+the unrounded degree threshold is $`d_0+O(m)+o(d_0)`$. Power-of-two
+rounding gives $`d\lt2d_0+O(m)+o(d_0)`$.
 
 Acquire an irreducible binary polynomial $`h`$ of degree $`d`$ with
 $`h'(r\bmod2)=0`$, deterministically as follows. The
@@ -95,16 +101,19 @@ and irreducibility and gives the required zero derivative. All field
 matrices and minimal-polynomial coefficients are acquired in polynomial
 work in $`d`$; no irreducibility sampling assumption is used.
 
-By CRT choose
+The moduli $`N`$, $`Q`$ and $`2^K R_{\rm odd}`$ are pairwise coprime:
+all support primes were tested against $`N`$, and $`Q\nmid R_G`$.
+One CRT computation therefore acquires
 
 $$
-0\lt z\lt 2Q R_G,\qquad z\text{ odd},\qquad
-z=1\pmod\ell\ (\ell\mid R_G,\ \ell\ne2),\qquad
-Nz=r^{d/2}\pmod Q.
+0\lt W\lt NU\le Q^d,\qquad
+W=0\pmod N,\qquad W=1\pmod{2^K R_{\rm odd}},\qquad
+W=r^d\pmod Q.
 $$
 
-The moduli are compatible because $`Q\nmid R_G`$ and $`Q`$ is odd.
-Thus $`Nz`$ is a unit at every prime of $`R_G`$. Set $`W=N^2z^2\le Q^d`$.
+Positivity follows because the residue modulo $`2^K`$ is one. No
+factorization of $`N`$ is used. The anchor need not be an integer square;
+its known local square roots are sufficient below.
 Let $`F_h`$ be the homogeneous monic zero-one lift of $`h`$. Then
 $`W-F_h(E)`$ is divisible by $`2Q`$: it is even, and both values equal
 $`r^d`$ modulo $`Q`$. Write $`T=(W-F_h(E))/(2Q)`$.
@@ -154,9 +163,8 @@ The square-target CRT from the earlier note applies to primes of
 $`b_i`$ and the determinants. A new odd prime dividing $`G(P_i)`$ has
 $`Q,b_i`$ units; with $`\lambda=b_i/Q`$ the point is $`\lambda E`$
 modulo that prime. Its current value has the explicit nonzero root
-$`\lambda^{d/2}Nz`$. This uses the exact anchor value and the choice
-of $`z`$. Hensel lifting supplies the required full exponent, including
-overlapping factors. As before impose $`s_i=1`$ at the remaining
+$`\lambda^{d/2}`$, because $`F(E)=W=1\pmod\ell`$. Hensel lifting
+supplies the required full exponent, including overlapping factors. As before impose $`s_i=1`$ at the remaining
 primes of $`Z`$, and test the two short lifts $`s_i,s_i+T_i`$ against
 $`N`$. This acquires a positive $`N`$-unit $`s_i\lt 2T_i`$ coprime to $`Z`$,
 or a proper factor, without adding $`N`$ to the CRT modulus.
@@ -173,8 +181,9 @@ $$
 
 the linear error has depth at least $`k+1`$, and the higher errors
 have depth at least $`2k\ge k+1`$. This supplies exactly the extra
-factor two in $`M_1`$. If $`G(P_1)`$ is odd only an odd root modulo two
-is needed. After planting $`s_1^2`$, all other same-cell values are
+factor two in $`M_1`$: $`W=1\pmod{2^{k+1}}`$ by the choice of $`K`$,
+so $`\lambda^{d/2}`$ is an acquired root modulo $`2^{k+1}`$. If
+$`G(P_1)`$ is odd only an odd root modulo two is needed. After planting $`s_1^2`$, all other same-cell values are
 $`1\pmod8`$, so the previous bit-lifting argument handles every later
 power of two. No generic modular square-root oracle is used.
 
@@ -260,19 +269,19 @@ For every later integer pair with $`|a|,|b|\le V`$,
 $$
 |F_{\rm final}(a,b)|\le H_{\rm final}V^d,
 \qquad
-d\log_2V\le(12/\kappa+o(1))n\lt n/256-o(n).
+d\log_2V\le(6/\kappa+o(1))n\lt n/512-o(n).
 $$
 
-The last inequality uses $`12/4504\lt 1/256`$. It is made executable by
+The last inequality uses $`6/4504\lt 1/512`$. It is made executable by
 testing the actual final coefficient norm and the guard
 
 $$
 \mathrm{bitlength}(H_{\rm final})+d\lceil\log_2V\rceil+1
-\le\lfloor n/256\rfloor.
+\le\lfloor n/512\rfloor.
 $$
 
 Every nonzero later box norm can consequently be passed to a complete
-factorer on at most $`\lfloor n/256\rfloor`$ bits. When used recursively, also test
+factorer on at most $`\lfloor n/512\rfloor`$ bits. When used recursively, also test
 the actual construction operands against the intended child-size cap
 before calling the child. Guard failures use the independent finite
 fallback, not a recursive call on $`N`$; for each fixed polylogarithmic
@@ -304,3 +313,7 @@ reusing these checked targets. The exact integration-source SHA-256 is
 log `/private/tmp/wimmelbilder-incremental-391-umbrella.log`, SHA-256
 `a723a2198ddcabfc4336293a2e3fd73ebe67cd44de50082de227d3c139755a71`.
 The pending external-theorem draft is excluded from that integration.
+
+The prescribed-anchor refinement changes the ordinary CRT and
+height arguments. It leaves the two checked carry claims and the
+391-module formal integration source unchanged.
