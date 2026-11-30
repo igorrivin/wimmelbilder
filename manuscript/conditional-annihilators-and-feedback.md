@@ -31166,3 +31166,276 @@ section's smaller-coordinate guarantee in a recursive descent.
 The acquired data are still saved seeds and known prime
 incidence. A useful relation or global-square event must be
 acquired and paid separately.
+
+## 378. A polynomial source with controlled logarithmic size reduction
+
+The prime-interval sampler extends to $1\le H\le N$.
+Put $D=\lceil N/H\rceil$ and retain
+$H\ge2^{200}$ and $H\ge64n(k+1)$.
+After excluding at most two prime divisors of $N$, the interval
+$(H/2,H]$ contains at least $S\ge H/(8n)$ unit primes.
+Rejection sampling acquires a uniform denominator among them
+in at most $8n$ candidate tests in expectation.
+
+A largest square class contains at least $S/4$ of those
+primes. The denominator belongs to that class with probability
+at least $1/4$. At every reached row at least $S/8$ eligible
+new primes remain, and each has four private preimages under
+$h\mapsto vh^2\bmod N$. The row probability is therefore at
+least
+
+$$
+             \frac{H}{16n(N-1)}\ge\frac1{16Dn}.
+$$
+
+The cap $32Dn\,\mathrm{bitlength}(2k)$ makes each row's
+conditional timeout probability less than $1/(2k)$.
+Every fresh denominator epoch completes with probability at
+least $1/8$. The reference sampler rejects nonunit prime
+candidates; an optional proper-gcd exit can return a factor
+earlier. These are respectively batch and batch-or-factor
+guarantees.
+
+With $P(n)$ paying the underlying arithmetic and primality
+tests, complete expected work is
+
+$$
+        O\bigl(nP(n)+kDn\log(2k)(P(n)+kn)\bigr)
+$$
+
+in the guarded range. All unfavorable denominators and row
+timeouts are included. If a guard fails, $N\le DH$ gives
+either $N<2^{200}D$ or $N<64Dn(k+1)$, so trial division is
+also polynomial in $(n,k,D)$. Conditional on a returned batch,
+the private roots retain their full independent fibers.
+
+For fixed integer $C\ge1$, choose $H=\lfloor N/n^C\rfloor$.
+When $N\ge2n^C$, one has $D\le2n^C$. If $m$ is the bit
+length of any returned prime, its actual interval bounds give
+
+$$
+             \lfloor C\log_2 n\rfloor\le n-m<C\log_2n+3.
+$$
+
+The smaller range $N<2n^C$ has a polynomial trial-division
+fallback. This is a genuine logarithmic coordinate reduction
+at polynomial expected cost. Its recursive branching and
+useful-relation costs remain separate. The
+[complete interval-source proof](../notes/variable-size-prime-seed-source.md)
+specifies the unit exclusions, caps, fallback and exact laws.
+
+## 379. Three units remove the cubic signature condition
+
+Three norm-one global units in any cubic field have an exact
+odd-coefficient relation that can be found in polynomial bit
+work. The argument does not require a fundamental unit or an
+algorithm for numerical logarithms.
+
+For a nontrivial norm-one unit $u$, at least one conjugate is
+real and positive. If every conjugate absolute logarithm had
+magnitude less than $1/6$, their absolute values would lie
+between $5/6$ and $6/5$. At the positive conjugate the distance
+from one would be less than $1/5$; the other two distances
+would be less than $11/5$. This would imply
+
+$$
+       0<|\mathrm{Norm}(1-u)|<\frac{121}{125}<1,
+$$
+
+contradicting its nonzero integer norm. Thus every nontrivial
+norm-one unit has logarithmic sup norm at least $1/6$.
+The same argument excludes nontrivial torsion.
+
+For the three supplied units, compute their actual integral
+characteristic polynomials and let $C_0$ bound their absolute
+coefficients. Set $B=\mathrm{bitlength}(1+C_0)$.
+The polynomials of the inverse units have the same coefficient
+bound, so Cauchy's root bound gives absolute logarithms at
+most $B$ at all three embeddings.
+
+Take $E=8192B^2$ and form the exact products
+
+$$
+       \eta_1^{a_1}\eta_2^{a_2}\eta_3^{a_3},
+                         \qquad 0\le a_1,a_2,a_3\le E.
+$$
+
+Their first two logarithmic coordinates lie in
+$[-3EB,3EB]^2$. The third coordinate is minus their sum.
+Two distinct units must therefore differ by at least $1/12$
+in one of those first coordinates. Cells of width $1/12$
+contain at most one distinct unit, giving at most
+$(72EB+1)^2$ distinct products. But
+
+$$
+                    (72EB+1)^2<E^3<(E+1)^3.
+$$
+
+Comparing $O(B^6)$ exact coordinate vectors finds a collision.
+Divide its nonzero exponent vector by the gcd of its entries.
+Norm-one torsion freeness shows that the divided vector remains
+an exact relation, and at least one entry is odd. All powers,
+coordinate lengths, comparisons and verification have polynomial
+bit cost. The proof uses logarithms only to count; the algorithm
+uses exact field arithmetic.
+
+This changes the common-field target to four primitive anchors
+$P_0,\ldots,P_3$ with distinct projective slopes. Let $q$ be
+the positive odd part of
+$\gcd(|\det(P_0,P_1)|,|\det(P_0,P_2)|,|\det(P_0,P_3)|)$.
+There is a unique rational binary cubic $F$ with
+
+$$
+                         F(P_i)=q^2\quad(0\le i\le3).
+$$
+
+Its coefficients come from a fixed four-dimensional linear
+system. Test integrality and irreducibility modulo two.
+The latter is automatic when the points cover all three
+nonzero classes modulo two. There is no signature test.
+
+The maximal target loses no compatible smaller odd target.
+For $t\mid q^2$, write $F_t$ for the rational common-value-$t$
+interpolant. In coordinates
+$P_i=c_iP_0+qd_iQ_0$, with $\det(P_0,Q_0)=1$, its
+normalized form is
+
+$$
+       J(X,Y)=\frac{H_t(X,qY)}t
+             =\frac{H_{q^2}(X,qY)}{q^2}.
+$$
+
+Thus the actual monic polynomial is identical after scaling
+to the maximal target, even when the scaling integer is a
+nonunit modulo $N$.
+
+For an integral $F=F_{q^2}$, write
+
+$$
+ H(X,Y)=q^2X^3+h_1X^2Y+C_1XY^2+E_1Y^3.
+$$
+
+The three common-value equations and the primitive-point
+inverses give $q\mid d_i h_1$.
+A Bezout combination of $d_1,d_2,d_3,q$ gives $h_1=qB_1$.
+Hence
+
+$$
+ J(X,Y)=X^3+B_1X^2Y+C_1XY^2+qE_1Y^3,\qquad
+                         J(c_i,d_i)=1.
+$$
+
+The indexed divisibility and simultaneous normalized equations
+are [Lean-checked](../notes/many-anchor-cubic-formalization.md).
+For a root $\beta$, the three units
+$\eta_i=c_i-d_i\beta$ have norm one in the common order.
+Adjugates of their integer multiplication matrices acquire
+their inverses.
+
+Suppose $G_i=Qa_i-rb_i$ are verified units modulo $N$.
+Writing $(r,Q)=R P_0+S Q_0$ gives $S=G_0$ and
+$J(qR,S)=qF(r,Q)$. Therefore the one modular test
+
+$$
+                             qF(r,Q)=0\pmod N
+$$
+
+supplies the common specialization
+$\beta\mapsto qRS^{-1}$ and $\eta_i\mapsto G_i/G_0$.
+For a smaller target the criterion is
+$(q^3/t)F_t(r,Q)=0$, exactly the same equation.
+No inverse of $q$, content or discriminant is required.
+
+If $G_i=-A_i z_i^2$ with $A_0=v,A_i=u_i$ from three
+saved prime-ratio seeds, then $w_i=h_i z_i/z_0$ are their
+corrected roots. All selection and relation work is public,
+so the three complete private fibers survive. For the acquired
+primitive relation $e$, the value $\prod_iw_i^{e_i}$ is uniform
+on the four roots of one and gives factor probability $1/2$.
+The [complete three-seed interface](../notes/three-seed-cubic-interface.md)
+pays every supplied-point test and every exact product.
+Acquiring compatible points remains the source requirement.
+
+## 380. Four individual points are acquired, but independence remains costly
+
+The square-cofactor sampler supplies the four individual points
+in polynomial expected work. Fix the four odd unit prime labels
+$A_0,\ldots,A_3\le N$ before choosing the environment.
+Use $M=N^2$, $V=\lfloor M/8\rfloor$, the previous denominator
+interval $5V/8<b\le21V/32$, and four numerator intervals
+
+$$
+        I_j=(\alpha_j,\alpha_j+1]\,MV/128,\qquad
+                         (\alpha_0,\alpha_1,\alpha_2,\alpha_3)
+                                      =(8,10,12,14).
+$$
+
+Choose point classes $(0,1),(1,1),(1,0),(0,1)$ modulo two,
+with the same parity multipliers as before. The prime-root
+interval ratios exceed $33/32$, so the previous prime counts
+apply. Each returned value is $G_i=-A_i z_i^2$ with a
+known unit square correction.
+
+The possible numerator-to-denominator ratios lie in
+$(\alpha_jM/84,(\alpha_j+1)M/80]$. Successive intervals
+have gaps at least $M/240$, hence the point slopes are
+distinct with gaps greater than $1/240$. The first three
+classes give odd determinants with $P_0$; the fourth may
+repeat a class without losing the cubic parity argument.
+
+For these four fixed labels the character second moment
+gives bad-environment mass
+
+$$
+          \varepsilon_N
+              =O\bigl(\sqrt N(\log M)^3/M\bigr).
+$$
+
+The labels precede the environment, so no union over all
+possible labels is needed. On a good environment each
+eligible prime population has inverse-logarithmic density.
+The primitive-point deletion is $O(N\log M/M)$ relative to
+that population. Fixed integer proposal caps and whole-environment
+restarts therefore give polynomial expected acquisition.
+Conditional on the actual fixed environment and completion,
+the four point laws form an exact product. The corrected
+private fibers remain independent as well.
+
+That independence still makes useful cubic admission sparse.
+The fixed-size interpolation and normalization give a uniform
+polynomial bound $B_*(n)$ on the unit coefficient bit lengths.
+Section 379 supplies, on every admitted cubic, a relation
+$e\ne0$ with $|e_i|\le E=8192B_*^2$.
+For each possible vector choose an index with $e_i\ne0$.
+Condition on $P_0$ and the other two numerator points.
+The active prime coordinate must satisfy
+
+$$
+                       l_i^{2|e_i|}=c_e\pmod N
+$$
+
+for a fixed unit $c_e$. There are at most $4E^2$ CRT
+residue classes. Its prime interval has length comparable
+to $M/\sqrt{A_i}\gg N$ and eligible density bounded below
+by a constant divided by $\log M$. The conditional probability
+for one exponent vector is therefore $O(E^2\log M/N)$.
+Union over $O(E^3)$ vectors gives $O(E^5\log M/N)$.
+
+The returned bad-environment mass is at most a constant
+multiple of $\varepsilon_N$, since full-epoch completion has
+a positive constant lower bound. Consequently
+
+$$
+                         \sigma_N\le\frac{\mathrm{poly}(n)}N
+$$
+
+under this independent four-point law, irrespective of the
+cubic signature. The field may be chosen after the points;
+the bounded-relation union already allows that choice.
+This is an admission upper bound and excludes earlier
+proper-factor exits. The
+[four-point proof](../notes/four-prime-anchor-points.md)
+gives finite guards, populations, caps and the complete
+conditioning calculation. The next source must change the
+joint law of the actual images while passing the integral
+and modular compatibility tests.

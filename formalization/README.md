@@ -2314,7 +2314,16 @@ leave source counts, private laws, minimal-polynomial arguments,
 signatures, Pell-solution counts and expected work to the ordinary
 proofs.
 
-The library now has 314 theorem-bearing modules
+[ManyAnchorCubic](Wimmelbilder/ManyAnchorCubic.lean) derives one
+normalized cubic coefficient and all value-one equations from
+an indexed family of actual common values, inverse certificates
+and one finite Bezout identity. Its
+[checked statement](../notes/many-anchor-cubic-formalization.md)
+supplies the extra divisibility step for four anchors; interpolation,
+field norms, source laws, the three-unit reader and all bit costs
+remain ordinary proofs.
+
+The library now has 315 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

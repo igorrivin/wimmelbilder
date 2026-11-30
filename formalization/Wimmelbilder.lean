@@ -312,3 +312,4 @@ import Wimmelbilder.CubicUnitSpecialization
 import Wimmelbilder.ThreeAnchorCubic
 import Wimmelbilder.PrimeAnchorWitness
 import Wimmelbilder.ConicCubicSource
+import Wimmelbilder.ManyAnchorCubic

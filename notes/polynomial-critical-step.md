@@ -1,5 +1,36 @@
 # The polynomial critical step: useful relations under an acquired source law
 
+The current cubic interface is
+[three saved seeds in one cubic](three-seed-cubic-interface.md).
+It has no signature gate. Three norm-one global units have an
+exact primitive relation, acquired among $O(B^6)$ products by
+an elementary logarithmic separation argument. Four supplied
+anchors determine one rational common-value cubic. Integrality, parity
+and the normalized modular-root congruence are exact polynomial
+tests; the indexed normalization is Lean-checked.
+
+The [four-point source](four-prime-anchor-points.md) supplies
+all four individual anchors, their geometry and three full private
+root fibers in polynomial expected work. Its independent product
+law, however, still admits the required cubic with probability
+at most $\mathrm{poly}(n)/N$, now using the bounded three-unit
+relation instead of a one-real-field argument.
+The next positive construction must correlate the actual images,
+not just change the field signature or repeat these independent
+draws. With complete attempt mean $\mu_N$ and useful admission
+probability $s_N$, the proved reader gives $2\mu_N/s_N$.
+
+Prime-size reduction is also quantified by the
+[interval source](variable-size-prime-seed-source.md).
+Its cost is polynomial in $(n,k,D)$, where $D=\lceil N/H\rceil$.
+At $H=\lfloor N/n^C\rfloor$, fixed $C$ gives polynomial work
+and removes $C\log_2n+O(1)$ coordinate bits. The complete
+descent's older, much smaller top-parent range is not supplied
+by this logarithmic reduction.
+
+The preceding source constructions remain available with the
+following distinctions.
+
 Standalone seed acquisition is now polynomial even for a growing
 batch. The [full-size prime source](full-size-prime-seed-source.md)
 acquires $k$ saved roots with distinct known prime ratios and
@@ -28,8 +59,8 @@ $O(\log N/N)$ under the actual conic law.
 
 Thus merely adding the derived third affine unit, choosing another
 reader for the same two parities, or repeating this fixed conic
-sampler does not supply the desired admission bound. The next
-construction must change the coefficient/image law or acquire a
+sampler does not supply the desired admission bound. For this
+two-seed route, a new construction must change the coefficient/image law or acquire a
 new independent seed direction. Its complete expected cost and
 useful probability must be bounded together. The existing field,
 square and private-comparison operations remain available.

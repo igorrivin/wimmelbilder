@@ -164,6 +164,11 @@ this to polynomial expected work in $n$ and $k$. It samples a
 prime denominator and uses capped square-and-primality searches.
 All $4^k$ private choices remain; the primes are now in $(N/2,N)$,
 so this version gives no size reduction for recursive descent.
+The [interval extension](notes/variable-size-prime-seed-source.md)
+does retain a controlled reduction: primes below $N/n^C$ cost
+polynomial expected work for fixed $C$, and lose
+$C\log_2n+O(1)$ bits. All unfavorable denominators and row
+timeouts are included in that cost.
 
 The [three-anchor cubic decision](notes/three-anchor-cubic-acquisition.md)
 pays every integer interpolation and signature test in polynomial
@@ -184,6 +189,17 @@ restrict useful square parities to $O(\log N)$ coefficient values,
 giving probability at most $O(\log N/N)$ under this fixed conic law.
 The next source must change that arithmetic distribution. These
 component bounds do not lower the complete factoring bound above.
+
+The current [three-seed cubic interface](notes/three-seed-cubic-interface.md)
+removes the signature requirement. Three norm-one units in any
+cubic give an exact primitive relation through $O(B^6)$ products,
+where $B$ bounds their coefficient bit lengths. Four supplied
+anchors determine one rational cubic; integrality, parity and one modular
+congruence decide this construction. The
+[four-point sampler](notes/four-prime-anchor-points.md) acquires
+the individual points in polynomial expected work, but its independent
+law still has admission at most $\mathrm{poly}(n)/N$.
+A useful source must correlate their actual unit images.
 
 A [dense-fiber sampler](notes/affine-coefficient-fiber-sampling.md)
 now handles a growing number of supplied coefficient constraints under

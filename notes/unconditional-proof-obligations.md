@@ -7,6 +7,25 @@ The unconditional polynomial expected factoring theorem is not yet proved.
 The [detailed critical path](crown-jewel-critical-path.md) retains
 the earlier alternatives and their derivations.
 
+The current common-field interface now requires three norm-one
+units in any cubic, rather than two units in a one-real cubic.
+The [elementary reader and four-anchor test](three-seed-cubic-interface.md)
+have fully paid polynomial cost. The
+[four-point source](four-prime-anchor-points.md) acquires the
+individual points, but its independent law admits the required
+cubic with probability at most $\mathrm{poly}(n)/N$.
+The remaining positive theorem must acquire correlated images,
+preserve the three private fibers, and bound total work divided
+by useful admission probability. No signature condition remains
+in this particular interface.
+
+The [interval seed source](variable-size-prime-seed-source.md)
+has polynomial cost in $(n,k,\lceil N/H\rceil)$. It permits a
+controlled logarithmic reduction in prime size at polynomial
+cost. The smaller source values required by the retained complete
+descent are a separate condition, so none of its three charged
+ledger coefficients is reduced by this result alone.
+
 Standalone prime seed acquisition is now polynomial in $(n,k)$
 through the [full-size source](full-size-prime-seed-source.md).
 It retains all $4^k$ conditional private choices and has complete

@@ -1,5 +1,30 @@
 # Critical path to unconditional classical semiprime factoring
 
+The current cubic target uses
+[three complete seeds and four anchors](three-seed-cubic-interface.md).
+Three norm-one units give an exact odd relation in polynomial
+work in either cubic signature. Four distinct anchor directions
+determine one rational common-value cubic; integer and parity tests and
+$qF(r,Q)=0\pmod N$ decide the normalized common map.
+Thus the source need not force one real embedding.
+
+The [four-point source](four-prime-anchor-points.md) pays for
+the individual anchors and all three private fibers. Its independent
+conditional law nevertheless has admission at most
+$\mathrm{poly}(n)/N$: the acquired relation has polynomially
+bounded exponents, and an active point coordinate must satisfy
+a bounded-degree power equation modulo both prime factors.
+The next constructor must correlate the actual unit images while
+passing the integral and modular tests. Repeating independent
+points, or merely removing the signature test, does not supply
+that probability.
+
+The [variable interval source](variable-size-prime-seed-source.md)
+also gives a precise size-cost tradeoff. With primes at scale
+$H=N/n^C$, its expected cost is polynomial and its coordinate
+bit reduction is $C\log_2n+O(1)$. This does not replace the much
+smaller top-parent range in the existing complete descent.
+
 The [full-size prime source](full-size-prime-seed-source.md) now
 pays polynomial expected work in $(n,k)$ for $k$ saved seeds,
 their known prime coordinates and a shared prime denominator.

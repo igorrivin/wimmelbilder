@@ -325,6 +325,7 @@ MODULES = (
     'ThreeAnchorCubic',
     'PrimeAnchorWitness',
     'ConicCubicSource',
+    'ManyAnchorCubic',
 )
 
 
