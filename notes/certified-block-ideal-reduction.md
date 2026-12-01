@@ -223,6 +223,11 @@ separate from this executable reduction.
 
 ## Proof scope
 
+For the fixed cubic source, [quadratic-algebra state compression](quadratic-algebra-state-compression.md)
+also acquires a shorter description of the order and square ideal when
+its actual size guards pass, preserving the retained root in the same field.
+It does not supply a stopping bound for the probe loop above.
+
 This is an ordinary proof and adds no Lean claim. The linked probe
 module checks two finite algebra steps of probe construction. It
 does not formalize integer programming, this optimization or a

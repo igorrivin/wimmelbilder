@@ -395,3 +395,4 @@ import Wimmelbilder.ShortHermiteRecords
 import Wimmelbilder.SmoothedZetaWeight
 import Wimmelbilder.DividedDifferenceSeed
 import Wimmelbilder.FiniteIdealProbe
+import Wimmelbilder.QuadraticAlgebraStateCompression

@@ -2953,16 +2953,28 @@ cochain; it does not assume an overorder factorization supplies that cone.
 Neither the two finite claims nor these bounded procedures prove a
 useful relation or a complete stopping bound.
 
+[QuadraticAlgebraStateCompression](Wimmelbilder/QuadraticAlgebraStateCompression.lean)
+proves two scalar coefficient identities from an actual norm-one equation
+over a commutative ring. The ordinary
+[quadratic-algebra compression](../notes/quadratic-algebra-state-compression.md)
+constructs the cubic source, computes its relative unit generator, and
+uses an integral trace to compress the retained state. It acquires the
+new order and square ideal in the same field and preserves the private
+root through a legally evaluated public multiplier. Unit recovery,
+order reconstruction, height bounds and costs are ordinary proofs;
+the two finite identities do not prove an overall probe or failure bound,
+a decreasing iteration, or a complete factoring algorithm.
+
 The new target and its canonical import passed Lean 4.35.0 with all
-nine dependency pins and the standard axiom reports. The 397-module
+nine dependency pins; both identities report only `propext`. The 398-module
 umbrella then passed from a snapshot containing exactly the registered
 sources, reusing the checked targets and dependencies. Its receipt is
-`/private/tmp/wimmelbilder-finite-ideal-397-umbrella.log`, SHA-256
-`a9f00990a7d59f0668c27e15bbcb91ff913a44903c3286d58ad91bc932964290`.
+`/private/tmp/wimmelbilder-quadratic-compression-398-umbrella.log`, SHA-256
+`2d3722ca1bd11c40baceb766d408fe461a6225423b1c7255bb37a53faa42f071`.
 This was an umbrella check, without an external-project import or a
 rebuild of earlier proofs.
 
-The library now has 397 theorem-bearing modules
+The library now has 398 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations
