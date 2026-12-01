@@ -408,6 +408,7 @@ MODULES = (
     'SmoothedZetaWeight',
     'DividedDifferenceSeed',
     'FiniteIdealProbe',
+    'QuadraticAlgebraStateCompression',
 )
 
 
