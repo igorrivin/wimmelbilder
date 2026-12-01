@@ -159,7 +159,8 @@ theorem int_span_odd_sum_iff_exists_gen {B : Type*}
       have hnot1 : σ r % 2 ≠ 1 := fun h1 => hall ⟨r, hr, h1⟩
       have hdiv : σ r = 2 * (σ r / 2) := by omega
       calc
-        z r * σ r = z r * (2 * (σ r / 2)) := by rw [hdiv]
+        z r * σ r = z r * (2 * (σ r / 2)) :=
+          congrArg (fun v : ℤ => z r * v) hdiv
         _ = 2 * (z r * (σ r / 2)) := by ring
     have hsum : (∑ r ∈ s, z r * σ r) =
         2 * ∑ r ∈ s, z r * (σ r / 2) := by

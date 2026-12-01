@@ -409,6 +409,7 @@ MODULES = (
     'DividedDifferenceSeed',
     'FiniteIdealProbe',
     'QuadraticAlgebraStateCompression',
+    'CompactKernelPoolProbes',
 )
 
 

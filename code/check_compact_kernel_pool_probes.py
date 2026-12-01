@@ -204,23 +204,15 @@ def dedekind_trace_poly(f_int: list[int], y_q: list[Fraction]) -> list[int]:
 
 
 def check_compact_dedekind_readout() -> None:
-    # Three non-maximal monogenic orders in degrees 2, 3, 4 where y in O_K \ Z[alpha]
-    # yet y^2 in Z[alpha]:
-    # 1) d = 2: f(T) = T^2 + 20, y = 1 + alpha/2, y^2 = -4 + alpha
-    # 2) d = 3: f(T) = T^3 - 4T + 4 (irreducible mod 3), y = 1 + alpha^2/2,
-    #    alpha^4 = 4*alpha^2 - 4*alpha => y^2 = 1 + 2*alpha^2 - alpha
-    # 3) d = 4: f(T) = T^4 + 4T + 12 (check: alpha^4 = -4*alpha - 12 =>
-    #    (1 + alpha^2/2)^2 = 1 + alpha^2 - alpha - 3 = -2 - alpha + alpha^2!
-    #    Mod 5: T^4 + 4T + 2: roots? 0->2, 1->2, 2->16+8+2=1, 3->81+12+2=0? 95=0 mod 5!
-    #    Try f(T) = T^4 + 4T - 4 -> mod 3: T^4 + T + 2: roots? 0->2, 1->4=1, 2->16+2+2=20=2!
-    #    Quadratic factors mod 3 of T^4 + T + 2: (T^2 + aT + b)(T^2 - aT + c):
-    #    b+c-a^2=0, a(c-b)=1, bc=2 => {b,c}={1,2}? Over F_3, 1*2=2, b+c=0 => a^2=0 => a=0 => 0=1 impossible!
-    #    SO T^4 + 4T - 4 IS IRREDUCIBLE MOD 3 AND OVER Q!!)
+    # Integral y outside Z[alpha], with y^2 in Z[alpha].
+    # The last model comes from theta^3-theta-1=0 and alpha=theta^2+2theta:
+    # [O_K:Z[alpha]]=5, theta=(5alpha+4-alpha^2)/5, and
+    # y=theta+1 satisfies y^2=alpha+1. Its selected root modulo 5 is simple.
     models = [
         (
             "quadratic_nonmaximal",
             [20, 0, 1],
-            [Fraction(1), Fraction(0), Fraction(1, 2)][:2],  # wait: d=2 -> 1 + (1/2)alpha
+            [Fraction(1), Fraction(1, 2)],
         ),
         (
             "cubic_nonmaximal",
@@ -232,8 +224,12 @@ def check_compact_dedekind_readout() -> None:
             [-4, 4, 0, 0, 1],
             [Fraction(1), Fraction(0), Fraction(1, 2), Fraction(0)],
         ),
+        (
+            "cubic_shared_index_nonmaximal",
+            [-7, -9, -2, 1],
+            [Fraction(9, 5), Fraction(1), Fraction(-1, 5)],
+        ),
     ]
-    models[0] = ("quadratic_nonmaximal", [20, 0, 1], [Fraction(1), Fraction(1, 2)])
 
     checked_semiprimes = 0
     for name, f_int, y_q in models:
@@ -281,8 +277,7 @@ def check_compact_dedekind_readout() -> None:
         assert rem_q == [Fraction(0)], f"{name}: nonzero remainder {rem_q}"
         assert all(c.denominator == 1 for c in Q_q), f"{name}: non-integral quotient {Q_q}"
 
-        # Find two primes p != q > 11 where f has roots gp, gq with unit gates,
-        # and also test composite modulus N_even = 2 * p where 2 | [O_K : Z[alpha]]!
+        # Find two distinct primes with selected simple roots and unit atom values.
         split_primes = []
         for pr in range(11, 400):
             if all(pr % k != 0 for k in range(2, int(math.isqrt(pr)) + 1)):
@@ -300,6 +295,10 @@ def check_compact_dedekind_readout() -> None:
         (p_a, g_a), (p_b, g_b) = split_primes
         N = p_a * p_b
         g = next(x for x in range(N) if x % p_a == g_a and x % p_b == g_b)
+        if name == "cubic_shared_index_nonmaximal":
+            N, g = 35, 28
+            assert math.gcd(5, N) == 5  # 5 divides the actual order index.
+            assert poly_eval_mod(fp_int, g, N) == 26
         assert poly_eval_mod(f_int, g, N) == 0
 
         S_g = poly_eval_mod(S_int, g, N)
@@ -369,16 +368,8 @@ def int_kernel_hnf(E: list[list[int]]) -> list[list[int]]:
 
 
 def check_odd_sum_hnf_and_cramer_trap() -> None:
-    # Construct E (2 x 3) where columns 0, 1 form an invertible minor C with EVEN det = 2:
-    # E = [[2, 0, 2],
-    #      [0, 1, 2]]
-    # Notice C = [[2, 0], [0, 1]] has det(C) = 2 (even!).
-    # Naive Cramer vector for nonbasic col 2 is (-adj(C)*[2, 2]^T, det(C)) = (-2, -4, 2),
-    # whose coordinate sum is -2 - 4 + 2 = -4 (EVEN!!).
-    # Yet the SATURATED kernel vector is (-1, -2, 1), whose sum is -1 - 2 + 1 = -2?
-    # Wait: take E = [[2, 0, 2], [0, 1, 1]]:
-    # Cramer vector: (-adj(C)*[2, 1]^T, 2) = (-2, -2, 2), sum = -2 (EVEN!).
-    # Saturated HNF vector: (-1, -1, 1), sum = -1 (ODD!!)!
+    # The even-determinant pivot C=diag(2,1) gives the unsaturated Cramer
+    # vector (-2,-2,2), whereas the integer kernel contains (-1,-1,1).
     E_trap = [
         [2, 0, 2],
         [0, 1, 1],
@@ -413,6 +404,30 @@ def check_odd_sum_hnf_and_cramer_trap() -> None:
         img = (C_pub * pow(h, -1, N)) % N
         back = (C_pub * pow(img, -1, N)) % N
         assert back == h
+
+    # Full-pool HNF is complete for the ACQUIRED presentation, which need not
+    # capture all actual relations when noninvertible sums stop refinement.
+    # In Z[z], z^3=16: K1=4O, K2=zO, H=K1+K2=(4,z,z^2).
+    # Products of this basis generate H^2=(16,4z,z^2), of index64 != index(H)^2.
+    h_basis = [[4, 0, 0], [0, 1, 0], [0, 0, 1]]
+    h2_basis = [[16, 0, 0], [0, 4, 0], [0, 0, 1]]
+    f_counter = [Fraction(-16), Fraction(0), Fraction(0), Fraction(1)]
+    products = []
+    for x in h_basis:
+        for y in h_basis:
+            _, rem = poly_divmod(poly_mul(list(map(Fraction, x)), list(map(Fraction, y))), f_counter)
+            v = [int(rem[j]) if j < len(rem) else 0 for j in range(3)]
+            assert all(v[j] % h2_basis[j][j] == 0 for j in range(3))
+            products.append(v)
+    assert all(v in products for v in h2_basis)
+    assert 16 * 4 != 4 ** 2
+    assert int_kernel_hnf([[1, 0], [0, 1]]) == []
+    actual_relation = [-2, 3]
+    assert sum(actual_relation) % 2 == 1
+    assert 4 ** 2 == 16  # z^3=16 gives K1^(-2)K2^3=O.
+    assert (pow(36, 3, 55) - 16) % 55 == 0
+    assert (3 * 36 ** 2) % 55 == 38
+    assert all(math.gcd(x, 55) == 1 for x in (4, 36, 38))
 
     print("[PASS] Suite 3: Saturated HNF odd-sum capture (vs Cramer even-det trap) & 4-root bijection verified.")
 
@@ -571,6 +586,29 @@ def check_nonprincipal_ideal_factoring() -> None:
 
     rat_exps = [sum(w_tot[i] * probes[i][4][m] for i in range(P)) for m in range(num_rat)]
     assert all(e % 2 == 0 for e in rat_exps)
+
+    # The finite test does not claim to enumerate the astronomical analytic
+    # cutoff. Certify the selected field product directly, so its squarehood
+    # does not depend on completeness of the small separating-prime sample.
+    def qmul(x, y):
+        return (x[0] * y[0] - 5 * x[1] * y[1], x[0] * y[1] + x[1] * y[0])
+
+    def qpow(x, exponent):
+        if exponent < 0:
+            nm = x[0] ** 2 + 5 * x[1] ** 2
+            x, exponent = (x[0] / nm, -x[1] / nm), -exponent
+        acc = (Fraction(1), Fraction(0))
+        while exponent:
+            if exponent & 1:
+                acc = qmul(acc, x)
+            x = qmul(x, x)
+            exponent >>= 1
+        return acc
+
+    selected_unit = qpow((Fraction(2), Fraction(-1)), -u_tot)
+    for i in range(P):
+        selected_unit = qmul(selected_unit, qpow((Fraction(probes[i][0]), Fraction(probes[i][1])), w_tot[i]))
+    assert selected_unit == (Fraction(1), Fraction(0))
     R_rat_mod = 1
     for m_idx, pr in enumerate(small_primes):
         R_rat_mod = (R_rat_mod * pow(pr, rat_exps[1 + m_idx] // 2, N)) % N
@@ -630,9 +668,8 @@ def lll_reduce_exact(basis: list[list[int]]) -> tuple[list[list[int]], list[Frac
         for j in range(k - 1, -1, -1):
             if abs(mu[k][j]) > half:
                 # Nearest integer rounding with deterministic tie rule
-                q_int = int(math.floor(float(mu[k][j]) + 0.5))
-                if abs(mu[k][j] - q_int) > half:
-                    q_int += 1 if mu[k][j] > q_int else -1
+                value = mu[k][j]
+                q_int = (2 * value.numerator + value.denominator) // (2 * value.denominator)
                 for c in range(n):
                     B[k][c] -= q_int * B[j][c]
                 _, mu, rho_sq = gs_compute()
@@ -701,9 +738,12 @@ def check_asymmetric_lll_probes() -> None:
     # Verify Proposition 1.1 bound on EVERY vector k = 1..r_asym of B_asym:
     for k_idx in range(1, r_asym + 1):
         vec = B_asym[k_idx - 1]
-        norm2 = math.sqrt(sum(c * c for c in vec))
-        rhs = (2.0 ** ((r_asym + k_idx - 2) / 4.0)) * (S ** (1.0 / (r_asym - k_idx + 1)))
-        assert norm2 <= rhs * (1.0 + 1e-12)
+        norm_squared = sum(c * c for c in vec)
+        suffix_rank = r_asym - k_idx + 1
+        # Clear the fractional powers in the squared Proposition 1.1 bound.
+        assert norm_squared ** (2 * suffix_rank) <= (
+            (1 << ((r_asym + k_idx - 2) * suffix_rank)) * S ** 4
+        )
         # Verify membership in I = (S, alpha - g0):
         assert sum(vec[j] * pow(g0, j, S) for j in range(r_asym)) % S == 0
 

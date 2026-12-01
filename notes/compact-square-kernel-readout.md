@@ -9,11 +9,13 @@ and [certified block reduction](certified-block-ideal-reduction.md#4-preserve-th
 maintain their cochains and retained square generators as multiplicative
 straight-line expressions or compact power products
 
+
 $$
 \gamma_r=\prod_{i=1}^M a_i^{e_{r,i}},
 \qquad e_{r,i}\in\mathbb Z,
 \qquad 1\le r\le k,
 $$
+
 
 whose integer exponents $`e_{r,i}`$ have polynomial *bit length* (so
 $`|e_{r,i}|`$ may be as large as $`2^{\mathrm{poly}(n)}`$). Expanding
@@ -27,12 +29,20 @@ the separating-prime bound of the underlying reader:
 1. **Degree-32 separating-prime cutoff:** Replacing $`B=64\Lambda`$,
    $`X=B^{64}`$ in [equation (2) of the reader](polynomial-number-field-square-kernel.md)
    by
-   $$K=512\Lambda,\qquad X=K^{32}=(512\Lambda)^{32}$$
-   preserves both exact integer roots $`X^{31/32}=K^{31}`$ and
+
+
+$$
+K=512\Lambda,\qquad X=K^{32}=(512\Lambda)^{32}
+$$
+
+
+   preserves both exact integer powers $`X^{31/32}=K^{31}`$ and
    $`\sqrt X=K^{16}`$, satisfies the smoothed zero-free error inequality
    with strict margin $`\frac{642}{8192}X<\frac1{12}X`$ for every real
-   $`\Lambda\ge1`$, and cuts the separating-prime scan bound from
-   $`O(d\Lambda^{64})`$ to $`O(d\Lambda^{32})`$.
+   $`\Lambda\ge1`$, and cuts the upper bound on the number of potential
+   character rows from $`O(d\Lambda^{64})`$ to $`O(d\Lambda^{32})`$.
+   Actual deterministic prime and root enumeration remains polynomial;
+   this row count is not a linear-time root-enumeration claim.
 2. **Unexpanded compact square-kernel basis:** Reducing $`E_{\rm exp}=(e_{r,i})`$
    modulo two to $`\bar E\in\mathbb F_2^{k\times M}`$ identifies the
    global square kernel of $`\gamma_1,\ldots,\gamma_k`$ in
@@ -40,15 +50,21 @@ the separating-prime bound of the underlying reader:
    computed using the character matrix $`C_X`$ of the **unexpanded**
    polynomial-height base atoms $`a_1,\ldots,a_M`$ alone.
 3. **Non-maximal order Dedekind-trace modular root readout:** For every
-   kernel vector $`c\in\{0,1\}^k`$, writing
-   $`\sum_{r=1}^k c_r e_{r,i}=2z_i(c)+b_i(c)`$ with $`b_i(c)\in\{0,1\}`$
+   kernel vector $`c\in\lbrace 0,1\rbrace ^k`$, writing
+   $`\sum_{r=1}^k c_r e_{r,i}=2z_i(c)+b_i(c)`$ with $`b_i(c)\in\lbrace 0,1\rbrace `$
    produces a **nonnegative** 0–1 exponent vector $`b(c)`$ even when
    $`e_{r,i}<0`$. Clearing only the base denominators $`q_i`$ on
    $`b_i(c)=1`$ yields an algebraic integer square
    $`\eta_c(\alpha)\in\mathbb Z[\alpha]\cap K^{\times 2}`$ of polynomial
    bit length independent of $`E_{\rm exp}`$. Its global square root
    $`y_c\in\mathcal O_K`$ gives an **integer** Dedekind trace polynomial
-   $$S_c(T)=\mathrm{Tr}_{K/\mathbb Q}\!\left(y_c\frac{f(T)-f(\alpha)}{T-\alpha}\right)\in\mathbb Z[T]$$
+
+
+$$
+S_c(T)=\mathrm{Tr}_{K/\mathbb Q}\left(y_c\frac{f(T)-f(\alpha)}{T-\alpha}\right)\in\mathbb Z[T]
+$$
+
+
    satisfying $`S_c(T)^2\equiv f'(T)^2\eta_c(T)\pmod{f(T)}`$ in
    $`\mathbb Z[T]`$ — even when the monogenic order $`\mathbb Z[\alpha]`$
    is non-maximal and its conductor or $`\mathrm{disc}(f)`$ shares
@@ -70,22 +86,27 @@ Supply a monic irreducible polynomial $`f\in\mathbb Z[T]`$ of degree
 $`d\ge1`$, put $`K=\mathbb Q[T]/(f(T))=\mathbb Q(\alpha)`$, and supply
 nonzero base atoms
 
+
 $$
 a_i=\frac{p_i(\alpha)}{q_i},\qquad
-p_i\in\mathbb Z[T]\setminus\{0\},\quad \deg p_i<d,\quad q_i\in\mathbb Z_{>0},
+p_i\in\mathbb Z[T]\setminus\lbrace 0\rbrace ,\quad \deg p_i<d,\quad q_i\in\mathbb Z_{>0},
 \qquad 1\le i\le M.
 $$
 
+
 Let $`L`$ bound the total written bit length of $`f`$ and
 $`(p_i,q_i)_{i=1}^M`$, together with $`d+M+k+1`$.
+Write $`H_f=\max(2,\lVert f\rVert_1)`$ for the coefficient-norm bound.
 
 The compact elements $`\gamma_1,\ldots,\gamma_k\in K^\times`$ may be
 supplied either directly by an integer exponent matrix
 $`E_{\rm exp}=(e_{r,i})\in\mathbb Z^{k\times M}`$:
 
+
 $$
 \gamma_r=\prod_{i=1}^M a_i^{e_{r,i}}\qquad(1\le r\le k),
 $$
+
 
 or by an acyclic multiplicative straight-line program (DAG) of $`W`$
 nodes starting from the $`M`$ input atoms $`a_1,\ldots,a_M`$, where each
@@ -100,7 +121,7 @@ $`\mathbf e(v)\in\mathbb Z^M`$ by topological dynamic programming:
 $`\mathbf e(a_i)`$ is the $`i`$-th standard basis vector,
 $`\mathbf e(g_u\cdot g_v)=\mathbf e(g_u)+\mathbf e(g_v)`$,
 $`\mathbf e(g_u^{-1})=-\mathbf e(g_u)`$, and
-$`\mathbf e(g_u^m)=m\,\mathbf e(g_u)`$. If the product of
+$`\mathbf e(g_u^m)=m \mathbf e(g_u)`$. If the product of
 $`\max(2,|m|)`$ over the powering gates (and factor $`2`$ per binary
 multiplication gate) is at most $`2^{B_{\rm dag}}`$ with
 $`B_{\rm dag}=\mathrm{poly}(n)`$, then every coordinate of every node
@@ -121,30 +142,35 @@ have polynomial $`B_{\rm exp}:=1+\sum_{r,i}\mathrm{bitlength}(|e_{r,i}|)`$.
 Retain the two positive determinant integers computed from the base
 atoms alone (independent of $`E_{\rm exp}`$):
 
+
 $$
 M_{\rm disc}=|\mathrm{disc}(f)|^2 4^d
   \prod_{i=1}^M |N_{K/\mathbb Q}(p_i(\alpha))|
   \prod_{i=1}^M q_i^d,
 \qquad
-Q_{\rm ram}=\left|2\,\mathrm{disc}(f)
+Q_{\rm ram}=\left|2 \mathrm{disc}(f)
   \prod_{i=1}^M q_i\prod_{i=1}^M N_{K/\mathbb Q}(p_i(\alpha))\right|,
 $$
 
+
 and set
+
 
 $$
 \Lambda=2d+\lceil\log_2 M_{\rm disc}\rceil+\lceil\log_2 Q_{\rm ram}\rceil+2\ge4.
 $$
+
 
 As proved in
 [the supplied-element reader](polynomial-number-field-square-kernel.md)
 and [its smoothed explicit-formula proof](smoothed-prime-ideal-estimate.md)
 from [Cureton–Thorner, Theorem 1.1](https://hexagonmath.org/pdf/2610.00200v2)
 ($`\zeta_F(s)\ne0`$ for $`\Re s>31/32`$, $`s\ne1`$), for every nonsquare
-0–1 subset product $`\gamma=\prod_{i=1}^M a_i^{b_i}`$ ($`b_i\in\{0,1\}`$)
+0–1 subset product $`\gamma=\prod_{i=1}^M a_i^{b_i}`$ ($`b_i\in\lbrace 0,1\rbrace `$)
 and $`E=K(\sqrt\eta)`$ with $`\eta=\prod_{b_i=1}(q_i p_i(\alpha))`$,
 the unramified degree-one inert prime sum above rational primes
 $`\sqrt x<p\le x`$ with $`p\nmid Q_{\rm ram}`$ is at least
+
 
 $$
 \frac{x}{12}
@@ -152,20 +178,25 @@ $$
 \qquad(x\ge2).
 $$
 
+
 **Proposition 2.1 (Degree-32 prime cutoff).** *For every real
 $`\Lambda\ge1`$, set*
+
 
 $$
 K=512\Lambda,\qquad X=K^{32}=(512\Lambda)^{32}.
 $$
 
+
 *Then $`\log X<32K`$ and*
+
 
 $$
 40\Lambda X^{31/32}+\Lambda^2\log X+\Lambda\sqrt X\log X
 <40\Lambda K^{31}+32\Lambda^2 K+32\Lambda K^{17}
 \le\frac{642}{8192}X<\frac{X}{12}.
 $$
+
 
 *Proof.* Since $`K\ge512>1`$ and $`\log u\le u-1<u`$ for all $`u>0`$,
 $`\log X=32\log K<32K`$. Also $`X^{31/32}=K^{31}`$ and
@@ -181,7 +212,7 @@ $`\Lambda=K/512`$ into the three upper terms gives:
 
 Summing the three bounds yields
 $`\frac{640+1+1}{8192}X=\frac{642}{8192}X<\frac{1}{12}X`$ because
-$`642\cdot12=7704<8192`$. $\square$
+$`642\cdot12=7704<8192`$. $`\square`$
 
 *(Remark: In the previous bound $`B=64\Lambda`$, $`X=B^{64}`$, choosing
 exponent $`64`$ made $`X^{1/32}=B^2=4096\Lambda^2`$ quadratic in
@@ -202,6 +233,7 @@ $`r\in\mathbb F_p`$ satisfying $`f(r)=0`$, and entry $`c_{(p,r),i}\in\mathbb F_2
 is $`0`$ if $`p_i(r)q_i^{-1}\in\mathbb F_p^{\times 2}`$ and $`1`$
 otherwise. By Proposition 2.1 and the separating-prime argument,
 
+
 $$
 \ker_{\mathbb F_2}(C_X)
 =V_{\rm base}
@@ -209,26 +241,30 @@ $$
   \prod_{i=1}^M a_i^{\tilde b_i}\in K^{\times 2}\right\rbrace,
 $$
 
-where $`\tilde b_i\in\{0,1\}`$ lifts $`b_i\in\mathbb F_2`$.
+
+where $`\tilde b_i\in\lbrace 0,1\rbrace `$ lifts $`b_i\in\mathbb F_2`$.
 
 Now reduce the integer exponent matrix $`E_{\rm exp}=(e_{r,i})\in\mathbb Z^{k\times M}`$
 entrywise modulo two to $`\bar E=(\bar e_{r,i})\in\mathbb F_2^{k\times M}`$,
 where $`e_{r,i}=2u_{r,i}+\tilde e_{r,i}`$ with $`u_{r,i}\in\mathbb Z`$
-and $`\tilde e_{r,i}\in\{0,1\}`$.
+and $`\tilde e_{r,i}\in\lbrace 0,1\rbrace `$.
 
 **Theorem 3.1 (Unexpanded compact square-kernel characterization).**
 *For every binary vector $`c\in\mathbb F_2^k`$ with $`0`$–$`1`$ lift
-$`\tilde c\in\{0,1\}^k`$, write*
+$`\tilde c\in\lbrace 0,1\rbrace ^k`$, write*
+
 
 $$
 w_i(c)=\sum_{r=1}^k \tilde c_r e_{r,i}\in\mathbb Z,
 \qquad
 w_i(c)=2z_i(c)+b_i(c),
 \qquad
-z_i(c)=\lfloor w_i(c)/2\rfloor\in\mathbb Z,\quad b_i(c)=w_i(c)\bmod2\in\{0,1\}.
+z_i(c)=\lfloor w_i(c)/2\rfloor\in\mathbb Z,\quad b_i(c)=w_i(c)\bmod2\in\lbrace 0,1\rbrace .
 $$
 
+
 *Then in $`K^\times`$,*
+
 
 $$
 \prod_{r=1}^k \gamma_r^{\tilde c_r}
@@ -236,8 +272,10 @@ $$
  \cdot\prod_{i=1}^M a_i^{b_i(c)},
 $$
 
+
 *the residue vector $`(b_1(c),\ldots,b_M(c))\bmod 2`$ equals $`c\bar E\in\mathbb F_2^M`$,
 and consequently*
+
 
 $$
 V_{\rm compact}
@@ -246,8 +284,10 @@ V_{\rm compact}
 =\ker_{\mathbb F_2}\bigl(C_X\bar E^\top\bigr).
 $$
 
+
 *Proof.* Interchanging the finite products in the commutative group
 $`K^\times`$ gives
+
 
 $$
 \prod_{r=1}^k \gamma_r^{\tilde c_r}
@@ -258,6 +298,7 @@ $$
  \cdot\prod_{i=1}^M a_i^{b_i(c)}.
 $$
 
+
 Since $`\prod_{i=1}^M a_i^{z_i(c)}\in K^\times`$, its square lies in
 $`K^{\times 2}`$, so the left-hand side lies in $`K^{\times 2}`$ if and
 only if $`\prod_{i=1}^M a_i^{b_i(c)}\in K^{\times 2}`$. Modulo two,
@@ -265,7 +306,7 @@ $`b_i(c)\equiv\sum_{r=1}^k \tilde c_r e_{r,i}\equiv\sum_{r=1}^k c_r\bar e_{r,i}\
 so the $`\mathbb F_2`$-vector of $`b(c)`$ is $`c\bar E`$. Therefore
 $`\prod_{i=1}^M a_i^{b_i(c)}\in K^{\times 2}`$ holds if and only if
 $`c\bar E\in V_{\rm base}=\ker_{\mathbb F_2}(C_X)`$, which is
-$`C_X\bar E^\top c^\top=0`$. $\square$
+$`C_X\bar E^\top c^\top=0`$. $`\square`$
 
 Note that $`C_X`$ has at most $`dX`$ rows and $`M`$ columns, so the
 matrix product $`C_X\bar E^\top`$ (or even better, reducing $`C_X`$ to
@@ -292,11 +333,12 @@ $`\alpha\mapsto g\pmod N`$, **without**:
    coprime to $`N`$).
 
 The key observation is that Euclidean division by $`2`$ always produces
-$`b_i(c)\in\{0,1\}`$ **nonnegative**, even when $`w_i(c)<0`$.
+$`b_i(c)\in\lbrace 0,1\rbrace `$ **nonnegative**, even when $`w_i(c)<0`$.
 
 Fix $`c\in V_{\rm compact}`$ and keep $`w_i=w_i(c)`$, $`z_i=z_i(c)`$,
-$`b_i=b_i(c)\in\{0,1\}`$. Define the positive integer and integer
+$`b_i=b_i(c)\in\lbrace 0,1\rbrace `$. Define the positive integer and integer
 polynomial
+
 
 $$
 q_c:=\prod_{b_i=1} q_i\in\mathbb Z_{>0},
@@ -304,10 +346,12 @@ q_c:=\prod_{b_i=1} q_i\in\mathbb Z_{>0},
 \eta_c(T):=\prod_{b_i=1}\bigl(q_i p_i(T)\bigr)\in\mathbb Z[T].
 $$
 
+
 *(When the base atoms are already integral elements of $`\mathbb Z[\alpha]`$,
 $`q_i=1`$ for all $`i`$ and $`q_c=1`$.)*
 
 In $`K^\times`$,
+
 
 $$
 \eta_c(\alpha)
@@ -315,13 +359,18 @@ $$
 =q_c^2\prod_{i=1}^M a_i^{b_i}\in\mathbb Z[\alpha]\cap K^{\times 2}.
 $$
 
+
 Because $`\eta_c`$ is a product of at most $`M`$ polynomials of degree
 below $`d`$, reducing modulo $`f(T)`$ after each multiplication acquires
 $`\bar\eta_c(T)=\eta_c(T)\bmod f(T)\in\mathbb Z[T]`$ of bit length
-$`O(ML)`$ — **independent of $`B_{\rm exp}`$**. Factoring
+$`\mathrm{poly}(L)`$ — **independent of $`B_{\rm exp}`$**. For example,
+coefficient growth is bounded by multiplying the base coefficient norms
+and using $`(1+\lVert f\rVert _1)^{M(d-1)}`$ as a bound for reducing the powers
+of $`\alpha`$ that occur. Factoring
 $`Y^2-\bar\eta_c(\alpha)\in K[Y]`$ by
 [A. K. Lenstra's deterministic polynomial-time algorithm](https://ir.cwi.nl/pub/2541/2541D.pdf)
 acquires an exact power-basis element
+
 
 $$
 y_c=\sum_{\ell=0}^{d-1} u_\ell\alpha^\ell\in K^\times
@@ -329,8 +378,10 @@ y_c=\sum_{\ell=0}^{d-1} u_\ell\alpha^\ell\in K^\times
 \qquad y_c^2=\eta_c(\alpha).
 $$
 
+
 Now write $`f(T)=\sum_{m=0}^d f_m T^m`$ ($`f_d=1`$) and consider the
 divided-difference polynomial in $`\mathbb Z[\alpha][T]`$:
+
 
 $$
 \Delta_f(T,\alpha)
@@ -338,14 +389,17 @@ $$
 =\sum_{j=0}^{d-1}\left(\sum_{m=j+1}^d f_m\alpha^{m-1-j}\right)T^j.
 $$
 
+
 Define the Dedekind trace polynomial
+
 
 $$
 S_c(T)
-:=\mathrm{Tr}_{K/\mathbb Q}\bigl(y_c\,\Delta_f(T,\alpha)\bigr)
-=\sum_{j=0}^{d-1}\left(\sum_{m=j+1}^d f_m\,
+:=\mathrm{Tr}_{K/\mathbb Q}\bigl(y_c \Delta_f(T,\alpha)\bigr)
+=\sum_{j=0}^{d-1}\left(\sum_{m=j+1}^d f_m
   \mathrm{Tr}_{K/\mathbb Q}(y_c\alpha^{m-1-j})\right)T^j.
 $$
+
 
 **Theorem 4.1 (Integrality, polynomial congruence, and modular square-root readout).**
 
@@ -353,19 +407,36 @@ $$
    ($`0\le s<d`$) is a rational integer, computed exactly by
    $`t_s=\sum_{\ell=0}^{d-1} u_\ell\mathrm{Tr}_{K/\mathbb Q}(\alpha^{\ell+s})`$,
    and $`S_c(T)\in\mathbb Z[T]`$ has degree below $`d`$ and coefficient
-   bit length $`O(L)`$.*
-2. *In $`K`$, $`S_c(\alpha)=f'(\alpha)\,y_c`$. Moreover, there exists an
+   bit length polynomial in $`L`$, independently of $`B_{\rm exp}`$.*
+2. *In $`K`$, $`S_c(\alpha)=f'(\alpha) y_c`$. Moreover, there exists an
    **integer** polynomial $`Q_c(T)\in\mathbb Z[T]`$ such that identically
    in $`\mathbb Z[T]`$:*
-   $$S_c(T)^2 - f'(T)^2\eta_c(T) = f(T)\,Q_c(T).$$
+
+
+$$
+S_c(T)^2 - f'(T)^2\eta_c(T) = f(T) Q_c(T).
+$$
+
+
 3. *Let $`N\ge2`$ be any integer and $`g\in\mathbb Z/N\mathbb Z`$ satisfy
    $`f(g)=0`$ in $`\mathbb Z/N\mathbb Z`$. Suppose $`f'(g)`$, $`q_i`$,
    and $`p_i(g)`$ ($`1\le i\le M`$) are units in $`\mathbb Z/N\mathbb Z`$,
    and define $`\gamma_r(g):=\prod_{i=1}^M(p_i(g)q_i^{-1})^{e_{r,i}}\in(\mathbb Z/N\mathbb Z)^\times`$.
    Then the element*
-   $$r_c:=S_c(g)\cdot\bigl(q_c f'(g)\bigr)^{-1}\cdot\prod_{i=1}^M\bigl(p_i(g)q_i^{-1}\bigr)^{z_i(c)}\in(\mathbb Z/N\mathbb Z)^\times$$
+
+
+$$
+r_c:=S_c(g)\cdot\bigl(q_c f'(g)\bigr)^{-1}\cdot\prod_{i=1}^M\bigl(p_i(g)q_i^{-1}\bigr)^{z_i(c)}\in(\mathbb Z/N\mathbb Z)^\times
+$$
+
+
    *satisfies*
-   $$r_c^2 = \prod_{r=1}^k \gamma_r(g)^{\tilde c_r}\qquad\text{in }\mathbb Z/N\mathbb Z.$$
+
+
+$$
+r_c^2 = \prod_{r=1}^k \gamma_r(g)^{\tilde c_r}\qquad\text{in }\mathbb Z/N\mathbb Z.
+$$
+
 
 *Proof.*
 (1) Since $`\alpha`$ is a root of monic $`f\in\mathbb Z[T]`$,
@@ -377,19 +448,32 @@ from $`K`$ to $`\mathbb Q`$ of any algebraic integer lies in
 $`\mathbb Z`$, so $`t_s\in\mathbb Z`$ and $`S_c(T)\in\mathbb Z[T]`$.
 For the height bound, let $`\sigma_1,\ldots,\sigma_d:K\hookrightarrow\mathbb C`$
 be the complex embeddings of $`K`$. By Cauchy's root bound
-$`|\sigma_\nu(\alpha)|\le 1+\|f\|_\infty\le H_f`$,
-$`|\sigma_\nu(\eta_c(\alpha))|\le\prod_{b_i=1}(q_i\|p_i\|_1 H_f^{d-1})`$,
+$`|\sigma_\nu(\alpha)|\le 1+\lVert f\rVert _\infty\le H_f`$,
+$`|\sigma_\nu(\eta_c(\alpha))|\le\prod_{b_i=1}(q_i\lVert p_i\rVert _1 H_f^{d-1})`$,
 hence $`|\sigma_\nu(y_c)|=\sqrt{|\sigma_\nu(\eta_c(\alpha))|}`$ has
-logarithm $`O(L)`$. Therefore $`|t_s|\le d H_f^s\max_\nu|\sigma_\nu(y_c)|`$
-and the coefficients of $`S_c(T)`$ have bit length $`O(L)`$.
+logarithm at most $`\Psi/2`$, where
+
+
+$$
+\Psi=\sum_{b_i=1}\bigl(\log q_i+\log\lVert p_i\rVert _1+(d-1)\log H_f\bigr).
+$$
+
+
+Therefore $`|t_s|\le d H_f^s\max_\nu|\sigma_\nu(y_c)|`$,
+and the coefficients of $`S_c(T)`$ have bit length
+$`O(1+\Psi+d\log H_f+\log d+\log\lVert f\rVert _1)=\mathrm{poly}(L)`$.
+The bound is polynomial rather than linear in total input length when
+the field degree also grows.
 
 (2) Fix $`\sigma_1(\alpha)=\alpha`$; because $`f`$ is irreducible over
 $`\mathbb Q`$, $`\sigma_1(\alpha),\ldots,\sigma_d(\alpha)`$ are distinct
 roots of $`f`$ in $`\overline{\mathbb Q}`$. In $`\overline{\mathbb Q}[T]`$,
 
+
 $$
-S_c(T)=\sum_{\nu=1}^d \sigma_\nu(y_c)\,\frac{f(T)-f(\sigma_\nu(\alpha))}{T-\sigma_\nu(\alpha)}.
+S_c(T)=\sum_{\nu=1}^d \sigma_\nu(y_c) \frac{f(T)-f(\sigma_\nu(\alpha))}{T-\sigma_\nu(\alpha)}.
 $$
+
 
 Evaluating this polynomial identity at $`T=\alpha=\sigma_1(\alpha)`$,
 every term with $`\nu\ge2`$ has numerator
@@ -399,9 +483,11 @@ polynomial $`(f(T)-f(\alpha))/(T-\alpha)`$ evaluates at $`T=\alpha`$ to
 the formal derivative $`f'(\alpha)`$. Thus $`S_c(\alpha)=f'(\alpha)y_c`$
 in $`K`$. Squaring in $`K`$ gives
 
+
 $$
 S_c(\alpha)^2 = f'(\alpha)^2 y_c^2 = f'(\alpha)^2 \eta_c(\alpha).
 $$
+
 
 Hence the **integer** polynomial
 $`D_c(T):=S_c(T)^2-f'(T)^2\eta_c(T)\in\mathbb Z[T]`$ maps to $`0`$ in
@@ -416,14 +502,17 @@ $`\mathbb Z[T]`$.
 the ring homomorphism $`\mathbb Z[T]\to\mathbb Z/N\mathbb Z`$,
 $`T\mapsto g`$. Since $`f(g)=0`$, we obtain in $`\mathbb Z/N\mathbb Z`$:
 
+
 $$
 S_c(g)^2 = f'(g)^2\eta_c(g)
 = f'(g)^2 q_c^2 \prod_{i=1}^M \bigl(p_i(g)q_i^{-1}\bigr)^{b_i(c)},
 $$
 
+
 using $`\prod_{b_i(c)=1}(q_i p_i(g))=q_c^2\prod_{b_i(c)=1}(p_i(g)q_i^{-1})`$.
 Multiplying by $`\bigl(q_c f'(g)\bigr)^{-2}\prod_{i=1}^M(p_i(g)q_i^{-1})^{2z_i(c)}`$
 in $`(\mathbb Z/N\mathbb Z)^\times`$ gives
+
 
 $$
 r_c^2
@@ -433,6 +522,7 @@ r_c^2
 =\prod_{i=1}^M\bigl(p_i(g)q_i^{-1}\bigr)^{w_i(c)}
 =\prod_{r=1}^k\gamma_r(g)^{\tilde c_r}.\ \square
 $$
+
 
 ---
 
@@ -446,7 +536,7 @@ performs:
    with total exponent bit length $`B_{\rm exp}`$.
 2. **Determinant bounds and prime scan up to $`X=(512\Lambda)^{32}`$:**
    Computing $`\mathrm{disc}(f)`$, $`N_{K/\mathbb Q}(p_i(\alpha))`$,
-   $`\Lambda=O(L)`$, enumerating primes $`p\le X`$, scanning residues
+   $`\Lambda=\mathrm{poly}(L)`$, enumerating primes $`p\le X`$, scanning residues
    $`r\in\mathbb F_p`$ with $`f(r)=0`$, and reducing $`C_X`$ online to
    an $`\mathbb F_2`$-row basis of at most $`M`$ rows takes
    $`\mathrm{poly}(L,\Lambda^{32})=\mathrm{poly}(L)`$ bit work (storing

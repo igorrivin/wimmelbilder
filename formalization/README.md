@@ -1,5 +1,15 @@
 # Checked mathematical statements
 
+Stage 399 registers [CompactKernelPoolProbes](Wimmelbilder/CompactKernelPoolProbes.lean):
+eleven checked finite cutoff, compact-parity, modular-readout, integer-span,
+root-fiber and lattice-inequality claims. Its
+[scope receipt](../notes/compact-kernel-pool-probes-formalization.md)
+separates them from the ordinary number-field, HNF and slide-reduction
+proofs. Full-pool recombination is complete for the acquired certified
+exponent presentation; it does not assume that presentation captures
+every actual ideal relation. This stage proves no acquisition frequency
+or complete factoring-time improvement.
+
 `Wimmelbilder` is a Lean library for exact algebraic and conditional probability statements used in this project. Import it with:
 
 ```lean
@@ -2974,7 +2984,7 @@ sources, reusing the checked targets and dependencies. Its receipt is
 This was an umbrella check, without an external-project import or a
 rebuild of earlier proofs.
 
-The library now has 398 theorem-bearing modules
+The library now has 399 theorem-bearing modules
 plus its umbrella.
 
 ## Optional numerical observations

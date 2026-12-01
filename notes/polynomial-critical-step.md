@@ -6,12 +6,36 @@ Recursive probes can call the new algorithm itself on strictly smaller
 integers. The complete bound must charge preparation, unsuccessful
 probes, useful-relation acquisition and final readout.
 
+The [integral-trace compression](quadratic-algebra-state-compression.md)
+is now a paid retained-state operation. Given its reciprocal label,
+preparation makes no integer-factorer call. The accepted trace coordinate
+is integral without a mod-4 unit-order search; the actual order,
+square ideal and evaluator are rebuilt with the full private root fiber.
+Only the computed output ideal norm is optionally factored after its
+literal size guard. A smaller norm or written state is checked, not assumed.
+
+The [compact reader](compact-square-kernel-readout.md) removes expansion
+of polynomial-bit multiplicative cochains from the supplied-data invoice.
+The [full-pool integer kernel](full-pool-unit-recombination.md) removes
+the block-size restriction for unit-ideal certificates in the acquired
+factor presentation. It need not contain all actual ideal relations.
+Its original half-tag and rational probe-part filters give the stated
+readout; numerator factorizations are additional guarded recursive calls.
+
+The [prefix lattice source](asymmetric-prefix-lattice-probes.md)
+improves probe bounds with explicit rounding, sampling and block terms.
+For rebuilt-order atoms, compact readout uses integer trace numerators
+and the original simple model's unit derivative, without assuming the
+new power-basis derivative is invertible or resetting the height invoice.
+These operations still need a productive-move rate and a total adaptive
+cost. Repeating normalization at index at most two is insufficient.
+
 For $`m=O(\log n)`$, the
 [original-seed square anchor](original-seed-square-anchor-source.md)
 has polynomial expected preparation, with no preceding factorer calls.
 It places the supplied original root fiber and the helper records in one
 field. Original-helper carries and box probes have
-$`O(\sqrt n\log^2n)`$-bit recursive operands. A relation containing
+$`O(\sqrt n\log n)`$-bit recursive operands. A relation containing
 the original row transports its saved root to an explicit signed integer
 of $`O(\sqrt n\log n)`$ bits, without requiring the helper rational
 columns to cancel at that stage. The construction and transition are

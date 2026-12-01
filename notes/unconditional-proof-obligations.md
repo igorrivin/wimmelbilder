@@ -6,12 +6,37 @@ Recursive probes can call the new algorithm itself on strictly smaller
 integers. The complete bound must charge preparation, unsuccessful
 probes, useful-relation acquisition and final readout.
 
+The [integral-trace transition](quadratic-algebra-state-compression.md)
+now pays for cubic construction, relative-unit recovery and rebuilding
+an actual order and invertible square ideal. Its accepted root transport
+preserves the full conditional fiber. The trace coordinate is integral
+without a mod-4 unit-order search; no integer factorization is
+needed before the optional call on the computed output ideal norm.
+Useful contraction still requires its actual inequality. Normalization
+leaves unit index at most two, so fresh productive probes remain necessary.
+
+The [compact reader](compact-square-kernel-readout.md) handles supplied
+polynomial-bit multiplicative cochains without expansion. The
+[full-pool kernel](full-pool-unit-recombination.md) finds every kernel
+vector of the acquired certified factor matrix and tests the original
+parity. This is not completeness for all actual ideal relations after
+noninvertible refinement stops. The rational filter concerns the probe
+product; its numerator factor records remain charged to guarded calls.
+
+The [asymmetric-prefix source](asymmetric-prefix-lattice-probes.md)
+supplies stronger norm envelopes, not a useful-hit probability. Keep
+the original simple model for compact readout: written integral atoms
+of the rebuilt order have integer trace numerators divided by its old
+unit derivative. This avoids inverting a new power-basis derivative;
+it gives no free height reset. A complete proof still needs productive
+moves, all rejected work and a summable iteration cost.
+
 For $`m=O(\log n)`$, the
 [original-seed square anchor](original-seed-square-anchor-source.md)
 has polynomial expected preparation, with no preceding factorer calls.
 It places the supplied original root fiber and the helper records in one
 field. Original-helper carries and box probes have
-$`O(\sqrt n\log^2n)`$-bit recursive operands. A relation containing
+$`O(\sqrt n\log n)`$-bit recursive operands. A relation containing
 the original row transports its saved root to an explicit signed integer
 of $`O(\sqrt n\log n)`$ bits, without requiring the helper rational
 columns to cancel at that stage. The construction and transition are
